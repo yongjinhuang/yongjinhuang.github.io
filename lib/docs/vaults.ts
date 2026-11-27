@@ -1,6 +1,18 @@
 import fs from 'fs';
 import path from 'path';
-import type { InterviewFile, InterviewCategory, VaultInfo } from '@/types';
+import type {
+  InterviewFile,
+  InterviewFileMeta,
+  InterviewCategory,
+  InterviewMetaCategory,
+  SearchIndexEntry,
+  VaultInfo,
+} from '@/types';
+import {
+  computeReadingStats,
+  extractHeadings,
+  extractSearchablePlainText,
+} from './markdown-utils';
 
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
@@ -104,6 +116,14 @@ const CATEGORY_LABELS: Record<string, string> = {
     'Aging Parents Care & Adult Legal Shield',
   'home-maintenance-and-living-craft':
     'Apartment Hunting, Decluttering & DIY Fixes',
+  'smooth-driving-car-math-and-roadtrips':
+    'Smooth Driving, Car Math & Road Trips (丝滑驾驶与用车)',
+  'everyday-pain-rehab-ent-dental-and-hospitals':
+    'Pain Rehab, Eyes/Teeth/Hair & Hospitals (疼痛康复与三甲就医)',
+  'chinese-etiquette-gifting-and-family-boundaries':
+    'Chinese Etiquette, Gifting & Family Firewall (人情体面与边界)',
+  'sensory-aesthetics-tea-scent-plants-and-pets':
+    'Tea Science, Scent Aesthetics, Plants & Pets (茶香绿植与养宠)',
   'live-younger-enjoy-life': 'Live Younger & Enjoy Life (32+ 少年感)',
   'smart-life-hacks-and-deals': 'Smart Flights, Deals & Money-Saving Apps',
   'body-health-longevity': 'Human Body, Health & Longevity (32+)',
@@ -137,7 +157,9 @@ function extractTitle(content: string, filename: string): string {
 
 function readMarkdownFiles(
   dir: string,
-  category: string
+  category: string,
+  vaultName: string,
+  isTopLevel = false
 ): readonly InterviewFile[] {
   try {
     const filenames = fs
@@ -151,8 +173,21 @@ function readMarkdownFiles(
       const slugBase = filename.replace(/\.md$/, '');
       const slug = `${category}/${slugBase}`;
       const title = extractTitle(content, filename);
+      const publicPath = isTopLevel
+        ? `/vaults/${vaultName}/${filename}`
+        : `/vaults/${vaultName}/${category}/${filename}`;
+      const { wordCount, readingMinutes } = computeReadingStats(content);
 
-      return { slug, filename, title, content, category };
+      return {
+        slug,
+        filename,
+        title,
+        content,
+        category,
+        publicPath,
+        wordCount,
+        readingMinutes,
+      };
     });
   } catch {
     return [];
@@ -204,7 +239,12 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
 
   try {
     // Top-level .md files (flat vault structure)
-    const topLevelFiles = readMarkdownFiles(vaultDir, vaultName);
+    const topLevelFiles = readMarkdownFiles(
+      vaultDir,
+      vaultName,
+      vaultName,
+      true
+    );
 
     const entries = fs
       .readdirSync(vaultDir, { withFileTypes: true })
@@ -213,7 +253,7 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
       .filter((entry) => entry.isDirectory() && entry.name !== 'imgs')
       .flatMap((entry) => {
         const subDir = path.join(vaultDir, entry.name);
-        const mdFiles = readMarkdownFiles(subDir, entry.name);
+        const mdFiles = readMarkdownFiles(subDir, entry.name, vaultName, false);
 
         let nestedFiles: readonly InterviewFile[] = [];
         try {
@@ -224,7 +264,7 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
           nestedFiles = nestedEntries.flatMap((nested) => {
             const nestedDir = path.join(subDir, nested.name);
             const category = `${entry.name}/${nested.name}`;
-            return readMarkdownFiles(nestedDir, category);
+            return readMarkdownFiles(nestedDir, category, vaultName, false);
           });
         } catch {
           nestedFiles = [];
@@ -260,4 +300,53 @@ export function getVaultCategories(
     label: CATEGORY_LABELS[name] ?? formatLabel(name),
     files: catFiles,
   }));
+}
+
+export function getVaultMetadataCategories(
+  vaultName: string
+): readonly InterviewMetaCategory[] {
+  return getVaultCategories(vaultName).map((cat) => ({
+    name: cat.name,
+    label: cat.label,
+    files: cat.files.map((f): InterviewFileMeta => ({
+      slug: f.slug,
+      filename: f.filename,
+      title: f.title,
+      category: f.category,
+      publicPath: f.publicPath,
+      wordCount: f.wordCount,
+      readingMinutes: f.readingMinutes,
+    })),
+  }));
+}
+
+export function getDocContent(vaultName: string, slug: string): string | null {
+  const files = getVaultFiles(vaultName);
+  return files.find((f) => f.slug === slug)?.content ?? null;
+}
+
+export function buildSearchIndex(): readonly SearchIndexEntry[] {
+  const vaults = getAvailableVaults();
+  const entries: SearchIndexEntry[] = [];
+
+  for (const vault of vaults) {
+    const categories = getVaultCategories(vault.name);
+    for (const cat of categories) {
+      for (const file of cat.files) {
+        entries.push({
+          vault: vault.name,
+          vaultLabel: vault.label,
+          category: cat.name,
+          categoryLabel: cat.label,
+          slug: file.slug,
+          title: file.title,
+          publicPath: file.publicPath,
+          headings: extractHeadings(file.content),
+          text: extractSearchablePlainText(file.content),
+        });
+      }
+    }
+  }
+
+  return entries;
 }

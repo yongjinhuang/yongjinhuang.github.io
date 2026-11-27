@@ -30,4 +30,19 @@ export const SCHEME_DISPLAY_COLORS: Record<ColorSchemeName, string> = {
   slate: '#475569',
 };
 
+export const SCHEME_DARK_COLORS: Record<ColorSchemeName, string> = {
+  amber: '#fbbf24',
+  aurora: '#34d399',
+  sunset: '#f87171',
+  ocean: '#60a5fa',
+  violet: '#a78bfa',
+  rose: '#fb7185',
+  cyan: '#22d3ee',
+  indigo: '#818cf8',
+  lime: '#a3e635',
+  orange: '#fb923c',
+  fuchsia: '#e879f9',
+  slate: '#94a3b8',
+};
+
 export const STORAGE_KEY = 'color-scheme-override';

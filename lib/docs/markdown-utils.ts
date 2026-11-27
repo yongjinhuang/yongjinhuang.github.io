@@ -1,4 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
+import type { SearchHeadingItem } from '@/types';
 
 export const ESCAPED_DOLLAR_TOKEN = 'KATEXESCAPEDDOLLAR';
 
@@ -112,4 +113,203 @@ export function resolveImageSrc(
     return src;
   }
   return `/vaults/${vaultName}/${src}`;
+}
+
+export function computeReadingStats(markdown: string): {
+  readonly wordCount: number;
+  readonly readingMinutes: number;
+} {
+  const withoutMermaid = markdown.replace(
+    /```(?:mermaid|sequence|flowchart|graph)[\s\S]*?```/g,
+    ' '
+  );
+  const cjkMatches = withoutMermaid.match(/[一-鿿㐀-䶿]/g);
+  const cjkCount = cjkMatches ? cjkMatches.length : 0;
+  const nonCjk = withoutMermaid.replace(/[一-鿿㐀-䶿]/g, ' ');
+  const latinMatches = nonCjk.match(/[A-Za-z0-9_]+/g);
+  const latinCount = latinMatches ? latinMatches.length : 0;
+
+  const wordCount = cjkCount + latinCount;
+  const readingMinutes = Math.max(
+    1,
+    Math.round(cjkCount / 380 + latinCount / 220)
+  );
+  return { wordCount, readingMinutes };
+}
+
+export function extractHeadings(
+  markdown: string
+): readonly SearchHeadingItem[] {
+  const lines = markdown.split('\n');
+  const headingIdMap = buildHeadingIdMap(markdown);
+  const headings: SearchHeadingItem[] = [];
+  let inCodeBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.trimStart().startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock) continue;
+
+    const match = /^(#{1,4})\s+(.+)$/.exec(line);
+    if (match) {
+      const text = stripMarkdownFormatting(match[2]);
+      if (text) {
+        headings.push({
+          level: match[1].length,
+          text,
+          slug: headingIdMap.get(i + 1) ?? 'heading',
+        });
+      }
+    }
+  }
+
+  return headings;
+}
+
+export function extractSearchablePlainText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1 ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1 ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬▲▼◄►|+\-*_`~>#]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function decodeHashSlug(rawHash: string): string {
+  const trimmed = rawHash.replace(/^#/, '').trim();
+  if (!trimmed) return '';
+  try {
+    return decodeURIComponent(trimmed);
+  } catch {
+    return trimmed;
+  }
+}
+
+export function findHeadingBySlug(
+  root: ParentNode | null | undefined,
+  rawSlug: string
+): HTMLElement | null {
+  const decoded = decodeHashSlug(rawSlug);
+  if (!decoded) return null;
+
+  const candidates = [decoded, slugify(decoded)].filter(Boolean);
+  const scope: ParentNode = root ?? document;
+
+  for (const candidate of candidates) {
+    try {
+      const escaped =
+        typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+          ? CSS.escape(candidate)
+          : candidate.replace(/([!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+      const found = scope.querySelector<HTMLElement>(`#${escaped}`);
+      if (found) return found;
+    } catch {
+      // Fallback below
+    }
+    if (typeof document !== 'undefined') {
+      const byId = document.getElementById(candidate);
+      if (byId && (!root || root.contains(byId))) return byId;
+    }
+  }
+
+  return null;
+}
+
+export interface ResolvedDocLink {
+  readonly kind: 'anchor' | 'doc';
+  readonly vault: string;
+  readonly slug: string;
+  readonly hash: string;
+}
+
+export function resolveRelativeDocLink(
+  href: string | undefined,
+  currentCategory: string | undefined,
+  currentVault: string,
+  knownVaults?: readonly string[]
+): ResolvedDocLink | null {
+  if (!href) return null;
+
+  if (href.startsWith('#')) {
+    return {
+      kind: 'anchor',
+      vault: currentVault,
+      slug: '',
+      hash: decodeHashSlug(href),
+    };
+  }
+
+  if (
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:')
+  ) {
+    return null;
+  }
+
+  const hashIdx = href.indexOf('#');
+  const rawPath = hashIdx >= 0 ? href.slice(0, hashIdx) : href;
+  const rawHash = hashIdx >= 0 ? href.slice(hashIdx + 1) : '';
+
+  let decodedPath = rawPath;
+  try {
+    decodedPath = decodeURIComponent(rawPath);
+  } catch {
+    decodedPath = rawPath;
+  }
+
+  if (!decodedPath.toLowerCase().endsWith('.md')) {
+    return null;
+  }
+
+  const withoutExt = decodedPath.replace(/\.md$/i, '');
+  const isTopLevelCategory = currentCategory === currentVault;
+  const baseSegments = [
+    currentVault,
+    ...(currentCategory && !isTopLevelCategory
+      ? currentCategory.split('/').filter(Boolean)
+      : []),
+  ];
+
+  const relSegments = withoutExt.replace(/^\.\//, '').split('/');
+  const stack = withoutExt.startsWith('/') ? [] : [...baseSegments];
+
+  for (const part of relSegments) {
+    if (!part || part === '.') continue;
+    if (part === '..') {
+      if (stack.length > 0) stack.pop();
+    } else {
+      stack.push(part);
+    }
+  }
+
+  if (stack.length === 0) return null;
+
+  if (stack.length >= 2 && (!knownVaults || knownVaults.includes(stack[0]))) {
+    const targetVault = stack[0];
+    const rest = stack.slice(1).join('/');
+    const targetSlug =
+      stack.length === 2 && targetVault === 'blog'
+        ? `${targetVault}/${rest}`
+        : rest;
+    return {
+      kind: 'doc',
+      vault: targetVault,
+      slug: targetSlug,
+      hash: decodeHashSlug(rawHash),
+    };
+  }
+
+  return {
+    kind: 'doc',
+    vault: currentVault,
+    slug: stack.join('/'),
+    hash: decodeHashSlug(rawHash),
+  };
 }

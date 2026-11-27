@@ -37,6 +37,11 @@ export function LanguageSelector() {
 
   React.useEffect(() => {
     document.documentElement.lang = activeLocale;
+    try {
+      window.localStorage.setItem('portfolio-locale', activeLocale);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
   }, [activeLocale]);
 
   React.useEffect(() => {

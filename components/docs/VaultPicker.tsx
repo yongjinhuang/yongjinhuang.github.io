@@ -20,7 +20,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { VaultInfo } from '@/types';
 
-const VAULT_ICONS: Record<string, IconType> = {
+export const VAULT_ICONS: Record<string, IconType> = {
   interviews: HiAcademicCap,
   'ai-agents': HiCpuChip,
   'backend-cloud': HiServerStack,
@@ -31,6 +31,17 @@ const VAULT_ICONS: Record<string, IconType> = {
   'creator-studio': HiVideoCamera,
   blog: HiBookOpen,
 };
+
+export function VaultIconGlyph({
+  vaultName,
+  className,
+}: {
+  readonly vaultName?: string;
+  readonly className?: string;
+}) {
+  const Icon = (vaultName ? VAULT_ICONS[vaultName] : undefined) ?? HiArchiveBox;
+  return <Icon aria-hidden="true" className={className} />;
+}
 
 interface VaultPickerProps {
   readonly vaults: readonly VaultInfo[];
@@ -48,11 +59,12 @@ export function VaultPicker({
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const optionsRef = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (event: PointerEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
@@ -68,10 +80,10 @@ export function VaultPicker({
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('pointerdown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
@@ -80,6 +92,12 @@ export function VaultPicker({
   const ActiveIcon =
     (activeVault ? VAULT_ICONS[activeVault.name] : undefined) ?? HiArchiveBox;
   const activeCount = activeVault ? vaultDocCounts?.[activeVault.name] : null;
+
+  const focusOptionAt = (idx: number) => {
+    if (vaults.length === 0) return;
+    const wrapped = (idx + vaults.length) % vaults.length;
+    optionsRef.current[wrapped]?.focus();
+  };
 
   return (
     <div ref={containerRef} className="relative">
@@ -102,6 +120,17 @@ export function VaultPicker({
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setIsOpen(true);
+            const activeIdx = Math.max(
+              0,
+              vaults.findIndex((v) => v.name === currentVault)
+            );
+            setTimeout(() => focusOptionAt(activeIdx), 0);
+          }
+        }}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-label={`Current vault: ${activeVault?.label ?? currentVault}`}
@@ -112,7 +141,7 @@ export function VaultPicker({
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           isOpen
             ? 'border-accent -translate-x-0.5 -translate-y-0.5 shadow-[3px_3px_0_var(--accent)]'
-            : 'border-gray-200 dark:border-white/15 hover:border-accent hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_var(--accent)]'
+            : 'border-gray-200 dark:border-white/15 hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)]'
         )}
       >
         <span
@@ -155,7 +184,7 @@ export function VaultPicker({
             className="absolute left-0 right-0 top-full mt-2 z-50 rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-[4px_4px_0_rgba(15,23,42,0.12)] dark:shadow-[4px_4px_0_color-mix(in_srgb,var(--accent)_35%,transparent)] p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
           >
             <div className="space-y-0.5">
-              {vaults.map((v) => {
+              {vaults.map((v, idx) => {
                 const isSelected = v.name === currentVault;
                 const Icon = VAULT_ICONS[v.name] ?? HiArchiveBox;
                 const count = vaultDocCounts?.[v.name];
@@ -163,6 +192,9 @@ export function VaultPicker({
                 return (
                   <button
                     key={v.name}
+                    ref={(el) => {
+                      optionsRef.current[idx] = el;
+                    }}
                     type="button"
                     role="option"
                     aria-selected={isSelected}
@@ -170,8 +202,23 @@ export function VaultPicker({
                       onChange(v.name);
                       setIsOpen(false);
                     }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        focusOptionAt(idx + 1);
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        focusOptionAt(idx - 1);
+                      } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        focusOptionAt(0);
+                      } else if (e.key === 'End') {
+                        e.preventDefault();
+                        focusOptionAt(vaults.length - 1);
+                      }
+                    }}
                     className={cn(
-                      'w-full px-2.5 py-2 rounded-lg flex items-center gap-2.5 text-left text-xs transition-colors duration-150',
+                      'w-full px-2.5 py-2.5 lg:py-2 rounded-lg flex items-center gap-2.5 text-left text-xs transition-colors duration-150',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       isSelected
                         ? 'bg-accent/15 text-accent font-bold'

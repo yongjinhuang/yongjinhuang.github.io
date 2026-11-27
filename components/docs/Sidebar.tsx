@@ -1,8 +1,20 @@
 'use client';
 
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import {
+  useState,
+  useMemo,
+  useEffect,
+  useRef,
+  useCallback,
+  useDeferredValue,
+} from 'react';
 import { cn } from '@/lib/utils';
-import type { InterviewCategory, VaultInfo } from '@/types';
+import type {
+  InterviewMetaCategory,
+  SearchIndexEntry,
+  VaultInfo,
+} from '@/types';
+import { getCachedSearchIndex, loadSearchIndex } from '@/lib/docs';
 import { SidebarItem } from './SidebarItem';
 import { VaultPicker } from './VaultPicker';
 import {
@@ -22,13 +34,16 @@ import {
 const HIGHLIGHTED_FOLDERS_STORAGE_KEY = 'docs-highlighted-folders-v1';
 
 interface SidebarProps {
-  readonly categories: readonly InterviewCategory[];
+  readonly categories: readonly InterviewMetaCategory[];
   readonly selectedSlug: string;
   readonly onSelect: (slug: string) => void;
   readonly vaults?: readonly VaultInfo[];
   readonly currentVault?: string;
   readonly vaultDocCounts?: Readonly<Record<string, number>>;
   readonly onVaultChange?: (vault: string) => void;
+  readonly highlightedMap?: Readonly<Record<string, boolean>>;
+  readonly onToggleHighlightFolder?: (categoryName: string) => void;
+  readonly onOpenGlobalSearch?: (initialQuery?: string) => void;
 }
 
 export function Sidebar({
@@ -39,6 +54,9 @@ export function Sidebar({
   currentVault = 'interviews',
   vaultDocCounts,
   onVaultChange,
+  highlightedMap: externalHighlightedMap,
+  onToggleHighlightFolder,
+  onOpenGlobalSearch,
 }: SidebarProps) {
   // Default: ONLY expand the category that contains the active file!
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() => {
@@ -49,26 +67,49 @@ export function Sidebar({
   });
   const [locateTrigger, setLocateTrigger] = useState(0);
   const [query, setQuery] = useState('');
-  const [highlightedMap, setHighlightedMap] = useState<Record<string, boolean>>(
-    {}
-  );
+  const deferredQuery = useDeferredValue(query);
+  const [internalHighlightedMap, setInternalHighlightedMap] = useState<
+    Record<string, boolean>
+  >({});
   const [showHighlightedOnly, setShowHighlightedOnly] = useState(false);
+  const [searchIndex, setSearchIndex] = useState<
+    readonly SearchIndexEntry[] | null
+  >(() => getCachedSearchIndex());
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const treeScrollRef = useRef<HTMLDivElement>(null);
 
-  // Hydrate highlighted folders from localStorage on mount
+  const highlightedMap = externalHighlightedMap ?? internalHighlightedMap;
+
+  // Hydrate highlighted folders from localStorage on mount if uncontrolled
   useEffect(() => {
+    if (externalHighlightedMap !== undefined) return;
     try {
       const raw = window.localStorage.getItem(HIGHLIGHTED_FOLDERS_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as unknown;
         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          setHighlightedMap(parsed as Record<string, boolean>);
+          setInternalHighlightedMap(parsed as Record<string, boolean>);
         }
       }
     } catch {
       // Ignore storage errors in private browsing / restricted environments
     }
-  }, []);
+  }, [externalHighlightedMap]);
+
+  // Reset local filter query and scroll top when switching vaults
+  useEffect(() => {
+    setQuery('');
+    treeScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentVault]);
+
+  const ensureFullTextIndex = useCallback(() => {
+    if (searchIndex) return;
+    loadSearchIndex()
+      .then((data) => setSearchIndex(data))
+      .catch(() => {
+        // Metadata filtering remains active
+      });
+  }, [searchIndex]);
 
   const makeFolderKey = useCallback(
     (categoryName: string) => `${currentVault}:${categoryName}`,
@@ -87,8 +128,12 @@ export function Sidebar({
   const toggleHighlightFolder = useCallback(
     (categoryName: string, e: React.MouseEvent) => {
       e.stopPropagation();
+      if (onToggleHighlightFolder) {
+        onToggleHighlightFolder(categoryName);
+        return;
+      }
       const key = makeFolderKey(categoryName);
-      setHighlightedMap((prev) => {
+      setInternalHighlightedMap((prev) => {
         const currentlyOn = Boolean(prev[key] || prev[categoryName]);
         const next = { ...prev, [key]: !currentlyOn };
         if (categoryName in next) {
@@ -105,7 +150,7 @@ export function Sidebar({
         return next;
       });
     },
-    [makeFolderKey]
+    [makeFolderKey, onToggleHighlightFolder]
   );
 
   const toggleCategory = (name: string) => {
@@ -138,43 +183,21 @@ export function Sidebar({
     }
   }, [selectedSlug, categories]);
 
-  // Keyboard shortcut (Cmd/Ctrl+K or /) to focus the visible search input
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const input = searchInputRef.current;
-      if (!input || input.offsetParent === null) return;
+  const isSearching = deferredQuery.trim().length > 0;
 
-      const target = e.target instanceof HTMLElement ? e.target : null;
-      const isEditable =
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target instanceof HTMLSelectElement ||
-        Boolean(target?.isContentEditable);
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        input.focus();
-        input.select();
-        return;
+  const vaultTextLookup = useMemo(() => {
+    if (!searchIndex) return null;
+    const map = new Map<string, string>();
+    for (const entry of searchIndex) {
+      if (entry.vault === currentVault) {
+        map.set(
+          entry.slug,
+          `${entry.headings.map((h) => h.text).join(' ')} ${entry.text}`.toLowerCase()
+        );
       }
-
-      if (
-        e.key === '/' &&
-        !isEditable &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey
-      ) {
-        e.preventDefault();
-        input.focus();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  const isSearching = query.trim().length > 0;
+    }
+    return map;
+  }, [searchIndex, currentVault]);
 
   const highlightedCount = useMemo(
     () => categories.filter((c) => isFolderHighlighted(c.name)).length,
@@ -187,7 +210,7 @@ export function Sidebar({
       : categories;
 
     if (!isSearching) return base;
-    const lowerQuery = query.trim().toLowerCase();
+    const lowerQuery = deferredQuery.trim().toLowerCase();
     return base
       .map((category) => {
         const categoryMatches = category.label
@@ -199,17 +222,18 @@ export function Sidebar({
             (f) =>
               categoryMatches ||
               f.title.toLowerCase().includes(lowerQuery) ||
-              f.content.toLowerCase().includes(lowerQuery)
+              Boolean(vaultTextLookup?.get(f.slug)?.includes(lowerQuery))
           ),
         };
       })
       .filter((category) => category.files.length > 0);
   }, [
     categories,
-    query,
+    deferredQuery,
     isSearching,
     showHighlightedOnly,
     isFolderHighlighted,
+    vaultTextLookup,
   ]);
 
   const pinnedHighlightedCategories = useMemo(
@@ -229,7 +253,7 @@ export function Sidebar({
   );
 
   const renderCategoryNode = (
-    category: InterviewCategory,
+    category: InterviewMetaCategory,
     keyPrefix = 'main'
   ) => {
     const isExpanded = isSearching ? true : Boolean(expanded[category.name]);
@@ -240,7 +264,7 @@ export function Sidebar({
       <div key={`${keyPrefix}-${category.name}`}>
         <div
           className={cn(
-            'group w-full px-2 py-1.5 rounded-md flex items-center gap-1.5 transition-colors duration-150',
+            'group w-full px-2 py-2 lg:py-1.5 rounded-md flex items-center gap-1.5 transition-colors duration-150',
             'text-xs font-medium',
             isHighlighted
               ? hasSelected
@@ -307,10 +331,10 @@ export function Sidebar({
                 : 'Highlight & pin folder to top'
             }
             className={cn(
-              'p-0.5 rounded transition-opacity cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:opacity-100',
+              'p-1.5 lg:p-0.5 rounded transition-opacity cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:opacity-100',
               isHighlighted
                 ? 'opacity-100 text-amber-500 dark:text-amber-400 hover:text-amber-600'
-                : 'opacity-0 group-hover:opacity-100 focus:opacity-100 text-gray-400 hover:text-amber-500 dark:hover:text-amber-400'
+                : 'opacity-70 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus:opacity-100 text-gray-400 hover:text-amber-500 dark:hover:text-amber-400'
             )}
           >
             {isHighlighted ? (
@@ -338,6 +362,7 @@ export function Sidebar({
               <SidebarItem
                 key={`${keyPrefix}-${file.slug}`}
                 file={file}
+                vaultName={currentVault}
                 isSelected={file.slug === selectedSlug}
                 onSelect={onSelect}
                 locateTrigger={keyPrefix === 'main' ? locateTrigger : 0}
@@ -375,17 +400,29 @@ export function Sidebar({
             autoComplete="off"
             spellCheck={false}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onFocus={ensureFullTextIndex}
+            onChange={(e) => {
+              ensureFullTextIndex();
+              setQuery(e.target.value);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Escape') {
                 setQuery('');
                 searchInputRef.current?.blur();
+              } else if (
+                e.key === 'Enter' &&
+                query.trim() &&
+                totalResults === 0 &&
+                onOpenGlobalSearch
+              ) {
+                e.preventDefault();
+                onOpenGlobalSearch(query.trim());
               }
             }}
-            placeholder="Search docs…"
-            aria-label="Search files"
+            placeholder="Filter vault…"
+            aria-label="Filter files in current vault"
             className={cn(
-              'w-full pl-8 pr-10 py-1.5 text-xs rounded-md',
+              'w-full pl-8 pr-14 py-2 lg:py-1.5 text-base lg:text-xs rounded-md',
               'bg-gray-100/90 dark:bg-white/5',
               'border border-gray-200 dark:border-white/10',
               'text-gray-800 dark:text-gray-200',
@@ -394,23 +431,25 @@ export function Sidebar({
               'transition-colors duration-200'
             )}
           />
-          {isSearching ? (
+          {query.length > 0 ? (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
             >
-              <HiXMark aria-hidden="true" className="w-3.5 h-3.5" />
+              <HiXMark aria-hidden="true" className="w-4 h-4" />
             </button>
-          ) : (
-            <kbd
-              aria-hidden="true"
-              className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-gray-400 dark:text-gray-500 bg-gray-200/70 dark:bg-white/10 rounded border border-gray-300/60 dark:border-white/10 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
+          ) : onOpenGlobalSearch ? (
+            <button
+              type="button"
+              onClick={() => onOpenGlobalSearch()}
+              title="Global search across all vaults (⌘K)"
+              className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-gray-500 dark:text-gray-400 bg-gray-200/80 dark:bg-white/10 hover:text-accent hover:border-accent/50 rounded border border-gray-300/60 dark:border-white/10 absolute right-2 top-1/2 -translate-y-1/2 transition-colors"
             >
-              ⌘K
-            </kbd>
-          )}
+              All ⌘K
+            </button>
+          ) : null}
         </div>
 
         {/* Explorer Header + Quick Actions */}
@@ -431,7 +470,7 @@ export function Sidebar({
               onClick={() => setShowHighlightedOnly((prev) => !prev)}
               aria-pressed={showHighlightedOnly}
               className={cn(
-                'px-1.5 py-1 rounded text-[11px] font-mono inline-flex items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'px-2 py-1.5 lg:px-1.5 lg:py-1 rounded text-[11px] font-mono inline-flex items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 showHighlightedOnly
                   ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40'
                   : highlightedCount > 0
@@ -456,7 +495,7 @@ export function Sidebar({
               type="button"
               onClick={expandAll}
               aria-label="Expand all folders"
-              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+              className="p-2 lg:p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               title="Expand all folders"
             >
               <HiBars3BottomLeft aria-hidden="true" className="w-3.5 h-3.5" />
@@ -465,7 +504,7 @@ export function Sidebar({
               type="button"
               onClick={collapseAll}
               aria-label="Collapse all folders"
-              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+              className="p-2 lg:p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               title="Collapse all folders"
             >
               <HiMinus aria-hidden="true" className="w-3.5 h-3.5" />
@@ -485,7 +524,7 @@ export function Sidebar({
                 setLocateTrigger((prev) => prev + 1);
               }}
               aria-label="Locate active file"
-              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+              className="p-2 lg:p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               title="Locate active file"
             >
               <HiMapPin aria-hidden="true" className="w-3.5 h-3.5" />
@@ -495,19 +534,34 @@ export function Sidebar({
       </div>
 
       {/* Scrollable File Tree */}
-      <div className="flex-1 overflow-y-auto p-2 scrollbar-thin">
+      <div
+        ref={treeScrollRef}
+        className="flex-1 overflow-y-auto p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] scrollbar-thin"
+      >
         {isSearching && totalResults === 0 && (
-          <div className="py-8 px-4 text-center">
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-              No matching documents for &ldquo;{query.trim()}&rdquo;.
+          <div className="py-8 px-4 text-center space-y-2.5">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              No matching documents in this vault for &ldquo;
+              {deferredQuery.trim()}&rdquo;.
             </p>
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
-            >
-              Clear search
-            </button>
+            <div className="flex flex-col items-center gap-2">
+              {onOpenGlobalSearch && (
+                <button
+                  type="button"
+                  onClick={() => onOpenGlobalSearch(query.trim())}
+                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+                >
+                  Search across all vaults
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
+              >
+                Clear filter
+              </button>
+            </div>
           </div>
         )}
 
@@ -520,7 +574,7 @@ export function Sidebar({
                 No highlighted folders yet
               </p>
               <p className="text-[11px] text-gray-500 dark:text-gray-400 mb-3">
-                Hover any folder and click the ★ icon to highlight and pin it to
+                Tap or click the ★ icon on any folder to highlight and pin it to
                 the top.
               </p>
               <button
@@ -564,6 +618,7 @@ export function Sidebar({
                     <SidebarItem
                       key={file.slug}
                       file={file}
+                      vaultName={currentVault}
                       isSelected={file.slug === selectedSlug}
                       onSelect={onSelect}
                       locateTrigger={locateTrigger}

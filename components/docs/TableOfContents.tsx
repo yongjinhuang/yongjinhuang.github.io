@@ -1,11 +1,15 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { RefObject } from 'react';
 import { cn } from '@/lib/utils';
-import { stripMarkdownFormatting, buildHeadingIdMap } from '@/lib/docs';
+import {
+  stripMarkdownFormatting,
+  buildHeadingIdMap,
+  findHeadingBySlug,
+} from '@/lib/docs';
 
-interface TocItem {
+export interface TocItem {
   readonly level: number;
   readonly text: string;
   readonly slug: string;
@@ -14,31 +18,14 @@ interface TocItem {
 interface TableOfContentsProps {
   readonly content: string;
   readonly scrollContainerRef?: RefObject<HTMLElement | null>;
-  readonly onItemSelect?: () => void;
+  readonly scrollElement?: HTMLElement | null;
+  readonly activeSlugOverride?: string;
+  readonly onItemSelect?: (slug: string) => void;
   readonly hideHeader?: boolean;
 }
 
-function findHeadingElement(
-  root: HTMLElement | null | undefined,
-  slug: string
-): HTMLElement | null {
-  if (!slug) return null;
-  if (root) {
-    try {
-      const escaped =
-        typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
-          ? CSS.escape(slug)
-          : slug.replace(/([!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
-      const scoped = root.querySelector<HTMLElement>(`#${escaped}`);
-      if (scoped) return scoped;
-    } catch {
-      // Fallback to getElementById below
-    }
-  }
-  return document.getElementById(slug);
-}
-
 export function parseTocItems(markdown: string): readonly TocItem[] {
+  if (!markdown) return [];
   const lines = markdown.split('\n');
   const headingIdMap = buildHeadingIdMap(markdown);
   const items: TocItem[] = [];
@@ -66,18 +53,36 @@ export function parseTocItems(markdown: string): readonly TocItem[] {
   return items;
 }
 
-export function TableOfContents({
-  content,
-  scrollContainerRef,
-  onItemSelect,
-  hideHeader = false,
-}: TableOfContentsProps) {
-  const items = useMemo(() => {
-    const allItems = parseTocItems(content);
-    if (allItems.length === 0) return allItems;
-    const topLevel = Math.min(...allItems.map((i) => i.level));
-    return allItems.filter((i) => i.level <= topLevel + 1);
-  }, [content]);
+export function getFilteredTocItems(markdown: string): readonly TocItem[] {
+  const allItems = parseTocItems(markdown);
+  if (allItems.length === 0) return allItems;
+  const topLevel = Math.min(...allItems.map((i) => i.level));
+  return allItems.filter((i) => i.level <= topLevel + 1);
+}
+
+function computeCurrentHeadingSlug(
+  elements: readonly HTMLElement[],
+  rootEl: HTMLElement | null
+): string {
+  if (elements.length === 0) return '';
+  const rootTop = rootEl ? rootEl.getBoundingClientRect().top : 0;
+  const threshold = rootTop + 48;
+  let current = elements[0].id;
+  for (const el of elements) {
+    if (el.getBoundingClientRect().top <= threshold) {
+      current = el.id;
+    } else {
+      break;
+    }
+  }
+  return current;
+}
+
+export function useActiveHeading(
+  items: readonly TocItem[],
+  scrollRoot: HTMLElement | null | undefined,
+  scrollContainerRef?: RefObject<HTMLElement | null>
+): string {
   const [activeSlug, setActiveSlug] = useState<string>('');
 
   useEffect(() => {
@@ -86,49 +91,77 @@ export function TableOfContents({
       return;
     }
 
-    const rootEl = scrollContainerRef?.current ?? null;
-    const slugs = items.map((item) => item.slug);
-    const elements = slugs
-      .map((slug) => findHeadingElement(rootEl, slug))
+    const rootEl =
+      scrollRoot !== undefined
+        ? scrollRoot
+        : (scrollContainerRef?.current ?? null);
+    const elements = items
+      .map((item) => findHeadingBySlug(rootEl, item.slug))
       .filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) return;
+    if (elements.length === 0) {
+      setActiveSlug(items[0]?.slug ?? '');
+      return;
+    }
 
-    setActiveSlug(elements[0].id);
+    setActiveSlug(computeCurrentHeadingSlug(elements, rootEl));
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    let rafId: number | null = null;
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        setActiveSlug(computeCurrentHeadingSlug(elements, rootEl));
+      });
+    };
 
-        if (visible.length > 0) {
-          setActiveSlug(visible[0].target.id);
+    const target: HTMLElement | Window = rootEl ?? window;
+    target.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      target.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [items, scrollRoot, scrollContainerRef]);
+
+  return activeSlug;
+}
+
+export function TableOfContents({
+  content,
+  scrollContainerRef,
+  scrollElement,
+  activeSlugOverride,
+  onItemSelect,
+  hideHeader = false,
+}: TableOfContentsProps) {
+  const items = useMemo(() => getFilteredTocItems(content), [content]);
+  const trackedSlug = useActiveHeading(
+    activeSlugOverride !== undefined ? [] : items,
+    scrollElement,
+    scrollContainerRef
+  );
+  const activeSlug = activeSlugOverride ?? trackedSlug;
+
+  const handleClick = useCallback(
+    (slug: string) => {
+      onItemSelect?.(slug);
+      requestAnimationFrame(() => {
+        const root =
+          scrollElement !== undefined
+            ? scrollElement
+            : (scrollContainerRef?.current ?? null);
+        const el = findHeadingBySlug(root, slug);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      },
-      {
-        root: rootEl,
-        rootMargin: '-16px 0px -65% 0px',
-        threshold: 0,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [items, scrollContainerRef]);
+      });
+    },
+    [onItemSelect, scrollContainerRef, scrollElement]
+  );
 
   if (items.length === 0) return null;
 
   const minLevel = Math.min(...items.map((i) => i.level));
-
-  const handleClick = (slug: string) => {
-    const el = findHeadingElement(scrollContainerRef?.current, slug);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveSlug(slug);
-    }
-    onItemSelect?.();
-  };
 
   return (
     <div className="h-full overflow-y-auto p-4 scrollbar-thin">
@@ -148,9 +181,9 @@ export function TableOfContents({
             onClick={() => handleClick(item.slug)}
             aria-current={activeSlug === item.slug ? 'location' : undefined}
             className={cn(
-              'block w-full text-left text-xs leading-relaxed py-1 transition-colors duration-150 border-l-2 -ml-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-r',
+              'block w-full text-left text-xs leading-relaxed py-2 lg:py-1 pr-2 transition-colors duration-150 border-l-2 -ml-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-r',
               activeSlug === item.slug
-                ? 'border-accent text-accent font-medium'
+                ? 'border-accent text-accent font-medium bg-accent/5 lg:bg-transparent'
                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-white/20'
             )}
             style={{

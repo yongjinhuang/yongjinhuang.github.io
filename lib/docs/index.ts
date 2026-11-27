@@ -1,4 +1,8 @@
-export { useFileSelection } from './useFileSelection';
+export {
+  useFileSelection,
+  type FileSelectionState,
+  type NavigateDocOptions,
+} from './useFileSelection';
 export { escapeHtml, printArticleHtml } from './print-doc';
 export {
   ESCAPED_DOLLAR_TOKEN,
@@ -8,4 +12,25 @@ export {
   buildHeadingIdMap,
   getTextContent,
   resolveImageSrc,
+  computeReadingStats,
+  extractHeadings,
+  extractSearchablePlainText,
+  decodeHashSlug,
+  findHeadingBySlug,
+  resolveRelativeDocLink,
+  type ResolvedDocLink,
 } from './markdown-utils';
+export {
+  seedDocContent,
+  getCachedDocContent,
+  fetchDocContent,
+  prefetchDocContent,
+  getCachedSearchIndex,
+  loadSearchIndex,
+} from './content-loader';
+export {
+  KOKORO_VOICES,
+  extractSpeechSegments,
+  type KokoroVoiceId,
+  type SpeechSegment,
+} from './speech-utils';

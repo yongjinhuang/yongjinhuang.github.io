@@ -1,62 +1,266 @@
 'use client';
 
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { usePathname } from 'next/navigation';
-import { HiChevronDown, HiListBullet } from 'react-icons/hi2';
+import { HiChevronDown, HiListBullet, HiArrowUp } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
-import type { InterviewFile, InterviewCategory, VaultInfo } from '@/types';
-import { useFileSelection, printArticleHtml } from '@/lib/docs';
+import type {
+  InterviewFileMeta,
+  InterviewMetaCategory,
+  VaultInfo,
+  RecentDocEntry,
+} from '@/types';
+import {
+  useFileSelection,
+  printArticleHtml,
+  seedDocContent,
+  getCachedDocContent,
+  fetchDocContent,
+  prefetchDocContent,
+  findHeadingBySlug,
+} from '@/lib/docs';
 import { useTheme } from '@/components/theme';
 import { DocsHeader } from './DocsHeader';
 import { Sidebar } from './Sidebar';
 import { MarkdownContent } from './MarkdownContent';
-import { TableOfContents, parseTocItems } from './TableOfContents';
+import {
+  TableOfContents,
+  getFilteredTocItems,
+  useActiveHeading,
+} from './TableOfContents';
 import { TabBar } from './TabBar';
 import { SplitPaneViewer } from './SplitPaneViewer';
-import type { CodeThemeId } from './CodeThemePicker';
+import { GlobalSearchModal } from './GlobalSearchModal';
+import { DocsAudioPlayer } from './DocsAudioPlayer';
+import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
 
 const MAX_TABS = 10;
+const MAX_RECENT_DOCS = 8;
 const DEFAULT_VAULT = 'interviews';
-const EMPTY_FILES: readonly InterviewFile[] = [];
-const EMPTY_CATEGORIES: readonly InterviewCategory[] = [];
+const EMPTY_FILES: readonly InterviewFileMeta[] = [];
+const EMPTY_CATEGORIES: readonly InterviewMetaCategory[] = [];
 
-interface VaultData {
-  readonly categories: readonly InterviewCategory[];
-  readonly files: readonly InterviewFile[];
+const STORAGE_KEYS = {
+  workspaces: 'docs-workspaces-v1',
+  prefs: 'docs-ui-prefs-v1',
+  recent: 'docs-recent-docs-v1',
+  highlightedFolders: 'docs-highlighted-folders-v1',
+} as const;
+
+interface StoredPrefs {
+  readonly leftPanelOpen?: boolean;
+  readonly rightPanelOpen?: boolean;
+  readonly codeTheme?: CodeThemeId;
+  readonly userPickedCodeTheme?: boolean;
+  readonly codeWrap?: boolean;
+}
+
+interface StoredWorkspaces {
+  readonly tabsByVault?: Record<string, string[]>;
+  readonly lastActiveByVault?: Record<string, string>;
+}
+
+export interface VaultMetaData {
+  readonly categories: readonly InterviewMetaCategory[];
+  readonly files: readonly InterviewFileMeta[];
 }
 
 export interface DocsViewerProps {
   readonly vaults: readonly VaultInfo[];
-  readonly vaultData: Record<string, VaultData>;
+  readonly vaultMeta: Readonly<Record<string, VaultMetaData>>;
+  readonly initialDoc?: {
+    readonly vault: string;
+    readonly slug: string;
+    readonly content: string;
+  } | null;
 }
 
-export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
-  usePathname();
+function isValidCodeTheme(val: unknown): val is CodeThemeId {
+  return (
+    typeof val === 'string' && CODE_THEMES.some((theme) => theme.id === val)
+  );
+}
 
+export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const firstVault =
     vaults.find((v) => v.name === DEFAULT_VAULT)?.name ??
     vaults[0]?.name ??
     DEFAULT_VAULT;
-  const defaultSlug = vaultData[firstVault]?.files[0]?.slug ?? '';
+  const defaultSlug = vaultMeta[firstVault]?.files[0]?.slug ?? '';
+
+  if (initialDoc) {
+    seedDocContent(initialDoc.vault, initialDoc.slug, initialDoc.content);
+  }
 
   const sel = useFileSelection({ defaultSlug, defaultVault: firstVault });
-  const { activeTab, splitSlug, vault, setActiveTab, setSplitSlug, setVault } =
-    sel;
+  const {
+    activeTab,
+    splitSlug,
+    vault,
+    hash,
+    isHydrated,
+    hasExplicitUrlParams,
+    setActiveTab,
+    setSplitSlug,
+    setVault,
+    setHash,
+    navigateTo,
+  } = sel;
 
-  const files = vaultData[vault]?.files ?? EMPTY_FILES;
-  const categories = vaultData[vault]?.categories ?? EMPTY_CATEGORIES;
+  const knownVaultNames = useMemo(() => vaults.map((v) => v.name), [vaults]);
+  const activeVaultInfo =
+    vaults.find((v) => v.name === vault) ?? vaults[0] ?? null;
+  const activeVaultLabel = activeVaultInfo?.label ?? vault;
 
-  const [openTabs, setOpenTabs] = useState<string[]>([defaultSlug]);
+  const files = vaultMeta[vault]?.files ?? EMPTY_FILES;
+  const categories = vaultMeta[vault]?.categories ?? EMPTY_CATEGORIES;
+
+  // Per-vault tabs & last-active slug
+  const [tabsByVault, setTabsByVault] = useState<Record<string, string[]>>(
+    () => (defaultSlug ? { [firstVault]: [defaultSlug] } : {})
+  );
+  const [lastActiveByVault, setLastActiveByVault] = useState<
+    Record<string, string>
+  >(() => (defaultSlug ? { [firstVault]: defaultSlug } : {}));
+  const workspaceHydratedRef = useRef(false);
+
+  // Loaded markdown contents cache mirrored into React state
+  const [loadedContents, setLoadedContents] = useState<Record<string, string>>(
+    () =>
+      initialDoc
+        ? { [`${initialDoc.vault}:${initialDoc.slug}`]: initialDoc.content }
+        : {}
+  );
+  const [loadingDocs, setLoadingDocs] = useState<Record<string, boolean>>({});
+  const [errorDocs, setErrorDocs] = useState<Record<string, string>>({});
+  const [retryCounter, setRetryCounter] = useState(0);
+
+  // Layout & UI state
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [leftPanelOpen, setLeftPanelOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const [canShowSplit, setCanShowSplit] = useState(true);
+  const [activeSplitPane, setActiveSplitPane] = useState<'left' | 'right'>(
+    'left'
+  );
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
+  const [searchInitialQuery, setSearchInitialQuery] = useState('');
+  const [audioOpen, setAudioOpen] = useState(false);
+  const [highlightedFolders, setHighlightedFolders] = useState<
+    Record<string, boolean>
+  >({});
+  const [recentDocs, setRecentDocs] = useState<RecentDocEntry[]>([]);
+
+  // Scroll & progress tracking
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const [singleScrollEl, setSingleScrollEl] = useState<HTMLDivElement | null>(
+    null
+  );
+  const [splitScrollEl, setSplitScrollEl] = useState<HTMLElement | null>(null);
   const scrollPositionsRef = useRef<Record<string, number>>({});
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const drawerTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const setSingleContainerRef = useCallback((el: HTMLDivElement | null) => {
+    contentRef.current = el;
+    setSingleScrollEl(el);
+  }, []);
 
   const { resolvedTheme } = useTheme();
   const [codeTheme, setCodeTheme] = useState<CodeThemeId>('github-dark');
   const [userPickedCodeTheme, setUserPickedCodeTheme] = useState(false);
+  const [codeWrap, setCodeWrap] = useState(false);
+
+  // Hydrate UI preferences, highlighted folders, recent docs, and responsive media queries
+  useEffect(() => {
+    const splitMq = window.matchMedia('(min-width: 768px)');
+    const updateSplitMq = () => setCanShowSplit(splitMq.matches);
+    updateSplitMq();
+    splitMq.addEventListener('change', updateSplitMq);
+
+    let hasStoredLeft = false;
+    let hasStoredRight = false;
+
+    try {
+      const rawPrefs = window.localStorage.getItem(STORAGE_KEYS.prefs);
+      if (rawPrefs) {
+        const parsed = JSON.parse(rawPrefs) as StoredPrefs;
+        if (typeof parsed.leftPanelOpen === 'boolean') {
+          setLeftPanelOpen(parsed.leftPanelOpen);
+          hasStoredLeft = true;
+        }
+        if (typeof parsed.rightPanelOpen === 'boolean') {
+          setRightPanelOpen(parsed.rightPanelOpen);
+          hasStoredRight = true;
+        }
+        if (parsed.userPickedCodeTheme && isValidCodeTheme(parsed.codeTheme)) {
+          setUserPickedCodeTheme(true);
+          setCodeTheme(parsed.codeTheme);
+        }
+        if (typeof parsed.codeWrap === 'boolean') {
+          setCodeWrap(parsed.codeWrap);
+        }
+      }
+
+      const rawFolders = window.localStorage.getItem(
+        STORAGE_KEYS.highlightedFolders
+      );
+      if (rawFolders) {
+        const parsedFolders = JSON.parse(rawFolders) as unknown;
+        if (
+          parsedFolders &&
+          typeof parsedFolders === 'object' &&
+          !Array.isArray(parsedFolders)
+        ) {
+          setHighlightedFolders(parsedFolders as Record<string, boolean>);
+        }
+      }
+
+      const rawRecent = window.localStorage.getItem(STORAGE_KEYS.recent);
+      if (rawRecent) {
+        const parsedRecent = JSON.parse(rawRecent) as unknown;
+        if (Array.isArray(parsedRecent)) {
+          setRecentDocs(parsedRecent.slice(0, MAX_RECENT_DOCS));
+        }
+      }
+    } catch {
+      // Ignore localStorage read errors
+    }
+
+    if (!hasStoredRight && window.innerWidth < 1440) {
+      setRightPanelOpen(false);
+    }
+    if (!hasStoredLeft && window.innerWidth < 1024) {
+      setLeftPanelOpen(false);
+    }
+
+    return () => splitMq.removeEventListener('change', updateSplitMq);
+  }, []);
+
+  // Persist UI preferences
+  useEffect(() => {
+    if (!isHydrated) return;
+    try {
+      const payload: StoredPrefs = {
+        leftPanelOpen,
+        rightPanelOpen,
+        codeTheme,
+        userPickedCodeTheme,
+        codeWrap,
+      };
+      window.localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(payload));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [
+    isHydrated,
+    leftPanelOpen,
+    rightPanelOpen,
+    codeTheme,
+    userPickedCodeTheme,
+    codeWrap,
+  ]);
 
   useEffect(() => {
     if (!userPickedCodeTheme && resolvedTheme) {
@@ -64,13 +268,164 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
     }
   }, [resolvedTheme, userPickedCodeTheme]);
 
+  // Hydrate per-vault workspaces cleanly AFTER URL parameters have been read (fixes phantom tab bug)
   useEffect(() => {
-    const firstSlug = files[0]?.slug ?? '';
-    if (firstSlug && !files.some((f) => f.slug === activeTab)) {
-      setActiveTab(firstSlug);
-      setOpenTabs([firstSlug]);
+    if (!isHydrated || workspaceHydratedRef.current) return;
+    workspaceHydratedRef.current = true;
+
+    const savedTabs: Record<string, string[]> = {};
+    let savedActive: Record<string, string> = {};
+
+    try {
+      const rawWs = window.localStorage.getItem(STORAGE_KEYS.workspaces);
+      if (rawWs) {
+        const parsed = JSON.parse(rawWs) as StoredWorkspaces;
+        if (parsed.tabsByVault && typeof parsed.tabsByVault === 'object') {
+          for (const [vName, slugs] of Object.entries(parsed.tabsByVault)) {
+            if (!Array.isArray(slugs)) continue;
+            const validFiles = new Set(
+              (vaultMeta[vName]?.files ?? []).map((f) => f.slug)
+            );
+            const filtered = slugs.filter((s) => validFiles.has(s));
+            if (filtered.length > 0) {
+              savedTabs[vName] = filtered.slice(0, MAX_TABS);
+            }
+          }
+        }
+        if (
+          parsed.lastActiveByVault &&
+          typeof parsed.lastActiveByVault === 'object'
+        ) {
+          savedActive = { ...parsed.lastActiveByVault };
+        }
+      }
+    } catch {
+      // Ignore storage read errors
     }
-  }, [files, activeTab, setActiveTab]);
+
+    const currentValidSlugs = new Set(
+      (vaultMeta[vault]?.files ?? []).map((f) => f.slug)
+    );
+    const resolvedActive = currentValidSlugs.has(activeTab)
+      ? activeTab
+      : (vaultMeta[vault]?.files[0]?.slug ?? '');
+
+    const initialVaultTabs = hasExplicitUrlParams
+      ? [
+          resolvedActive,
+          ...(splitSlug &&
+          splitSlug !== resolvedActive &&
+          currentValidSlugs.has(splitSlug)
+            ? [splitSlug]
+            : []),
+        ].filter(Boolean)
+      : Array.from(
+          new Set([
+            ...(savedTabs[vault] ?? []),
+            ...(resolvedActive ? [resolvedActive] : []),
+          ])
+        ).slice(0, MAX_TABS);
+
+    setTabsByVault({
+      ...savedTabs,
+      [vault]: initialVaultTabs,
+    });
+    setLastActiveByVault({
+      ...savedActive,
+      ...(resolvedActive ? { [vault]: resolvedActive } : {}),
+    });
+
+    if (resolvedActive && resolvedActive !== activeTab) {
+      setActiveTab(resolvedActive, { replace: true });
+    }
+  }, [
+    isHydrated,
+    hasExplicitUrlParams,
+    vault,
+    activeTab,
+    splitSlug,
+    vaultMeta,
+    setActiveTab,
+  ]);
+
+  // Persist workspaces when tabs or active doc change
+  useEffect(() => {
+    if (!workspaceHydratedRef.current) return;
+    try {
+      const payload: StoredWorkspaces = {
+        tabsByVault,
+        lastActiveByVault,
+      };
+      window.localStorage.setItem(
+        STORAGE_KEYS.workspaces,
+        JSON.stringify(payload)
+      );
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [tabsByVault, lastActiveByVault]);
+
+  // Keep activeTab and mobile splitSlug synced into current vault's openTabs
+  useEffect(() => {
+    if (!isHydrated) return;
+    const validSlugs = new Set(files.map((f) => f.slug));
+    if (files.length > 0 && !validSlugs.has(activeTab)) {
+      const fallback = files[0].slug;
+      setActiveTab(fallback, { replace: true });
+      return;
+    }
+
+    if (!activeTab || !validSlugs.has(activeTab)) return;
+
+    setLastActiveByVault((prev) =>
+      prev[vault] === activeTab ? prev : { ...prev, [vault]: activeTab }
+    );
+
+    setTabsByVault((prev) => {
+      const current = (prev[vault] ?? []).filter((s) => validSlugs.has(s));
+      const toEnsure = [
+        activeTab,
+        ...(!canShowSplit && splitSlug && validSlugs.has(splitSlug)
+          ? [splitSlug]
+          : []),
+      ];
+
+      let next = [...current];
+      let changed = next.length !== (prev[vault]?.length ?? 0);
+      for (const slug of toEnsure) {
+        if (!next.includes(slug)) {
+          next.push(slug);
+          changed = true;
+        }
+      }
+
+      if (next.length > MAX_TABS) {
+        const evictIdx = next.findIndex(
+          (s) => s !== activeTab && s !== splitSlug
+        );
+        if (evictIdx >= 0) {
+          next = [...next.slice(0, evictIdx), ...next.slice(evictIdx + 1)];
+          changed = true;
+        }
+      }
+
+      return changed ? { ...prev, [vault]: next } : prev;
+    });
+  }, [
+    isHydrated,
+    vault,
+    files,
+    activeTab,
+    splitSlug,
+    canShowSplit,
+    setActiveTab,
+  ]);
+
+  const openTabs = useMemo(() => {
+    const raw = tabsByVault[vault];
+    if (raw && raw.length > 0) return raw;
+    return activeTab ? [activeTab] : [];
+  }, [tabsByVault, vault, activeTab]);
 
   const selectedIdx = files.findIndex((f) => f.slug === activeTab);
   const selectedFile = selectedIdx >= 0 ? files[selectedIdx] : null;
@@ -83,93 +438,423 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
     selectedIdx >= 0 && selectedIdx < files.length - 1
       ? files[selectedIdx + 1]
       : null;
-  const hasTocItems = useMemo(
-    () =>
-      selectedFile ? parseTocItems(selectedFile.content).length > 0 : false,
-    [selectedFile]
-  );
+
   const splitFile = splitSlug
     ? (files.find((f) => f.slug === splitSlug) ?? null)
     : null;
+  const splitCategoryLabel = splitFile
+    ? (categories.find((c) => c.name === splitFile.category)?.label ??
+      splitFile.category)
+    : '';
 
+  const isSplitActive = Boolean(canShowSplit && splitFile && selectedFile);
+
+  // On-demand fetch for selectedFile and splitFile
   useEffect(() => {
-    if (activeTab && selectedFile && !openTabs.includes(activeTab)) {
-      setOpenTabs((prev) => [...prev, activeTab]);
-    }
-  }, [activeTab, selectedFile, openTabs]);
+    const targets = [
+      selectedFile,
+      ...(isSplitActive && splitFile ? [splitFile] : []),
+    ].filter((f): f is InterviewFileMeta => f !== null);
 
+    let cancelled = false;
+
+    for (const target of targets) {
+      const key = `${vault}:${target.slug}`;
+      if (loadedContents[key] !== undefined) continue;
+
+      const memCached = getCachedDocContent(vault, target.slug);
+      if (memCached !== undefined) {
+        setLoadedContents((prev) => ({ ...prev, [key]: memCached }));
+        continue;
+      }
+
+      setLoadingDocs((prev) => ({ ...prev, [key]: true }));
+      setErrorDocs((prev) => {
+        if (!(key in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[key];
+        return copy;
+      });
+
+      fetchDocContent(vault, target)
+        .then((text) => {
+          if (cancelled) return;
+          setLoadedContents((prev) => ({ ...prev, [key]: text }));
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          setErrorDocs((prev) => ({
+            ...prev,
+            [key]:
+              err instanceof Error ? err.message : 'Unable to load document',
+          }));
+        })
+        .finally(() => {
+          if (cancelled) return;
+          setLoadingDocs((prev) => ({ ...prev, [key]: false }));
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    vault,
+    selectedFile,
+    splitFile,
+    isSplitActive,
+    loadedContents,
+    retryCounter,
+  ]);
+
+  const mainDocKey = selectedFile ? `${vault}:${selectedFile.slug}` : '';
+  const mainContent = mainDocKey ? loadedContents[mainDocKey] : undefined;
+  const mainLoading = mainDocKey ? Boolean(loadingDocs[mainDocKey]) : false;
+  const mainError = mainDocKey ? (errorDocs[mainDocKey] ?? null) : null;
+
+  const splitDocKey = splitFile ? `${vault}:${splitFile.slug}` : '';
+  const splitContent = splitDocKey ? loadedContents[splitDocKey] : undefined;
+  const splitLoading = splitDocKey ? Boolean(loadingDocs[splitDocKey]) : false;
+  const splitError = splitDocKey ? (errorDocs[splitDocKey] ?? null) : null;
+
+  // Prefetch adjacent documents once current article loads
+  useEffect(() => {
+    if (!mainContent) return;
+    const timer = setTimeout(() => {
+      prefetchDocContent(vault, prevFile);
+      prefetchDocContent(vault, nextFile);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [vault, mainContent, prevFile, nextFile]);
+
+  // Update browser document.title & recent documents history
+  useEffect(() => {
+    if (!selectedFile) return;
+    document.title = `${selectedFile.title} — ${activeVaultLabel} | Docs`;
+
+    if (!isHydrated) return;
+    setRecentDocs((prev) => {
+      const entry: RecentDocEntry = {
+        vault,
+        vaultLabel: activeVaultLabel,
+        categoryLabel: activeCategoryLabel,
+        slug: selectedFile.slug,
+        title: selectedFile.title,
+      };
+      const filtered = prev.filter(
+        (r) => !(r.vault === entry.vault && r.slug === entry.slug)
+      );
+      const next = [entry, ...filtered].slice(0, MAX_RECENT_DOCS);
+      try {
+        window.localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  }, [isHydrated, vault, activeVaultLabel, activeCategoryLabel, selectedFile]);
+
+  // Active scroll container & active TOC content (supports both single and split pane!)
+  const activeScrollElement: HTMLElement | null = isSplitActive
+    ? splitScrollEl
+    : singleScrollEl;
+  const activeTocContent =
+    isSplitActive && activeSplitPane === 'right'
+      ? (splitContent ?? '')
+      : (mainContent ?? '');
+  const tocItems = useMemo(
+    () => getFilteredTocItems(activeTocContent),
+    [activeTocContent]
+  );
+  const hasTocItems = tocItems.length > 0;
+  const activeHeadingSlug = useActiveHeading(tocItems, activeScrollElement);
+  const activeHeadingIdx = useMemo(
+    () => tocItems.findIndex((item) => item.slug === activeHeadingSlug),
+    [tocItems, activeHeadingSlug]
+  );
+  const activeHeadingItem =
+    activeHeadingIdx >= 0 ? tocItems[activeHeadingIdx] : tocItems[0];
+
+  // Track reading progress % via DOM ref (0 React re-renders on scroll!) and Back-to-Top visibility
+  useEffect(() => {
+    const el = activeScrollElement;
+    if (!el) {
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = '0%';
+      }
+      setShowBackToTop(false);
+      return;
+    }
+
+    const computeProgress = () => {
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      const pct =
+        maxScroll > 8
+          ? Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100))
+          : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      const nextBackToTop = el.scrollTop > 560;
+      setShowBackToTop((prev) =>
+        prev === nextBackToTop ? prev : nextBackToTop
+      );
+    };
+
+    computeProgress();
+    let rafId: number | null = null;
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        computeProgress();
+      });
+    };
+
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [activeScrollElement, activeTocContent]);
+
+  // Scroll restoration or #hash deep-link scrolling when document or hash changes
   useEffect(() => {
     setMobileTocOpen(false);
-    contentRef.current?.scrollTo({
-      top: scrollPositionsRef.current[activeTab] ?? 0,
+    if (!singleScrollEl) return;
+
+    if (hash) {
+      if (!mainContent) return;
+      const raf = window.requestAnimationFrame(() => {
+        const target = findHeadingBySlug(singleScrollEl, hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    singleScrollEl.scrollTo({
+      top: scrollPositionsRef.current[`${vault}:${activeTab}`] ?? 0,
       behavior: 'instant',
     });
-  }, [activeTab]);
+  }, [vault, activeTab, hash, mainContent, singleScrollEl]);
 
+  // Global keyboard shortcuts: Cmd/Ctrl+K, '/', and Escape for mobile overlays
   useEffect(() => {
-    if (window.innerWidth < 1440) setRightPanelOpen(false);
-    if (window.innerWidth < 1024) setLeftPanelOpen(false);
-  }, []);
-
-  const handleFileSelect = useCallback(
-    (slug: string) => {
-      if (contentRef.current && activeTab) {
-        scrollPositionsRef.current[activeTab] = contentRef.current.scrollTop;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (mobileTocOpen) {
+          setMobileTocOpen(false);
+          return;
+        }
+        if (mobileSidebarOpen) {
+          setMobileSidebarOpen(false);
+          return;
+        }
       }
-      setActiveTab(slug);
-      setOpenTabs((prev) => {
-        if (prev.includes(slug)) return prev;
-        const next = [...prev, slug];
-        if (next.length <= MAX_TABS) return next;
-        const idx = next.findIndex((s) => s !== slug);
-        return idx >= 0
-          ? [...next.slice(0, idx), ...next.slice(idx + 1)]
-          : next;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchInitialQuery('');
+        setSearchModalOpen((prev) => !prev);
+        return;
+      }
+
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        Boolean(target?.isContentEditable);
+
+      if (
+        e.key === '/' &&
+        !isEditable &&
+        !searchModalOpen &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey
+      ) {
+        e.preventDefault();
+        setSearchInitialQuery('');
+        setSearchModalOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileTocOpen, mobileSidebarOpen, searchModalOpen]);
+
+  const saveCurrentScrollPosition = useCallback(() => {
+    if (contentRef.current && activeTab) {
+      scrollPositionsRef.current[`${vault}:${activeTab}`] =
+        contentRef.current.scrollTop;
+    }
+  }, [vault, activeTab]);
+
+  const handleNavigateDoc = useCallback(
+    (
+      slug: string,
+      options?: { vault?: string; hash?: string; split?: boolean }
+    ) => {
+      const targetVault = options?.vault ?? vault;
+      saveCurrentScrollPosition();
+
+      if (options?.split && canShowSplit && targetVault === vault) {
+        setSplitSlug(slug);
+        setActiveSplitPane('right');
+        setMobileSidebarOpen(false);
+        return;
+      }
+
+      navigateTo(slug, {
+        vault: targetVault,
+        hash: options?.hash,
       });
       setMobileSidebarOpen(false);
     },
-    [activeTab, setActiveTab]
+    [vault, canShowSplit, saveCurrentScrollPosition, setSplitSlug, navigateTo]
   );
 
   const handleCloseTab = useCallback(
     (slug: string) => {
-      setOpenTabs((prev) => {
-        const next = prev.filter((s) => s !== slug);
+      setTabsByVault((prev) => {
+        const current = prev[vault] ?? [];
+        const next = current.filter((s) => s !== slug);
         if (next.length === 0) return prev;
         if (slug === activeTab) {
-          setActiveTab(next[Math.min(prev.indexOf(slug), next.length - 1)]);
+          const nextIdx = Math.min(current.indexOf(slug), next.length - 1);
+          setActiveTab(next[nextIdx]);
         }
-        return next;
+        return { ...prev, [vault]: next };
       });
       if (slug === splitSlug) setSplitSlug(null);
     },
-    [activeTab, splitSlug, setActiveTab, setSplitSlug]
+    [vault, activeTab, splitSlug, setActiveTab, setSplitSlug]
   );
+
+  const handleCloseOtherTabs = useCallback(
+    (keepSlug: string) => {
+      const kept = [
+        keepSlug,
+        ...(isSplitActive && splitSlug && splitSlug !== keepSlug
+          ? [splitSlug]
+          : []),
+      ];
+      setTabsByVault((prev) => ({ ...prev, [vault]: kept }));
+    },
+    [vault, isSplitActive, splitSlug]
+  );
+
+  const handleVaultChange = useCallback(
+    (nextVault: string) => {
+      if (nextVault === vault) {
+        setMobileSidebarOpen(false);
+        return;
+      }
+      saveCurrentScrollPosition();
+      const targetFiles = vaultMeta[nextVault]?.files ?? [];
+      const savedSlug = lastActiveByVault[nextVault];
+      const targetSlug =
+        savedSlug && targetFiles.some((f) => f.slug === savedSlug)
+          ? savedSlug
+          : (targetFiles[0]?.slug ?? '');
+      setVault(nextVault, targetSlug);
+      setMobileSidebarOpen(false);
+    },
+    [vault, vaultMeta, lastActiveByVault, saveCurrentScrollPosition, setVault]
+  );
+
+  const handleToggleHighlightFolder = useCallback(
+    (categoryName: string) => {
+      const key = `${vault}:${categoryName}`;
+      setHighlightedFolders((prev) => {
+        const currentlyOn = Boolean(prev[key] || prev[categoryName]);
+        const next = { ...prev, [key]: !currentlyOn };
+        if (categoryName in next) {
+          delete next[categoryName];
+        }
+        try {
+          window.localStorage.setItem(
+            STORAGE_KEYS.highlightedFolders,
+            JSON.stringify(next)
+          );
+        } catch {
+          // Ignore storage write errors
+        }
+        return next;
+      });
+    },
+    [vault]
+  );
+
+  const handleRetryLoad = useCallback(() => {
+    setRetryCounter((c) => c + 1);
+  }, []);
+
+  const handleNavigateHash = useCallback(
+    (nextHash: string) => {
+      setHash(nextHash);
+    },
+    [setHash]
+  );
+
+  const handleSplitPaneFileSelect = useCallback(
+    (slug: string, opts?: { vault?: string; hash?: string }) => {
+      if (opts?.vault && opts.vault !== vault) {
+        handleNavigateDoc(slug, opts);
+        return;
+      }
+      setSplitSlug(slug);
+    },
+    [vault, handleNavigateDoc, setSplitSlug]
+  );
+
+  const handleOpenGlobalSearch = useCallback((initialQuery = '') => {
+    setMobileSidebarOpen(false);
+    setSearchInitialQuery(initialQuery);
+    setSearchModalOpen(true);
+  }, []);
+
+  const handleExportPdf = useCallback(() => {
+    const activeArticle = activeScrollElement?.querySelector('article');
+    const targetFile =
+      isSplitActive && activeSplitPane === 'right' ? splitFile : selectedFile;
+    if (activeArticle && targetFile) {
+      printArticleHtml(targetFile.title, activeArticle.innerHTML);
+    }
+  }, [
+    activeScrollElement,
+    isSplitActive,
+    activeSplitPane,
+    splitFile,
+    selectedFile,
+  ]);
 
   const vaultDocCounts = useMemo(
     () =>
       Object.fromEntries(
-        vaults.map((v) => [v.name, vaultData[v.name]?.files.length ?? 0])
+        vaults.map((v) => [v.name, vaultMeta[v.name]?.files.length ?? 0])
       ),
-    [vaults, vaultData]
+    [vaults, vaultMeta]
   );
 
   const sidebarProps = {
     categories,
     selectedSlug: activeTab,
-    onSelect: handleFileSelect,
+    onSelect: (slug: string) => handleNavigateDoc(slug),
     vaults,
     currentVault: vault,
     vaultDocCounts,
-    onVaultChange: (vaultName: string) => {
-      const firstSlug = vaultData[vaultName]?.files[0]?.slug ?? '';
-      setVault(vaultName, firstSlug);
-      setOpenTabs(firstSlug ? [firstSlug] : []);
-    },
+    onVaultChange: handleVaultChange,
+    highlightedMap: highlightedFolders,
+    onToggleHighlightFolder: handleToggleHighlightFolder,
+    onOpenGlobalSearch: handleOpenGlobalSearch,
   };
 
   return (
-    <div className="h-dvh w-screen flex flex-col overflow-hidden bg-gray-50 dark:bg-[#0a0a0f] text-gray-900 dark:text-gray-100">
+    <div className="h-dvh w-full flex flex-col overflow-hidden bg-gray-50 dark:bg-[#0a0a0f] text-gray-900 dark:text-gray-100">
       <a
         href="#docs-main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3.5 focus:py-1.5 focus:rounded-lg focus:bg-accent focus:text-[var(--accent-foreground,#000)] focus:font-bold focus:text-xs focus:shadow-lg focus:outline-none"
@@ -183,6 +868,8 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
         onToggleLeftPanel={() => setLeftPanelOpen((p) => !p)}
         rightPanelOpen={rightPanelOpen}
         onToggleRightPanel={() => setRightPanelOpen((p) => !p)}
+        activeVaultName={vault}
+        activeVaultLabel={activeVaultLabel}
         activeCategoryLabel={activeCategoryLabel}
         activeFileTitle={selectedFile?.title}
         codeTheme={codeTheme}
@@ -190,27 +877,47 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
           setUserPickedCodeTheme(true);
           setCodeTheme(theme);
         }}
-        onExportPdf={() => {
-          const article = contentRef.current?.querySelector('article');
-          if (article && selectedFile) {
-            printArticleHtml(selectedFile.title, article.innerHTML);
-          }
-        }}
+        codeWrap={codeWrap}
+        onToggleCodeWrap={() => setCodeWrap((prev) => !prev)}
+        audioOpen={audioOpen}
+        onToggleAudio={() => setAudioOpen((prev) => !prev)}
+        onOpenSearch={() => handleOpenGlobalSearch('')}
+        onExportPdf={handleExportPdf}
       />
 
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
         {mobileSidebarOpen && (
           <div
             aria-hidden="true"
-            className="fixed inset-0 top-12 z-30 bg-black/50 lg:hidden"
+            className="fixed inset-0 top-12 z-30 bg-black/50 backdrop-blur-[1px] lg:hidden"
             onClick={() => setMobileSidebarOpen(false)}
           />
         )}
         <aside
           aria-label="Documentation navigation"
+          inert={!mobileSidebarOpen || undefined}
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            if (t) {
+              drawerTouchStartRef.current = { x: t.clientX, y: t.clientY };
+            }
+          }}
+          onTouchEnd={(e) => {
+            const start = drawerTouchStartRef.current;
+            drawerTouchStartRef.current = null;
+            const end = e.changedTouches[0];
+            if (!start || !end) return;
+            const dx = end.clientX - start.x;
+            const dy = end.clientY - start.y;
+            if (dx < -55 && Math.abs(dy) < 45) {
+              setMobileSidebarOpen(false);
+            }
+          }}
           className={cn(
-            'fixed top-12 left-0 bottom-0 z-40 w-72 lg:hidden border-r border-gray-200 dark:border-white/10 transition-transform duration-200 overscroll-contain',
-            mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+            'fixed top-12 left-0 bottom-0 z-40 w-[min(19rem,86vw)] lg:hidden border-r border-gray-200 dark:border-white/10 transition-[transform,visibility] duration-200 overscroll-contain pl-[env(safe-area-inset-left)] bg-white dark:bg-[#0d0d12]',
+            mobileSidebarOpen
+              ? 'translate-x-0 visible'
+              : '-translate-x-full invisible pointer-events-none'
           )}
         >
           <Sidebar {...sidebarProps} />
@@ -225,49 +932,86 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
           </aside>
         )}
 
-        <div className="flex-1 min-w-0 flex flex-col h-full bg-white dark:bg-[#121218]">
+        <div className="flex-1 min-w-0 flex flex-col h-full bg-white dark:bg-[#121218] relative">
           <TabBar
             tabs={openTabs}
             activeTab={activeTab}
-            splitSlug={splitSlug}
+            splitSlug={isSplitActive ? splitSlug : null}
             files={files}
-            onSelectTab={handleFileSelect}
+            categories={categories}
+            vaultName={vault}
+            onSelectTab={(slug) => handleNavigateDoc(slug)}
             onCloseTab={handleCloseTab}
-            onSplitTab={(slug) =>
-              setSplitSlug(splitSlug === slug ? null : slug)
-            }
+            onCloseOtherTabs={handleCloseOtherTabs}
+            onSplitTab={(slug) => {
+              const nextSplit = splitSlug === slug ? null : slug;
+              setSplitSlug(nextSplit);
+              if (nextSplit) setActiveSplitPane('right');
+            }}
           />
 
+          {/* Mobile Section Bar + Non-Layout-Shifting Overlay TOC */}
           {selectedFile && hasTocItems && (
-            <div className="lg:hidden border-b border-gray-200/80 dark:border-white/10 bg-gray-50 dark:bg-[#0d0d12] px-3 py-1.5 shrink-0">
+            <div className="lg:hidden relative border-b border-gray-200/80 dark:border-white/10 bg-gray-50/95 dark:bg-[#0d0d12]/95 shrink-0 z-20">
               <button
                 type="button"
                 onClick={() => setMobileTocOpen((p) => !p)}
                 aria-expanded={mobileTocOpen}
-                className="w-full flex items-center justify-between text-xs font-mono font-semibold text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="w-full px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono text-gray-700 dark:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
               >
-                <span className="flex items-center gap-1.5">
-                  <HiListBullet aria-hidden="true" className="w-3.5 h-3.5" />
-                  On this page
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <HiListBullet
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 text-accent shrink-0"
+                  />
+                  <span className="truncate font-sans font-semibold text-gray-800 dark:text-gray-100">
+                    {activeHeadingItem?.text || 'On this page'}
+                  </span>
                 </span>
-                <HiChevronDown
-                  aria-hidden="true"
-                  className={cn(
-                    'w-3.5 h-3.5 transition-transform duration-200',
-                    mobileTocOpen && 'rotate-180'
+                <span className="flex items-center gap-1.5 shrink-0 text-[11px] text-gray-400 dark:text-gray-500">
+                  {activeHeadingIdx >= 0 && (
+                    <span className="tabular-nums">
+                      {activeHeadingIdx + 1}/{tocItems.length}
+                    </span>
                   )}
-                />
+                  <HiChevronDown
+                    aria-hidden="true"
+                    className={cn(
+                      'w-3.5 h-3.5 text-accent transition-transform duration-200',
+                      mobileTocOpen && 'rotate-180'
+                    )}
+                  />
+                </span>
               </button>
+
               {mobileTocOpen && (
-                <div className="mt-1.5 max-h-56 overflow-y-auto overscroll-contain border-t border-gray-200/70 dark:border-white/10 pt-1">
+                <div className="absolute inset-x-0 top-full z-30 max-h-[60dvh] overflow-y-auto overscroll-contain border-b-2 border-gray-200 dark:border-white/15 bg-white dark:bg-[#111118] shadow-xl">
                   <TableOfContents
-                    content={selectedFile.content}
-                    scrollContainerRef={contentRef}
-                    onItemSelect={() => setMobileTocOpen(false)}
+                    content={activeTocContent}
+                    scrollElement={activeScrollElement}
+                    activeSlugOverride={activeHeadingSlug}
+                    onItemSelect={(slug) => {
+                      setMobileTocOpen(false);
+                      setHash(slug);
+                    }}
                     hideHeader
                   />
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Reading Progress Indicator */}
+          {selectedFile && (
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full bg-transparent shrink-0 overflow-hidden"
+            >
+              <div
+                ref={progressBarRef}
+                className="h-full bg-accent transition-[width] duration-75 ease-out"
+                style={{ width: '0%' }}
+              />
             </div>
           )}
 
@@ -276,25 +1020,56 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
             tabIndex={-1}
             className="flex-1 min-h-0 relative focus:outline-none"
           >
+            {mobileTocOpen && (
+              <div
+                aria-hidden="true"
+                onClick={() => setMobileTocOpen(false)}
+                className="absolute inset-0 z-10 bg-black/25 lg:hidden"
+              />
+            )}
+
             {files.length === 0 ? (
               <div className="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
                 No files found in this vault.
               </div>
-            ) : splitFile && selectedFile ? (
+            ) : isSplitActive && splitFile && selectedFile ? (
               <SplitPaneViewer
                 mainFile={selectedFile}
+                mainContent={mainContent}
+                mainLoading={mainLoading}
+                mainError={mainError}
+                onRetryMain={handleRetryLoad}
+                mainCategoryLabel={activeCategoryLabel}
                 splitFile={splitFile}
-                onFileSelect={handleFileSelect}
+                splitContent={splitContent}
+                splitLoading={splitLoading}
+                splitError={splitError}
+                onRetrySplit={handleRetryLoad}
+                splitCategoryLabel={splitCategoryLabel}
+                activePane={activeSplitPane}
+                onActivePaneChange={setActiveSplitPane}
+                onActiveScrollElChange={setSplitScrollEl}
+                onMainFileSelect={handleNavigateDoc}
+                onSplitFileSelect={handleSplitPaneFileSelect}
+                onNavigateHash={handleNavigateHash}
+                onSwapPanes={() => {
+                  const prevMain = selectedFile.slug;
+                  const prevSplit = splitFile.slug;
+                  navigateTo(prevSplit, { splitSlug: prevMain });
+                }}
                 onCloseSplit={() => setSplitSlug(null)}
                 codeTheme={codeTheme}
+                codeWrap={codeWrap}
                 vaultName={vault}
+                vaultLabel={activeVaultLabel}
+                knownVaults={knownVaultNames}
               />
             ) : selectedFile ? (
               <div
-                ref={contentRef}
+                ref={setSingleContainerRef}
                 onScroll={() => {
                   if (contentRef.current && activeTab) {
-                    scrollPositionsRef.current[activeTab] =
+                    scrollPositionsRef.current[`${vault}:${activeTab}`] =
                       contentRef.current.scrollTop;
                   }
                 }}
@@ -302,9 +1077,18 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
               >
                 <MarkdownContent
                   file={selectedFile}
-                  onFileSelect={handleFileSelect}
+                  content={mainContent}
+                  isLoading={mainLoading}
+                  loadError={mainError}
+                  onRetryLoad={handleRetryLoad}
+                  onFileSelect={handleNavigateDoc}
+                  onNavigateHash={handleNavigateHash}
                   codeTheme={codeTheme}
+                  codeWrap={codeWrap}
                   vaultName={vault}
+                  vaultLabel={activeVaultLabel}
+                  categoryLabel={activeCategoryLabel}
+                  knownVaults={knownVaultNames}
                   prevFile={prevFile}
                   nextFile={nextFile}
                 />
@@ -320,13 +1104,61 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
                 </p>
                 <button
                   type="button"
-                  onClick={() => handleFileSelect(files[0].slug)}
+                  onClick={() => handleNavigateDoc(files[0].slug)}
                   className="brutal-btn px-3.5 py-1.5 text-xs font-bold"
                 >
                   Open first document
                 </button>
               </div>
             )}
+
+            {/* Floating Back to Top Button on Long Guides */}
+            {showBackToTop && (
+              <button
+                type="button"
+                onClick={() =>
+                  activeScrollElement?.scrollTo({
+                    top: 0,
+                    behavior: 'smooth',
+                  })
+                }
+                aria-label="Scroll back to top"
+                title="Back to top"
+                className={cn(
+                  'fixed lg:absolute right-4 z-20 w-9 h-9 rounded-full bg-white/95 dark:bg-surface-dark/95 backdrop-blur-xs border-2 border-gray-200 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent shadow-lg flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[bottom,color,border-color]',
+                  audioOpen
+                    ? 'bottom-[max(7.25rem,calc(env(safe-area-inset-bottom)+6.75rem))]'
+                    : 'bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))]'
+                )}
+              >
+                <HiArrowUp aria-hidden="true" className="w-4 h-4" />
+              </button>
+            )}
+
+            {/* Kokoro Web Worker / Hybrid Audio Reader */}
+            <DocsAudioPlayer
+              isOpen={audioOpen && Boolean(selectedFile)}
+              onClose={() => setAudioOpen(false)}
+              docKey={
+                isSplitActive && activeSplitPane === 'right' && splitFile
+                  ? `${vault}:${splitFile.slug}`
+                  : mainDocKey
+              }
+              docTitle={
+                (isSplitActive && activeSplitPane === 'right'
+                  ? splitFile?.title
+                  : selectedFile?.title) ?? 'Document'
+              }
+              vaultLabel={activeVaultLabel}
+              markdown={activeTocContent}
+              onJumpToSection={(slug) => {
+                const el = findHeadingBySlug(activeScrollElement, slug);
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                setHash(slug);
+              }}
+            />
           </main>
         </div>
 
@@ -336,12 +1168,26 @@ export function DocsViewer({ vaults, vaultData }: DocsViewerProps) {
             className="hidden lg:block w-56 2xl:w-64 shrink-0 h-full border-l border-gray-200/80 dark:border-white/10 bg-gray-50/60 dark:bg-[#0d0d12]"
           >
             <TableOfContents
-              content={selectedFile.content}
-              scrollContainerRef={contentRef}
+              content={activeTocContent}
+              scrollElement={activeScrollElement}
+              activeSlugOverride={activeHeadingSlug}
+              onItemSelect={(slug) => setHash(slug)}
             />
           </aside>
         )}
       </div>
+
+      <GlobalSearchModal
+        isOpen={searchModalOpen}
+        initialQuery={searchInitialQuery}
+        onClose={() => setSearchModalOpen(false)}
+        vaults={vaults}
+        vaultMeta={vaultMeta}
+        currentVault={vault}
+        recentDocs={recentDocs}
+        onSelectDoc={handleNavigateDoc}
+        onSelectVault={handleVaultChange}
+      />
     </div>
   );
 }

@@ -1,19 +1,30 @@
 'use client';
 
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   HiBars3,
   HiXMark,
   HiChevronLeft,
   HiChevronRight,
+  HiChevronDown,
   HiArrowDownTray,
   HiListBullet,
   HiArrowLeft,
-  HiBookOpen,
+  HiMagnifyingGlass,
+  HiEllipsisHorizontal,
+  HiBars3BottomLeft,
+  HiCheck,
+  HiSpeakerWave,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
-import { CodeThemePicker, type CodeThemeId } from './CodeThemePicker';
+import {
+  CODE_THEMES,
+  CodeThemePicker,
+  type CodeThemeId,
+} from './CodeThemePicker';
+import { VaultIconGlyph } from './VaultPicker';
 
 interface DocsHeaderProps {
   readonly mobileSidebarOpen: boolean;
@@ -22,10 +33,17 @@ interface DocsHeaderProps {
   readonly onToggleLeftPanel: () => void;
   readonly rightPanelOpen: boolean;
   readonly onToggleRightPanel: () => void;
+  readonly activeVaultName: string;
+  readonly activeVaultLabel: string;
   readonly activeCategoryLabel: string;
   readonly activeFileTitle?: string;
   readonly codeTheme: CodeThemeId;
   readonly onCodeThemeChange: (theme: CodeThemeId) => void;
+  readonly codeWrap: boolean;
+  readonly onToggleCodeWrap: () => void;
+  readonly audioOpen: boolean;
+  readonly onToggleAudio: () => void;
+  readonly onOpenSearch: () => void;
   readonly onExportPdf: () => void;
 }
 
@@ -36,21 +54,68 @@ export function DocsHeader({
   onToggleLeftPanel,
   rightPanelOpen,
   onToggleRightPanel,
+  activeVaultName,
+  activeVaultLabel,
   activeCategoryLabel,
   activeFileTitle,
   codeTheme,
   onCodeThemeChange,
+  codeWrap,
+  onToggleCodeWrap,
+  audioOpen,
+  onToggleAudio,
+  onOpenSearch,
   onExportPdf,
 }: DocsHeaderProps) {
+  const [portfolioHref, setPortfolioHref] = useState('/en');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('portfolio-locale');
+      if (saved === 'zh' || saved === 'en') {
+        setPortfolioHref(`/${saved}`);
+        return;
+      }
+      if (navigator.language?.toLowerCase().startsWith('zh')) {
+        setPortfolioHref('/zh');
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleOutside = (e: PointerEvent) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="h-12 shrink-0 border-b border-gray-200/80 dark:border-white/10 bg-white dark:bg-[#0d0d12] px-3 sm:px-4 flex items-center justify-between gap-3 z-30">
-      {/* Left: Mobile Drawer Toggle + Portfolio Back Link + App Brand + Breadcrumb */}
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+    <header className="h-12 shrink-0 border-b border-gray-200/80 dark:border-white/10 bg-white dark:bg-[#0d0d12] pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] sm:px-4 flex items-center justify-between gap-1.5 sm:gap-3 z-50">
+      {/* Left: Mobile Drawer Toggle + Portfolio Back Link + Context / Breadcrumb */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
         <button
           type="button"
           onClick={onToggleMobileSidebar}
           aria-expanded={mobileSidebarOpen}
-          className="lg:hidden p-1.5 rounded-md border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          className="lg:hidden w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           aria-label={mobileSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
         >
           {mobileSidebarOpen ? (
@@ -64,7 +129,7 @@ export function DocsHeader({
           type="button"
           onClick={onToggleLeftPanel}
           aria-expanded={leftPanelOpen}
-          className="hidden lg:inline-flex p-1.5 rounded-md border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          className="hidden lg:inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           title={leftPanelOpen ? 'Hide sidebar' : 'Show sidebar'}
           aria-label={leftPanelOpen ? 'Hide sidebar' : 'Show sidebar'}
         >
@@ -76,70 +141,291 @@ export function DocsHeader({
         </button>
 
         <Link
-          href="/en"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
+          href={portfolioHref}
+          className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-8 sm:px-2.5 rounded-lg text-xs font-semibold bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
           title="Back to Portfolio"
+          aria-label="Back to Portfolio"
         >
           <HiArrowLeft aria-hidden="true" className="w-3.5 h-3.5" />
-          <span>Portfolio</span>
+          <span className="hidden sm:inline">Portfolio</span>
         </Link>
 
-        <div className="h-4 w-px bg-gray-200 dark:bg-white/10 hidden sm:block" />
-
-        <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white shrink-0">
-          <HiBookOpen aria-hidden="true" className="w-4 h-4 text-accent" />
-          <span>Docs</span>
-        </div>
-
-        {activeFileTitle && (
-          <nav
-            aria-label="Breadcrumb"
-            className="hidden md:flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 min-w-0 font-mono"
-          >
-            <span aria-hidden="true">/</span>
-            <span className="truncate max-w-[160px] text-gray-500 dark:text-gray-400">
-              {activeCategoryLabel}
-            </span>
-            <span aria-hidden="true">/</span>
-            <span
-              aria-current="page"
-              className="truncate max-w-[240px] text-gray-800 dark:text-gray-200 font-sans font-medium"
-            >
-              {activeFileTitle}
-            </span>
-          </nav>
-        )}
-      </div>
-
-      {/* Right: App Controls (Code Theme, PDF, Color Scheme, Theme, TOC Toggle) */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <CodeThemePicker value={codeTheme} onChange={onCodeThemeChange} />
-
+        {/* Mobile Vault & Document Identity Trigger (< md) */}
         <button
           type="button"
-          onClick={onExportPdf}
-          aria-label="Export current document to PDF"
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-accent hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
-          title="Export current document to PDF"
+          onClick={onToggleMobileSidebar}
+          className="md:hidden flex items-center gap-1.5 min-w-0 px-2 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors text-left"
+          title={`${activeVaultLabel}${activeFileTitle ? ` — ${activeFileTitle}` : ''}`}
         >
-          <HiArrowDownTray aria-hidden="true" className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">PDF</span>
+          <VaultIconGlyph
+            vaultName={activeVaultName}
+            className="w-3.5 h-3.5 text-accent shrink-0"
+          />
+          <span className="truncate text-xs font-semibold text-gray-800 dark:text-gray-100">
+            {activeFileTitle || activeVaultLabel}
+          </span>
+          <HiChevronDown
+            aria-hidden="true"
+            className="w-3 h-3 text-gray-400 shrink-0"
+          />
         </button>
+
+        <div className="h-4 w-px bg-gray-200 dark:bg-white/10 hidden md:block shrink-0" />
+
+        {/* Desktop Breadcrumb (>= md) */}
+        <nav
+          aria-label="Breadcrumb"
+          className="hidden md:flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 min-w-0 font-mono"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              if (!leftPanelOpen) onToggleLeftPanel();
+            }}
+            className="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-200 font-sans font-bold hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded shrink-0 transition-colors"
+            title="Switch or browse vault in sidebar"
+          >
+            <VaultIconGlyph
+              vaultName={activeVaultName}
+              className="w-4 h-4 text-accent"
+            />
+            <span className="truncate max-w-[160px] xl:max-w-[210px]">
+              {activeVaultLabel}
+            </span>
+          </button>
+          {activeCategoryLabel && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span className="truncate max-w-[140px] xl:max-w-[180px] text-gray-500 dark:text-gray-400">
+                {activeCategoryLabel}
+              </span>
+            </>
+          )}
+          {activeFileTitle && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span
+                aria-current="page"
+                className="truncate max-w-[180px] xl:max-w-[260px] text-gray-800 dark:text-gray-200 font-sans font-medium"
+              >
+                {activeFileTitle}
+              </span>
+            </>
+          )}
+        </nav>
+      </div>
+
+      {/* Right: Global Search + Controls */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Global Search Button */}
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          aria-label="Search across all vaults (Cmd+K)"
+          title="Search all vaults (⌘K)"
+          className="w-9 h-9 sm:w-auto sm:h-8 sm:px-2.5 rounded-lg inline-flex items-center justify-center gap-2 text-xs font-medium bg-gray-100/90 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+        >
+          <HiMagnifyingGlass aria-hidden="true" className="w-4 h-4 shrink-0" />
+          <span className="hidden lg:inline text-gray-400 dark:text-gray-400">
+            Search…
+          </span>
+          <kbd
+            aria-hidden="true"
+            className="hidden sm:inline-flex px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-400"
+          >
+            ⌘K
+          </kbd>
+        </button>
+
+        {/* Desktop Reading Tools (>= sm) */}
+        <div className="hidden sm:flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            aria-pressed={audioOpen}
+            aria-label={
+              audioOpen
+                ? 'Close audio reader'
+                : 'Listen to document (Kokoro AI)'
+            }
+            title="Listen to document (Kokoro Neural Worker)"
+            className={cn(
+              'inline-flex items-center gap-1 px-2.5 py-1.5 min-h-9 rounded-lg text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+              audioOpen
+                ? 'bg-accent/15 text-accent font-semibold'
+                : 'text-gray-500 dark:text-gray-400 hover:text-accent hover:bg-accent/10'
+            )}
+          >
+            <HiSpeakerWave aria-hidden="true" className="w-4 h-4" />
+            <span className="hidden lg:inline">Listen</span>
+          </button>
+
+          <CodeThemePicker value={codeTheme} onChange={onCodeThemeChange} />
+
+          <button
+            type="button"
+            onClick={onToggleCodeWrap}
+            aria-pressed={codeWrap}
+            aria-label={
+              codeWrap
+                ? 'Disable default code line wrap'
+                : 'Enable default code line wrap'
+            }
+            title={
+              codeWrap ? 'Code line wrap: ON' : 'Wrap long lines in code blocks'
+            }
+            className={cn(
+              'inline-flex items-center gap-1 px-2 py-1.5 min-h-9 rounded-lg text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+              codeWrap
+                ? 'bg-accent/15 text-accent'
+                : 'text-gray-500 dark:text-gray-400 hover:text-accent hover:bg-accent/10'
+            )}
+          >
+            <HiBars3BottomLeft aria-hidden="true" className="w-4 h-4" />
+            <span className="hidden xl:inline">Wrap</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExportPdf}
+            aria-label="Export current document to PDF"
+            className="flex items-center gap-1 px-2.5 py-1.5 min-h-9 rounded-lg text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-accent hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            title="Export current document to PDF"
+          >
+            <HiArrowDownTray aria-hidden="true" className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">PDF</span>
+          </button>
+        </div>
 
         <div className="h-4 w-px bg-gray-200 dark:bg-white/10 mx-0.5 hidden sm:block" />
 
         <ColorSchemePicker />
         <ThemeToggle />
 
+        {/* Mobile Secondary Reading Menu (< sm) */}
+        <div ref={mobileMenuRef} className="relative sm:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-haspopup="menu"
+            aria-label="More reading options"
+            className="w-9 h-9 rounded-lg inline-flex items-center justify-center bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          >
+            <HiEllipsisHorizontal aria-hidden="true" className="w-5 h-5" />
+          </button>
+
+          {mobileMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Reading options"
+              className="absolute right-0 top-11 w-56 max-w-[calc(100vw-1.5rem)] rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-xl p-2 z-50 space-y-1"
+            >
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={audioOpen}
+                onClick={() => {
+                  onToggleAudio();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <HiSpeakerWave
+                    aria-hidden="true"
+                    className="w-4 h-4 text-accent"
+                  />
+                  Listen (Kokoro AI)
+                </span>
+                {audioOpen && (
+                  <HiCheck aria-hidden="true" className="w-4 h-4 text-accent" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={codeWrap}
+                onClick={() => {
+                  onToggleCodeWrap();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <HiBars3BottomLeft
+                    aria-hidden="true"
+                    className="w-4 h-4 text-accent"
+                  />
+                  Wrap Code Lines
+                </span>
+                {codeWrap && (
+                  <HiCheck aria-hidden="true" className="w-4 h-4 text-accent" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onExportPdf();
+                }}
+                className="w-full px-3 py-2.5 rounded-lg flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              >
+                <HiArrowDownTray
+                  aria-hidden="true"
+                  className="w-4 h-4 text-accent"
+                />
+                Export Document to PDF
+              </button>
+
+              <div className="h-px bg-gray-200 dark:bg-white/10 my-1" />
+              <div className="px-3 pt-1 pb-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400">
+                Code Syntax Theme
+              </div>
+              <div className="max-h-48 overflow-y-auto scrollbar-thin">
+                {CODE_THEMES.map((theme) => (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={theme.id === codeTheme}
+                    onClick={() => {
+                      onCodeThemeChange(theme.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={cn(
+                      'w-full px-3 py-2 rounded-lg flex items-center justify-between text-xs transition-colors',
+                      theme.id === codeTheme
+                        ? 'bg-accent/15 text-accent font-semibold'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5'
+                    )}
+                  >
+                    <span>{theme.label}</span>
+                    {theme.id === codeTheme && (
+                      <HiCheck
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-accent"
+                      />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
         <button
           type="button"
           onClick={onToggleRightPanel}
           aria-expanded={rightPanelOpen}
           className={cn(
-            'hidden lg:inline-flex p-1.5 rounded-md border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+            'hidden lg:inline-flex w-9 h-9 items-center justify-center rounded-lg border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
             rightPanelOpen
               ? 'border-accent/40 bg-accent/10 text-accent'
-              : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent'
+              : 'border-gray-200 dark:border-white/15 text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent'
           )}
           title={
             rightPanelOpen ? 'Hide table of contents' : 'Show table of contents'
