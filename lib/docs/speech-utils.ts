@@ -17,17 +17,57 @@ export type KokoroVoiceId = (typeof KOKORO_VOICES)[number]['id'];
 export interface SpeechSegment {
   readonly index: number;
   readonly text: string;
+  readonly kokoroText: string;
   readonly sectionTitle: string;
   readonly sectionSlug: string;
+  readonly startLine: number;
   readonly isCjk: boolean;
 }
 
 const MAX_CHUNK_CHARS = 230;
 
-function hasSignificantCjk(text: string): boolean {
-  const cjk = text.match(/[一-鿿㐀-䶿]/g);
-  if (!cjk || cjk.length === 0) return false;
-  return cjk.length >= 3 || cjk.length / Math.max(1, text.length) > 0.1;
+/**
+ * Only classify a segment as Chinese (`System ZH`) when CJK ideographs genuinely
+ * outweigh Latin prose. English sentences containing parenthetical Chinese glosses
+ * (e.g. "Green Tea (绿茶)" or "Post-Fermentation (渥堆后发酵)") stay on Kokoro-82M EN.
+ */
+function isPredominantlyCjk(text: string): boolean {
+  const cjkMatches = text.match(/[㐀-䶿一-鿿]/g);
+  const cjkCount = cjkMatches ? cjkMatches.length : 0;
+  if (cjkCount === 0) return false;
+
+  const latinMatches = text.match(/[A-Za-z]/g);
+  const latinChars = latinMatches ? latinMatches.length : 0;
+  if (latinChars === 0) return true;
+
+  return cjkCount * 2.0 > latinChars;
+}
+
+/**
+ * Cleans an English-dominant chunk for Kokoro-82M English phoneme synthesis
+ * by stripping inline parenthetical CJK glosses while preserving any English
+ * words inside mixed parentheses.
+ */
+function buildKokoroEnglishText(text: string): string {
+  const cleaned = text
+    // Remove parentheses/brackets that contain only CJK + punctuation/digits
+    .replace(
+      /[（(][\s㐀-䶿一-鿿　-〿＀-￯0-9/|+&=,:;.~–—-]*[㐀-䶿一-鿿][\s㐀-䶿一-鿿　-〿＀-￯0-9/|+&=,:;.~–—-]*[)）]/g,
+      ' '
+    )
+    // Strip remaining inline CJK characters and CJK-specific punctuation
+    .replace(/[㐀-䶿一-鿿　-〿＀-￯]+/g, ' ')
+    // Clean orphaned leading/trailing connectors left inside mixed parentheses, e.g. "( + = Umami)" -> "(Umami)"
+    .replace(/\(\s*[,:;+/=–—-]+\s*/g, '(')
+    .replace(/\s*[,:;+/=–—-]+\s*\)/g, ')')
+    .replace(/\(\s*\)/g, ' ')
+    .replace(/->|→/g, ' to ')
+    .replace(/°C\b/g, ' degrees Celsius')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return cleaned.length >= 2 ? cleaned : text;
 }
 
 function cleanLineForSpeech(raw: string): string {
@@ -112,6 +152,7 @@ export function extractSpeechSegments(
     text: string;
     sectionTitle: string;
     sectionSlug: string;
+    startLine: number;
   }> = [];
 
   let inCodeBlock = false;
@@ -119,21 +160,25 @@ export function extractSpeechSegments(
   let currentSectionTitle = '';
   let currentSectionSlug = '';
   let paragraphBuf: string[] = [];
+  let paragraphStartLine = 1;
 
   const flushParagraph = () => {
     if (paragraphBuf.length === 0) return;
     const joined = paragraphBuf.join(' ').replace(/\s+/g, ' ').trim();
+    const blockStartLine = paragraphStartLine;
     paragraphBuf = [];
     if (joined.length >= 2) {
       rawBlocks.push({
         text: joined,
         sectionTitle: currentSectionTitle,
         sectionSlug: currentSectionSlug,
+        startLine: blockStartLine,
       });
     }
   };
 
   for (let i = 0; i < lines.length; i++) {
+    const lineNum = i + 1;
     const rawLine = lines[i];
     const trimmed = rawLine.trim();
 
@@ -174,19 +219,20 @@ export function extractSpeechSegments(
             text: rowSpeech,
             sectionTitle: currentSectionTitle,
             sectionSlug: currentSectionSlug,
+            startLine: lineNum,
           });
         }
       }
       continue;
     }
 
-    const headingMatch = /^(#{1,4})\s+(.+)$/.exec(rawLine);
+    const headingMatch = /^(#{1,6})\s+(.+)$/.exec(rawLine);
     if (headingMatch) {
       flushParagraph();
       const headingInfo: SearchHeadingItem = {
         level: headingMatch[1].length,
         text: cleanLineForSpeech(headingMatch[2]),
-        slug: headingIdMap.get(i + 1) ?? '',
+        slug: headingIdMap.get(lineNum) ?? '',
       };
       if (headingInfo.text) {
         currentSectionTitle = headingInfo.text;
@@ -195,6 +241,7 @@ export function extractSpeechSegments(
           text: `${headingInfo.text}.`,
           sectionTitle: currentSectionTitle,
           sectionSlug: currentSectionSlug,
+          startLine: lineNum,
         });
       }
       continue;
@@ -209,6 +256,7 @@ export function extractSpeechSegments(
           text: cleanedItem,
           sectionTitle: currentSectionTitle,
           sectionSlug: currentSectionSlug,
+          startLine: lineNum,
         });
       }
       continue;
@@ -216,6 +264,9 @@ export function extractSpeechSegments(
 
     const cleaned = cleanLineForSpeech(trimmed);
     if (cleaned) {
+      if (paragraphBuf.length === 0) {
+        paragraphStartLine = lineNum;
+      }
       paragraphBuf.push(cleaned);
     }
   }
@@ -226,15 +277,79 @@ export function extractSpeechSegments(
   for (const block of rawBlocks) {
     const chunks = splitIntoChunks(block.text);
     for (const chunk of chunks) {
+      const cjkDominant = isPredominantlyCjk(chunk);
       segments.push({
         index: segments.length,
         text: chunk,
+        kokoroText: cjkDominant ? chunk : buildKokoroEnglishText(chunk),
         sectionTitle: block.sectionTitle,
         sectionSlug: block.sectionSlug,
-        isCjk: hasSignificantCjk(chunk),
+        startLine: block.startLine,
+        isCjk: cjkDominant,
       });
     }
   }
 
   return segments;
+}
+
+export function findBestSpeechSegmentIndex(
+  segments: readonly SpeechSegment[],
+  query: { readonly startLine?: number | null; readonly text?: string }
+): number {
+  if (segments.length === 0) return 0;
+
+  const cleanedRaw = cleanLineForSpeech(query.text ?? '')
+    .toLowerCase()
+    .trim();
+  const firstSentence = cleanedRaw
+    .split(/[.!?。！？；;\n]/)[0]
+    ?.trim()
+    .slice(0, 72);
+  const probes = [cleanedRaw.slice(0, 72), firstSentence].filter(
+    (p): p is string => Boolean(p && p.length >= 3)
+  );
+
+  for (const probe of probes) {
+    if (typeof query.startLine === 'number' && query.startLine > 0) {
+      const targetLine = query.startLine;
+      const nearby = segments.find(
+        (s) =>
+          Math.abs(s.startLine - targetLine) <= 15 &&
+          s.text.toLowerCase().includes(probe)
+      );
+      if (nearby) return nearby.index;
+    }
+
+    const anyTextMatch = segments.find((s) =>
+      s.text.toLowerCase().includes(probe)
+    );
+    if (anyTextMatch) return anyTextMatch.index;
+  }
+
+  const firstWords = cleanedRaw.split(/\s+/).slice(0, 4).join(' ');
+  if (firstWords.length >= 4) {
+    if (typeof query.startLine === 'number' && query.startLine > 0) {
+      const targetLine = query.startLine;
+      const nearbyPrefix = segments.find(
+        (s) =>
+          Math.abs(s.startLine - targetLine) <= 15 &&
+          s.text.toLowerCase().includes(firstWords)
+      );
+      if (nearbyPrefix) return nearbyPrefix.index;
+    }
+    const prefixMatch = segments.find((s) =>
+      s.text.toLowerCase().includes(firstWords)
+    );
+    if (prefixMatch) return prefixMatch.index;
+  }
+
+  if (typeof query.startLine === 'number' && query.startLine > 0) {
+    const targetLine = query.startLine;
+    const atOrAfter = segments.find((s) => s.startLine >= targetLine);
+    if (atOrAfter) return atOrAfter.index;
+    return segments[segments.length - 1].index;
+  }
+
+  return 0;
 }

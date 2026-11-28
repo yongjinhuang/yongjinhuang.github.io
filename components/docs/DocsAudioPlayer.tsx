@@ -13,11 +13,13 @@ import {
   HiCheck,
   HiChevronDown,
   HiChevronUp,
+  HiEye,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import {
   KOKORO_VOICES,
   extractSpeechSegments,
+  findBestSpeechSegmentIndex,
   type KokoroVoiceId,
 } from '@/lib/docs';
 
@@ -30,6 +32,7 @@ interface StoredTtsPrefs {
   readonly engine?: TtsEngine;
   readonly voice?: KokoroVoiceId;
   readonly speed?: number;
+  readonly followAlong?: boolean;
 }
 
 interface PendingRequest {
@@ -110,6 +113,18 @@ function getOrCreateKokoroWorker(): Worker {
   return worker;
 }
 
+export interface AudioSeekRequest {
+  readonly id: number;
+  readonly startLine: number | null;
+  readonly text: string;
+}
+
+export interface AudioReadingSyncState {
+  readonly activeLine: number | null;
+  readonly isPlaying: boolean;
+  readonly followAlong: boolean;
+}
+
 export interface DocsAudioPlayerProps {
   readonly isOpen: boolean;
   readonly onClose: () => void;
@@ -117,6 +132,8 @@ export interface DocsAudioPlayerProps {
   readonly docTitle: string;
   readonly vaultLabel: string;
   readonly markdown: string;
+  readonly seekRequest?: AudioSeekRequest | null;
+  readonly onReadingSyncChange?: (state: AudioReadingSyncState) => void;
   readonly onJumpToSection?: (slug: string) => void;
 }
 
@@ -127,11 +144,14 @@ export function DocsAudioPlayer({
   docTitle,
   vaultLabel,
   markdown,
+  seekRequest,
+  onReadingSyncChange,
   onJumpToSection,
 }: DocsAudioPlayerProps) {
   const [engine, setEngine] = useState<TtsEngine>('kokoro');
   const [voice, setVoice] = useState<KokoroVoiceId>('af_heart');
   const [speed, setSpeed] = useState<number>(1);
+  const [followAlong, setFollowAlong] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -154,6 +174,7 @@ export function DocsAudioPlayer({
   const sessionIdRef = useRef(workerSessionCounter);
   const speedRef = useRef(speed);
   const playNextRef = useRef<((idx: number) => Promise<void>) | null>(null);
+  const handledSeekIdRef = useRef<number>(0);
 
   const segments = useMemo(
     () => (isOpen ? extractSpeechSegments(markdown) : []),
@@ -184,6 +205,9 @@ export function DocsAudioPlayer({
         ) {
           setSpeed(parsed.speed);
         }
+        if (typeof parsed.followAlong === 'boolean') {
+          setFollowAlong(parsed.followAlong);
+        }
       }
     } catch {
       // Ignore storage errors
@@ -191,19 +215,25 @@ export function DocsAudioPlayer({
   }, []);
 
   const persistPrefs = useCallback(
-    (next: { engine?: TtsEngine; voice?: KokoroVoiceId; speed?: number }) => {
+    (next: {
+      engine?: TtsEngine;
+      voice?: KokoroVoiceId;
+      speed?: number;
+      followAlong?: boolean;
+    }) => {
       try {
         const payload: StoredTtsPrefs = {
           engine: next.engine ?? engine,
           voice: next.voice ?? voice,
           speed: next.speed ?? speed,
+          followAlong: next.followAlong ?? followAlong,
         };
         window.localStorage.setItem(TTS_PREFS_KEY, JSON.stringify(payload));
       } catch {
         // Ignore storage errors
       }
     },
-    [engine, voice, speed]
+    [engine, voice, speed, followAlong]
   );
 
   const revokeAllCachedUrls = useCallback(() => {
@@ -306,13 +336,22 @@ export function DocsAudioPlayer({
     };
   }, [isOpen, engine]);
 
-  // Reset state when switching documents or closing
+  // Reset state when switching documents
   useEffect(() => {
     stopPlayback();
     revokeAllCachedUrls();
     setCurrentIndex(0);
     setErrorMsg(null);
-  }, [docKey, isOpen, stopPlayback, revokeAllCachedUrls]);
+  }, [docKey, stopPlayback, revokeAllCachedUrls]);
+
+  // Stop playback cleanly when closing the audio bar
+  useEffect(() => {
+    if (!isOpen) {
+      stopPlayback();
+      setCurrentIndex(0);
+      setErrorMsg(null);
+    }
+  }, [isOpen, stopPlayback]);
 
   // Clear cached audio blobs when voice changes
   useEffect(() => {
@@ -371,7 +410,7 @@ export function DocsAudioPlayer({
           type: 'synthesize',
           requestId,
           sessionId: sessionIdRef.current,
-          text: seg.text,
+          text: seg.kokoroText,
           voice,
           preferCompact: isMobile,
         });
@@ -446,7 +485,9 @@ export function DocsAudioPlayer({
           setIsPlaying(false);
           return;
         }
-        const utterance = new SpeechSynthesisUtterance(seg.text);
+        const utterance = new SpeechSynthesisUtterance(
+          seg.isCjk ? seg.text : seg.kokoroText
+        );
         utterance.lang = seg.isCjk ? 'zh-CN' : 'en-US';
         utterance.rate = speedRef.current;
         utterance.onend = () => {
@@ -501,6 +542,45 @@ export function DocsAudioPlayer({
   useEffect(() => {
     playNextRef.current = playFromIndex;
   }, [playFromIndex]);
+
+  // Handle "Listen from here" external seek requests from SelectionActionToolbar
+  useEffect(() => {
+    if (!isOpen || !seekRequest || segments.length === 0) return;
+    if (handledSeekIdRef.current === seekRequest.id) return;
+    handledSeekIdRef.current = seekRequest.id;
+    setMinimized(false);
+    const targetIdx = findBestSpeechSegmentIndex(segments, {
+      startLine: seekRequest.startLine,
+      text: seekRequest.text,
+    });
+    void playFromIndex(targetIdx);
+  }, [isOpen, seekRequest, segments, playFromIndex]);
+
+  // Broadcast active spoken line to DocsViewer for Immersion Reading highlighting & auto-scroll
+  useEffect(() => {
+    if (!onReadingSyncChange) return;
+    if (!isOpen || segments.length === 0) {
+      onReadingSyncChange({
+        activeLine: null,
+        isPlaying: false,
+        followAlong,
+      });
+      return;
+    }
+    const seg = segments[currentIndex];
+    onReadingSyncChange({
+      activeLine: seg?.startLine ?? null,
+      isPlaying,
+      followAlong,
+    });
+  }, [
+    isOpen,
+    segments,
+    currentIndex,
+    isPlaying,
+    followAlong,
+    onReadingSyncChange,
+  ]);
 
   const togglePlayPause = useCallback(() => {
     if (isPlaying) {
@@ -808,6 +888,35 @@ export function DocsAudioPlayer({
             </div>
 
             <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-pressed={followAlong}
+                onClick={() => {
+                  const next = !followAlong;
+                  setFollowAlong(next);
+                  persistPrefs({ followAlong: next });
+                }}
+                aria-label={
+                  followAlong
+                    ? 'Disable synchronized paragraph auto-scroll'
+                    : 'Enable synchronized paragraph auto-scroll'
+                }
+                title={
+                  followAlong
+                    ? 'Follow-along highlight & auto-scroll: ON'
+                    : 'Enable follow-along auto-scroll'
+                }
+                className={cn(
+                  'px-2 h-8 rounded-lg text-xs font-medium inline-flex items-center gap-1 transition-colors',
+                  followAlong
+                    ? 'bg-accent/15 text-accent-text font-semibold'
+                    : 'text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/10 hover:text-accent-text'
+                )}
+              >
+                <HiEye aria-hidden="true" className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Follow</span>
+              </button>
+
               <button
                 type="button"
                 onClick={cycleSpeed}

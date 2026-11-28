@@ -111,9 +111,14 @@ const REHYPE_PLUGINS: RehypePlugins = [
 ];
 
 type CodeChildProps = { className?: string; children?: ReactNode };
-type HeadingNode = { position?: { start?: { line?: number } } };
+type AstPositionNode = {
+  position?: {
+    start?: { line?: number };
+    end?: { line?: number };
+  };
+};
 type HeadingProps = {
-  node?: HeadingNode;
+  node?: AstPositionNode;
   className?: string;
   children?: ReactNode;
 };
@@ -275,7 +280,15 @@ function stripCalloutPrefixFromParagraph(
   };
 }
 
-function SmartBlockquote({ children }: { readonly children?: ReactNode }) {
+function SmartBlockquote({
+  node,
+  children,
+}: {
+  readonly node?: AstPositionNode;
+  readonly children?: ReactNode;
+}) {
+  const startLine = node?.position?.start?.line;
+  const endLine = node?.position?.end?.line;
   const nodes = Children.toArray(children).filter(
     (n) => !(typeof n === 'string' && n.trim() === '')
   );
@@ -296,6 +309,8 @@ function SmartBlockquote({ children }: { readonly children?: ReactNode }) {
         return (
           <details
             open={parsed.fold === '+'}
+            data-source-line={startLine}
+            data-source-end-line={endLine}
             className={cn(
               PROSE_MEASURE,
               'group/callout my-5 rounded-xl border border-l-4 px-4 py-3',
@@ -325,6 +340,8 @@ function SmartBlockquote({ children }: { readonly children?: ReactNode }) {
       return (
         <aside
           aria-label={title}
+          data-source-line={startLine}
+          data-source-end-line={endLine}
           className={cn(
             PROSE_MEASURE,
             'my-5 rounded-xl border border-l-4 px-4 py-3.5',
@@ -350,6 +367,8 @@ function SmartBlockquote({ children }: { readonly children?: ReactNode }) {
 
   return (
     <blockquote
+      data-source-line={startLine}
+      data-source-end-line={endLine}
       className={cn(
         PROSE_MEASURE,
         'border-l-[3px] border-accent bg-accent/[0.045] dark:bg-accent/[0.06] rounded-r-xl py-3 px-4 my-5 text-[var(--docs-body-fg)] [&>p:last-child]:mb-0'
@@ -603,20 +622,41 @@ function HeadingCopyAnchor({
   );
 }
 
+const SOURCE_LINE_TAGS = new Set(['p', 'li', 'tr']);
+
 const STATIC_TAG_COMPONENTS: Partial<Components> = {
   ...Object.fromEntries(
     (Object.keys(STYLED_TAGS) as Array<keyof typeof STYLED_TAGS>).map((Tag) => [
       Tag,
       ({
+        node,
         children,
         className,
       }: {
+        node?: AstPositionNode;
         children?: ReactNode;
         className?: string;
-      }) => <Tag className={cn(STYLED_TAGS[Tag], className)}>{children}</Tag>,
+      }) => {
+        const trackLine = SOURCE_LINE_TAGS.has(Tag);
+        return (
+          <Tag
+            data-source-line={
+              trackLine ? node?.position?.start?.line : undefined
+            }
+            data-source-end-line={
+              trackLine ? node?.position?.end?.line : undefined
+            }
+            className={cn(STYLED_TAGS[Tag], className)}
+          >
+            {children}
+          </Tag>
+        );
+      },
     ])
   ),
-  blockquote: ({ children }) => <SmartBlockquote>{children}</SmartBlockquote>,
+  blockquote: ({ node, children }) => (
+    <SmartBlockquote node={node}>{children}</SmartBlockquote>
+  ),
   th: ({ children, style, align, className }) => {
     const textAlignClass =
       align === 'center'
@@ -746,12 +786,15 @@ function createMarkdownComponents({
       Tag,
       ({ node, className, children }: HeadingProps) => {
         const line = node?.position?.start?.line;
+        const endLine = node?.position?.end?.line;
         const fallback = md.slugify(md.getTextContent(children)) || 'heading';
         const id = (line ? headingIdMap.get(line) : undefined) ?? fallback;
         const isSrOnly = className?.includes('sr-only');
         return (
           <Tag
             id={id}
+            data-source-line={isSrOnly ? undefined : line}
+            data-source-end-line={isSrOnly ? undefined : endLine}
             className={
               isSrOnly ? className : cn(HEADING_CLASSES[Tag], className)
             }
@@ -865,6 +908,9 @@ function createMarkdownComponents({
         return (
           <button
             type="button"
+            data-doc-link-vault={resolved.vault}
+            data-doc-link-slug={resolved.slug}
+            data-doc-link-hash={resolved.hash || undefined}
             onClick={() =>
               onFileSelect(resolved.slug, {
                 vault: resolved.vault,

@@ -1,0 +1,455 @@
+'use client';
+
+import { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  HiClock,
+  HiArrowsPointingOut,
+  HiArrowUpRight,
+  HiHashtag,
+} from 'react-icons/hi2';
+import type {
+  InterviewFileMeta,
+  InterviewMetaCategory,
+  VaultInfo,
+} from '@/types';
+import {
+  getCachedDocContent,
+  fetchDocContent,
+  buildHeadingIdMap,
+  stripMarkdownFormatting,
+} from '@/lib/docs';
+import { VaultIconGlyph } from './VaultPicker';
+
+interface VaultMetaBundle {
+  readonly categories: readonly InterviewMetaCategory[];
+  readonly files: readonly InterviewFileMeta[];
+}
+
+interface DocLinkPreviewPopoverProps {
+  readonly vaults: readonly VaultInfo[];
+  readonly vaultMeta: Readonly<Record<string, VaultMetaBundle>>;
+  readonly currentVault: string;
+  readonly canShowSplit: boolean;
+  readonly onNavigateDoc: (
+    slug: string,
+    options?: { vault?: string; hash?: string; split?: boolean }
+  ) => void;
+}
+
+interface PreviewTarget {
+  readonly vault: string;
+  readonly vaultLabel: string;
+  readonly categoryLabel: string;
+  readonly file: InterviewFileMeta;
+  readonly hash: string;
+  readonly left: number;
+  readonly top: number;
+  readonly placeAbove: boolean;
+}
+
+function extractPreviewExcerpt(
+  markdown: string,
+  targetHash: string
+): { readonly sectionTitle: string | null; readonly excerpt: string } {
+  const withoutFrontmatter = markdown.replace(
+    /^---\r?\n[\s\S]*?\r?\n---\r?\n/,
+    ''
+  );
+  const lines = withoutFrontmatter.split('\n');
+
+  let startIdx = 0;
+  let sectionTitle: string | null = null;
+
+  if (targetHash) {
+    const idMap = buildHeadingIdMap(withoutFrontmatter);
+    for (const [lineNum, slug] of idMap.entries()) {
+      if (slug === targetHash) {
+        startIdx = lineNum; // 0-indexed line right after the heading
+        const headingLine = lines[lineNum - 1] ?? '';
+        const hMatch = /^#{1,6}\s+(.+)$/.exec(headingLine);
+        if (hMatch) {
+          sectionTitle = stripMarkdownFormatting(hMatch[1]);
+        }
+        break;
+      }
+    }
+  }
+
+  let inCode = false;
+  let inMath = false;
+  const collected: string[] = [];
+  let charTotal = 0;
+
+  for (let i = startIdx; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (trimmed.startsWith('```')) {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+
+    if (trimmed.startsWith('$$')) {
+      if (!trimmed.endsWith('$$') || trimmed === '$$') {
+        inMath = !inMath;
+      }
+      continue;
+    }
+    if (inMath) continue;
+
+    if (!trimmed || /^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+      if (charTotal >= 110) break;
+      continue;
+    }
+
+    // Skip top-level H1 or subsequent section headings once we have text
+    if (/^#{1,6}\s+/.test(trimmed)) {
+      if (i === 0 || !targetHash) {
+        if (charTotal >= 80) break;
+        continue;
+      }
+      if (charTotal > 0) break;
+      continue;
+    }
+
+    // Skip markdown table alignment / raw cells
+    if (trimmed.startsWith('|')) continue;
+
+    const clean = stripMarkdownFormatting(
+      trimmed
+        .replace(/^>\s*/, '')
+        .replace(/^[-*+]\s+\[[ xX]\]\s+/, '')
+        .replace(/^[-*+]\s+/, '• ')
+        .replace(/^\d+\.\s+/, '')
+    );
+
+    if (clean.length >= 4) {
+      collected.push(clean);
+      charTotal += clean.length;
+      if (charTotal >= 240) break;
+    }
+  }
+
+  const joined = collected.join(' ').replace(/\s+/g, ' ').trim();
+  const excerpt =
+    joined.length > 250 ? `${joined.slice(0, 247).trimEnd()}…` : joined;
+
+  return { sectionTitle, excerpt };
+}
+
+export function DocLinkPreviewPopover({
+  vaults,
+  vaultMeta,
+  currentVault,
+  canShowSplit,
+  onNavigateDoc,
+}: DocLinkPreviewPopoverProps) {
+  const [target, setTarget] = useState<PreviewTarget | null>(null);
+  const [excerptData, setExcerptData] = useState<{
+    readonly key: string;
+    readonly sectionTitle: string | null;
+    readonly excerpt: string;
+  } | null>(null);
+
+  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeAnchorRef = useRef<HTMLElement | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const clearTimers = useCallback(() => {
+    if (openTimerRef.current !== null) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    if (openTimerRef.current !== null) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      activeAnchorRef.current = null;
+      setTarget(null);
+    }, 180);
+  }, []);
+
+  const resolveLinkTarget = useCallback(
+    (anchorEl: HTMLElement): PreviewTarget | null => {
+      const targetVault = anchorEl.getAttribute('data-doc-link-vault') ?? '';
+      const rawSlug = anchorEl.getAttribute('data-doc-link-slug') ?? '';
+      const hash = anchorEl.getAttribute('data-doc-link-hash') ?? '';
+      if (!targetVault || !rawSlug) return null;
+
+      const bundle = vaultMeta[targetVault];
+      if (!bundle) return null;
+
+      const lowerSlug = rawSlug.toLowerCase();
+      const matchedFile =
+        bundle.files.find((f) => f.slug === rawSlug) ??
+        bundle.files.find((f) => f.slug.toLowerCase() === lowerSlug) ??
+        bundle.files.find((f) =>
+          f.slug.toLowerCase().endsWith(`/${lowerSlug}`)
+        );
+
+      if (!matchedFile) return null;
+
+      const vaultLabel =
+        vaults.find((v) => v.name === targetVault)?.label ?? targetVault;
+      const categoryLabel =
+        bundle.categories.find((c) => c.name === matchedFile.category)?.label ??
+        matchedFile.category;
+
+      const rect = anchorEl.getBoundingClientRect();
+      const cardWidth = 340;
+      const left = Math.max(
+        12,
+        Math.min(
+          window.innerWidth - cardWidth - 12,
+          rect.left + rect.width / 2 - cardWidth / 2
+        )
+      );
+      const placeAbove =
+        window.innerHeight - rect.bottom < 220 && rect.top > 230;
+      const top = placeAbove ? rect.top - 8 : rect.bottom + 8;
+
+      return {
+        vault: targetVault,
+        vaultLabel,
+        categoryLabel,
+        file: matchedFile,
+        hash,
+        left,
+        top,
+        placeAbove,
+      };
+    },
+    [vaultMeta, vaults]
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const canHover =
+      window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ??
+      false;
+    if (!canHover) return;
+
+    const handleMouseOver = (e: MouseEvent) => {
+      const node = e.target instanceof HTMLElement ? e.target : null;
+      if (!node) return;
+
+      if (cardRef.current?.contains(node)) {
+        if (closeTimerRef.current !== null) {
+          clearTimeout(closeTimerRef.current);
+          closeTimerRef.current = null;
+        }
+        return;
+      }
+
+      const linkBtn = node.closest<HTMLElement>(
+        'button[data-doc-link-vault][data-doc-link-slug]'
+      );
+      if (!linkBtn) return;
+
+      if (closeTimerRef.current !== null) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+
+      if (activeAnchorRef.current === linkBtn) return;
+
+      if (openTimerRef.current !== null) clearTimeout(openTimerRef.current);
+      openTimerRef.current = setTimeout(() => {
+        const resolved = resolveLinkTarget(linkBtn);
+        if (resolved) {
+          activeAnchorRef.current = linkBtn;
+          setTarget(resolved);
+        }
+      }, 250);
+    };
+
+    const handleMouseOut = (e: MouseEvent) => {
+      const related =
+        e.relatedTarget instanceof HTMLElement ? e.relatedTarget : null;
+      if (
+        related &&
+        (cardRef.current?.contains(related) ||
+          (activeAnchorRef.current &&
+            activeAnchorRef.current.contains(related)))
+      ) {
+        return;
+      }
+
+      const fromNode = e.target instanceof HTMLElement ? e.target : null;
+      if (
+        fromNode &&
+        (cardRef.current?.contains(fromNode) ||
+          fromNode.closest('button[data-doc-link-vault][data-doc-link-slug]'))
+      ) {
+        scheduleClose();
+      }
+    };
+
+    const dismissNow = () => {
+      clearTimers();
+      activeAnchorRef.current = null;
+      setTarget(null);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismissNow();
+    };
+
+    document.addEventListener('mouseover', handleMouseOver);
+    document.addEventListener('mouseout', handleMouseOut);
+    window.addEventListener('scroll', dismissNow, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      clearTimers();
+      document.removeEventListener('mouseover', handleMouseOver);
+      document.removeEventListener('mouseout', handleMouseOut);
+      window.removeEventListener('scroll', dismissNow, { capture: true });
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [resolveLinkTarget, scheduleClose, clearTimers]);
+
+  useEffect(() => {
+    if (!target) return;
+    const reqKey = `${target.vault}:${target.file.slug}#${target.hash}`;
+    const cached = getCachedDocContent(target.vault, target.file.slug);
+    if (cached !== undefined) {
+      const parsed = extractPreviewExcerpt(cached, target.hash);
+      setExcerptData({ key: reqKey, ...parsed });
+      return;
+    }
+
+    let cancelled = false;
+    fetchDocContent(target.vault, target.file)
+      .then((mdText) => {
+        if (cancelled) return;
+        const parsed = extractPreviewExcerpt(mdText, target.hash);
+        setExcerptData({ key: reqKey, ...parsed });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setExcerptData({ key: reqKey, sectionTitle: null, excerpt: '' });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [target]);
+
+  if (!target) return null;
+
+  const targetKey = `${target.vault}:${target.file.slug}#${target.hash}`;
+  const readyExcerpt = excerptData?.key === targetKey ? excerptData : null;
+  const canSplitHere = canShowSplit && target.vault === currentVault;
+
+  return (
+    <div
+      ref={cardRef}
+      data-docs-ui="true"
+      role="tooltip"
+      style={{
+        left: `${target.left}px`,
+        top: `${target.top}px`,
+      }}
+      className={`fixed z-[80] w-[340px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)]/98 backdrop-blur-md shadow-2xl p-3.5 font-sans text-[var(--docs-heading-fg)] ${
+        target.placeAbove ? '-translate-y-full' : ''
+      }`}
+    >
+      {/* Vault & Category Kicker */}
+      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--docs-muted-fg)] mb-1.5">
+        <span className="inline-flex items-center gap-1.5 min-w-0 font-medium">
+          <VaultIconGlyph
+            vaultName={target.vault}
+            className="w-3.5 h-3.5 text-accent-text shrink-0"
+          />
+          <span className="truncate">{target.categoryLabel}</span>
+        </span>
+        {target.file.readingMinutes > 0 && (
+          <span className="inline-flex items-center gap-1 font-mono text-[10.5px] tabular-nums shrink-0">
+            <HiClock aria-hidden="true" className="w-3 h-3" />
+            {target.file.readingMinutes}m
+          </span>
+        )}
+      </div>
+
+      {/* Document Title */}
+      <div className="text-xs font-bold leading-snug line-clamp-2 mb-1.5">
+        {target.file.title}
+      </div>
+
+      {/* Deep-linked Section Badge */}
+      {readyExcerpt?.sectionTitle && (
+        <div className="inline-flex items-center gap-1 px-2 py-0.5 mb-1.5 rounded-md bg-accent/10 text-accent-text text-[10.5px] font-mono font-semibold max-w-full">
+          <HiHashtag aria-hidden="true" className="w-3 h-3 shrink-0" />
+          <span className="truncate">{readyExcerpt.sectionTitle}</span>
+        </div>
+      )}
+
+      {/* Excerpt Body */}
+      {readyExcerpt === null ? (
+        <div className="space-y-1.5 py-1 animate-pulse">
+          <div className="h-3 rounded bg-black/10 dark:bg-white/10 w-11/12" />
+          <div className="h-3 rounded bg-black/10 dark:bg-white/10 w-4/5" />
+        </div>
+      ) : readyExcerpt.excerpt ? (
+        <p className="text-[11.5px] leading-relaxed text-[var(--docs-muted-fg)] line-clamp-3 mb-2.5">
+          {readyExcerpt.excerpt}
+        </p>
+      ) : null}
+
+      {/* Quick Actions */}
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--docs-border)]">
+        <span className="text-[10px] font-mono text-[var(--docs-muted-fg)] truncate">
+          {target.vaultLabel}
+        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {canSplitHere && (
+            <button
+              type="button"
+              onClick={() => {
+                setTarget(null);
+                onNavigateDoc(target.file.slug, {
+                  vault: target.vault,
+                  hash: target.hash || undefined,
+                  split: true,
+                });
+              }}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text transition-colors"
+              title="Open side-by-side in Split View"
+            >
+              <HiArrowsPointingOut aria-hidden="true" className="w-3 h-3" />
+              <span>Split</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              setTarget(null);
+              onNavigateDoc(target.file.slug, {
+                vault: target.vault,
+                hash: target.hash || undefined,
+              });
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+          >
+            <span>Open</span>
+            <HiArrowUpRight aria-hidden="true" className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

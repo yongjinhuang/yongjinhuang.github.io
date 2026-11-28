@@ -36,7 +36,11 @@ import {
 import { TabBar } from './TabBar';
 import { SplitPaneViewer } from './SplitPaneViewer';
 import { GlobalSearchModal } from './GlobalSearchModal';
-import { DocsAudioPlayer } from './DocsAudioPlayer';
+import {
+  DocsAudioPlayer,
+  type AudioSeekRequest,
+  type AudioReadingSyncState,
+} from './DocsAudioPlayer';
 import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
 import {
   DEFAULT_READER_APPEARANCE,
@@ -47,6 +51,8 @@ import {
   type ReaderAppearancePrefs,
 } from './ReaderAppearancePicker';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
+import { SelectionActionToolbar } from './SelectionActionToolbar';
+import { DocLinkPreviewPopover } from './DocLinkPreviewPopover';
 
 const MAX_TABS = 10;
 const MAX_RECENT_DOCS = 8;
@@ -168,6 +174,14 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [audioOpen, setAudioOpen] = useState(false);
+  const [audioSeekRequest, setAudioSeekRequest] =
+    useState<AudioSeekRequest | null>(null);
+  const [readingSync, setReadingSync] = useState<AudioReadingSyncState>({
+    activeLine: null,
+    isPlaying: false,
+    followAlong: true,
+  });
+  const seekSeqRef = useRef(0);
   const [highlightedFolders, setHighlightedFolders] = useState<
     Record<string, boolean>
   >({});
@@ -979,6 +993,102 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     setSearchModalOpen(true);
   }, []);
 
+  const handleListenFromSelection = useCallback(
+    (payload: { readonly startLine: number | null; readonly text: string }) => {
+      seekSeqRef.current += 1;
+      setAudioOpen(true);
+      setAudioSeekRequest({
+        id: seekSeqRef.current,
+        startLine: payload.startLine,
+        text: payload.text,
+      });
+    },
+    []
+  );
+
+  // Synchronized Immersion Reading DOM highlight & smooth follow-along scroll
+  useEffect(() => {
+    const root = activeScrollElement;
+    if (!root) return;
+
+    const clearHighlights = () => {
+      root
+        .querySelectorAll<HTMLElement>('[data-tts-active="true"]')
+        .forEach((el) => el.removeAttribute('data-tts-active'));
+    };
+
+    if (!audioOpen || readingSync.activeLine === null) {
+      clearHighlights();
+      return;
+    }
+
+    const targetLine = readingSync.activeLine;
+    const candidates = Array.from(
+      root.querySelectorAll<HTMLElement>('article [data-source-line]')
+    );
+    if (candidates.length === 0) return;
+
+    let bestEl: HTMLElement | null = null;
+    for (const el of candidates) {
+      const start = Number(el.getAttribute('data-source-line'));
+      const end = Number(el.getAttribute('data-source-end-line') ?? start);
+      if (!Number.isFinite(start)) continue;
+      if (start === targetLine) {
+        // Prefer innermost matching node (e.g. inner <p> inside <blockquote> or <li>)
+        bestEl = el;
+      } else if (
+        start <= targetLine &&
+        targetLine <= end &&
+        (!bestEl ||
+          Number(bestEl.getAttribute('data-source-line')) !== targetLine)
+      ) {
+        bestEl = el;
+      }
+    }
+
+    if (!bestEl) {
+      for (const el of candidates) {
+        const start = Number(el.getAttribute('data-source-line'));
+        if (Number.isFinite(start) && start <= targetLine) {
+          bestEl = el;
+        } else if (Number.isFinite(start) && start > targetLine) {
+          break;
+        }
+      }
+    }
+
+    clearHighlights();
+    if (!bestEl) return;
+
+    bestEl.setAttribute('data-tts-active', 'true');
+
+    if (readingSync.isPlaying && readingSync.followAlong) {
+      const rootRect = root.getBoundingClientRect();
+      const elRect = bestEl.getBoundingClientRect();
+      const comfortTop = rootRect.top + rootRect.height * 0.16;
+      const comfortBottom = rootRect.bottom - rootRect.height * 0.28;
+      if (elRect.top < comfortTop || elRect.bottom > comfortBottom) {
+        const nextTop =
+          root.scrollTop + (elRect.top - rootRect.top) - rootRect.height * 0.34;
+        root.scrollTo({
+          top: Math.max(0, nextTop),
+          behavior: 'smooth',
+        });
+      }
+    }
+
+    return () => {
+      bestEl?.removeAttribute('data-tts-active');
+    };
+  }, [
+    audioOpen,
+    readingSync.activeLine,
+    readingSync.isPlaying,
+    readingSync.followAlong,
+    activeScrollElement,
+    activeTocContent,
+  ]);
+
   const handleExportPdf = useCallback(() => {
     const activeArticle = activeScrollElement?.querySelector('article');
     const targetFile =
@@ -1367,6 +1477,8 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
               }
               vaultLabel={activeVaultLabel}
               markdown={activeTocContent}
+              seekRequest={audioSeekRequest}
+              onReadingSyncChange={setReadingSync}
               onJumpToSection={(slug) => {
                 const el = findHeadingBySlug(activeScrollElement, slug);
                 if (el) {
@@ -1374,6 +1486,18 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 }
                 setHash(slug);
               }}
+            />
+
+            {/* Contextual Text-Selection Floating Pill */}
+            <SelectionActionToolbar
+              scrollElement={activeScrollElement}
+              docTitle={
+                (isSplitActive && activeSplitPane === 'right'
+                  ? splitFile?.title
+                  : selectedFile?.title) ?? 'Document'
+              }
+              onListenFromHere={handleListenFromSelection}
+              onSearchSelection={(q) => handleOpenGlobalSearch(q)}
             />
           </main>
         </div>
@@ -1396,6 +1520,15 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
           </aside>
         )}
       </div>
+
+      {/* Obsidian / Wikipedia-style Internal Link Hover Preview */}
+      <DocLinkPreviewPopover
+        vaults={vaults}
+        vaultMeta={vaultMeta}
+        currentVault={vault}
+        canShowSplit={canShowSplit}
+        onNavigateDoc={handleNavigateDoc}
+      />
 
       <GlobalSearchModal
         isOpen={searchModalOpen}

@@ -32,6 +32,7 @@ export {
 export {
   KOKORO_VOICES,
   extractSpeechSegments,
+  findBestSpeechSegmentIndex,
   type KokoroVoiceId,
   type SpeechSegment,
 } from './speech-utils';
