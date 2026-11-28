@@ -10,10 +10,12 @@ import {
   HiBookOpen,
   HiCheck,
   HiChevronDown,
+  HiCommandLine,
   HiCpuChip,
   HiLightBulb,
   HiRocketLaunch,
   HiServerStack,
+  HiShieldCheck,
   HiSparkles,
   HiVideoCamera,
 } from 'react-icons/hi2';
@@ -23,7 +25,9 @@ import type { VaultInfo } from '@/types';
 export const VAULT_ICONS: Record<string, IconType> = {
   interviews: HiAcademicCap,
   'ai-agents': HiCpuChip,
+  'systems-and-security': HiShieldCheck,
   'backend-cloud': HiServerStack,
+  'developer-craft': HiCommandLine,
   'product-growth': HiRocketLaunch,
   'frontier-tech': HiBeaker,
   'sciences-and-arts': HiLightBulb,

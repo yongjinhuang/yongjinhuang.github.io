@@ -22,13 +22,15 @@ const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 const VAULT_META: Record<string, { label: string; order: number }> = {
   interviews: { label: 'Technical Interviews', order: 1 },
   'ai-agents': { label: 'AI, LLM & Agent Systems', order: 2 },
-  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 3 },
-  'product-growth': { label: 'Product, Frontend & Career', order: 4 },
-  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 5 },
-  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 6 },
-  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 7 },
-  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 8 },
-  blog: { label: 'Blog & Notes', order: 9 },
+  'systems-and-security': { label: 'Systems, Networking & Security', order: 3 },
+  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 4 },
+  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 5 },
+  'product-growth': { label: 'Product, Frontend & Career', order: 6 },
+  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 7 },
+  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 8 },
+  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 9 },
+  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 10 },
+  blog: { label: 'Blog & Notes', order: 11 },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -48,12 +50,27 @@ const CATEGORY_LABELS: Record<string, string> = {
   whatnot: 'Company Prep - Whatnot',
 
   // AI, LLM & Agent Systems
+  'llm-pretraining-posttraining': 'LLM Pretraining, RLHF/GRPO & Multimodal',
   'llm-inference-gateway': 'LLM Inference, Gateways & FinOps',
   'agent-sandboxes-evals-security': 'Durable Agents, MCP, Sandboxes & Security',
   'agentic-engineering': 'Agentic Engineering',
   'ai-engineering': 'AI/ML Engineering',
   'ai-coding-tools': 'AI Coding Agents & Workflows',
   'doc-processing': 'Document Processing & Multimodal RAG',
+
+  // Systems, Networking & Security
+  'linux-kernel-and-os-internals': 'Linux Kernel, Memory & io_uring',
+  'network-stack-and-protocols': 'Network Stack, QUIC & Packet Debugging',
+  'appsec-cryptography-and-zero-trust': 'Applied Crypto, AppSec & Zero-Trust',
+  'compilers-runtimes-and-memory-models': 'Compilers, GC & Memory Models',
+
+  // 2027 Developer Craft & Workflows
+  'macos-terminal-and-2027-toolchain': 'macOS, Ghostty & 2027 Native Toolchain',
+  'git-internals-jujutsu-and-worktrees':
+    'Git Internals, Worktrees & Jujutsu (jj)',
+  'agentic-coding-workflows-2027': '2027 Agentic Harnesses, Hooks & MCP',
+  'software-craft-refactoring-and-reliability':
+    'Zero-Downtime Refactoring, DST & RFCs',
 
   // Backend, Cloud & Infra
   'database-runtime-internals': 'DB Internals, pgvector & Runtime Perf',
