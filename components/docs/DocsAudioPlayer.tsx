@@ -11,6 +11,8 @@ import {
   HiAdjustmentsHorizontal,
   HiSparkles,
   HiCheck,
+  HiChevronDown,
+  HiChevronUp,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import {
@@ -133,6 +135,7 @@ export function DocsAudioPlayer({
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [modelState, setModelState] = useState<
@@ -143,6 +146,7 @@ export function DocsAudioPlayer({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pausedSegmentRef = useRef<number | null>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const chunkBlobUrlsRef = useRef<Map<string, string>>(new Map());
   const inflightChunksRef = useRef<Map<string, Promise<string>>>(new Map());
@@ -214,6 +218,7 @@ export function DocsAudioPlayer({
     playTokenRef.current += 1;
     workerSessionCounter += 1;
     sessionIdRef.current = workerSessionCounter;
+    pausedSegmentRef.current = null;
 
     if (sharedWorker) {
       sharedWorker.postMessage({
@@ -231,6 +236,23 @@ export function DocsAudioPlayer({
     setIsPlaying(false);
     setIsSynthesizing(false);
   }, []);
+
+  const pausePlayback = useCallback(() => {
+    playTokenRef.current += 1;
+    pausedSegmentRef.current = currentIndex;
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+    }
+    if (
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window &&
+      window.speechSynthesis.speaking
+    ) {
+      window.speechSynthesis.pause();
+    }
+    setIsPlaying(false);
+    setIsSynthesizing(false);
+  }, [currentIndex]);
 
   // Subscribe to Kokoro worker status / progress messages while open
   useEffect(() => {
@@ -379,6 +401,7 @@ export function DocsAudioPlayer({
 
       playTokenRef.current += 1;
       const myToken = playTokenRef.current;
+      pausedSegmentRef.current = null;
       setCurrentIndex(idx);
       setIsPlaying(true);
       setErrorMsg(null);
@@ -481,11 +504,33 @@ export function DocsAudioPlayer({
 
   const togglePlayPause = useCallback(() => {
     if (isPlaying) {
-      stopPlayback();
+      pausePlayback();
       return;
     }
+    if (pausedSegmentRef.current === currentIndex) {
+      const audio = audioRef.current;
+      if (audio && audio.src && audio.currentTime > 0 && !audio.ended) {
+        pausedSegmentRef.current = null;
+        audio.playbackRate = speedRef.current;
+        setIsPlaying(true);
+        void audio.play().catch(() => {
+          void playFromIndex(currentIndex);
+        });
+        return;
+      }
+      if (
+        typeof window !== 'undefined' &&
+        'speechSynthesis' in window &&
+        window.speechSynthesis.paused
+      ) {
+        pausedSegmentRef.current = null;
+        window.speechSynthesis.resume();
+        setIsPlaying(true);
+        return;
+      }
+    }
     void playFromIndex(currentIndex);
-  }, [isPlaying, currentIndex, stopPlayback, playFromIndex]);
+  }, [isPlaying, currentIndex, pausePlayback, playFromIndex]);
 
   // Integrate OS / Lock Screen MediaSession controls
   useEffect(() => {
@@ -534,7 +579,18 @@ export function DocsAudioPlayer({
   const activeSegment = segments[currentIndex];
   const progressPct =
     segments.length > 0
-      ? Math.round(((currentIndex + 1) / segments.length) * 100)
+      ? Math.round(
+          ((isPlaying || currentIndex > 0 ? currentIndex + 1 : 0) /
+            segments.length) *
+            100
+        )
+      : 0;
+  const remainingMinutes =
+    segments.length > 0
+      ? Math.max(
+          1,
+          Math.ceil(((segments.length - currentIndex) * 14) / 60 / speed)
+        )
       : 0;
 
   const cycleSpeed = () => {
@@ -549,12 +605,17 @@ export function DocsAudioPlayer({
       data-docs-ui="true"
       role="region"
       aria-label="Document audio reader"
-      className="fixed lg:absolute left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[min(36rem,calc(100%-2rem))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-2xl border-2 border-gray-200 dark:border-white/20 bg-white/95 dark:bg-[#111118]/95 backdrop-blur-md shadow-2xl overflow-visible"
+      className={cn(
+        'fixed lg:absolute z-30 rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)]/95 backdrop-blur-md shadow-2xl overflow-visible bottom-[max(0.75rem,env(safe-area-inset-bottom))]',
+        minimized
+          ? 'right-4 sm:right-6 w-auto max-w-[calc(100vw-2rem)]'
+          : 'left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[min(36rem,calc(100%-2rem))]'
+      )}
     >
       <audio ref={audioRef} preload="auto" className="hidden" />
 
       {/* Top Segment / Model Download Progress Bar */}
-      <div className="h-1 w-full bg-gray-100 dark:bg-white/10 rounded-t-2xl overflow-hidden">
+      <div className="h-1 w-full bg-black/[0.06] dark:bg-white/10 rounded-t-2xl overflow-hidden">
         <div
           className={cn(
             'h-full transition-[width] duration-200',
@@ -572,258 +633,338 @@ export function DocsAudioPlayer({
         />
       </div>
 
-      <div className="p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-1.5">
-        {/* Status & Current Sentence Preview */}
-        <div className="flex items-center justify-between gap-2 text-[11px]">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/15 text-accent font-mono font-semibold shrink-0">
-              <HiSparkles aria-hidden="true" className="w-3 h-3" />
-              {engine === 'kokoro'
-                ? modelState === 'loading'
-                  ? `Kokoro 82M · ${modelPercent}%`
-                  : activeSegment?.isCjk
-                    ? 'Hybrid · System ZH'
-                    : `Kokoro · ${backend.toUpperCase()}`
-                : 'Browser TTS'}
-            </span>
-            {activeSegment?.sectionTitle && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (activeSegment.sectionSlug) {
-                    onJumpToSection?.(activeSegment.sectionSlug);
-                  }
-                }}
-                className="truncate text-gray-500 dark:text-gray-400 hover:text-accent font-mono transition-colors"
-                title={`Jump to ${activeSegment.sectionTitle}`}
-              >
-                {activeSegment.sectionTitle}
-              </button>
+      {minimized ? (
+        <div className="px-2.5 py-1.5 flex items-center gap-2">
+          <button
+            type="button"
+            disabled={segments.length === 0}
+            onClick={togglePlayPause}
+            aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
+            className="h-7 px-2.5 rounded-lg inline-flex items-center justify-center gap-1 bg-accent text-[var(--accent-foreground,#000)] font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+          >
+            {isSynthesizing ? (
+              <span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" />
+            ) : isPlaying ? (
+              <HiPause aria-hidden="true" className="w-3.5 h-3.5" />
+            ) : (
+              <HiPlay aria-hidden="true" className="w-3.5 h-3.5" />
             )}
-          </div>
-
-          <span className="font-mono tabular-nums text-gray-400 dark:text-gray-500 shrink-0">
-            {segments.length > 0
-              ? `${currentIndex + 1}/${segments.length}`
-              : '0/0'}
-          </span>
+            <span className="font-mono tabular-nums text-[11px]">
+              {segments.length > 0
+                ? `${currentIndex + 1}/${segments.length}`
+                : '0/0'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMinimized(false)}
+            aria-label="Expand audio player"
+            title="Expand audio player"
+            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          >
+            <HiChevronUp aria-hidden="true" className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              stopPlayback();
+              onClose();
+            }}
+            aria-label="Close audio player"
+            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          >
+            <HiXMark aria-hidden="true" className="w-4 h-4" />
+          </button>
         </div>
-
-        <p className="text-xs text-gray-700 dark:text-gray-200 line-clamp-1 leading-snug">
-          {errorMsg ? (
-            <span className="text-red-500 dark:text-red-400">{errorMsg}</span>
-          ) : engine === 'kokoro' &&
-            modelState === 'loading' &&
-            isSynthesizing ? (
-            <span className="text-amber-600 dark:text-amber-400">
-              Downloading Kokoro-82M neural voice ({modelPercent}%) — cached in
-              browser for instant reuse…
-            </span>
-          ) : cjkRatio > 0.5 && engine === 'kokoro' && !isPlaying ? (
-            <span className="text-gray-500 dark:text-gray-400">
-              Chinese text auto-routes to System Mandarin (Kokoro-82M speaks
-              English sections).
-            </span>
-          ) : (
-            activeSegment?.text || 'No readable text in this document.'
-          )}
-        </p>
-
-        {/* Playback & Voice Controls */}
-        <div className="flex items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled={currentIndex <= 0 || segments.length === 0}
-              onClick={() => void playFromIndex(Math.max(0, currentIndex - 1))}
-              aria-label="Previous paragraph"
-              title="Previous paragraph"
-              className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
-            >
-              <HiBackward aria-hidden="true" className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              disabled={segments.length === 0}
-              onClick={togglePlayPause}
-              aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
-              className="h-8 px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-[var(--accent-foreground,#000)] font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
-            >
-              {isSynthesizing ? (
-                <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
-              ) : isPlaying ? (
-                <HiPause aria-hidden="true" className="w-4 h-4" />
-              ) : (
-                <HiPlay aria-hidden="true" className="w-4 h-4" />
-              )}
-              <span>
-                {isSynthesizing ? 'Synth…' : isPlaying ? 'Pause' : 'Listen'}
+      ) : (
+        <div className="p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-1.5">
+          {/* Status & Current Sentence Preview */}
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/15 text-accent-text font-mono font-semibold shrink-0">
+                <HiSparkles aria-hidden="true" className="w-3 h-3" />
+                {engine === 'kokoro'
+                  ? modelState === 'loading'
+                    ? `Kokoro 82M · ${modelPercent}%`
+                    : activeSegment?.isCjk
+                      ? 'Hybrid · System ZH'
+                      : `Kokoro · ${backend.toUpperCase()}`
+                  : 'Browser TTS'}
               </span>
-            </button>
-
-            <button
-              type="button"
-              disabled={
-                currentIndex >= segments.length - 1 || segments.length === 0
-              }
-              onClick={() =>
-                void playFromIndex(
-                  Math.min(segments.length - 1, currentIndex + 1)
-                )
-              }
-              aria-label="Next paragraph"
-              title="Next paragraph"
-              className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
-            >
-              <HiForward aria-hidden="true" className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={cycleSpeed}
-              aria-label={`Playback speed ${speed}x`}
-              title="Change playback speed"
-              className="px-2 h-8 rounded-lg text-xs font-mono font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 hover:text-accent transition-colors tabular-nums"
-            >
-              {speed}x
-            </button>
-
-            {/* Voice & Engine Settings Popover */}
-            <div ref={settingsRef} className="relative">
-              <button
-                type="button"
-                onClick={() => setSettingsOpen((prev) => !prev)}
-                aria-expanded={settingsOpen}
-                aria-label="Voice and audio engine settings"
-                title="Voice & Engine settings"
-                className={cn(
-                  'w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors',
-                  settingsOpen
-                    ? 'bg-accent/15 text-accent'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
-                )}
-              >
-                <HiAdjustmentsHorizontal
-                  aria-hidden="true"
-                  className="w-4 h-4"
-                />
-              </button>
-
-              {settingsOpen && (
-                <div className="absolute right-0 bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-2xl p-2.5 z-50 space-y-2">
-                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1">
-                    Speech Engine
-                  </div>
-                  <div className="grid grid-cols-2 gap-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        stopPlayback();
-                        setEngine('kokoro');
-                        persistPrefs({ engine: 'kokoro' });
-                      }}
-                      className={cn(
-                        'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
-                        engine === 'kokoro'
-                          ? 'bg-accent text-[var(--accent-foreground,#000)]'
-                          : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
-                      )}
-                    >
-                      <div>Kokoro AI</div>
-                      <div className="text-[10px] font-normal opacity-80">
-                        Worker · 82M
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        stopPlayback();
-                        setEngine('browser');
-                        persistPrefs({ engine: 'browser' });
-                      }}
-                      className={cn(
-                        'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
-                        engine === 'browser'
-                          ? 'bg-accent text-[var(--accent-foreground,#000)]'
-                          : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
-                      )}
-                    >
-                      <div>System TTS</div>
-                      <div className="text-[10px] font-normal opacity-80">
-                        0 MB · EN/ZH
-                      </div>
-                    </button>
-                  </div>
-
-                  {engine === 'kokoro' && (
-                    <>
-                      <div className="h-px bg-gray-200 dark:bg-white/10" />
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1 flex items-center justify-between">
-                        <span>Kokoro Neural Voice</span>
-                        <HiSpeakerWave aria-hidden="true" className="w-3 h-3" />
-                      </div>
-                      <div className="max-h-44 overflow-y-auto space-y-0.5 scrollbar-thin">
-                        {KOKORO_VOICES.map((v) => {
-                          const active = v.id === voice;
-                          return (
-                            <button
-                              key={v.id}
-                              type="button"
-                              onClick={() => {
-                                const wasPlaying = isPlaying;
-                                stopPlayback();
-                                setVoice(v.id);
-                                persistPrefs({ voice: v.id });
-                                setSettingsOpen(false);
-                                if (wasPlaying) {
-                                  setTimeout(
-                                    () => void playFromIndex(currentIndex),
-                                    20
-                                  );
-                                }
-                              }}
-                              className={cn(
-                                'w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors',
-                                active
-                                  ? 'bg-accent/15 text-accent font-semibold'
-                                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5'
-                              )}
-                            >
-                              <span>{v.label}</span>
-                              {active && (
-                                <HiCheck
-                                  aria-hidden="true"
-                                  className="w-3.5 h-3.5 text-accent"
-                                />
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-                </div>
+              {activeSegment?.sectionTitle && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeSegment.sectionSlug) {
+                      onJumpToSection?.(activeSegment.sectionSlug);
+                    }
+                  }}
+                  className="truncate text-[var(--docs-muted-fg)] hover:text-accent-text font-mono transition-colors"
+                  title={`Jump to ${activeSegment.sectionTitle}`}
+                >
+                  {activeSegment.sectionTitle}
+                </button>
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                stopPlayback();
-                onClose();
+            <span className="font-mono tabular-nums text-[var(--docs-muted-fg)] shrink-0">
+              {segments.length > 0
+                ? `${currentIndex + 1}/${segments.length} · ~${remainingMinutes}m`
+                : '0/0'}
+            </span>
+          </div>
+
+          <p className="text-xs text-[var(--docs-body-fg)] line-clamp-1 leading-snug">
+            {errorMsg ? (
+              <span className="text-red-500 dark:text-red-400">{errorMsg}</span>
+            ) : engine === 'kokoro' &&
+              modelState === 'loading' &&
+              isSynthesizing ? (
+              <span className="text-amber-700 dark:text-amber-400">
+                Downloading Kokoro-82M neural voice ({modelPercent}%) — cached
+                in browser for instant reuse…
+              </span>
+            ) : cjkRatio > 0.5 && engine === 'kokoro' && !isPlaying ? (
+              <span className="text-[var(--docs-muted-fg)]">
+                Chinese text auto-routes to System Mandarin (Kokoro-82M speaks
+                English sections).
+              </span>
+            ) : (
+              activeSegment?.text || 'No readable text in this document.'
+            )}
+          </p>
+
+          {segments.length > 1 && (
+            <input
+              type="range"
+              min={0}
+              max={segments.length - 1}
+              value={currentIndex}
+              aria-label="Seek paragraph segment"
+              onChange={(e) => {
+                const nextIdx = Number(e.target.value);
+                if (isPlaying) {
+                  void playFromIndex(nextIdx);
+                } else {
+                  pausedSegmentRef.current = null;
+                  setCurrentIndex(nextIdx);
+                }
               }}
-              aria-label="Close audio player"
-              title="Close audio player"
-              className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
-            >
-              <HiXMark aria-hidden="true" className="w-4 h-4" />
-            </button>
+              className="w-full h-1 accent-[var(--accent)] cursor-pointer"
+            />
+          )}
+
+          {/* Playback & Voice Controls */}
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                disabled={currentIndex <= 0 || segments.length === 0}
+                onClick={() =>
+                  void playFromIndex(Math.max(0, currentIndex - 1))
+                }
+                aria-label="Previous paragraph"
+                title="Previous paragraph"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
+              >
+                <HiBackward aria-hidden="true" className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                disabled={segments.length === 0}
+                onClick={togglePlayPause}
+                aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
+                className="h-8 px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-[var(--accent-foreground,#000)] font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+              >
+                {isSynthesizing ? (
+                  <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
+                ) : isPlaying ? (
+                  <HiPause aria-hidden="true" className="w-4 h-4" />
+                ) : (
+                  <HiPlay aria-hidden="true" className="w-4 h-4" />
+                )}
+                <span>
+                  {isSynthesizing ? 'Synth…' : isPlaying ? 'Pause' : 'Listen'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={
+                  currentIndex >= segments.length - 1 || segments.length === 0
+                }
+                onClick={() =>
+                  void playFromIndex(
+                    Math.min(segments.length - 1, currentIndex + 1)
+                  )
+                }
+                aria-label="Next paragraph"
+                title="Next paragraph"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
+              >
+                <HiForward aria-hidden="true" className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={cycleSpeed}
+                aria-label={`Playback speed ${speed}x`}
+                title="Change playback speed"
+                className="px-2 h-8 rounded-lg text-xs font-mono font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 hover:text-accent transition-colors tabular-nums"
+              >
+                {speed}x
+              </button>
+
+              {/* Voice & Engine Settings Popover */}
+              <div ref={settingsRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen((prev) => !prev)}
+                  aria-expanded={settingsOpen}
+                  aria-label="Voice and audio engine settings"
+                  title="Voice & Engine settings"
+                  className={cn(
+                    'w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors',
+                    settingsOpen
+                      ? 'bg-accent/15 text-accent'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
+                  )}
+                >
+                  <HiAdjustmentsHorizontal
+                    aria-hidden="true"
+                    className="w-4 h-4"
+                  />
+                </button>
+
+                {settingsOpen && (
+                  <div className="absolute right-0 bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-2xl p-2.5 z-50 space-y-2">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1">
+                      Speech Engine
+                    </div>
+                    <div className="grid grid-cols-2 gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          stopPlayback();
+                          setEngine('kokoro');
+                          persistPrefs({ engine: 'kokoro' });
+                        }}
+                        className={cn(
+                          'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
+                          engine === 'kokoro'
+                            ? 'bg-accent text-[var(--accent-foreground,#000)]'
+                            : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                        )}
+                      >
+                        <div>Kokoro AI</div>
+                        <div className="text-[10px] font-normal opacity-80">
+                          Worker · 82M
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          stopPlayback();
+                          setEngine('browser');
+                          persistPrefs({ engine: 'browser' });
+                        }}
+                        className={cn(
+                          'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
+                          engine === 'browser'
+                            ? 'bg-accent text-[var(--accent-foreground,#000)]'
+                            : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                        )}
+                      >
+                        <div>System TTS</div>
+                        <div className="text-[10px] font-normal opacity-80">
+                          0 MB · EN/ZH
+                        </div>
+                      </button>
+                    </div>
+
+                    {engine === 'kokoro' && (
+                      <>
+                        <div className="h-px bg-gray-200 dark:bg-white/10" />
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1 flex items-center justify-between">
+                          <span>Kokoro Neural Voice</span>
+                          <HiSpeakerWave
+                            aria-hidden="true"
+                            className="w-3 h-3"
+                          />
+                        </div>
+                        <div className="max-h-44 overflow-y-auto space-y-0.5 scrollbar-thin">
+                          {KOKORO_VOICES.map((v) => {
+                            const active = v.id === voice;
+                            return (
+                              <button
+                                key={v.id}
+                                type="button"
+                                onClick={() => {
+                                  const wasPlaying = isPlaying;
+                                  stopPlayback();
+                                  setVoice(v.id);
+                                  persistPrefs({ voice: v.id });
+                                  setSettingsOpen(false);
+                                  if (wasPlaying) {
+                                    setTimeout(
+                                      () => void playFromIndex(currentIndex),
+                                      20
+                                    );
+                                  }
+                                }}
+                                className={cn(
+                                  'w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors',
+                                  active
+                                    ? 'bg-accent/15 text-accent font-semibold'
+                                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5'
+                                )}
+                              >
+                                <span>{v.label}</span>
+                                {active && (
+                                  <HiCheck
+                                    aria-hidden="true"
+                                    className="w-3.5 h-3.5 text-accent"
+                                  />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMinimized(true)}
+                aria-label="Minimize audio player"
+                title="Minimize to pill"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              >
+                <HiChevronDown aria-hidden="true" className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  stopPlayback();
+                  onClose();
+                }}
+                aria-label="Close audio player"
+                title="Close audio player"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              >
+                <HiXMark aria-hidden="true" className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

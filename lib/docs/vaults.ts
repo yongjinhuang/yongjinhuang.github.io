@@ -165,7 +165,9 @@ function readMarkdownFiles(
     const filenames = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith('.md'))
-      .sort();
+      .sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+      );
 
     return filenames.map((filename) => {
       const filePath = path.join(dir, filename);
@@ -248,7 +250,12 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
 
     const entries = fs
       .readdirSync(vaultDir, { withFileTypes: true })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        })
+      );
     const subdirFiles = entries
       .filter((entry) => entry.isDirectory() && entry.name !== 'imgs')
       .flatMap((entry) => {
@@ -260,7 +267,12 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
           const nestedEntries = fs
             .readdirSync(subDir, { withFileTypes: true })
             .filter((e) => e.isDirectory())
-            .sort((a, b) => a.name.localeCompare(b.name));
+            .sort((a, b) =>
+              a.name.localeCompare(b.name, undefined, {
+                numeric: true,
+                sensitivity: 'base',
+              })
+            );
           nestedFiles = nestedEntries.flatMap((nested) => {
             const nestedDir = path.join(subDir, nested.name);
             const category = `${entry.name}/${nested.name}`;

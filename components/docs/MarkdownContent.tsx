@@ -8,7 +8,11 @@ import {
   useRef,
   useCallback,
   isValidElement,
+  Children,
+  cloneElement,
   type ComponentProps,
+  type CSSProperties,
+  type ReactElement,
   type ReactNode,
 } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
@@ -24,6 +28,15 @@ import {
   HiClock,
   HiXMark,
   HiArrowPath,
+  HiInformationCircle,
+  HiLightBulb,
+  HiSparkles,
+  HiExclamationTriangle,
+  HiShieldExclamation,
+  HiClipboardDocument,
+  HiArrowsPointingOut,
+  HiMagnifyingGlassPlus,
+  HiMagnifyingGlassMinus,
 } from 'react-icons/hi2';
 import 'katex/dist/katex.min.css';
 import './hljs-themes.css';
@@ -31,6 +44,12 @@ import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import * as md from '@/lib/docs';
 import type { CodeThemeId } from './CodeThemePicker';
+import {
+  DEFAULT_READER_APPEARANCE,
+  FONT_SIZE_META,
+  LINE_WIDTH_META,
+  type ReaderAppearancePrefs,
+} from './ReaderAppearancePicker';
 import { CodeBlock } from './CodeBlock';
 import { MermaidDiagram } from './MermaidDiagram';
 
@@ -93,38 +112,273 @@ const REHYPE_PLUGINS: RehypePlugins = [
 
 type CodeChildProps = { className?: string; children?: ReactNode };
 type HeadingNode = { position?: { start?: { line?: number } } };
-type HeadingProps = { node?: HeadingNode; children?: ReactNode };
+type HeadingProps = {
+  node?: HeadingNode;
+  className?: string;
+  children?: ReactNode;
+};
+
+const PROSE_MEASURE = 'max-w-[var(--reader-prose-max,72ch)]';
 
 const HEADING_CLASSES = {
-  h1: 'text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight text-balance break-words mb-6 scroll-mt-5 sm:scroll-mt-6',
-  h2: 'group text-xl sm:text-2xl font-bold mt-10 mb-4 border-b border-gray-200 dark:border-white/10 pb-2 text-gray-900 dark:text-white tracking-tight text-balance break-words scroll-mt-5 sm:scroll-mt-6',
-  h3: 'group text-lg sm:text-xl font-bold mt-6 mb-3 text-gray-900 dark:text-white text-balance break-words scroll-mt-5 sm:scroll-mt-6',
-  h4: 'group text-base sm:text-lg font-bold mt-4 mb-2 text-gray-900 dark:text-white text-balance break-words scroll-mt-5 sm:scroll-mt-6',
+  h1: `${PROSE_MEASURE} text-2xl sm:text-[1.95rem] sm:leading-[1.22] font-extrabold text-[var(--docs-heading-fg)] tracking-tight text-balance break-words mb-6 scroll-mt-6`,
+  h2: `group ${PROSE_MEASURE} text-xl sm:text-[1.45rem] sm:leading-[1.3] font-bold mt-11 mb-4 border-b border-[var(--docs-border)] pb-2.5 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
+  h3: `group ${PROSE_MEASURE} text-lg sm:text-[1.2rem] sm:leading-[1.35] font-bold mt-7 mb-3 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
+  h4: `group ${PROSE_MEASURE} text-base sm:text-[1.05rem] font-bold mt-5 mb-2 text-[var(--docs-heading-fg)] text-balance break-words scroll-mt-6`,
+  h5: `group ${PROSE_MEASURE} text-[0.95em] font-bold mt-4 mb-1.5 text-[var(--docs-heading-fg)] text-balance break-words scroll-mt-6`,
+  h6: `group ${PROSE_MEASURE} text-[0.85em] font-bold uppercase tracking-wider mt-4 mb-1.5 text-[var(--docs-muted-fg)] text-balance break-words scroll-mt-6`,
 } as const;
 
 const STYLED_TAGS = {
-  p: 'mb-4 leading-relaxed text-[15px] text-gray-700 dark:text-gray-300 break-words',
-  blockquote:
-    'border-l-4 border-accent bg-accent/5 rounded-r-lg py-2 px-4 my-4 text-gray-700 dark:text-gray-300',
-  ul: 'list-disc pl-5 sm:pl-6 mb-4 space-y-1 text-[15px]',
-  ol: 'list-decimal pl-5 sm:pl-6 mb-4 space-y-1 text-[15px]',
-  li: 'text-gray-700 dark:text-gray-300 marker:text-accent leading-relaxed break-words',
-  strong: 'font-bold text-gray-900 dark:text-white',
-  thead: 'bg-gray-100 dark:bg-white/5',
-  th: 'px-3.5 sm:px-4 py-2.5 text-left text-[13px] font-bold text-gray-900 dark:text-white border-b-2 border-gray-200 dark:border-white/10 whitespace-nowrap',
-  td: 'px-3.5 sm:px-4 py-2 text-[13px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5',
+  p: `${PROSE_MEASURE} mb-4 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] text-[var(--docs-body-fg)] text-pretty break-words`,
+  ul: `${PROSE_MEASURE} list-disc pl-5 sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] [&.contains-task-list]:list-none [&.contains-task-list]:pl-1 [&_ul]:my-1.5 [&_ul]:list-[circle] [&_ul_ul]:list-[square] [&_ol]:my-1.5`,
+  ol: `${PROSE_MEASURE} list-decimal pl-5 sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] marker:font-semibold marker:tabular-nums [&_ol]:my-1.5 [&_ul]:my-1.5`,
+  li: 'text-[var(--docs-body-fg)] marker:text-accent-text leading-[var(--reader-leading,1.75)] text-pretty break-words [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&.task-list-item]:flex [&.task-list-item]:items-baseline [&.task-list-item]:gap-2',
+  strong: 'font-bold text-[var(--docs-heading-fg)]',
+  del: 'text-[var(--docs-muted-fg)] line-through decoration-current/60',
+  kbd: 'px-1.5 py-0.5 text-[0.8em] font-sans font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.09] border border-b-2 border-[var(--docs-border)] text-[var(--docs-heading-fg)]',
+  thead: 'bg-black/[0.035] dark:bg-white/[0.045]',
+  tr: 'even:bg-black/[0.015] dark:even:bg-white/[0.018] hover:bg-accent/[0.045] transition-colors',
 } as const;
+
+type CalloutKind =
+  | 'NOTE'
+  | 'TIP'
+  | 'IMPORTANT'
+  | 'WARNING'
+  | 'CAUTION'
+  | 'INFO'
+  | 'EXAMPLE'
+  | 'SUMMARY';
+
+const CALLOUT_META: Record<
+  CalloutKind,
+  {
+    readonly label: string;
+    readonly Icon: typeof HiInformationCircle;
+    readonly containerClass: string;
+    readonly headerClass: string;
+  }
+> = {
+  NOTE: {
+    label: 'Note',
+    Icon: HiInformationCircle,
+    containerClass:
+      'border-blue-500/40 bg-blue-500/[0.05] dark:bg-blue-400/[0.07]',
+    headerClass: 'text-blue-700 dark:text-blue-300',
+  },
+  INFO: {
+    label: 'Info',
+    Icon: HiInformationCircle,
+    containerClass:
+      'border-sky-500/40 bg-sky-500/[0.05] dark:bg-sky-400/[0.07]',
+    headerClass: 'text-sky-700 dark:text-sky-300',
+  },
+  SUMMARY: {
+    label: 'Summary',
+    Icon: HiSparkles,
+    containerClass:
+      'border-cyan-600/40 bg-cyan-500/[0.05] dark:bg-cyan-400/[0.07]',
+    headerClass: 'text-cyan-800 dark:text-cyan-300',
+  },
+  TIP: {
+    label: 'Tip',
+    Icon: HiLightBulb,
+    containerClass:
+      'border-emerald-500/40 bg-emerald-500/[0.05] dark:bg-emerald-400/[0.07]',
+    headerClass: 'text-emerald-700 dark:text-emerald-300',
+  },
+  EXAMPLE: {
+    label: 'Example',
+    Icon: HiSparkles,
+    containerClass:
+      'border-violet-500/40 bg-violet-500/[0.05] dark:bg-violet-400/[0.07]',
+    headerClass: 'text-violet-700 dark:text-violet-300',
+  },
+  IMPORTANT: {
+    label: 'Important',
+    Icon: HiSparkles,
+    containerClass:
+      'border-purple-500/40 bg-purple-500/[0.05] dark:bg-purple-400/[0.07]',
+    headerClass: 'text-purple-700 dark:text-purple-300',
+  },
+  WARNING: {
+    label: 'Warning',
+    Icon: HiExclamationTriangle,
+    containerClass:
+      'border-amber-500/45 bg-amber-500/[0.06] dark:bg-amber-400/[0.08]',
+    headerClass: 'text-amber-800 dark:text-amber-300',
+  },
+  CAUTION: {
+    label: 'Caution',
+    Icon: HiShieldExclamation,
+    containerClass:
+      'border-rose-500/45 bg-rose-500/[0.06] dark:bg-rose-400/[0.08]',
+    headerClass: 'text-rose-700 dark:text-rose-300',
+  },
+};
+
+const CALLOUT_HEADER_RE =
+  /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|EXAMPLE|SUMMARY)\]([+-])?(?:[ \t]+([^\n]*))?(?:\n([\s\S]*))?$/i;
+
+function stripCalloutPrefixFromParagraph(
+  paragraphEl: ReactElement<{ children?: ReactNode }>
+): {
+  kind: CalloutKind;
+  fold: '' | '+' | '-';
+  customTitle: string;
+  remainingParagraph: ReactNode | null;
+} | null {
+  const childArr = Children.toArray(paragraphEl.props.children);
+  const first = childArr[0];
+  if (typeof first !== 'string') return null;
+
+  const match = CALLOUT_HEADER_RE.exec(first);
+  if (!match) return null;
+
+  const kind = match[1].toUpperCase() as CalloutKind;
+  const fold = (match[2] ?? '') as '' | '+' | '-';
+  const customTitle = (match[3] ?? '').trim();
+  const restOfFirstString = match[4] ?? '';
+
+  const nextChildren: ReactNode[] = [];
+  if (restOfFirstString.trim().length > 0) {
+    nextChildren.push(restOfFirstString);
+  }
+  for (let i = 1; i < childArr.length; i++) {
+    const item = childArr[i];
+    if (
+      nextChildren.length === 0 &&
+      typeof item === 'string' &&
+      item.trim() === ''
+    ) {
+      continue;
+    }
+    if (
+      nextChildren.length === 0 &&
+      isValidElement(item) &&
+      item.type === 'br'
+    ) {
+      continue;
+    }
+    nextChildren.push(item);
+  }
+
+  return {
+    kind,
+    fold,
+    customTitle,
+    remainingParagraph:
+      nextChildren.length > 0
+        ? cloneElement(paragraphEl, { key: 'callout-first-p' }, nextChildren)
+        : null,
+  };
+}
+
+function SmartBlockquote({ children }: { readonly children?: ReactNode }) {
+  const nodes = Children.toArray(children).filter(
+    (n) => !(typeof n === 'string' && n.trim() === '')
+  );
+  const firstNode = nodes[0];
+
+  if (isValidElement<{ children?: ReactNode }>(firstNode)) {
+    const parsed = stripCalloutPrefixFromParagraph(firstNode);
+    if (parsed) {
+      const meta = CALLOUT_META[parsed.kind];
+      const Icon = meta.Icon;
+      const title = parsed.customTitle || meta.label;
+      const bodyNodes = [
+        ...(parsed.remainingParagraph ? [parsed.remainingParagraph] : []),
+        ...nodes.slice(1),
+      ];
+
+      if (parsed.fold === '+' || parsed.fold === '-') {
+        return (
+          <details
+            open={parsed.fold === '+'}
+            className={cn(
+              PROSE_MEASURE,
+              'group/callout my-5 rounded-xl border border-l-4 px-4 py-3',
+              meta.containerClass
+            )}
+          >
+            <summary
+              className={cn(
+                'flex items-center gap-2 cursor-pointer select-none font-sans text-sm font-bold list-none [&::-webkit-details-marker]:hidden',
+                meta.headerClass
+              )}
+            >
+              <Icon aria-hidden="true" className="w-4 h-4 shrink-0" />
+              <span className="flex-1">{title}</span>
+              <HiChevronRight
+                aria-hidden="true"
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-open/callout:rotate-90"
+              />
+            </summary>
+            {bodyNodes.length > 0 && (
+              <div className="mt-2.5 [&>p:last-child]:mb-0">{bodyNodes}</div>
+            )}
+          </details>
+        );
+      }
+
+      return (
+        <aside
+          aria-label={title}
+          className={cn(
+            PROSE_MEASURE,
+            'my-5 rounded-xl border border-l-4 px-4 py-3.5',
+            meta.containerClass
+          )}
+        >
+          <div
+            className={cn(
+              'flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider mb-1.5',
+              meta.headerClass
+            )}
+          >
+            <Icon aria-hidden="true" className="w-4 h-4 shrink-0" />
+            <span>{title}</span>
+          </div>
+          {bodyNodes.length > 0 && (
+            <div className="[&>p:last-child]:mb-0">{bodyNodes}</div>
+          )}
+        </aside>
+      );
+    }
+  }
+
+  return (
+    <blockquote
+      className={cn(
+        PROSE_MEASURE,
+        'border-l-[3px] border-accent bg-accent/[0.045] dark:bg-accent/[0.06] rounded-r-xl py-3 px-4 my-5 text-[var(--docs-body-fg)] [&>p:last-child]:mb-0'
+      )}
+    >
+      {children}
+    </blockquote>
+  );
+}
 
 function ScrollableTable({ children }: { readonly children?: ReactNode }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
+  const [isWide, setIsWide] = useState(false);
+  const [copiedTsv, setCopiedTsv] = useState(false);
+  const [expandedModal, setExpandedModal] = useState(false);
 
   const updateShadows = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    setCanLeft(el.scrollLeft > 4);
-    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setCanLeft(left);
+    setCanRight(right);
+    const colCount =
+      tableRef.current?.querySelector('tr')?.children.length ?? 0;
+    setIsWide(left || right || colCount >= 5);
   }, []);
 
   useEffect(() => {
@@ -136,32 +390,153 @@ function ScrollableTable({ children }: { readonly children?: ReactNode }) {
     return () => ro.disconnect();
   }, [updateShadows]);
 
+  useEffect(() => {
+    if (!expandedModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpandedModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [expandedModal]);
+
+  const handleCopyTsv = useCallback(async () => {
+    const table = tableRef.current;
+    if (!table) return;
+    const rows = Array.from(table.querySelectorAll('tr')).map((tr) =>
+      Array.from(tr.querySelectorAll('th, td'))
+        .map((cell) => (cell.textContent ?? '').replace(/\s+/g, ' ').trim())
+        .join('\t')
+    );
+    try {
+      await navigator.clipboard.writeText(rows.join('\n'));
+      setCopiedTsv(true);
+      setTimeout(() => setCopiedTsv(false), 1600);
+    } catch {
+      // Ignore clipboard failures
+    }
+  }, []);
+
   return (
-    <div className="relative my-5 rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
-      {canLeft && (
-        <div
-          aria-hidden="true"
-          data-docs-ui="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-5 z-10 bg-gradient-to-r from-black/10 dark:from-black/45 to-transparent"
-        />
-      )}
-      {canRight && (
-        <div
-          aria-hidden="true"
-          data-docs-ui="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 z-10 bg-gradient-to-l from-black/10 dark:from-black/45 to-transparent"
-        />
-      )}
-      <div
-        ref={scrollerRef}
-        onScroll={updateShadows}
-        className="overflow-x-auto scrollbar-thin"
-      >
-        <table className="min-w-full border-collapse text-[13.5px]">
-          {children}
-        </table>
+    <>
+      <div className="relative my-5 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden font-sans">
+        {isWide && (
+          <div
+            data-docs-ui="true"
+            className="flex items-center justify-between px-3 py-1 border-b border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.03] text-[11px] text-[var(--docs-muted-fg)]"
+          >
+            <span className="font-mono uppercase tracking-wider text-[10px] font-semibold">
+              table
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handleCopyTsv}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                title="Copy table as TSV (paste into Sheets, Excel, or Notion)"
+              >
+                {copiedTsv ? (
+                  <>
+                    <HiCheck
+                      aria-hidden="true"
+                      className="w-3 h-3 text-emerald-500"
+                    />
+                    <span className="text-emerald-500">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <HiClipboardDocument
+                      aria-hidden="true"
+                      className="w-3 h-3"
+                    />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setExpandedModal(true)}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                title="Expand table fullscreen"
+                aria-label="Expand table fullscreen"
+              >
+                <HiArrowsPointingOut aria-hidden="true" className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        )}
+        <div className="relative">
+          {canLeft && (
+            <div
+              aria-hidden="true"
+              data-docs-ui="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-5 z-10 bg-gradient-to-r from-black/10 dark:from-black/45 to-transparent"
+            />
+          )}
+          {canRight && (
+            <div
+              aria-hidden="true"
+              data-docs-ui="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-6 z-10 bg-gradient-to-l from-black/10 dark:from-black/45 to-transparent"
+            />
+          )}
+          <div
+            ref={scrollerRef}
+            onScroll={updateShadows}
+            className="overflow-x-auto scrollbar-thin"
+          >
+            <table
+              ref={tableRef}
+              className="min-w-full border-collapse text-[13.5px] tabular-nums"
+            >
+              {children}
+            </table>
+          </div>
+        </div>
       </div>
-    </div>
+
+      {expandedModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded table view"
+          onClick={() => setExpandedModal(false)}
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex flex-col p-3 sm:p-6 overscroll-contain font-sans"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 flex flex-col rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-canvas-bg)] text-[var(--docs-body-fg)] overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[var(--docs-muted-fg)]">
+                Expanded Table
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleCopyTsv}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                >
+                  {copiedTsv ? 'Copied TSV' : 'Copy TSV'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExpandedModal(false)}
+                  aria-label="Close expanded table"
+                  className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                >
+                  <HiXMark aria-hidden="true" className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-auto p-4 sm:p-6 scrollbar-thin">
+              <table className="min-w-full border-collapse text-sm tabular-nums">
+                {children}
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -173,6 +548,13 @@ function HeadingCopyAnchor({
   readonly onSelectHash?: (hash: string) => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -187,7 +569,11 @@ function HeadingCopyAnchor({
       try {
         await navigator.clipboard.writeText(url);
         setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
+        if (timerRef.current !== null) clearTimeout(timerRef.current);
+        timerRef.current = setTimeout(() => {
+          setCopied(false);
+          timerRef.current = null;
+        }, 1500);
       } catch {
         // Ignore clipboard errors
       }
@@ -199,13 +585,13 @@ function HeadingCopyAnchor({
       type="button"
       data-docs-ui="true"
       onClick={handleClick}
-      aria-label="Copy link to section"
+      aria-label={copied ? 'Copied section link' : 'Copy link to section'}
       title="Copy link to this section"
       className={cn(
-        'ml-2 inline-flex items-center align-middle p-1 rounded text-gray-400 hover:text-accent hover:bg-accent/10 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity',
+        'ml-1.5 inline-flex items-center justify-center align-middle w-7 h-7 rounded-md text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-accent/10 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity',
         copied
           ? 'opacity-100 text-emerald-500'
-          : 'opacity-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100'
+          : 'opacity-0 group-hover:opacity-100'
       )}
     >
       {copied ? (
@@ -221,24 +607,109 @@ const STATIC_TAG_COMPONENTS: Partial<Components> = {
   ...Object.fromEntries(
     (Object.keys(STYLED_TAGS) as Array<keyof typeof STYLED_TAGS>).map((Tag) => [
       Tag,
-      ({ children }: { children?: ReactNode }) => (
-        <Tag className={STYLED_TAGS[Tag]}>{children}</Tag>
-      ),
+      ({
+        children,
+        className,
+      }: {
+        children?: ReactNode;
+        className?: string;
+      }) => <Tag className={cn(STYLED_TAGS[Tag], className)}>{children}</Tag>,
     ])
   ),
+  blockquote: ({ children }) => <SmartBlockquote>{children}</SmartBlockquote>,
+  th: ({ children, style, align, className }) => {
+    const textAlignClass =
+      align === 'center'
+        ? 'text-center'
+        : align === 'right'
+          ? 'text-right'
+          : !style?.textAlign
+            ? 'text-left'
+            : '';
+    return (
+      <th
+        style={style}
+        className={cn(
+          'px-3.5 sm:px-4 py-2.5 min-w-[6rem] align-bottom leading-snug text-[13px] font-bold text-[var(--docs-heading-fg)] border-b-2 border-[var(--docs-border)]',
+          textAlignClass,
+          className
+        )}
+      >
+        {children}
+      </th>
+    );
+  },
+  td: ({ children, style, align, className }) => {
+    const textAlignClass =
+      align === 'center'
+        ? 'text-center'
+        : align === 'right'
+          ? 'text-right'
+          : '';
+    return (
+      <td
+        style={style}
+        className={cn(
+          'px-3.5 sm:px-4 py-2.5 align-top leading-relaxed text-[13.5px] text-[var(--docs-body-fg)] border-b border-[var(--docs-border)]',
+          textAlignClass,
+          className
+        )}
+      >
+        {children}
+      </td>
+    );
+  },
   code: ({ children, className }) =>
     className?.includes('hljs') || className?.includes('language-') ? (
       <code className={`${className} font-mono`}>{children}</code>
     ) : (
-      <code className="bg-gray-100 dark:bg-white/10 px-1.5 py-0.5 rounded text-[13px] font-mono text-accent break-words [overflow-wrap:anywhere]">
+      <code className="bg-black/[0.045] dark:bg-white/[0.075] border border-black/[0.08] dark:border-white/[0.11] px-1.5 py-[1px] rounded-md text-[0.86em] font-mono font-medium text-[var(--docs-heading-fg)] [a_&]:text-current [font-variant-ligatures:none] break-words [overflow-wrap:anywhere]">
         {children}
       </code>
     ),
-  hr: () => <hr className="border-gray-200 dark:border-white/10 my-8" />,
-  input: (props) => (
-    <input {...props} className="mr-2 accent-[var(--accent)]" disabled />
+  hr: () => (
+    <hr
+      className={cn(
+        PROSE_MEASURE,
+        'border-[var(--docs-border)] my-8 [hr:has(+h2)&]:hidden'
+      )}
+    />
   ),
+  input: (props) => {
+    if (props.type === 'checkbox') {
+      const checked = Boolean(props.checked);
+      return (
+        <span
+          role="checkbox"
+          aria-checked={checked}
+          aria-label={checked ? 'Completed item' : 'Pending item'}
+          className={cn(
+            'inline-flex items-center justify-center w-4 h-4 rounded-[4px] border shrink-0 translate-y-[2px]',
+            checked
+              ? 'bg-accent border-accent text-[var(--accent-foreground,#000)]'
+              : 'border-gray-300 dark:border-white/25 bg-transparent'
+          )}
+        >
+          {checked && <HiCheck aria-hidden="true" className="w-3 h-3" />}
+        </span>
+      );
+    }
+    return (
+      <input {...props} className="mr-2 accent-[var(--accent)]" disabled />
+    );
+  },
   table: ({ children }) => <ScrollableTable>{children}</ScrollableTable>,
+  section: ({ children, className, ...rest }) => (
+    <section
+      {...rest}
+      className={cn(
+        className,
+        'data-[footnotes]:mt-12 data-[footnotes]:pt-6 data-[footnotes]:border-t data-[footnotes]:border-[var(--docs-border)] data-[footnotes]:text-xs data-[footnotes]:text-[var(--docs-muted-fg)]'
+      )}
+    >
+      {children}
+    </section>
+  ),
 };
 
 interface MarkdownComponentsConfig {
@@ -253,7 +724,11 @@ interface MarkdownComponentsConfig {
   readonly vaultName: string;
   readonly knownVaults?: readonly string[];
   readonly codeWrap: boolean;
+  readonly codeLineNumbers: boolean;
 }
+
+const LINK_CLASSES =
+  'text-accent-text underline decoration-current/35 underline-offset-[3px] decoration-1 hover:decoration-current hover:decoration-[1.5px] cursor-pointer break-words [overflow-wrap:anywhere] transition-colors';
 
 function createMarkdownComponents({
   headingIdMap,
@@ -264,18 +739,25 @@ function createMarkdownComponents({
   vaultName,
   knownVaults,
   codeWrap,
+  codeLineNumbers,
 }: MarkdownComponentsConfig): Components {
   const headings = Object.fromEntries(
-    (['h1', 'h2', 'h3', 'h4'] as const).map((Tag) => [
+    (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const).map((Tag) => [
       Tag,
-      ({ node, children }: HeadingProps) => {
+      ({ node, className, children }: HeadingProps) => {
         const line = node?.position?.start?.line;
         const fallback = md.slugify(md.getTextContent(children)) || 'heading';
         const id = (line ? headingIdMap.get(line) : undefined) ?? fallback;
+        const isSrOnly = className?.includes('sr-only');
         return (
-          <Tag id={id} className={HEADING_CLASSES[Tag]}>
+          <Tag
+            id={id}
+            className={
+              isSrOnly ? className : cn(HEADING_CLASSES[Tag], className)
+            }
+          >
             <span>{children}</span>
-            {Tag !== 'h1' && (
+            {Tag !== 'h1' && !isSrOnly && (
               <HeadingCopyAnchor id={id} onSelectHash={onAnchorClick} />
             )}
           </Tag>
@@ -297,7 +779,12 @@ function createMarkdownComponents({
       }
       const language = /language-([\w-]+)/.exec(cls)?.[1] ?? '';
       return (
-        <CodeBlock language={language} rawCode={rawCode} defaultWrap={codeWrap}>
+        <CodeBlock
+          language={language}
+          rawCode={rawCode}
+          defaultWrap={codeWrap}
+          defaultLineNumbers={codeLineNumbers}
+        >
           {children}
         </CodeBlock>
       );
@@ -308,20 +795,43 @@ function createMarkdownComponents({
         vaultName
       );
       const altText = alt || '';
-      return (
+      const hasCaption =
+        altText.trim().length > 2 &&
+        !/\.(png|jpe?g|gif|webp|svg)$/i.test(altText.trim());
+      const imgEl = (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={resolvedSrc}
           alt={altText}
+          tabIndex={0}
+          role="button"
+          aria-label={altText ? `Zoom image: ${altText}` : 'Zoom image preview'}
           onClick={() => {
             if (resolvedSrc) {
               onZoomImage?.({ src: resolvedSrc, alt: altText });
             }
           }}
-          className="max-w-full h-auto rounded-lg my-4 border-2 border-gray-200 dark:border-white/10 cursor-zoom-in transition-opacity hover:opacity-95"
+          onKeyDown={(e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && resolvedSrc) {
+              e.preventDefault();
+              onZoomImage?.({ src: resolvedSrc, alt: altText });
+            }
+          }}
+          className="max-w-full h-auto rounded-xl border border-[var(--docs-border)] cursor-zoom-in transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           loading="lazy"
         />
       );
+      if (hasCaption) {
+        return (
+          <figure className="my-5">
+            {imgEl}
+            <figcaption className="mt-2 text-xs font-sans text-[var(--docs-muted-fg)]">
+              {altText}
+            </figcaption>
+          </figure>
+        );
+      }
+      return <span className="block my-4">{imgEl}</span>;
     },
     a: ({ href, children }) => {
       const resolved = md.resolveRelativeDocLink(
@@ -344,7 +854,7 @@ function createMarkdownComponents({
               }
               onAnchorClick?.(resolved.hash);
             }}
-            className="text-accent hover:underline underline-offset-2 cursor-pointer break-words [overflow-wrap:anywhere]"
+            className={LINK_CLASSES}
           >
             {children}
           </a>
@@ -361,7 +871,7 @@ function createMarkdownComponents({
                 hash: resolved.hash || undefined,
               })
             }
-            className="text-accent hover:underline underline-offset-2 cursor-pointer text-left break-words [overflow-wrap:anywhere]"
+            className={`${LINK_CLASSES} text-left inline`}
           >
             {children}
           </button>
@@ -371,7 +881,7 @@ function createMarkdownComponents({
       return (
         <a
           href={href}
-          className="text-accent hover:underline underline-offset-2 break-words [overflow-wrap:anywhere]"
+          className={LINK_CLASSES}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -395,9 +905,12 @@ interface MarkdownContentProps {
   readonly onNavigateHash?: (hash: string) => void;
   readonly codeTheme?: CodeThemeId | string;
   readonly codeWrap?: boolean;
+  readonly appearance?: ReaderAppearancePrefs;
+  readonly audioOpen?: boolean;
   readonly vaultName?: string;
   readonly vaultLabel?: string;
   readonly categoryLabel?: string;
+  readonly categoryLabelMap?: ReadonlyMap<string, string>;
   readonly knownVaults?: readonly string[];
   readonly prevFile?: InterviewFileMeta | null;
   readonly nextFile?: InterviewFileMeta | null;
@@ -414,9 +927,12 @@ export const MarkdownContent = memo(function MarkdownContent({
   onNavigateHash,
   codeTheme = 'github',
   codeWrap = false,
+  appearance = DEFAULT_READER_APPEARANCE,
+  audioOpen = false,
   vaultName = 'interviews',
   vaultLabel,
   categoryLabel,
+  categoryLabelMap,
   knownVaults,
   prevFile,
   nextFile,
@@ -426,19 +942,29 @@ export const MarkdownContent = memo(function MarkdownContent({
     src: string;
     alt: string;
   } | null>(null);
+  const [imageScale, setImageScale] = useState(100);
 
   const rawMarkdown = contentProp ?? file.content ?? '';
 
+  const closeLightbox = useCallback(() => {
+    setZoomedImage(null);
+    setImageScale(100);
+  }, []);
+
   useEffect(() => {
     if (!zoomedImage) return;
+    const prevFocus = document.activeElement as HTMLElement | null;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setZoomedImage(null);
+        closeLightbox();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [zoomedImage]);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      prevFocus?.focus?.();
+    };
+  }, [zoomedImage, closeLightbox]);
 
   const normalizedContent = useMemo(
     () => (rawMarkdown ? md.normalizeMarkdownMath(rawMarkdown) : ''),
@@ -450,26 +976,34 @@ export const MarkdownContent = memo(function MarkdownContent({
     [rawMarkdown]
   );
 
+  const handleOpenZoom = useCallback((img: { src: string; alt: string }) => {
+    setImageScale(100);
+    setZoomedImage(img);
+  }, []);
+
   const components = useMemo(
     () =>
       createMarkdownComponents({
         headingIdMap,
         onFileSelect,
         onAnchorClick: onNavigateHash,
-        onZoomImage: setZoomedImage,
+        onZoomImage: handleOpenZoom,
         fileCategory: file.category,
         vaultName,
         knownVaults,
         codeWrap,
+        codeLineNumbers: appearance.codeLineNumbers,
       }),
     [
       headingIdMap,
       onFileSelect,
       onNavigateHash,
+      handleOpenZoom,
       file.category,
       vaultName,
       knownVaults,
       codeWrap,
+      appearance.codeLineNumbers,
     ]
   );
 
@@ -486,63 +1020,115 @@ export const MarkdownContent = memo(function MarkdownContent({
     );
   }, [normalizedContent, components]);
 
-  const renderNavBtn = (item?: InterviewFileMeta | null, isNext = false) =>
-    item ? (
+  const sizeMeta = FONT_SIZE_META[appearance.fontSize];
+  const widthMeta = LINE_WIDTH_META[appearance.lineWidth];
+  const proseFontClass =
+    appearance.fontFamily === 'serif'
+      ? 'font-serif'
+      : appearance.fontFamily === 'mono'
+        ? 'font-mono'
+        : 'font-sans';
+
+  const articleVars: CSSProperties = {
+    '--reader-font-size': sizeMeta.px,
+    '--reader-leading':
+      appearance.fontFamily === 'serif'
+        ? String(Number(sizeMeta.leading) + 0.04)
+        : sizeMeta.leading,
+    '--reader-prose-max': widthMeta.proseMax,
+    '--reader-block-max': widthMeta.blockMax,
+  } as CSSProperties;
+
+  const renderNavBtn = (item?: InterviewFileMeta | null, isNext = false) => {
+    if (!item) return <div className="hidden sm:block" />;
+    const adjCatLabel =
+      item.category !== file.category
+        ? (categoryLabelMap?.get(item.category) ?? item.category)
+        : null;
+
+    return (
       <button
         type="button"
         onClick={() => onFileSelect?.(item.slug)}
         onMouseEnter={() => md.prefetchDocContent(vaultName, item)}
         onTouchStart={() => md.prefetchDocContent(vaultName, item)}
-        className={`group p-4 rounded-xl border border-gray-200 dark:border-white/10 hover:border-accent/60 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 ${isNext ? 'text-right' : 'text-left'}`}
+        title={item.title}
+        className={`group p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/60 hover:bg-accent/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 font-sans ${isNext ? 'text-right' : 'text-left'}`}
       >
         <span
-          className={`flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 group-hover:text-accent mb-1 ${isNext ? 'justify-end' : ''}`}
+          className={`flex items-center gap-1.5 text-[11px] font-semibold text-[var(--docs-muted-fg)] group-hover:text-accent-text mb-1.5 ${isNext ? 'justify-end' : ''}`}
         >
           {!isNext && (
-            <HiChevronLeft aria-hidden="true" className="w-3.5 h-3.5" />
+            <HiChevronLeft
+              aria-hidden="true"
+              className="w-3.5 h-3.5 shrink-0"
+            />
           )}
-          {isNext ? 'Next' : 'Previous'}
+          <span>{isNext ? 'Next' : 'Previous'}</span>
+          {adjCatLabel && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="truncate max-w-[140px]">{adjCatLabel}</span>
+            </>
+          )}
+          {item.readingMinutes > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums font-mono text-[10.5px]">
+                {item.readingMinutes}m
+              </span>
+            </>
+          )}
           {isNext && (
-            <HiChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
+            <HiChevronRight
+              aria-hidden="true"
+              className="w-3.5 h-3.5 shrink-0"
+            />
           )}
         </span>
-        <span className="block text-sm font-semibold text-gray-800 dark:text-gray-200 group-hover:text-accent truncate">
+        <span className="block text-sm font-semibold text-[var(--docs-heading-fg)] group-hover:text-accent-text line-clamp-2 leading-snug">
           {item.title}
         </span>
       </button>
-    ) : (
-      <div className="hidden sm:block" />
     );
+  };
 
   return (
     <>
       <article
-        className="px-4 py-5 sm:px-8 sm:py-8 lg:px-12 lg:py-10 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1.5rem))] max-w-none overflow-x-hidden"
+        style={articleVars}
+        className={cn(
+          '@container docs-prose px-4 py-5 @sm:px-7 @sm:py-8 @lg:px-11 @lg:py-10 max-w-none overflow-x-clip',
+          proseFontClass,
+          audioOpen
+            ? 'pb-[max(9rem,calc(env(safe-area-inset-bottom)+8rem))]'
+            : 'pb-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]'
+        )}
         data-code-theme={codeTheme}
       >
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-[var(--reader-block-max,54rem)] mx-auto [&_hr:has(+h2)]:hidden">
           {!compactHeader && (
             <div
               data-docs-ui="true"
-              className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200/70 dark:border-white/10 text-[11px] font-mono text-gray-500 dark:text-gray-400"
+              className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-[var(--docs-border)] text-[11.5px] font-sans text-[var(--docs-muted-fg)]"
             >
               <div className="flex items-center gap-1.5 min-w-0">
                 {vaultLabel && (
                   <>
-                    <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent font-semibold truncate max-w-[180px] sm:max-w-none">
+                    <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent-text font-semibold truncate max-w-[190px] sm:max-w-none">
                       {vaultLabel}
                     </span>
                     {categoryLabel && <span aria-hidden="true">/</span>}
                   </>
                 )}
                 {categoryLabel && (
-                  <span className="truncate text-gray-600 dark:text-gray-300 font-medium">
+                  <span className="truncate text-[var(--docs-body-fg)] font-medium">
                     {categoryLabel}
                   </span>
                 )}
               </div>
               {file.readingMinutes > 0 && (
-                <div className="inline-flex items-center gap-1.5 shrink-0 text-gray-400 dark:text-gray-500 tabular-nums">
+                <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
                   <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>{file.readingMinutes} min read</span>
                   <span aria-hidden="true">·</span>
@@ -553,11 +1139,11 @@ export const MarkdownContent = memo(function MarkdownContent({
           )}
 
           {loadError ? (
-            <div className="my-8 p-6 rounded-xl border-2 border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 text-center">
+            <div className="my-8 p-6 rounded-xl border-2 border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 text-center font-sans">
               <p className="text-sm font-semibold text-red-600 dark:text-red-400 mb-1.5">
                 Failed to load document
               </p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-xs text-[var(--docs-muted-fg)] mb-4">
                 {loadError}
               </p>
               {onRetryLoad && (
@@ -578,15 +1164,15 @@ export const MarkdownContent = memo(function MarkdownContent({
               aria-label="Loading document"
               className="space-y-4 py-2 animate-pulse"
             >
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-6">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--docs-heading-fg)] tracking-tight mb-6">
                 {file.title}
               </h1>
-              <div className="h-4 bg-gray-200/80 dark:bg-white/10 rounded w-5/6" />
-              <div className="h-4 bg-gray-200/80 dark:bg-white/10 rounded w-full" />
-              <div className="h-4 bg-gray-200/80 dark:bg-white/10 rounded w-4/6" />
-              <div className="h-28 bg-gray-100 dark:bg-white/5 rounded-lg border border-gray-200/60 dark:border-white/10 my-6" />
-              <div className="h-4 bg-gray-200/80 dark:bg-white/10 rounded w-11/12" />
-              <div className="h-4 bg-gray-200/80 dark:bg-white/10 rounded w-3/4" />
+              <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-5/6" />
+              <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-full" />
+              <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-4/6" />
+              <div className="h-28 bg-black/[0.04] dark:bg-white/5 rounded-xl border border-[var(--docs-border)] my-6" />
+              <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-11/12" />
+              <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-3/4" />
             </div>
           ) : (
             renderedMarkdown
@@ -595,7 +1181,7 @@ export const MarkdownContent = memo(function MarkdownContent({
           {(prevFile || nextFile) && onFileSelect && (
             <nav
               aria-label="Document navigation"
-              className="mt-12 pt-6 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
+              className="mt-12 pt-6 border-t border-[var(--docs-border)] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
             >
               {renderNavBtn(prevFile, false)}
               {renderNavBtn(nextFile, true)}
@@ -609,26 +1195,72 @@ export const MarkdownContent = memo(function MarkdownContent({
           role="dialog"
           aria-modal="true"
           aria-label={zoomedImage.alt || 'Expanded image preview'}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] overscroll-contain"
-          onClick={() => setZoomedImage(null)}
+          className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-xs flex flex-col p-3 sm:p-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] overscroll-contain font-sans"
+          onClick={closeLightbox}
         >
-          <button
-            type="button"
-            onClick={() => setZoomedImage(null)}
-            aria-label="Close image preview"
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/15 text-white hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
-          >
-            <HiXMark aria-hidden="true" className="w-5 h-5" />
-          </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={zoomedImage.src}
-            alt={zoomedImage.alt}
+          <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-full max-h-[85dvh] object-contain rounded-lg shadow-2xl"
-          />
+            className="flex items-center justify-between gap-2 px-3 py-1.5 mx-auto mb-3 rounded-full bg-white/12 border border-white/20 text-white text-xs backdrop-blur-md"
+          >
+            <button
+              type="button"
+              disabled={imageScale <= 100}
+              onClick={() => setImageScale((s) => Math.max(100, s - 50))}
+              aria-label="Zoom out image"
+              className="p-1 rounded-full hover:bg-white/15 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <HiMagnifyingGlassMinus aria-hidden="true" className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setImageScale(100)}
+              className="px-2 font-mono tabular-nums text-[11px] font-semibold hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              title="Reset zoom"
+            >
+              {imageScale}%
+            </button>
+            <button
+              type="button"
+              disabled={imageScale >= 250}
+              onClick={() => setImageScale((s) => Math.min(250, s + 50))}
+              aria-label="Zoom in image"
+              className="p-1 rounded-full hover:bg-white/15 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <HiMagnifyingGlassPlus aria-hidden="true" className="w-4 h-4" />
+            </button>
+            <div className="h-3.5 w-px bg-white/25 mx-0.5" />
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Close image preview"
+              className="p-1 rounded-full hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <HiXMark aria-hidden="true" className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 overflow-auto flex items-center justify-center scrollbar-thin"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={zoomedImage.src}
+              alt={zoomedImage.alt}
+              onDoubleClick={() =>
+                setImageScale((s) => (s === 100 ? 175 : 100))
+              }
+              style={{
+                maxWidth: imageScale === 100 ? '100%' : 'none',
+                maxHeight: imageScale === 100 ? '80dvh' : 'none',
+                width: imageScale === 100 ? undefined : `${imageScale}%`,
+              }}
+              className="object-contain rounded-lg shadow-2xl select-none cursor-zoom-in"
+            />
+          </div>
+
           {zoomedImage.alt && (
-            <p className="mt-3 text-xs text-gray-200 text-center max-w-xl">
+            <p className="mt-2.5 text-xs text-gray-200 text-center max-w-xl mx-auto">
               {zoomedImage.alt}
             </p>
           )}

@@ -140,7 +140,8 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
           suppressErrorRendering: true,
           theme: isDark ? 'dark' : 'default',
           securityLevel: 'strict',
-          fontFamily: 'ui-monospace, monospace',
+          fontFamily:
+            "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif",
           flowchart: { curve: 'basis', padding: 16 },
           sequence: { actorMargin: 50, messageMargin: 40 },
           themeVariables: buildMermaidThemeVars(
@@ -285,7 +286,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   return (
     <>
-      <div className="my-5 rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden bg-gray-50 dark:bg-[#0d1117]">
+      <div className="my-5 rounded-xl border border-[var(--docs-border)] overflow-hidden bg-gray-50 dark:bg-[#0d1117]">
         {renderToolbar(false)}
         <div ref={containerRef} className="p-4 overflow-x-auto scrollbar-thin">
           <div
@@ -293,7 +294,11 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
               width: zoom === 100 ? '100%' : `${zoom}%`,
               transition: 'width 150ms ease-out',
             }}
-            className="mx-auto [&_svg]:mx-auto [&_svg]:max-w-full"
+            className={
+              zoom === 100
+                ? 'mx-auto [&_svg]:mx-auto [&_svg]:max-w-full'
+                : 'mx-auto [&_svg]:mx-auto [&_svg]:!max-w-none [&_svg]:w-full [&_svg]:h-auto'
+            }
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         </div>
@@ -321,7 +326,11 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
                   width: zoom === 100 ? '100%' : `${zoom}%`,
                   transition: 'width 150ms ease-out',
                 }}
-                className="m-auto shrink-0 [&_svg]:mx-auto [&_svg]:max-w-full"
+                className={
+                  zoom === 100
+                    ? 'm-auto shrink-0 [&_svg]:mx-auto [&_svg]:max-w-full'
+                    : 'm-auto shrink-0 [&_svg]:mx-auto [&_svg]:!max-w-none [&_svg]:w-full [&_svg]:h-auto'
+                }
                 dangerouslySetInnerHTML={{ __html: svg }}
               />
             </div>

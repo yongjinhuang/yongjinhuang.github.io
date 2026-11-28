@@ -136,29 +136,29 @@ export function VaultPicker({
         aria-label={`Current vault: ${activeVault?.label ?? currentVault}`}
         className={cn(
           'w-full px-2.5 py-2 rounded-xl flex items-center gap-2 text-left',
-          'bg-white dark:bg-surface-dark',
-          'border-2 transition-[transform,box-shadow,border-color,background-color] duration-200',
+          'bg-[var(--docs-canvas-bg)]',
+          'border transition-[transform,box-shadow,border-color,background-color] duration-200',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           isOpen
             ? 'border-accent -translate-x-0.5 -translate-y-0.5 shadow-[3px_3px_0_var(--accent)]'
-            : 'border-gray-200 dark:border-white/15 hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)]'
+            : 'border-[var(--docs-border)] hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)]'
         )}
       >
         <span
           aria-hidden="true"
-          className="w-6 h-6 rounded-lg bg-accent/15 text-accent border border-accent/30 flex items-center justify-center shrink-0"
+          className="w-6 h-6 rounded-lg bg-accent/15 text-accent-text border border-accent/30 flex items-center justify-center shrink-0"
         >
           <ActiveIcon className="w-3.5 h-3.5" />
         </span>
 
         <span className="flex-1 min-w-0">
-          <span className="block text-xs font-bold text-gray-900 dark:text-gray-100 truncate">
+          <span className="block text-xs font-bold text-[var(--docs-heading-fg)] truncate">
             {activeVault?.label ?? currentVault}
           </span>
         </span>
 
         {typeof activeCount === 'number' && (
-          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 shrink-0">
+          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums bg-black/[0.05] dark:bg-white/10 text-[var(--docs-muted-fg)] shrink-0">
             {activeCount}
           </span>
         )}
@@ -181,7 +181,7 @@ export function VaultPicker({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute left-0 right-0 top-full mt-2 z-50 rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-[4px_4px_0_rgba(15,23,42,0.12)] dark:shadow-[4px_4px_0_color-mix(in_srgb,var(--accent)_35%,transparent)] p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
+            className="absolute left-0 right-0 top-full mt-2 z-50 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
           >
             <div className="space-y-0.5">
               {vaults.map((v, idx) => {
@@ -221,8 +221,8 @@ export function VaultPicker({
                       'w-full px-2.5 py-2.5 lg:py-2 rounded-lg flex items-center gap-2.5 text-left text-xs transition-colors duration-150',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       isSelected
-                        ? 'bg-accent/15 text-accent font-bold'
-                        : 'text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white'
+                        ? 'bg-accent/12 text-accent-text font-bold'
+                        : 'text-[var(--docs-body-fg)] font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
                     )}
                   >
                     <span

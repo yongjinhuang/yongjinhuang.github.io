@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { MarkdownContent } from './MarkdownContent';
+import type { ReaderAppearancePrefs } from './ReaderAppearancePicker';
 import { HiXMark, HiArrowsRightLeft } from 'react-icons/hi2';
 
 interface SplitPaneViewerProps {
@@ -13,12 +14,16 @@ interface SplitPaneViewerProps {
   readonly mainError?: string | null;
   readonly onRetryMain?: () => void;
   readonly mainCategoryLabel?: string;
+  readonly mainPrevFile?: InterviewFileMeta | null;
+  readonly mainNextFile?: InterviewFileMeta | null;
   readonly splitFile: InterviewFileMeta;
   readonly splitContent?: string;
   readonly splitLoading?: boolean;
   readonly splitError?: string | null;
   readonly onRetrySplit?: () => void;
   readonly splitCategoryLabel?: string;
+  readonly splitPrevFile?: InterviewFileMeta | null;
+  readonly splitNextFile?: InterviewFileMeta | null;
   readonly activePane: 'left' | 'right';
   readonly onActivePaneChange: (pane: 'left' | 'right') => void;
   readonly onActiveScrollElChange?: (el: HTMLElement | null) => void;
@@ -35,6 +40,9 @@ interface SplitPaneViewerProps {
   readonly onCloseSplit: () => void;
   readonly codeTheme?: string;
   readonly codeWrap?: boolean;
+  readonly appearance?: ReaderAppearancePrefs;
+  readonly audioOpen?: boolean;
+  readonly categoryLabelMap?: ReadonlyMap<string, string>;
   readonly vaultName?: string;
   readonly vaultLabel?: string;
   readonly knownVaults?: readonly string[];
@@ -51,12 +59,16 @@ export function SplitPaneViewer({
   mainError,
   onRetryMain,
   mainCategoryLabel,
+  mainPrevFile,
+  mainNextFile,
   splitFile,
   splitContent,
   splitLoading,
   splitError,
   onRetrySplit,
   splitCategoryLabel,
+  splitPrevFile,
+  splitNextFile,
   activePane,
   onActivePaneChange,
   onActiveScrollElChange,
@@ -67,6 +79,9 @@ export function SplitPaneViewer({
   onCloseSplit,
   codeTheme,
   codeWrap,
+  appearance,
+  audioOpen,
+  categoryLabelMap,
   vaultName,
   vaultLabel,
   knownVaults,
@@ -76,6 +91,14 @@ export function SplitPaneViewer({
   const leftPaneRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+
+  useEffect(() => {
+    leftPaneRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [mainFile.slug]);
+
+  useEffect(() => {
+    rightPaneRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [splitFile.slug]);
 
   useEffect(() => {
     const activeEl =
@@ -127,10 +150,10 @@ export function SplitPaneViewer({
       >
         <div
           className={cn(
-            'h-8 px-3 shrink-0 border-b border-gray-200/80 dark:border-white/10 flex items-center justify-between gap-2 text-xs transition-colors',
+            'h-8 px-3 shrink-0 border-b border-[var(--docs-border)] flex items-center justify-between gap-2 text-xs transition-colors',
             activePane === 'left'
-              ? 'bg-accent/5 text-gray-900 dark:text-white'
-              : 'bg-gray-50/80 dark:bg-[#0e0e14] text-gray-500 dark:text-gray-400'
+              ? 'bg-accent/[0.06] text-[var(--docs-heading-fg)]'
+              : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-muted-fg)]'
           )}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -144,12 +167,19 @@ export function SplitPaneViewer({
               )}
             />
             {mainCategoryLabel && (
-              <span className="text-[11px] font-mono text-gray-400 truncate max-w-[110px]">
+              <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] truncate max-w-[110px]">
                 {mainCategoryLabel} /
               </span>
             )}
-            <span className="font-semibold truncate">{mainFile.title}</span>
+            <span className="font-semibold truncate" title={mainFile.title}>
+              {mainFile.title}
+            </span>
           </div>
+          {mainFile.readingMinutes > 0 && (
+            <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] shrink-0">
+              {mainFile.readingMinutes}m
+            </span>
+          )}
         </div>
         <div
           ref={leftPaneRef}
@@ -166,10 +196,15 @@ export function SplitPaneViewer({
             onNavigateHash={onNavigateHash}
             codeTheme={codeTheme}
             codeWrap={codeWrap}
+            appearance={appearance}
+            audioOpen={audioOpen}
+            categoryLabelMap={categoryLabelMap}
             vaultName={vaultName}
             vaultLabel={vaultLabel}
             categoryLabel={mainCategoryLabel}
             knownVaults={knownVaults}
+            prevFile={mainPrevFile}
+            nextFile={mainNextFile}
             compactHeader
           />
         </div>
@@ -225,10 +260,10 @@ export function SplitPaneViewer({
       >
         <div
           className={cn(
-            'h-8 px-3 shrink-0 border-b border-gray-200/80 dark:border-white/10 flex items-center justify-between gap-2 text-xs transition-colors',
+            'h-8 px-3 shrink-0 border-b border-[var(--docs-border)] flex items-center justify-between gap-2 text-xs transition-colors',
             activePane === 'right'
-              ? 'bg-accent/5 text-gray-900 dark:text-white'
-              : 'bg-gray-50/80 dark:bg-[#0e0e14] text-gray-500 dark:text-gray-400'
+              ? 'bg-accent/[0.06] text-[var(--docs-heading-fg)]'
+              : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-muted-fg)]'
           )}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -242,20 +277,27 @@ export function SplitPaneViewer({
               )}
             />
             {splitCategoryLabel && (
-              <span className="text-[11px] font-mono text-gray-400 truncate max-w-[110px]">
+              <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] truncate max-w-[110px]">
                 {splitCategoryLabel} /
               </span>
             )}
-            <span className="font-semibold truncate">{splitFile.title}</span>
+            <span className="font-semibold truncate" title={splitFile.title}>
+              {splitFile.title}
+            </span>
           </div>
           <div className="flex items-center gap-1 shrink-0">
+            {splitFile.readingMinutes > 0 && (
+              <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] mr-1">
+                {splitFile.readingMinutes}m
+              </span>
+            )}
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onSwapPanes();
               }}
-              className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+              className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               title="Swap left and right panes"
               aria-label="Swap left and right panes"
             >
@@ -290,10 +332,15 @@ export function SplitPaneViewer({
             onNavigateHash={onNavigateHash}
             codeTheme={codeTheme}
             codeWrap={codeWrap}
+            appearance={appearance}
+            audioOpen={audioOpen}
+            categoryLabelMap={categoryLabelMap}
             vaultName={vaultName}
             vaultLabel={vaultLabel}
             categoryLabel={splitCategoryLabel}
             knownVaults={knownVaults}
+            prevFile={splitPrevFile}
+            nextFile={splitNextFile}
             compactHeader
           />
         </div>

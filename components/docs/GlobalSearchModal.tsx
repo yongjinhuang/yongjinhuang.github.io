@@ -80,7 +80,7 @@ function highlightMatches(text: string, tokens: readonly string[]): ReactNode {
     lowerSet.has(part.toLowerCase()) ? (
       <mark
         key={idx}
-        className="bg-accent/25 text-accent font-semibold rounded px-0.5"
+        className="bg-accent/25 dark:bg-accent/30 text-[var(--docs-heading-fg)] font-semibold rounded-xs px-0.5 underline decoration-accent decoration-2 underline-offset-2"
       >
         {part}
       </mark>
@@ -105,9 +105,17 @@ function extractContextSnippet(
   }
   if (firstIdx < 0) return null;
 
-  const radius = 58;
-  const start = Math.max(0, firstIdx - 36);
-  const end = Math.min(fullText.length, firstIdx + radius + 36);
+  const radius = 64;
+  let start = Math.max(0, firstIdx - 42);
+  let end = Math.min(fullText.length, firstIdx + radius + 42);
+  if (start > 0) {
+    const nextSpace = fullText.indexOf(' ', start);
+    if (nextSpace > 0 && nextSpace - start < 14) start = nextSpace + 1;
+  }
+  if (end < fullText.length) {
+    const prevSpace = fullText.lastIndexOf(' ', end);
+    if (prevSpace > firstIdx && end - prevSpace < 14) end = prevSpace;
+  }
   const slice = fullText.slice(start, end).trim();
   return `${start > 0 ? '…' : ''}${slice}${end < fullText.length ? '…' : ''}`;
 }
@@ -124,7 +132,7 @@ export function GlobalSearchModal({
   onSelectVault,
 }: GlobalSearchModalProps) {
   const [query, setQuery] = useState(initialQuery);
-  const [scope, setScope] = useState<'all' | 'current'>('all');
+  const [scope, setScope] = useState<string>('all');
   const [activeIndex, setActiveIndex] = useState(0);
   const [fullIndex, setFullIndex] = useState<
     readonly SearchIndexEntry[] | null
@@ -133,38 +141,48 @@ export function GlobalSearchModal({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
   const deferredQuery = useDeferredValue(query);
 
+  // Open/close initialization — isolated from async fullIndex updates so active typing is never clobbered
   useEffect(() => {
-    if (!isOpen) return;
-    if (initialQuery) {
-      setQuery(initialQuery);
-    }
-    setActiveIndex(0);
-
-    const timer = setTimeout(() => {
-      inputRef.current?.focus();
+    if (isOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
       if (initialQuery) {
-        inputRef.current?.select();
+        setQuery(initialQuery);
       }
-    }, 10);
+      setActiveIndex(0);
 
-    if (!fullIndex) {
-      setIndexLoading(true);
-      loadSearchIndex()
-        .then((data) => {
-          setFullIndex(data);
-        })
-        .catch(() => {
-          // Fallback metadata search stays active
-        })
-        .finally(() => {
-          setIndexLoading(false);
-        });
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }, 10);
+      return () => clearTimeout(timer);
     }
 
-    return () => clearTimeout(timer);
-  }, [isOpen, initialQuery, fullIndex]);
+    if (!isOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      prevFocusRef.current?.focus?.();
+    }
+  }, [isOpen, initialQuery]);
+
+  // Background full-text search index loader
+  useEffect(() => {
+    if (!isOpen || fullIndex) return;
+    setIndexLoading(true);
+    loadSearchIndex()
+      .then((data) => {
+        setFullIndex(data);
+      })
+      .catch(() => {
+        // Fallback metadata search stays active
+      })
+      .finally(() => {
+        setIndexLoading(false);
+      });
+  }, [isOpen, fullIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -189,7 +207,6 @@ export function GlobalSearchModal({
 
   const currentVaultInfo =
     vaults.find((v) => v.name === currentVault) ?? vaults[0];
-  const currentVaultCount = vaultMeta[currentVault]?.files.length ?? 0;
 
   // Build fallback entries from lightweight metadata before full search index resolves
   const fallbackEntries = useMemo<readonly SearchIndexEntry[]>(() => {
@@ -230,9 +247,9 @@ export function GlobalSearchModal({
     if (tokens.length === 0) return [];
 
     const source =
-      scope === 'current'
-        ? fallbackEntries.filter((e) => e.vault === currentVault)
-        : fallbackEntries;
+      scope === 'all'
+        ? fallbackEntries
+        : fallbackEntries.filter((e) => e.vault === scope);
 
     const scored: RankedSearchResult[] = [];
 
@@ -361,10 +378,10 @@ export function GlobalSearchModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-2xl border-2 border-gray-200 dark:border-white/15 bg-white dark:bg-[#111118] shadow-2xl overflow-hidden flex flex-col max-h-[min(82dvh,640px)]"
+        className="w-full max-w-2xl rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl overflow-hidden flex flex-col max-h-[min(82dvh,640px)]"
       >
         {/* Search Input Row */}
-        <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-gray-200/80 dark:border-white/10">
+        <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-[var(--docs-border)]">
           <HiMagnifyingGlass
             aria-hidden="true"
             className="w-5 h-5 text-accent shrink-0"
@@ -372,6 +389,12 @@ export function GlobalSearchModal({
           <input
             ref={inputRef}
             type="search"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="docs-search-results"
+            aria-activedescendant={
+              navigableCount > 0 ? `docs-search-opt-${activeIndex}` : undefined
+            }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -398,7 +421,7 @@ export function GlobalSearchModal({
             aria-label="Search across documentation vaults"
             autoComplete="off"
             spellCheck={false}
-            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-[var(--docs-heading-fg)] placeholder-[var(--docs-muted-fg)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -408,7 +431,7 @@ export function GlobalSearchModal({
                 inputRef.current?.focus();
               }}
               aria-label="Clear search query"
-              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
             >
               <HiXMark aria-hidden="true" className="w-4 h-4" />
             </button>
@@ -417,72 +440,82 @@ export function GlobalSearchModal({
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="px-2 py-1 rounded-md text-[11px] font-mono font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-white/10 hover:text-gray-800 dark:hover:text-white transition-colors shrink-0"
+            className="px-2 py-1 rounded-md text-[11px] font-mono font-semibold text-[var(--docs-muted-fg)] bg-black/[0.05] dark:bg-white/10 hover:text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
           >
             Esc
           </button>
         </div>
 
-        {/* Scope Filter Pills */}
-        <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-2 bg-gray-50/80 dark:bg-[#0c0c12] border-b border-gray-200/70 dark:border-white/10 text-xs">
-          <div className="flex items-center gap-1.5 min-w-0">
+        {/* Scope Filter Pills (All + All 9 Vaults) */}
+        <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-2 bg-[var(--docs-chrome-bg)] border-b border-[var(--docs-border)] text-xs">
+          <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto scrollbar-thin pb-0.5">
             <button
               type="button"
               onClick={() => setScope('all')}
               aria-pressed={scope === 'all'}
               className={cn(
-                'px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0',
+                'px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 scope === 'all'
                   ? 'bg-accent text-[var(--accent-foreground,#000)] font-semibold'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200/60 dark:hover:bg-white/10'
+                  : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
               )}
             >
-              All Vaults ({totalAllDocs})
+              All ({totalAllDocs})
             </button>
-            {currentVaultInfo && (
-              <button
-                type="button"
-                onClick={() => setScope('current')}
-                aria-pressed={scope === 'current'}
-                className={cn(
-                  'px-2.5 py-1 rounded-lg font-medium transition-colors truncate max-w-[200px] sm:max-w-[260px]',
-                  scope === 'current'
-                    ? 'bg-accent text-[var(--accent-foreground,#000)] font-semibold'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200/60 dark:hover:bg-white/10'
-                )}
-              >
-                {currentVaultInfo.label} ({currentVaultCount})
-              </button>
-            )}
+            {[
+              ...(currentVaultInfo ? [currentVaultInfo] : []),
+              ...vaults.filter((v) => v.name !== currentVaultInfo?.name),
+            ].map((v) => {
+              const vCount = vaultMeta[v.name]?.files.length ?? 0;
+              const isSelectedScope = scope === v.name;
+              return (
+                <button
+                  key={v.name}
+                  type="button"
+                  onClick={() => setScope(v.name)}
+                  aria-pressed={isSelectedScope}
+                  className={cn(
+                    'px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                    isSelectedScope
+                      ? 'bg-accent text-[var(--accent-foreground,#000)] font-semibold'
+                      : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
+                  )}
+                >
+                  {v.label.split(':')[0]} ({vCount})
+                </button>
+              );
+            })}
           </div>
           {indexLoading && (
-            <span className="text-[11px] font-mono text-gray-400 animate-pulse shrink-0">
-              Indexing full text…
+            <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] animate-pulse shrink-0">
+              Indexing…
             </span>
           )}
         </div>
 
         {/* Results Body */}
         <div
+          id="docs-search-results"
+          role="listbox"
           ref={listRef}
           className="flex-1 overflow-y-auto p-2 sm:p-2.5 scrollbar-thin"
         >
           {tokens.length > 0 ? (
             searchResults.length === 0 ? (
               <div className="py-10 px-4 text-center">
-                <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1">
+                <p className="text-sm font-semibold text-[var(--docs-heading-fg)] mb-1">
                   No matching documents found
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-                  {scope === 'current'
-                    ? `No matches inside "${currentVaultInfo?.label}".`
+                <p className="text-xs text-[var(--docs-muted-fg)] mb-3">
+                  {scope !== 'all'
+                    ? `No matches inside "${vaults.find((v) => v.name === scope)?.label ?? scope}".`
                     : `No matches for "${deferredQuery.trim()}" across all ${vaults.length} vaults.`}
                 </p>
-                {scope === 'current' && (
+                {scope !== 'all' && (
                   <button
                     type="button"
                     onClick={() => setScope('all')}
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent/15 text-accent-text hover:bg-accent/25 transition-colors"
                   >
                     Search all {vaults.length} vaults instead
                   </button>
@@ -495,6 +528,9 @@ export function GlobalSearchModal({
 
                   return (
                     <div
+                      id={`docs-search-opt-${idx}`}
+                      role="option"
+                      aria-selected={isActive}
                       key={item.key}
                       data-nav-index={idx}
                       onMouseEnter={() => setActiveIndex(idx)}
@@ -502,7 +538,7 @@ export function GlobalSearchModal({
                         'group rounded-xl p-2.5 sm:p-3 transition-colors border',
                         isActive
                           ? 'bg-accent/10 border-accent/40'
-                          : 'border-transparent hover:bg-gray-100/80 dark:hover:bg-white/5'
+                          : 'border-transparent hover:bg-black/[0.03] dark:hover:bg-white/5'
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -515,12 +551,12 @@ export function GlobalSearchModal({
                             });
                             onClose();
                           }}
-                          className="flex-1 min-w-0 text-left focus-visible:outline-none"
+                          className="flex-1 min-w-0 text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
-                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-gray-500 dark:text-gray-400 mb-1">
+                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--docs-muted-fg)] mb-1">
                             <VaultIconGlyph
                               vaultName={item.vault}
-                              className="w-3.5 h-3.5 text-accent shrink-0"
+                              className="w-3.5 h-3.5 text-accent-text shrink-0"
                             />
                             <span className="truncate max-w-[150px] sm:max-w-[200px]">
                               {item.vaultLabel}
@@ -530,34 +566,36 @@ export function GlobalSearchModal({
                               {item.categoryLabel}
                             </span>
                           </div>
-                          <div className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">
+                          <div className="text-sm font-semibold text-[var(--docs-heading-fg)] leading-snug">
                             {highlightMatches(item.title, tokens)}
                           </div>
                           {item.snippet && (
-                            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">
+                            <p className="mt-1 text-xs text-[var(--docs-muted-fg)] line-clamp-2 leading-relaxed">
                               {highlightMatches(item.snippet, tokens)}
                             </p>
                           )}
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onSelectDoc(item.slug, {
-                              vault: item.vault,
-                              split: true,
-                            });
-                            onClose();
-                          }}
-                          aria-label={`Open ${item.title} in split view`}
-                          title="Open in split view (⌘↵)"
-                          className="hidden md:inline-flex p-1.5 rounded-lg text-gray-400 hover:text-accent hover:bg-accent/15 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shrink-0"
-                        >
-                          <HiArrowsPointingOut
-                            aria-hidden="true"
-                            className="w-4 h-4"
-                          />
-                        </button>
+                        {item.vault === currentVault && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectDoc(item.slug, {
+                                vault: item.vault,
+                                split: true,
+                              });
+                              onClose();
+                            }}
+                            aria-label={`Open ${item.title} in split view`}
+                            title="Open in split view (⌘↵)"
+                            className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-accent/15 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity shrink-0"
+                          >
+                            <HiArrowsPointingOut
+                              aria-hidden="true"
+                              className="w-4 h-4"
+                            />
+                          </button>
+                        )}
                       </div>
 
                       {item.matchedHeadings.length > 0 && (
@@ -689,11 +727,12 @@ export function GlobalSearchModal({
         </div>
 
         {/* Desktop Shortcut Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-gray-200/80 dark:border-white/10 bg-gray-50/80 dark:bg-[#0c0c12] text-[11px] font-mono text-gray-400 dark:text-gray-500">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[11px] font-mono text-[var(--docs-muted-fg)]">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Open</span>
             <span>⌘↵ Split View</span>
+            <span>? Shortcuts</span>
           </div>
           <span>
             {vaults.length} vaults · {totalAllDocs} docs

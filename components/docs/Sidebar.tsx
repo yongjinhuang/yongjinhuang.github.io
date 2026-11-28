@@ -268,15 +268,16 @@ export function Sidebar({
             'text-xs font-medium',
             isHighlighted
               ? hasSelected
-                ? 'bg-amber-500/15 dark:bg-amber-400/15 text-amber-700 dark:text-amber-300 font-semibold border border-amber-500/35 dark:border-amber-400/30'
-                : 'bg-amber-500/8 dark:bg-amber-400/8 text-amber-800 dark:text-amber-200 border border-amber-500/25 dark:border-amber-400/20 hover:bg-amber-500/15 dark:hover:bg-amber-400/15'
+                ? 'bg-amber-500/15 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 font-semibold border border-amber-500/35 dark:border-amber-400/30'
+                : 'bg-amber-500/8 dark:bg-amber-400/8 text-amber-900 dark:text-amber-200 border border-amber-500/25 dark:border-amber-400/20 hover:bg-amber-500/15 dark:hover:bg-amber-400/15'
               : hasSelected
-                ? 'text-accent font-semibold bg-accent/5'
-                : 'text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/5'
+                ? 'text-accent-text font-semibold bg-accent/[0.06]'
+                : 'text-[var(--docs-body-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5'
           )}
         >
           <button
             type="button"
+            title={category.label}
             onClick={() => toggleCategory(category.name)}
             aria-expanded={isExpanded}
             className="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
@@ -375,9 +376,9 @@ export function Sidebar({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-[#0d0d12]">
+    <div className="flex flex-col h-full bg-[var(--docs-chrome-bg)]">
       {/* Fixed Top Controls: Vault + Search + Actions */}
-      <div className="p-3 border-b border-gray-200/80 dark:border-white/10 space-y-2.5 shrink-0">
+      <div className="p-3 border-b border-[var(--docs-border)] space-y-2.5 shrink-0">
         {vaults && vaults.length > 1 && onVaultChange && (
           <VaultPicker
             vaults={vaults}
@@ -422,11 +423,11 @@ export function Sidebar({
             placeholder="Filter vault…"
             aria-label="Filter files in current vault"
             className={cn(
-              'w-full pl-8 pr-14 py-2 lg:py-1.5 text-base lg:text-xs rounded-md',
-              'bg-gray-100/90 dark:bg-white/5',
-              'border border-gray-200 dark:border-white/10',
-              'text-gray-800 dark:text-gray-200',
-              'placeholder-gray-400 dark:placeholder-gray-500',
+              'w-full pl-8 pr-14 py-2 lg:py-1.5 text-base lg:text-xs rounded-md [&::-webkit-search-cancel-button]:hidden',
+              'bg-[var(--docs-canvas-bg)]',
+              'border border-[var(--docs-border)]',
+              'text-[var(--docs-heading-fg)]',
+              'placeholder-[var(--docs-muted-fg)]',
               'focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent',
               'transition-colors duration-200'
             )}
@@ -605,31 +606,37 @@ export function Sidebar({
         )}
 
         <nav className="space-y-0.5">
-          {filteredCategories.map((category) => {
-            if (
-              filteredCategories.length === 1 &&
-              !isSearching &&
-              !showHighlightedOnly &&
-              categories.length === 1
-            ) {
-              return (
-                <div key={category.name} className="space-y-0.5">
-                  {category.files.map((file) => (
-                    <SidebarItem
-                      key={file.slug}
-                      file={file}
-                      vaultName={currentVault}
-                      isSelected={file.slug === selectedSlug}
-                      onSelect={onSelect}
-                      locateTrigger={locateTrigger}
-                    />
-                  ))}
-                </div>
-              );
-            }
+          {filteredCategories
+            .filter(
+              (cat) =>
+                pinnedHighlightedCategories.length === 0 ||
+                !isFolderHighlighted(cat.name)
+            )
+            .map((category) => {
+              if (
+                filteredCategories.length === 1 &&
+                !isSearching &&
+                !showHighlightedOnly &&
+                categories.length === 1
+              ) {
+                return (
+                  <div key={category.name} className="space-y-0.5">
+                    {category.files.map((file) => (
+                      <SidebarItem
+                        key={file.slug}
+                        file={file}
+                        vaultName={currentVault}
+                        isSelected={file.slug === selectedSlug}
+                        onSelect={onSelect}
+                        locateTrigger={locateTrigger}
+                      />
+                    ))}
+                  </div>
+                );
+              }
 
-            return renderCategoryNode(category, 'main');
-          })}
+              return renderCategoryNode(category, 'main');
+            })}
         </nav>
       </div>
     </div>

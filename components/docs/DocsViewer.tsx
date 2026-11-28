@@ -1,7 +1,12 @@
 'use client';
 
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { HiChevronDown, HiListBullet, HiArrowUp } from 'react-icons/hi2';
+import {
+  HiChevronDown,
+  HiListBullet,
+  HiArrowUp,
+  HiArrowsPointingIn,
+} from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type {
   InterviewFileMeta,
@@ -17,6 +22,7 @@ import {
   fetchDocContent,
   prefetchDocContent,
   findHeadingBySlug,
+  warmSearchIndexOnIdle,
 } from '@/lib/docs';
 import { useTheme } from '@/components/theme';
 import { DocsHeader } from './DocsHeader';
@@ -32,6 +38,15 @@ import { SplitPaneViewer } from './SplitPaneViewer';
 import { GlobalSearchModal } from './GlobalSearchModal';
 import { DocsAudioPlayer } from './DocsAudioPlayer';
 import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
+import {
+  DEFAULT_READER_APPEARANCE,
+  isValidReaderFontFamily,
+  isValidReaderFontSize,
+  isValidReaderLineWidth,
+  isValidReaderPaperTheme,
+  type ReaderAppearancePrefs,
+} from './ReaderAppearancePicker';
+import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 
 const MAX_TABS = 10;
 const MAX_RECENT_DOCS = 8;
@@ -52,6 +67,7 @@ interface StoredPrefs {
   readonly codeTheme?: CodeThemeId;
   readonly userPickedCodeTheme?: boolean;
   readonly codeWrap?: boolean;
+  readonly appearance?: Partial<ReaderAppearancePrefs>;
 }
 
 interface StoredWorkspaces {
@@ -139,6 +155,12 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [leftPanelOpen, setLeftPanelOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
+  const [prefsHydrated, setPrefsHydrated] = useState(false);
+  const [zenMode, setZenMode] = useState(false);
+  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const [appearance, setAppearance] = useState<ReaderAppearancePrefs>(
+    DEFAULT_READER_APPEARANCE
+  );
   const [canShowSplit, setCanShowSplit] = useState(true);
   const [activeSplitPane, setActiveSplitPane] = useState<'left' | 'right'>(
     'left'
@@ -201,6 +223,27 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         if (typeof parsed.codeWrap === 'boolean') {
           setCodeWrap(parsed.codeWrap);
         }
+        if (parsed.appearance && typeof parsed.appearance === 'object') {
+          const ap = parsed.appearance;
+          setAppearance({
+            fontFamily: isValidReaderFontFamily(ap.fontFamily)
+              ? ap.fontFamily
+              : DEFAULT_READER_APPEARANCE.fontFamily,
+            fontSize: isValidReaderFontSize(ap.fontSize)
+              ? ap.fontSize
+              : DEFAULT_READER_APPEARANCE.fontSize,
+            lineWidth: isValidReaderLineWidth(ap.lineWidth)
+              ? ap.lineWidth
+              : DEFAULT_READER_APPEARANCE.lineWidth,
+            paperTheme: isValidReaderPaperTheme(ap.paperTheme)
+              ? ap.paperTheme
+              : DEFAULT_READER_APPEARANCE.paperTheme,
+            codeLineNumbers:
+              typeof ap.codeLineNumbers === 'boolean'
+                ? ap.codeLineNumbers
+                : DEFAULT_READER_APPEARANCE.codeLineNumbers,
+          });
+        }
       }
 
       const rawFolders = window.localStorage.getItem(
@@ -234,6 +277,8 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     if (!hasStoredLeft && window.innerWidth < 1024) {
       setLeftPanelOpen(false);
     }
+    setPrefsHydrated(true);
+    warmSearchIndexOnIdle();
 
     return () => splitMq.removeEventListener('change', updateSplitMq);
   }, []);
@@ -248,6 +293,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         codeTheme,
         userPickedCodeTheme,
         codeWrap,
+        appearance,
       };
       window.localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(payload));
     } catch {
@@ -260,6 +306,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     codeTheme,
     userPickedCodeTheme,
     codeWrap,
+    appearance,
   ]);
 
   useEffect(() => {
@@ -427,11 +474,15 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     return activeTab ? [activeTab] : [];
   }, [tabsByVault, vault, activeTab]);
 
+  const categoryLabelMap = useMemo(
+    () => new Map(categories.map((c) => [c.name, c.label])),
+    [categories]
+  );
+
   const selectedIdx = files.findIndex((f) => f.slug === activeTab);
   const selectedFile = selectedIdx >= 0 ? files[selectedIdx] : null;
   const activeCategoryLabel = selectedFile
-    ? (categories.find((c) => c.name === selectedFile.category)?.label ??
-      selectedFile.category)
+    ? (categoryLabelMap.get(selectedFile.category) ?? selectedFile.category)
     : '';
   const prevFile = selectedIdx > 0 ? files[selectedIdx - 1] : null;
   const nextFile =
@@ -439,12 +490,15 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       ? files[selectedIdx + 1]
       : null;
 
-  const splitFile = splitSlug
-    ? (files.find((f) => f.slug === splitSlug) ?? null)
-    : null;
+  const splitIdx = splitSlug
+    ? files.findIndex((f) => f.slug === splitSlug)
+    : -1;
+  const splitFile = splitIdx >= 0 ? files[splitIdx] : null;
+  const splitPrevFile = splitIdx > 0 ? files[splitIdx - 1] : null;
+  const splitNextFile =
+    splitIdx >= 0 && splitIdx < files.length - 1 ? files[splitIdx + 1] : null;
   const splitCategoryLabel = splitFile
-    ? (categories.find((c) => c.name === splitFile.category)?.label ??
-      splitFile.category)
+    ? (categoryLabelMap.get(splitFile.category) ?? splitFile.category)
     : '';
 
   const isSplitActive = Boolean(canShowSplit && splitFile && selectedFile);
@@ -575,12 +629,12 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const activeHeadingItem =
     activeHeadingIdx >= 0 ? tocItems[activeHeadingIdx] : tocItems[0];
 
-  // Track reading progress % via DOM ref (0 React re-renders on scroll!) and Back-to-Top visibility
+  // Track reading progress ratio via GPU-composited scaleX (0 React re-renders!) + ResizeObserver
   useEffect(() => {
     const el = activeScrollElement;
     if (!el) {
       if (progressBarRef.current) {
-        progressBarRef.current.style.width = '0%';
+        progressBarRef.current.style.transform = 'scaleX(0)';
       }
       setShowBackToTop(false);
       return;
@@ -588,12 +642,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
 
     const computeProgress = () => {
       const maxScroll = el.scrollHeight - el.clientHeight;
-      const pct =
-        maxScroll > 8
-          ? Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100))
-          : 0;
+      const ratio =
+        maxScroll > 8 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
       if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${pct}%`;
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
       }
       const nextBackToTop = el.scrollTop > 560;
       setShowBackToTop((prev) =>
@@ -612,8 +664,14 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     };
 
     el.addEventListener('scroll', onScroll, { passive: true });
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && el.firstElementChild) {
+      ro = new ResizeObserver(() => onScroll());
+      ro.observe(el.firstElementChild);
+    }
     return () => {
       el.removeEventListener('scroll', onScroll);
+      ro?.disconnect();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [activeScrollElement, activeTocContent]);
@@ -621,12 +679,17 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   // Scroll restoration or #hash deep-link scrolling when document or hash changes
   useEffect(() => {
     setMobileTocOpen(false);
-    if (!singleScrollEl) return;
+    const scrollRoot = activeScrollElement ?? singleScrollEl;
+    if (!scrollRoot) return;
 
     if (hash) {
-      if (!mainContent) return;
+      const targetContent =
+        isSplitActive && activeSplitPane === 'right'
+          ? splitContent
+          : mainContent;
+      if (!targetContent) return;
       const raf = window.requestAnimationFrame(() => {
-        const target = findHeadingBySlug(singleScrollEl, hash);
+        const target = findHeadingBySlug(scrollRoot, hash);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -634,57 +697,23 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       return () => window.cancelAnimationFrame(raf);
     }
 
-    singleScrollEl.scrollTo({
-      top: scrollPositionsRef.current[`${vault}:${activeTab}`] ?? 0,
-      behavior: 'instant',
-    });
-  }, [vault, activeTab, hash, mainContent, singleScrollEl]);
-
-  // Global keyboard shortcuts: Cmd/Ctrl+K, '/', and Escape for mobile overlays
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (mobileTocOpen) {
-          setMobileTocOpen(false);
-          return;
-        }
-        if (mobileSidebarOpen) {
-          setMobileSidebarOpen(false);
-          return;
-        }
-      }
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchInitialQuery('');
-        setSearchModalOpen((prev) => !prev);
-        return;
-      }
-
-      const target = e.target instanceof HTMLElement ? e.target : null;
-      const isEditable =
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target instanceof HTMLSelectElement ||
-        Boolean(target?.isContentEditable);
-
-      if (
-        e.key === '/' &&
-        !isEditable &&
-        !searchModalOpen &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey
-      ) {
-        e.preventDefault();
-        setSearchInitialQuery('');
-        setSearchModalOpen(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileTocOpen, mobileSidebarOpen, searchModalOpen]);
+    if (singleScrollEl) {
+      singleScrollEl.scrollTo({
+        top: scrollPositionsRef.current[`${vault}:${activeTab}`] ?? 0,
+        behavior: 'instant',
+      });
+    }
+  }, [
+    vault,
+    activeTab,
+    hash,
+    mainContent,
+    splitContent,
+    isSplitActive,
+    activeSplitPane,
+    activeScrollElement,
+    singleScrollEl,
+  ]);
 
   const saveCurrentScrollPosition = useCallback(() => {
     if (contentRef.current && activeTab) {
@@ -708,14 +737,147 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         return;
       }
 
+      if (
+        targetVault === vault &&
+        slug === activeTab &&
+        options?.hash &&
+        activeScrollElement
+      ) {
+        const target = findHeadingBySlug(activeScrollElement, options.hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
       navigateTo(slug, {
         vault: targetVault,
         hash: options?.hash,
       });
       setMobileSidebarOpen(false);
     },
-    [vault, canShowSplit, saveCurrentScrollPosition, setSplitSlug, navigateTo]
+    [
+      vault,
+      activeTab,
+      activeScrollElement,
+      canShowSplit,
+      saveCurrentScrollPosition,
+      setSplitSlug,
+      navigateTo,
+    ]
   );
+
+  const handleAppearanceChange = useCallback(
+    (patch: Partial<ReaderAppearancePrefs>) => {
+      setAppearance((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  // Global keyboard shortcuts: Cmd/Ctrl+K, '/', '\', '[', ']', '?', Alt+Left/Right, Alt+L, and Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (shortcutsModalOpen) {
+          setShortcutsModalOpen(false);
+          return;
+        }
+        if (mobileTocOpen) {
+          setMobileTocOpen(false);
+          return;
+        }
+        if (mobileSidebarOpen) {
+          setMobileSidebarOpen(false);
+          return;
+        }
+        if (zenMode) {
+          setZenMode(false);
+          return;
+        }
+      }
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchInitialQuery('');
+        setSearchModalOpen((prev) => !prev);
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
+        e.preventDefault();
+        setZenMode((prev) => !prev);
+        return;
+      }
+
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        Boolean(target?.isContentEditable);
+
+      if (isEditable || searchModalOpen) return;
+
+      if (e.altKey && !e.metaKey && !e.ctrlKey) {
+        if (e.key === 'ArrowLeft' && prevFile) {
+          e.preventDefault();
+          handleNavigateDoc(prevFile.slug);
+          return;
+        }
+        if (e.key === 'ArrowRight' && nextFile) {
+          e.preventDefault();
+          handleNavigateDoc(nextFile.slug);
+          return;
+        }
+        if (e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          setAudioOpen((prev) => !prev);
+          return;
+        }
+      }
+
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === '/') {
+        e.preventDefault();
+        setSearchInitialQuery('');
+        setSearchModalOpen(true);
+      } else if (e.key === '?') {
+        e.preventDefault();
+        setShortcutsModalOpen((prev) => !prev);
+      } else if (e.key === '\\') {
+        e.preventDefault();
+        setZenMode((prev) => !prev);
+      } else if (e.key === '[') {
+        e.preventDefault();
+        if (zenMode) {
+          setZenMode(false);
+          setLeftPanelOpen(true);
+        } else {
+          setLeftPanelOpen((prev) => !prev);
+        }
+      } else if (e.key === ']') {
+        e.preventDefault();
+        if (zenMode) {
+          setZenMode(false);
+          setRightPanelOpen(true);
+        } else {
+          setRightPanelOpen((prev) => !prev);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    shortcutsModalOpen,
+    mobileTocOpen,
+    mobileSidebarOpen,
+    zenMode,
+    searchModalOpen,
+    prevFile,
+    nextFile,
+    handleNavigateDoc,
+  ]);
 
   const handleCloseTab = useCallback(
     (slug: string) => {
@@ -853,122 +1015,163 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     onOpenGlobalSearch: handleOpenGlobalSearch,
   };
 
+  const activeReadingMinutes =
+    (isSplitActive && activeSplitPane === 'right'
+      ? splitFile?.readingMinutes
+      : selectedFile?.readingMinutes) ?? 0;
+
   return (
-    <div className="h-dvh w-full flex flex-col overflow-hidden bg-gray-50 dark:bg-[#0a0a0f] text-gray-900 dark:text-gray-100">
+    <div
+      data-docs-root="true"
+      data-reader-paper={appearance.paperTheme}
+      className="h-dvh w-full flex flex-col overflow-hidden bg-[var(--docs-chrome-bg)] text-[var(--docs-heading-fg)] transition-colors duration-200"
+    >
       <a
         href="#docs-main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3.5 focus:py-1.5 focus:rounded-lg focus:bg-accent focus:text-[var(--accent-foreground,#000)] focus:font-bold focus:text-xs focus:shadow-lg focus:outline-none"
       >
         Skip to document content
       </a>
-      <DocsHeader
-        mobileSidebarOpen={mobileSidebarOpen}
-        onToggleMobileSidebar={() => setMobileSidebarOpen((p) => !p)}
-        leftPanelOpen={leftPanelOpen}
-        onToggleLeftPanel={() => setLeftPanelOpen((p) => !p)}
-        rightPanelOpen={rightPanelOpen}
-        onToggleRightPanel={() => setRightPanelOpen((p) => !p)}
-        activeVaultName={vault}
-        activeVaultLabel={activeVaultLabel}
-        activeCategoryLabel={activeCategoryLabel}
-        activeFileTitle={selectedFile?.title}
-        codeTheme={codeTheme}
-        onCodeThemeChange={(theme) => {
-          setUserPickedCodeTheme(true);
-          setCodeTheme(theme);
-        }}
-        codeWrap={codeWrap}
-        onToggleCodeWrap={() => setCodeWrap((prev) => !prev)}
-        audioOpen={audioOpen}
-        onToggleAudio={() => setAudioOpen((prev) => !prev)}
-        onOpenSearch={() => handleOpenGlobalSearch('')}
-        onExportPdf={handleExportPdf}
-      />
+
+      {!zenMode && (
+        <DocsHeader
+          mobileSidebarOpen={mobileSidebarOpen}
+          onToggleMobileSidebar={() => setMobileSidebarOpen((p) => !p)}
+          leftPanelOpen={leftPanelOpen}
+          onToggleLeftPanel={() => setLeftPanelOpen((p) => !p)}
+          rightPanelOpen={rightPanelOpen}
+          onToggleRightPanel={() => setRightPanelOpen((p) => !p)}
+          zenMode={zenMode}
+          onToggleZenMode={() => setZenMode((p) => !p)}
+          activeVaultName={vault}
+          activeVaultLabel={activeVaultLabel}
+          activeCategoryLabel={activeCategoryLabel}
+          activeFileTitle={selectedFile?.title}
+          appearance={appearance}
+          onAppearanceChange={handleAppearanceChange}
+          codeTheme={codeTheme}
+          onCodeThemeChange={(theme) => {
+            setUserPickedCodeTheme(true);
+            setCodeTheme(theme);
+          }}
+          codeWrap={codeWrap}
+          onToggleCodeWrap={() => setCodeWrap((prev) => !prev)}
+          audioOpen={audioOpen}
+          onToggleAudio={() => setAudioOpen((prev) => !prev)}
+          onOpenSearch={() => handleOpenGlobalSearch('')}
+          onOpenShortcuts={() => setShortcutsModalOpen(true)}
+          onExportPdf={handleExportPdf}
+        />
+      )}
+
+      {zenMode && (
+        <div
+          data-docs-ui="true"
+          className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] z-40 flex items-center gap-1.5"
+        >
+          <button
+            type="button"
+            onClick={() => setZenMode(false)}
+            aria-label="Exit Zen focus mode"
+            title="Exit Zen Focus (Esc or \)"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--docs-elevated-bg)]/90 backdrop-blur-md border border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-accent-text hover:border-accent shadow-lg opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[opacity,color,border-color]"
+          >
+            <HiArrowsPointingIn aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>Exit Zen</span>
+            <kbd className="text-[10px] font-mono opacity-75">Esc</kbd>
+          </button>
+        </div>
+      )}
 
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
-        {mobileSidebarOpen && (
+        {!zenMode && mobileSidebarOpen && (
           <div
             aria-hidden="true"
             className="fixed inset-0 top-12 z-30 bg-black/50 backdrop-blur-[1px] lg:hidden"
             onClick={() => setMobileSidebarOpen(false)}
           />
         )}
-        <aside
-          aria-label="Documentation navigation"
-          inert={!mobileSidebarOpen || undefined}
-          onTouchStart={(e) => {
-            const t = e.touches[0];
-            if (t) {
-              drawerTouchStartRef.current = { x: t.clientX, y: t.clientY };
-            }
-          }}
-          onTouchEnd={(e) => {
-            const start = drawerTouchStartRef.current;
-            drawerTouchStartRef.current = null;
-            const end = e.changedTouches[0];
-            if (!start || !end) return;
-            const dx = end.clientX - start.x;
-            const dy = end.clientY - start.y;
-            if (dx < -55 && Math.abs(dy) < 45) {
-              setMobileSidebarOpen(false);
-            }
-          }}
-          className={cn(
-            'fixed top-12 left-0 bottom-0 z-40 w-[min(19rem,86vw)] lg:hidden border-r border-gray-200 dark:border-white/10 transition-[transform,visibility] duration-200 overscroll-contain pl-[env(safe-area-inset-left)] bg-white dark:bg-[#0d0d12]',
-            mobileSidebarOpen
-              ? 'translate-x-0 visible'
-              : '-translate-x-full invisible pointer-events-none'
-          )}
-        >
-          <Sidebar {...sidebarProps} />
-        </aside>
-
-        {leftPanelOpen && (
+        {!zenMode && (
           <aside
             aria-label="Documentation navigation"
-            className="hidden lg:block w-68 xl:w-72 shrink-0 h-full border-r border-gray-200/80 dark:border-white/10"
+            inert={!mobileSidebarOpen || undefined}
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              if (t) {
+                drawerTouchStartRef.current = { x: t.clientX, y: t.clientY };
+              }
+            }}
+            onTouchEnd={(e) => {
+              const start = drawerTouchStartRef.current;
+              drawerTouchStartRef.current = null;
+              const end = e.changedTouches[0];
+              if (!start || !end) return;
+              const dx = end.clientX - start.x;
+              const dy = end.clientY - start.y;
+              if (dx < -55 && Math.abs(dy) < 45) {
+                setMobileSidebarOpen(false);
+              }
+            }}
+            className={cn(
+              'fixed top-12 left-0 bottom-0 z-40 w-[min(19rem,86vw)] lg:hidden border-r border-[var(--docs-border)] transition-[transform,visibility] duration-200 overscroll-contain pl-[env(safe-area-inset-left)] bg-[var(--docs-chrome-bg)]',
+              mobileSidebarOpen
+                ? 'translate-x-0 visible'
+                : '-translate-x-full invisible pointer-events-none'
+            )}
           >
             <Sidebar {...sidebarProps} />
           </aside>
         )}
 
-        <div className="flex-1 min-w-0 flex flex-col h-full bg-white dark:bg-[#121218] relative">
-          <TabBar
-            tabs={openTabs}
-            activeTab={activeTab}
-            splitSlug={isSplitActive ? splitSlug : null}
-            files={files}
-            categories={categories}
-            vaultName={vault}
-            onSelectTab={(slug) => handleNavigateDoc(slug)}
-            onCloseTab={handleCloseTab}
-            onCloseOtherTabs={handleCloseOtherTabs}
-            onSplitTab={(slug) => {
-              const nextSplit = splitSlug === slug ? null : slug;
-              setSplitSlug(nextSplit);
-              if (nextSplit) setActiveSplitPane('right');
-            }}
-          />
+        {!zenMode && leftPanelOpen && (
+          <aside
+            aria-label="Documentation navigation"
+            className="hidden lg:block w-68 xl:w-72 shrink-0 h-full border-r border-[var(--docs-border)]"
+          >
+            <Sidebar {...sidebarProps} />
+          </aside>
+        )}
+
+        <div className="flex-1 min-w-0 flex flex-col h-full bg-[var(--docs-canvas-bg)] relative transition-colors duration-200">
+          {!zenMode && (
+            <TabBar
+              tabs={openTabs}
+              activeTab={activeTab}
+              splitSlug={isSplitActive ? splitSlug : null}
+              files={files}
+              categories={categories}
+              vaultName={vault}
+              onSelectTab={(slug) => handleNavigateDoc(slug)}
+              onCloseTab={handleCloseTab}
+              onCloseOtherTabs={handleCloseOtherTabs}
+              onSplitTab={(slug) => {
+                const nextSplit = splitSlug === slug ? null : slug;
+                setSplitSlug(nextSplit);
+                if (nextSplit) setActiveSplitPane('right');
+              }}
+            />
+          )}
 
           {/* Mobile Section Bar + Non-Layout-Shifting Overlay TOC */}
-          {selectedFile && hasTocItems && (
-            <div className="lg:hidden relative border-b border-gray-200/80 dark:border-white/10 bg-gray-50/95 dark:bg-[#0d0d12]/95 shrink-0 z-20">
+          {!zenMode && selectedFile && hasTocItems && (
+            <div className="lg:hidden relative border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]/95 shrink-0 z-20">
               <button
                 type="button"
                 onClick={() => setMobileTocOpen((p) => !p)}
                 aria-expanded={mobileTocOpen}
-                className="w-full px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono text-gray-700 dark:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                aria-controls="docs-mobile-toc"
+                className="w-full px-3 py-2.5 min-h-10 flex items-center justify-between gap-2 text-xs font-sans text-[var(--docs-body-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
               >
                 <span className="flex items-center gap-1.5 min-w-0">
                   <HiListBullet
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 text-accent shrink-0"
+                    className="w-3.5 h-3.5 text-accent-text shrink-0"
                   />
-                  <span className="truncate font-sans font-semibold text-gray-800 dark:text-gray-100">
+                  <span className="truncate font-semibold text-[var(--docs-heading-fg)]">
                     {activeHeadingItem?.text || 'On this page'}
                   </span>
                 </span>
-                <span className="flex items-center gap-1.5 shrink-0 text-[11px] text-gray-400 dark:text-gray-500">
+                <span className="flex items-center gap-1.5 shrink-0 text-[11px] font-mono text-[var(--docs-muted-fg)]">
                   {activeHeadingIdx >= 0 && (
                     <span className="tabular-nums">
                       {activeHeadingIdx + 1}/{tocItems.length}
@@ -977,7 +1180,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                   <HiChevronDown
                     aria-hidden="true"
                     className={cn(
-                      'w-3.5 h-3.5 text-accent transition-transform duration-200',
+                      'w-3.5 h-3.5 text-accent-text transition-transform duration-200',
                       mobileTocOpen && 'rotate-180'
                     )}
                   />
@@ -985,7 +1188,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
               </button>
 
               {mobileTocOpen && (
-                <div className="absolute inset-x-0 top-full z-30 max-h-[60dvh] overflow-y-auto overscroll-contain border-b-2 border-gray-200 dark:border-white/15 bg-white dark:bg-[#111118] shadow-xl">
+                <div
+                  id="docs-mobile-toc"
+                  className="absolute inset-x-0 top-full z-30 max-h-[60dvh] overflow-y-auto overscroll-contain border-b border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl"
+                >
                   <TableOfContents
                     content={activeTocContent}
                     scrollElement={activeScrollElement}
@@ -1001,16 +1207,16 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
             </div>
           )}
 
-          {/* Reading Progress Indicator */}
+          {/* GPU-Composited Reading Progress Indicator */}
           {selectedFile && (
             <div
               aria-hidden="true"
-              className="h-[2px] w-full bg-transparent shrink-0 overflow-hidden"
+              className="h-[2px] w-full bg-black/[0.03] dark:bg-white/[0.04] shrink-0 overflow-hidden"
             >
               <div
                 ref={progressBarRef}
-                className="h-full bg-accent transition-[width] duration-75 ease-out"
-                style={{ width: '0%' }}
+                className="h-full w-full bg-accent origin-left will-change-transform"
+                style={{ transform: 'scaleX(0)' }}
               />
             </div>
           )}
@@ -1029,7 +1235,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
             )}
 
             {files.length === 0 ? (
-              <div className="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
+              <div className="p-10 text-center text-sm text-[var(--docs-muted-fg)]">
                 No files found in this vault.
               </div>
             ) : isSplitActive && splitFile && selectedFile ? (
@@ -1040,12 +1246,16 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 mainError={mainError}
                 onRetryMain={handleRetryLoad}
                 mainCategoryLabel={activeCategoryLabel}
+                mainPrevFile={prevFile}
+                mainNextFile={nextFile}
                 splitFile={splitFile}
                 splitContent={splitContent}
                 splitLoading={splitLoading}
                 splitError={splitError}
                 onRetrySplit={handleRetryLoad}
                 splitCategoryLabel={splitCategoryLabel}
+                splitPrevFile={splitPrevFile}
+                splitNextFile={splitNextFile}
                 activePane={activeSplitPane}
                 onActivePaneChange={setActiveSplitPane}
                 onActiveScrollElChange={setSplitScrollEl}
@@ -1060,6 +1270,9 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 onCloseSplit={() => setSplitSlug(null)}
                 codeTheme={codeTheme}
                 codeWrap={codeWrap}
+                appearance={appearance}
+                audioOpen={audioOpen}
+                categoryLabelMap={categoryLabelMap}
                 vaultName={vault}
                 vaultLabel={activeVaultLabel}
                 knownVaults={knownVaultNames}
@@ -1085,6 +1298,9 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                   onNavigateHash={handleNavigateHash}
                   codeTheme={codeTheme}
                   codeWrap={codeWrap}
+                  appearance={appearance}
+                  audioOpen={audioOpen}
+                  categoryLabelMap={categoryLabelMap}
                   vaultName={vault}
                   vaultLabel={activeVaultLabel}
                   categoryLabel={activeCategoryLabel}
@@ -1095,10 +1311,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
               </div>
             ) : (
               <div className="p-12 text-center">
-                <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1.5">
+                <h2 className="text-base font-bold text-[var(--docs-heading-fg)] mb-1.5">
                   Document not found
                 </h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                <p className="text-xs text-[var(--docs-muted-fg)] mb-4">
                   The requested document &ldquo;{activeTab}&rdquo; does not
                   exist in this vault.
                 </p>
@@ -1125,9 +1341,9 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 aria-label="Scroll back to top"
                 title="Back to top"
                 className={cn(
-                  'fixed lg:absolute right-4 z-20 w-9 h-9 rounded-full bg-white/95 dark:bg-surface-dark/95 backdrop-blur-xs border-2 border-gray-200 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent shadow-lg flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[bottom,color,border-color]',
+                  'fixed lg:absolute right-4 z-20 w-10 h-10 lg:w-9 lg:h-9 rounded-full bg-[var(--docs-elevated-bg)]/95 backdrop-blur-xs border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text shadow-lg flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[bottom,color,border-color]',
                   audioOpen
-                    ? 'bottom-[max(7.25rem,calc(env(safe-area-inset-bottom)+6.75rem))]'
+                    ? 'bottom-[max(7.5rem,calc(env(safe-area-inset-bottom)+7rem))]'
                     : 'bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))]'
                 )}
               >
@@ -1162,16 +1378,20 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
           </main>
         </div>
 
-        {rightPanelOpen && selectedFile && hasTocItems && (
+        {!zenMode && rightPanelOpen && selectedFile && hasTocItems && (
           <aside
             aria-label="Table of contents"
-            className="hidden lg:block w-56 2xl:w-64 shrink-0 h-full border-l border-gray-200/80 dark:border-white/10 bg-gray-50/60 dark:bg-[#0d0d12]"
+            className={cn(
+              'w-56 2xl:w-64 shrink-0 h-full border-l border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]',
+              prefsHydrated ? 'hidden lg:block' : 'hidden 2xl:block'
+            )}
           >
             <TableOfContents
               content={activeTocContent}
               scrollElement={activeScrollElement}
               activeSlugOverride={activeHeadingSlug}
               onItemSelect={(slug) => setHash(slug)}
+              readingMinutes={activeReadingMinutes}
             />
           </aside>
         )}
@@ -1187,6 +1407,11 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         recentDocs={recentDocs}
         onSelectDoc={handleNavigateDoc}
         onSelectVault={handleVaultChange}
+      />
+
+      <KeyboardShortcutsModal
+        isOpen={shortcutsModalOpen}
+        onClose={() => setShortcutsModalOpen(false)}
       />
     </div>
   );

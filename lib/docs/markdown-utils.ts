@@ -40,6 +40,10 @@ export function normalizeMarkdownMath(markdown: string): string {
 
 export function stripMarkdownFormatting(text: string): string {
   return text
+    .replace(
+      /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|EXAMPLE|SUMMARY)\][+-]?\s*/i,
+      '$1: '
+    )
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/(\*\*|__)(.*?)\1/g, '$2')
@@ -78,7 +82,7 @@ export function buildHeadingIdMap(
     }
     if (inCodeBlock) continue;
 
-    const match = /^(#{1,4})\s+(.+)$/.exec(line);
+    const match = /^(#{1,6})\s+(.+)$/.exec(line);
     if (match) {
       const base = slugify(match[2]) || 'heading';
       const count = counts.get(base) ?? 0;
@@ -153,7 +157,7 @@ export function extractHeadings(
     }
     if (inCodeBlock) continue;
 
-    const match = /^(#{1,4})\s+(.+)$/.exec(line);
+    const match = /^(#{1,6})\s+(.+)$/.exec(line);
     if (match) {
       const text = stripMarkdownFormatting(match[2]);
       if (text) {
@@ -171,7 +175,10 @@ export function extractHeadings(
 
 export function extractSearchablePlainText(markdown: string): string {
   return markdown
-    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ' ')
+    .replace(/```(?:mermaid|sequence|flowchart|graph)[\s\S]*?```/g, ' ')
+    .replace(/```[\w-]*\n([\s\S]*?)```/g, ' $1 ')
+    .replace(/^\|[\s:-]+\|$/gm, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1 ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1 ')
     .replace(/^#{1,6}\s+/gm, '')

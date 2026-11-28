@@ -2,8 +2,19 @@
 
 import type { InterviewFileMeta, SearchIndexEntry } from '@/types';
 
+const MAX_DOC_CACHE_ENTRIES = 60;
 const docContentCache = new Map<string, string>();
 const inflightDocs = new Map<string, Promise<string>>();
+
+function setBoundedCache(key: string, value: string): void {
+  if (docContentCache.has(key)) {
+    docContentCache.delete(key);
+  } else if (docContentCache.size >= MAX_DOC_CACHE_ENTRIES) {
+    const oldest = docContentCache.keys().next().value;
+    if (oldest) docContentCache.delete(oldest);
+  }
+  docContentCache.set(key, value);
+}
 
 let searchIndexCache: readonly SearchIndexEntry[] | null = null;
 let searchIndexPromise: Promise<readonly SearchIndexEntry[]> | null = null;
@@ -18,7 +29,7 @@ export function seedDocContent(
   content: string
 ): void {
   if (vault && slug && typeof content === 'string') {
-    docContentCache.set(makeDocKey(vault, slug), content);
+    setBoundedCache(makeDocKey(vault, slug), content);
   }
 }
 
@@ -46,7 +57,7 @@ export async function fetchDocContent(
         throw new Error(`Failed to load ${file.publicPath} (${res.status})`);
       }
       const text = await res.text();
-      docContentCache.set(key, text);
+      setBoundedCache(key, text);
       return text;
     })
     .finally(() => {
@@ -96,4 +107,25 @@ export function loadSearchIndex(): Promise<readonly SearchIndexEntry[]> {
     });
 
   return searchIndexPromise;
+}
+
+export function warmSearchIndexOnIdle(): void {
+  if (typeof window === 'undefined' || searchIndexCache || searchIndexPromise) {
+    return;
+  }
+  const conn = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection;
+  if (conn?.saveData) return;
+
+  const schedule =
+    typeof window.requestIdleCallback === 'function'
+      ? (cb: () => void) => window.requestIdleCallback(cb, { timeout: 3500 })
+      : (cb: () => void) => window.setTimeout(cb, 1400);
+
+  schedule(() => {
+    void loadSearchIndex().catch(() => {
+      // Silent idle warm failure
+    });
+  });
 }

@@ -110,7 +110,7 @@ export function ColorSchemePicker() {
           <span
             suppressHydrationWarning
             title="Auto color rotation active"
-            className="absolute -bottom-0.5 -right-0.5 px-1 py-[1px] text-[9px] font-black leading-none rounded-full bg-accent text-black border border-black dark:border-surface-dark"
+            className="absolute -bottom-0.5 -right-0.5 px-1 py-[1px] text-[9px] font-black leading-none rounded-full bg-accent text-[var(--accent-foreground,#000)] border border-black dark:border-surface-dark"
           >
             A
           </span>

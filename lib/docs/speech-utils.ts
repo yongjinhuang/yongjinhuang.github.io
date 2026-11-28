@@ -31,13 +31,24 @@ function hasSignificantCjk(text: string): boolean {
 }
 
 function cleanLineForSpeech(raw: string): string {
-  return stripMarkdownFormatting(raw)
+  const withoutLatex = raw
+    .replace(
+      /^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|EXAMPLE|SUMMARY)\][+-]?\s*/i,
+      '$1: '
+    )
+    .replace(/\\rightarrow\b|\\to\b/g, ' to ')
+    .replace(/\\approx\b/g, ' approximately ')
+    .replace(/\\times\b/g, ' times ')
+    .replace(/\\le\b|\\leq\b/g, ' at most ')
+    .replace(/\\ge\b|\\geq\b/g, ' at least ');
+
+  return stripMarkdownFormatting(withoutLatex)
     .replace(/^>\s*/, '')
     .replace(/^[-*+]\s+\[[ xX]\]\s+/, '')
     .replace(/^[-*+]\s+/, '')
     .replace(/^\d+\.\s+/, '')
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/[─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬▲▼◄►]/g, ' ')
+    .replace(/[─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬▲▼◄►\\]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

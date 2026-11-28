@@ -1,18 +1,25 @@
-/* highlight.js base styles */
+/* highlight.js base styles — padding & background are owned by CodeBlock container */
 pre code.hljs {
   display: block;
-  overflow-x: auto;
-  padding: 1em;
+  background: transparent;
+  padding: 0;
 }
 
 code.hljs {
-  padding: 3px 5px;
+  background: transparent;
+  padding: 0;
 }
 
 /* ===== GitHub (default) ===== */
+[data-code-theme='github'] {
+  --code-bg: #f8fafc;
+  --code-fg: #24292e;
+  --code-header-bg: #f1f5f9;
+  --code-border: rgba(15, 23, 42, 0.11);
+  --code-gutter-fg: #64748b;
+}
 [data-code-theme='github'] .hljs {
-  color: #24292e;
-  background: #ffffff;
+  color: var(--code-fg);
 }
 [data-code-theme='github'] .hljs-doctag,
 [data-code-theme='github'] .hljs-keyword,
@@ -53,7 +60,8 @@ code.hljs {
 [data-code-theme='github'] .hljs-comment,
 [data-code-theme='github'] .hljs-code,
 [data-code-theme='github'] .hljs-formula {
-  color: #6a737d;
+  color: #57606a;
+  font-style: italic;
 }
 [data-code-theme='github'] .hljs-name,
 [data-code-theme='github'] .hljs-quote,
@@ -89,9 +97,15 @@ code.hljs {
 }
 
 /* ===== GitHub Dark ===== */
+[data-code-theme='github-dark'] {
+  --code-bg: #0d1117;
+  --code-fg: #e6edf3;
+  --code-header-bg: #161b22;
+  --code-border: rgba(240, 246, 252, 0.12);
+  --code-gutter-fg: #7d8590;
+}
 [data-code-theme='github-dark'] .hljs {
-  color: #c9d1d9;
-  background: #0d1117;
+  color: var(--code-fg);
 }
 [data-code-theme='github-dark'] .hljs-doctag,
 [data-code-theme='github-dark'] .hljs-keyword,
@@ -168,9 +182,15 @@ code.hljs {
 }
 
 /* ===== Monokai ===== */
+[data-code-theme='monokai'] {
+  --code-bg: #272822;
+  --code-fg: #f8f8f2;
+  --code-header-bg: #1e1f1c;
+  --code-border: rgba(248, 248, 242, 0.12);
+  --code-gutter-fg: #908c77;
+}
 [data-code-theme='monokai'] .hljs {
-  color: #f8f8f2;
-  background: #272822;
+  color: var(--code-fg);
 }
 [data-code-theme='monokai'] .hljs-doctag,
 [data-code-theme='monokai'] .hljs-keyword,
@@ -211,7 +231,8 @@ code.hljs {
 [data-code-theme='monokai'] .hljs-comment,
 [data-code-theme='monokai'] .hljs-code,
 [data-code-theme='monokai'] .hljs-formula {
-  color: #75715e;
+  color: #908c77;
+  font-style: italic;
 }
 [data-code-theme='monokai'] .hljs-name,
 [data-code-theme='monokai'] .hljs-quote,
@@ -242,9 +263,15 @@ code.hljs {
 }
 
 /* ===== Dracula ===== */
+[data-code-theme='dracula'] {
+  --code-bg: #282a36;
+  --code-fg: #f8f8f2;
+  --code-header-bg: #21222c;
+  --code-border: rgba(248, 248, 242, 0.12);
+  --code-gutter-fg: #7e8ec2;
+}
 [data-code-theme='dracula'] .hljs {
-  color: #f8f8f2;
-  background: #282a36;
+  color: var(--code-fg);
 }
 [data-code-theme='dracula'] .hljs-doctag,
 [data-code-theme='dracula'] .hljs-keyword,
@@ -285,7 +312,8 @@ code.hljs {
 [data-code-theme='dracula'] .hljs-comment,
 [data-code-theme='dracula'] .hljs-code,
 [data-code-theme='dracula'] .hljs-formula {
-  color: #6272a4;
+  color: #7e8ec2;
+  font-style: italic;
 }
 [data-code-theme='dracula'] .hljs-name,
 [data-code-theme='dracula'] .hljs-quote,
@@ -316,9 +344,15 @@ code.hljs {
 }
 
 /* ===== One Dark ===== */
+[data-code-theme='one-dark'] {
+  --code-bg: #282c34;
+  --code-fg: #abb2bf;
+  --code-header-bg: #21252b;
+  --code-border: rgba(171, 178, 191, 0.14);
+  --code-gutter-fg: #7f848e;
+}
 [data-code-theme='one-dark'] .hljs {
-  color: #abb2bf;
-  background: #282c34;
+  color: var(--code-fg);
 }
 [data-code-theme='one-dark'] .hljs-doctag,
 [data-code-theme='one-dark'] .hljs-keyword,
@@ -359,7 +393,7 @@ code.hljs {
 [data-code-theme='one-dark'] .hljs-comment,
 [data-code-theme='one-dark'] .hljs-code,
 [data-code-theme='one-dark'] .hljs-formula {
-  color: #5c6370;
+  color: #848b98;
   font-style: italic;
 }
 [data-code-theme='one-dark'] .hljs-name,
@@ -391,9 +425,15 @@ code.hljs {
 }
 
 /* ===== Nord ===== */
+[data-code-theme='nord'] {
+  --code-bg: #2e3440;
+  --code-fg: #d8dee9;
+  --code-header-bg: #272c36;
+  --code-border: rgba(216, 222, 233, 0.14);
+  --code-gutter-fg: #8392ae;
+}
 [data-code-theme='nord'] .hljs {
-  color: #d8dee9;
-  background: #2e3440;
+  color: var(--code-fg);
 }
 [data-code-theme='nord'] .hljs-doctag,
 [data-code-theme='nord'] .hljs-keyword,
@@ -434,7 +474,7 @@ code.hljs {
 [data-code-theme='nord'] .hljs-comment,
 [data-code-theme='nord'] .hljs-code,
 [data-code-theme='nord'] .hljs-formula {
-  color: #616e88;
+  color: #8896b3;
   font-style: italic;
 }
 [data-code-theme='nord'] .hljs-name,
@@ -466,9 +506,15 @@ code.hljs {
 }
 
 /* ===== Solarized Light ===== */
+[data-code-theme='solarized-light'] {
+  --code-bg: #fdf6e3;
+  --code-fg: #586e75;
+  --code-header-bg: #eee8d5;
+  --code-border: rgba(88, 110, 117, 0.2);
+  --code-gutter-fg: #657b83;
+}
 [data-code-theme='solarized-light'] .hljs {
-  color: #657b83;
-  background: #fdf6e3;
+  color: var(--code-fg);
 }
 [data-code-theme='solarized-light'] .hljs-doctag,
 [data-code-theme='solarized-light'] .hljs-keyword,
@@ -509,7 +555,7 @@ code.hljs {
 [data-code-theme='solarized-light'] .hljs-comment,
 [data-code-theme='solarized-light'] .hljs-code,
 [data-code-theme='solarized-light'] .hljs-formula {
-  color: #93a1a1;
+  color: #657b83;
   font-style: italic;
 }
 [data-code-theme='solarized-light'] .hljs-name,

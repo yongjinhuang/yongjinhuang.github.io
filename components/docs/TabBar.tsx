@@ -76,6 +76,10 @@ export function TabBar({
     if (targetSlug) onSelectTab(targetSlug);
   };
 
+  if (tabs.length <= 1 && !splitSlug) {
+    return null;
+  }
+
   return (
     <div
       ref={scrollerRef}
@@ -88,10 +92,7 @@ export function TabBar({
           scrollerRef.current.scrollLeft += e.deltaY;
         }
       }}
-      className={cn(
-        'items-center overflow-x-auto scrollbar-thin bg-gray-100/80 dark:bg-[#0d0d12] border-b border-gray-200/80 dark:border-white/10 px-2 shrink-0 h-9',
-        tabs.length <= 1 ? 'hidden md:flex' : 'flex'
-      )}
+      className="hidden md:flex items-center overflow-x-auto scrollbar-thin bg-[var(--docs-chrome-bg)] border-b border-[var(--docs-border)] px-2 shrink-0 h-9"
     >
       <div
         role="tablist"
@@ -123,13 +124,13 @@ export function TabBar({
               }}
               onMouseEnter={() => prefetchDocContent(vaultName ?? '', file)}
               className={cn(
-                'group relative flex items-center gap-0.5 shrink-0 h-full border-r border-gray-200/70 dark:border-white/10 transition-colors duration-150',
+                'group relative flex items-center gap-0.5 shrink-0 h-full border-r border-[var(--docs-border)] transition-colors duration-150',
                 'text-xs font-medium max-w-[230px]',
                 isActive
-                  ? 'bg-white dark:bg-[#121218] text-gray-900 dark:text-white font-semibold'
+                  ? 'bg-[var(--docs-canvas-bg)] text-[var(--docs-heading-fg)] font-semibold'
                   : isSplit
-                    ? 'bg-accent/10 text-accent'
-                    : 'text-gray-500 dark:text-gray-400 hover:bg-gray-200/60 dark:hover:bg-white/5 hover:text-gray-800 dark:hover:text-gray-200'
+                    ? 'bg-accent/10 text-accent-text'
+                    : 'text-[var(--docs-muted-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5 hover:text-[var(--docs-heading-fg)]'
               )}
             >
               {isActive && (
@@ -169,6 +170,7 @@ export function TabBar({
               </button>
               <button
                 type="button"
+                tabIndex={isActive ? 0 : -1}
                 onClick={(e) => {
                   e.stopPropagation();
                   onSplitTab(slug);
@@ -183,7 +185,7 @@ export function TabBar({
                   'hidden md:inline-flex p-1.5 lg:p-1 rounded opacity-70 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity',
                   'hover:bg-black/10 dark:hover:bg-white/10',
                   isSplit &&
-                    'opacity-100 [@media(hover:hover)]:opacity-100 text-accent'
+                    'opacity-100 [@media(hover:hover)]:opacity-100 text-accent-text'
                 )}
                 title={isSplit ? 'Close split' : 'Open in split view'}
               >
@@ -192,6 +194,7 @@ export function TabBar({
               {tabs.length > 1 && (
                 <button
                   type="button"
+                  tabIndex={isActive ? 0 : -1}
                   onClick={(e) => {
                     e.stopPropagation();
                     onCloseTab(slug);

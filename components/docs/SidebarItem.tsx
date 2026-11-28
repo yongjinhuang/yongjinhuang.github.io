@@ -33,6 +33,7 @@ export function SidebarItem({
     <button
       ref={ref}
       type="button"
+      title={file.title}
       onClick={() => onSelect(file.slug)}
       onMouseEnter={() => prefetchDocContent(vaultName ?? '', file)}
       onTouchStart={() => prefetchDocContent(vaultName ?? '', file)}
@@ -41,15 +42,15 @@ export function SidebarItem({
         'w-full text-left px-2.5 py-2.5 lg:py-1.5 rounded-md flex items-center gap-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
         'text-xs font-medium',
         isSelected
-          ? 'bg-accent/15 text-accent font-semibold'
-          : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white'
+          ? 'bg-accent/12 text-accent-text font-semibold'
+          : 'text-[var(--docs-body-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5 hover:text-[var(--docs-heading-fg)]'
       )}
     >
       <HiDocumentText
         aria-hidden="true"
         className={cn(
           'w-3.5 h-3.5 shrink-0',
-          isSelected ? 'text-accent' : 'text-gray-400 dark:text-gray-500'
+          isSelected ? 'text-accent-text' : 'text-[var(--docs-muted-fg)]'
         )}
       />
       <span className="truncate">{file.title}</span>

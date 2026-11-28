@@ -27,6 +27,7 @@ export {
   prefetchDocContent,
   getCachedSearchIndex,
   loadSearchIndex,
+  warmSearchIndexOnIdle,
 } from './content-loader';
 export {
   KOKORO_VOICES,
