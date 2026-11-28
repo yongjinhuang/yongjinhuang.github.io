@@ -15,8 +15,10 @@ import {
   HiHashtag,
   HiChevronDown,
   HiChevronUp,
+  HiEye,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import { HtmlSandboxPreview } from './HtmlSandboxPreview';
 
 const COLLAPSE_LINE_THRESHOLD = 42;
 
@@ -38,9 +40,15 @@ export function CodeBlock({
   const [copied, setCopied] = useState(false);
   const [wrapped, setWrapped] = useState(defaultWrap);
   const [showLineNumbers, setShowLineNumbers] = useState(defaultLineNumbers);
+  const [showHtmlPreview, setShowHtmlPreview] = useState(false);
   const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const trimmedCode = useMemo(() => rawCode.replace(/\n$/, ''), [rawCode]);
+  const canPreviewHtml = useMemo(
+    () =>
+      language.toLowerCase() === 'html' && /<[a-z!][\s\S]*>/i.test(trimmedCode),
+    [language, trimmedCode]
+  );
   const lineCount = useMemo(
     () => (trimmedCode ? trimmedCode.split('\n').length : 1),
     [trimmedCode]
@@ -83,6 +91,16 @@ export function CodeBlock({
   const isPlainDiagram = !language || language === 'text' || language === 'txt';
   const effectiveLineNumbers = showLineNumbers && !wrapped && lineCount > 1;
 
+  if (canPreviewHtml && showHtmlPreview) {
+    return (
+      <HtmlSandboxPreview
+        html={trimmedCode}
+        title="HTML Snippet Preview"
+        defaultTab="preview"
+      />
+    );
+  }
+
   return (
     <div
       className="my-5 rounded-xl border overflow-hidden shadow-2xs"
@@ -112,6 +130,18 @@ export function CodeBlock({
           )}
         </div>
         <div className="flex items-center gap-1">
+          {canPreviewHtml && (
+            <button
+              type="button"
+              onClick={() => setShowHtmlPreview(true)}
+              aria-label="Render HTML snippet in live sandbox preview"
+              title="Run interactive HTML preview"
+              className="inline-flex items-center gap-1 px-2 py-1 sm:py-0.5 rounded text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <HiEye aria-hidden="true" className="w-3.5 h-3.5" />
+              <span>Preview</span>
+            </button>
+          )}
           {lineCount > 1 && !wrapped && (
             <button
               type="button"

@@ -18,6 +18,8 @@ import {
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeKatex from 'rehype-katex';
 import rehypeHighlight from 'rehype-highlight';
 import {
@@ -52,23 +54,43 @@ import {
 } from './ReaderAppearancePicker';
 import { CodeBlock } from './CodeBlock';
 import { MermaidDiagram } from './MermaidDiagram';
+import { HtmlSandboxPreview } from './HtmlSandboxPreview';
+import {
+  DocTabs,
+  DocTab,
+  DocCards,
+  DocCard,
+  DocSteps,
+  DocStep,
+  DocAccordion,
+  DocBadge,
+  DocCalloutTag,
+  DocColumns,
+} from './RichMarkdownWidgets';
 
 interface MathAstNode {
   type?: string;
   value?: string;
+  meta?: string;
   position?: {
     start?: { offset?: number };
     end?: { offset?: number };
   };
   data?: {
-    hProperties?: { className?: string[] };
+    hProperties?: Record<string, unknown>;
     hChildren?: Array<{ type?: string; value?: string }>;
   };
   children?: MathAstNode[];
 }
 
-function remarkMathNormalize() {
+function remarkMathAndCodeMeta() {
   const walk = (node: MathAstNode) => {
+    if (node.type === 'code' && typeof node.meta === 'string' && node.meta) {
+      node.data ??= {};
+      node.data.hProperties ??= {};
+      node.data.hProperties['data-meta'] = node.meta;
+    }
+
     if (
       (node.type === 'math' || node.type === 'inlineMath') &&
       typeof node.value === 'string'
@@ -97,20 +119,206 @@ function remarkMathNormalize() {
   };
 }
 
+const CUSTOM_COMPONENT_TAGS = [
+  'tabs',
+  'tab',
+  'doc-tabs',
+  'doc-tab',
+  'cards',
+  'card',
+  'doc-cards',
+  'doc-card',
+  'steps',
+  'step',
+  'doc-steps',
+  'doc-step',
+  'callout',
+  'doc-callout',
+  'accordion',
+  'doc-accordion',
+  'badge',
+  'doc-badge',
+  'columns',
+  'doc-columns',
+] as const;
+
+const RICH_HTML_TAGS = [
+  'section',
+  'article',
+  'aside',
+  'header',
+  'footer',
+  'nav',
+  'figure',
+  'figcaption',
+  'mark',
+  'abbr',
+  'dfn',
+  'time',
+  'small',
+  'u',
+  'wbr',
+  'video',
+  'audio',
+  'source',
+  'svg',
+  'g',
+  'path',
+  'rect',
+  'circle',
+  'ellipse',
+  'line',
+  'polyline',
+  'polygon',
+  'text',
+  'tspan',
+  'defs',
+  'marker',
+] as const;
+
+const DOCS_SANITIZE_SCHEMA = {
+  ...defaultSchema,
+  clobberPrefix: '',
+  tagNames: [
+    ...(defaultSchema.tagNames ?? []),
+    ...RICH_HTML_TAGS,
+    ...CUSTOM_COMPONENT_TAGS,
+  ],
+  attributes: {
+    ...defaultSchema.attributes,
+    '*': [
+      ...(defaultSchema.attributes?.['*'] ?? []),
+      'className',
+      'id',
+      'title',
+      'role',
+      'ariaLabel',
+      'ariaHidden',
+      'data*',
+      'align',
+    ],
+    code: [
+      ...(defaultSchema.attributes?.code ?? []),
+      ['className', /^language-./, 'math-inline', 'math-display'],
+      'dataMeta',
+      'data*',
+    ],
+    svg: [
+      'viewBox',
+      'width',
+      'height',
+      'fill',
+      'stroke',
+      'strokeWidth',
+      'xmlns',
+    ],
+    path: [
+      'd',
+      'fill',
+      'stroke',
+      'strokeWidth',
+      'strokeLinecap',
+      'strokeLinejoin',
+    ],
+    rect: [
+      'x',
+      'y',
+      'width',
+      'height',
+      'rx',
+      'ry',
+      'fill',
+      'stroke',
+      'strokeWidth',
+    ],
+    circle: ['cx', 'cy', 'r', 'fill', 'stroke', 'strokeWidth'],
+    ellipse: ['cx', 'cy', 'rx', 'ry', 'fill', 'stroke', 'strokeWidth'],
+    line: [
+      'x1',
+      'y1',
+      'x2',
+      'y2',
+      'stroke',
+      'strokeWidth',
+      'strokeDasharray',
+      'markerEnd',
+    ],
+    polyline: ['points', 'fill', 'stroke', 'strokeWidth'],
+    polygon: ['points', 'fill', 'stroke', 'strokeWidth'],
+    text: [
+      'x',
+      'y',
+      'dx',
+      'dy',
+      'fontSize',
+      'fontWeight',
+      'textAnchor',
+      'fill',
+    ],
+    marker: [
+      'id',
+      'viewBox',
+      'refX',
+      'refY',
+      'markerWidth',
+      'markerHeight',
+      'orient',
+    ],
+    video: [
+      'src',
+      'controls',
+      'loop',
+      'muted',
+      'playsInline',
+      'poster',
+      'width',
+      'height',
+    ],
+    audio: ['src', 'controls', 'loop', 'preload'],
+    source: ['src', 'type'],
+    tabs: ['items', 'labels', 'default', 'defaultIndex'],
+    'doc-tabs': ['items', 'labels', 'default', 'defaultIndex'],
+    tab: ['title', 'label'],
+    'doc-tab': ['title', 'label'],
+    cards: ['cols'],
+    'doc-cards': ['cols'],
+    card: ['title', 'icon', 'badge', 'metric', 'href'],
+    'doc-card': ['title', 'icon', 'badge', 'metric', 'href'],
+    steps: [],
+    'doc-steps': [],
+    step: ['title'],
+    'doc-step': ['title'],
+    callout: ['type', 'title'],
+    'doc-callout': ['type', 'title'],
+    accordion: ['title', 'open'],
+    'doc-accordion': ['title', 'open'],
+    badge: ['variant'],
+    'doc-badge': ['variant'],
+    columns: ['cols'],
+    'doc-columns': ['cols'],
+  },
+};
+
 type RemarkPlugins = ComponentProps<typeof ReactMarkdown>['remarkPlugins'];
 type RehypePlugins = ComponentProps<typeof ReactMarkdown>['rehypePlugins'];
 
 const REMARK_PLUGINS: RemarkPlugins = [
   remarkGfm,
   remarkMath,
-  remarkMathNormalize,
+  remarkMathAndCodeMeta,
 ];
 const REHYPE_PLUGINS: RehypePlugins = [
+  rehypeRaw,
+  [rehypeSanitize, DOCS_SANITIZE_SCHEMA],
   [rehypeKatex, { strict: false }],
   [rehypeHighlight, { ignoreMissing: true }],
 ];
 
-type CodeChildProps = { className?: string; children?: ReactNode };
+type CodeChildProps = {
+  className?: string;
+  'data-meta'?: string;
+  children?: ReactNode;
+};
 type AstPositionNode = {
   position?: {
     start?: { line?: number };
@@ -809,18 +1017,92 @@ function createMarkdownComponents({
     ])
   );
 
+  const cardRenderer = (props: {
+    title?: string;
+    icon?: string;
+    badge?: string;
+    metric?: string;
+    href?: string;
+    children?: ReactNode;
+  }) => (
+    <DocCard
+      {...props}
+      fileCategory={fileCategory}
+      vaultName={vaultName}
+      knownVaults={knownVaults}
+      onFileSelect={onFileSelect}
+      onAnchorClick={onAnchorClick}
+    />
+  );
+
+  const customWidgets: Record<string, unknown> = {
+    tabs: DocTabs,
+    'doc-tabs': DocTabs,
+    tab: DocTab,
+    'doc-tab': DocTab,
+    cards: DocCards,
+    'doc-cards': DocCards,
+    card: cardRenderer,
+    'doc-card': cardRenderer,
+    steps: DocSteps,
+    'doc-steps': DocSteps,
+    step: DocStep,
+    'doc-step': DocStep,
+    callout: DocCalloutTag,
+    'doc-callout': DocCalloutTag,
+    accordion: DocAccordion,
+    'doc-accordion': DocAccordion,
+    badge: DocBadge,
+    'doc-badge': DocBadge,
+    columns: DocColumns,
+    'doc-columns': DocColumns,
+  };
+
   return {
     ...STATIC_TAG_COMPONENTS,
+    ...(customWidgets as Partial<Components>),
     ...headings,
     pre: ({ children }) => {
       const child = Array.isArray(children) ? children[0] : children;
       const el = isValidElement<CodeChildProps>(child) ? child : null;
       const cls = el?.props.className || '';
+      const meta = el?.props['data-meta'] || '';
       const rawCode = md.getTextContent(el ? el.props.children : children);
       if (/language-(mermaid|sequence|flowchart|graph)/.test(cls)) {
         return <MermaidDiagram chart={rawCode} />;
       }
       const language = /language-([\w-]+)/.exec(cls)?.[1] ?? '';
+      const lowerLang = language.toLowerCase();
+      const isLiveHtml =
+        lowerLang === 'html-preview' ||
+        lowerLang === 'html-live' ||
+        (lowerLang === 'html' && /\b(preview|live)\b/i.test(meta));
+
+      if (isLiveHtml) {
+        const titleMatch = /\btitle=(?:"([^"]+)"|'([^']+)')/.exec(meta);
+        const customTitle = titleMatch?.[1] ?? titleMatch?.[2];
+        return (
+          <HtmlSandboxPreview
+            html={rawCode}
+            title={customTitle}
+            onNavigateRelativeHref={(href) => {
+              const resolved = md.resolveRelativeDocLink(
+                href,
+                fileCategory,
+                vaultName,
+                knownVaults
+              );
+              if (resolved?.kind === 'doc') {
+                onFileSelect?.(resolved.slug, {
+                  vault: resolved.vault,
+                  hash: resolved.hash || undefined,
+                });
+              }
+            }}
+          />
+        );
+      }
+
       return (
         <CodeBlock
           language={language}

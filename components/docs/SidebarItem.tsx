@@ -4,7 +4,7 @@ import { useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent } from '@/lib/docs';
-import { HiDocumentText } from 'react-icons/hi2';
+import { HiDocumentText, HiCodeBracketSquare } from 'react-icons/hi2';
 
 interface SidebarItemProps {
   readonly file: InterviewFileMeta;
@@ -46,14 +46,29 @@ export function SidebarItem({
           : 'text-[var(--docs-body-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5 hover:text-[var(--docs-heading-fg)]'
       )}
     >
-      <HiDocumentText
-        aria-hidden="true"
-        className={cn(
-          'w-3.5 h-3.5 shrink-0',
-          isSelected ? 'text-accent-text' : 'text-[var(--docs-muted-fg)]'
-        )}
-      />
-      <span className="truncate">{file.title}</span>
+      {file.kind === 'html' ? (
+        <HiCodeBracketSquare
+          aria-hidden="true"
+          className={cn(
+            'w-3.5 h-3.5 shrink-0',
+            isSelected ? 'text-accent-text' : 'text-accent-text/80'
+          )}
+        />
+      ) : (
+        <HiDocumentText
+          aria-hidden="true"
+          className={cn(
+            'w-3.5 h-3.5 shrink-0',
+            isSelected ? 'text-accent-text' : 'text-[var(--docs-muted-fg)]'
+          )}
+        />
+      )}
+      <span className="truncate flex-1">{file.title}</span>
+      {file.kind === 'html' && (
+        <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-accent/12 text-accent-text shrink-0">
+          HTML
+        </span>
+      )}
     </button>
   );
 }

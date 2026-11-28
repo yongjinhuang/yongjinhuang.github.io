@@ -28,6 +28,7 @@ import { useTheme } from '@/components/theme';
 import { DocsHeader } from './DocsHeader';
 import { Sidebar } from './Sidebar';
 import { MarkdownContent } from './MarkdownContent';
+import { HtmlVaultDocument } from './HtmlSandboxPreview';
 import {
   TableOfContents,
   getFilteredTocItems,
@@ -1398,26 +1399,45 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 }}
                 className="h-full overflow-y-auto scrollbar-thin"
               >
-                <MarkdownContent
-                  file={selectedFile}
-                  content={mainContent}
-                  isLoading={mainLoading}
-                  loadError={mainError}
-                  onRetryLoad={handleRetryLoad}
-                  onFileSelect={handleNavigateDoc}
-                  onNavigateHash={handleNavigateHash}
-                  codeTheme={codeTheme}
-                  codeWrap={codeWrap}
-                  appearance={appearance}
-                  audioOpen={audioOpen}
-                  categoryLabelMap={categoryLabelMap}
-                  vaultName={vault}
-                  vaultLabel={activeVaultLabel}
-                  categoryLabel={activeCategoryLabel}
-                  knownVaults={knownVaultNames}
-                  prevFile={prevFile}
-                  nextFile={nextFile}
-                />
+                {selectedFile.kind === 'html' ? (
+                  <HtmlVaultDocument
+                    file={selectedFile}
+                    content={mainContent}
+                    isLoading={mainLoading}
+                    loadError={mainError}
+                    onRetryLoad={handleRetryLoad}
+                    onFileSelect={handleNavigateDoc}
+                    audioOpen={audioOpen}
+                    categoryLabelMap={categoryLabelMap}
+                    vaultName={vault}
+                    vaultLabel={activeVaultLabel}
+                    categoryLabel={activeCategoryLabel}
+                    knownVaults={knownVaultNames}
+                    prevFile={prevFile}
+                    nextFile={nextFile}
+                  />
+                ) : (
+                  <MarkdownContent
+                    file={selectedFile}
+                    content={mainContent}
+                    isLoading={mainLoading}
+                    loadError={mainError}
+                    onRetryLoad={handleRetryLoad}
+                    onFileSelect={handleNavigateDoc}
+                    onNavigateHash={handleNavigateHash}
+                    codeTheme={codeTheme}
+                    codeWrap={codeWrap}
+                    appearance={appearance}
+                    audioOpen={audioOpen}
+                    categoryLabelMap={categoryLabelMap}
+                    vaultName={vault}
+                    vaultLabel={activeVaultLabel}
+                    categoryLabel={activeCategoryLabel}
+                    knownVaults={knownVaultNames}
+                    prevFile={prevFile}
+                    nextFile={nextFile}
+                  />
+                )}
               </div>
             ) : (
               <div className="p-12 text-center">

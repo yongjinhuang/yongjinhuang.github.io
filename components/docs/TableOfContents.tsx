@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import {
   stripMarkdownFormatting,
   buildHeadingIdMap,
+  extractHtmlHeadings,
   findHeadingBySlug,
 } from '@/lib/docs';
 
@@ -27,6 +28,9 @@ interface TableOfContentsProps {
 
 export function parseTocItems(markdown: string): readonly TocItem[] {
   if (!markdown) return [];
+  if (/^\s*<!doctype\s+html/i.test(markdown) || /<html[\s>]/i.test(markdown)) {
+    return extractHtmlHeadings(markdown);
+  }
   const lines = markdown.split('\n');
   const headingIdMap = buildHeadingIdMap(markdown);
   const items: TocItem[] = [];

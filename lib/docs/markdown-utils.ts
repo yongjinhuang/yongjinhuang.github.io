@@ -234,6 +234,85 @@ export interface ResolvedDocLink {
   readonly hash: string;
 }
 
+function decodeBasicHtmlEntities(raw: string): string {
+  return raw
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&bull;/gi, '•')
+    .replace(/&rarr;/gi, '→')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+}
+
+export function extractHtmlTitle(html: string, fallback: string): string {
+  const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+  if (titleMatch) {
+    const cleaned = decodeBasicHtmlEntities(
+      titleMatch[1].replace(/<[^>]+>/g, '')
+    )
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned) return cleaned;
+  }
+  const h1Match = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  if (h1Match) {
+    const cleaned = decodeBasicHtmlEntities(h1Match[1].replace(/<[^>]+>/g, ''))
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned) return cleaned;
+  }
+  return fallback;
+}
+
+export function extractHtmlHeadings(
+  html: string
+): readonly SearchHeadingItem[] {
+  const withoutScripts = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const headings: SearchHeadingItem[] = [];
+  const counts = new Map<string, number>();
+  const re = /<h([1-4])([^>]*)>([\s\S]*?)<\/h\1>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = re.exec(withoutScripts)) !== null) {
+    const level = Number(match[1]);
+    const attrs = match[2] ?? '';
+    const text = decodeBasicHtmlEntities(match[3].replace(/<[^>]+>/g, ''))
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text) continue;
+
+    const idMatch = /\bid=["']([^"']+)["']/i.exec(attrs);
+    const explicitId = idMatch?.[1]?.trim();
+    const base = explicitId || slugify(text) || 'section';
+    const seen = counts.get(base) ?? 0;
+    counts.set(base, seen + 1);
+    headings.push({
+      level,
+      text,
+      slug: explicitId ?? (seen === 0 ? base : `${base}-${seen}`),
+    });
+  }
+
+  return headings;
+}
+
+export function extractHtmlPlainText(html: string): string {
+  const withoutBlocks = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
+  return decodeBasicHtmlEntities(withoutBlocks.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function resolveRelativeDocLink(
   href: string | undefined,
   currentCategory: string | undefined,
@@ -271,11 +350,11 @@ export function resolveRelativeDocLink(
     decodedPath = rawPath;
   }
 
-  if (!decodedPath.toLowerCase().endsWith('.md')) {
+  if (!/\.(md|html?)$/i.test(decodedPath)) {
     return null;
   }
 
-  const withoutExt = decodedPath.replace(/\.md$/i, '');
+  const withoutExt = decodedPath.replace(/\.(md|html?)$/i, '');
   const isTopLevelCategory = currentCategory === currentVault;
   const baseSegments = [
     currentVault,

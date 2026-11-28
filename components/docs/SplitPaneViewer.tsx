@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { MarkdownContent } from './MarkdownContent';
+import { HtmlVaultDocument } from './HtmlSandboxPreview';
 import type { ReaderAppearancePrefs } from './ReaderAppearancePicker';
 import { HiXMark, HiArrowsRightLeft } from 'react-icons/hi2';
 
@@ -186,27 +187,47 @@ export function SplitPaneViewer({
           onScroll={() => onActivePaneChange('left')}
           className="flex-1 overflow-y-auto scrollbar-thin"
         >
-          <MarkdownContent
-            file={mainFile}
-            content={mainContent}
-            isLoading={mainLoading}
-            loadError={mainError}
-            onRetryLoad={onRetryMain}
-            onFileSelect={onMainFileSelect}
-            onNavigateHash={onNavigateHash}
-            codeTheme={codeTheme}
-            codeWrap={codeWrap}
-            appearance={appearance}
-            audioOpen={audioOpen}
-            categoryLabelMap={categoryLabelMap}
-            vaultName={vaultName}
-            vaultLabel={vaultLabel}
-            categoryLabel={mainCategoryLabel}
-            knownVaults={knownVaults}
-            prevFile={mainPrevFile}
-            nextFile={mainNextFile}
-            compactHeader
-          />
+          {mainFile.kind === 'html' ? (
+            <HtmlVaultDocument
+              file={mainFile}
+              content={mainContent}
+              isLoading={mainLoading}
+              loadError={mainError}
+              onRetryLoad={onRetryMain}
+              onFileSelect={onMainFileSelect}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              vaultName={vaultName ?? 'interviews'}
+              vaultLabel={vaultLabel}
+              categoryLabel={mainCategoryLabel}
+              knownVaults={knownVaults}
+              prevFile={mainPrevFile}
+              nextFile={mainNextFile}
+              compactHeader
+            />
+          ) : (
+            <MarkdownContent
+              file={mainFile}
+              content={mainContent}
+              isLoading={mainLoading}
+              loadError={mainError}
+              onRetryLoad={onRetryMain}
+              onFileSelect={onMainFileSelect}
+              onNavigateHash={onNavigateHash}
+              codeTheme={codeTheme}
+              codeWrap={codeWrap}
+              appearance={appearance}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              vaultName={vaultName}
+              vaultLabel={vaultLabel}
+              categoryLabel={mainCategoryLabel}
+              knownVaults={knownVaults}
+              prevFile={mainPrevFile}
+              nextFile={mainNextFile}
+              compactHeader
+            />
+          )}
         </div>
       </div>
 
@@ -322,27 +343,47 @@ export function SplitPaneViewer({
           onScroll={() => onActivePaneChange('right')}
           className="flex-1 overflow-y-auto scrollbar-thin"
         >
-          <MarkdownContent
-            file={splitFile}
-            content={splitContent}
-            isLoading={splitLoading}
-            loadError={splitError}
-            onRetryLoad={onRetrySplit}
-            onFileSelect={onSplitFileSelect}
-            onNavigateHash={onNavigateHash}
-            codeTheme={codeTheme}
-            codeWrap={codeWrap}
-            appearance={appearance}
-            audioOpen={audioOpen}
-            categoryLabelMap={categoryLabelMap}
-            vaultName={vaultName}
-            vaultLabel={vaultLabel}
-            categoryLabel={splitCategoryLabel}
-            knownVaults={knownVaults}
-            prevFile={splitPrevFile}
-            nextFile={splitNextFile}
-            compactHeader
-          />
+          {splitFile.kind === 'html' ? (
+            <HtmlVaultDocument
+              file={splitFile}
+              content={splitContent}
+              isLoading={splitLoading}
+              loadError={splitError}
+              onRetryLoad={onRetrySplit}
+              onFileSelect={onSplitFileSelect}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              vaultName={vaultName ?? 'interviews'}
+              vaultLabel={vaultLabel}
+              categoryLabel={splitCategoryLabel}
+              knownVaults={knownVaults}
+              prevFile={splitPrevFile}
+              nextFile={splitNextFile}
+              compactHeader
+            />
+          ) : (
+            <MarkdownContent
+              file={splitFile}
+              content={splitContent}
+              isLoading={splitLoading}
+              loadError={splitError}
+              onRetryLoad={onRetrySplit}
+              onFileSelect={onSplitFileSelect}
+              onNavigateHash={onNavigateHash}
+              codeTheme={codeTheme}
+              codeWrap={codeWrap}
+              appearance={appearance}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              vaultName={vaultName}
+              vaultLabel={vaultLabel}
+              categoryLabel={splitCategoryLabel}
+              knownVaults={knownVaults}
+              prevFile={splitPrevFile}
+              nextFile={splitNextFile}
+              compactHeader
+            />
+          )}
         </div>
       </div>
     </div>

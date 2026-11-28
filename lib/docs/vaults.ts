@@ -12,6 +12,9 @@ import {
   computeReadingStats,
   extractHeadings,
   extractSearchablePlainText,
+  extractHtmlTitle,
+  extractHtmlHeadings,
+  extractHtmlPlainText,
 } from './markdown-utils';
 
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
@@ -147,12 +150,20 @@ function formatLabel(slug: string): string {
   return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-function extractTitle(content: string, filename: string): string {
+function extractTitle(
+  content: string,
+  filename: string,
+  isHtml: boolean
+): string {
+  const fallback = formatLabel(filename.replace(/\.(md|html?)$/i, ''));
+  if (isHtml) {
+    return extractHtmlTitle(content, fallback);
+  }
   const match = content.match(/^#\s+(.+)$/m);
   if (match) {
     return match[1].trim();
   }
-  return formatLabel(filename.replace(/\.md$/, ''));
+  return fallback;
 }
 
 function readMarkdownFiles(
@@ -164,21 +175,23 @@ function readMarkdownFiles(
   try {
     const filenames = fs
       .readdirSync(dir)
-      .filter((f) => f.endsWith('.md'))
+      .filter((f) => /\.(md|html?)$/i.test(f))
       .sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
       );
 
     return filenames.map((filename) => {
+      const isHtml = /\.html?$/i.test(filename);
       const filePath = path.join(dir, filename);
       const content = fs.readFileSync(filePath, 'utf-8');
-      const slugBase = filename.replace(/\.md$/, '');
+      const slugBase = filename.replace(/\.(md|html?)$/i, '');
       const slug = `${category}/${slugBase}`;
-      const title = extractTitle(content, filename);
+      const title = extractTitle(content, filename, isHtml);
       const publicPath = isTopLevel
         ? `/vaults/${vaultName}/${filename}`
         : `/vaults/${vaultName}/${category}/${filename}`;
-      const { wordCount, readingMinutes } = computeReadingStats(content);
+      const statsInput = isHtml ? extractHtmlPlainText(content) : content;
+      const { wordCount, readingMinutes } = computeReadingStats(statsInput);
 
       return {
         slug,
@@ -189,6 +202,7 @@ function readMarkdownFiles(
         publicPath,
         wordCount,
         readingMinutes,
+        kind: isHtml ? 'html' : 'markdown',
       };
     });
   } catch {
@@ -309,7 +323,11 @@ export function getVaultCategories(
 
   return Array.from(categoryMap.entries()).map(([name, catFiles]) => ({
     name,
-    label: CATEGORY_LABELS[name] ?? formatLabel(name),
+    label:
+      CATEGORY_LABELS[name] ??
+      (name === vaultName && categoryMap.size > 1
+        ? 'Overview & Interactive Maps'
+        : formatLabel(name)),
     files: catFiles,
   }));
 }
@@ -328,6 +346,7 @@ export function getVaultMetadataCategories(
       publicPath: f.publicPath,
       wordCount: f.wordCount,
       readingMinutes: f.readingMinutes,
+      kind: f.kind,
     })),
   }));
 }
@@ -345,6 +364,7 @@ export function buildSearchIndex(): readonly SearchIndexEntry[] {
     const categories = getVaultCategories(vault.name);
     for (const cat of categories) {
       for (const file of cat.files) {
+        const isHtml = file.kind === 'html';
         entries.push({
           vault: vault.name,
           vaultLabel: vault.label,
@@ -353,8 +373,13 @@ export function buildSearchIndex(): readonly SearchIndexEntry[] {
           slug: file.slug,
           title: file.title,
           publicPath: file.publicPath,
-          headings: extractHeadings(file.content),
-          text: extractSearchablePlainText(file.content),
+          kind: file.kind,
+          headings: isHtml
+            ? extractHtmlHeadings(file.content)
+            : extractHeadings(file.content),
+          text: isHtml
+            ? extractHtmlPlainText(file.content)
+            : extractSearchablePlainText(file.content),
         });
       }
     }

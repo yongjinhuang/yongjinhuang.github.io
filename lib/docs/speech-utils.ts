@@ -1,5 +1,9 @@
 import type { SearchHeadingItem } from '@/types';
-import { buildHeadingIdMap, stripMarkdownFormatting } from './markdown-utils';
+import {
+  buildHeadingIdMap,
+  extractHtmlPlainText,
+  stripMarkdownFormatting,
+} from './markdown-utils';
 
 export const KOKORO_VOICES = [
   { id: 'af_heart', label: 'Heart (US · Warm)', lang: 'en-US' },
@@ -145,6 +149,23 @@ export function extractSpeechSegments(
   markdown: string
 ): readonly SpeechSegment[] {
   if (!markdown) return [];
+
+  if (/^\s*<!doctype\s+html/i.test(markdown) || /<html[\s>]/i.test(markdown)) {
+    const plain = extractHtmlPlainText(markdown);
+    const chunks = splitIntoChunks(plain);
+    return chunks.map((chunk, idx) => {
+      const cjkDominant = isPredominantlyCjk(chunk);
+      return {
+        index: idx,
+        text: chunk,
+        kokoroText: cjkDominant ? chunk : buildKokoroEnglishText(chunk),
+        sectionTitle: '',
+        sectionSlug: '',
+        startLine: 1,
+        isCjk: cjkDominant,
+      };
+    });
+  }
 
   const lines = markdown.split('\n');
   const headingIdMap = buildHeadingIdMap(markdown);

@@ -1,3 +1,5 @@
+export type DocFileKind = 'markdown' | 'html';
+
 export interface VaultInfo {
   readonly name: string;
   readonly label: string;
@@ -11,6 +13,7 @@ export interface InterviewFileMeta {
   readonly publicPath: string;
   readonly wordCount: number;
   readonly readingMinutes: number;
+  readonly kind?: DocFileKind;
 }
 
 export interface InterviewFile extends InterviewFileMeta {
@@ -43,6 +46,7 @@ export interface SearchIndexEntry {
   readonly slug: string;
   readonly title: string;
   readonly publicPath: string;
+  readonly kind?: DocFileKind;
   readonly headings: readonly SearchHeadingItem[];
   readonly text: string;
 }
