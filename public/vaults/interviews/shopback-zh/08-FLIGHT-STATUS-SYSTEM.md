@@ -159,11 +159,11 @@ CREATE TABLE airport_names (
     name_type   VARCHAR(20) NOT NULL,      -- city, airport, alias, colloquial
     name        VARCHAR(200) NOT NULL,
     name_ascii  VARCHAR(200),              -- ASCII 转写，方便无音调搜索
-    priority    INT DEFAULT 0,             -- 同机场多个名称的排序权重
-
-    INDEX idx_name_search (name),
-    INDEX idx_locale (locale, name)
+    priority    INT DEFAULT 0              -- 同机场多个名称的排序权重
 );
+
+CREATE INDEX idx_airport_names_search ON airport_names (name);
+CREATE INDEX idx_airport_names_locale ON airport_names (locale, name);
 
 -- 示例数据
 -- iata=SIN, locale=en, type=airport, name="Singapore Changi Airport"
@@ -290,41 +290,79 @@ graph TD
 #### 伪代码实现
 
 ```python
+import asyncio
+import itertools
+
+
 class GDSGateway:
-    def __init__(self):
-        self.semaphore = asyncio.Semaphore(5)          # 并发上限
+    def __init__(self, max_concurrency: int = 5):
+        self.max_concurrency = max_concurrency
+        self.semaphore = asyncio.Semaphore(max_concurrency)  # 并发上限 = 5
         self.rate_limiter = TokenBucket(
-            capacity=1200,
-            refill_rate=20,        # 每秒补充 20 个 token
-            window=60              # 60 秒窗口
+            capacity=1200,     # 60s 突发上限 1200 次
+            refill_rate=20.0,  # 平均速率 1200 / 60s = 20 tokens/s
         )
-        self.queue = PriorityQueue(maxsize=10000)
+        self.queue: asyncio.PriorityQueue = asyncio.PriorityQueue(maxsize=10000)
+        self._seq = itertools.count()  # 同优先级 FIFO 决胜序号，避免比较 GDSRequest 实例报错
         self.circuit_breaker = CircuitBreaker(
             failure_threshold=10,
-            recovery_timeout=30
+            recovery_timeout=30,
         )
+        self._workers: list[asyncio.Task] = []
 
-    async def call_gds(self, request: GDSRequest) -> GDSResponse:
-        # 1. 熔断检查
+    def start(self) -> None:
+        if not self._workers:
+            self._workers = [
+                asyncio.create_task(self._worker_loop())
+                for _ in range(self.max_concurrency)
+            ]
+
+    async def stop(self) -> None:
+        for w in self._workers:
+            w.cancel()
+        await asyncio.gather(*self._workers, return_exceptions=True)
+        self._workers.clear()
+
+    async def call_gds(self, request: GDSRequest, timeout: float = 10.0) -> GDSResponse:
+        # 1. 熔断快速失败检查
         if self.circuit_breaker.is_open():
             raise GDSUnavailableError("Circuit breaker open")
 
-        # 2. 入队等待
-        await self.queue.put((request.priority, request))
+        loop = asyncio.get_running_loop()
+        future: asyncio.Future[GDSResponse] = loop.create_future()
 
-        # 3. 获取并发槽位
-        async with self.semaphore:
-            # 4. 获取速率 token
-            await self.rate_limiter.acquire()
+        # 2. 入有界优先级队列：(priority, seq, request, future)
+        try:
+            self.queue.put_nowait((request.priority, next(self._seq), request, future))
+        except asyncio.QueueFull:
+            raise GDSUnavailableError("GDS priority queue full")
 
-            # 5. 实际调用
+        # 3. 等待后台 Worker 按优先级出队并完成调用
+        return await asyncio.wait_for(future, timeout=timeout)
+
+    async def _worker_loop(self) -> None:
+        while True:
+            _, _, request, future = await self.queue.get()
             try:
-                response = await self._do_call(request)
-                self.circuit_breaker.record_success()
-                return response
-            except Exception as e:
+                if future.cancelled():
+                    continue
+                if self.circuit_breaker.is_open():
+                    future.set_exception(GDSUnavailableError("Circuit breaker open"))
+                    continue
+
+                # 4. 双重门控：先拿并发槽位 (max=5)，再拿速率令牌 (20/s)
+                async with self.semaphore:
+                    await self.rate_limiter.acquire()
+                    response = await self._do_call(request)
+                    self.circuit_breaker.record_success()
+                    if not future.done():
+                        future.set_result(response)
+            except Exception as exc:
                 self.circuit_breaker.record_failure()
-                raise
+                if not future.done():
+                    future.set_exception(exc)
+            finally:
+                self.queue.task_done()
 ```
 
 #### Token Bucket 实现细节
@@ -383,6 +421,394 @@ class TokenBucket:
 | 控制并发但不控速率 | 控制速率但不控并发 | 同时满足两个约束 |
 | 5 个请求可能在 1ms 内全部发出 | 可能瞬间发出 20 个并发请求 | 既不超并发也不超速率 |
 | 违反 1200/60s 限制 | 违反 5 并发限制 | 精确遵守 GDS 约束 |
+
+```html preview title="50:1 GDS 流量漏斗：SingleFlight 请求合并 + Semaphore(5) + TokenBucket(20/s) 实时模拟器"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .controls {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 10px; align-items: center;
+  }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+    margin-bottom: 3px; font-variant-numeric: tabular-nums;
+  }
+  .slider-head strong { color: var(--ink); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .btn-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; justify-content: space-between; align-items: center; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); border-radius: 7px; padding: 5px 10px; font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active-good { background: var(--good); color: #ffffff; border-color: var(--good); }
+  .btn.active-bad { background: var(--bad); color: #ffffff; border-color: var(--bad); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-variant-numeric: tabular-nums;
+  }
+  .kpi .k-label { font-size: 11px; color: var(--muted); }
+  .kpi .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div>
+      <div class="slider-head">
+        <span>用户搜索流量 (入口 QPS)</span>
+        <strong id="lbl-qps">600 QPS</strong>
+      </div>
+      <input type="range" id="rng-qps" min="100" max="1000" step="50" value="600" />
+    </div>
+    <div>
+      <div class="slider-head">
+        <span>L1 + L2 多级缓存总命中率</span>
+        <strong id="lbl-hit">82%</strong>
+      </div>
+      <input type="range" id="rng-hit" min="40" max="94" step="2" value="82" />
+    </div>
+    <div>
+      <div class="slider-head">
+        <span>SingleFlight 同航线合并比</span>
+        <strong id="lbl-sf">6 : 1</strong>
+      </div>
+      <input type="range" id="rng-sf" min="1" max="10" step="1" value="6" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="btn-bar">
+      <div class="btn-group">
+        <button class="btn" id="btn-peak" type="button">大促流量突发 (1000 QPS)</button>
+        <button class="btn" id="btn-miss" type="button">缓存冷启动风暴 (50% 命中)</button>
+        <button class="btn" id="btn-normal" type="button">恢复日常稳态</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn active-good" id="btn-cb" type="button">熔断器: CLOSED (GDS 正常)</button>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 860 236" width="100%" height="auto" role="img" aria-label="50:1 GDS 流量削峰漏斗：多级缓存、SingleFlight 请求合并、Semaphore(5) 与 TokenBucket(20/s)">
+      <defs>
+        <marker id="arrZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+        </marker>
+      </defs>
+
+      <!-- Stage 1: User QPS -->
+      <rect x="10" y="20" width="132" height="122" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" />
+      <text x="20" y="42" fill="var(--ink)" font-size="12" font-weight="700">1. 用户查询入口</text>
+      <text x="20" y="68" fill="var(--accent)" font-size="20" font-weight="800" id="st1-qps">600 QPS</text>
+      <text x="20" y="90" fill="var(--muted)" font-size="10.5">Query 标准化:</text>
+      <text x="20" y="106" fill="var(--muted)" font-size="10.5">SIN:HKG:20260415</text>
+      <text x="20" y="126" fill="var(--good)" font-size="10.5">机场补全内存 &lt;1ms</text>
+
+      <line x1="142" y1="81" x2="168" y2="81" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arrZh)" />
+
+      <!-- Stage 2: L1+L2 Cache + SWR -->
+      <rect x="172" y="20" width="154" height="122" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" />
+      <text x="184" y="42" fill="var(--ink)" font-size="12" font-weight="700">2. L1/L2 多级缓存</text>
+      <text x="184" y="66" fill="var(--good)" font-size="15" font-weight="800" id="st2-hit">拦截 492 QPS</text>
+      <text x="184" y="86" fill="var(--muted)" font-size="10.5" id="st2-miss">穿透 Miss: 108 QPS</text>
+      <rect x="184" y="98" width="130" height="12" rx="4" fill="var(--panel)" stroke="var(--border)" />
+      <rect id="st2-bar" x="184" y="98" width="106" height="12" rx="4" fill="var(--good)" />
+      <text x="184" y="128" fill="var(--muted)" font-size="10.5">Stale-While-Revalidate</text>
+
+      <line x1="326" y1="81" x2="352" y2="81" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arrZh)" />
+
+      <!-- Stage 3: SingleFlight Coalescer -->
+      <rect x="356" y="20" width="156" height="122" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" />
+      <text x="368" y="42" fill="var(--ink)" font-size="12" font-weight="700">3. SingleFlight 合并</text>
+      <text x="368" y="66" fill="var(--ink)" font-size="15" font-weight="800" id="st3-out">18.0 唯一请求/s</text>
+      <text x="368" y="86" fill="var(--muted)" font-size="10.5" id="st3-dedup">合并省去 90.0 次重复调</text>
+      <text x="368" y="108" fill="var(--muted)" font-size="10.5">相同 cache_key 共享</text>
+      <text x="368" y="125" fill="var(--good)" font-size="10.5" font-weight="600">同一个 asyncio.Future</text>
+
+      <line x1="512" y1="81" x2="538" y2="81" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arrZh)" />
+
+      <!-- Stage 4: GDS Gateway Dual Gate -->
+      <rect x="542" y="14" width="182" height="134" rx="8" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.8" id="st4-box" />
+      <text x="554" y="35" fill="var(--ink)" font-size="12" font-weight="700">4. GDS Gateway 双重门控</text>
+      <text x="554" y="53" fill="var(--muted)" font-size="10.5">Semaphore(max=5) 并发槽位:</text>
+      <g id="sem-slots" transform="translate(554, 60)"></g>
+
+      <text x="554" y="100" fill="var(--muted)" font-size="10.5" id="tb-label">TokenBucket (20/s | 50ms/枚):</text>
+      <rect x="554" y="107" width="156" height="14" rx="4" fill="var(--panel)" stroke="var(--border)" />
+      <rect id="tb-bar" x="554" y="107" width="140" height="14" rx="4" fill="var(--good)" />
+      <text x="554" y="137" fill="var(--muted)" font-size="10.5" id="pq-label">PriorityQueue 排队: 0</text>
+
+      <line x1="724" y1="81" x2="750" y2="81" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arrZh)" />
+
+      <!-- Stage 5: Upstream GDS / Fallback -->
+      <rect x="754" y="20" width="96" height="122" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" id="st5-box" />
+      <text x="802" y="42" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">5. GDS 接口</text>
+      <text x="802" y="72" text-anchor="middle" fill="var(--good)" font-size="17" font-weight="800" id="st5-qps">18.0/s</text>
+      <text x="802" y="92" text-anchor="middle" fill="var(--muted)" font-size="10.5">硬上限 &le;20/s</text>
+      <text x="802" y="110" text-anchor="middle" fill="var(--muted)" font-size="10.5">并发 &le;5</text>
+      <text x="802" y="129" text-anchor="middle" fill="var(--good)" font-size="10.5" font-weight="700" id="st5-status">配额安全</text>
+
+      <!-- Funnel Compression Banner -->
+      <rect x="10" y="162" width="840" height="62" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.2" />
+      <text x="24" y="184" fill="var(--ink)" font-size="12" font-weight="700" id="funnel-headline">50:1 流量削峰链路：600 QPS -&gt; 缓存拦截 492 -&gt; SingleFlight 合并至 18.0 -&gt; GDS 实发 18.0 QPS（预留 2.0 QPS 给智能预取）</text>
+      <text x="24" y="207" fill="var(--muted)" font-size="11" id="funnel-detail">队列元组采用 (priority, next(self._seq), request, future)，由 5 个后台 Worker 协程消费，实时用户优先级自动抢占低优预取配额。</text>
+    </svg>
+  </div>
+
+  <div class="metrics">
+    <div class="kpi">
+      <div class="k-label">GDS 实际调用速率</div>
+      <div class="k-val good" id="kpi-gds">18.0 / 20 QPS</div>
+      <div class="k-sub" id="kpi-gds-sub">1200 次 / 60s 严格受控</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Semaphore 并发占用 (RT&approx;220ms)</div>
+      <div class="k-val good" id="kpi-sem">4 / 5 槽位</div>
+      <div class="k-sub" id="kpi-sem-sub">Little's Law: L = &lambda; &times; 0.22s</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">GDS 配额节省率</div>
+      <div class="k-val good" id="kpi-save">97.0%</div>
+      <div class="k-sub" id="kpi-save-sub">缓存 + SingleFlight 联合削峰</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">溢出排队 / 降级状态</div>
+      <div class="k-val good" id="kpi-deg">0 积压 (正常)</div>
+      <div class="k-sub" id="kpi-deg-sub">空闲 2.0 QPS 分配给热门航线预取</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = { qps: 600, hitPct: 82, sfRatio: 6, cbOpen: false };
+
+  var semG = document.getElementById('sem-slots');
+  var semRects = [];
+  for (var i = 0; i < 5; i++) {
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', String(i * 31));
+    r.setAttribute('y', '0');
+    r.setAttribute('width', '26');
+    r.setAttribute('height', '22');
+    r.setAttribute('rx', '4');
+    r.setAttribute('stroke', 'var(--border)');
+    r.setAttribute('stroke-width', '1.2');
+    semG.appendChild(r);
+    semRects.push(r);
+  }
+
+  function render() {
+    var qps = state.qps;
+    var hit = state.hitPct;
+    var sf = state.sfRatio;
+
+    document.getElementById('lbl-qps').textContent = qps + ' QPS';
+    document.getElementById('lbl-hit').textContent = hit + '%';
+    document.getElementById('lbl-sf').textContent = sf + ' : 1';
+
+    var hitQps = Math.round(qps * (hit / 100));
+    var missQps = qps - hitQps;
+    var uniqueDemand = missQps / sf;
+    var dedupSaved = missQps - uniqueDemand;
+
+    // GDS hard caps: TokenBucket = 20 QPS; Semaphore(5) with avg GDS RT 0.22s => max ~22.7 QPS, so 20 QPS is binding rate cap
+    var maxRate = 20.0;
+    var actualGds = state.cbOpen ? 0 : Math.min(maxRate, uniqueDemand);
+    var overflowPerSec = state.cbOpen ? uniqueDemand : Math.max(0, uniqueDemand - maxRate);
+    var prefetchSpare = state.cbOpen ? 0 : Math.max(0, maxRate - actualGds);
+
+    // Active Semaphore slots under avg RT = 0.22s
+    var activeSlots = state.cbOpen ? 0 : Math.min(5, Math.ceil(actualGds * 0.22));
+    for (var i = 0; i < 5; i++) {
+      var fill = 'var(--panel)';
+      if (i < activeSlots) {
+        fill = overflowPerSec > 0 ? 'var(--warn)' : 'var(--good)';
+      }
+      semRects[i].setAttribute('fill', fill);
+    }
+
+    // Stage 1 & 2
+    document.getElementById('st1-qps').textContent = qps + ' QPS';
+    document.getElementById('st2-hit').textContent = '拦截 ' + hitQps + ' QPS';
+    document.getElementById('st2-miss').textContent = '穿透 Miss: ' + missQps + ' QPS';
+    document.getElementById('st2-bar').setAttribute('width', String(Math.round((hit / 100) * 130)));
+
+    // Stage 3
+    document.getElementById('st3-out').textContent = uniqueDemand.toFixed(1) + ' 唯一请求/s';
+    document.getElementById('st3-dedup').textContent = '合并省去 ' + dedupSaved.toFixed(1) + ' 次重复调';
+
+    // Stage 4 & 5
+    var tbRatio = state.cbOpen ? 1 : Math.max(0.08, 1 - (actualGds / maxRate) * 0.85 - (overflowPerSec > 0 ? 0.15 : 0));
+    var tbBar = document.getElementById('tb-bar');
+    tbBar.setAttribute('width', String(Math.round(tbRatio * 156)));
+    tbBar.setAttribute('fill', overflowPerSec > 0 ? 'var(--warn)' : 'var(--good)');
+
+    var pqLabel = document.getElementById('pq-label');
+    var st5Qps = document.getElementById('st5-qps');
+    var st5Status = document.getElementById('st5-status');
+    var st4Box = document.getElementById('st4-box');
+    var st5Box = document.getElementById('st5-box');
+
+    if (state.cbOpen) {
+      pqLabel.textContent = 'CircuitBreaker OPEN -> 快速失败';
+      pqLabel.setAttribute('fill', 'var(--bad)');
+      st5Qps.textContent = '0.0/s';
+      st5Qps.setAttribute('fill', 'var(--bad)');
+      st5Status.textContent = 'Stale 缓存降级';
+      st5Status.setAttribute('fill', 'var(--warn)');
+      st4Box.setAttribute('stroke', 'var(--bad)');
+      st5Box.setAttribute('stroke', 'var(--bad)');
+    } else if (overflowPerSec > 0) {
+      pqLabel.textContent = 'PriorityQueue 排队: +' + overflowPerSec.toFixed(1) + '/s';
+      pqLabel.setAttribute('fill', 'var(--warn)');
+      st5Qps.textContent = actualGds.toFixed(1) + '/s';
+      st5Qps.setAttribute('fill', 'var(--warn)');
+      st5Status.textContent = '满载削峰 20/s';
+      st5Status.setAttribute('fill', 'var(--warn)');
+      st4Box.setAttribute('stroke', 'var(--warn)');
+      st5Box.setAttribute('stroke', 'var(--warn)');
+    } else {
+      pqLabel.textContent = 'PriorityQueue 排队: 0 (零积压)';
+      pqLabel.setAttribute('fill', 'var(--good)');
+      st5Qps.textContent = actualGds.toFixed(1) + '/s';
+      st5Qps.setAttribute('fill', 'var(--good)');
+      st5Status.textContent = '配额充裕';
+      st5Status.setAttribute('fill', 'var(--good)');
+      st4Box.setAttribute('stroke', 'var(--accent)');
+      st5Box.setAttribute('stroke', 'var(--border)');
+    }
+
+    // Banner & KPIs
+    var savePct = ((1 - actualGds / qps) * 100).toFixed(1);
+    var headEl = document.getElementById('funnel-headline');
+    var detEl = document.getElementById('funnel-detail');
+
+    if (state.cbOpen) {
+      headEl.textContent = '熔断保护已触发 (OPEN)：GDS 连续失败 >= 10 次 -> 0 请求打向 GDS，100% 自动降级返回 Stale 备份缓存 + 历史时刻表！';
+      detEl.textContent = '30 秒冷却后进入 HALF_OPEN 放行单次探测请求；探测成功自动恢复 CLOSED，保护上游线程与用户体验。';
+    } else if (overflowPerSec > 0) {
+      headEl.textContent = '令牌桶削峰生效：需求 ' + uniqueDemand.toFixed(1) + ' QPS > 20 QPS 上限 -> GDS 严格钳制在 20.0 QPS，每秒 ' + overflowPerSec.toFixed(1) + ' 请求入有界队列 / 触发 Stale 降级。';
+      detEl.textContent = '此时后台预取任务 (priority=LOW) 自动让出 100% 配额给实时搜索用户 (priority=HIGH)，提升缓存 TTL 可进一步消除排队。';
+    } else {
+      headEl.textContent = '50:1 流量削峰链路：' + qps + ' QPS -> 缓存拦截 ' + hitQps + ' -> SingleFlight 合并至 ' + uniqueDemand.toFixed(1) + ' -> GDS 实发 ' + actualGds.toFixed(1) + ' QPS';
+      detEl.textContent = '剩余空闲配额 ' + prefetchSpare.toFixed(1) + ' QPS 自动分配给 PreFetchScheduler 异步刷新 SIN-HKG 等热门航线，形成良性高命中闭环。';
+    }
+
+    var kpiGds = document.getElementById('kpi-gds');
+    kpiGds.textContent = actualGds.toFixed(1) + ' / 20 QPS';
+    kpiGds.className = 'k-val ' + (state.cbOpen ? 'warn' : (overflowPerSec > 0 ? 'warn' : 'good'));
+
+    var kpiSem = document.getElementById('kpi-sem');
+    kpiSem.textContent = activeSlots + ' / 5 槽位';
+    kpiSem.className = 'k-val ' + (activeSlots >= 5 ? 'warn' : 'good');
+
+    document.getElementById('kpi-save').textContent = savePct + '%';
+
+    var kpiDeg = document.getElementById('kpi-deg');
+    var kpiDegSub = document.getElementById('kpi-deg-sub');
+    if (state.cbOpen) {
+      kpiDeg.textContent = 'OPEN 熔断降级';
+      kpiDeg.className = 'k-val bad';
+      kpiDegSub.textContent = '返回 stale:* Redis 备份并提示参考';
+    } else if (overflowPerSec > 0) {
+      kpiDeg.textContent = '+' + overflowPerSec.toFixed(1) + ' req/s 排队';
+      kpiDeg.className = 'k-val warn';
+      kpiDegSub.textContent = '实时请求抢占全部 20 QPS 配额';
+    } else {
+      kpiDeg.textContent = '0 积压 (稳态)';
+      kpiDeg.className = 'k-val good';
+      kpiDegSub.textContent = '空闲 ' + prefetchSpare.toFixed(1) + ' QPS 供热门航线预取';
+    }
+
+    var cbBtn = document.getElementById('btn-cb');
+    cbBtn.textContent = state.cbOpen ? '熔断器: OPEN (点击恢复 GDS)' : '熔断器: CLOSED (点击模拟 GDS 故障)';
+    cbBtn.className = 'btn ' + (state.cbOpen ? 'active-bad' : 'active-good');
+  }
+
+  document.getElementById('rng-qps').addEventListener('input', function(e) { state.qps = Number(e.target.value); render(); });
+  document.getElementById('rng-hit').addEventListener('input', function(e) { state.hitPct = Number(e.target.value); render(); });
+  document.getElementById('rng-sf').addEventListener('input', function(e) { state.sfRatio = Number(e.target.value); render(); });
+
+  document.getElementById('btn-peak').addEventListener('click', function() {
+    state.qps = 1000; state.hitPct = 84; state.sfRatio = 8; state.cbOpen = false;
+    document.getElementById('rng-qps').value = '1000';
+    document.getElementById('rng-hit').value = '84';
+    document.getElementById('rng-sf').value = '8';
+    render();
+  });
+  document.getElementById('btn-miss').addEventListener('click', function() {
+    state.qps = 700; state.hitPct = 50; state.sfRatio = 4; state.cbOpen = false;
+    document.getElementById('rng-qps').value = '700';
+    document.getElementById('rng-hit').value = '50';
+    document.getElementById('rng-sf').value = '4';
+    render();
+  });
+  document.getElementById('btn-normal').addEventListener('click', function() {
+    state.qps = 600; state.hitPct = 82; state.sfRatio = 6; state.cbOpen = false;
+    document.getElementById('rng-qps').value = '600';
+    document.getElementById('rng-hit').value = '82';
+    document.getElementById('rng-sf').value = '6';
+    render();
+  });
+  document.getElementById('btn-cb').addEventListener('click', function() {
+    state.cbOpen = !state.cbOpen;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
 
 ---
 
@@ -659,11 +1085,11 @@ CREATE TABLE flight_cache (
     response_data   JSONB NOT NULL,          -- GDS 原始响应
     fetched_at      TIMESTAMP NOT NULL,
     expires_at      TIMESTAMP NOT NULL,
-    hit_count       INT DEFAULT 0,
-
-    INDEX idx_route_date (origin, destination, departure_date),
-    INDEX idx_expires (expires_at)
+    hit_count       INT DEFAULT 0
 );
+
+CREATE INDEX idx_flight_cache_route_date ON flight_cache (origin, destination, departure_date);
+CREATE INDEX idx_flight_cache_expires ON flight_cache (expires_at);
 
 -- 搜索日志（用于预取策略分析）
 CREATE TABLE search_logs (
@@ -674,11 +1100,11 @@ CREATE TABLE search_logs (
     cabin_class     VARCHAR(16),
     searched_at     TIMESTAMP DEFAULT NOW(),
     cache_hit       BOOLEAN NOT NULL,
-    response_time   INT,                     -- ms
-
-    INDEX idx_searched_at (searched_at),
-    INDEX idx_route (origin, destination)
+    response_time   INT                      -- ms
 );
+
+CREATE INDEX idx_search_logs_searched_at ON search_logs (searched_at);
+CREATE INDEX idx_search_logs_route ON search_logs (origin, destination);
 
 -- 热门航线配置
 CREATE TABLE hot_routes (

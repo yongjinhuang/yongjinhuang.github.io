@@ -75,8 +75,8 @@ graph TD
 | Field             | Type                 | Description                                                                                                                                 |
 | ----------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | prefix            | STRING               | The character prefix this node represents (e.g., "fac" for the path f→a→c). Implicit in the tree structure, not stored explicitly.          |
-| children          | MAP<CHAR, trie_node> | Pointers to child nodes, one per next character. In practice, an array of 26-36 slots (a-z, 0-9) for O(1) child lookup.                     |
-| top_k_suggestions | LIST<{query, score}> | Precomputed top-K (typically K=10) most popular queries that start with this prefix. Stored at every node to avoid traversal at query time. |
+| children          | `MAP<CHAR, trie_node>` | Pointers to child nodes, one per next character. In practice, an array of 26-36 slots (a-z, 0-9) for O(1) child lookup.                     |
+| top_k_suggestions | `LIST<{query, score}>` | Precomputed top-K (typically K=10) most popular queries that start with this prefix. Stored at every node to avoid traversal at query time. |
 
 **Why precompute top-K at each node?** Without precomputation, finding suggestions for prefix "fac" requires traversing all descendants (potentially millions of nodes). Precomputing bubbles up the best suggestions during build time, making query-time O(L) regardless of how many queries share the prefix.
 

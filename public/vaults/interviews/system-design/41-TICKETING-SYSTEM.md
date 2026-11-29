@@ -362,14 +362,14 @@ CREATE TABLE tickets (
     is_deleted      BOOLEAN NOT NULL DEFAULT false,
 
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-
-    INDEX idx_tickets_org_status (org_id, status),
-    INDEX idx_tickets_assignee (assignee_id, status),
-    INDEX idx_tickets_team (team_id, status),
-    INDEX idx_tickets_sla_due (org_id, first_response_due),
-    INDEX idx_tickets_created (org_id, created_at DESC)
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX idx_tickets_org_status ON tickets (org_id, status);
+CREATE INDEX idx_tickets_assignee ON tickets (assignee_id, status);
+CREATE INDEX idx_tickets_team ON tickets (team_id, status);
+CREATE INDEX idx_tickets_sla_due ON tickets (org_id, first_response_due);
+CREATE INDEX idx_tickets_created ON tickets (org_id, created_at DESC);
 
 -- Comments / replies on tickets
 CREATE TABLE comments (
@@ -390,10 +390,10 @@ CREATE TABLE comments (
     mentions        BIGINT[] DEFAULT '{}',    -- @mentioned agent IDs
 
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-
-    INDEX idx_comments_ticket (ticket_id, created_at)
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX idx_comments_ticket ON comments (ticket_id, created_at);
 
 -- SLA policy definitions
 CREATE TABLE sla_policies (
@@ -435,10 +435,10 @@ CREATE TABLE sla_breaches (
     breach_type     VARCHAR(30) NOT NULL,  -- first_response, resolution
     target_minutes  INT NOT NULL,
     actual_minutes  INT NOT NULL,
-    breached_at     TIMESTAMPTZ NOT NULL,
-
-    INDEX idx_breaches_org (org_id, breached_at DESC)
+    breached_at     TIMESTAMPTZ NOT NULL
 );
+
+CREATE INDEX idx_breaches_org ON sla_breaches (org_id, breached_at DESC);
 
 -- Audit log for every ticket action
 CREATE TABLE ticket_audit_logs (
@@ -451,10 +451,10 @@ CREATE TABLE ticket_audit_logs (
     -- created, status_changed, assigned, priority_changed,
     -- comment_added, tag_added, merged, sla_breached, etc.
     changes         JSONB NOT NULL,          -- {"field": "status", "from": "new", "to": "open"}
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-
-    INDEX idx_audit_ticket (ticket_id, created_at)
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX idx_audit_ticket ON ticket_audit_logs (ticket_id, created_at);
 
 -- Tags (denormalized into tickets.tags[] but also stored for management)
 CREATE TABLE tags (
@@ -1862,9 +1862,9 @@ Queue Health Dashboard:
 |  +------------------+--------+--------+--------+---------+---------+ |
 |                                                                      |
 |  Alerts:                                                             |
-|  🔴 Technical queue: 11 tickets at SLA risk (need 5 more agents)     |
-|  🟡 General queue: Avg wait time exceeds 30-min threshold            |
-|  🟢 Enterprise queue: All SLAs on track                              |
+|  [CRIT] Technical queue: 11 tickets at SLA risk (need 5 more agents) |
+|  [WARN] General queue: Avg wait time exceeds 30-min threshold        |
+|  [OK]   Enterprise queue: All SLAs on track                          |
 |                                                                      |
 +----------------------------------------------------------------------+
 ```

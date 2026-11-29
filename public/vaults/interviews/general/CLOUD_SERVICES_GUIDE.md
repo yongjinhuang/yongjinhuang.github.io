@@ -1,6 +1,6 @@
 # Cloud Services Daily Operations Guide
 
-A practical guide for the Suppr team on how each cloud service is used day-to-day.
+A practical guide for the Suppr team on how each cloud service is used day-to-day. For full architecture topology, Helm environment matrices, and infrastructure risk analysis, see [OPERATIONS_ANALYSIS.md](./OPERATIONS_ANALYSIS.md).
 
 ---
 
@@ -377,7 +377,7 @@ fileTranslationSessionId:xyz789
 2. Click Export → CSV or JSON
 3. Useful for sharing with the AI services team when debugging cross-service issues
 
-**Gotcha**: Logs are plain text (not JSON structured). Complex queries may require regex. Consider switching to structured JSON logging for better queryability (see OPERATIONS_ANALYSIS.md section 11.8).
+**Gotcha**: Logs are plain text (not JSON structured). Complex queries may require regex. Consider switching to structured JSON logging for better queryability (see [OPERATIONS_ANALYSIS.md](./OPERATIONS_ANALYSIS.md#118-structured-logging--alerting) section 11.8).
 
 ---
 
@@ -554,7 +554,7 @@ db.runCommand({ compact: "large_collection_name" })
 # 3. As last resort: add a bigger cloud disk and migrate Docker volume
 ```
 
-**Gotcha**: The docker-compose files are NOT in any repository. If you need to rebuild a server, you'll need to reconstruct the configuration. Priority: persist these files to Git (see OPERATIONS_ANALYSIS.md section 11.6).
+**Gotcha**: The docker-compose files are NOT in any repository. If you need to rebuild a server, you'll need to reconstruct the configuration. Priority: persist these files to Git (see [OPERATIONS_ANALYSIS.md](./OPERATIONS_ANALYSIS.md#116-persist-docker-compose-files-and-infrastructure-config) section 11.6).
 
 ---
 

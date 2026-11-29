@@ -123,8 +123,9 @@ Kafka is the backbone of most production event-driven systems. Understanding its
 
 ```mermaid
 flowchart LR
-    subgraphProducers["PRODUCERS"]
-    P1["Producer 1"] & P2["Producer 2"] & P3["Producer 3"]
+    subgraph Producers["PRODUCERS"]
+        P1["Producer 1"] & P2["Producer 2"] & P3["Producer 3"]
+    end
 
     subgraph Cluster["KAFKA CLUSTER (* = Partition Leader, (r) = Follower Replica)"]
         B1["BROKER 1<br/>Topic A: Part 0*, Part 1(r)"]
@@ -178,7 +179,7 @@ sequenceDiagram
     participant TC as "Transaction Coordinator"
     participant B as "Broker"
 
-    rect rgb(35, 45, 65)
+    rect rgba(59, 130, 246, 0.12)
     Note over P,B: 1. Idempotent Producer (Deduplicated by ProducerID, PartitionID, SeqNum)
     P->>B: msg(seq=1) -> Accepted
     P->>B: msg(seq=2) -> Accepted
@@ -186,7 +187,7 @@ sequenceDiagram
     P->>B: msg(seq=4) -> OutOfOrderSequence error
     end
 
-    rect rgb(35, 60, 45)
+    rect rgba(16, 185, 129, 0.12)
     Note over P,B: 2. Transactions Across Partitions/Topics (isolation.level = read_committed)
     P->>TC: beginTx
     P->>B: produce(topicA) (written, not yet visible)

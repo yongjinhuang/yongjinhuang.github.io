@@ -83,7 +83,7 @@ Daily storage:
 Kafka throughput:
   Partitions needed:            2M events/sec / 50K events/partition = 40 partitions
   Replication factor:           3  (across AZs)
-  Kafka cluster:                20 brokers * 2 disks @ 10K MB/s each
+  Kafka cluster:                20 brokers * 2 NVMe SSDs @ ~500 MB/s sequential write each
 
 Pre-computed aggregations:
   Event types per project:      ~500 unique events
@@ -897,24 +897,27 @@ Computation:
   Day-7 retention = count(users with N=7) / cohort_size
 
 ClickHouse query:
-  SELECT
-    cohort_date,
-    cohort_size,
-    countIf(day_diff = 1)  / cohort_size AS day_1,
-    countIf(day_diff = 7)  / cohort_size AS day_7,
-    countIf(day_diff = 30) / cohort_size AS day_30
-  FROM (
+  WITH cohorts AS (
     SELECT
-      p.distinct_id,
-      toDate(p.first_seen_at)                             AS cohort_date,
-      count() OVER (PARTITION BY toDate(p.first_seen_at)) AS cohort_size,
-      dateDiff('day', p.first_seen_at, e.event_time)      AS day_diff
-    FROM user_profiles p
-    JOIN events e ON p.distinct_id = e.distinct_id
-    WHERE e.event_name = 'Session Started'
+      project_id,
+      distinct_id,
+      toDate(first_seen_at) AS cohort_date
+    FROM user_profiles FINAL
+    WHERE project_id = 123
   )
-  GROUP BY cohort_date, cohort_size
-  ORDER BY cohort_date;
+  SELECT
+    c.cohort_date,
+    uniqExact(c.distinct_id)                                                         AS cohort_size,
+    uniqExactIf(e.distinct_id, dateDiff('day', c.cohort_date, toDate(e.event_time)) = 1)  / cohort_size AS day_1,
+    uniqExactIf(e.distinct_id, dateDiff('day', c.cohort_date, toDate(e.event_time)) = 7)  / cohort_size AS day_7,
+    uniqExactIf(e.distinct_id, dateDiff('day', c.cohort_date, toDate(e.event_time)) = 30) / cohort_size AS day_30
+  FROM cohorts c
+  LEFT JOIN events e
+    ON c.project_id = e.project_id
+   AND c.distinct_id = e.distinct_id
+   AND e.event_name = 'Session Started'
+  GROUP BY c.cohort_date
+  ORDER BY c.cohort_date;
 ```
 
 ### 10.2 Rolling Retention
@@ -1081,14 +1084,15 @@ Computation:
     count() AS transitions
   FROM (
     SELECT
-      event_name AS page_from,
-      leadInFrame(event_name) OVER (
+      properties['page_path'] AS page_from,
+      leadInFrame(properties['page_path']) OVER (
         PARTITION BY session_id ORDER BY event_time
+        ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING
       ) AS page_to
     FROM events
     WHERE project_id = 123 AND event_name = 'Page Viewed'
   )
-  WHERE page_to IS NOT NULL
+  WHERE page_to != ''
   GROUP BY page_from, page_to
   ORDER BY transitions DESC;
 ```
@@ -1272,23 +1276,24 @@ Properties:
 
 ClickHouse implementation:
   -- Store HLL sketch during pre-aggregation:
-  INSERT INTO event_counts_1min
+  INSERT INTO event_counts_minutely
   SELECT
     project_id,
     event_name,
-    toStartOfMinute(event_time),
-    count()                         AS event_count,
-    uniqHLL12State(distinct_id)     AS unique_users_hll
+    toStartOfMinute(event_time)     AS minute_bucket,
+    count()                         AS count,
+    uniqHLL12State(distinct_id)     AS unique_users
   FROM events
-  GROUP BY 1, 2, 3;
+  GROUP BY project_id, event_name, minute_bucket;
 
   -- Query: merge HLL sketches across time buckets:
   SELECT
     event_name,
-    sum(event_count)                       AS total_events,
-    uniqHLL12Merge(unique_users_hll)       AS unique_users
-  FROM event_counts_1min
-  WHERE event_time BETWEEN '2026-02-01' AND '2026-03-01'
+    sum(count)                       AS total_events,
+    uniqHLL12Merge(unique_users)     AS unique_users
+  FROM event_counts_minutely
+  WHERE project_id = 123
+    AND minute_bucket BETWEEN '2026-02-01 00:00:00' AND '2026-03-01 00:00:00'
   GROUP BY event_name;
 
   -- Merge HLL for 10K minute buckets = microseconds vs 100B row scan

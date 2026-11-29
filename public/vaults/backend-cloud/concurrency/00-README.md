@@ -21,17 +21,14 @@ Concurrency has moved from a "nice to know" topic to a **core requirement** at e
 5. **LeetCode added concurrency problems.** Problems like "Print in Order" and "Fizz Buzz
    Multithreaded" appear in real interviews at FAANG companies.
 
-```
-Concurrency shows up in EVERY interview stage:
-+-------------------+----------------------------------------------+
-| Stage             | How Concurrency Appears                      |
-+-------------------+----------------------------------------------+
-| Coding            | Thread-safe data structures, LeetCode conc.  |
-| System Design     | Race conditions, distributed locks, queues   |
-| Low-Level Design  | Thread-safe singletons, concurrent caches    |
-| Behavioral        | "Tell me about a concurrency bug you fixed"  |
-+-------------------+----------------------------------------------+
-```
+Concurrency shows up in **every** interview stage:
+
+| Stage            | How Concurrency Appears                     |
+| ---------------- | ------------------------------------------- |
+| Coding           | Thread-safe data structures, LeetCode conc. |
+| System Design    | Race conditions, distributed locks, queues  |
+| Low-Level Design | Thread-safe singletons, concurrent caches   |
+| Behavioral       | "Tell me about a concurrency bug you fixed" |
 
 ---
 
@@ -54,7 +51,7 @@ Concurrency shows up in EVERY interview stage:
 ## Prerequisite
 
 This guide assumes you have read the introductory concurrency material in
-[Low-Level Design: Concurrency Patterns](../low-level-design/10-CONCURRENCY-PATTERNS.md),
+[Low-Level Design: Concurrency Patterns](../../interviews/low-level-design/10-CONCURRENCY-PATTERNS.md),
 which covers basic threading, asyncio, producer-consumer, reader-writer locks, and the GIL.
 The files here go significantly deeper and broader.
 
@@ -64,32 +61,24 @@ The files here go significantly deeper and broader.
 
 ### If you have 1 week
 
-```
-Day 1:  01-FUNDAMENTALS.md          (build the mental model)
-Day 2:  02-SYNCHRONIZATION.md       (know every primitive cold)
-Day 3:  03-CLASSIC-PROBLEMS.md      (practice implementation)
-Day 4:  04-DEADLOCK.md              (understand failure modes)
-Day 5:  05-THREAD-SAFE-DS.md        (design-level questions)
-Day 6:  06-ASYNC + 07-GO            (modern patterns)
-Day 7:  08-DISTRIBUTED + 09-QUESTIONS (system design bridge + practice)
-```
+- **Day 1:** [01-FUNDAMENTALS.md](./01-FUNDAMENTALS.md) — build the mental model
+- **Day 2:** [02-SYNCHRONIZATION-PRIMITIVES.md](./02-SYNCHRONIZATION-PRIMITIVES.md) — know every primitive cold
+- **Day 3:** [03-CLASSIC-PROBLEMS.md](./03-CLASSIC-PROBLEMS.md) — practice implementation
+- **Day 4:** [04-DEADLOCK-LIVELOCK-STARVATION.md](./04-DEADLOCK-LIVELOCK-STARVATION.md) — understand failure modes
+- **Day 5:** [05-THREAD-SAFE-DATA-STRUCTURES.md](./05-THREAD-SAFE-DATA-STRUCTURES.md) — design-level questions
+- **Day 6:** [06-ASYNC-PROGRAMMING.md](./06-ASYNC-PROGRAMMING.md) + [07-GO-CONCURRENCY.md](./07-GO-CONCURRENCY.md) — modern patterns
+- **Day 7:** [08-DISTRIBUTED-CONCURRENCY.md](./08-DISTRIBUTED-CONCURRENCY.md) + [09-INTERVIEW-QUESTIONS.md](./09-INTERVIEW-QUESTIONS.md) — system design bridge + practice
 
 ### If you have 3 days
 
-```
-Day 1:  01-FUNDAMENTALS + 02-SYNCHRONIZATION
-Day 2:  03-CLASSIC-PROBLEMS + 04-DEADLOCK
-Day 3:  09-INTERVIEW-QUESTIONS (with references back to other files)
-```
+- **Day 1:** [01-FUNDAMENTALS.md](./01-FUNDAMENTALS.md) + [02-SYNCHRONIZATION-PRIMITIVES.md](./02-SYNCHRONIZATION-PRIMITIVES.md)
+- **Day 2:** [03-CLASSIC-PROBLEMS.md](./03-CLASSIC-PROBLEMS.md) + [04-DEADLOCK-LIVELOCK-STARVATION.md](./04-DEADLOCK-LIVELOCK-STARVATION.md)
+- **Day 3:** [09-INTERVIEW-QUESTIONS.md](./09-INTERVIEW-QUESTIONS.md) (with references back to other files)
 
 ### If you have 1 day
 
-```
-Morning:   01-FUNDAMENTALS (Quick Reference only)
-           02-SYNCHRONIZATION (Quick Reference only)
-Afternoon: 04-DEADLOCK (Coffman conditions + prevention strategies)
-           09-INTERVIEW-QUESTIONS (all 30 questions)
-```
+- **Morning:** [01-FUNDAMENTALS.md](./01-FUNDAMENTALS.md) (Quick Reference only) + [02-SYNCHRONIZATION-PRIMITIVES.md](./02-SYNCHRONIZATION-PRIMITIVES.md) (Quick Reference only)
+- **Afternoon:** [04-DEADLOCK-LIVELOCK-STARVATION.md](./04-DEADLOCK-LIVELOCK-STARVATION.md) (Coffman conditions + prevention strategies) + [09-INTERVIEW-QUESTIONS.md](./09-INTERVIEW-QUESTIONS.md) (all 30 questions)
 
 ---
 
@@ -106,37 +95,18 @@ Afternoon: 04-DEADLOCK (Coffman conditions + prevention strategies)
 
 ## Key Differences from the LLD Concurrency File
 
-The existing `low-level-design/10-CONCURRENCY-PATTERNS.md` provides a solid introduction.
+The existing [low-level-design/10-CONCURRENCY-PATTERNS.md](../../interviews/low-level-design/10-CONCURRENCY-PATTERNS.md) provides a solid introduction.
 These files extend it in the following ways:
 
-```
-+-----------------------------------+-----------------------------------+
-| LLD File (Intro)                  | This Guide (Deep Dive)            |
-+-----------------------------------+-----------------------------------+
-| Basic Lock, RLock, Semaphore      | ALL primitives + Barrier, Event,  |
-|                                   | spinlock, CAS, optimistic locking |
-+-----------------------------------+-----------------------------------+
-| One producer-consumer example     | 10 classic problems with multiple |
-|                                   | solution approaches each          |
-+-----------------------------------+-----------------------------------+
-| Deadlock briefly mentioned        | Full Coffman conditions, detect,  |
-|                                   | prevent, avoid + livelock +       |
-|                                   | starvation + priority inversion   |
-+-----------------------------------+-----------------------------------+
-| Basic asyncio examples            | Event loop internals, structured  |
-|                                   | concurrency, backpressure,        |
-|                                   | exception groups, async pipelines |
-+-----------------------------------+-----------------------------------+
-| Go-style via Python queues        | Full Go concurrency: goroutines,  |
-|                                   | channels, select, context, sync   |
-+-----------------------------------+-----------------------------------+
-| No distributed concurrency        | Distributed locks, 2PC, sagas,    |
-|                                   | CRDTs, leader election            |
-+-----------------------------------+-----------------------------------+
-| No thread-safe data structures    | 7 data structures with multiple   |
-|                                   | locking strategies                |
-+-----------------------------------+-----------------------------------+
-```
+| LLD File (Intro)               | This Guide (Deep Dive)                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Basic Lock, RLock, Semaphore   | ALL primitives + Barrier, Event, spinlock, CAS, optimistic locking                             |
+| One producer-consumer example  | 10 classic problems with multiple solution approaches each                                     |
+| Deadlock briefly mentioned     | Full Coffman conditions, detect, prevent, avoid + livelock + starvation + priority inversion   |
+| Basic asyncio examples         | Event loop internals, structured concurrency, backpressure, exception groups, async pipelines  |
+| Go-style via Python queues     | Full Go concurrency: goroutines, channels, select, context, sync                               |
+| No distributed concurrency     | Distributed locks, 2PC, sagas, CRDTs, leader election                                          |
+| No thread-safe data structures | 7 data structures with multiple locking strategies                                             |
 
 ---
 
@@ -150,13 +120,13 @@ flowchart LR
     Q --> State["Shared Mutable State"]
     Q --> Coord["Worker Coordination"]
 
-    CPU -->|"Python"| C1["multiprocessing (bypass GIL)"]
+    CPU -->|"Python (default GIL)"| C1["multiprocessing (or Python 3.13t/3.14t free-threaded)"]
     CPU -->|"Go"| C2["goroutines (true parallelism, no GIL)"]
     CPU -->|"Shared state"| C3["multiprocessing.Value / Array / Manager"]
 
     IO -->|"Many conns (&gt;1000)"| I1["asyncio / Go goroutines"]
     IO -->|"Few conns (&lt;100)"| I2["threading / goroutines"]
-    IO -->|"Mixed async + sync"| I3["loop.run_in_executor bridge"]
+    IO -->|"Mixed async + sync"| I3["asyncio.to_thread / run_in_executor"]
 
     State -->|"Single machine"| S1["Locks, atomic ops, thread-safe structures"]
     State -->|"Multiple machines"| S2["Distributed locks, CAS, event sourcing"]
@@ -167,6 +137,8 @@ flowchart LR
     Coord -->|"Pipeline"| K4["Queue / Channel"]
     Coord -->|"Phase rendezvous"| K5["Barrier"]
 ```
+
+> **Python GIL Note (3.13t / 3.14t):** Standard CPython builds still enable the GIL by default, so `multiprocessing` remains the default choice for CPU-bound Python workloads. However, PEP 703 free-threaded builds (`python3.13t` experimental, `python3.14t` officially supported via PEP 779) disable the GIL and allow true multi-core `threading` parallelism—making explicit synchronization around shared Python state even more critical.
 
 ---
 

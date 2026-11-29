@@ -463,13 +463,13 @@ class RoomAllocator:
                 continue
             if room.capacity < guest_count:
                 continue
-            if self._is_room_available(room, check_in, check_out):
+            if self.is_room_available(room, check_in, check_out):
                 available.append(room)
 
         # Sort by floor (lower first), then by base rate (cheaper first)
         return sorted(available, key=lambda r: (r.floor, r.base_rate_cents))
 
-    def _is_room_available(self, room: Room, check_in: date, check_out: date) -> bool:
+    def is_room_available(self, room: Room, check_in: date, check_out: date) -> bool:
         for reservation in self._reservations:
             if reservation.room.room_number == room.room_number:
                 if reservation.overlaps(check_in, check_out):
@@ -552,21 +552,35 @@ class Hotel:
 
     def make_reservation(self, guest: Guest, room: Room,
                          check_in: date, check_out: date) -> Reservation:
+        if check_in >= check_out:
+            raise ValueError("Check-in date must be before check-out date")
+
         with self._lock:
-            # Verify availability (with overbooking tolerance)
             allocator = RoomAllocator(self._rooms, self._reservations)
-            available_count = allocator.count_available(check_in, room.room_type)
+
+            # Prevent overlapping bookings on the same physical room
+            if not allocator.is_room_available(room, check_in, check_out):
+                raise ValueError(
+                    f"Room {room.room_number} is already booked between "
+                    f"{check_in} and {check_out}"
+                )
+
+            # Verify room-type capacity across every night in [check_in, check_out)
             total_of_type = sum(
                 1 for r in self._rooms if r.room_type == room.room_type
             )
             max_bookings = int(total_of_type * self._overbooking_ratio)
-            booked_count = total_of_type - available_count
 
-            if booked_count >= max_bookings:
-                raise ValueError(
-                    f"No {room.room_type.value} rooms available for "
-                    f"{check_in} to {check_out}"
-                )
+            current = check_in
+            while current < check_out:
+                available_count = allocator.count_available(current, room.room_type)
+                booked_count = total_of_type - available_count
+                if booked_count >= max_bookings:
+                    raise ValueError(
+                        f"No {room.room_type.value} rooms available on {current} "
+                        f"for stay {check_in} to {check_out}"
+                    )
+                current += timedelta(days=1)
 
             total_price = self._pricing.calculate_total(room, check_in, check_out)
             reservation = Reservation(guest, room, check_in, check_out, total_price)

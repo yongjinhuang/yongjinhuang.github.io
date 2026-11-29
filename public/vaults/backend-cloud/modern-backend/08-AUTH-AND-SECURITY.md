@@ -70,9 +70,12 @@ async function startRegistration(userId: string, userName: string) {
     userName,
     attestationType: 'none', // "none" is simpler; "direct" for enterprise
     excludeCredentials: existingCredentials.rows.map((cred) => ({
-      id: cred.credential_id,
+      id: cred.credential_id, // Stored consistently as Base64URL string
       type: 'public-key',
-      transports: cred.transports,
+      transports:
+        typeof cred.transports === 'string'
+          ? JSON.parse(cred.transports)
+          : cred.transports,
     })),
     authenticatorSelection: {
       residentKey: 'preferred', // Discoverable credential
@@ -115,6 +118,9 @@ async function finishRegistration(
     verification.registrationInfo;
 
   // Store the credential
+  // Note: @simplewebauthn/server v10+ returns `credential.id` as a Base64URLString
+  // (matching `response.id` during authentication), so store it as Base64URL TEXT
+  // rather than mixing UTF-8 Buffer encoding on insert with base64url decode on lookup.
   await db.query(
     `INSERT INTO passkeys
      (user_id, credential_id, public_key, counter,
@@ -122,7 +128,7 @@ async function finishRegistration(
      VALUES ($1, $2, $3, $4, $5, $6, $7)`,
     [
       userId,
-      Buffer.from(credential.id),
+      credential.id,
       Buffer.from(credential.publicKey),
       credential.counter,
       credentialDeviceType,
@@ -172,10 +178,10 @@ async function finishAuthentication(
   response: AuthenticationResponseJSON,
   challenge: string
 ) {
-  // Look up credential
+  // Look up credential using the canonical Base64URL string ID (`response.id`)
   const credential = await db.query(
     'SELECT * FROM passkeys WHERE credential_id = $1',
-    [Buffer.from(response.id, 'base64url')]
+    [response.id]
   );
 
   if (credential.rows.length === 0) {
@@ -527,16 +533,19 @@ function authorize(req: Request, res: Response, next: NextFunction): void {
 |  |Self-host |No    |No      |Yes    |Yes      |Yes    |No      | |
 |  |Framework |Any   |React   |Any    |Any      |Any    |Any     | |
 |  |           |      |focus   |       |         |       |        | |
-|  |Best for  |Enter-|Startup |Full-  |Full     |Full   |Enter-  | |
-|  |          |prise |w/React |stack  |control  |control|prise   | |
+|  |Best for  |Enter-|Startup |Full-  |Deprec.  |Full   |Enter-  | |
+|  |          |prise |w/React |stack  |(2025)   |control|prise   | |
 |  +----------+------+--------+-------+---------+-------+--------+ |
 |                                                                  |
 |  DECISION GUIDE:                                                 |
 |  - Need enterprise SSO/SAML? -> Auth0 or Descope                |
 |  - React app, fast iteration? -> Clerk                           |
 |  - Using Supabase for DB? -> Supabase Auth                       |
-|  - Need full control, no vendor lock? -> better-auth or Lucia   |
+|  - Need full control, no vendor lock? -> better-auth             |
 |  - Cost-sensitive startup? -> better-auth (free, self-hosted)    |
+|  - Note: Lucia Auth v3 was deprecated as a library in March 2025 |
+|    (now an educational reference; migrate to better-auth or      |
+|    pair Arctic OAuth helpers with custom DB session storage).    |
 |                                                                  |
 +------------------------------------------------------------------+
 ```
@@ -739,21 +748,26 @@ function signRequest(
   return { signature, timestamp, nonce };
 }
 
-function verifySignature(
+async function verifySignature(
   req: Request,
   secretKey: string,
   receivedSignature: string,
   timestamp: string,
   nonce: string
-): boolean {
-  // 1. Check timestamp freshness (5-minute window)
+): Promise<boolean> {
+  // 1. Check timestamp freshness (5-minute window) & basic nonce validity
   const now = Math.floor(Date.now() / 1000);
   const requestTime = parseInt(timestamp, 10);
-  if (Math.abs(now - requestTime) > 300) {
+  if (
+    !Number.isFinite(requestTime) ||
+    Math.abs(now - requestTime) > 300 ||
+    !nonce ||
+    nonce.length < 16
+  ) {
     return false;
   }
 
-  // 2. Reconstruct and compute
+  // 2. Reconstruct and compute expected HMAC
   const bodyHash = crypto
     .createHash('sha256')
     .update(JSON.stringify(req.body))
@@ -778,11 +792,19 @@ function verifySignature(
     .update(canonical)
     .digest('base64');
 
-  // 3. Timing-safe comparison (prevents timing attacks)
-  return crypto.timingSafeEqual(
-    Buffer.from(receivedSignature),
-    Buffer.from(expected)
-  );
+  // 3. Timing-safe comparison (guard byteLength first so timingSafeEqual never throws RangeError)
+  const receivedBuf = Buffer.from(receivedSignature, 'utf8');
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  if (
+    receivedBuf.byteLength !== expectedBuf.byteLength ||
+    !crypto.timingSafeEqual(receivedBuf, expectedBuf)
+  ) {
+    return false;
+  }
+
+  // 4. Atomic replay protection: claim nonce in Redis for the 5-minute replay window (SET ... NX)
+  const claimed = await redis.set(`hmac:nonce:${nonce}`, '1', 'EX', 300, 'NX');
+  return claimed === 'OK';
 }
 ```
 

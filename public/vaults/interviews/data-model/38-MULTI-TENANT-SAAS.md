@@ -161,7 +161,7 @@ erDiagram
     }
     users {
         UUID user_id PK
-        TENANTS tenant_id FK
+        UUID tenant_id FK
         VARCHAR email
         VARCHAR display_name
         ENUM role
@@ -170,23 +170,23 @@ erDiagram
     }
     resources {
         UUID resource_id PK
-        TENANTS tenant_id FK
+        UUID tenant_id FK
         VARCHAR name
         TEXT description
-        USERS owner_id FK
+        UUID owner_id FK
         ENUM status
         TIMESTAMP created_at
     }
     usage_tracking {
-        TENANTS tenant_id FK
+        UUID tenant_id FK
         VARCHAR metric_name
         BIGINT metric_value
         TIMESTAMP recorded_at
     }
     audit_logs {
         UUID id PK
-        TENANTS tenant_id FK
-        USERS user_id FK
+        UUID tenant_id FK
+        UUID user_id FK
         VARCHAR action
         VARCHAR resource_type
         UUID resource_id
@@ -194,7 +194,7 @@ erDiagram
         TIMESTAMP created_at
     }
     feature_flags {
-        COMPOSITE tenant_id PK, FK
+        UUID tenant_id PK, FK
         VARCHAR feature_name PK
         BOOLEAN enabled
         JSONB config_json

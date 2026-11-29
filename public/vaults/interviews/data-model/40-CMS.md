@@ -181,7 +181,8 @@ erDiagram
     content_types ||--o{ content_type_fields : "relates"
     content_types ||--o{ entries : "relates"
     entries ||--o{ entry_versions : "relates"
-    entries }o--o{ entries : "via entry_references, self-referential"
+    entries ||--o{ entry_references : "source_entry_id"
+    entries ||--o{ entry_references : "target_entry_id"
 
     spaces {
         UUID space_id PK
@@ -192,14 +193,14 @@ erDiagram
     }
     content_types {
         UUID content_type_id PK
-        SPACES space_id FK
+        UUID space_id FK
         VARCHAR name
         TEXT description
         VARCHAR api_identifier
         INT version
     }
     content_type_fields {
-        COMPOSITE content_type_id PK, FK
+        UUID content_type_id PK, FK
         VARCHAR field_id PK
         VARCHAR name
         ENUM field_type
@@ -210,31 +211,31 @@ erDiagram
     }
     entries {
         UUID entry_id PK
-        SPACES space_id FK
-        CONTENT_TYPES content_type_id FK
+        UUID space_id FK
+        UUID content_type_id FK
         JSONB fields_json
         ENUM status
         INT published_version
-        USERS created_by FK
+        UUID created_by FK
         TIMESTAMP published_at
     }
     entry_versions {
         UUID version_id PK
-        ENTRIES entry_id FK
+        UUID entry_id FK
         INT version_number
         JSONB fields_json
-        USERS changed_by FK
+        UUID changed_by FK
         TIMESTAMP created_at
     }
     entry_references {
-        COMPOSITE source_entry_id PK, FK
-        COMPOSITE target_entry_id PK, FK
+        UUID source_entry_id PK, FK
+        UUID target_entry_id PK, FK
         VARCHAR field_id PK
         VARCHAR reference_type
     }
     assets {
         UUID asset_id PK
-        SPACES space_id FK
+        UUID space_id FK
         JSONB title_json
         VARCHAR file_name
         VARCHAR content_type
@@ -246,14 +247,14 @@ erDiagram
     }
     workflows {
         UUID workflow_id PK
-        SPACES space_id FK
+        UUID space_id FK
         VARCHAR name
         JSONB stages_json
         VARCHAR current_stage
     }
     webhooks {
         UUID webhook_id PK
-        SPACES space_id FK
+        UUID space_id FK
         VARCHAR name
         VARCHAR url
         ARRAY events
@@ -298,8 +299,8 @@ flowchart TD
     F -->|No| H{Workflow configured?}
     G --> H
     H -->|Yes| I[Move through workflow stages<br/>draft -> review -> approval]
-    H -->|No| J[Publish directly]
-    I --> J[Publish entry]
+    H -->|No| J[Publish entry]
+    I --> J
     J --> K[status = published<br/>published_version set<br/>published_at set]
     K --> L[Trigger active webhooks<br/>entry.publish event]
     L --> M[CDN cache invalidation]

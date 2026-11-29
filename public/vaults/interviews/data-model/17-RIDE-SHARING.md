@@ -10,7 +10,7 @@ graph TD
     Driver[Driver App] -->|Location updates| LB
     LB --> API[Trip API Service]
     API -->|Read/write trips, riders, drivers| PG[(PostgreSQL)]
-    API -->|GEORADIUS matching| Redis[(Redis GEOADD<br/>driver_locations)]
+    API -->|GEOSEARCH matching| Redis[(Redis GEO ZSET +<br/>driver:pos:{id} Hash)]
     Driver -->|GPS every 3-5s| LocService[Location Service]
     LocService --> Redis
     LocService -->|Append history| Cassandra[(Cassandra<br/>driver_location_history)]
@@ -33,7 +33,7 @@ graph TD
 | **riders**                  | Rider accounts and preferences           | PostgreSQL     | Read-heavy, cached                                    |
 | **drivers**                 | Driver profiles, vehicles, and status    | PostgreSQL     | Status transitions drive matching eligibility         |
 | **trips**                   | Core trip lifecycle and fare information | PostgreSQL     | State-machine driven, immutable history               |
-| **driver_locations**        | Real-time driver positions               | Redis (GEOADD) | Updated every 3-5 seconds per active driver           |
+| **driver_locations**        | Real-time driver positions & metadata    | Redis (GEO ZSET + Hash) | Updated every 3-5 seconds per active driver        |
 | **driver_location_history** | Historical GPS traces for trips          | Cassandra      | Append-only, partitioned by driver, high write volume |
 | **payments**                | Trip payment processing                  | PostgreSQL     | Created at trip completion, idempotent                |
 
@@ -83,7 +83,7 @@ graph TD
 | status           | ENUM('requested', 'matched', 'driver_en_route', 'arrived_at_pickup', 'in_progress', 'completed', 'cancelled') | Trip lifecycle state. Each transition triggers downstream actions (e.g., `completed` triggers fare calculation and payment). State machine ensures valid transitions only.       |
 | distance_km      | DECIMAL(8,2), NULLABLE                                                                                        | Actual trip distance, computed from driver_location_history GPS trace. Null until trip completes. More accurate than straight-line distance because it follows the actual route. |
 | duration_min     | DECIMAL(6,1), NULLABLE                                                                                        | Actual trip duration. Null until trip completes. Used in fare calculation (time component).                                                                                      |
-| fare_amount      | BIGINT, NULLABLE                                                                                              | Final fare in cents. Computed at trip completion: `base_fare + (distance_km * per_km_rate) + (duration_min * per_min_rate) * surge_multiplier`. Null until computed.             |
+| fare_amount      | BIGINT, NULLABLE                                                                                              | Final fare in cents. Computed at trip completion: `(base_fare + distance_km * per_km_rate + duration_min * per_min_rate) * surge_multiplier`. Null until computed.            |
 | surge_multiplier | DECIMAL(3,1), DEFAULT 1.0                                                                                     | Demand-based price multiplier. Locked at request time so the rider's quoted price is honored even if surge changes during the trip.                                              |
 | payment_id       | BIGINT, FK -> payments, NULLABLE                                                                              | Link to the payment record. Null until payment is processed after trip completion.                                                                                               |
 
@@ -91,21 +91,20 @@ graph TD
 
 **Why store both requested coordinates and actual distance?** The fare estimate uses straight-line distance between pickup/dropoff coordinates. The actual fare uses GPS-traced distance, which accounts for detours, traffic routing, and driver navigation choices. Storing both enables dispute resolution ("the route was 40% longer than expected").
 
-### driver_locations (Redis GEOADD)
+### driver_locations (Redis GEO ZSET + Companion Hash)
 
-| Field     | Type           | Description                                                                                                                                             |
-| --------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| driver_id | STRING, member | Redis GEOADD member. The driver's unique identifier in the geo set.                                                                                     |
-| lat       | FLOAT          | Current latitude. Updated every 3-5 seconds while the driver's app is open.                                                                             |
-| lng       | FLOAT          | Current longitude.                                                                                                                                      |
-| heading   | FLOAT          | Compass heading (0-360 degrees). Used to display the driver's car icon direction on the rider's map.                                                    |
-| speed     | FLOAT          | Current speed in km/h. Used for ETA calculation and anomaly detection (stationary driver with "available" status).                                      |
-| timestamp | TIMESTAMP      | When this location was recorded. Stale locations (>30 seconds old) are filtered from matching.                                                          |
-| status    | STRING         | Mirrors driver.status. Stored in Redis to avoid a PostgreSQL lookup during matching. The geo-radius query returns both location and status in one call. |
+Redis `GEOADD` is backed by a Sorted Set (`ZSET`) where each member is `driver_id` and its 64-bit float score encodes a **52-bit geohash** of `(lng, lat)`. Because a `ZSET` member cannot store extra fields, live telemetry is stored in a companion Redis Hash `driver:pos:{driver_id}` (with a 30s TTL) updated in the same pipeline/Lua call:
 
-**Why Redis GEOADD instead of PostgreSQL PostGIS?** The matching query ("find all available drivers within 3km of this pickup point") must complete in <10ms. Redis GEOADD with GEORADIUS provides O(N+log(M)) spatial queries in-memory, where N is the result count and M is the total set size. PostGIS would require disk I/O and is 10-100x slower for this access pattern.
+| Structure / Field             | Type                      | Description                                                                                                                                                  |
+| ----------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `drivers:geo` (`driver_id`)   | ZSET member + 52-bit hash | Spatial index populated via `GEOADD drivers:geo lng lat driver_id` and queried via `GEOSEARCH` (`FROMLONLAT` + `BYRADIUS`).                                  |
+| `driver:pos:{id}` → lat / lng | FLOAT                     | Exact coordinates updated every 3-5 seconds while the driver's app is online.                                                                                |
+| `driver:pos:{id}` → heading   | FLOAT                     | Compass heading (0-360 degrees). Used to orient the car icon on the rider's map and penalize drivers heading away from pickup on highways.                   |
+| `driver:pos:{id}` → speed     | FLOAT                     | Current speed in km/h. Used for ETA calculation and anomaly detection (stationary driver with `available` status).                                           |
+| `driver:pos:{id}` → timestamp | TIMESTAMP                 | Epoch timestamp of last GPS ping. Companion Hash carries `EXPIRE 30` so offline/crashed clients auto-evict; stale entries in the ZSET are lazily pruned.     |
+| `driver:pos:{id}` → status    | STRING                    | Mirrors `drivers.status` (`available`, `en_route_to_pickup`, `on_trip`) plus `vehicle_type`, avoiding a PostgreSQL round-trip during candidate filtering.    |
 
-**Why store `status` redundantly in Redis?** Without it, matching would require: (1) GEORADIUS to find nearby drivers, (2) multi-GET from PostgreSQL to filter by status. The round-trip to PostgreSQL adds 5-10ms. Storing status in Redis enables filtering within the GEORADIUS call itself.
+**Why Redis `GEOSEARCH` + companion Hash instead of PostgreSQL PostGIS?** The matching query ("find all available drivers within 3km of this pickup point") must complete in <10ms. `GEOSEARCH` (which replaced the deprecated `GEORADIUS` command) scans 52-bit geohash ranges in the in-memory `ZSET` in `O(N + log M)` time, and a single pipelined `HMGET` (or server-side Lua script) fetches `driver:pos:{id}` metadata to filter by `status = available` and `vehicle_type` without touching disk or PostgreSQL.
 
 ### driver_location_history (Cassandra)
 
@@ -211,7 +210,7 @@ erDiagram
 ```mermaid
 flowchart TD
     A[Rider requests ride:<br/>pickup, dropoff, vehicle_type] --> B[INSERT trip<br/>status = requested]
-    B --> C[GEORADIUS in Redis:<br/>Find drivers within 3km<br/>status = available, matching type]
+    B --> C[GEOSEARCH in Redis ZSET + HMGET driver:pos:{id}:<br/>Find drivers within 3km<br/>status = available, matching vehicle_type]
     C --> D[Score candidates:<br/>Distance, rating,<br/>heading, accept rate]
     D --> E[Send offer to top driver]
     E --> F{Driver accepts?}

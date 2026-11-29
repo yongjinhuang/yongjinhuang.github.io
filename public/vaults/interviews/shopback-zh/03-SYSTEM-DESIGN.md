@@ -80,14 +80,15 @@
 
 根据 ShopBack 的业务，准备以下系统设计：
 
-| 优先级  | 主题                   | 出题可能性原因             | 指南                                                              |
-| ------- | ---------------------- | -------------------------- | ----------------------------------------------------------------- |
-| **P0**  | 返现追踪系统           | 核心业务                   | [04-CASHBACK-TRACKING-SYSTEM.md](04-CASHBACK-TRACKING-SYSTEM.md)  |
-| **P0**  | 优惠/促销平台          | 主要收入驱动               | [05-DEALS-PROMOTION-SYSTEM.md](05-DEALS-PROMOTION-SYSTEM.md)      |
-| **P1**  | 多租户架构             | 正在进行的工程计划         | [06-MULTI-TENANT-ARCHITECTURE.md](06-MULTI-TENANT-ARCHITECTURE.md)|
-| **P1**  | 通知系统               | 用户参与度                 | 见 system-design/05-NOTIFICATION-SYSTEM.md                        |
-| **P2**  | 事件驱动架构           | 核心基础设施模式           | 见下方                                                            |
-| **P2**  | API 网关与限流         | 跨领域关注点               | 见 system-design/02-RATE-LIMITER.md                               |
+| 优先级  | 主题                   | 出题可能性原因             | 指南                                                                            |
+| ------- | ---------------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| **P0**  | 返现追踪系统           | 核心业务                   | [04-CASHBACK-TRACKING-SYSTEM.md](04-CASHBACK-TRACKING-SYSTEM.md)                |
+| **P0**  | 优惠/促销平台          | 主要收入驱动               | [05-DEALS-PROMOTION-SYSTEM.md](05-DEALS-PROMOTION-SYSTEM.md)                    |
+| **P1**  | 多租户架构             | 正在进行的工程计划         | [06-MULTI-TENANT-ARCHITECTURE.md](06-MULTI-TENANT-ARCHITECTURE.md)              |
+| **P1**  | 航班状态查询系统       | Travel 业务线高频限流真题  | [08-FLIGHT-STATUS-SYSTEM.md](08-FLIGHT-STATUS-SYSTEM.md)                        |
+| **P1**  | 通知系统               | 用户参与度                 | 见 [05-NOTIFICATION-SYSTEM.md](../system-design-zh/05-NOTIFICATION-SYSTEM.md)   |
+| **P2**  | 事件驱动架构           | 核心基础设施模式           | 见下方                                                                          |
+| **P2**  | API 网关与限流         | 跨领域关注点               | 见 [02-RATE-LIMITER.md](../system-design-zh/02-RATE-LIMITER.md)                 |
 
 ---
 

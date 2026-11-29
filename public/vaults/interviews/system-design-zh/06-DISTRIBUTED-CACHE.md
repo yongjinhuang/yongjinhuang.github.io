@@ -339,58 +339,479 @@ flowchart TD
 
 ### 4.2 Consistent Hashing（深入探讨）
 
-Consistent Hashing 将键和节点都映射到一个环形哈希空间（哈希环）上。每个键被分配给环上顺时针方向遇到的第一个节点。
+Consistent Hashing 将键和节点都映射到一个环形哈希空间（`0` 到 `2^32 - 1`，可直观视为 `0°–360°` 圆环）上。每个键从自身哈希位置出发，沿**顺时针方向**分配给遇到的第一个节点。
 
 ```
-            哈希环（0 到 2^32 - 1）
+  环上节点按顺时针角度排列：Node A (30°) -> Node C (150°) -> Node B (180°) -> 回到 0°/360°
 
-                    0 / 2^32
-                      │
-                ┌─────┴─────┐
-               ╱              ╲
-              │   Node A       │
-              │   (pos: 30°)   │
-             ╱                  ╲
-            │                    │
-   270° ────┤                    ├──── 90°
-            │    key:"user:7"    │
-            │    (pos: 200°)     │
-             ╲                  ╱
-              │   Node C       │
-              │   (pos: 150°)  │
-               ╲              ╱
-                └─────┬─────┘
-                      │
-                    180°
-                  Node B
-                  (pos: 180°)
+  各节点负责的顺时针弧段：
+    - Node A (30°)  负责 (180°, 360°) ∪ [0°, 30°]   （跨 0° 原点，共 210° 弧长）
+    - Node C (150°) 负责 (30°, 150°]                （共 120° 弧长）
+    - Node B (180°) 负责 (150°, 180°]               （仅 30° 弧长 —— 物理节点少时负载不均）
 
-  Key "user:7" 在 200° --> 顺时针走 --> 到达 Node A 的 30°？
-  不是！到达 Node C？让我们精确计算：
-
-  从 200° 顺时针：270°（无节点），360°/0°（无节点），30° = Node A
-
-  所以 "user:7" 映射到 Node A。
+  路由示例：
+    key "user:7" 哈希到 200°
+    --> 从 200° 顺时针查找：经过 270°、0°/360°，遇到的第一个节点是 30° 的 Node A
+    --> 因此 "user:7" 路由至 Node A。
 ```
 
 **添加节点时：**
 
 ```
-  之前：A(30°), B(180°), C(150°)
-  在 220° 添加 D：
+  之前环序：A(30°) -> C(150°) -> B(180°)
+  在 220° 添加 Node D 后环序：A(30°) -> C(150°) -> B(180°) -> D(220°)
 
-  只有 180° 到 220° 之间的键从 A 迁移到 D。
-  其他所有键保持在当前节点不变。
+  只有位于 (180°, 220°] 区间内的键从 Node A 迁移到 Node D；
+  其余所有区间（包括 (220°, 30°] 仍归属 Node A）的键保持原节点不变。
 
-  影响：平均只有 K/N 个键需要迁移（K = 总键数，N = 节点数）。
+  影响：扩容至 N 个节点时，平均仅有 ~K/N 的键需要迁移（K = 总键数）。
 ```
 
 **移除节点时：**
 
 ```
-  移除 B(180°)：
-  原本在 B 上的键（150° 到 180° 之间）现在转到 A（顺时针方向的下一个节点）。
-  只有 B 的键被重新分配。
+  移除 Node B(180°)：
+  原本落在 (150°, 180°] 归属 B 的键，顺时针自动顺延到下一个节点 Node A(30°)。
+  只有故障节点的键被重新接管，其他节点上的缓存完全不受影响。
+```
+
+```html preview title="一致性哈希环、虚拟节点负载均衡与键迁移交互可视化"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一致性哈希环与虚拟节点交互可视化</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-alt: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669;
+    --warn: #d97706;
+    --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-alt: #1f2733;
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --good: #3fb950;
+      --warn: #d29922;
+      --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-alt: #1f2733;
+    --ink: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 13px; line-height: 1.4;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .header h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, select {
+    appearance: none; border: 1px solid var(--border); background: var(--panel);
+    color: var(--ink); padding: 4px 10px; border-radius: 6px; font-size: 12px;
+    font-weight: 600; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+    gap: 12px; align-items: stretch;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .ring-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .ring-svg { max-width: 285px; width: 100%; height: auto; display: block; }
+  .probe-bar {
+    width: 100%; background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 11.5px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .slider-box {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 2px 0; }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .metric-card {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 9px;
+  }
+  .metric-label { font-size: 11px; color: var(--muted); }
+  .metric-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .metric-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .bars { display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: grid; grid-template-columns: 62px 1fr 78px; align-items: center; gap: 6px; font-size: 11.5px; }
+  .bar-track { height: 10px; background: var(--panel-alt); border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; transition: width 0.2s ease; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h3>360° 一致性哈希环 (<code class="num">0 .. 2^32-1</code>) 与虚拟节点均衡器</h3>
+    <div class="btn-group">
+      <button class="primary" id="btnAdd">+ 扩容节点 (Add)</button>
+      <button id="btnRemove">- 下线节点 (Remove)</button>
+      <button id="btnReset">重置 (3 节点)</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel ring-wrap">
+      <svg class="ring-svg" id="ringSvg" viewBox="0 0 300 300" role="img" aria-label="360度一致性哈希环与顺时针路由图"></svg>
+      <div class="probe-bar">
+        <span>探测键:
+          <select id="probeSelect" class="num">
+            <option value="user:7">user:7</option>
+            <option value="session:42">session:42</option>
+            <option value="cart:99">cart:99</option>
+            <option value="feed:18">feed:18</option>
+          </select>
+        </span>
+        <span id="probeInfo" class="num" style="color:var(--ink);font-weight:600;"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>每物理节点虚拟节点数 (VNodes)</span>
+          <span class="num" style="color:var(--accent);" id="vnodeLabel">1 个/节点（纯物理节点）</span>
+        </div>
+        <input type="range" id="vnodeSlider" min="0" max="5" step="1" value="0" />
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);" class="num">
+          <span>1 (倾斜大)</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32 (极均衡)</span>
+        </div>
+      </div>
+
+      <div class="cmp-grid">
+        <div class="metric-card">
+          <div class="metric-label">一致性哈希键迁移率</div>
+          <div class="metric-val num" style="color:var(--good);" id="chMigVal">0 / 120 (0.0%)</div>
+          <div class="metric-sub num" id="chMigSub">理论期望 ~K/N: --</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">对比 <code class="num">hash(k) % N</code> 迁移率</div>
+          <div class="metric-val num" style="color:var(--bad);" id="modMigVal">0 / 120 (0.0%)</div>
+          <div class="metric-sub num" id="modMigSub">理论 ~(N-1)/N: --</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;margin-top:2px;">
+        <span>各物理节点承载键分布 (总键数 K = 120)</span>
+        <span class="num" style="color:var(--muted);" id="skewBadge">标准差 CV: --</span>
+      </div>
+      <div class="bars" id="nodeBars"></div>
+      <div id="actionLog" style="font-size:11px;color:var(--muted);margin-top:auto;padding-top:4px;border-top:1px dashed var(--border);">
+        提示：先在 VNodes=1 下观察环弧长不均，再拖动滑块至 16/32 观察负载瞬间拉平，并点击「+ 扩容节点」验证 ~K/N 平滑迁移。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var PALETTE = ['#2563eb', '#059669', '#d97706', '#9333ea', '#e11d48', '#0891b2'];
+  var NODE_POOL = [
+    { id: 'Node A', baseDeg: 30,  color: PALETTE[0] },
+    { id: 'Node B', baseDeg: 180, color: PALETTE[1] },
+    { id: 'Node C', baseDeg: 150, color: PALETTE[2] },
+    { id: 'Node D', baseDeg: 225, color: PALETTE[3] },
+    { id: 'Node E', baseDeg: 95,  color: PALETTE[4] },
+    { id: 'Node F', baseDeg: 310, color: PALETTE[5] }
+  ];
+  var VNODE_STEPS = [1, 2, 4, 8, 16, 32];
+  var TOTAL_KEYS = 120;
+
+  function fnv1a(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  var keys = [];
+  for (var i = 1; i <= TOTAL_KEYS; i++) {
+    var name = 'key:' + i;
+    var h = fnv1a('cache_' + name);
+    keys.push({ name: name, hash: h, deg: (h / 4294967296) * 360 });
+  }
+  var PROBES = {
+    'user:7':     { deg: 200.0, hash: fnv1a('user:7') },
+    'session:42': { deg: ((fnv1a('session:42') / 4294967296) * 360), hash: fnv1a('session:42') },
+    'cart:99':    { deg: ((fnv1a('cart:99') / 4294967296) * 360), hash: fnv1a('cart:99') },
+    'feed:18':    { deg: ((fnv1a('feed:18') / 4294967296) * 360), hash: fnv1a('feed:18') }
+  };
+
+  var activeCount = 3;
+  var vnodeCount = 1;
+  var prevOwners = null;
+  var prevModOwners = null;
+  var migratedSet = {};
+  var lastChangeDesc = '';
+
+  function buildVNodes(count, vnodesPerNode) {
+    var list = [];
+    for (var n = 0; n < count; n++) {
+      var node = NODE_POOL[n];
+      for (var v = 0; v < vnodesPerNode; v++) {
+        var deg = (v === 0 && vnodesPerNode === 1)
+          ? node.baseDeg
+          : ((fnv1a(node.id + '#vn' + v) / 4294967296) * 360);
+        list.push({ nodeIdx: n, id: node.id, vIdx: v, deg: deg, color: node.color });
+      }
+    }
+    list.sort(function(a, b) { return a.deg - b.deg; });
+    return list;
+  }
+
+  function findClockwiseVNode(vnodes, deg) {
+    for (var i = 0; i < vnodes.length; i++) {
+      if (vnodes[i].deg >= deg) return vnodes[i];
+    }
+    return vnodes[0];
+  }
+
+  function polar(cx, cy, r, deg) {
+    var rad = ((deg - 90) * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function arcPath(cx, cy, r, startDeg, endDeg) {
+    var span = endDeg - startDeg;
+    if (span < 0) span += 360;
+    if (span >= 359.99) span = 359.9;
+    var p1 = polar(cx, cy, r, startDeg);
+    var p2 = polar(cx, cy, r, startDeg + span);
+    var large = span > 180 ? 1 : 0;
+    return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) +
+           ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
+  }
+
+  function recompute(trackMigration, actionTitle) {
+    var vnodes = buildVNodes(activeCount, vnodeCount);
+    var counts = new Array(activeCount).fill(0);
+    var currOwners = [];
+    var currModOwners = [];
+    var chMoved = 0, modMoved = 0;
+    var newMig = {};
+
+    for (var i = 0; i < keys.length; i++) {
+      var target = findClockwiseVNode(vnodes, keys[i].deg);
+      counts[target.nodeIdx]++;
+      currOwners.push(target.id);
+      var modOwner = keys[i].hash % activeCount;
+      currModOwners.push(modOwner);
+
+      if (trackMigration && prevOwners && prevModOwners) {
+        if (prevOwners[i] !== target.id) { chMoved++; newMig[i] = true; }
+        if (prevModOwners[i] !== modOwner) modMoved++;
+      }
+    }
+
+    if (trackMigration && prevOwners) {
+      migratedSet = newMig;
+      document.getElementById('chMigVal').textContent =
+        chMoved + ' / ' + TOTAL_KEYS + ' (' + ((chMoved / TOTAL_KEYS) * 100).toFixed(1) + '%)';
+      var denom = Math.max(activeCount, prevOwners ? activeCount : 3);
+      document.getElementById('chMigSub').textContent =
+        '理论 ~K/N ≈ ' + (100 / denom).toFixed(1) + '%';
+      document.getElementById('modMigVal').textContent =
+        modMoved + ' / ' + TOTAL_KEYS + ' (' + ((modMoved / TOTAL_KEYS) * 100).toFixed(1) + '%)';
+      document.getElementById('modMigSub').textContent =
+        '理论 ~(N-1)/N ≈ ' + (((denom - 1) / denom) * 100).toFixed(1) + '%';
+      lastChangeDesc = actionTitle + '：一致性哈希仅迁移 ' + chMoved + ' 个键，而取模哈希导致 ' + modMoved + ' 个键失效！';
+      document.getElementById('actionLog').textContent = lastChangeDesc;
+    } else if (!prevOwners) {
+      migratedSet = {};
+    }
+
+    prevOwners = currOwners;
+    prevModOwners = currModOwners;
+    renderRing(vnodes, counts);
+    renderBars(counts);
+    document.getElementById('btnAdd').disabled = activeCount >= NODE_POOL.length;
+    document.getElementById('btnRemove').disabled = activeCount <= 2;
+  }
+
+  function renderRing(vnodes) {
+    var svg = document.getElementById('ringSvg');
+    var cx = 150, cy = 150, rOuter = 108, rKey = 86;
+    var out = [];
+
+    // Degree compass labels
+    var ticks = [
+      { deg: 0, label: '0° / 2^32', dx: 0, dy: -12 },
+      { deg: 90, label: '90°', dx: 16, dy: 4 },
+      { deg: 180, label: '180°', dx: 0, dy: 16 },
+      { deg: 270, label: '270°', dx: -18, dy: 4 }
+    ];
+    ticks.forEach(function(tk) {
+      var p = polar(cx, cy, rOuter + 8, tk.deg);
+      out.push('<text x="' + (p.x + tk.dx).toFixed(1) + '" y="' + (p.y + tk.dy).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-weight="600">' + tk.label + '</text>');
+    });
+
+    // Ownership colored arcs along outer ring
+    for (var i = 0; i < vnodes.length; i++) {
+      var prev = vnodes[(i - 1 + vnodes.length) % vnodes.length];
+      var curr = vnodes[i];
+      out.push('<path d="' + arcPath(cx, cy, rOuter, prev.deg, curr.deg) + '" fill="none" stroke="' + curr.color + '" stroke-width="8" stroke-opacity="0.78"/>');
+    }
+
+    // Inner key ring guide
+    out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rKey + '" fill="none" stroke="var(--border)" stroke-dasharray="2 3" stroke-width="1"/>');
+
+    // Keys on inner circle
+    for (var k = 0; k < keys.length; k++) {
+      var owner = findClockwiseVNode(vnodes, keys[k].deg);
+      var kp = polar(cx, cy, rKey, keys[k].deg);
+      var isMig = Boolean(migratedSet[k]);
+      out.push('<circle cx="' + kp.x.toFixed(1) + '" cy="' + kp.y.toFixed(1) + '" r="' + (isMig ? '3.6' : '2.2') + '" fill="' + (isMig ? 'var(--bad)' : owner.color) + '" opacity="' + (isMig ? '1' : '0.82') + '"/>');
+    }
+
+    // Probe key clockwise arc
+    var probeName = document.getElementById('probeSelect').value;
+    var probe = PROBES[probeName];
+    var probeTarget = findClockwiseVNode(vnodes, probe.deg);
+    var pStart = polar(cx, cy, 64, probe.deg);
+    out.push('<path d="' + arcPath(cx, cy, 64, probe.deg, probeTarget.deg) + '" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 2"/>');
+    out.push('<circle cx="' + pStart.x.toFixed(1) + '" cy="' + pStart.y.toFixed(1) + '" r="4.5" fill="var(--ink)"/>');
+    var pEnd = polar(cx, cy, 64, probeTarget.deg);
+    out.push('<circle cx="' + pEnd.x.toFixed(1) + '" cy="' + pEnd.y.toFixed(1) + '" r="4.5" fill="' + probeTarget.color + '" stroke="var(--panel)" stroke-width="1.5"/>');
+
+    // VNode markers on outer ring
+    var showLabels = vnodes.length <= 8;
+    for (var j = 0; j < vnodes.length; j++) {
+      var vn = vnodes[j];
+      var vp = polar(cx, cy, rOuter, vn.deg);
+      var rDot = vnodeCount <= 4 ? 5.5 : 3.6;
+      out.push('<circle cx="' + vp.x.toFixed(1) + '" cy="' + vp.y.toFixed(1) + '" r="' + rDot + '" fill="' + vn.color + '" stroke="var(--panel)" stroke-width="1.5"/>');
+      if (showLabels) {
+        var lp = polar(cx, cy, rOuter + 18, vn.deg);
+        var shortId = vn.id.replace('Node ', '');
+        out.push('<text x="' + lp.x.toFixed(1) + '" y="' + (lp.y + 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + vn.color + '">' + shortId + '(' + Math.round(vn.deg) + '°)</text>');
+      }
+    }
+
+    // Center telemetry text
+    out.push('<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + activeCount + ' 物理节点</text>');
+    out.push('<text x="' + cx + '" y="' + (cy + 11) + '" text-anchor="middle" font-size="10" fill="var(--muted)">总 VNodes: ' + vnodes.length + '</text>');
+
+    svg.innerHTML = out.join('');
+    document.getElementById('probeInfo').innerHTML =
+      Math.round(probe.deg) + '° → 顺时针命中 <span style="color:' + probeTarget.color + '">' +
+      probeTarget.id + ' (' + Math.round(probeTarget.deg) + '°)</span>';
+  }
+
+  function renderBars(counts) {
+    var ideal = TOTAL_KEYS / activeCount;
+    var sumSq = 0;
+    for (var i = 0; i < counts.length; i++) sumSq += Math.pow(counts[i] - ideal, 2);
+    var std = Math.sqrt(sumSq / activeCount);
+    var cv = (std / ideal) * 100;
+    document.getElementById('skewBadge').textContent = '负载不均度 CV: ' + cv.toFixed(1) + '%';
+
+    var rows = [];
+    for (var n = 0; n < activeCount; n++) {
+      var node = NODE_POOL[n];
+      var pct = (counts[n] / TOTAL_KEYS) * 100;
+      rows.push(
+        '<div class="bar-row">' +
+          '<span><span class="dot" style="background:' + node.color + '"></span><strong>' + node.id + '</strong></span>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + node.color + ';"></div></div>' +
+          '<span class="num" style="text-align:right;color:var(--muted);">' + counts[n] + ' (' + pct.toFixed(0) + '%)</span>' +
+        '</div>'
+      );
+    }
+    document.getElementById('nodeBars').innerHTML = rows.join('');
+  }
+
+  document.getElementById('btnAdd').addEventListener('click', function() {
+    if (activeCount >= NODE_POOL.length) return;
+    var added = NODE_POOL[activeCount].id;
+    activeCount++;
+    recompute(true, '扩容加入 ' + added + ' (N=' + activeCount + ')');
+  });
+
+  document.getElementById('btnRemove').addEventListener('click', function() {
+    if (activeCount <= 2) return;
+    var removed = NODE_POOL[activeCount - 1].id;
+    activeCount--;
+    recompute(true, '下线移除 ' + removed + ' (N=' + activeCount + ')');
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function() {
+    activeCount = 3;
+    vnodeCount = 1;
+    document.getElementById('vnodeSlider').value = '0';
+    document.getElementById('vnodeLabel').textContent = '1 个/节点（纯物理节点）';
+    prevOwners = null;
+    prevModOwners = null;
+    migratedSet = {};
+    document.getElementById('chMigVal').textContent = '0 / 120 (0.0%)';
+    document.getElementById('chMigSub').textContent = '理论期望 ~K/N: --';
+    document.getElementById('modMigVal').textContent = '0 / 120 (0.0%)';
+    document.getElementById('modMigSub').textContent = '理论 ~(N-1)/N: --';
+    document.getElementById('actionLog').textContent =
+      '已重置为初始 3 物理节点（A=30°, C=150°, B=180°）。注意 user:7 (200°) 顺时针跨越 0° 路由至 Node A (30°)。';
+    recompute(false, '');
+  });
+
+  document.getElementById('vnodeSlider').addEventListener('input', function() {
+    vnodeCount = VNODE_STEPS[Number(this.value)];
+    document.getElementById('vnodeLabel').textContent =
+      vnodeCount === 1 ? '1 个/节点（纯物理节点）' : (vnodeCount + ' 个虚拟节点 / 物理节点');
+    prevOwners = null;
+    prevModOwners = null;
+    migratedSet = {};
+    recompute(false, '');
+  });
+
+  document.getElementById('probeSelect').addEventListener('change', function() {
+    recompute(false, '');
+  });
+
+  recompute(false, '');
+})();
+</script>
+</body>
+</html>
 ```
 
 ### 4.3 Virtual Nodes（虚拟节点）

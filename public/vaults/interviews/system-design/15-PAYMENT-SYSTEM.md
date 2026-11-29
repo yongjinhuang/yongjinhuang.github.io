@@ -574,17 +574,18 @@ CREATE INDEX idx_audit_created ON audit_log(created_at);
 ```mermaid
 stateDiagram-v2
     [*] --> created
-    created --> processing
-    created --> canceled
-    processing --> authorized
-    processing --> failed
+    created --> processing : Confirm payment
+    created --> canceled : Cancel by merchant
+    processing --> authorized : Processor approves
+    processing --> failed : Processor declines
+    processing --> requires_action : 3DS required
+    requires_action --> processing : 3DS completed
     failed --> processing : Retry
-    failed --> requires_action : 3DS
-    requires_action --> processing
-    authorized --> captured : Manual / Auto Capture
-    authorized --> settled
-    captured --> settled
-    settled --> refunded : Full or Partial Refund
+    authorized --> captured : Auto / Manual Capture
+    authorized --> canceled : Auth voided
+    captured --> settled : End-of-day settlement
+    captured --> refunded : Refund processed
+    settled --> refunded : Refund after settlement
 ```
 
 ### State Transitions

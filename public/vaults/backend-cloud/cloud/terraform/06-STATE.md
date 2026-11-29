@@ -50,10 +50,10 @@ A remote backend stores state in a shared, durable location with locking to prev
 
 ### Backend Options
 
-| Backend             | Locking              | Encryption       | Best For                                    |
-| ------------------- | -------------------- | ---------------- | ------------------------------------------- |
-| **S3 + DynamoDB**   | Yes (DynamoDB)       | Yes (SSE)        | AWS-native teams; most common in production |
-| **GCS**             | Yes (built-in)       | Yes (default)    | GCP-native teams                            |
+| Backend             | Locking                                          | Encryption       | Best For                                    |
+| ------------------- | ------------------------------------------------ | ---------------- | ------------------------------------------- |
+| **S3**              | Yes (`use_lockfile = true` in 1.10+, or DynamoDB)| Yes (SSE)        | AWS-native teams; most common in production |
+| **GCS**             | Yes (built-in)                                   | Yes (default)    | GCP-native teams                            |
 | **Azure Blob**      | Yes (blob lease)     | Yes (SSE)        | Azure-native teams                          |
 | **Terraform Cloud** | Yes (built-in)       | Yes              | Teams wanting managed state + runs          |
 | **Consul**          | Yes (built-in)       | Optional         | HashiCorp-stack shops                       |
@@ -61,7 +61,7 @@ A remote backend stores state in a shared, durable location with locking to prev
 
 ### S3 Backend -- The Industry Standard
 
-This is the most common production setup. You need an S3 bucket for state and a DynamoDB table for locking.
+This is the most common production setup. Starting in **Terraform 1.10+**, S3 supports **native state locking** (`use_lockfile = true`) via S3 conditional writes (`If-None-Match`), eliminating the need to provision a separate DynamoDB lock table (though DynamoDB locking is still supported for older Terraform versions).
 
 #### Step 1: Bootstrap the Backend Resources
 
@@ -98,7 +98,7 @@ aws s3api put-public-access-block \
   --public-access-block-configuration \
     BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 
-# Create the DynamoDB table for locking
+# (Legacy / Terraform < 1.10 only) Create a DynamoDB table if not using use_lockfile = true
 aws dynamodb create-table \
   --table-name terraform-state-lock \
   --attribute-definitions AttributeName=LockID,AttributeType=S \
@@ -110,15 +110,19 @@ aws dynamodb create-table \
 #### Step 2: Configure the Backend
 
 ```hcl
+# Terraform 1.10+ recommended: native S3 lockfile (no DynamoDB needed)
 terraform {
   backend "s3" {
-    bucket         = "my-company-terraform-state"
-    key            = "prod/networking/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "terraform-state-lock"
-    encrypt        = true
+    bucket       = "my-company-terraform-state"
+    key          = "prod/networking/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = true
   }
 }
+
+# Terraform < 1.10 legacy setup: DynamoDB lock table
+# dynamodb_table = "terraform-state-lock"
 ```
 
 The `key` is the path within the bucket. Use a structured convention like `{env}/{layer}/terraform.tfstate`.
@@ -147,7 +151,341 @@ Developer B: terraform apply  -->  reads state  -->  modifies infra  -->  writes
 
 With locking, Developer B's `terraform apply` blocks until Developer A's lock is released.
 
-### How DynamoDB Locking Works
+```html preview title="Terraform 3-Way State Reconciliation, Drift & Concurrent Lock Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12.5px; line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 11px 13px; display: flex; flex-direction: column; gap: 9px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 11px;
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+  .bar-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  .btn {
+    padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); color: var(--ink); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  svg { display: block; width: 100%; height: auto; }
+  .plan-banner {
+    margin-top: 6px; padding: 6px 9px; border-radius: 6px;
+    background: var(--panel-alt); border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+  }
+  .good { color: var(--good); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="bar">
+      <span class="bar-title">1. 3-Way State Reconciliation &amp; Drift Explorer (aws_instance.web)</span>
+      <div class="btns" id="driftBtns">
+        <button type="button" class="btn active" data-sc="sync">In Sync</button>
+        <button type="button" class="btn" data-sc="inplace">Config Update (~)</button>
+        <button type="button" class="btn" data-sc="drift">Console Drift (~)</button>
+        <button type="button" class="btn" data-sc="replace">AMI Force-New (-/+)</button>
+        <button type="button" class="btn" data-sc="deleted">Deleted in Cloud (+)</button>
+      </div>
+    </div>
+    <svg id="driftSvg" viewBox="0 0 860 152" role="img" aria-label="Three-way comparison between Terraform HCL config, tfstate, and Cloud API"></svg>
+    <div class="plan-banner" id="planOut"></div>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <span class="bar-title">2. Concurrent CI Runner State-Lock Simulator</span>
+      <div class="btns">
+        <button type="button" class="btn active" id="modeS3">S3 Lockfile (.tflock · TF 1.10+)</button>
+        <button type="button" class="btn" id="modeDdb">DynamoDB Lock Table</button>
+      </div>
+    </div>
+    <div class="btns" style="margin-bottom:7px;">
+      <button type="button" class="btn" id="actAStart">Runner A: Acquire Lock</button>
+      <button type="button" class="btn" id="actBTry">Runner B: Concurrent Apply</button>
+      <button type="button" class="btn" id="actACommit">Runner A: Write State &amp; Unlock</button>
+      <button type="button" class="btn" id="actCrash">Simulate Runner A Crash</button>
+      <button type="button" class="btn" id="actForce">terraform force-unlock</button>
+    </div>
+    <svg id="lockSvg" viewBox="0 0 860 132" role="img" aria-label="Concurrent CI runner state lock acquisition and contention diagram"></svg>
+    <div class="plan-banner" id="lockLog"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var scenarios = {
+    sync: {
+      cfg: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443' },
+      st:  { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      api: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      sym: 'No changes', symCls: 'good',
+      refresh: 'Refresh: Cloud API == .tfstate (no external drift)',
+      plan: 'Plan: 0 to add, 0 to change, 0 to destroy.'
+    },
+    inplace: {
+      cfg: { ami: 'ami-0a1b2c3d', type: 't3.large', port: '443' },
+      st:  { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      api: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      sym: '~ update in-place', symCls: 'warn',
+      refresh: 'Refresh: Cloud API matches .tfstate; Config changed instance_type',
+      plan: '~ aws_instance.web: instance_type "t3.micro" -> "t3.large" (Plan: 0 add, 1 change, 0 destroy)'
+    },
+    drift: {
+      cfg: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443' },
+      st:  { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      api: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '22+443', exists: true },
+      sym: '~ reconcile drift', symCls: 'warn',
+      refresh: 'Note: Objects have changed outside of Terraform (port 22 opened manually in Console)',
+      plan: '~ aws_instance.web: ingress_ports "22+443" -> "443" (reverts manual drift to match .tf)'
+    },
+    replace: {
+      cfg: { ami: 'ami-0999new0', type: 't3.micro', port: '443' },
+      st:  { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      api: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      sym: '-/+ destroy & recreate', symCls: 'bad',
+      refresh: 'Refresh: Immutable attribute ami differs (# forces replacement)',
+      plan: '-/+ aws_instance.web: ami "ami-0a1b2c3d" -> "ami-0999new0" (Plan: 1 to add, 0 to change, 1 to destroy)'
+    },
+    deleted: {
+      cfg: { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443' },
+      st:  { ami: 'ami-0a1b2c3d', type: 't3.micro', port: '443', exists: true },
+      api: { ami: '(404 NotFound)', type: '(terminated)', port: '—', exists: false },
+      sym: '+ create replacement', symCls: 'bad',
+      refresh: 'Drift: aws_instance.web was deleted outside Terraform; dropped from refreshed state',
+      plan: '+ aws_instance.web will be created to restore desired configuration (Plan: 1 to add, 0 destroy)'
+    }
+  };
+
+  var curSc = 'sync';
+  var lockState = {
+    backend: 's3',       // 's3' | 'ddb'
+    holder: null,        // null | 'A' | 'A_crashed'
+    bRejected: false,
+    serial: 42,
+    lockId: '8f3e1a90-4b2c',
+    msg: 'IDLE — State unlocked. Ready for CI pipeline execution.'
+  };
+
+  function renderDrift() {
+    var s = scenarios[curSc];
+    var driftDetected = (s.st.port !== s.api.port) || (s.st.exists !== s.api.exists);
+    var cfgDiff = (s.cfg.ami !== s.api.ami) || (s.cfg.type !== s.api.type) || (s.cfg.port !== s.api.port);
+
+    var cStroke = cfgDiff ? 'var(--accent)' : 'var(--border)';
+    var aStroke = driftDetected ? 'var(--bad)' : 'var(--good)';
+
+    document.getElementById('driftSvg').innerHTML = ''
+      // Col 1: Desired Config
+      + '<rect x="10" y="8" width="240" height="136" rx="8" fill="var(--panel-alt)" stroke="' + cStroke + '" stroke-width="1.5"/>'
+      + '<text x="22" y="28" fill="var(--ink)" font-size="11.5" font-weight="700">Desired Config (main.tf)</text>'
+      + '<text x="22" y="43" fill="var(--muted)" font-size="9.5">Git HEAD · Declarative HCL</text>'
+      + '<text x="22" y="68" fill="var(--ink)" font-size="10.5" font-family="monospace">ami           = "' + s.cfg.ami + '"</text>'
+      + '<text x="22" y="88" fill="var(--ink)" font-size="10.5" font-family="monospace">instance_type = "' + s.cfg.type + '"</text>'
+      + '<text x="22" y="108" fill="var(--ink)" font-size="10.5" font-family="monospace">ingress_ports = "' + s.cfg.port + '"</text>'
+      + '<text x="22" y="130" fill="var(--accent)" font-size="10" font-weight="700">Action: ' + s.sym + '</text>'
+
+      // Arrow 1 <-> 2
+      + '<line x1="250" y1="76" x2="308" y2="76" stroke="var(--accent)" stroke-width="1.6"/>'
+      + '<text x="279" y="67" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">plan diff</text>'
+
+      // Col 2: Recorded State
+      + '<rect x="310" y="8" width="240" height="136" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4"/>'
+      + '<text x="322" y="28" fill="var(--ink)" font-size="11.5" font-weight="700">State (terraform.tfstate)</text>'
+      + '<text x="322" y="43" fill="var(--muted)" font-size="9.5" font-family="monospace">serial: ' + lockState.serial + ' · id: i-0abc123</text>'
+      + '<text x="322" y="68" fill="var(--ink)" font-size="10.5" font-family="monospace">ami           = "' + s.st.ami + '"</text>'
+      + '<text x="322" y="88" fill="var(--ink)" font-size="10.5" font-family="monospace">instance_type = "' + s.st.type + '"</text>'
+      + '<text x="322" y="108" fill="var(--ink)" font-size="10.5" font-family="monospace">ingress_ports = "' + s.st.port + '"</text>'
+      + '<text x="322" y="130" fill="var(--muted)" font-size="9.5">Maps address → real cloud ID</text>'
+
+      // Arrow 2 <-> 3
+      + '<line x1="550" y1="76" x2="608" y2="76" stroke="' + aStroke + '" stroke-width="1.6" stroke-dasharray="' + (driftDetected ? '4,2' : 'none') + '"/>'
+      + '<text x="579" y="67" text-anchor="middle" fill="' + aStroke + '" font-size="9.5" font-weight="700">' + (driftDetected ? 'DRIFT!' : 'refresh') + '</text>'
+
+      // Col 3: Actual Cloud API
+      + '<rect x="610" y="8" width="240" height="136" rx="8" fill="var(--panel-alt)" stroke="' + aStroke + '" stroke-width="1.5"/>'
+      + '<text x="622" y="28" fill="var(--ink)" font-size="11.5" font-weight="700">Cloud API (AWS EC2 Live)</text>'
+      + '<text x="622" y="43" fill="var(--muted)" font-size="9.5">DescribeInstances response</text>'
+      + '<text x="622" y="68" fill="var(--ink)" font-size="10.5" font-family="monospace">ami           = "' + s.api.ami + '"</text>'
+      + '<text x="622" y="88" fill="var(--ink)" font-size="10.5" font-family="monospace">instance_type = "' + s.api.type + '"</text>'
+      + '<text x="622" y="108" fill="' + (driftDetected ? 'var(--bad)' : 'var(--ink)') + '" font-size="10.5" font-weight="' + (driftDetected ? '700' : '400') + '" font-family="monospace">ingress_ports = "' + s.api.port + '"</text>'
+      + '<text x="622" y="130" fill="' + aStroke + '" font-size="10" font-weight="700">' + (driftDetected ? 'Out-of-band change detected' : 'Matches recorded state') + '</text>';
+
+    document.getElementById('planOut').innerHTML =
+      '<span>' + s.refresh + '</span>'
+      + '<span class="' + s.symCls + '">' + s.plan + '</span>';
+  }
+
+  function renderLock() {
+    var isS3 = lockState.backend === 's3';
+    var h = lockState.holder;
+    var locked = h !== null;
+    var crashed = h === 'A_crashed';
+
+    document.getElementById('actAStart').disabled = locked;
+    document.getElementById('actBTry').disabled = !locked;
+    document.getElementById('actACommit').disabled = (h !== 'A');
+    document.getElementById('actCrash').disabled = (h !== 'A');
+    document.getElementById('actForce').disabled = !crashed;
+
+    var lockStoreTitle = isS3
+      ? 'S3 Lock Object: terraform.tfstate.tflock'
+      : 'DynamoDB Table: terraform-state-lock';
+    var lockMech = isS3
+      ? 'PUT If-None-Match: "*" (Atomic Conditional Write)'
+      : 'PutItem ConditionExpression: attribute_not_exists(LockID)';
+    var errCode = isS3
+      ? 'HTTP 412 Precondition Failed'
+      : 'ConditionalCheckFailedException';
+
+    var boxStroke = !locked ? 'var(--good)' : (crashed ? 'var(--bad)' : 'var(--warn)');
+    var statusLabel = !locked
+      ? 'UNLOCKED (Available)'
+      : (crashed ? 'ORPHANED LOCK (Runner A Crashed!)' : 'LOCKED BY RUNNER A (ID: ' + lockState.lockId + ')');
+
+    document.getElementById('lockSvg').innerHTML = ''
+      // Runner A
+      + '<rect x="10" y="12" width="205" height="48" rx="7" fill="var(--panel-alt)" stroke="' + (h === 'A' ? 'var(--accent)' : (crashed ? 'var(--bad)' : 'var(--border)')) + '" stroke-width="1.5"/>'
+      + '<text x="20" y="31" fill="var(--ink)" font-size="11" font-weight="700">CI Runner A (PR #142 merge)</text>'
+      + '<text x="20" y="47" fill="var(--muted)" font-size="9.5" font-family="monospace">' + (h === 'A' ? 'OperationTypeApply (holding)' : (crashed ? 'SIGKILL mid-apply!' : 'Idle')) + '</text>'
+
+      // Runner B
+      + '<rect x="10" y="72" width="205" height="48" rx="7" fill="var(--panel-alt)" stroke="' + (lockState.bRejected ? 'var(--bad)' : 'var(--border)') + '" stroke-width="1.5"/>'
+      + '<text x="20" y="91" fill="var(--ink)" font-size="11" font-weight="700">CI Runner B (Concurrent job)</text>'
+      + '<text x="20" y="107" fill="' + (lockState.bRejected ? 'var(--bad)' : 'var(--muted)') + '" font-size="9.5" font-family="monospace">' + (lockState.bRejected ? 'BLOCKED: ' + errCode : 'Waiting / Standby') + '</text>'
+
+      // Arrows to Lock Store
+      + '<line x1="215" y1="36" x2="292" y2="52" stroke="' + (locked ? 'var(--accent)' : 'var(--border)') + '" stroke-width="1.6"/>'
+      + '<line x1="215" y1="96" x2="292" y2="80" stroke="' + (lockState.bRejected ? 'var(--bad)' : 'var(--border)') + '" stroke-dasharray="' + (lockState.bRejected ? '3,2' : 'none') + '" stroke-width="1.6"/>'
+
+      // Lock Mechanism Box
+      + '<rect x="294" y="14" width="318" height="104" rx="8" fill="var(--panel-alt)" stroke="' + boxStroke + '" stroke-width="1.7"/>'
+      + '<text x="308" y="34" fill="var(--ink)" font-size="11.5" font-weight="700">' + lockStoreTitle + '</text>'
+      + '<text x="308" y="50" fill="var(--muted)" font-size="9.5" font-family="monospace">' + lockMech + '</text>'
+      + '<text x="308" y="74" fill="' + boxStroke + '" font-size="10.5" font-weight="700" font-family="monospace">' + statusLabel + '</text>'
+      + '<text x="308" y="94" fill="var(--muted)" font-size="9.5" font-family="monospace">Path: s3://tf-state/prod/networking/terraform.tfstate</text>'
+
+      // Arrow to State Bucket
+      + '<line x1="612" y1="66" x2="652" y2="66" stroke="var(--border)" stroke-width="1.5"/>'
+
+      // Remote State Object
+      + '<rect x="654" y="14" width="196" height="104" rx="8" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.4"/>'
+      + '<text x="666" y="34" fill="var(--ink)" font-size="11.5" font-weight="700">S3 State Object</text>'
+      + '<text x="666" y="53" fill="var(--accent)" font-size="11" font-weight="700" font-family="monospace">serial: ' + lockState.serial + '</text>'
+      + '<text x="666" y="71" fill="var(--muted)" font-size="9.5" font-family="monospace">SSE-KMS: Enabled</text>'
+      + '<text x="666" y="88" fill="var(--muted)" font-size="9.5" font-family="monospace">Versioning: Enabled</text>'
+      + '<text x="666" y="105" fill="var(--good)" font-size="9.5" font-weight="700">Zero corrupt writes</text>';
+
+    var cls = lockState.bRejected || crashed ? 'bad' : (locked ? 'warn' : 'good');
+    document.getElementById('lockLog').innerHTML =
+      '<span>Backend: <strong>' + (isS3 ? 'use_lockfile = true (S3)' : 'dynamodb_table') + '</strong></span>'
+      + '<span class="' + cls + '">' + lockState.msg + '</span>';
+    renderDrift();
+  }
+
+  document.querySelectorAll('#driftBtns .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#driftBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      curSc = b.getAttribute('data-sc');
+      renderDrift();
+    });
+  });
+
+  document.getElementById('modeS3').addEventListener('click', function () {
+    lockState.backend = 's3';
+    this.classList.add('active');
+    document.getElementById('modeDdb').classList.remove('active');
+    renderLock();
+  });
+  document.getElementById('modeDdb').addEventListener('click', function () {
+    lockState.backend = 'ddb';
+    this.classList.add('active');
+    document.getElementById('modeS3').classList.remove('active');
+    renderLock();
+  });
+
+  document.getElementById('actAStart').addEventListener('click', function () {
+    lockState.holder = 'A';
+    lockState.bRejected = false;
+    lockState.lockId = Math.random().toString(16).slice(2, 10) + '-4b2c';
+    lockState.msg = 'Runner A acquired lock (' + lockState.lockId + ') and started terraform apply.';
+    renderLock();
+  });
+  document.getElementById('actBTry').addEventListener('click', function () {
+    lockState.bRejected = true;
+    lockState.msg = 'Error acquiring state lock! Runner B aborted safely — concurrent overwrite prevented.';
+    renderLock();
+  });
+  document.getElementById('actACommit').addEventListener('click', function () {
+    lockState.holder = null;
+    lockState.bRejected = false;
+    lockState.serial += 1;
+    lockState.msg = 'Runner A wrote state (serial -> ' + lockState.serial + ') and deleted lock cleanly.';
+    renderLock();
+  });
+  document.getElementById('actCrash').addEventListener('click', function () {
+    lockState.holder = 'A_crashed';
+    lockState.msg = 'Runner A died mid-apply! Lock ' + lockState.lockId + ' is orphaned; verify no process runs before force-unlock.';
+    renderLock();
+  });
+  document.getElementById('actForce').addEventListener('click', function () {
+    var old = lockState.lockId;
+    lockState.holder = null;
+    lockState.bRejected = false;
+    lockState.msg = 'Executed terraform force-unlock ' + old + ' — stale lock cleared.';
+    renderLock();
+  });
+
+  renderLock();
+})();
+</script>
+</body>
+</html>
+```
+
+### How S3 Native Locking Works (Terraform 1.10+)
+
+With `use_lockfile = true`, Terraform writes a `.tflock` object next to the state file in S3 (e.g., `prod/networking/terraform.tfstate.tflock`) using an atomic S3 conditional write (`If-None-Match: *`). If another process already created `.tflock`, S3 returns `412 Precondition Failed` and the second runner fails/waits for the lock. Ensure IAM grants `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` on `*.tflock`.
+
+### How DynamoDB Locking Works (Legacy / Terraform < 1.10)
 
 Terraform writes a lock record to the DynamoDB table with the state file path as the `LockID`. The record contains:
 

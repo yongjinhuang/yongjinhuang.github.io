@@ -1,5 +1,9 @@
 # Story Bank
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Culture Fit](./09-CULTURE-FIT.md)
+
+---
+
 ## What Is a Story Bank?
 
 A story bank is a curated collection of real stories from your career that you can adapt and deploy across many different behavioral interview questions. Instead of preparing a unique answer for every possible question, you prepare 10-15 strong stories and learn which questions each story can answer.
@@ -118,33 +122,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Problem-solving, impact, technical depth
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the system, the problem, the scale, and why it mattered.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was your specific responsibility? What was the goal or constraint?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(Walk through your approach step by step. What did you investigate? What options did you consider? What did you build? How did you validate it?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Quantify the improvement. What was the lasting impact? What did others adopt from your work?)
+- **Situation**: _(Describe the system, the problem, the scale, and why it mattered.)_
+- **Task**: _(What was your specific responsibility? What was the goal or constraint?)_
+- **Action**: _(Walk through your approach step by step. What did you investigate? What options did you consider? What did you build? How did you validate it?)_
+- **Result**: _(Quantify the improvement. What was the lasting impact? What did others adopt from your work?)_
 
 **Best used for**:
 
@@ -159,33 +140,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Leadership, influence, process improvement
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the team dynamic, the problem, and why formal authority was not an option.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What did you want to change or improve? What was at stake?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you lead by example? How did you build buy-in? How did you handle resistance?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What changed? How did the team respond? What is the lasting impact?)
+- **Situation**: _(Describe the team dynamic, the problem, and why formal authority was not an option.)_
+- **Task**: _(What did you want to change or improve? What was at stake?)_
+- **Action**: _(How did you lead by example? How did you build buy-in? How did you handle resistance?)_
+- **Result**: _(What changed? How did the team respond? What is the lasting impact?)_
 
 **Best used for**:
 
@@ -200,33 +158,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Conflict, communication, collaboration
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the disagreement, the people involved, and the stakes.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was your role? What needed to be resolved?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you listen to both sides? How did you find common ground? What compromise or solution did you propose?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(How was the conflict resolved? What was the impact on the relationship and the project?)
+- **Situation**: _(Describe the disagreement, the people involved, and the stakes.)_
+- **Task**: _(What was your role? What needed to be resolved?)_
+- **Action**: _(How did you listen to both sides? How did you find common ground? What compromise or solution did you propose?)_
+- **Result**: _(How was the conflict resolved? What was the impact on the relationship and the project?)_
 
 **Best used for**:
 
@@ -241,33 +176,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Resilience, learning, self-awareness
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe what went wrong and why.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What needed to be fixed or recovered?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you respond? How did you fix the immediate problem? What did you change going forward?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was the outcome? What did you learn? How did it change your approach?)
+- **Situation**: _(Describe what went wrong and why.)_
+- **Task**: _(What needed to be fixed or recovered?)_
+- **Action**: _(How did you respond? How did you fix the immediate problem? What did you change going forward?)_
+- **Result**: _(What was the outcome? What did you learn? How did it change your approach?)_
 
 **Best used for**:
 
@@ -282,33 +194,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Mentoring, teamwork, leadership
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Who did you mentor? What was their situation or challenge?)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was your goal as a mentor?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you approach mentoring? What specific techniques did you use? How did you balance guidance with letting them figure things out?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(How did the person grow? What did they accomplish? What did you learn from the experience?)
+- **Situation**: _(Who did you mentor? What was their situation or challenge?)_
+- **Task**: _(What was your goal as a mentor?)_
+- **Action**: _(How did you approach mentoring? What specific techniques did you use? How did you balance guidance with letting them figure things out?)_
+- **Result**: _(How did the person grow? What did they accomplish? What did you learn from the experience?)_
 
 **Best used for**:
 
@@ -323,33 +212,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Prioritization, execution, communication
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the deadline, the scope, and why it was challenging.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was expected of you? What constraints did you face?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you prioritize? What did you cut or defer? How did you communicate with stakeholders?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Did you meet the deadline? What was shipped vs. deferred? What did stakeholders think?)
+- **Situation**: _(Describe the deadline, the scope, and why it was challenging.)_
+- **Task**: _(What was expected of you? What constraints did you face?)_
+- **Action**: _(How did you prioritize? What did you cut or defer? How did you communicate with stakeholders?)_
+- **Result**: _(Did you meet the deadline? What was shipped vs. deferred? What did stakeholders think?)_
 
 **Best used for**:
 
@@ -364,33 +230,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Collaboration, communication, influence
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the teams involved, the project, and the coordination challenge.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was your role in the cross-team effort?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you align the teams? How did you handle conflicting priorities? What communication practices did you use?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was delivered? How did the collaboration go? What was the lasting impact?)
+- **Situation**: _(Describe the teams involved, the project, and the coordination challenge.)_
+- **Task**: _(What was your role in the cross-team effort?)_
+- **Action**: _(How did you align the teams? How did you handle conflicting priorities? What communication practices did you use?)_
+- **Result**: _(What was delivered? How did the collaboration go? What was the lasting impact?)_
 
 **Best used for**:
 
@@ -405,33 +248,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Problem-solving, initiative, communication
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe what was unclear and why.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What did you need to figure out?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you reduce ambiguity? What questions did you ask? How did you make progress without complete information?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What clarity did you create? What was the outcome?)
+- **Situation**: _(Describe what was unclear and why.)_
+- **Task**: _(What did you need to figure out?)_
+- **Action**: _(How did you reduce ambiguity? What questions did you ask? How did you make progress without complete information?)_
+- **Result**: _(What clarity did you create? What was the outcome?)_
 
 **Best used for**:
 
@@ -446,33 +266,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Adaptability, resilience, growth
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the change: reorganization, pivot, new technology, role change.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What did you need to adapt to?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you adjust? What was difficult? How did you support others through the change?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(How did the adaptation go? What did you learn about yourself?)
+- **Situation**: _(Describe the change: reorganization, pivot, new technology, role change.)_
+- **Task**: _(What did you need to adapt to?)_
+- **Action**: _(How did you adjust? What was difficult? How did you support others through the change?)_
+- **Result**: _(How did the adaptation go? What did you learn about yourself?)_
 
 **Best used for**:
 
@@ -487,33 +284,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Decision-making, ownership, trade-offs
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the decision and why it was difficult.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What were the options? What were the stakes?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you evaluate the options? Who did you consult? How did you communicate your decision?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was the outcome? Would you make the same decision again?)
+- **Situation**: _(Describe the decision and why it was difficult.)_
+- **Task**: _(What were the options? What were the stakes?)_
+- **Action**: _(How did you evaluate the options? Who did you consult? How did you communicate your decision?)_
+- **Result**: _(What was the outcome? Would you make the same decision again?)_
 
 **Best used for**:
 
@@ -528,33 +302,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Initiative, ownership, impact
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe what you noticed that was outside your explicit responsibility.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What did you decide to do about it, even though it was not your job?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(What did you build, fix, or improve? How did you balance it with your regular responsibilities?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was the impact? How was it received?)
+- **Situation**: _(Describe what you noticed that was outside your explicit responsibility.)_
+- **Task**: _(What did you decide to do about it, even though it was not your job?)_
+- **Action**: _(What did you build, fix, or improve? How did you balance it with your regular responsibilities?)_
+- **Result**: _(What was the impact? How was it received?)_
 
 **Best used for**:
 
@@ -569,33 +320,10 @@ Fill in these templates with your own experiences. Each template is organized by
 
 **Theme**: Empathy, product sense, impact
 
-**Situation**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(Describe the user problem or customer pain point.)
-
-**Task**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was your role in addressing it?)
-
-**Action**: ******************\*\*******************\_******************\*\*******************
-
----
-
----
-
----
-
-(How did you understand the user's needs? What did you build or change? How did you validate it?)
-
-**Result**: ******************\*\*******************\_******************\*\*******************
-
----
-
-(What was the user impact? How did you measure it?)
+- **Situation**: _(Describe the user problem or customer pain point.)_
+- **Task**: _(What was your role in addressing it?)_
+- **Action**: _(How did you understand the user's needs? What did you build or change? How did you validate it?)_
+- **Result**: _(What was the user impact? How did you measure it?)_
 
 **Best used for**:
 
@@ -612,20 +340,20 @@ Use this matrix to ensure you have at least one strong story for every major que
 
 | Question Category                | Story # | Confidence (1-5) |
 | -------------------------------- | ------- | ---------------- |
-| Technical problem-solving        | **\_**  | **\_**           |
-| Leadership / influence           | **\_**  | **\_**           |
-| Conflict resolution              | **\_**  | **\_**           |
-| Failure and recovery             | **\_**  | **\_**           |
-| Mentoring / growing others       | **\_**  | **\_**           |
-| Tight deadline / pressure        | **\_**  | **\_**           |
-| Cross-team collaboration         | **\_**  | **\_**           |
-| Ambiguity / unclear requirements | **\_**  | **\_**           |
-| Adapting to change               | **\_**  | **\_**           |
-| Difficult decision / trade-offs  | **\_**  | **\_**           |
-| Going above and beyond           | **\_**  | **\_**           |
-| Customer / user focus            | **\_**  | **\_**           |
-| Career growth / learning         | **\_**  | **\_**           |
-| Why this company / why leaving   | **\_**  | **\_**           |
+| Technical problem-solving        | —       | —                |
+| Leadership / influence           | —       | —                |
+| Conflict resolution              | —       | —                |
+| Failure and recovery             | —       | —                |
+| Mentoring / growing others       | —       | —                |
+| Tight deadline / pressure        | —       | —                |
+| Cross-team collaboration         | —       | —                |
+| Ambiguity / unclear requirements | —       | —                |
+| Adapting to change               | —       | —                |
+| Difficult decision / trade-offs  | —       | —                |
+| Going above and beyond           | —       | —                |
+| Customer / user focus            | —       | —                |
+| Career growth / learning         | —       | —                |
+| Why this company / why leaving   | —       | —                |
 
 **Target**: Have at least one story with confidence level 4 or 5 for every row.
 
@@ -667,3 +395,7 @@ The same story can answer different questions by shifting emphasis:
 - Retire stories that are more than 5 years old (unless they are exceptional)
 - Add stories from your current role as soon as they happen, while details are fresh
 - Keep notes in a document you can review before interviews
+
+---
+
+_Back to [00 - Behavioral Interview Framework](./00-FRAMEWORK.md)_

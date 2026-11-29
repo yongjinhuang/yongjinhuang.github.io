@@ -276,11 +276,11 @@ CREATE TABLE plugins (
     enabled     BOOLEAN DEFAULT TRUE,
     protocols   TEXT[] DEFAULT ARRAY['http','https'],
     created_at  TIMESTAMPTZ DEFAULT now(),
-    -- Exactly one scope must be set
+    -- At most one scope may be set (0 = global plugin, 1 = scoped to service, route, or consumer)
     CONSTRAINT plugin_scope CHECK (
         (service_id IS NOT NULL)::INT +
         (route_id IS NOT NULL)::INT +
-        (consumer_id IS NOT NULL)::INT >= 0
+        (consumer_id IS NOT NULL)::INT <= 1
     )
 );
 

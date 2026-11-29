@@ -344,53 +344,443 @@ Consistent hashing maps both keys and nodes onto a circular hash space (ring). E
 ```
             Hash Ring (0 to 2^32 - 1)
 
-                    0 / 2^32
-                      │
-                ┌─────┴─────┐
-               ╱              ╲
-              │   Node A       │
-              │   (pos: 30°)   │
-             ╱                  ╲
-            │                    │
-   270° ────┤                    ├──── 90°
-            │    key:"user:7"    │
-            │    (pos: 200°)     │
-             ╲                  ╱
-              │   Node C       │
-              │   (pos: 150°)  │
-               ╲              ╱
-                └─────┬─────┘
-                      │
-                    180°
-                  Node B
-                  (pos: 180°)
+                     0° / 2^32
+                        │
+                  ┌─────┴─────┐    Node A (30°)
+                 ╱              ╲╱
+                │                │
+               ╱                  ╲
+   270° ──────┤                    ├────── 90°
+               ╲                  ╱
+     key:"user:7"                │
+       (200°)   ╲                ╱╲
+                  └─────┬─────┘    Node C (150°)
+                        │
+                      180°
+                    Node B (180°)
 
-  Key "user:7" at 200° --> walks clockwise --> hits Node A at 30°?
-  No! It hits Node C? Let's be precise:
-
-  Clockwise from 200°:  270° (nothing), 360°/0° (nothing), 30° = Node A
-
-  So "user:7" maps to Node A.
+  Nodes in clockwise order: Node A (30°), Node C (150°), Node B (180°).
+  Key "user:7" hashes to 200°: walking clockwise past 270° and 0°/360°,
+  the first node encountered is Node A at 30°, so "user:7" maps to Node A.
 ```
 
 **When a Node is Added:**
 
 ```
-  Before:  A(30°), B(180°), C(150°)
-  Add D at 220°:
+  Before:  Node A (30°), Node C (150°), Node B (180°)
+  Add Node D at 220°:
 
-  Only keys between 180° and 220° move from A to D.
+  Only keys in (180°, 220°] (such as "user:7" at 200°) move from Node A to Node D.
   All other keys stay on their current nodes.
 
-  Impact: Only K/N keys move on average (K = total keys, N = nodes).
+  Impact: Only ~K/N keys move on average (K = total keys, N = nodes).
 ```
 
 **When a Node is Removed:**
 
 ```
-  Remove B(180°):
-  Keys that were on B (between 150° and 180°) now go to A (next clockwise).
-  Only B's keys are redistributed.
+  Remove Node B (180°):
+  Keys that were on Node B in (150°, 180°] now map to the next clockwise node, Node A (30°).
+  Only Node B's keys are redistributed.
+```
+
+```html preview title="Consistent Hash Ring, Virtual Nodes & Key Migration Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 11px;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--border)); }
+  .slider-grp { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  input[type="range"] { width: 110px; accent-color: var(--accent); cursor: pointer; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+    gap: 10px; align-items: stretch;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: flex; justify-content: space-between; }
+  .mig-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .mig-box {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .mig-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .mig-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .bars { display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: grid; grid-template-columns: 62px 1fr 68px; align-items: center; gap: 7px; font-size: 11.5px; }
+  .bar-track { height: 9px; border-radius: 5px; background: var(--panel-alt); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.2s; }
+  .probe-box {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 9px; font-size: 11.5px; color: var(--ink);
+  }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="btns">
+      <button type="button" class="btn primary" id="btn-add">+ Add Node</button>
+      <button type="button" class="btn danger" id="btn-crash">Crash Node</button>
+      <button type="button" class="btn" id="btn-probe">Next Probe Key</button>
+      <button type="button" class="btn" id="btn-reset">Reset (3 Nodes)</button>
+    </div>
+    <label class="slider-grp">
+      <span>VNodes / Node:</span>
+      <input type="range" id="s-vnodes" min="0" max="5" step="1" value="2" />
+      <span class="mono" id="v-vnodes" style="color:var(--ink);min-width:28px;">4</span>
+    </label>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="align-items:center;justify-content:center;">
+      <div class="card-title" style="width:100%;">
+        <span>Ring [0 .. 2^32 - 1] (120 Keys)</span>
+        <span class="mono" id="ring-meta">3 nodes x 4 vnodes = 12 tokens</span>
+      </div>
+      <svg id="ring-svg" viewBox="0 0 270 246" width="100%" style="max-width:280px;" height="auto" role="img" aria-label="Consistent hash ring with virtual nodes, ownership arcs, and clockwise key walk"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Key Migration on Last Topology Event</span>
+        <span class="mono" id="ev-label">Baseline (N=3)</span>
+      </div>
+      <div class="mig-row">
+        <div class="mig-box">
+          <div class="mig-lbl">Consistent Hashing (~K/N)</div>
+          <div class="mig-val mono" id="mig-ch" style="color:var(--good)">0 / 120 (0.0%)</div>
+        </div>
+        <div class="mig-box">
+          <div class="mig-lbl">Modulo hash(k) % N</div>
+          <div class="mig-val mono" id="mig-mod" style="color:var(--bad)">0 / 120 (0.0%)</div>
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:2px;">
+        <span>Per-Node Key Distribution</span>
+        <span class="mono" id="skew-label">Skew CV = 0.12</span>
+      </div>
+      <div class="bars" id="node-bars"></div>
+
+      <div class="probe-box mono" id="probe-readout"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var VNODE_STEPS = [1, 2, 4, 8, 16, 32];
+  var NODE_PALETTE = [
+    { id: 'Node A', color: '#2563eb' },
+    { id: 'Node B', color: '#059669' },
+    { id: 'Node C', color: '#d97706' },
+    { id: 'Node D', color: '#db2777' },
+    { id: 'Node E', color: '#7c3aed' },
+    { id: 'Node F', color: '#0891b2' }
+  ];
+  var TOTAL_KEYS = 120;
+  var MAX_U32 = 4294967296;
+
+  function fnv1a(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  var keys = [];
+  for (var k = 1; k <= TOTAL_KEYS; k++) {
+    var name = 'user:' + k;
+    keys.push({ name: name, hash: fnv1a(name) });
+  }
+
+  var activeCount = 3;
+  var vnodeIdx = 2; // 4 vnodes
+  var probeIdx = 6; // user:7
+  var prevRingAssign = null;
+  var prevModAssign = null;
+  var lastEventLabel = 'Baseline (N=3)';
+  var lastChMoved = 0;
+  var lastModMoved = 0;
+
+  function buildRing(nCount, vCount) {
+    var tokens = [];
+    for (var i = 0; i < nCount; i++) {
+      var node = NODE_PALETTE[i];
+      for (var v = 0; v < vCount; v++) {
+        var h = fnv1a(node.id + '#vn' + v);
+        tokens.push({ hash: h, deg: (h / MAX_U32) * 360, nodeIdx: i, label: node.id + '-' + v, color: node.color });
+      }
+    }
+    tokens.sort(function(a, b) { return a.hash - b.hash; });
+    return tokens;
+  }
+
+  function locateOwner(tokens, keyHash) {
+    var lo = 0, hi = tokens.length - 1, ans = 0;
+    if (keyHash <= tokens[hi].hash) {
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (tokens[mid].hash >= keyHash) { ans = mid; hi = mid - 1; }
+        else { lo = mid + 1; }
+      }
+    } else {
+      ans = 0; // wraps past 2^32 - 1 to first clockwise token
+    }
+    return tokens[ans];
+  }
+
+  function computeSnapshot(nCount, vCount) {
+    var tokens = buildRing(nCount, vCount);
+    var ringAssign = [];
+    var modAssign = [];
+    var counts = new Array(nCount).fill(0);
+    for (var i = 0; i < keys.length; i++) {
+      var owner = locateOwner(tokens, keys[i].hash);
+      ringAssign.push(owner.nodeIdx);
+      counts[owner.nodeIdx]++;
+      modAssign.push(keys[i].hash % nCount);
+    }
+    return { tokens: tokens, ringAssign: ringAssign, modAssign: modAssign, counts: counts };
+  }
+
+  function polar(cx, cy, r, deg) {
+    var rad = ((deg - 90) * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function arcPath(cx, cy, r, startDeg, endDeg) {
+    var span = endDeg - startDeg;
+    if (span < 0) span += 360;
+    if (span >= 359.9) span = 359.8;
+    var p1 = polar(cx, cy, r, startDeg);
+    var p2 = polar(cx, cy, r, startDeg + span);
+    var large = span > 180 ? 1 : 0;
+    return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) +
+           ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
+  }
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function render(recordMigration) {
+    var vCount = VNODE_STEPS[vnodeIdx];
+    document.getElementById('v-vnodes').textContent = vCount.toString();
+    document.getElementById('btn-add').disabled = activeCount >= NODE_PALETTE.length;
+    document.getElementById('btn-crash').disabled = activeCount <= 2;
+
+    var snap = computeSnapshot(activeCount, vCount);
+    if (recordMigration && prevRingAssign && prevModAssign) {
+      var chM = 0, modM = 0;
+      for (var i = 0; i < TOTAL_KEYS; i++) {
+        if (snap.ringAssign[i] !== prevRingAssign[i]) chM++;
+        if (snap.modAssign[i] !== prevModAssign[i]) modM++;
+      }
+      lastChMoved = chM;
+      lastModMoved = modM;
+    }
+    prevRingAssign = snap.ringAssign;
+    prevModAssign = snap.modAssign;
+
+    document.getElementById('ring-meta').textContent = activeCount + ' nodes x ' + vCount + ' vnodes = ' + snap.tokens.length + ' tokens';
+    document.getElementById('ev-label').textContent = lastEventLabel;
+    document.getElementById('mig-ch').textContent = lastChMoved + ' / ' + TOTAL_KEYS + ' (' + ((lastChMoved / TOTAL_KEYS) * 100).toFixed(1) + '%)';
+    document.getElementById('mig-mod').textContent = lastModMoved + ' / ' + TOTAL_KEYS + ' (' + ((lastModMoved / TOTAL_KEYS) * 100).toFixed(1) + '%)';
+
+    // Skew CV
+    var mean = TOTAL_KEYS / activeCount;
+    var variance = 0;
+    for (var c = 0; c < activeCount; c++) variance += Math.pow(snap.counts[c] - mean, 2);
+    var cv = Math.sqrt(variance / activeCount) / mean;
+    document.getElementById('skew-label').textContent = 'Skew CV = ' + (cv * 100).toFixed(1) + '%';
+
+    // Per-node bars
+    var barsEl = document.getElementById('node-bars');
+    barsEl.innerHTML = '';
+    for (var n = 0; n < activeCount; n++) {
+      var pct = ((snap.counts[n] / TOTAL_KEYS) * 100).toFixed(1);
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML =
+        '<span style="font-weight:700;color:' + NODE_PALETTE[n].color + ';">' + NODE_PALETTE[n].id + '</span>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + NODE_PALETTE[n].color + ';"></div></div>' +
+        '<span class="mono" style="text-align:right;color:var(--muted);">' + snap.counts[n] + ' (' + pct + '%)</span>';
+      barsEl.appendChild(row);
+    }
+
+    // Draw SVG Ring
+    var svg = document.getElementById('ring-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var cx = 135, cy = 123, R = 86;
+
+    // Cardinal degree labels
+    var cardinals = [
+      { deg: 0, txt: '0° / 2^32', dx: 0, dy: -102 },
+      { deg: 90, txt: '90°', dx: 108, dy: 4 },
+      { deg: 180, txt: '180°', dx: 0, dy: 112 },
+      { deg: 270, txt: '270°', dx: -108, dy: 4 }
+    ];
+    cardinals.forEach(function(cd) {
+      svg.appendChild(svgEl('text', {
+        x: cx + cd.dx, y: cy + cd.dy, 'text-anchor': 'middle', 'font-size': '9.5', class: 'mono', fill: 'var(--muted)'
+      }, cd.txt));
+    });
+
+    // Ownership arcs along ring: interval (prevToken, curToken] belongs to curToken
+    for (var t = 0; t < snap.tokens.length; t++) {
+      var curTok = snap.tokens[t];
+      var prevTok = snap.tokens[(t - 1 + snap.tokens.length) % snap.tokens.length];
+      svg.appendChild(svgEl('path', {
+        d: arcPath(cx, cy, R, prevTok.deg, curTok.deg),
+        fill: 'none', stroke: curTok.color, 'stroke-width': '7', 'stroke-linecap': 'butt', opacity: '0.82'
+      }));
+    }
+
+    // VNode ticks/dots
+    snap.tokens.forEach(function(tok) {
+      var pt = polar(cx, cy, R, tok.deg);
+      svg.appendChild(svgEl('circle', {
+        cx: pt.x, cy: pt.y, r: vCount <= 8 ? 4.4 : 3.0,
+        fill: tok.color, stroke: 'var(--panel)', 'stroke-width': '1.3'
+      }));
+    });
+
+    // Probe key clockwise walk
+    var probe = keys[probeIdx];
+    var probeDeg = (probe.hash / MAX_U32) * 360;
+    var probeOwner = locateOwner(snap.tokens, probe.hash);
+    var pPt = polar(cx, cy, R - 18, probeDeg);
+    svg.appendChild(svgEl('path', {
+      d: arcPath(cx, cy, R - 18, probeDeg, probeOwner.deg),
+      fill: 'none', stroke: 'var(--ink)', 'stroke-width': '1.6', 'stroke-dasharray': '3,2.5'
+    }));
+    svg.appendChild(svgEl('circle', {
+      cx: pPt.x, cy: pPt.y, r: 4.5, fill: 'var(--ink)', stroke: 'var(--panel)', 'stroke-width': '1.4'
+    }));
+    var ownerIn = polar(cx, cy, R - 18, probeOwner.deg);
+    svg.appendChild(svgEl('circle', {
+      cx: ownerIn.x, cy: ownerIn.y, r: 3.8, fill: probeOwner.color, stroke: 'var(--ink)', 'stroke-width': '1.1'
+    }));
+
+    // Center readout
+    svg.appendChild(svgEl('text', { x: cx, y: cy - 6, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', class: 'mono', fill: 'var(--ink)' }, probe.name));
+    svg.appendChild(svgEl('text', { x: cx, y: cy + 10, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700', fill: probeOwner.color }, '-> ' + NODE_PALETTE[probeOwner.nodeIdx].id));
+
+    document.getElementById('probe-readout').innerHTML =
+      'Probe <strong>"' + probe.name + '"</strong> = 0x' + probe.hash.toString(16).toUpperCase().padStart(8, '0') +
+      ' (' + probeDeg.toFixed(1) + '°) &rarr; walks clockwise to <strong>' + probeOwner.label +
+      '</strong> (' + probeOwner.deg.toFixed(1) + '°)';
+  }
+
+  document.getElementById('btn-add').addEventListener('click', function() {
+    if (activeCount < NODE_PALETTE.length) {
+      var prevN = activeCount;
+      activeCount++;
+      lastEventLabel = 'Add ' + NODE_PALETTE[activeCount - 1].id + ' (' + prevN + ' -> ' + activeCount + ')';
+      render(true);
+    }
+  });
+
+  document.getElementById('btn-crash').addEventListener('click', function() {
+    if (activeCount > 2) {
+      var removed = NODE_PALETTE[activeCount - 1].id;
+      var prevN = activeCount;
+      activeCount--;
+      lastEventLabel = 'Crash ' + removed + ' (' + prevN + ' -> ' + activeCount + ')';
+      render(true);
+    }
+  });
+
+  document.getElementById('btn-probe').addEventListener('click', function() {
+    probeIdx = (probeIdx + 1) % keys.length;
+    render(false);
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function() {
+    activeCount = 3;
+    vnodeIdx = 2;
+    document.getElementById('s-vnodes').value = '2';
+    probeIdx = 6;
+    prevRingAssign = null;
+    prevModAssign = null;
+    lastChMoved = 0;
+    lastModMoved = 0;
+    lastEventLabel = 'Baseline (N=3)';
+    render(false);
+  });
+
+  document.getElementById('s-vnodes').addEventListener('input', function(e) {
+    vnodeIdx = parseInt(e.target.value, 10);
+    lastEventLabel = 'Re-seeded VNodes = ' + VNODE_STEPS[vnodeIdx];
+    prevRingAssign = null;
+    prevModAssign = null;
+    lastChMoved = 0;
+    lastModMoved = 0;
+    render(false);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
 ```
 
 ### 4.3 Virtual Nodes (VNodes)
@@ -1389,10 +1779,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Client["Client"] --> L1["L1: In-Process Cache (Caffeine / Guava)<br/>Latency: ~100ns | Size: 100 MB/inst | TTL: 10-60s | Hit rate: ~80%"]
+    Client["Client"] --> Edge["Edge CDN Cache<br/>Latency: 1-20ms | Geographically distributed | Static &amp; public responses"]
+    Edge -->|"CDN Miss"| L1["Origin App + L1 In-Process Cache (Caffeine / Guava)<br/>Latency: ~100ns | Size: 100 MB/inst | TTL: 10-60s | Hit rate: ~80%"]
     L1 -->|"L1 Miss"| L2["L2: Distributed Cache (Redis)<br/>Latency: ~0.5ms | Size: TBs | TTL: min-hrs | Hit rate: ~95%"]
-    L2 -->|"L2 Miss"| L3["L3: CDN / Edge Cache<br/>Latency: 1-50ms | Geographically distributed"]
-    L3 -->|"L3 Miss (1% of total)"| DB["Database (Source of Truth)<br/>Latency: 5-50ms | Always consistent"]
+    L2 -->|"L2 Miss (~1% of origin traffic)"| DB["Database (Source of Truth)<br/>Latency: 5-50ms | Always consistent"]
 ```
 
 ---

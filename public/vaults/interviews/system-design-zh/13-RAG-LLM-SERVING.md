@@ -1035,6 +1035,445 @@ Flash Attention:
   结果: 相同输出, O(n) 内存, 快 2-4 倍
 ```
 
+```html preview title="LLM 推理引擎模拟器：Continuous Batching、KV Cache 显存预算与投机解码"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLM 推理引擎模拟器</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-alt: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669;
+    --warn: #d97706;
+    --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-alt: #1f2733;
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --good: #3fb950;
+      --warn: #d29922;
+      --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-alt: #1f2733;
+    --ink: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+    gap: 10px; align-items: stretch;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .head h4 { margin: 0; font-size: 13.5px; font-weight: 700; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  }
+  .pill.good { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 45%, transparent); }
+  .pill.warn { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+  .pill.bad  { background: color-mix(in srgb, var(--bad) 15%, transparent);  color: var(--bad);  border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  select, button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); padding: 4px 8px; border-radius: 6px; font-size: 11.5px;
+    font-weight: 600; cursor: pointer;
+  }
+  select:hover, button:hover { border-color: var(--accent); }
+  .chk { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .svg-card {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 8px;
+  }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kpi {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 7px;
+  }
+  .kpi .k-lbl { font-size: 10.5px; color: var(--muted); }
+  .kpi .k-val { font-size: 13.5px; font-weight: 700; margin-top: 1px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .field {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 8px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .field label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .field select { width: 100%; background: var(--panel); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0 0; cursor: pointer; }
+  .vram-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .vram-track {
+    height: 18px; background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; display: flex; position: relative;
+  }
+  .seg { height: 100%; transition: width 0.18s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
+  .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .foot { font-size: 11px; color: var(--muted); margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid">
+    <!-- Left Column: Static vs Continuous Batching + Speculative Decoding -->
+    <div class="panel">
+      <div class="head">
+        <h4>1. Static vs Continuous Batching 与投机解码</h4>
+        <span class="pill good num" id="speedupPill">吞吐提升 1.89x</span>
+      </div>
+
+      <div class="controls">
+        <select id="workloadSel">
+          <option value="mixed">负载: 长短混合对话 (6~20 tok)</option>
+          <option value="skewed">负载: 极端长尾推理 (4~24 tok)</option>
+        </select>
+        <label class="chk">
+          <input type="checkbox" id="chkSpec" />
+          投机解码 Speculative (γ=4, 接受率 80%)
+        </label>
+      </div>
+
+      <div class="svg-card">
+        <svg id="batchSvg" viewBox="0 0 400 204" width="100%" height="auto" role="img" aria-label="Static Batching 与 Continuous Batching GPU 槽位时间轴对比"></svg>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="k-lbl">Static 槽位利用率</div>
+          <div class="k-val num" style="color:var(--warn);" id="kpiStaticUtil">--</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Continuous 利用率</div>
+          <div class="k-val num" style="color:var(--good);" id="kpiContUtil">--</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">完成步数 (Steps)</div>
+          <div class="k-val num" id="kpiSteps">--</div>
+        </div>
+      </div>
+
+      <div class="foot" id="batchFoot"></div>
+    </div>
+
+    <!-- Right Column: KV Cache & GPU VRAM Budget Calculator -->
+    <div class="panel">
+      <div class="head">
+        <h4>2. KV Cache 与模型权重 GPU 显存预算器</h4>
+        <span class="pill good num" id="gpuFitPill">1× H100 80GB 可承载</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label><span>模型架构 (GQA vs MHA)</span></label>
+          <select id="modelSel">
+            <option value="llama8b">Llama-3 8B (GQA 8 KV头)</option>
+            <option value="llama70b" selected>Llama-3 70B (GQA 8 KV头)</option>
+            <option value="mha70b">传统 70B (MHA 64 KV头)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span>权重与 KV 量化精度</span></label>
+          <select id="quantSel">
+            <option value="fp16">BF16 权重 + FP16 KV (2B)</option>
+            <option value="fp8">FP8 权重 + FP8 KV (1B)</option>
+            <option value="int4_fp16">INT4 权重 + FP16 KV</option>
+            <option value="int4_fp8" selected>INT4 权重 + FP8 KV</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span>上下文长度 Seq</span><span class="num" style="color:var(--ink);" id="seqVal">8,192</span></label>
+          <input type="range" id="seqSlider" min="0" max="6" value="2" />
+        </div>
+        <div class="field">
+          <label><span>并发批次 Batch</span><span class="num" style="color:var(--ink);" id="batchVal">16</span></label>
+          <input type="range" id="batchSlider" min="1" max="64" value="16" />
+        </div>
+      </div>
+
+      <div class="vram-bar-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;">
+          <span>总显存需求: <span class="num" id="totalVramTxt">-- GB</span></span>
+          <span class="num" style="color:var(--muted);" id="capRefTxt">容量基准: 80 GB (单卡 H100/A100)</span>
+        </div>
+        <div class="vram-track" id="vramTrack">
+          <div class="seg" id="segWeight" style="background:var(--accent);"></div>
+          <div class="seg" id="segKv" style="background:var(--good);"></div>
+          <div class="seg" id="segAct" style="background:var(--warn);"></div>
+        </div>
+        <div class="legend num">
+          <span><i class="sw" style="background:var(--accent);"></i>权重: <strong id="legWeight">--</strong></span>
+          <span><i class="sw" style="background:var(--good);"></i>KV Cache: <strong id="legKv">--</strong></span>
+          <span><i class="sw" style="background:var(--warn);"></i>激活/开销: <strong id="legAct">--</strong></span>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="k-lbl">单请求 KV Cache</div>
+          <div class="k-val num" id="kpiPerReqKv">--</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">单 Token KV 字节</div>
+          <div class="k-val num" id="kpiPerTokKv">--</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">推荐 GPU 拓扑</div>
+          <div class="k-val num" id="kpiTopo">--</div>
+        </div>
+      </div>
+
+      <div class="foot num" id="vramFormula"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // === Part 1: Batching & Speculative Decoding Timeline ===
+  var WORKLOADS = {
+    mixed: [
+      { id: 'Req A', len: 11, color: '#2563eb' },
+      { id: 'Req B', len: 20, color: '#7c3aed' },
+      { id: 'Req C', len: 6,  color: '#059669' },
+      { id: 'Req D', len: 12, color: '#d97706' },
+      { id: 'Req E', len: 9,  color: '#0891b2' },
+      { id: 'Req F', len: 8,  color: '#e11d48' }
+    ],
+    skewed: [
+      { id: 'Req A', len: 5,  color: '#2563eb' },
+      { id: 'Req B', len: 24, color: '#7c3aed' },
+      { id: 'Req C', len: 4,  color: '#059669' },
+      { id: 'Req D', len: 6,  color: '#d97706' },
+      { id: 'Req E', len: 7,  color: '#0891b2' },
+      { id: 'Req F', len: 10, color: '#e11d48' }
+    ]
+  };
+
+  function renderBatching() {
+    var mode = document.getElementById('workloadSel').value;
+    var spec = document.getElementById('chkSpec').checked;
+    var reqs = WORKLOADS[mode];
+    // Speculative decoding (gamma=4, alpha=0.8) averages ~3.2 tokens per target verification step
+    var stepFactor = spec ? 2.6 : 1.0;
+
+    function effSteps(tokLen) {
+      return Math.max(2, Math.ceil(tokLen / stepFactor));
+    }
+
+    // Static Batching (3 GPU slots): Wave 1 = [0,1,2] waits for max; Wave 2 = [3,4,5] waits for max
+    var w1 = [effSteps(reqs[0].len), effSteps(reqs[1].len), effSteps(reqs[2].len)];
+    var w1Max = Math.max(w1[0], w1[1], w1[2]);
+    var w2 = [effSteps(reqs[3].len), effSteps(reqs[4].len), effSteps(reqs[5].len)];
+    var w2Max = Math.max(w2[0], w2[1], w2[2]);
+    var staticTotal = w1Max + w2Max;
+    var activeWork = w1[0] + w1[1] + w1[2] + w2[0] + w2[1] + w2[2];
+    var staticUtil = (activeWork / (staticTotal * 3)) * 100;
+
+    // Continuous Batching: greedy earliest-free slot assignment across 3 GPU slots
+    var slotFree = [0, 0, 0];
+    var contSegs = [];
+    for (var i = 0; i < reqs.length; i++) {
+      var minSlot = 0;
+      if (slotFree[1] < slotFree[minSlot]) minSlot = 1;
+      if (slotFree[2] < slotFree[minSlot]) minSlot = 2;
+      var dur = effSteps(reqs[i].len);
+      contSegs.push({ slot: minSlot, start: slotFree[minSlot], end: slotFree[minSlot] + dur, req: reqs[i] });
+      slotFree[minSlot] += dur;
+    }
+    var contTotal = Math.max(slotFree[0], slotFree[1], slotFree[2]);
+    var contUtil = (activeWork / (contTotal * 3)) * 100;
+
+    // Baseline static without speculative decoding for total speedup badge
+    var rawStaticTotal = Math.max(reqs[0].len, reqs[1].len, reqs[2].len) + Math.max(reqs[3].len, reqs[4].len, reqs[5].len);
+    var totalSpeedup = rawStaticTotal / contTotal;
+
+    document.getElementById('kpiStaticUtil').textContent = staticUtil.toFixed(0) + '%';
+    document.getElementById('kpiContUtil').textContent = contUtil.toFixed(0) + '%';
+    document.getElementById('kpiSteps').textContent = staticTotal + ' → ' + contTotal;
+    document.getElementById('speedupPill').textContent = '总吞吐提升 ' + totalSpeedup.toFixed(2) + 'x';
+
+    // Draw SVG timeline
+    var maxAxis = Math.max(staticTotal, 34);
+    var x0 = 52, W = 336;
+    function sx(step) { return x0 + (step / maxAxis) * W; }
+
+    var out = [];
+    out.push('<defs><pattern id="idleHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--bad)" stroke-width="1.5" stroke-opacity="0.45"/></pattern></defs>');
+
+    // Section 1: Static Batching
+    out.push('<text x="6" y="14" font-size="10.5" font-weight="700" fill="var(--ink)">Static Batching（木桶效应：短请求完成后 GPU 槽位空转等待最长请求）</text>');
+    for (var s = 0; s < 3; s++) {
+      var y = 22 + s * 21;
+      out.push('<text x="6" y="' + (y + 13) + '" font-size="9.5" fill="var(--muted)">Slot ' + s + '</text>');
+      // Wave 1 active + idle bubble
+      var r1 = reqs[s], d1 = w1[s];
+      out.push('<rect x="' + sx(0).toFixed(1) + '" y="' + y + '" width="' + Math.max(2, sx(d1) - sx(0)).toFixed(1) + '" height="16" rx="3" fill="' + r1.color + '"/>');
+      if (d1 < w1Max) {
+        out.push('<rect x="' + sx(d1).toFixed(1) + '" y="' + y + '" width="' + (sx(w1Max) - sx(d1)).toFixed(1) + '" height="16" rx="2" fill="url(#idleHatch)" stroke="var(--bad)" stroke-width="0.7" stroke-opacity="0.6"/>');
+      }
+      // Wave 2 active + idle bubble
+      var r2 = reqs[s + 3], d2 = w2[s];
+      out.push('<rect x="' + sx(w1Max).toFixed(1) + '" y="' + y + '" width="' + Math.max(2, sx(w1Max + d2) - sx(w1Max)).toFixed(1) + '" height="16" rx="3" fill="' + r2.color + '"/>');
+      if (d2 < w2Max) {
+        out.push('<rect x="' + sx(w1Max + d2).toFixed(1) + '" y="' + y + '" width="' + (sx(staticTotal) - sx(w1Max + d2)).toFixed(1) + '" height="16" rx="2" fill="url(#idleHatch)" stroke="var(--bad)" stroke-width="0.7" stroke-opacity="0.6"/>');
+      }
+    }
+    // Barrier line at w1Max
+    out.push('<line x1="' + sx(w1Max).toFixed(1) + '" y1="20" x2="' + sx(w1Max).toFixed(1) + '" y2="85" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="3 2"/>');
+
+    // Section 2: Continuous Batching
+    out.push('<text x="6" y="105" font-size="10.5" font-weight="700" fill="var(--good)">Continuous Batching（Iteration-Level 动态插空' + (spec ? ' + 投机解码并行验证' : '') + '）</text>');
+    for (var cs = 0; cs < 3; cs++) {
+      var cy = 113 + cs * 21;
+      out.push('<text x="6" y="' + (cy + 13) + '" font-size="9.5" fill="var(--muted)">Slot ' + cs + '</text>');
+      out.push('<rect x="' + x0 + '" y="' + cy + '" width="' + (sx(contTotal) - x0).toFixed(1) + '" height="16" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="0.8"/>');
+    }
+    contSegs.forEach(function(seg) {
+      var cy2 = 113 + seg.slot * 21;
+      var rx = sx(seg.start);
+      var rw = Math.max(3, sx(seg.end) - sx(seg.start) - 1.5);
+      out.push('<rect x="' + rx.toFixed(1) + '" y="' + cy2 + '" width="' + rw.toFixed(1) + '" height="16" rx="3" fill="' + seg.req.color + '"/>');
+      if (rw > 26) {
+        out.push('<text x="' + (rx + rw / 2).toFixed(1) + '" y="' + (cy2 + 11.5) + '" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700">' + seg.req.id.replace('Req ', '') + '</text>');
+      }
+    });
+
+    // Bottom axis
+    out.push('<line x1="' + x0 + '" y1="184" x2="' + (x0 + W) + '" y2="184" stroke="var(--border)" stroke-width="1.2"/>');
+    for (var tick = 0; tick <= maxAxis; tick += 5) {
+      var tx = sx(tick);
+      out.push('<line x1="' + tx.toFixed(1) + '" y1="181" x2="' + tx.toFixed(1) + '" y2="187" stroke="var(--border)"/>');
+      out.push('<text x="' + tx.toFixed(1) + '" y="198" text-anchor="middle" font-size="9" fill="var(--muted)">t=' + tick + '</text>');
+    }
+
+    document.getElementById('batchSvg').innerHTML = out.join('');
+    document.getElementById('batchFoot').innerHTML = spec
+      ? '已开启 <strong>Speculative Decoding</strong>：1B 草稿模型先猜 4 个 token，70B 目标模型单次前向并行验证，单步等效产出 ~2.6 tokens。'
+      : '斜纹红框代表 Static Batching 中提前生成 <code>[EOS]</code> 后被迫空转的 GPU 槽位；Continuous Batching 在单次迭代粒度立即插入排队请求。';
+  }
+
+  document.getElementById('workloadSel').addEventListener('change', renderBatching);
+  document.getElementById('chkSpec').addEventListener('change', renderBatching);
+
+  // === Part 2: KV Cache & VRAM Calculator ===
+  var MODELS = {
+    llama8b:  { name: 'Llama-3 8B',  paramsB: 8.0,  layers: 32, kvHeads: 8,  headDim: 128 },
+    llama70b: { name: 'Llama-3 70B', paramsB: 70.0, layers: 80, kvHeads: 8,  headDim: 128 },
+    mha70b:   { name: '70B MHA',     paramsB: 70.0, layers: 80, kvHeads: 64, headDim: 128 }
+  };
+  var QUANTS = {
+    fp16:      { wBytes: 2.0, kvBytes: 2.0, label: 'BF16/FP16' },
+    fp8:       { wBytes: 1.0, kvBytes: 1.0, label: 'FP8' },
+    int4_fp16: { wBytes: 0.55, kvBytes: 2.0, label: 'INT4+FP16 KV' },
+    int4_fp8:  { wBytes: 0.55, kvBytes: 1.0, label: 'INT4+FP8 KV' }
+  };
+  var SEQ_STEPS = [2048, 4096, 8192, 16384, 32768, 65536, 131072];
+
+  function renderVram() {
+    var m = MODELS[document.getElementById('modelSel').value];
+    var q = QUANTS[document.getElementById('quantSel').value];
+    var seq = SEQ_STEPS[Number(document.getElementById('seqSlider').value)];
+    var batch = Number(document.getElementById('batchSlider').value);
+
+    document.getElementById('seqVal').textContent = seq.toLocaleString();
+    document.getElementById('batchVal').textContent = batch;
+
+    // Weight VRAM (GiB -> decimal GB approx: params * 1e9 * wBytes / 1024^3)
+    var weightGB = (m.paramsB * 1e9 * q.wBytes) / Math.pow(1024, 3);
+    // KV bytes per token = 2 (K,V) * layers * kvHeads * headDim * kvBytes
+    var kvBytesPerTok = 2 * m.layers * m.kvHeads * m.headDim * q.kvBytes;
+    var perReqGB = (kvBytesPerTok * seq) / Math.pow(1024, 3);
+    var totalKvGB = perReqGB * batch;
+    var actOverheadGB = 2.0 + (batch * seq) / 524288 * 0.6;
+    var totalGB = weightGB + totalKvGB + actOverheadGB;
+
+    var capGB = totalGB <= 80 ? 80 : (totalGB <= 160 ? 160 : (totalGB <= 320 ? 320 : 640));
+    document.getElementById('totalVramTxt').textContent = totalGB.toFixed(1) + ' GB';
+    document.getElementById('capRefTxt').textContent =
+      '容量标尺: ' + capGB + ' GB (' + (capGB / 80) + '× H100 80GB)';
+
+    document.getElementById('segWeight').style.width = Math.min(100, (weightGB / capGB) * 100).toFixed(1) + '%';
+    document.getElementById('segKv').style.width = Math.min(100, (totalKvGB / capGB) * 100).toFixed(1) + '%';
+    document.getElementById('segAct').style.width = Math.min(100, (actOverheadGB / capGB) * 100).toFixed(1) + '%';
+
+    document.getElementById('legWeight').textContent = weightGB.toFixed(1) + ' GB';
+    document.getElementById('legKv').textContent = totalKvGB.toFixed(1) + ' GB';
+    document.getElementById('legAct').textContent = actOverheadGB.toFixed(1) + ' GB';
+
+    document.getElementById('kpiPerReqKv').textContent =
+      perReqGB >= 1 ? (perReqGB.toFixed(2) + ' GB') : ((perReqGB * 1024).toFixed(0) + ' MB');
+    document.getElementById('kpiPerTokKv').textContent = (kvBytesPerTok / 1024).toFixed(0) + ' KB';
+
+    var pill = document.getElementById('gpuFitPill');
+    var neededGpus = Math.ceil(totalGB / 76); // leave ~4GB safety headroom per 80GB H100
+    if (neededGpus <= 1) {
+      pill.className = 'pill good num';
+      pill.textContent = '单卡 80GB 可承载';
+      document.getElementById('kpiTopo').textContent = '1× 80GB (TP=1)';
+    } else if (neededGpus <= 2) {
+      pill.className = 'pill warn num';
+      pill.textContent = '需双卡张量并行 TP=2';
+      document.getElementById('kpiTopo').textContent = '2× 80GB (TP=2)';
+    } else if (neededGpus <= 8) {
+      var tp = neededGpus <= 4 ? 4 : 8;
+      pill.className = 'pill warn num';
+      pill.textContent = '单机多卡 TP=' + tp;
+      document.getElementById('kpiTopo').textContent = tp + '× 80GB (NVLink)';
+    } else {
+      pill.className = 'pill bad num';
+      pill.textContent = '显存超限 (' + neededGpus + '×80GB)';
+      document.getElementById('kpiTopo').textContent = neededGpus + '× 80GB 跨机';
+    }
+
+    document.getElementById('vramFormula').textContent =
+      'KV 公式: 2 × ' + m.layers + '层 × ' + m.kvHeads + '头 × ' + m.headDim + '维 × ' + q.kvBytes + 'B = ' +
+      (kvBytesPerTok / 1024).toFixed(0) + ' KB/tok（切换 MHA 64头 vs GQA 8头可直观看到 8 倍 KV 显存差距）';
+  }
+
+  ['modelSel', 'quantSel', 'seqSlider', 'batchSlider'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', renderVram);
+    document.getElementById(id).addEventListener('change', renderVram);
+  });
+
+  renderBatching();
+  renderVram();
+})();
+</script>
+</body>
+</html>
+```
+
 ### Streaming 响应（Server-Sent Events）
 
 ```python

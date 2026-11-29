@@ -77,10 +77,10 @@ Serverless compute triggered by events.
 
 | Plan | Scaling | Max Timeout | Cold Start | Best For |
 | ---- | ------- | ----------- | ---------- | -------- |
-| **Consumption** | 0 to 200 instances | 10 min (default, 230 max) | Yes | Event-driven, low/variable traffic |
-| **Premium** | Pre-warmed instances | 60 min | Minimal | Production workloads, VNet |
-| **Dedicated (App Service)** | Manual/auto-scale | No limit | No | Always-on, predictable load |
-| **Flex Consumption** | 0 to 1000 | 30 min | Minimal | High-scale event processing |
+| **Consumption** | 0 to 200 instances | 5 min default, 10 min max (230s HTTP idle timeout) | Yes | Event-driven, low/variable traffic |
+| **Premium** | Pre-warmed instances | 30 min default (unbounded max; 230s HTTP idle timeout) | Minimal | Production workloads, VNet |
+| **Dedicated (App Service)** | Manual/auto-scale | 30 min default (unbounded max; 230s HTTP idle timeout) | No | Always-on, predictable load |
+| **Flex Consumption** | 0 to 1000 | 30 min default (unbounded max; 230s HTTP idle timeout) | Minimal | High-scale event processing |
 
 ### Durable Functions
 
@@ -126,12 +126,12 @@ Azure Kubernetes Service -- managed Kubernetes.
 
 | Feature | AKS | EKS | GKE |
 | ------- | --- | --- | --- |
-| **Control plane** | Free | $0.10/hr ($73/mo) | Free (Standard) |
+| **Control plane** | $0.10/hr Standard ($73/mo; Free tier without SLA) | $0.10/hr ($73/mo) | $0.10/hr ($73/mo; 1 free zonal/Autopilot cluster) |
 | **Node auto-scaling** | Cluster autoscaler + KEDA | Karpenter | Autopilot |
 | **Networking** | Azure CNI or kubenet | VPC CNI | VPC-native |
 | **Ingress** | Application Gateway Ingress | ALB Ingress | GKE Ingress |
-| **Identity** | Azure AD + Managed Identity | IAM Roles for SA | Workload Identity |
-| **Service mesh** | Istio add-on, Open Service Mesh | App Mesh | Istio (GKE Enterprise) |
+| **Identity** | Entra ID + Workload Identity | IAM Roles for SA / Pod Identity | Workload Identity |
+| **Service mesh** | Istio-based add-on (OSM retired) | VPC Lattice / Istio (App Mesh retired) | Cloud Service Mesh (Managed Istio) |
 
 ---
 

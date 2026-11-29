@@ -1,5 +1,9 @@
 # Ambiguity & Problem Solving
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Prioritization & Deadlines](./06-PRIORITIZATION-DEADLINES.md)
+
+---
+
 ## What Interviewers Are Looking For
 
 Ambiguity questions test whether you can be productive when the path forward is unclear. In real engineering work, requirements are rarely complete, designs are never perfect upfront, and the best solution often only becomes visible after exploration. Interviewers are evaluating:
@@ -242,3 +246,7 @@ Reference these techniques in your stories to show depth:
 | Whiteboard decomposition     | Problem is large and interconnected | Broke into dependency graph with team       |
 | Time-boxed research          | Need to learn a new domain          | Allocated three days, then decided          |
 | Stakeholder interviews       | Multiple perspectives exist         | Talked to five different users              |
+
+---
+
+_Next: [08 - Growth & Career](./08-GROWTH-CAREER.md)_

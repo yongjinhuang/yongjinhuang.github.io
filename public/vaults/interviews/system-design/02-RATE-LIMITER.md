@@ -63,6 +63,352 @@ Assumptions:
 
 ## 2. Rate Limiting Algorithms
 
+```html preview title="5-Algorithm Rate Limiter & Window-Edge 2x Burst Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 7px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .btn.spike { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--panel)); }
+  .clock-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    font-weight: 700; color: var(--ink); padding: 3px 8px; border-radius: 6px;
+    background: var(--panel-alt); border: 1px solid var(--border);
+  }
+  .status-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; padding: 6px 10px; border-radius: 7px;
+    background: var(--panel); border: 1px solid var(--border); font-size: 12px;
+  }
+  .legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11.5px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .board {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="btns" role="group" aria-label="Traffic simulation controls">
+      <button type="button" class="btn primary" id="btn-req">Send 1 Request</button>
+      <button type="button" class="btn" id="btn-burst">Burst x6</button>
+      <button type="button" class="btn spike" id="btn-edge">Window-Edge 2x Spike (9.2s -&gt; 10.2s)</button>
+      <button type="button" class="btn" id="btn-step">+2.0s Clock</button>
+      <button type="button" class="btn" id="btn-reset">Reset</button>
+    </div>
+    <span class="clock-badge" id="clock-readout">t = 0.0s | Policy: 5 req / 10s (0.5/s)</span>
+  </div>
+
+  <div class="status-bar">
+    <span id="status-msg">Ready: click <strong>Window-Edge 2x Spike</strong> to watch Fixed Window pass 10/10 requests across t=10.0s while Sliding algorithms block the burst.</span>
+    <span class="legend">
+      <span><i class="dot" style="background:var(--good)"></i>200 OK</span>
+      <span><i class="dot" style="background:var(--bad)"></i>429 Throttled</span>
+    </span>
+  </div>
+
+  <div class="board">
+    <svg id="sim-svg" viewBox="0 0 680 278" width="100%" height="auto" role="img" aria-label="Side-by-side 5-algorithm rate limiter state gauges and timeline trace"></svg>
+  </div>
+</div>
+
+<script>
+(function() {
+  var LIMIT = 5;
+  var WIN = 10.0;       // 10-second window
+  var RATE = LIMIT / WIN; // 0.5 tokens or leaks per second
+  var svg = document.getElementById('sim-svg');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  var state;
+  function initState() {
+    state = {
+      t: 0.0,
+      tb: { tokens: LIMIT, last: 0.0, ok: 0, drop: 0, events: [] },
+      lb: { water: 0.0,    last: 0.0, ok: 0, drop: 0, events: [] },
+      fw: { counts: {},               ok: 0, drop: 0, events: [] },
+      sl: { log: [],                  ok: 0, drop: 0, events: [] },
+      sc: { counts: {},               ok: 0, drop: 0, events: [] }
+    };
+  }
+
+  function advanceTo(newT) {
+    if (newT < state.t) return;
+    var dtTb = newT - state.tb.last;
+    state.tb.tokens = Math.min(LIMIT, state.tb.tokens + dtTb * RATE);
+    state.tb.last = newT;
+
+    var dtLb = newT - state.lb.last;
+    state.lb.water = Math.max(0, state.lb.water - dtLb * RATE);
+    state.lb.last = newT;
+
+    state.sl.log = state.sl.log.filter(function(ts) { return ts > newT - WIN; });
+    state.t = Math.round(newT * 100) / 100;
+  }
+
+  function sendRequestAt(reqT) {
+    advanceTo(reqT);
+    var t = state.t;
+
+    // 1. Token Bucket
+    var tbOk = state.tb.tokens >= 1 - 1e-9;
+    if (tbOk) { state.tb.tokens -= 1; state.tb.ok++; } else { state.tb.drop++; }
+    state.tb.events.push({ t: t, ok: tbOk });
+
+    // 2. Leaky Bucket
+    var lbOk = state.lb.water <= (LIMIT - 1) + 1e-9;
+    if (lbOk) { state.lb.water += 1; state.lb.ok++; } else { state.lb.drop++; }
+    state.lb.events.push({ t: t, ok: lbOk });
+
+    // 3. Fixed Window Counter
+    var wIdx = Math.floor(t / WIN);
+    var fwCur = state.fw.counts[wIdx] || 0;
+    var fwOk = fwCur < LIMIT;
+    if (fwOk) { state.fw.counts[wIdx] = fwCur + 1; state.fw.ok++; } else { state.fw.drop++; }
+    state.fw.events.push({ t: t, ok: fwOk });
+
+    // 4. Sliding Window Log
+    state.sl.log = state.sl.log.filter(function(ts) { return ts > t - WIN; });
+    var slOk = state.sl.log.length < LIMIT;
+    if (slOk) { state.sl.log.push(t); state.sl.ok++; } else { state.sl.drop++; }
+    state.sl.events.push({ t: t, ok: slOk });
+
+    // 5. Sliding Window Counter
+    var curW = Math.floor(t / WIN);
+    var prevCount = state.sc.counts[curW - 1] || 0;
+    var curCount = state.sc.counts[curW] || 0;
+    var elapsedRatio = (t - curW * WIN) / WIN;
+    var est = prevCount * (1 - elapsedRatio) + curCount;
+    var scOk = est < LIMIT - 1e-9;
+    if (scOk) { state.sc.counts[curW] = curCount + 1; state.sc.ok++; } else { state.sc.drop++; }
+    state.sc.events.push({ t: t, ok: scOk });
+  }
+
+  function el(tag, attrs, text) {
+    var node = document.createElementNS(NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    document.getElementById('clock-readout').textContent =
+      't = ' + state.t.toFixed(1) + 's | Policy: 5 req / 10s (0.5/s)';
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var tMax = Math.max(20.0, Math.ceil((state.t + 1.5) / 5) * 5);
+    var tMin = Math.max(0.0, tMax - 20.0);
+    var xStart = 250, xEnd = 612, trackW = xEnd - xStart;
+    function tx(ts) { return xStart + ((ts - tMin) / (tMax - tMin)) * trackW; }
+
+    // Header labels
+    svg.appendChild(el('text', { x: 8, y: 16, 'font-size': '10.5', 'font-weight': '700', fill: 'var(--muted)' }, 'ALGORITHM & INTERNAL STATE'));
+    svg.appendChild(el('text', { x: xStart, y: 16, 'font-size': '10.5', 'font-weight': '700', fill: 'var(--muted)' },
+      'TIMELINE [' + tMin.toFixed(0) + 's .. ' + tMax.toFixed(0) + 's] (dashed = 10s fixed boundary)'));
+    svg.appendChild(el('text', { x: 672, y: 16, 'text-anchor': 'end', 'font-size': '10.5', 'font-weight': '700', fill: 'var(--muted)' }, 'OK / 429'));
+
+    // Sliding window shaded band [t - 10, t]
+    var swLeft = Math.max(tMin, state.t - WIN);
+    if (state.t > tMin) {
+      svg.appendChild(el('rect', {
+        x: tx(swLeft), y: 24, width: Math.max(2, tx(state.t) - tx(swLeft)), height: 238,
+        fill: 'var(--accent)', opacity: '0.07', rx: 4
+      }));
+    }
+
+    // Fixed window 10s boundary markers
+    for (var b = Math.ceil(tMin / WIN) * WIN; b <= tMax; b += WIN) {
+      var bx = tx(b);
+      svg.appendChild(el('line', {
+        x1: bx, y1: 24, x2: bx, y2: 264,
+        stroke: 'var(--border)', 'stroke-width': '1.2', 'stroke-dasharray': '3,3'
+      }));
+      svg.appendChild(el('text', {
+        x: bx, y: 274, 'text-anchor': 'middle', 'font-size': '9.5', class: 'mono', fill: 'var(--muted)'
+      }, b.toFixed(0) + 's'));
+    }
+
+    // Current time cursor
+    var curX = tx(state.t);
+    svg.appendChild(el('line', {
+      x1: curX, y1: 22, x2: curX, y2: 262,
+      stroke: 'var(--accent)', 'stroke-width': '1.5'
+    }));
+
+    var curW = Math.floor(state.t / WIN);
+    var fwUsed = state.fw.counts[curW] || 0;
+    var prevSc = state.sc.counts[curW - 1] || 0;
+    var curSc = state.sc.counts[curW] || 0;
+    var elRatio = (state.t - curW * WIN) / WIN;
+    var scEst = prevSc * (1 - elRatio) + curSc;
+
+    var rows = [
+      {
+        name: '1. Token Bucket',
+        detail: 'tokens = ' + state.tb.tokens.toFixed(1) + ' / 5.0',
+        fillRatio: state.tb.tokens / LIMIT,
+        fillColor: state.tb.tokens >= 1 ? 'var(--good)' : 'var(--bad)',
+        data: state.tb
+      },
+      {
+        name: '2. Leaking Bucket',
+        detail: 'queue = ' + state.lb.water.toFixed(1) + ' / 5.0',
+        fillRatio: state.lb.water / LIMIT,
+        fillColor: state.lb.water <= LIMIT - 1 ? 'var(--accent)' : 'var(--bad)',
+        data: state.lb
+      },
+      {
+        name: '3. Fixed Window',
+        detail: 'win#' + curW + ' = ' + fwUsed + ' / 5',
+        fillRatio: Math.min(1, fwUsed / LIMIT),
+        fillColor: fwUsed < LIMIT ? 'var(--warn)' : 'var(--bad)',
+        data: state.fw
+      },
+      {
+        name: '4. Sliding Log',
+        detail: 'ZCARD = ' + state.sl.log.length + ' / 5',
+        fillRatio: state.sl.log.length / LIMIT,
+        fillColor: state.sl.log.length < LIMIT ? 'var(--good)' : 'var(--bad)',
+        data: state.sl
+      },
+      {
+        name: '5. Sliding Counter',
+        detail: 'est = ' + scEst.toFixed(2) + ' / 5.0',
+        fillRatio: Math.min(1, scEst / LIMIT),
+        fillColor: scEst < LIMIT ? 'var(--good)' : 'var(--bad)',
+        data: state.sc
+      }
+    ];
+
+    rows.forEach(function(r, idx) {
+      var y = 30 + idx * 47;
+      svg.appendChild(el('rect', {
+        x: 4, y: y, width: 236, height: 39, rx: 6,
+        fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-width': '1'
+      }));
+      svg.appendChild(el('text', { x: 12, y: y + 15, 'font-size': '11.5', 'font-weight': '700', fill: 'var(--ink)' }, r.name));
+      svg.appendChild(el('text', { x: 232, y: y + 15, 'text-anchor': 'end', 'font-size': '10.5', class: 'mono', fill: 'var(--muted)' }, r.detail));
+
+      // State gauge bar
+      svg.appendChild(el('rect', { x: 12, y: y + 23, width: 220, height: 8, rx: 4, fill: 'var(--panel)', stroke: 'var(--border)', 'stroke-width': '0.8' }));
+      svg.appendChild(el('rect', { x: 12, y: y + 23, width: Math.max(0, 220 * r.fillRatio), height: 8, rx: 4, fill: r.fillColor }));
+
+      // Timeline baseline
+      var cy = y + 20;
+      svg.appendChild(el('line', { x1: xStart, y1: cy, x2: xEnd, y2: cy, stroke: 'var(--border)', 'stroke-width': '1.2' }));
+
+      // Plot events within [tMin, tMax]
+      var visible = r.data.events.filter(function(ev) { return ev.t >= tMin && ev.t <= tMax; });
+      visible.forEach(function(ev, eIdx) {
+        // Slight vertical jitter if multiple requests share identical timestamp
+        var sameBefore = 0;
+        for (var j = 0; j < eIdx; j++) {
+          if (Math.abs(visible[j].t - ev.t) < 0.08) sameBefore++;
+        }
+        var offsetY = ((sameBefore % 3) - 1) * 6;
+        svg.appendChild(el('circle', {
+          cx: tx(ev.t), cy: cy + offsetY, r: 4.3,
+          fill: ev.ok ? 'var(--good)' : 'var(--bad)',
+          stroke: 'var(--panel)', 'stroke-width': '1'
+        }));
+      });
+
+      // Score readout
+      svg.appendChild(el('text', {
+        x: 672, y: cy + 4, 'text-anchor': 'end', 'font-size': '11.5', 'font-weight': '700', class: 'mono', fill: 'var(--ink)'
+      }, r.data.ok + ' / ' + r.data.drop));
+    });
+  }
+
+  document.getElementById('btn-req').addEventListener('click', function() {
+    sendRequestAt(state.t + 0.3);
+    document.getElementById('status-msg').textContent = 'Sent 1 request at t=' + state.t.toFixed(1) + 's.';
+    render();
+  });
+
+  document.getElementById('btn-burst').addEventListener('click', function() {
+    var startT = state.t + 0.2;
+    for (var i = 0; i < 6; i++) sendRequestAt(startT + i * 0.12);
+    document.getElementById('status-msg').textContent = 'Fired 6-request micro-burst (' + startT.toFixed(1) + 's -> ' + state.t.toFixed(1) + 's). Notice 6th request gets 429 once capacity=5 is exhausted.';
+    render();
+  });
+
+  document.getElementById('btn-edge').addEventListener('click', function() {
+    initState();
+    // 5 requests right before 10.0s boundary (9.1s .. 9.7s)
+    for (var i = 0; i < 5; i++) sendRequestAt(9.1 + i * 0.15);
+    // 5 requests right after 10.0s boundary (10.1s .. 10.7s)
+    for (var k = 0; k < 5; k++) sendRequestAt(10.1 + k * 0.15);
+    document.getElementById('status-msg').innerHTML =
+      '<strong>Boundary 2x Spike (9.1s -> 10.7s):</strong> Fixed Window allowed <strong>10 / 10</strong> in 1.6s (counter reset at 10.0s), whereas Sliding Log &amp; Sliding Counter allowed only <strong>5 / 10</strong>!';
+    render();
+  });
+
+  document.getElementById('btn-step').addEventListener('click', function() {
+    advanceTo(state.t + 2.0);
+    document.getElementById('status-msg').textContent = 'Advanced clock +2.0s (+1.0 token refilled / leaked).';
+    render();
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function() {
+    initState();
+    document.getElementById('status-msg').textContent = 'Reset all 5 limiters to t = 0.0s.';
+    render();
+  });
+
+  initState();
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ### 2.1 Token Bucket
 
 **How it works**: A bucket holds tokens up to a maximum capacity. Tokens are added

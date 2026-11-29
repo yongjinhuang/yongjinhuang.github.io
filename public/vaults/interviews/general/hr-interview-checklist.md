@@ -2,7 +2,7 @@
 
 ## 1. Self-Introduction (1-2 min)
 
-> Hey, I'm Yongjin. I studied Software Engineering at Sun Yat-sen University. I've been doing full-stack development for about 8 years — mostly Go, Python, Java, and TypeScript. I've worked at Huawei, Shopee, Tarro, and lately WildData where I came in as a technical partner. I really enjoy building backend systems and making things run faster and smoother.
+> Hey, I'm Yongjin. I studied Software Engineering at Sun Yat-sen University. I've been doing full-stack and backend platform engineering for **9+ years** — mostly Python, Go, Java, and TypeScript. I started in developer tooling at Huawei, spent nearly four years at Shopee scaling high-throughput billing systems, built POS backend APIs at Tarro, served as a technical partner at WildData building a commercial AI SaaS from zero, and since 2026 I've been architecting **Fuyao** — the unified LLM gateway and multi-agent data plane supporting Apple's **Kunpeng** supply-chain ecosystem. I really enjoy designing reliable distributed systems and enterprise AI platforms that hold up under real production scale.
 
 ---
 
@@ -36,17 +36,25 @@
 
 > Tarro decided to shut down their China office — it was a business decision. The whole local team was let go. Nothing to do with my performance.
 
-### WildData (Apr 2024 - Present)
+### WildData (Apr 2024 - Feb 2026)
 
-**Real reason:** No money coming in. Stuck in hometown too long.
+**Real reason:** Early-stage monetization stalled; wanted larger enterprise AI platform scale.
 
 **Say this:**
 
-> I joined WildData as a technical partner with 5% equity. I built a lot of things from scratch — CI/CD, backend, payments. But honestly, the company hasn't found product-market fit yet, and there's no real revenue. I want to work somewhere more stable where I can keep growing as an engineer.
+> I joined WildData as a technical partner with 5% equity and built the Suppr AI research platform from scratch — K8s CI/CD, async Kafka + SSE pipelines, and a two-phase point/payment system. While we shipped a solid product, early-stage commercialization was slow, and I wanted to apply that AI infrastructure experience to a much larger enterprise multi-agent platform — which led me to the Kunpeng / Fuyao platform work.
 
 **If they ask "why leave something you own?":**
 
-> I learned a ton from the startup — wearing many hats, owning everything end to end. But I've realized I want to work on bigger systems with a real team. I want to take what I learned and bring it to a larger company.
+> Wearing every hat 0-to-1 taught me end-to-end ownership across architecture, infra, and billing. Moving into enterprise AI platform engineering let me take those exact building blocks — SSE streaming, quota governance, and observability — and operate them at multi-team scale.
+
+### Cognizant -> Apple Kunpeng / Fuyao Platform (2026 - Present)
+
+**Why exploring new opportunities:** Looking for a long-term direct Staff / Senior Platform engineering home where I own core architecture and product roadmap directly.
+
+**Say this:**
+
+> Supporting Apple's Kunpeng multi-agent supply-chain ecosystem, I architected **Fuyao** — the unified AI data plane and LLM gateway powering Responses API SSE streaming, LangGraph workspace isolation, OpenTelemetry + CloudWatch EMF cost attribution, and a human-in-the-loop Studio Copilot with AST guardrails. Because this engagement is structured through Cognizant as a consulting delivery partner, I'm selectively exploring direct product/platform engineering roles where I can have long-term architectural ownership.
 
 ---
 
@@ -172,7 +180,7 @@ Use **Situation → Task → Action → Result**. Keep each answer under 2 minut
 >
 > I built a full CI/CD pipeline: Jenkins triggers on merge, Docker multi-stage builds, Helm charts for K8s, and Orbit CD for rolling updates. I also added health checks so bad deployments would auto-rollback.
 >
-> Deployment went from a 30-minute manual process to a one-click 5-minute pipeline. It doubled our deployment frequency. When a new app needed to be integrated, I packaged the payment module so it could be dropped in — cut new app integration time by 200%.
+> Deployment went from a 30-minute manual process to a one-click 5-minute pipeline. It doubled our deployment frequency. When a new app needed to be integrated, I packaged the payment module so it could be dropped in — cut new app integration time by 67% (3x faster).
 
 ---
 
@@ -272,14 +280,15 @@ Use these to buy time:
 
 Keep these on a sticky note during calls:
 
-| Metric              | Details                                |
-| ------------------- | -------------------------------------- |
-| DB connections      | 4k → 1k (Shopee billing API)           |
-| QPS                 | 2k → 5k (Shopee billing API)           |
-| Deployment defects  | Down 30% (Shopee code reviews)         |
-| Receipt errors      | Down 50% (Tarro POS)                   |
-| Data retrieval time | Down 30% (Tarro menu migration)        |
-| New app integration | 200% faster (WildData payment module)  |
-| Tech talks          | 5 talks, 30-60 attendees each (Shopee) |
-| Years of experience | ~8 years full-stack                    |
-| Languages           | Go, Python, Java, TypeScript, SQL      |
+| Metric              | Details                                                        |
+| ------------------- | -------------------------------------------------------------- |
+| DB connections      | 4k → 1k (Shopee billing API)                                   |
+| QPS                 | 2k → 5k (Shopee billing API)                                   |
+| Deployment defects  | Down 30% (Shopee code reviews)                                 |
+| Receipt errors      | Down 50% (Tarro POS)                                           |
+| Data retrieval time | Down 30% (Tarro menu migration)                                |
+| New app integration | Cut integration time by 67% / 3x faster (WildData pay module)  |
+| AI Platform (2026+) | Fuyao LLM Gateway + Kunpeng multi-agent plane (SSE, HITL, OTel)|
+| Tech talks          | 5 talks, 30-60 attendees each (Shopee)                         |
+| Years of experience | 9+ years full-stack & distributed/AI platform                  |
+| Languages           | Python, Go, Java, TypeScript, SQL                              |

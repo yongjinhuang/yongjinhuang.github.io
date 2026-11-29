@@ -458,21 +458,23 @@ def least_interval_heap(tasks: list[str], n: int) -> int:
     cooldown: deque[tuple[int, int]] = deque()  # (-remaining_count, available_at)
 
     while max_heap or cooldown:
-        time += 1
-
-        if max_heap:
+        if not max_heap:
+            # Fast-forward idle CPU cycles to when the next task finishes cooldown
+            time = cooldown[0][1]
+        else:
+            time += 1
             remaining = heapq.heappop(max_heap) + 1  # +1 because negated
             if remaining != 0:
                 cooldown.append((remaining, time + n))
 
-        if cooldown and cooldown[0][1] == time:
+        while cooldown and cooldown[0][1] <= time:
             heapq.heappush(max_heap, cooldown.popleft()[0])
 
     return time
 ```
 
-**Time**: O(n) for the formula approach, O(total \* log 26) for heap simulation
-**Space**: O(1) for formula (26 letters max), O(26) for heap
+**Time**: `O(T)` for the formula approach, `O(T log 26)` = `O(T)` for heap simulation with idle fast-forward (where `T = len(tasks)`; naive `+1` ticking without fast-forward would take `O(T * n)`)
+**Space**: `O(1)` for formula (26 letters max), `O(26)` = `O(1)` for heap
 **Edge Cases**:
 
 - `n = 0`: answer is simply `len(tasks)`
@@ -588,6 +590,6 @@ def jump(nums: list[int]) -> int:
 | 253 | Meeting Rooms II             | Sweep line + heap    | O(n log n)   | O(n)  |
 | 347 | Top K Frequent Elements      | Frequency + heap     | O(n log k)   | O(n)  |
 | 215 | Kth Largest Element          | Min-heap of size k   | O(n log k)   | O(k)  |
-| 621 | Task Scheduler               | Greedy formula       | O(n)         | O(1)  |
+| 621 | Task Scheduler               | Greedy formula       | `O(T)`       | `O(1)` |
 | 295 | Find Median from Data Stream | Two heaps            | O(log n) add | O(n)  |
 | 45  | Jump Game II                 | Greedy BFS           | O(n)         | O(1)  |

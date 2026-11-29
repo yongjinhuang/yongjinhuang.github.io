@@ -42,7 +42,7 @@ flowchart LR
 
 **Database cache:**
 
-- Query result cache (MySQL query cache, PostgreSQL shared buffers)
+- Page / buffer caches in RAM (MySQL **InnoDB Buffer Pool** for 16 KB data/index pages, PostgreSQL **`shared_buffers`** + OS page cache; note MySQL removed its legacy query result cache in 8.0 due to mutex contention)
 - Connection pooling (PgBouncer, ProxySQL)
 - Materialized views for expensive aggregations
 - Read replicas as a caching layer
@@ -368,7 +368,7 @@ Caching occurs at every layer of the stack, each with different trade-offs:
 
 **Application cache** (typically Redis or Memcached) stores computed results in memory. It eliminates expensive database queries and computation. Shared across all application instances. Sub-millisecond reads.
 
-**Database cache** includes the database's own query cache, buffer pool (pages cached in memory), connection pooling, and materialized views. These are transparent to the application.
+**Database cache** includes the storage engine's in-memory page cache (such as MySQL's **InnoDB Buffer Pool** and PostgreSQL's **`shared_buffers`**), execution plan caches, connection pooling, and materialized views. These operate transparently below the application cache layer.
 
 **The key insight** is that each layer reduces load on the layers below it. A request served from the browser cache never hits the CDN. A response served from the CDN never reaches your application server. A result served from Redis never queries the database.
 
@@ -674,9 +674,19 @@ export const updateProduct = async (
 
 ```typescript
 // cache/stampede-protection.ts
+import crypto from 'crypto';
 import Redis from 'ioredis';
 
 const redis = new Redis();
+
+// Atomic compare-and-delete ensures a slow worker never deletes a lock re-acquired by another worker
+const RELEASE_LOCK_LUA = `
+  if redis.call("get", KEYS[1]) == ARGV[1] then
+    return redis.call("del", KEYS[1])
+  else
+    return 0
+  end
+`;
 
 interface StampedeOptions {
   readonly cacheKey: string;
@@ -697,10 +707,11 @@ export const getWithStampedeProtection = async <T>(
     return JSON.parse(cached) as T;
   }
 
-  // Try to acquire lock
+  // Try to acquire lock with a unique owner token
+  const ownerToken = crypto.randomUUID();
   const lockAcquired = await redis.set(
     options.lockKey,
-    '1',
+    ownerToken,
     'EX',
     options.lockTimeoutSeconds,
     'NX'
@@ -718,8 +729,8 @@ export const getWithStampedeProtection = async <T>(
       );
       return value;
     } finally {
-      // Release the lock
-      await redis.del(options.lockKey);
+      // Release the lock ONLY if we still own it
+      await redis.eval(RELEASE_LOCK_LUA, 1, options.lockKey, ownerToken);
     }
   }
 
@@ -856,13 +867,13 @@ import json
 import functools
 import hashlib
 from typing import Callable, Any
-import redis
+import redis.asyncio as redis
 
 redis_client = redis.Redis(host="localhost", port=6379, decode_responses=True)
 
 
 def cached(ttl_seconds: int = 3600, prefix: str = "cache"):
-    """Decorator that caches function results in Redis."""
+    """Async decorator that caches coroutine results in Redis without blocking the event loop."""
 
     def decorator(func: Callable) -> Callable:
         @functools.wraps(func)
@@ -876,16 +887,16 @@ def cached(ttl_seconds: int = 3600, prefix: str = "cache"):
             key_hash = hashlib.md5(key_data.encode()).hexdigest()
             cache_key = f"{prefix}:{func.__name__}:{key_hash}"
 
-            # Check cache
-            cached_result = redis_client.get(cache_key)
+            # Check cache asynchronously
+            cached_result = await redis_client.get(cache_key)
             if cached_result is not None:
                 return json.loads(cached_result)
 
             # Compute result
             result = await func(*args, **kwargs)
 
-            # Store in cache
-            redis_client.set(
+            # Store in cache asynchronously
+            await redis_client.set(
                 cache_key,
                 json.dumps(result, default=str),
                 ex=ttl_seconds,
@@ -898,12 +909,12 @@ def cached(ttl_seconds: int = 3600, prefix: str = "cache"):
     return decorator
 
 
-def invalidate_cache(prefix: str, func_name: str) -> None:
-    """Invalidate all cached results for a function."""
+async def invalidate_cache(prefix: str, func_name: str) -> None:
+    """Invalidate all cached results for a function using non-blocking SCAN."""
     pattern = f"{prefix}:{func_name}:*"
-    keys = redis_client.keys(pattern)
+    keys = [key async for key in redis_client.scan_iter(match=pattern, count=100)]
     if keys:
-        redis_client.delete(*keys)
+        await redis_client.delete(*keys)
 ```
 
 ```python

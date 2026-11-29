@@ -196,8 +196,8 @@ GET    /api/users/:username/posts    -- Posts by user
 
 ```mermaid
 flowchart TD
-    CDN["CDN<br/>(images, static assets)"] --> Browser["Browser"] & Mobile["Mobile App"] & RSS["RSS"]
-    Browser & Mobile & RSS --> LB["Load Balancer"]
+    Browser["Browser"] & Mobile["Mobile App"] --> CDN["CDN<br/>(images, static assets)"] --> S3[("Object Storage (S3)")]
+    Browser & Mobile & RSS["RSS"] --> LB["Load Balancer"]
     LB --> API["API Server (x2-3)<br/>(Node.js / Go)"]
     API --> PG[("Postgres (DB)")]
     API --> Redis[("Redis Cache")]
@@ -596,7 +596,7 @@ async function getMessages(
     ? [conversationId, limit, before]
     : [conversationId, limit];
 
-  const messages = await db.query(
+  const { rows } = await db.query(
     `
     SELECT m.id, m.content, m.message_type, m.attachment_url,
            m.created_at, m.sender_id, u.username, u.avatar_url
@@ -609,11 +609,11 @@ async function getMessages(
     params
   );
 
-  const hasMore = messages.length === limit;
-  const nextCursor = hasMore ? messages[messages.length - 1].id : null;
+  const hasMore = rows.length === limit;
+  const nextCursor = hasMore ? rows[rows.length - 1].id : null;
 
   return {
-    messages: messages.reverse(), // Return in chronological order
+    messages: [...rows].reverse(), // Return in chronological order
     hasMore,
     nextCursor,
   };

@@ -259,18 +259,17 @@ Example (99.9% availability SLO, 30-day window):
   Error budget = 1 - 0.999 = 0.001 = 0.1%
   Total minutes in 30 days = 43,200
   Allowed downtime = 43,200 * 0.001 = 43.2 minutes
-
-Common SLOs and their error budgets:
-  +--------+---------------+---------------------------+
-  | SLO    | Error Budget  | Allowed Downtime (30 days)|
-  +--------+---------------+---------------------------+
-  | 99%    | 1%            | 432 minutes (7.2 hours)   |
-  | 99.5%  | 0.5%          | 216 minutes (3.6 hours)   |
-  | 99.9%  | 0.1%          | 43.2 minutes              |
-  | 99.95% | 0.05%         | 21.6 minutes              |
-  | 99.99% | 0.01%         | 4.32 minutes              |
-  +--------+---------------+---------------------------+
 ```
+
+Common SLOs and their 30-day error budgets:
+
+| SLO    | Error Budget | Allowed Downtime (30 days) |
+| ------ | ------------ | -------------------------- |
+| 99%    | 1%           | 432 minutes (7.2 hours)    |
+| 99.5%  | 0.5%         | 216 minutes (3.6 hours)    |
+| 99.9%  | 0.1%         | 43.2 minutes               |
+| 99.95% | 0.05%        | 21.6 minutes               |
+| 99.99% | 0.01%        | 4.32 minutes               |
 
 ### Burn Rate
 
@@ -292,39 +291,45 @@ Example:
 
 Google SRE recommends alerting on multiple burn rates and time windows:
 
-```
-+-----------+-----------+------------------+------------------+
-| Severity  | Burn Rate | Long Window      | Short Window     |
-+-----------+-----------+------------------+------------------+
-| Page      | 14.4x     | 1 hour           | 5 minutes        |
-| Page      | 6x        | 6 hours          | 30 minutes       |
-| Ticket    | 3x        | 1 day            | 2 hours          |
-| Ticket    | 1x        | 3 days           | 6 hours          |
-+-----------+-----------+------------------+------------------+
+| Severity | Burn Rate | Long Window | Short Window |
+| -------- | --------- | ----------- | ------------ |
+| Page     | 14.4x     | 1 hour      | 5 minutes    |
+| Page     | 6x        | 6 hours     | 30 minutes   |
+| Ticket   | 3x        | 1 day       | 2 hours      |
+| Ticket   | 1x        | 3 days      | 6 hours      |
 
-Both windows must fire for the alert to trigger, reducing
-false positives while maintaining detection speed.
-```
+Both windows must fire simultaneously for the alert to trigger, eliminating reset lag after transient spikes while preserving fast detection.
 
 ### SLO Implementation Example (Prometheus)
 
 ```yaml
-# Recording rule: Calculate error ratio over 5m window
+# Multi-window, multi-burn-rate rules for a 99.9% SLO (error budget = 0.001)
 groups:
   - name: slo_rules
     rules:
+      # Error ratio over 1h (long window) and 5m (short window)
+      - record: slo:http_error_ratio:rate1h
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[1h]))
+          /
+          sum(rate(http_requests_total[1h]))
+
       - record: slo:http_error_ratio:rate5m
         expr: |
           sum(rate(http_requests_total{status=~"5.."}[5m]))
           /
           sum(rate(http_requests_total[5m]))
 
-      # Burn rate over 1h
+      # Normalized burn rates (observed error ratio / 0.001 error budget)
       - record: slo:burn_rate:1h
+        expr: |
+          slo:http_error_ratio:rate1h / 0.001
+
+      - record: slo:burn_rate:5m
         expr: |
           slo:http_error_ratio:rate5m / 0.001
 
-# Alerting rule: Page if burning 14.4x over 1h
+      # Alerting rule: Page only if burning >14.4x across BOTH 1h and 5m windows
       - alert: SLOBurnRateHigh
         expr: |
           slo:burn_rate:1h > 14.4
@@ -334,7 +339,7 @@ groups:
         labels:
           severity: page
         annotations:
-          summary: "Error budget burn rate is 14.4x"
+          summary: "Error budget burn rate exceeds 14.4x across 1h and 5m windows"
 ```
 
 ---
@@ -345,33 +350,23 @@ An SLA is a contractual agreement between a service provider and a customer that
 
 ### SLA vs SLO
 
-```
-+---------+--------------------+----------------------------+
 | Aspect  | SLO                | SLA                        |
-+---------+--------------------+----------------------------+
+| ------- | ------------------ | -------------------------- |
 | Scope   | Internal target    | External contract          |
 | Owner   | Engineering team   | Business/Legal team        |
 | Penalty | Engineering action | Financial credits/rebates  |
 | Buffer  | Tighter            | Looser (SLO > SLA)         |
 | Example | 99.95% uptime      | 99.9% uptime               |
-+---------+--------------------+----------------------------+
 
-Best practice: SLO should be stricter than SLA.
-If your SLA promises 99.9%, set your SLO to 99.95%.
-This gives you a buffer before contractual penalties apply.
-```
+**Best practice:** Your SLO should always be stricter than your SLA. If your SLA promises 99.9%, set your internal SLO to 99.95% so engineering intervenes well before contractual penalties apply.
 
 ### Example SLA Tiers
 
-```
-+------------------+----------+----------------------------+
-| Tier             | Uptime   | Credit if Breached         |
-+------------------+----------+----------------------------+
-| Standard         | 99.9%    | 10% monthly credit         |
-| Premium          | 99.95%   | 25% monthly credit         |
-| Enterprise       | 99.99%   | 50% monthly credit         |
-+------------------+----------+----------------------------+
-```
+| Tier       | Uptime | Credit if Breached |
+| ---------- | ------ | ------------------ |
+| Standard   | 99.9%  | 10% monthly credit |
+| Premium    | 99.95% | 25% monthly credit |
+| Enterprise | 99.99% | 50% monthly credit |
 
 ### SLA Exclusions (Typical)
 
@@ -557,22 +552,13 @@ Observability costs can become a significant portion of cloud spend. Understandi
 
 ### Cost Drivers
 
-```
-+--------------------+----------------------------+
-| Cost Driver        | Impact                     |
-+--------------------+----------------------------+
-| Data ingestion     | Volume of logs/metrics/    |
-|                    | traces sent to backend     |
-| Data storage       | Retention period and       |
-|                    | storage tier               |
-| Data querying      | Frequency and complexity   |
-|                    | of queries                 |
-| Cardinality        | Number of unique time      |
-|                    | series (metrics)           |
-| Network transfer   | Cross-region/cross-cloud   |
-|                    | egress charges             |
-+--------------------+----------------------------+
-```
+| Cost Driver      | Impact                                                  |
+| ---------------- | ------------------------------------------------------- |
+| Data ingestion   | Volume of logs, metrics, and traces sent to backend     |
+| Data storage     | Retention period and storage tier                       |
+| Data querying    | Frequency and complexity of queries                     |
+| Cardinality      | Number of unique time series (metrics)                  |
+| Network transfer | Cross-region / cross-cloud egress charges               |
 
 ### Cost Optimization Strategies
 

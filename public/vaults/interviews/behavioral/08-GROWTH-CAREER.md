@@ -1,5 +1,9 @@
 # Growth & Career
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Ambiguity & Problem Solving](./07-AMBIGUITY-PROBLEM-SOLVING.md)
+
+---
+
 ## What Interviewers Are Looking For
 
 Growth and career questions help interviewers assess your self-awareness, motivation, and long-term trajectory. They are not looking for a "right" career path. They want to understand whether you are intentional about your development and whether your goals align with what the role and company can offer. Specifically, they evaluate:
@@ -242,3 +246,7 @@ Avoid:
 - "I want to start my own company" (signals you will leave)
 - "I have not really thought about it" (signals lack of ambition)
 - Overly specific titles or timelines (signals rigidity)
+
+---
+
+_Next: [09 - Culture Fit](./09-CULTURE-FIT.md)_

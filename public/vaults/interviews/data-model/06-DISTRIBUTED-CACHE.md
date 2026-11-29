@@ -90,26 +90,29 @@ Redis supports five core data structures, each optimized for different access pa
 
 ```mermaid
 erDiagram
-    master ||--o{ replicas : "relates"
+    cluster_nodes ||--o{ cluster_nodes : "master replicates to replicas"
+    cluster_nodes ||--o{ hash_slots : "master owns assigned slots"
+    hash_slots ||..o{ cache_entries : "CRC16(key) mod 16384"
+    cache_entries }o..|| data_structures : "stored as native Redis type"
 
     cache_entries {
-        STRING key
+        STRING key PK
         BYTES value
         INT ttl_seconds
         TIMESTAMP created_at
         TIMESTAMP last_accessed_at
     }
     hash_slots {
-        INT slot_id
-        STRING assigned_node_id
+        INT slot_id PK
+        STRING assigned_node_id FK
         STRING replica_node_ids
     }
     cluster_nodes {
-        STRING node_id
+        STRING node_id PK
         VARCHAR host
         INT port
         ENUM role
-        STRING master_id
+        STRING master_id FK
         ENUM status
     }
     data_structures {
@@ -117,7 +120,7 @@ erDiagram
         KEY Hash
         KEY List
         KEY Set
-        KEY Sorted
+        KEY Sorted_Set
     }
 ```
 

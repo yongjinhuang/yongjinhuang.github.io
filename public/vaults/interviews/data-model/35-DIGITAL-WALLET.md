@@ -21,12 +21,12 @@ graph TD
     end
 
     subgraph Data Stores
-        PG[(PostgreSQL\nWallets + Ledger)]
-        AuditDB[(Audit Log\nAppend-Only)]
+        PG[(PostgreSQL<br/>Wallets + Ledger)]
+        AuditDB[(Audit Log<br/>Append-Only)]
     end
 
     subgraph External
-        PayProcessor[Payment Processor\nStripe / Plaid]
+        PayProcessor[Payment Processor<br/>Stripe / Plaid]
     end
 
     Kafka[Kafka Event Bus]
@@ -162,7 +162,6 @@ graph TD
 
 ```mermaid
 erDiagram
-    wallets ||--o{ payment_methods : "relates"
     wallets ||--o{ wallet_balances : "one wallet, multiple currencies"
     wallets ||--o{ transactions : "as sender or receiver"
     wallets ||--o{ ledger_entries : "all entries affecting this wallet"
@@ -172,7 +171,7 @@ erDiagram
 
     wallets {
         UUID wallet_id PK
-        USERS user_id FK
+        UUID user_id FK
         ENUM wallet_type
         ENUM status
         INT kyc_tier
@@ -180,7 +179,7 @@ erDiagram
         TIMESTAMP created_at
     }
     wallet_balances {
-        COMPOSITE wallet_id PK, FK
+        UUID wallet_id PK, FK
         VARCHAR currency PK
         DECIMAL available_amount
         DECIMAL pending_amount
@@ -190,8 +189,8 @@ erDiagram
     transactions {
         UUID transaction_id PK
         ENUM type
-        WALLETS sender_wallet_id FK
-        WALLETS receiver_wallet_id FK
+        UUID sender_wallet_id FK
+        UUID receiver_wallet_id FK
         DECIMAL amount
         VARCHAR currency
         DECIMAL fx_rate
@@ -202,8 +201,8 @@ erDiagram
     }
     ledger_entries {
         UUID entry_id PK
-        TRANSACTIONS transaction_id FK
-        WALLETS wallet_id FK
+        UUID transaction_id FK
+        UUID wallet_id FK
         ENUM entry_type
         DECIMAL amount
         DECIMAL running_balance
@@ -211,7 +210,7 @@ erDiagram
     }
     payment_methods {
         UUID id PK
-        WALLETS wallet_id FK
+        UUID wallet_id FK
         ENUM type
         VARCHAR token
         BOOLEAN is_default
@@ -220,7 +219,7 @@ erDiagram
     }
     idempotency_keys {
         VARCHAR key PK
-        TRANSACTIONS transaction_id FK
+        UUID transaction_id FK
         JSONB response_json
         TIMESTAMP created_at
         TIMESTAMP expires_at
@@ -267,21 +266,21 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    A[User requests P2P transfer\nwith idempotency_key] --> B{Key exists in\nidempotency_keys?}
+    A[User requests P2P transfer<br/>with idempotency_key] --> B{Key exists in<br/>idempotency_keys?}
     B -- Yes --> C[Return cached response_json]
-    B -- No --> D[Fraud scoring:\nvelocity, amount, device]
+    B -- No --> D[Fraud scoring:<br/>velocity, amount, device]
     D --> E{Flagged?}
     E -- Yes --> F[Block transaction]
-    E -- No --> G[Create transaction: status=pending\n+ idempotency_keys row atomically]
-    G --> H[Create ledger_entries:\nDEBIT sender + CREDIT receiver]
-    H --> I[Update wallet_balances:\ndecrement sender, increment receiver]
-    I --> J{Optimistic lock\nversion match?}
+    E -- No --> G[Create transaction: status=pending<br/>+ idempotency_keys row atomically]
+    G --> H[Create ledger_entries:<br/>DEBIT sender + CREDIT receiver]
+    H --> I[Update wallet_balances:<br/>decrement sender, increment receiver]
+    I --> J{Optimistic lock<br/>version match?}
     J -- No --> K[Retry with fresh version]
     K --> I
     J -- Yes --> L[Set transaction status=completed]
     L --> M[Commit DB transaction]
     M --> N[Publish Kafka event]
-    N --> O[Notification service:\nalert sender + receiver]
+    N --> O[Notification service:<br/>alert sender + receiver]
 ```
 
 ### Top-Up and Withdrawal Flow
@@ -289,22 +288,22 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph Top-Up
-        T1[User initiates top-up\nfrom payment_method] --> T2[Charge external source\nvia payment processor]
+        T1[User initiates top-up<br/>from payment_method] --> T2[Charge external source<br/>via payment processor]
         T2 --> T3{Charge successful?}
         T3 -- Yes --> T4[Create transaction: type=topup]
-        T4 --> T5[Ledger: DEBIT external_source\nCREDIT user_wallet]
+        T4 --> T5[Ledger: DEBIT external_source<br/>CREDIT user_wallet]
         T5 --> T6[Increment available_amount]
         T3 -- No --> T7[Transaction failed]
     end
 
     subgraph Withdrawal
-        W1[User requests withdrawal\nto bank account] --> W2[Check available_amount >= amount]
+        W1[User requests withdrawal<br/>to bank account] --> W2[Check available_amount >= amount]
         W2 --> W3{Sufficient funds?}
         W3 -- No --> W4[Reject: insufficient balance]
-        W3 -- Yes --> W5[Reserve funds:\nincrement reserved_amount]
-        W5 --> W6[Initiate bank transfer\nvia payment processor]
+        W3 -- Yes --> W5[Reserve funds:<br/>increment reserved_amount]
+        W5 --> W6[Initiate bank transfer<br/>via payment processor]
         W6 --> W7{Transfer confirmed?}
-        W7 -- Yes --> W8[Ledger: DEBIT user_wallet\nCREDIT external_destination]
+        W7 -- Yes --> W8[Ledger: DEBIT user_wallet<br/>CREDIT external_destination]
         W8 --> W9[Decrement available + reserved]
         W7 -- No --> W10[Release reserved_amount]
     end

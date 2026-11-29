@@ -260,17 +260,17 @@ Then iterate and add more detail:
 
 ```mermaid
 flowchart TD
-    CDN["CDN"] --> LB["Load Balancer"]
-    Client["Client"] -->|"HTTPS"| LB
+    Client["Client"] -->|"HTTPS"| CDN["CDN"]
+    CDN --> LB["Load Balancer"]
     LB --> WriteSvc["Write Service"]
     LB --> ReadSvc["Read Service"]
     WriteSvc --> IDGen["ID Gen Service<br/>(Snowflake)"]
-    ReadSvc --> Cache["Cache<br/>(Redis)"]
-    IDGen --> Primary["MySQL Primary"]
-    IDGen --> Analytics["Analytics DB<br/>(Cassandra)"]
-    Cache --> Primary
-    Cache --> Analytics
+    WriteSvc --> Primary["MySQL Primary"]
+    WriteSvc --> Cache["Cache<br/>(Redis)"]
+    ReadSvc --> Cache
     Primary --> Replicas["MySQL Replicas"]
+    ReadSvc -.->|"Cache miss"| Replicas
+    ReadSvc -.->|"Async click event"| Analytics["Analytics DB<br/>(Cassandra)"]
 ```
 
 ### Walking Through a Use Case
@@ -595,6 +595,339 @@ Data Management:
 
 Estimation is a critical skill. You will be asked to estimate capacity
 requirements before designing the system.
+
+```html preview title="Interactive System Design Capacity & Bandwidth Estimator (DAU -> Peak QPS, Storage, Cache RAM)"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn:hover, .btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--panel)); color: var(--ink); }
+  .formula-pill { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .ctrl { display: flex; flex-direction: column; gap: 3px; }
+  .ctrl-lbl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .ctrl-val { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; cursor: pointer; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .kpi-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kpi-main { font-size: 16px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+  .kpi-sub { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .diagram-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px;
+  }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="presets" role="group" aria-label="Workload presets">
+      <button type="button" class="btn" data-preset="tinyurl">TinyURL (Read-Heavy)</button>
+      <button type="button" class="btn active" data-preset="twitter">Twitter Feed (300M DAU)</button>
+      <button type="button" class="btn" data-preset="instagram">Instagram Media (200 KB)</button>
+      <button type="button" class="btn" data-preset="chat">Chat / Telemetry (Write-Heavy)</button>
+    </div>
+    <span class="formula-pill">1 day = 86,400s | Peak = 3x Avg | Cache = 20% Pareto daily hot set</span>
+  </div>
+
+  <div class="controls">
+    <label class="ctrl">
+      <span class="ctrl-lbl"><span>DAU (Millions)</span><span class="ctrl-val" id="v-dau">300M</span></span>
+      <input type="range" id="s-dau" min="1" max="500" step="1" value="300" />
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-lbl"><span>Reads / User / Day</span><span class="ctrl-val" id="v-reads">100</span></span>
+      <input type="range" id="s-reads" min="1" max="300" step="1" value="100" />
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-lbl"><span>Writes / User / Day</span><span class="ctrl-val" id="v-writes">2.0</span></span>
+      <input type="range" id="s-writes" min="0.1" max="50" step="0.1" value="2" />
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-lbl"><span>Payload Size (KB)</span><span class="ctrl-val" id="v-payload">2.0 KB</span></span>
+      <input type="range" id="s-payload" min="0.5" max="250" step="0.5" value="2" />
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-lbl"><span>Retention (Years)</span><span class="ctrl-val" id="v-years">5 yr</span></span>
+      <input type="range" id="s-years" min="1" max="10" step="1" value="5" />
+    </label>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <span class="kpi-title">Read QPS (Avg / 3x Peak)</span>
+      <span class="kpi-main" id="k-rqps">-</span>
+      <span class="kpi-sub" id="k-rsub">-</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-title">Write QPS (Avg / 3x Peak)</span>
+      <span class="kpi-main" id="k-wqps">-</span>
+      <span class="kpi-sub" id="k-wsub">-</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-title">Storage (Daily -> N-Yr 3x)</span>
+      <span class="kpi-main" id="k-store">-</span>
+      <span class="kpi-sub" id="k-ssub">-</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-title">Bandwidth &amp; 20% Redis RAM</span>
+      <span class="kpi-main" id="k-bw">-</span>
+      <span class="kpi-sub" id="k-cache">-</span>
+    </div>
+  </div>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 680 154" width="100%" height="auto" role="img" aria-label="Live capacity topology diagram showing traffic splitting across CDN, app servers, Redis hot cache, and sharded database">
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
+        </marker>
+      </defs>
+      <!-- Clients -->
+      <rect x="8" y="38" width="114" height="76" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4" />
+      <text x="65" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Clients (DAU)</text>
+      <text id="svg-dau" x="65" y="79" text-anchor="middle" font-size="12" class="mono" fill="var(--accent)" font-weight="700">300M</text>
+      <text id="svg-rw" x="65" y="98" text-anchor="middle" font-size="10.5" class="mono" fill="var(--muted)">R:W = 50:1</text>
+
+      <!-- Edge / LB -->
+      <line x1="122" y1="76" x2="162" y2="76" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+      <rect id="box-edge" x="166" y="38" width="132" height="76" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4" />
+      <text x="232" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">CDN + L7 Gateway</text>
+      <text id="svg-egress" x="232" y="77" text-anchor="middle" font-size="11.5" class="mono" fill="var(--ink)" font-weight="600">Peak 16.7 Gbps</text>
+      <text id="svg-edge-hint" x="232" y="97" text-anchor="middle" font-size="10" fill="var(--warn)" font-weight="600">CDN offload needed</text>
+
+      <!-- App Fleet -->
+      <line x1="298" y1="76" x2="338" y2="76" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+      <rect id="box-app" x="342" y="38" width="134" height="76" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4" />
+      <text x="409" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Stateless App Fleet</text>
+      <text id="svg-apps" x="409" y="77" text-anchor="middle" font-size="11.5" class="mono" fill="var(--ink)" font-weight="600">~106 pods</text>
+      <text x="409" y="97" text-anchor="middle" font-size="10" class="mono" fill="var(--muted)">@10K RPS + 1.5x HA</text>
+
+      <!-- Redis Cache -->
+      <path d="M476,60 C500,60 500,36 522,36" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+      <rect id="box-cache" x="526" y="8" width="146" height="62" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4" />
+      <text x="599" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Redis Hot Cache (20%)</text>
+      <text id="svg-redis" x="599" y="44" text-anchor="middle" font-size="11.5" class="mono" fill="var(--good)" font-weight="700">240 GB (4 shards)</text>
+      <text x="599" y="59" text-anchor="middle" font-size="9.8" fill="var(--muted)">Absorbs ~80% read QPS</text>
+
+      <!-- DB Tier -->
+      <path d="M476,92 C500,92 500,116 522,116" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+      <rect id="box-db" x="526" y="84" width="146" height="62" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4" />
+      <text x="599" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">DB Cluster (3x Repl)</text>
+      <text id="svg-db" x="599" y="120" text-anchor="middle" font-size="11.5" class="mono" fill="var(--ink)" font-weight="700">6.57 PB (5 yr)</text>
+      <text id="svg-db-hint" x="599" y="135" text-anchor="middle" font-size="9.8" fill="var(--bad)" font-weight="600">Shard across ~440 nodes</text>
+    </svg>
+  </div>
+</div>
+
+<script>
+(function() {
+  var presets = {
+    tinyurl:   { dau: 50,  reads: 40,  writes: 2,   payload: 0.7, years: 5 },
+    twitter:   { dau: 300, reads: 100, writes: 2,   payload: 2.0, years: 5 },
+    instagram: { dau: 200, reads: 60,  writes: 1.5, payload: 200, years: 5 },
+    chat:      { dau: 100, reads: 80,  writes: 40,  payload: 0.5, years: 3 }
+  };
+
+  var sDau = document.getElementById('s-dau');
+  var sReads = document.getElementById('s-reads');
+  var sWrites = document.getElementById('s-writes');
+  var sPayload = document.getElementById('s-payload');
+  var sYears = document.getElementById('s-years');
+
+  function fmtNum(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+    return n >= 100 ? Math.round(n).toString() : n.toFixed(1);
+  }
+
+  function fmtBytes(bytes) {
+    if (bytes >= 1e15) return (bytes / 1e15).toFixed(2) + ' PB';
+    if (bytes >= 1e12) return (bytes / 1e12).toFixed(2) + ' TB';
+    if (bytes >= 1e9)  return (bytes / 1e9).toFixed(1) + ' GB';
+    return (bytes / 1e6).toFixed(1) + ' MB';
+  }
+
+  function fmtRate(bytesPerSec) {
+    var gbps = (bytesPerSec * 8) / 1e9;
+    if (gbps >= 1) return gbps.toFixed(2) + ' Gbps';
+    var mbps = (bytesPerSec * 8) / 1e6;
+    return mbps.toFixed(1) + ' Mbps';
+  }
+
+  function update() {
+    var dauM = parseFloat(sDau.value);
+    var reads = parseFloat(sReads.value);
+    var writes = parseFloat(sWrites.value);
+    var payloadKB = parseFloat(sPayload.value);
+    var years = parseInt(sYears.value, 10);
+
+    document.getElementById('v-dau').textContent = dauM + 'M';
+    document.getElementById('v-reads').textContent = reads.toString();
+    document.getElementById('v-writes').textContent = writes.toFixed(1);
+    document.getElementById('v-payload').textContent = payloadKB.toFixed(1) + ' KB';
+    document.getElementById('v-years').textContent = years + ' yr';
+
+    var dau = dauM * 1e6;
+    var payloadB = payloadKB * 1024;
+    var dailyReads = dau * reads;
+    var dailyWrites = dau * writes;
+
+    var avgReadQps = dailyReads / 86400;
+    var peakReadQps = avgReadQps * 3;
+    var avgWriteQps = dailyWrites / 86400;
+    var peakWriteQps = avgWriteQps * 3;
+
+    var dailyWriteBytes = dailyWrites * payloadB;
+    var rawTotalBytes = dailyWriteBytes * 365 * years;
+    var replTotalBytes = rawTotalBytes * 3;
+
+    var peakEgressBps = peakReadQps * payloadB;
+    var peakIngressBps = peakWriteQps * payloadB;
+
+    // 20% Pareto hot working set of daily newly written/active records (min 1 day active corpus)
+    var activeCorpusBytes = Math.max(dailyWriteBytes * 7, dau * 256);
+    var hotCacheBytes = activeCorpusBytes * 0.20;
+    var redisShards = Math.max(1, Math.ceil(hotCacheBytes / (64 * 1e9)));
+    var appPods = Math.max(2, Math.ceil(((peakReadQps + peakWriteQps) / 10000) * 1.5));
+
+    var rwRatio = writes > 0 ? (reads / writes) : reads;
+    var rwText = rwRatio >= 1 ? Math.round(rwRatio) + ':1' : '1:' + Math.round(1 / rwRatio);
+
+    document.getElementById('k-rqps').textContent = fmtNum(avgReadQps) + ' / ' + fmtNum(peakReadQps);
+    document.getElementById('k-rsub').textContent = fmtNum(dailyReads) + ' reads/day (R:W ' + rwText + ')';
+
+    document.getElementById('k-wqps').textContent = fmtNum(avgWriteQps) + ' / ' + fmtNum(peakWriteQps);
+    document.getElementById('k-wsub').textContent = fmtNum(dailyWrites) + ' writes/day';
+
+    document.getElementById('k-store').textContent = fmtBytes(replTotalBytes);
+    document.getElementById('k-ssub').textContent = fmtBytes(dailyWriteBytes) + '/day | ' + fmtBytes(rawTotalBytes) + ' raw';
+
+    document.getElementById('k-bw').textContent = fmtRate(peakEgressBps) + ' out';
+    document.getElementById('k-cache').textContent = 'In: ' + fmtRate(peakIngressBps) + ' | Redis: ' + fmtBytes(hotCacheBytes);
+
+    // SVG live updates
+    document.getElementById('svg-dau').textContent = dauM + 'M DAU';
+    document.getElementById('svg-rw').textContent = 'R:W = ' + rwText;
+    document.getElementById('svg-egress').textContent = 'Peak ' + fmtRate(peakEgressBps);
+    document.getElementById('svg-apps').textContent = '~' + appPods.toLocaleString() + ' pods';
+    document.getElementById('svg-redis').textContent = fmtBytes(hotCacheBytes) + ' (' + redisShards + ' shd)';
+    document.getElementById('svg-db').textContent = fmtBytes(replTotalBytes) + ' (' + years + 'y)';
+
+    var edgeHint = document.getElementById('svg-edge-hint');
+    var edgeBox = document.getElementById('box-edge');
+    var gbpsOut = (peakEgressBps * 8) / 1e9;
+    if (gbpsOut > 20) {
+      edgeHint.textContent = 'Multi-PoP CDN mandatory';
+      edgeHint.setAttribute('fill', 'var(--bad)');
+      edgeBox.setAttribute('stroke', 'var(--bad)');
+    } else if (gbpsOut > 2) {
+      edgeHint.textContent = 'Edge CDN recommended';
+      edgeHint.setAttribute('fill', 'var(--warn)');
+      edgeBox.setAttribute('stroke', 'var(--warn)');
+    } else {
+      edgeHint.textContent = 'Single-region NIC OK';
+      edgeHint.setAttribute('fill', 'var(--good)');
+      edgeBox.setAttribute('stroke', 'var(--good)');
+    }
+
+    var dbHint = document.getElementById('svg-db-hint');
+    var dbBox = document.getElementById('box-db');
+    var dbShards = Math.max(1, Math.ceil(rawTotalBytes / (2 * 1e12))); // ~2 TB/shard rule of thumb
+    if (dbShards > 16) {
+      dbHint.textContent = 'Shard across ~' + dbShards + ' partitions';
+      dbHint.setAttribute('fill', 'var(--bad)');
+      dbBox.setAttribute('stroke', 'var(--bad)');
+    } else if (dbShards > 1) {
+      dbHint.textContent = dbShards + ' shards + read replicas';
+      dbHint.setAttribute('fill', 'var(--warn)');
+      dbBox.setAttribute('stroke', 'var(--warn)');
+    } else {
+      dbHint.textContent = '1 primary + 2 replicas fits';
+      dbHint.setAttribute('fill', 'var(--good)');
+      dbBox.setAttribute('stroke', 'var(--good)');
+    }
+  }
+
+  var btns = document.querySelectorAll('[data-preset]');
+  btns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      btns.forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      var p = presets[b.getAttribute('data-preset')];
+      sDau.value = p.dau;
+      sReads.value = p.reads;
+      sWrites.value = p.writes;
+      sPayload.value = p.payload;
+      sYears.value = p.years;
+      update();
+    });
+  });
+
+  [sDau, sReads, sWrites, sPayload, sYears].forEach(function(el) {
+    el.addEventListener('input', function() {
+      btns.forEach(function(x) { x.classList.remove('active'); });
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
+```
 
 ### Powers of 2
 

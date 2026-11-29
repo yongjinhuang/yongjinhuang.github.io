@@ -127,7 +127,7 @@ Google Kubernetes Engine -- the most mature managed Kubernetes service (Google i
 
 | Feature | GKE | EKS |
 | ------- | --- | --- |
-| **Control plane** | Free | $0.10/hour (~$73/month) |
+| **Control plane** | $0.10/hour (~$73/month; 1 free zonal/Autopilot cluster) | $0.10/hour (~$73/month) |
 | **Node auto-provisioning** | Autopilot (fully managed) | Karpenter (community) |
 | **Upgrades** | Automatic with rollback | Manual or managed add-on |
 | **Networking** | VPC-native (default) | VPC CNI (manual config) |

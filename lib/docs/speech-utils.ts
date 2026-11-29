@@ -2,6 +2,7 @@ import type { SearchHeadingItem } from '@/types';
 import {
   buildHeadingIdMap,
   extractHtmlPlainText,
+  nextCodeFenceState,
   stripMarkdownFormatting,
 } from './markdown-utils';
 
@@ -176,7 +177,7 @@ export function extractSpeechSegments(
     startLine: number;
   }> = [];
 
-  let inCodeBlock = false;
+  let openFence: string | null = null;
   let inMathBlock = false;
   let currentSectionTitle = '';
   let currentSectionSlug = '';
@@ -203,12 +204,12 @@ export function extractSpeechSegments(
     const rawLine = lines[i];
     const trimmed = rawLine.trim();
 
-    if (trimmed.startsWith('```')) {
+    const nextFence = nextCodeFenceState(openFence, rawLine);
+    if (nextFence !== openFence || openFence !== null) {
       flushParagraph();
-      inCodeBlock = !inCodeBlock;
+      openFence = nextFence;
       continue;
     }
-    if (inCodeBlock) continue;
 
     if (trimmed.startsWith('$$')) {
       flushParagraph();

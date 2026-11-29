@@ -437,8 +437,11 @@ class TaskScheduler:
     def schedule(self, task: Task, cron: CronSchedule) -> str:
         """Schedule a recurring task."""
         task.scheduled_at = cron.next_run_time()
-        self._recurring[task.task_id] = cron
-        return self.submit(task)
+        with self._lock:
+            self._recurring[task.task_id] = cron
+            self._tasks[task.task_id] = task
+            heapq.heappush(self._task_queue, task)
+        return task.task_id
 
     def cancel(self, task_id: str) -> bool:
         """Cancel a pending task."""
@@ -447,6 +450,7 @@ class TaskScheduler:
                 task = self._tasks[task_id]
                 if task.status == TaskStatus.PENDING:
                     task.status = TaskStatus.CANCELLED
+                    self._recurring.pop(task_id, None)
                     return True
             return False
 
@@ -464,8 +468,9 @@ class TaskScheduler:
         self._pool.shutdown(wait=wait)
 
     def get_task_status(self, task_id: str) -> TaskStatus | None:
-        task = self._tasks.get(task_id)
-        return task.status if task else None
+        with self._lock:
+            task = self._tasks.get(task_id)
+            return task.status if task else None
 
     def get_dlq(self) -> list[Task]:
         return self._dlq.get_all()
@@ -505,23 +510,25 @@ class TaskScheduler:
     def _execute_task(self, task: Task) -> None:
         """Execute a task and handle recurring rescheduling."""
         result_task = self._runner.run(task)
+        if result_task.status != TaskStatus.COMPLETED:
+            return
 
-        # Reschedule recurring tasks
-        if result_task.task_id in self._recurring and result_task.status == TaskStatus.COMPLETED:
-            cron = self._recurring[result_task.task_id]
-            cron.mark_executed()
-
-            new_task = Task(
-                name=result_task.name,
-                func=result_task.func,
-                priority=result_task.priority,
-                retry_policy=result_task.retry_policy,
-                scheduled_at=cron.next_run_time(),
-                task_id=result_task.task_id + "-next",
-            )
-            self._recurring[new_task.task_id] = cron
-            del self._recurring[result_task.task_id]
-            self.submit(new_task)
+        # Reschedule recurring tasks atomically under lock
+        with self._lock:
+            cron = self._recurring.pop(result_task.task_id, None)
+            if cron is not None:
+                cron.mark_executed()
+                new_task = Task(
+                    name=result_task.name,
+                    func=result_task.func,
+                    priority=result_task.priority,
+                    retry_policy=result_task.retry_policy,
+                    scheduled_at=cron.next_run_time(),
+                    task_id=result_task.task_id + "-next",
+                )
+                self._recurring[new_task.task_id] = cron
+                self._tasks[new_task.task_id] = new_task
+                heapq.heappush(self._task_queue, new_task)
 ```
 
 ### Usage Demo

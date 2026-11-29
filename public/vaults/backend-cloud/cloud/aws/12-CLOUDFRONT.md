@@ -1,6 +1,6 @@
 # CloudFront (CDN)
 
-CloudFront is AWS's global Content Delivery Network with 400+ edge locations and 13 regional edge caches across 90+ cities worldwide. It caches and serves content from locations physically close to users, reducing latency and offloading origin servers. CloudFront supports static files, dynamic content, streaming media, WebSockets, and APIs. It integrates deeply with S3, ALB, API Gateway, and Lambda@Edge for edge compute. Whether you are serving a static site or a complex API, CloudFront sits in front and accelerates delivery.
+CloudFront is AWS's global Content Delivery Network with 600+ Points of Presence (PoPs) -- including edge locations and 13 regional edge caches -- across 100+ cities worldwide. It caches and serves content from locations physically close to users, reducing latency and offloading origin servers. CloudFront supports static files, dynamic content, streaming media, WebSockets, and APIs. It integrates deeply with S3, ALB, API Gateway, and Lambda@Edge for edge compute. Whether you are serving a static site or a complex API, CloudFront sits in front and accelerates delivery.
 
 ---
 
@@ -23,13 +23,14 @@ A CloudFront distribution defines the configuration for content delivery: where 
 
 ## Origin Types
 
-| Origin Type | Use Case                 | Notes                         |
-| ----------- | ------------------------ | ----------------------------- |
-| S3 bucket   | Static assets, websites  | Use OAC for private buckets   |
-| ALB / ELB   | Dynamic web applications | Must be publicly accessible   |
-| Custom HTTP | Any HTTP server          | EC2, on-premises, third-party |
-| MediaStore  | Video streaming          | Optimized for media delivery  |
-| API Gateway | REST/HTTP APIs           | Regional or edge-optimized    |
+| Origin Type       | Use Case                         | Notes                                                                                  |
+| ----------------- | -------------------------------- | -------------------------------------------------------------------------------------- |
+| S3 bucket         | Static assets, websites          | Use OAC for private buckets                                                            |
+| ALB / NLB         | Dynamic web applications         | Public or private via **CloudFront VPC Origins** (no public subnet/IGW exposure needed) |
+| VPC Origin (EC2)  | Private HTTP services in a VPC   | Routes directly from CloudFront into private subnets via AWS-managed ENIs              |
+| Custom HTTP       | Any HTTP server                  | Public EC2, on-premises, third-party                                                   |
+| MediaPackage / S3 | Live & on-demand video streaming | Replaces discontinued AWS Elemental MediaStore for HLS/DASH origin packaging           |
+| API Gateway       | REST/HTTP APIs                   | Regional or edge-optimized                                                             |
 
 ### Origin Failover (Origin Groups)
 

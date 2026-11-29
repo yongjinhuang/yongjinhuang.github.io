@@ -342,6 +342,488 @@ def find_median_sorted_arrays(
 than or equal to all elements on the right side. The partition in one array determines the
 partition in the other.
 
+```html preview title="Binary Search Partition Cut (Median of Two Sorted Arrays) & Rotated Half Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Binary Search Partition Cut and Rotated Half Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px; max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .tabs { display: inline-flex; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .tabs button { border: none; background: transparent; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .tabs button.active { background: var(--accent); color: #ffffff; }
+  select, .btn {
+    background: var(--panel-alt); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  select:hover, .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .scrubber { display: flex; align-items: center; gap: 6px; flex: 1 1 150px; min-width: 140px; margin-left: auto; }
+  input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; min-width: 78px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stage { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 12px; font-variant-numeric: tabular-nums; }
+  .mk { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+  .mv { font-size: 13.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .th { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .tb { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--ink); }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+  .acc { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="tabs" id="modeTabs">
+      <button type="button" data-mode="part" class="active">Partition Cut (LC #4)</button>
+      <button type="button" data-mode="rot">Rotated Half Finder (LC #33)</button>
+    </div>
+    <select id="presetSel" aria-label="Preset"></select>
+    <button type="button" class="btn" id="prevBtn">&lt;</button>
+    <button type="button" class="btn" id="nextBtn">&gt;</button>
+    <button type="button" class="btn primary" id="autoBtn">BS Step</button>
+    <div class="scrubber">
+      <input type="range" id="slider" min="0" max="5" value="2" aria-label="Cut or step scrubber" />
+      <span class="tag" id="sliderTag">i=2, j=4</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="viz" viewBox="0 0 880 264" width="100%" height="auto" role="img" aria-label="Binary search partition cross-inequality and rotated sorted half diagram"></svg>
+  </div>
+
+  <div class="bottom">
+    <div class="card"><div class="metrics" id="metrics"></div></div>
+    <div class="card">
+      <div class="th" id="traceHead">Cross-Inequality Verdict</div>
+      <div class="tb" id="traceBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var partPresets = [
+    { label: "Odd (11): A=[1,3,8,9,15], B=[7,11,18,19,21,25]", a: [1, 3, 8, 9, 15], b: [7, 11, 18, 19, 21, 25], initI: 2 },
+    { label: "Even (10): A=[1,2,6,10], B=[3,4,7,8,12,14]", a: [1, 2, 6, 10], b: [3, 4, 7, 8, 12, 14], initI: 2 },
+    { label: "Boundary i=m: A=[2,3], B=[1,4,5,6,7,8]", a: [2, 3], b: [1, 4, 5, 6, 7, 8], initI: 1 },
+    { label: "Boundary i=0: A=[12,16], B=[1,3,5,7,9]", a: [12, 16], b: [1, 3, 5, 7, 9], initI: 1 }
+  ];
+
+  var rotPresets = [
+    { label: "[11,13,15,17,2,5,7,9], target=5", nums: [11, 13, 15, 17, 2, 5, 7, 9], target: 5 },
+    { label: "[4,5,6,7,0,1,2], target=0", nums: [4, 5, 6, 7, 0, 1, 2], target: 0 },
+    { label: "[6,7,8,1,2,3,4,5], target=8", nums: [6, 7, 8, 1, 2, 3, 4, 5], target: 8 },
+    { label: "[4,5,6,7,0,1,2], target=3 (miss)", nums: [4, 5, 6, 7, 0, 1, 2], target: 3 }
+  ];
+
+  var mode = "part";
+  var pIdx = 0;
+  var cutI = 2;
+  var bsLo = 0, bsHi = 5;
+  var rotSteps = [];
+  var rotCur = 0;
+
+  function fmtVal(v) {
+    if (v === -Infinity) return "-inf";
+    if (v === Infinity) return "+inf";
+    return String(v);
+  }
+
+  function buildRotSteps(nums, target) {
+    var list = [];
+    var l = 0, r = nums.length - 1;
+    while (l <= r) {
+      var mid = l + Math.floor((r - l) / 2);
+      var leftSorted = nums[l] <= nums[mid];
+      var found = nums[mid] === target;
+      var goLeft = false;
+      var reason = "";
+      if (found) {
+        reason = "nums[mid=" + mid + "] == " + target + " => FOUND at index " + mid + "!";
+      } else if (leftSorted) {
+        if (nums[l] <= target && target < nums[mid]) {
+          goLeft = true;
+          reason = "Left [" + l + ".." + mid + "] sorted (" + nums[l] + " <= " + nums[mid] + ") & target " + target + " in [" + nums[l] + ", " + nums[mid] + ") => right = mid - 1";
+        } else {
+          goLeft = false;
+          reason = "Left [" + l + ".." + mid + "] sorted (" + nums[l] + ".." + nums[mid] + "), target " + target + " outside => left = mid + 1";
+        }
+      } else {
+        if (nums[mid] < target && target <= nums[r]) {
+          goLeft = false;
+          reason = "Right [" + mid + ".." + r + "] sorted (" + nums[mid] + ".." + nums[r] + ") & target " + target + " in (" + nums[mid] + ", " + nums[r] + "] => left = mid + 1";
+        } else {
+          goLeft = true;
+          reason = "Right [" + mid + ".." + r + "] sorted (" + nums[mid] + ".." + nums[r] + "), target " + target + " outside => right = mid - 1";
+        }
+      }
+      list.push({ l: l, r: r, mid: mid, leftSorted: leftSorted, found: found, goLeft: goLeft, reason: reason });
+      if (found) break;
+      if (goLeft) r = mid - 1;
+      else l = mid + 1;
+    }
+    if (!list.length || (!list[list.length - 1].found)) {
+      var last = list[list.length - 1];
+      list.push({
+        l: l, r: r, mid: -1, leftSorted: true, found: false, goLeft: false, miss: true,
+        reason: "Search window exhausted (left=" + l + " > right=" + r + ") => return -1 (target " + target + " not in array)."
+      });
+    }
+    return list;
+  }
+
+  function renderPartition() {
+    var d = partPresets[pIdx];
+    var a = d.a, b = d.b;
+    var m = a.length, n = b.length;
+    var half = Math.floor((m + n + 1) / 2);
+    var i = cutI;
+    var j = half - i;
+
+    var L1 = i > 0 ? a[i - 1] : -Infinity;
+    var R1 = i < m ? a[i] : Infinity;
+    var L2 = j > 0 ? b[j - 1] : -Infinity;
+    var R2 = j < n ? b[j] : Infinity;
+
+    var ok1 = L1 <= R2;
+    var ok2 = L2 <= R1;
+    var valid = ok1 && ok2;
+
+    var svg = document.getElementById("viz");
+    var out = [];
+    out.push('<defs>');
+    out.push('<marker id="mk-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1 L9,5 L1,9 z" fill="var(--good)"/></marker>');
+    out.push('<marker id="mk-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1 L9,5 L1,9 z" fill="var(--bad)"/></marker>');
+    out.push('</defs>');
+
+    var cellW = 54, cellGap = 5;
+    var startX = 24;
+
+    function drawRow(arr, cut, yTop, name, lTag, rTag) {
+      var totalCells = arr.length + 2; // [-inf, ...arr, +inf]
+      var rowCoords = {};
+      out.push('<text x="' + startX + '" y="' + (yTop - 8) + '" font-size="11" font-weight="800" fill="var(--ink)">' + name + ' (len=' + arr.length + ', left take=' + cut + ')</text>');
+      for (var c = 0; c < totalCells; c++) {
+        var idx = c - 1; // -1 .. arr.length
+        var cx = startX + c * (cellW + cellGap) + (c > cut ? 14 : 0);
+        var isLeft = c <= cut;
+        var isSent = idx === -1 || idx === arr.length;
+        var valStr = idx === -1 ? "-inf" : (idx === arr.length ? "+inf" : String(arr[idx]));
+        var isBoundaryL = idx === cut - 1;
+        var isBoundaryR = idx === cut;
+
+        var fillC = isLeft ? "var(--accent)" : "var(--panel)";
+        var fillOp = isLeft ? (isSent ? "0.08" : "0.18") : "1";
+        var stC = isBoundaryL || isBoundaryR ? (valid ? "var(--good)" : "var(--accent)") : "var(--border)";
+        var stW = isBoundaryL || isBoundaryR ? "2" : "1";
+        var dash = isSent ? ' stroke-dasharray="3 2"' : "";
+
+        out.push('<rect x="' + cx + '" y="' + yTop + '" width="' + cellW + '" height="48" rx="6" fill="' + fillC + '" fill-opacity="' + fillOp + '" stroke="' + stC + '" stroke-width="' + stW + '"' + dash + '/>');
+        out.push('<text x="' + (cx + cellW / 2) + '" y="' + (yTop + 29) + '" text-anchor="middle" font-size="13" font-weight="800" font-family="monospace" fill="' + (isSent ? "var(--muted)" : "var(--ink)") + '">' + valStr + '</text>');
+
+        if (isBoundaryL) {
+          rowCoords.L = { x: cx + cellW / 2, yBottom: yTop + 48, yTop: yTop };
+          out.push('<text x="' + (cx + cellW / 2) + '" y="' + (yTop + 43) + '" text-anchor="middle" font-size="9.5" font-weight="800" font-family="monospace" fill="var(--accent)">' + lTag + '</text>');
+        }
+        if (isBoundaryR) {
+          rowCoords.R = { x: cx + cellW / 2, yBottom: yTop + 48, yTop: yTop };
+          out.push('<text x="' + (cx + cellW / 2) + '" y="' + (yTop + 43) + '" text-anchor="middle" font-size="9.5" font-weight="800" font-family="monospace" fill="var(--warn)">' + rTag + '</text>');
+        }
+      }
+      // Cut line right after c == cut
+      var cutX = startX + (cut + 1) * (cellW + cellGap) + 4.5;
+      out.push('<line x1="' + cutX + '" y1="' + (yTop - 6) + '" x2="' + cutX + '" y2="' + (yTop + 55) + '" stroke="' + (valid ? "var(--good)" : "var(--accent)") + '" stroke-width="2.5" stroke-dasharray="4 2"/>');
+      return rowCoords;
+    }
+
+    var rowA = drawRow(a, i, 28, "Array A (binary search i in [" + bsLo + ".." + bsHi + "])", "L1", "R1");
+    var rowB = drawRow(b, j, 192, "Array B (coupled j = half(" + half + ") - i = " + j + ")", "L2", "R2");
+
+    // Cross-inequality diagonal connectors
+    if (rowA.L && rowB.R) {
+      var c1 = ok1 ? "var(--good)" : "var(--bad)";
+      var m1 = ok1 ? "url(#mk-good)" : "url(#mk-bad)";
+      out.push('<line x1="' + rowA.L.x + '" y1="' + (rowA.L.yBottom + 3) + '" x2="' + rowB.R.x + '" y2="' + (rowB.R.yTop - 4) + '" stroke="' + c1 + '" stroke-width="2.2" marker-end="' + m1 + '"/>');
+      var mx1 = (rowA.L.x + rowB.R.x) / 2 - 44;
+      out.push('<rect x="' + (mx1 - 54) + '" y="110" width="108" height="20" rx="4" fill="var(--panel)" stroke="' + c1 + '"/>');
+      out.push('<text x="' + mx1 + '" y="124" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="' + c1 + '">L1(' + fmtVal(L1) + ')' + (ok1 ? "<=" : ">") + 'R2(' + fmtVal(R2) + ')</text>');
+    }
+    if (rowB.L && rowA.R) {
+      var c2 = ok2 ? "var(--good)" : "var(--bad)";
+      var m2 = ok2 ? "url(#mk-good)" : "url(#mk-bad)";
+      out.push('<line x1="' + rowB.L.x + '" y1="' + (rowB.L.yTop - 3) + '" x2="' + rowA.R.x + '" y2="' + (rowA.R.yBottom + 4) + '" stroke="' + c2 + '" stroke-width="2.2" marker-end="' + m2 + '"/>');
+      var mx2 = (rowB.L.x + rowA.R.x) / 2 + 44;
+      out.push('<rect x="' + (mx2 - 54) + '" y="138" width="108" height="20" rx="4" fill="var(--panel)" stroke="' + c2 + '"/>');
+      out.push('<text x="' + mx2 + '" y="152" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="' + c2 + '">L2(' + fmtVal(L2) + ')' + (ok2 ? "<=" : ">") + 'R1(' + fmtVal(R1) + ')</text>');
+    }
+
+    // Right Verdict Panel inside SVG
+    var vx = 584, vy = 20, vw = 282, vh = 224;
+    out.push('<rect x="' + vx + '" y="' + vy + '" width="' + vw + '" height="' + vh + '" rx="8" fill="var(--panel-alt)" stroke="' + (valid ? "var(--good)" : "var(--border)") + '" stroke-width="' + (valid ? 2 : 1) + '"/>');
+    out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 22) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">PARTITION INVARIANT CHECK</text>');
+    out.push('<text x="' + (vx + 16) + '" y="' + (vy + 46) + '" font-size="11" font-family="monospace" fill="var(--muted)">Left size: i(' + i + ') + j(' + j + ') = ' + half + ' / ' + (m + n) + '</text>');
+    out.push('<text x="' + (vx + 16) + '" y="' + (vy + 70) + '" font-size="11.5" font-weight="700" font-family="monospace" fill="' + (ok1 ? "var(--good)" : "var(--bad)") + '">1) L1 <= R2 : ' + fmtVal(L1) + ' <= ' + fmtVal(R2) + ' [' + (ok1 ? "PASS" : "FAIL") + ']</text>');
+    out.push('<text x="' + (vx + 16) + '" y="' + (vy + 92) + '" font-size="11.5" font-weight="700" font-family="monospace" fill="' + (ok2 ? "var(--good)" : "var(--bad)") + '">2) L2 <= R1 : ' + fmtVal(L2) + ' <= ' + fmtVal(R1) + ' [' + (ok2 ? "PASS" : "FAIL") + ']</text>');
+
+    out.push('<line x1="' + (vx + 14) + '" y1="' + (vy + 108) + '" x2="' + (vx + vw - 14) + '" y2="' + (vy + 108) + '" stroke="var(--border)"/>');
+    if (valid) {
+      var maxL = Math.max(L1, L2);
+      var minR = Math.min(R1, R2);
+      var isOdd = (m + n) % 2 === 1;
+      var med = isOdd ? maxL : (maxL + minR) / 2;
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 132) + '" text-anchor="middle" font-size="12" font-weight="800" fill="var(--good)">VALID MEDIAN PARTITION</text>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 156) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ink)">max(L1, L2) = ' + maxL + (isOdd ? "" : ", min(R1, R2) = " + minR) + '</text>');
+      out.push('<rect x="' + (vx + 46) + '" y="' + (vy + 170) + '" width="' + (vw - 92) + '" height="36" rx="6" fill="var(--good)"/>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 193) + '" text-anchor="middle" font-size="14" font-weight="800" font-family="monospace" fill="#ffffff">Median = ' + med + '</text>');
+    } else if (!ok1) {
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 140) + '" text-anchor="middle" font-size="12" font-weight="800" fill="var(--bad)">TOO MANY FROM A (L1 &gt; R2)</text>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 165) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ink)">Shift cut i LEFT: right = i - 1 = ' + (i - 1) + '</text>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 188) + '" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--muted)">(automatically shifts j RIGHT to ' + (j + 1) + ')</text>');
+    } else {
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 140) + '" text-anchor="middle" font-size="12" font-weight="800" fill="var(--bad)">TOO FEW FROM A (L2 &gt; R1)</text>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 165) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ink)">Shift cut i RIGHT: left = i + 1 = ' + (i + 1) + '</text>');
+      out.push('<text x="' + (vx + vw / 2) + '" y="' + (vy + 188) + '" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--muted)">(automatically shifts j LEFT to ' + (j - 1) + ')</text>');
+    }
+
+    svg.innerHTML = out.join("");
+
+    document.getElementById("slider").max = String(m);
+    document.getElementById("slider").value = String(i);
+    document.getElementById("sliderTag").textContent = "i=" + i + ", j=" + j;
+
+    document.getElementById("metrics").innerHTML =
+      '<div><span class="mk">Cut (i, j)</span><span class="mv acc">(' + i + ', ' + j + ')</span></div>' +
+      '<div><span class="mk">L1 / R1</span><span class="mv">' + fmtVal(L1) + ' / ' + fmtVal(R1) + '</span></div>' +
+      '<div><span class="mk">L2 / R2</span><span class="mv">' + fmtVal(L2) + ' / ' + fmtVal(R2) + '</span></div>' +
+      '<div><span class="mk">BS Window</span><span class="mv">[' + bsLo + '..' + bsHi + ']</span></div>' +
+      '<div><span class="mk">Complexity</span><span class="mv">O(log(min(m,n)))</span></div>';
+
+    document.getElementById("traceHead").textContent = "Cross-Inequality Verdict";
+    document.getElementById("traceBody").textContent = valid
+      ? "Both L1 <= R2 and L2 <= R1 hold: every element in Left_A U Left_B is <= every element in Right_A U Right_B."
+      : (!ok1 ? "L1 (" + fmtVal(L1) + ") > R2 (" + fmtVal(R2) + "): decrease i (hi = " + (i - 1) + ") to move large A elements right."
+              : "L2 (" + fmtVal(L2) + ") > R1 (" + fmtVal(R1) + "): increase i (lo = " + (i + 1) + ") to pull larger A elements left.");
+  }
+
+  function renderRotated() {
+    var d = rotPresets[pIdx];
+    var nums = d.nums, target = d.target;
+    var s = rotSteps[rotCur];
+    var n = nums.length;
+    var maxV = Math.max.apply(null, nums.concat([target]));
+    var minV = Math.min(0, Math.min.apply(null, nums.concat([target])));
+
+    var svg = document.getElementById("viz");
+    var plotL = 56, plotR = 844, plotT = 42, plotB = 206;
+    var stepX = (plotR - plotL) / n;
+    function yVal(v) { return plotB - ((v - minV) / Math.max(1, maxV - minV + 2)) * (plotB - plotT); }
+
+    var out = [];
+
+    // Highlight sorted half vs pivot half when active
+    if (!s.miss && s.l <= s.r) {
+      var lx1 = plotL + s.l * stepX + 4;
+      var mx = plotL + s.mid * stepX + stepX / 2;
+      var rx2 = plotL + (s.r + 1) * stepX - 4;
+      var leftCol = s.leftSorted ? "var(--good)" : "var(--warn)";
+      var rightCol = s.leftSorted ? "var(--warn)" : "var(--good)";
+      out.push('<rect x="' + lx1 + '" y="' + plotT + '" width="' + (mx - lx1) + '" height="' + (plotB - plotT) + '" rx="6" fill="' + leftCol + '" fill-opacity="0.10" stroke="' + leftCol + '" stroke-dasharray="' + (s.leftSorted ? "" : "4 3") + '"/>');
+      out.push('<rect x="' + mx + '" y="' + plotT + '" width="' + (rx2 - mx) + '" height="' + (plotB - plotT) + '" rx="6" fill="' + rightCol + '" fill-opacity="0.10" stroke="' + rightCol + '" stroke-dasharray="' + (!s.leftSorted ? "" : "4 3") + '"/>');
+      out.push('<text x="' + ((lx1 + mx) / 2) + '" y="26" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="' + leftCol + '">' + (s.leftSorted ? "SORTED HALF [" + nums[s.l] + ".." + nums[s.mid] + "]" : "CONTAINS PIVOT") + '</text>');
+      out.push('<text x="' + ((mx + rx2) / 2) + '" y="26" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="' + rightCol + '">' + (!s.leftSorted ? "SORTED HALF [" + nums[s.mid] + ".." + nums[s.r] + "]" : "CONTAINS PIVOT") + '</text>');
+    }
+
+    // Target horizontal reference line
+    var ty = yVal(target);
+    out.push('<line x1="' + plotL + '" y1="' + ty + '" x2="' + plotR + '" y2="' + ty + '" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="6 3"/>');
+    out.push('<text x="' + (plotL - 6) + '" y="' + (ty + 4) + '" text-anchor="end" font-size="10.5" font-weight="800" font-family="monospace" fill="var(--accent)">T=' + target + '</text>');
+
+    // Baseline
+    out.push('<line x1="' + plotL + '" y1="' + plotB + '" x2="' + plotR + '" y2="' + plotB + '" stroke="var(--border)" stroke-width="1.4"/>');
+
+    // Connect ascending runs and draw posts
+    for (var k = 0; k < n; k++) {
+      var cx = plotL + k * stepX + stepX / 2;
+      var cy = yVal(nums[k]);
+      var active = !s.miss && k >= s.l && k <= s.r;
+      var isMid = k === s.mid;
+      if (k + 1 < n && nums[k] <= nums[k + 1]) {
+        var nx = plotL + (k + 1) * stepX + stepX / 2;
+        var ny = yVal(nums[k + 1]);
+        out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + nx + '" y2="' + ny + '" stroke="var(--muted)" stroke-width="1.6" opacity="' + (active ? "0.7" : "0.22") + '"/>');
+      }
+      var col = isMid ? (s.found ? "var(--good)" : "var(--accent)") : (active ? "var(--ink)" : "var(--muted)");
+      var op = active ? "1" : "0.28";
+      out.push('<g opacity="' + op + '">');
+      out.push('<line x1="' + cx + '" y1="' + plotB + '" x2="' + cx + '" y2="' + cy + '" stroke="' + col + '" stroke-width="' + (isMid ? 3.5 : 2) + '"/>');
+      out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (isMid ? 7 : 5) + '" fill="' + (isMid ? col : "var(--panel)") + '" stroke="' + col + '" stroke-width="2.2"/>');
+      out.push('<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="11.5" font-weight="800" font-family="monospace" fill="var(--ink)">' + nums[k] + '</text>');
+      out.push('<text x="' + cx + '" y="' + (plotB + 16) + '" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--muted)">[' + k + ']</text>');
+      out.push('</g>');
+    }
+
+    // L, M, R badges
+    if (!s.miss) {
+      var badges = [["L", s.l, "var(--good)"], ["M", s.mid, "var(--accent)"], ["R", s.r, "var(--warn)"]];
+      for (var b = 0; b < badges.length; b++) {
+        var bx = plotL + badges[b][1] * stepX + stepX / 2 + (b - 1) * 14;
+        out.push('<rect x="' + (bx - 13) + '" y="230" width="26" height="18" rx="4" fill="' + badges[b][2] + '"/>');
+        out.push('<text x="' + bx + '" y="243" text-anchor="middle" font-size="10" font-weight="800" font-family="monospace" fill="#ffffff">' + badges[b][0] + '</text>');
+      }
+    }
+
+    svg.innerHTML = out.join("");
+
+    document.getElementById("slider").max = String(rotSteps.length - 1);
+    document.getElementById("slider").value = String(rotCur);
+    document.getElementById("sliderTag").textContent = "Step " + rotCur + "/" + (rotSteps.length - 1);
+
+    document.getElementById("metrics").innerHTML =
+      '<div><span class="mk">Window [L..R]</span><span class="mv">[' + s.l + '..' + s.r + ']</span></div>' +
+      '<div><span class="mk">Mid</span><span class="mv acc">' + (s.mid >= 0 ? s.mid + ' (val=' + nums[s.mid] + ')' : '--') + '</span></div>' +
+      '<div><span class="mk">Sorted Half</span><span class="mv good">' + (s.miss ? 'Done' : (s.leftSorted ? 'Left [L..M]' : 'Right [M..R]')) + '</span></div>' +
+      '<div><span class="mk">Target</span><span class="mv">' + target + '</span></div>' +
+      '<div><span class="mk">Time</span><span class="mv">O(log n)</span></div>';
+
+    document.getElementById("traceHead").textContent = "Rotated Sorted-Half Invariant";
+    document.getElementById("traceBody").textContent = s.reason;
+  }
+
+  function syncUI() {
+    var sel = document.getElementById("presetSel");
+    var list = mode === "part" ? partPresets : rotPresets;
+    sel.innerHTML = list.map(function(p, idx) {
+      return '<option value="' + idx + '">' + p.label + '</option>';
+    }).join("");
+    pIdx = 0;
+    document.getElementById("autoBtn").style.display = mode === "part" ? "" : "none";
+    loadPreset();
+  }
+
+  function loadPreset() {
+    if (mode === "part") {
+      var d = partPresets[pIdx];
+      bsLo = 0;
+      bsHi = d.a.length;
+      cutI = Math.floor((bsLo + bsHi) / 2);
+      renderPartition();
+    } else {
+      var r = rotPresets[pIdx];
+      rotSteps = buildRotSteps(r.nums, r.target);
+      rotCur = 0;
+      renderRotated();
+    }
+  }
+
+  document.getElementById("modeTabs").addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    mode = btn.getAttribute("data-mode");
+    var btns = this.querySelectorAll("button[data-mode]");
+    for (var k = 0; k < btns.length; k++) btns[k].classList.remove("active");
+    btn.classList.add("active");
+    syncUI();
+  });
+
+  document.getElementById("presetSel").addEventListener("change", function() {
+    pIdx = Number(this.value);
+    loadPreset();
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", function() {
+    if (mode === "part") {
+      if (cutI > 0) { cutI--; renderPartition(); }
+    } else if (rotCur > 0) {
+      rotCur--; renderRotated();
+    }
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", function() {
+    if (mode === "part") {
+      if (cutI < partPresets[pIdx].a.length) { cutI++; renderPartition(); }
+    } else if (rotCur < rotSteps.length - 1) {
+      rotCur++; renderRotated();
+    }
+  });
+
+  document.getElementById("autoBtn").addEventListener("click", function() {
+    var d = partPresets[pIdx];
+    var a = d.a, b = d.b;
+    var m = a.length, n = b.length;
+    var half = Math.floor((m + n + 1) / 2);
+    var j = half - cutI;
+    var L1 = cutI > 0 ? a[cutI - 1] : -Infinity;
+    var R1 = cutI < m ? a[cutI] : Infinity;
+    var L2 = j > 0 ? b[j - 1] : -Infinity;
+    var R2 = j < n ? b[j] : Infinity;
+    if (L1 <= R2 && L2 <= R1) {
+      bsLo = 0; bsHi = m;
+      cutI = 0;
+    } else if (L1 > R2) {
+      bsHi = Math.max(0, cutI - 1);
+      cutI = Math.floor((bsLo + bsHi) / 2);
+    } else {
+      bsLo = Math.min(m, cutI + 1);
+      cutI = Math.floor((bsLo + bsHi) / 2);
+    }
+    renderPartition();
+  });
+
+  document.getElementById("slider").addEventListener("input", function() {
+    if (mode === "part") {
+      cutI = Number(this.value);
+      renderPartition();
+    } else {
+      rotCur = Number(this.value);
+      renderRotated();
+    }
+  });
+
+  syncUI();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 3. Additional Important Problems

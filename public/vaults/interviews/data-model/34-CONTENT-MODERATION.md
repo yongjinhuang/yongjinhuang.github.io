@@ -21,8 +21,8 @@ graph TD
 
     subgraph Data Stores
         PG[(PostgreSQL)]
-        HashDB[(Hash Database\ncontent_hashes)]
-        ObjStore[Object Storage\nS3 / CDN]
+        HashDB[(Hash Database<br/>content_hashes)]
+        ObjStore[Object Storage<br/>S3 / CDN]
     end
 
     subgraph Policy Engine
@@ -174,7 +174,7 @@ erDiagram
 
     content {
         UUID content_id PK
-        USERS author_id FK
+        UUID author_id FK
         ENUM content_type
         TEXT body_text
         VARCHAR media_url
@@ -185,21 +185,21 @@ erDiagram
     }
     moderation_jobs {
         UUID job_id PK
-        CONTENT content_id FK
+        UUID content_id FK
         INT priority
         ENUM decision
         FLOAT confidence_score
         VARCHAR model_version
         INT processing_time_ms
-        AGENTS reviewer_id FK
+        UUID reviewer_id FK
         TIMESTAMP reviewed_at
     }
     review_queue {
         UUID queue_id PK
-        CONTENT content_id FK
-        MODERATION_JOBS job_id FK
+        UUID content_id FK
+        UUID job_id FK
         FLOAT priority_score
-        AGENTS assigned_reviewer_id FK
+        UUID assigned_reviewer_id FK
         TIMESTAMP sla_deadline
         VARCHAR language
         VARCHAR region
@@ -215,8 +215,8 @@ erDiagram
     }
     reports {
         UUID report_id PK
-        CONTENT content_id FK
-        USERS reporter_id FK
+        UUID content_id FK
+        UUID reporter_id FK
         VARCHAR reason
         TEXT evidence_text
         FLOAT quality_score
@@ -224,13 +224,13 @@ erDiagram
     }
     appeals {
         UUID appeal_id PK
-        CONTENT content_id FK
-        USERS appellant_id FK
+        UUID content_id FK
+        UUID appellant_id FK
         ENUM tier
         ENUM status
         VARCHAR original_decision
         VARCHAR appeal_decision
-        AGENTS reviewer_id FK
+        UUID reviewer_id FK
         TIMESTAMP resolved_at
     }
     policies {
@@ -271,20 +271,20 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    A[User submits content] --> B[Insert into content table\nstatus=pending]
+    A[User submits content] --> B[Insert into content table<br/>status=pending]
     B --> C[Compute perceptual hashes]
-    C --> D{Match in\ncontent_hashes?}
-    D -- Yes: CSAM/terrorism --> E[Immediately remove\nReport to authorities]
+    C --> D{Match in<br/>content_hashes?}
+    D -- Yes: CSAM/terrorism --> E[Immediately remove<br/>Report to authorities]
     D -- No --> F[ML Classification]
-    F --> G[Create moderation_job\nwith confidence_score]
+    F --> G[Create moderation_job<br/>with confidence_score]
     G --> H{Confidence level?}
-    H -- ">0.95 approve" --> I[Auto-approve\nstatus=published]
-    H -- ">0.99 remove" --> J[Auto-remove\nstatus=removed]
+    H -- ">0.95 approve" --> I[Auto-approve<br/>status=published]
+    H -- ">0.99 remove" --> J[Auto-remove<br/>status=removed]
     H -- Gray zone --> K[decision=escalate]
-    K --> L[Create review_queue entry\nwith priority_score]
-    L --> M[Assign to human reviewer\nby language + region]
+    K --> L[Create review_queue entry<br/>with priority_score]
+    L --> M[Assign to human reviewer<br/>by language + region]
     M --> N[Reviewer makes decision]
-    N --> O[Update moderation_job\n+ content status]
+    N --> O[Update moderation_job<br/>+ content status]
 ```
 
 ### Appeals Flow
@@ -293,19 +293,19 @@ flowchart TD
 flowchart TD
     A[Content removed] --> B[Author files appeal]
     B --> C[Create appeal: tier=1]
-    C --> D[Different reviewer\nassigned]
+    C --> D[Different reviewer<br/>assigned]
     D --> E{Tier 1 decision}
-    E -- Overturned --> F[Restore content\nstatus=published]
+    E -- Overturned --> F[Restore content<br/>status=published]
     E -- Upheld --> G{Author accepts?}
-    G -- No --> H[Escalate to tier=2\nSenior reviewer]
+    G -- No --> H[Escalate to tier=2<br/>Senior reviewer]
     H --> I{Tier 2 decision}
     I -- Overturned --> F
     I -- Upheld --> J{Author accepts?}
-    J -- No --> K[Escalate to tier=3\nPolicy specialist]
+    J -- No --> K[Escalate to tier=3<br/>Policy specialist]
     K --> L{Tier 3 decision}
     L -- Overturned --> F
     L -- Upheld --> M{Novel edge case?}
-    M -- Yes --> N[Policy committee\npanel review]
+    M -- Yes --> N[Policy committee<br/>panel review]
     M -- No --> O[Final: removal stands]
     N --> P[Decision sets precedent]
     G -- Yes --> O

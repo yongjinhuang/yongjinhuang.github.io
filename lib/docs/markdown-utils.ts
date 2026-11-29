@@ -4,7 +4,28 @@ import type { SearchHeadingItem } from '@/types';
 export const ESCAPED_DOLLAR_TOKEN = 'KATEXESCAPEDDOLLAR';
 
 const CODE_OR_MATH_RE =
-  /(```[\s\S]*?```|`[^`\n]+`)|(\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+?(?<![\s(\[{])(?<!\\)\$(?![\d\\]))/g;
+  /((`{3,})[\s\S]*?\2|`[^`\n]+`)|(\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+?(?<![\s(\[{])(?<!\\)\$(?![\d\\]))/g;
+
+const LIVE_HTML_FENCE_RE =
+  /(`{3,})(?:html-preview|html-live|html[ \t]+(?:preview|live)[^\n]*)\n([\s\S]*?)\1/gi;
+
+export function nextCodeFenceState(
+  openFence: string | null,
+  line: string
+): string | null {
+  const match = /^(`{3,}|~{3,})(.*)$/.exec(line.trimStart());
+  if (!match) return openFence;
+  const [, ticks, rest] = match;
+  if (!openFence) return ticks;
+  if (
+    ticks[0] === openFence[0] &&
+    ticks.length >= openFence.length &&
+    rest.trim() === ''
+  ) {
+    return null;
+  }
+  return openFence;
+}
 
 /**
  * Escapes standalone currency `$` signs outside code and valid `$...$` / `$$...$$`
@@ -16,7 +37,12 @@ export function normalizeMarkdownMath(markdown: string): string {
   const placeholders: string[] = [];
   const masked = markdown.replace(
     CODE_OR_MATH_RE,
-    (match, _code: string | undefined, math: string | undefined) => {
+    (
+      match,
+      _code: string | undefined,
+      _fence: string | undefined,
+      math: string | undefined
+    ) => {
       const idx = placeholders.length;
       if (math) {
         const repaired = math
@@ -72,15 +98,15 @@ export function buildHeadingIdMap(
   const lines = markdown.split('\n');
   const counts = new Map<string, number>();
   const lineToId = new Map<number, string>();
-  let inCodeBlock = false;
+  let openFence: string | null = null;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (line.trimStart().startsWith('```')) {
-      inCodeBlock = !inCodeBlock;
+    const nextFence = nextCodeFenceState(openFence, line);
+    if (nextFence !== openFence || openFence !== null) {
+      openFence = nextFence;
       continue;
     }
-    if (inCodeBlock) continue;
 
     const match = /^(#{1,6})\s+(.+)$/.exec(line);
     if (match) {
@@ -123,13 +149,16 @@ export function computeReadingStats(markdown: string): {
   readonly wordCount: number;
   readonly readingMinutes: number;
 } {
-  const withoutMermaid = markdown.replace(
-    /```(?:mermaid|sequence|flowchart|graph)[\s\S]*?```/g,
-    ' '
-  );
-  const cjkMatches = withoutMermaid.match(/[一-鿿㐀-䶿]/g);
+  const withoutDiagrams = markdown
+    .replace(
+      LIVE_HTML_FENCE_RE,
+      (_, _ticks: string, htmlBody: string) =>
+        ` ${extractHtmlPlainText(htmlBody)} `
+    )
+    .replace(/(`{3,})(?:mermaid|sequence|flowchart|graph)[\s\S]*?\1/g, ' ');
+  const cjkMatches = withoutDiagrams.match(/[一-鿿㐀-䶿]/g);
   const cjkCount = cjkMatches ? cjkMatches.length : 0;
-  const nonCjk = withoutMermaid.replace(/[一-鿿㐀-䶿]/g, ' ');
+  const nonCjk = withoutDiagrams.replace(/[一-鿿㐀-䶿]/g, ' ');
   const latinMatches = nonCjk.match(/[A-Za-z0-9_]+/g);
   const latinCount = latinMatches ? latinMatches.length : 0;
 
@@ -147,15 +176,15 @@ export function extractHeadings(
   const lines = markdown.split('\n');
   const headingIdMap = buildHeadingIdMap(markdown);
   const headings: SearchHeadingItem[] = [];
-  let inCodeBlock = false;
+  let openFence: string | null = null;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (line.trimStart().startsWith('```')) {
-      inCodeBlock = !inCodeBlock;
+    const nextFence = nextCodeFenceState(openFence, line);
+    if (nextFence !== openFence || openFence !== null) {
+      openFence = nextFence;
       continue;
     }
-    if (inCodeBlock) continue;
 
     const match = /^(#{1,6})\s+(.+)$/.exec(line);
     if (match) {
@@ -176,8 +205,13 @@ export function extractHeadings(
 export function extractSearchablePlainText(markdown: string): string {
   return markdown
     .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ' ')
-    .replace(/```(?:mermaid|sequence|flowchart|graph)[\s\S]*?```/g, ' ')
-    .replace(/```[\w-]*\n([\s\S]*?)```/g, ' $1 ')
+    .replace(
+      LIVE_HTML_FENCE_RE,
+      (_, _ticks: string, htmlBody: string) =>
+        ` ${extractHtmlPlainText(htmlBody)} `
+    )
+    .replace(/(`{3,})(?:mermaid|sequence|flowchart|graph)[\s\S]*?\1/g, ' ')
+    .replace(/(`{3,})[^\n]*\n([\s\S]*?)\1/g, ' $2 ')
     .replace(/^\|[\s:-]+\|$/gm, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1 ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1 ')

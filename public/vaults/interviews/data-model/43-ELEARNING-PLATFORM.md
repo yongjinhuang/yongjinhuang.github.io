@@ -247,21 +247,21 @@ erDiagram
 
     instructors {
         UUID instructor_id PK
-        USERS user_id FK
+        UUID user_id FK
         VARCHAR display_name
         TEXT bio
         ARRAY expertise
         BOOLEAN is_verified
-        PAYOUT_ACCOUNTS payout_account_id FK
+        UUID payout_account_id FK
         INT total_students
         DECIMAL avg_rating
     }
     courses {
         UUID course_id PK
-        INSTRUCTORS instructor_id FK
+        UUID instructor_id FK
         VARCHAR title
         TEXT description
-        CATEGORIES category_id FK
+        UUID category_id FK
         ENUM level
         INT price_cents
         VARCHAR currency
@@ -273,14 +273,14 @@ erDiagram
     }
     sections {
         UUID section_id PK
-        COURSES course_id FK
+        UUID course_id FK
         VARCHAR title
         INT position
         INT lesson_count
     }
     lessons {
         UUID lesson_id PK
-        SECTIONS section_id FK
+        UUID section_id FK
         VARCHAR title
         ENUM lesson_type
         INT position
@@ -289,7 +289,7 @@ erDiagram
     }
     video_assets {
         UUID video_id PK
-        LESSONS lesson_id FK
+        UUID lesson_id FK
         VARCHAR storage_key
         VARCHAR manifest_url
         JSONB renditions_json
@@ -300,18 +300,18 @@ erDiagram
     }
     enrollments {
         UUID enrollment_id PK
-        COURSES course_id FK
-        USERS user_id FK
+        UUID course_id FK
+        UUID user_id FK
         ENUM status
-        PAYMENTS payment_id FK
+        UUID payment_id FK
         DECIMAL progress_percent
         TIMESTAMP enrolled_at
         TIMESTAMP completed_at
         TIMESTAMP access_expires_at
     }
     lesson_progress {
-        COMPOSITE enrollment_id PK, FK
-        COMPOSITE lesson_id PK, FK
+        UUID enrollment_id PK, FK
+        UUID lesson_id PK, FK
         ENUM status
         INT video_position_sec
         INT time_spent_sec
@@ -320,7 +320,7 @@ erDiagram
     }
     quizzes {
         UUID quiz_id PK
-        LESSONS lesson_id FK
+        UUID lesson_id FK
         ENUM quiz_type
         INT passing_score
         INT max_attempts
@@ -328,7 +328,7 @@ erDiagram
     }
     quiz_questions {
         UUID question_id PK
-        QUIZZES quiz_id FK
+        UUID quiz_id FK
         TEXT question_text
         ENUM question_type
         JSONB options_json
@@ -339,8 +339,8 @@ erDiagram
     }
     quiz_attempts {
         UUID attempt_id PK
-        QUIZZES quiz_id FK
-        ENROLLMENTS enrollment_id FK
+        UUID quiz_id FK
+        UUID enrollment_id FK
         JSONB answers_json
         INT score
         BOOLEAN passed
@@ -349,9 +349,9 @@ erDiagram
     }
     certificates {
         UUID certificate_id PK
-        ENROLLMENTS enrollment_id FK
-        COURSES course_id FK
-        USERS user_id FK
+        UUID enrollment_id FK
+        UUID course_id FK
+        UUID user_id FK
         VARCHAR verification_code UK
         TIMESTAMP issued_at
         VARCHAR certificate_url

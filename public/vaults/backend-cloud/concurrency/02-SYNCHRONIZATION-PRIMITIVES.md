@@ -1003,6 +1003,355 @@ Solutions:
   3. Tagged pointers (use unused bits for version)
 ```
 
+```html preview title="Compare-And-Swap (CAS) & Lock-Free Treiber Stack ABA Stepper"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  button {
+    font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 6px;
+    background: var(--panel-alt); color: var(--ink); padding: 5px 9px;
+  }
+  .seg button { border: 0; border-radius: 0; }
+  .seg button.active { background: var(--accent); color: #fff; }
+  button:hover { border-color: var(--accent); }
+  .stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .step-dots { display: inline-flex; gap: 4px; }
+  .step-dots button { padding: 4px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .step-dots button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .stage {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-hd {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; font-weight: 700; font-size: 12.5px;
+  }
+  .verdict {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .verdict.ok { background: rgba(5,150,105,0.14); color: var(--good); }
+  .verdict.warn { background: rgba(217,119,6,0.15); color: var(--warn); }
+  .verdict.bad { background: rgba(220,38,38,0.16); color: var(--bad); }
+  .explain {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; padding: 7px 9px; border-radius: 6px;
+    background: var(--panel-alt); border-left: 3px solid var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  svg text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="seg">
+      <button id="mRaw" class="active">Raw 64-bit ptr CAS (ABA Vulnerable)</button>
+      <button id="mTag">Tagged (ptr, tag) CAS (CMPXCHG16B)</button>
+    </div>
+    <div class="stepper">
+      <button id="bPrev">&larr; Prev</button>
+      <div class="step-dots" id="dots"></div>
+      <button id="bNext">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-hd">
+      <span id="stepTitle">Step 1 / 6</span>
+      <span class="verdict ok" id="verdictBadge">STATE: VALID</span>
+    </div>
+    <svg id="casSvg" viewBox="0 0 740 225" width="100%" height="auto" role="img" aria-label="Lock-free Treiber stack pointer and ABA tag comparison across 6 thread-interleaving steps"></svg>
+    <div class="explain" id="stepDesc"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var tagged = false;
+  var step = 0;
+
+  var dotsEl = document.getElementById('dots');
+  for (var i = 0; i < 6; i++) {
+    (function(idx) {
+      var b = document.createElement('button');
+      b.textContent = String(idx + 1);
+      b.addEventListener('click', function() { step = idx; render(); });
+      dotsEl.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('bPrev').addEventListener('click', function() { step = (step + 5) % 6; render(); });
+  document.getElementById('bNext').addEventListener('click', function() { step = (step + 1) % 6; render(); });
+  document.getElementById('mRaw').addEventListener('click', function() {
+    tagged = false;
+    this.classList.add('active');
+    document.getElementById('mTag').classList.remove('active');
+    render();
+  });
+  document.getElementById('mTag').addEventListener('click', function() {
+    tagged = true;
+    this.classList.add('active');
+    document.getElementById('mRaw').classList.remove('active');
+    render();
+  });
+
+  function getState(s, isTagged) {
+    // Nodes: A (0x7f10), B (0x7f20), C (0x7f30)
+    if (s === 0) {
+      return {
+        title: 'Step 1/6: Thread 1 Reads Stack Top & Preempts Before CAS',
+        verdict: ['T1 PREEMPTED', 'warn'],
+        topPtr: '0x7f10', topTag: 1, topTarget: 'A',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A', next: '0x7f20 (B)', state: 'live', linkTo: 'B' },
+          { id: 'B', addr: '0x7f20', label: 'Node B', next: '0x7f30 (C)', state: 'live', linkTo: 'C' },
+          { id: 'C', addr: '0x7f30', label: 'Node C', next: 'NULL', state: 'live', linkTo: null }
+        ],
+        t1: { exp: isTagged ? '(0x7f10, #1)' : '0x7f10', des: isTagged ? '(0x7f20, #2)' : '0x7f20', status: 'Loaded old_top & next; OS preempts T1!' },
+        t2: { op: 'Idle (ready to run)', status: 'Waiting on core 1' },
+        casBox: 'Pending: T1 paused right before LOCK CMPXCHG',
+        desc: 'T1 calls pop(): reads top = 0x7f10 (Node A) and caches next = 0x7f20 (Node B) in CPU registers, then gets preempted by OS scheduler.'
+      };
+    }
+    if (s === 1) {
+      return {
+        title: 'Step 2/6: Thread 2 Pops Node A (0x7f10 -> Free List)',
+        verdict: ['T2 POP #1 OK', 'ok'],
+        topPtr: '0x7f20', topTag: 2, topTarget: 'B',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A [FREED]', next: 'slab free-list', state: 'freed', linkTo: null },
+          { id: 'B', addr: '0x7f20', label: 'Node B', next: '0x7f30 (C)', state: 'live', linkTo: 'C' },
+          { id: 'C', addr: '0x7f30', label: 'Node C', next: 'NULL', state: 'live', linkTo: null }
+        ],
+        t1: { exp: isTagged ? '(0x7f10, #1)' : '0x7f10', des: isTagged ? '(0x7f20, #2)' : '0x7f20', status: 'Sleeping (stale next=0x7f20)' },
+        t2: { op: 'pop() -> CAS(0x7f10 -> 0x7f20)', status: 'Returned Node A; freed 0x7f10' },
+        casBox: 'T2 CAS succeeded: top advanced to 0x7f20' + (isTagged ? ' (tag #2)' : ''),
+        desc: 'While T1 sleeps, T2 pops Node A (0x7f10) and returns its memory block to the thread-caching slab allocator.'
+      };
+    }
+    if (s === 2) {
+      return {
+        title: 'Step 3/6: Thread 2 Pops & Frees Node B (0x7f20 Becomes Dangling!)',
+        verdict: ['0x7f20 FREED!', 'warn'],
+        topPtr: '0x7f30', topTag: 3, topTarget: 'C',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A [FREED]', next: 'slab free-list', state: 'freed', linkTo: null },
+          { id: 'B', addr: '0x7f20', label: 'Node B [FREED!]', next: '0xdeadbeef', state: 'danger', linkTo: null },
+          { id: 'C', addr: '0x7f30', label: 'Node C', next: 'NULL', state: 'live', linkTo: null }
+        ],
+        t1: { exp: isTagged ? '(0x7f10, #1)' : '0x7f10', des: isTagged ? '(0x7f20, #2)' : '0x7f20', status: 'Sleeping (desired=0x7f20 is NOW FREED!)' },
+        t2: { op: 'pop() -> CAS(0x7f20 -> 0x7f30)', status: 'Returned & freed Node B (0x7f20)' },
+        casBox: 'DANGER: T1 still intends to write desired = 0x7f20 into top!',
+        desc: 'T2 pops Node B (0x7f20) and frees it! Stack only contains Node C (0x7f30), yet T1 still holds desired = 0x7f20 in its register.'
+      };
+    }
+    if (s === 3) {
+      return {
+        title: 'Step 4/6: Thread 2 Pushes New Item Reusing Address 0x7f10 (A -> B -> A!)',
+        verdict: ['ABA TRAP ARMED', 'warn'],
+        topPtr: '0x7f10', topTag: 4, topTarget: 'A',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A\' [REUSED]', next: '0x7f30 (C)', state: 'reused', linkTo: 'C' },
+          { id: 'B', addr: '0x7f20', label: 'Node B [FREED!]', next: '0xdeadbeef', state: 'danger', linkTo: null },
+          { id: 'C', addr: '0x7f30', label: 'Node C', next: 'NULL', state: 'live', linkTo: null }
+        ],
+        t1: { exp: isTagged ? '(0x7f10, #1)' : '0x7f10', des: isTagged ? '(0x7f20, #2)' : '0x7f20', status: 'Waking up to execute CAS...' },
+        t2: { op: 'push(A\') @ recycled 0x7f10', status: 'CAS(0x7f30 -> 0x7f10) OK!' },
+        casBox: isTagged ? 'top = (0x7f10, tag=#4) vs T1 expected (0x7f10, tag=#1)' : 'top = 0x7f10 MATCHES T1 expected 0x7f10!',
+        desc: 'Allocator LIFO slab hands recycled address 0x7f10 back to T2 for push()! Stack is now 0x7f10 -> 0x7f30, and top pointer equals 0x7f10 again.'
+      };
+    }
+    if (s === 4) {
+      if (!isTagged) {
+        return {
+          title: 'Step 5/6: T1 Executes Raw 64-bit CAS(&top, 0x7f10, 0x7f20) -> SILENT CORRUPTION!',
+          verdict: ['ABA CORRUPTION!', 'bad'],
+          topPtr: '0x7f20', topTag: 4, topTarget: 'B',
+          nodes: [
+            { id: 'A', addr: '0x7f10', label: 'Node A\' [POPPED]', next: '0x7f30 (C)', state: 'freed', linkTo: null },
+            { id: 'B', addr: '0x7f20', label: 'FREED MEMORY!', next: '0xdeadbeef', state: 'corrupt', linkTo: null },
+            { id: 'C', addr: '0x7f30', label: 'Node C [LEAKED]', next: 'NULL', state: 'freed', linkTo: null }
+          ],
+          t1: { exp: '0x7f10 == 0x7f10', des: 'WROTE 0x7f20!', status: 'CAS returned TRUE (blind to ABA)!' },
+          t2: { op: 'Idle', status: 'Heap corrupted underneath T2' },
+          casBox: 'LOCK CMPXCHG8B: [top]==0x7f10 TRUE -> [top] := 0x7f20 (DANGLING!)',
+          desc: 'Raw pointer CAS sees 0x7f10 == 0x7f10 and SUCCEEDS! It sets stack top to freed 0x7f20 (use-after-free) and permanently leaks Node C (0x7f30).'
+        };
+      }
+      return {
+        title: 'Step 5/6: T1 Executes 128-bit Tagged CAS -> TAG MISMATCH (#4 != #1) DETECTED!',
+        verdict: ['ABA BLOCKED!', 'ok'],
+        topPtr: '0x7f10', topTag: 4, topTarget: 'A',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A\' [INTACT]', next: '0x7f30 (C)', state: 'live', linkTo: 'C' },
+          { id: 'B', addr: '0x7f20', label: 'Node B [FREED]', next: 'untouched', state: 'freed', linkTo: null },
+          { id: 'C', addr: '0x7f30', label: 'Node C [INTACT]', next: 'NULL', state: 'live', linkTo: null }
+        ],
+        t1: { exp: '(0x7f10, #1) != #4', des: '(0x7f20, #2) aborted', status: 'CAS returned FALSE -> loop retries!' },
+        t2: { op: 'Idle', status: 'Stack invariant 100% preserved' },
+        casBox: 'LOCK CMPXCHG16B: (0x7f10,#4) != (0x7f10,#1) -> ZF=0 (REJECTED!)',
+        desc: '128-bit tagged CAS compares BOTH pointer AND monotonic tag: 0x7f10 matches, but tag #4 != expected #1! Hardware rejects the stale swap.'
+      };
+    }
+    // Step 5 (6/6)
+    if (!isTagged) {
+      return {
+        title: 'Step 6/6: Next Caller Pops Freed 0x7f20 -> Use-After-Free Crash (SIGSEGV)',
+        verdict: ['SIGSEGV / UAF', 'bad'],
+        topPtr: '0xdeadbeef', topTag: 4, topTarget: 'B',
+        nodes: [
+          { id: 'A', addr: '0x7f10', label: 'Node A\'', next: 'consumed', state: 'freed', linkTo: null },
+          { id: 'B', addr: '0x7f20', label: 'DEREF -> CRASH!', next: '0xdeadbeef', state: 'corrupt', linkTo: null },
+          { id: 'C', addr: '0x7f30', label: 'Node C [ORPHANED]', next: 'NULL', state: 'freed', linkTo: null }
+        ],
+        t1: { exp: 'Returned A\'', des: 'Left top=0x7f20', status: 'Silent corruption committed' },
+        t2: { op: 'pop() derefs 0x7f20->next', status: 'Segmentation fault @ 0xdeadbeef!' },
+        casBox: 'Post-mortem: Raw pointer equality does NOT imply history-freedom.',
+        desc: 'Any subsequent pop() dereferences freed 0x7f20->next (0xdeadbeef), crashing or corrupting unrelated allocator objects. Switch to Tagged CAS above!'
+      };
+    }
+    return {
+      title: 'Step 6/6: T1 Reloads Fresh (0x7f10, #4) & Cleanly Pops Node A\' -> (0x7f30, #5)',
+      verdict: ['LOCK-FREE SAFE', 'ok'],
+      topPtr: '0x7f30', topTag: 5, topTarget: 'C',
+      nodes: [
+        { id: 'A', addr: '0x7f10', label: 'Node A\' [POPPED]', next: 'returned to T1', state: 'freed', linkTo: null },
+        { id: 'B', addr: '0x7f20', label: 'Node B [FREED]', next: 'untouched', state: 'freed', linkTo: null },
+        { id: 'C', addr: '0x7f30', label: 'Node C [NEW TOP]', next: 'NULL', state: 'live', linkTo: null }
+      ],
+      t1: { exp: '(0x7f10, #4)', des: '(0x7f30, #5)', status: 'Retry CAS succeeded! Returned A\'' },
+      t2: { op: 'Idle', status: 'Node C safely remains at stack top' },
+      casBox: 'LOCK CMPXCHG16B: (0x7f10,#4) -> (0x7f30,#5) ZF=1 (CLEAN!)',
+      desc: 'On retry, T1 reloads old_top=(0x7f10,#4) and fresh next=0x7f30 (Node C), then atomically swings top to (0x7f30, tag=#5) with zero locks and zero corruption.'
+    };
+  }
+
+  function render() {
+    var btns = dotsEl.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', i === step);
+    }
+
+    var st = getState(step, tagged);
+    document.getElementById('stepTitle').textContent = st.title;
+    var vb = document.getElementById('verdictBadge');
+    vb.textContent = st.verdict[0];
+    vb.className = 'verdict ' + st.verdict[1];
+    document.getElementById('stepDesc').textContent = st.desc;
+
+    var out = [];
+    out.push('<defs><marker id="pArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/></marker>');
+    out.push('<marker id="badArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--bad)"/></marker></defs>');
+
+    // Atomic Stack Head (&top)
+    var headBad = st.verdict[1] === 'bad';
+    out.push('<rect x="10" y="14" width="145" height="72" rx="6" fill="var(--panel-alt)" stroke="' + (headBad ? 'var(--bad)' : 'var(--accent)') + '" stroke-width="1.6"/>');
+    out.push('<text x="18" y="31" font-size="10" font-weight="700" fill="var(--muted)">&amp;stack.top ' + (tagged ? '(128-bit)' : '(64-bit)') + '</text>');
+    out.push('<text x="18" y="50" font-size="12" font-weight="700" fill="' + (headBad ? 'var(--bad)' : 'var(--ink)') + '">ptr: ' + st.topPtr + '</text>');
+    out.push('<text x="18" y="69" font-size="10.5" font-weight="600" fill="' + (tagged ? 'var(--good)' : 'var(--muted)') + '">' + (tagged ? ('tag: #' + st.topTag + ' (checked)') : 'tag: NONE (raw ptr)') + '</text>');
+
+    // 3 Heap Node Slots
+    var nodeX = { A: 195, B: 335, C: 475 };
+    for (var n = 0; n < st.nodes.length; n++) {
+      var nd = st.nodes[n];
+      var nx = nodeX[nd.id];
+      var stroke = 'var(--border)';
+      var fill = 'var(--panel)';
+      var titleCol = 'var(--ink)';
+      if (nd.state === 'live') { stroke = 'var(--good)'; }
+      else if (nd.state === 'reused') { stroke = 'var(--warn)'; fill = 'rgba(217,119,6,0.10)'; titleCol = 'var(--warn)'; }
+      else if (nd.state === 'danger' || nd.state === 'corrupt') { stroke = 'var(--bad)'; fill = 'rgba(220,38,38,0.12)'; titleCol = 'var(--bad)'; }
+      else { fill = 'var(--panel-alt)'; titleCol = 'var(--muted)'; }
+
+      out.push('<rect x="' + nx + '" y="14" width="122" height="72" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4"/>');
+      out.push('<text x="' + (nx + 8) + '" y="31" font-size="9.5" font-weight="700" fill="var(--muted)">' + nd.addr + '</text>');
+      out.push('<text x="' + (nx + 8) + '" y="49" font-size="10.2" font-weight="700" fill="' + titleCol + '">' + nd.label + '</text>');
+      out.push('<text x="' + (nx + 8) + '" y="68" font-size="9.2" fill="var(--muted)">next: ' + nd.next + '</text>');
+
+      if (nd.linkTo) {
+        var tx = nodeX[nd.linkTo];
+        if (tx === nx + 140) {
+          out.push('<line x1="' + (nx + 122) + '" y1="50" x2="' + (tx - 2) + '" y2="50" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#pArr)"/>');
+        } else {
+          // Curved jump A -> C over freed B
+          out.push('<path d="M ' + (nx + 61) + ' 86 Q 396 122 ' + (tx + 40) + ' 88" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#pArr)"/>');
+        }
+      }
+    }
+
+    // Arrow from &stack.top to current topTarget
+    var destX = nodeX[st.topTarget];
+    var topArrId = headBad ? 'badArr' : 'pArr';
+    var topCol = headBad ? 'var(--bad)' : 'var(--accent)';
+    if (destX === 195) {
+      out.push('<line x1="155" y1="46" x2="193" y2="46" stroke="' + topCol + '" stroke-width="1.8" marker-end="url(#' + topArrId + ')"/>');
+    } else {
+      out.push('<path d="M 155 32 Q ' + Math.round((155 + destX) / 2) + ' -8 ' + (destX + 20) + ' 13" fill="none" stroke="' + topCol + '" stroke-width="1.8" marker-end="url(#' + topArrId + ')"/>');
+    }
+
+    // Thread Register Cards + Hardware Instruction Strip
+    out.push('<rect x="10" y="114" width="352" height="68" rx="6" fill="var(--panel-alt)" stroke="var(--border)"/>');
+    out.push('<text x="18" y="131" font-size="10" font-weight="700" fill="var(--accent)">Thread 1 Registers (pop)</text>');
+    out.push('<text x="18" y="149" font-size="9.8" fill="var(--ink)">expected: ' + st.t1.exp + '  |  desired: ' + st.t1.des + '</text>');
+    out.push('<text x="18" y="167" font-size="9.5" fill="var(--muted)">' + st.t1.status + '</text>');
+
+    out.push('<rect x="374" y="114" width="356" height="68" rx="6" fill="var(--panel-alt)" stroke="var(--border)"/>');
+    out.push('<text x="382" y="131" font-size="10" font-weight="700" fill="var(--good)">Thread 2 Activity</text>');
+    out.push('<text x="382" y="149" font-size="9.8" fill="var(--ink)">' + st.t2.op + '</text>');
+    out.push('<text x="382" y="167" font-size="9.5" fill="var(--muted)">' + st.t2.status + '</text>');
+
+    // Hardware CPU CAS Verdict Bar
+    out.push('<rect x="10" y="191" width="720" height="26" rx="5" fill="var(--panel)" stroke="' + (headBad ? 'var(--bad)' : 'var(--border)') + '"/>');
+    out.push('<text x="20" y="208" font-size="10" font-weight="700" fill="' + (headBad ? 'var(--bad)' : 'var(--ink)') + '">CPU Atomic Bus: ' + st.casBox + '</text>');
+
+    document.getElementById('casSvg').innerHTML = out.join('');
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 11. Common Interview Questions

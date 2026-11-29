@@ -185,56 +185,9 @@ def character_replacement(s: str, k: int) -> int:
 
 ### Approach
 
-Build a frequency count of `s1`. Slide a window of size `len(s1)` over `s2`, maintaining a frequency count of the window. Track how many distinct characters have matching frequencies between the window and `s1`. When all characters match, return True.
+Build a frequency count of `s1` and slide a fixed window of size `len(s1)` across `s2`. Update the entering character on the right and the leaving character on the left at each step, either comparing `Counter` maps directly (at most 26 keys) or maintaining a running count of how many of the 26 alphabet buckets match.
 
 ### Solution
-
-```python
-from collections import Counter
-
-
-def check_inclusion(s1: str, s2: str) -> bool:
-    if len(s1) > len(s2):
-        return False
-
-    s1_count = Counter(s1)
-    window_count: dict[str, int] = {}
-    matches = 0
-    target_keys = set(s1_count.keys())
-
-    # Count how many keys have matching counts (initially both are 0 for non-s1 chars)
-    # We only track characters that appear in s1
-    for right in range(len(s2)):
-        # Expand: add s2[right]
-        char = s2[right]
-        window_count[char] = window_count.get(char, 0) + 1
-        if char in target_keys:
-            if window_count[char] == s1_count[char]:
-                matches += 1
-            elif window_count[char] == s1_count[char] + 1:
-                matches -= 1
-
-        # Shrink: remove leftmost when window exceeds s1 length
-        if right >= len(s1):
-            left_char = s2[right - len(s1)]
-            if left_char in target_keys:
-                if window_count[left_char] == s1_count[left_char]:
-                    matches += 1  # Will become under-count, but we subtract below
-                    # Actually: before removal it matched, after removal it won't
-                    matches -= 1
-                    # Let's re-think: check before decrement
-            window_count[left_char] -= 1
-            if left_char in target_keys:
-                # Recompute: we need to check transitions
-                pass
-
-        if matches == len(target_keys):
-            return True
-
-    return False
-```
-
-The above gets complicated with transition tracking. Here is a cleaner version:
 
 ```python
 from collections import Counter
@@ -261,6 +214,44 @@ def check_inclusion(s1: str, s2: str) -> bool:
             del window_count[left_char]
 
         if s1_count == window_count:
+            return True
+
+    return False
+```
+
+Alternative tracking exact bucket matches across all 26 lowercase letters (`O(1)` update per step without map comparison):
+
+```python
+def check_inclusion_matches(s1: str, s2: str) -> bool:
+    if len(s1) > len(s2):
+        return False
+
+    s1_freq = [0] * 26
+    win_freq = [0] * 26
+    for i in range(len(s1)):
+        s1_freq[ord(s1[i]) - ord("a")] += 1
+        win_freq[ord(s2[i]) - ord("a")] += 1
+
+    matches = sum(1 for c in range(26) if s1_freq[c] == win_freq[c])
+    if matches == 26:
+        return True
+
+    for right in range(len(s1), len(s2)):
+        r = ord(s2[right]) - ord("a")
+        win_freq[r] += 1
+        if win_freq[r] == s1_freq[r]:
+            matches += 1
+        elif win_freq[r] == s1_freq[r] + 1:
+            matches -= 1
+
+        l = ord(s2[right - len(s1)]) - ord("a")
+        win_freq[l] -= 1
+        if win_freq[l] == s1_freq[l]:
+            matches += 1
+        elif win_freq[l] == s1_freq[l] - 1:
+            matches -= 1
+
+        if matches == 26:
             return True
 
     return False

@@ -115,42 +115,63 @@ class Solution {
 
 ### 3. Swap Arrays to Equalize Sums
 
-**Problem**: Given two integer arrays, swap elements between them to make both sums equal. Return the minimum swap count.
+**Problem**: Given two integer arrays, swap elements between them to make both sums equal. Clarify with the interviewer whether **exactly 1 swap** is required ([LeetCode 888. Fair Candy Swap](https://leetcode.com/problems/fair-candy-swap/)) or **minimum multi-element swaps** (`k >= 0`).
 
 ```typescript
+// Variant A: Single Swap (LeetCode 888) — O(n + m) time, O(m) space
+// newSum1 = sum1 - a + b = sum2 - b + a  =>  a - b = (sum1 - sum2) / 2
+function fairCandySwap(arr1: number[], arr2: number[]): [number, number] | null {
+  const sum1 = arr1.reduce((acc, x) => acc + x, 0);
+  const sum2 = arr2.reduce((acc, x) => acc + x, 0);
+  if ((sum1 - sum2) % 2 !== 0) return null;
+
+  const diff = (sum1 - sum2) / 2;
+  const set2 = new Set(arr2);
+  for (const a of arr1) {
+    const neededB = a - diff;
+    if (set2.has(neededB)) return [a, neededB];
+  }
+  return null;
+}
+
+// Variant B: Minimum Multi-Swap Generalization (handles duplicates & k >= 2 swaps,
+// e.g. arr1 = [5, 5, 5, 5], arr2 = [3, 3, 3, 3] => minSwaps = 2)
+// Choosing k elements from arr1 (sum S1) and k elements from arr2 (sum S2)
+// equalizes sums iff S1 - S2 === (sum1 - sum2) / 2.
 function minSwaps(arr1: number[], arr2: number[]): number {
-  const sum1 = arr1.reduce((a, b) => a + b, 0);
-  const sum2 = arr2.reduce((a, b) => a + b, 0);
+  const sum1 = arr1.reduce((acc, x) => acc + x, 0);
+  const sum2 = arr2.reduce((acc, x) => acc + x, 0);
   const totalSum = sum1 + sum2;
 
-  // Total must be even to split equally
   if (totalSum % 2 !== 0) return -1;
-
-  const target = totalSum / 2;
-  let diff = sum1 - target; // How much arr1 needs to lose
-
+  const diff = sum1 - totalSum / 2;
   if (diff === 0) return 0;
 
-  // For each possible swap (a from arr1, b from arr2):
-  // new_sum1 = sum1 - a + b, so change = a - b
-  // We need change = diff, so a - b = diff
+  const maxK = Math.min(arr1.length, arr2.length);
+  const buildKSubsetSums = (arr: number[]): Set<number>[] => {
+    const dp: Set<number>[] = Array.from({ length: maxK + 1 }, () => new Set());
+    dp[0].add(0);
+    for (const val of arr) {
+      // Iterate k descending so each array index is used at most once (preserves duplicates)
+      for (let k = maxK; k >= 1; k--) {
+        for (const prev of dp[k - 1]) {
+          dp[k].add(prev + val);
+        }
+      }
+    }
+    return dp;
+  };
 
-  const set2 = new Set(arr2);
-  // Sort arr1 to try largest differences first
-  const sorted1 = [...arr1].sort((a, b) => b - a);
+  const sums1 = buildKSubsetSums(arr1);
+  const sums2 = buildKSubsetSums(arr2);
 
-  let swaps = 0;
-  for (const a of sorted1) {
-    if (diff === 0) break;
-    const needed_b = a - diff;
-    if (set2.has(needed_b)) {
-      set2.delete(needed_b);
-      diff -= a - needed_b;
-      swaps++;
+  for (let k = 1; k <= maxK; k++) {
+    for (const s1 of sums1[k]) {
+      if (sums2[k].has(s1 - diff)) return k;
     }
   }
 
-  return diff === 0 ? swaps : -1;
+  return -1;
 }
 ```
 

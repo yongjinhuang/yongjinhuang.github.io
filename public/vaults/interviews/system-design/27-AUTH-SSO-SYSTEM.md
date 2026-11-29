@@ -888,22 +888,27 @@ sequenceDiagram
    | +-------------------+ |
    +-----------+-----------+
                |
-    User logs in ONCE to IdP
-    IdP issues SSO session cookie (.example.com)
-    All apps redirect to IdP and get silent grant
+    User logs in ONCE to IdP (auth.example.com)
+    IdP sets host-only SSO session cookie (__Host-sso_sid on auth.example.com)
+    All apps redirect to IdP and get silent OAuth/SAML grant
     (no re-authentication needed)
 ```
 
 ### SSO Session Cookie Scope
 
 ```
-Domain: .example.com (shared across subdomains)
+# Option A (Recommended — OAuth/OIDC/SAML redirect SSO across any domains):
+Name: __Host-sso_sid  (RFC 6265bis __Host- prefix requires Secure, Path=/, and NO Domain attribute)
+# Domain: <omitted>   (host-only to auth.example.com; prevents sibling subdomains from reading or overriding)
 HttpOnly: true        (JavaScript cannot read)
 Secure: true          (HTTPS only)
-SameSite: Lax         (CSRF protection, allows top-level navigation)
+SameSite: Lax         (CSRF protection, allows top-level OAuth/SAML redirect navigation)
 Path: /
 Max-Age: 28800        (8 hours)
-Name: __Host-sso_sid  (prefix prevents subdomain override)
+
+# Option B (Only if sharing a cookie directly across *.example.com subdomains):
+# Name: __Secure-sso_sid  (must use __Secure- instead of __Host- whenever Domain is set)
+# Domain: example.com
 ```
 
 ### Single Logout (SLO)

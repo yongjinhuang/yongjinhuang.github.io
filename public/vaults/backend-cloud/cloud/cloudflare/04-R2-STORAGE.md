@@ -10,7 +10,7 @@ R2 is Cloudflare's S3-compatible object storage with **zero egress fees**. This 
 2. [S3 Compatibility](#s3-compatibility)
 3. [Architecture](#architecture)
 4. [Operations](#operations)
-5. [Lifecycle Policies](#lifecycle-policies)
+5. [Storage Classes and Lifecycle Policies](#storage-classes-and-lifecycle-policies)
 6. [Public Access and Custom Domains](#public-access-and-custom-domains)
 7. [Workers Integration](#workers-integration)
 8. [Comparison with S3 and GCS](#comparison-with-s3-and-gcs)
@@ -78,8 +78,8 @@ const response = await client.send(new GetObjectCommand({
 | Presigned URLs | Yes |
 | Object metadata | Yes |
 | Conditional operations (If-Match, If-None-Match) | Yes |
-| Bucket lifecycle rules | Yes |
-| Event notifications | Yes (via Workers) |
+| Bucket lifecycle rules | Yes (expiration, IA transitions, incomplete multipart cleanup) |
+| Event notifications | Yes (push to Cloudflare Queues) |
 | Object versioning | No |
 | Cross-region replication | No (automatic global distribution) |
 | S3 Select | No |
@@ -171,24 +171,40 @@ const downloadUrl = await getSignedUrl(client,
 
 ---
 
-## Lifecycle Policies
+## Storage Classes and Lifecycle Policies
+
+### Storage Classes
+
+R2 offers two storage tiers -- both with **zero egress fees** to the internet:
+
+| Class | Storage Cost | Class A / B Ops | Retrieval Fee | Min Storage Duration | Best For |
+| ----- | ------------ | --------------- | ------------- | -------------------- | -------- |
+| **Standard** (`STANDARD`) | $0.015 / GB-mo | $4.50 / $0.36 per 1M | Free | None | Active assets, uploads, CDN origins |
+| **Infrequent Access** (`STANDARD_IA`) | $0.01 / GB-mo | $9.00 / $0.90 per 1M | $0.01 / GB | 30 days | Logs, backups, older user media |
+
+### Lifecycle Rules
+
+Lifecycle rules can automatically transition objects from Standard to Infrequent Access, expire old objects, and abort incomplete multipart uploads:
 
 ```javascript
-// Automatically delete objects after 90 days
 await client.send(new PutBucketLifecycleConfigurationCommand({
   Bucket: "my-bucket",
   LifecycleConfiguration: {
-    Rules: [{
-      ID: "delete-old-logs",
-      Filter: { Prefix: "logs/" },
-      Status: "Enabled",
-      Expiration: { Days: 90 }
-    }]
-  }
+    Rules: [
+      {
+        ID: "tier-and-expire-logs",
+        Filter: { Prefix: "logs/" },
+        Status: "Enabled",
+        Transitions: [{ Days: 30, StorageClass: "STANDARD_IA" }],
+        Expiration: { Days: 365 },
+        AbortIncompleteMultipartUpload: { DaysAfterInitiation: 7 },
+      },
+    ],
+  },
 }));
 ```
 
-R2 does not have storage classes (no equivalent to S3 Glacier/Infrequent Access). All objects are stored at the same tier. For archival, you would need to use a different service.
+R2 does not yet offer a multi-hour cold archive tier (no equivalent to S3 Glacier Deep Archive). For cold tape/glacier compliance archives, pair R2 with dedicated archival storage.
 
 ---
 
@@ -270,11 +286,11 @@ export default {
 | Feature | R2 | S3 | GCS |
 | ------- | -- | -- | --- |
 | **Egress** | Free | $0.09/GB | $0.12/GB |
-| **Storage** | $0.015/GB | $0.023/GB | $0.020/GB |
+| **Storage** | $0.015/GB (Standard), $0.01/GB (IA) | $0.023/GB | $0.020/GB |
 | **API** | S3-compatible | Native | S3-compatible + native |
-| **Storage classes** | Single tier | 7 classes (Glacier, etc.) | 4 classes |
+| **Storage classes** | 2 classes (Standard, Infrequent Access) | 7+ classes (IA, Glacier, Deep Archive) | 4 classes |
 | **Versioning** | No | Yes | Yes |
-| **Event notifications** | Workers bindings | S3 Events, EventBridge | Pub/Sub |
+| **Event notifications** | Push to Cloudflare Queues | S3 Events, EventBridge | Pub/Sub |
 | **Regions** | Automatic | Must choose region | Must choose region |
 | **CDN integration** | Native (Cloudflare CDN) | CloudFront (separate) | Cloud CDN (separate) |
 | **Max object** | 5 TB | 5 TB | 5 TB |
@@ -287,10 +303,10 @@ export default {
 
 1. **Why is R2 cheaper than S3?** Zero egress fees. S3 egress ($0.09/GB) is often 80-97% of S3 bills. R2 also has lower storage costs ($0.015 vs $0.023/GB). Cloudflare can do this because serving from their own edge network costs them less.
 
-2. **Is R2 a drop-in replacement for S3?** For most use cases, yes. R2 implements the S3 API. However, R2 lacks versioning, S3 Select, and storage classes (no Glacier equivalent). Check your specific S3 features before migrating.
+2. **Is R2 a drop-in replacement for S3?** For most use cases, yes. R2 implements the S3 API and supports Standard and Infrequent Access storage classes plus lifecycle transitions. However, R2 lacks object versioning, S3 Select, and cold archival classes (like S3 Glacier Deep Archive). Check your specific S3 features before migrating.
 
-3. **How would you migrate from S3 to R2?** Use `rclone` or the S3-compatible API with a migration script. Set up dual-write (write to both S3 and R2) during migration. After verification, cut over reads. R2 also supports S3-to-R2 Super Slurper for bulk migration.
+3. **How would you migrate from S3 to R2?** Use `rclone` or the S3-compatible API with a migration script. Set up dual-write (write to both S3 and R2) during migration. After verification, cut over reads. R2 also supports S3-to-R2 Super Slurper for bulk migration and Sippy for incremental on-demand migration.
 
-4. **When would you still use S3 over R2?** Need versioning, storage classes (Glacier for archival), S3 Select, tight AWS integration (Lambda triggers, Athena queries), or complex bucket policies.
+4. **When would you still use S3 over R2?** Need object versioning, deep archival tiers (Glacier / Deep Archive), S3 Object Lock, tight AWS integration (Athena/Redshift Spectrum in-place queries), or fine-grained IAM bucket policies.
 
 5. **How does R2 integrate with Workers?** Through environment bindings. Workers access R2 directly without a network hop -- `env.MY_BUCKET.get(key)` returns the object. This is faster than calling the S3 API externally.

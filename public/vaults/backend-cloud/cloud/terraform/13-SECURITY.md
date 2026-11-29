@@ -273,7 +273,8 @@ resource "aws_iam_role_policy" "plan_permissions" {
       {
         Sid      = "StateLockRead"
         Effect   = "Allow"
-        Action   = ["dynamodb:GetItem"]
+        # terraform plan acquires and releases a state lock by default (-lock=true)
+        Action   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem"]
         Resource = "arn:aws:dynamodb:*:*:table/terraform-lock"
       }
     ]

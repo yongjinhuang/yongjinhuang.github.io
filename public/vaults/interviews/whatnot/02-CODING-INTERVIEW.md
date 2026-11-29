@@ -447,28 +447,52 @@ def topological_sort(num_courses: int, prerequisites: list[list[int]]) -> list[i
 def process_bid(
     current_price: int,
     current_winner: str | None,
-    max_bids: dict[str, int],  # user_id -> max_bid
+    max_bids: dict[str, tuple[int, int]],  # user_id -> (max_bid, seq_ts)
     new_bidder: str,
-    new_bid: int
-) -> tuple[int, str]:
+    new_bid: int,
+    seq_ts: int,
+    increment: int = 1,
+) -> tuple[int, str, dict[str, tuple[int, int]]]:
     """
-    Process a new bid with Secret Max Bid support.
-    Returns (new_price, winner).
+    Process a new manual or Secret Max Bid deterministically:
+    1. Reject bids <= current_price.
+    2. Never self-increment public price when the sole/current leader raises their own max.
+    3. Break tied max_bids in favor of the earliest sequence timestamp (FIFO).
+    Returns (new_price, winner, updated_max_bids).
     """
-    max_bids = {**max_bids, new_bidder: max(max_bids.get(new_bidder, 0), new_bid)}
+    if new_bid <= current_price:
+        raise ValueError(f"Bid {new_bid} must exceed current price {current_price}")
 
-    # Find top two max bids
-    sorted_bidders = sorted(max_bids.items(), key=lambda x: -x[1])
+    prev_entry = max_bids.get(new_bidder)
+    if prev_entry is not None and new_bid <= prev_entry[0]:
+        raise ValueError(
+            f"New max bid {new_bid} must exceed existing max bid {prev_entry[0]}"
+        )
+
+    updated_bids = {**max_bids, new_bidder: (new_bid, seq_ts)}
+
+    # Sort by highest max_bid descending, then earliest seq_ts ascending (FIFO tie-break)
+    sorted_bidders = sorted(
+        updated_bids.items(),
+        key=lambda item: (-item[1][0], item[1][1]),
+    )
+
+    top_bidder, (top_max, _) = sorted_bidders[0]
 
     if len(sorted_bidders) == 1:
-        return (current_price + 1, sorted_bidders[0][0])
+        # Do not self-increment if the lone bidder is merely raising their secret ceiling
+        if current_winner == top_bidder:
+            return (current_price, top_bidder, updated_bids)
+        first_price = min(top_max, current_price + increment)
+        return (first_price, top_bidder, updated_bids)
 
-    top_bidder, top_max = sorted_bidders[0]
-    _, second_max = sorted_bidders[1]
+    _, (second_max, _) = sorted_bidders[1]
 
-    # Price is one increment above second-highest max bid
-    new_price = min(second_max + 1, top_max)
-    return (new_price, top_bidder)
+    # Second-price proxy clearing: one increment above runner-up, capped at winner's max
+    # (If top_max == second_max, min(second_max + increment, top_max) == top_max,
+    #  and top_bidder wins because their seq_ts is earlier.)
+    new_price = max(current_price, min(second_max + increment, top_max))
+    return (new_price, top_bidder, updated_bids)
 ```
 
 ### Rate Limiter (Token Bucket)

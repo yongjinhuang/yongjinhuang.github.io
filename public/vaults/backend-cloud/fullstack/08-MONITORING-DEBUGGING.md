@@ -765,7 +765,7 @@ export async function createOrder(
       "type": "timeseries",
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{service=\"order-service\"}[5m]))",
+          "expr": "histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket{service=\"order-service\"}[5m])))",
           "legendFormat": "{{path}}"
         }
       ]
@@ -855,7 +855,7 @@ groups:
 
       - alert: HighLatency
         expr: |
-          histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+          histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket[5m]))) > 2
         for: 10m
         labels:
           severity: warning
@@ -951,14 +951,14 @@ rate(http_requests_total[5m])
 # Error rate percentage
 sum(rate(http_requests_total{status_code=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) * 100
 
-# P95 latency
-histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))
+# P95 latency per path (aggregate buckets across instances with `sum by (le, path)`)
+histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket[5m])))
 
 # Top 5 slowest endpoints
-topk(5, histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])))
+topk(5, histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket[5m]))))
 
-# Memory usage trend
-rate(process_resident_memory_bytes[1h])
+# Memory growth slope in bytes/sec (`deriv()` for Gauges — never `rate()`, which treats GC drops as counter resets)
+deriv(process_resident_memory_bytes[1h])
 ```
 
 ### Core Web Vitals Thresholds

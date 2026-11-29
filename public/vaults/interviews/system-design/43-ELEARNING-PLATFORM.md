@@ -1893,10 +1893,13 @@ def create_content_experiment(course_id, instructor_id, experiment):
 
     return exp
 
+import hashlib
+
 def assign_variant(experiment_id, learner_id):
-    """Deterministic assignment based on hash for consistency."""
+    """Deterministic cross-process assignment using SHA-256 (not PYTHONHASHSEED-randomized hash())."""
     hash_input = f"{experiment_id}:{learner_id}"
-    bucket = hash(hash_input) % 100
+    digest = hashlib.sha256(hash_input.encode("utf-8")).digest()
+    bucket = int.from_bytes(digest[:4], "big") % 100
     if bucket < 50:
         return "A"
     else:
@@ -1914,14 +1917,16 @@ def evaluate_experiment(experiment_id):
         [results_b.conversions, results_b.total - results_b.conversions]
     )
 
+    rate_a = results_a.conversions / results_a.total
+    rate_b = results_b.conversions / results_b.total
     significant = p_value < 0.05 and min(results_a.total, results_b.total) >= exp.min_sample_size
 
     return {
-        "variant_a": {"rate": results_a.conversions / results_a.total, "n": results_a.total},
-        "variant_b": {"rate": results_b.conversions / results_b.total, "n": results_b.total},
+        "variant_a": {"rate": rate_a, "n": results_a.total},
+        "variant_b": {"rate": rate_b, "n": results_b.total},
         "p_value": p_value,
         "significant": significant,
-        "winner": "A" if results_a.rate > results_b.rate else "B" if significant else None
+        "winner": ("A" if rate_a > rate_b else "B") if significant else None
     }
 ```
 

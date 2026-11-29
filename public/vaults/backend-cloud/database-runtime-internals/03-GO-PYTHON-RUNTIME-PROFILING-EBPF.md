@@ -93,6 +93,335 @@ $$\text{TargetHeap} = \min\left(\text{GOMEMLIMIT},\; \text{LiveHeap} \times \lef
 - **Fatal Pitfall — The GC Death Spiral**: If actual `LiveHeap` grows to `98%` of `GOMEMLIMIT` (e.g., an unbounded in-memory cache or traffic surge), the Pacer runs GC **back-to-back continuously** (consuming up to `50%` total CPU + `Mark Assist` on every request), collapsing throughput to near zero. Go enforces a safety valve (capping GC CPU around `50%` and letting memory exceed the *soft* `GOMEMLIMIT`), which then triggers an OOMKill if `GOMEMLIMIT == cgroup limit`.
 - **Golden Production Rule**: Set **`GOMEMLIMIT` to `80% - 85%` of container memory limit** (leaving `15 - 20%` headroom for OS page cache, goroutine bursts, and non-Go `mmap`/`cgo` memory) and keep `GOGC=100` (or `GOGC=200` on memory-rich nodes to halve GC frequency).
 
+```html preview title="Go GC Pacer, GOMEMLIMIT Death Spiral & K8s CFS Quota Throttling Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .controls {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .presets { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .preset-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  button {
+    font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); color: var(--ink); padding: 4px 8px;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sliders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 8px 14px;
+  }
+  .ctrl { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+  .ctrl-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .ctrl-lbl b { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 10px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .card-hd { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; }
+  .pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill.ok { background: rgba(5,150,105,0.14); color: var(--good); }
+  .pill.warn { background: rgba(217,119,6,0.15); color: var(--warn); }
+  .pill.bad { background: rgba(220,38,38,0.16); color: var(--bad); }
+  .status {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; padding: 6px 8px; border-radius: 6px;
+    background: var(--panel-alt); border-left: 3px solid var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  svg text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="presets">
+      <div class="preset-btns">
+        <button id="pGolden" class="active">Golden Prod (82% GOMEMLIMIT)</button>
+        <button id="pOom">No GOMEMLIMIT (OOMKill 137)</button>
+        <button id="pSpiral">GC Death Spiral (96% Heap)</button>
+        <button id="pCfs">K8s CFS Quota Trap (64P / 2 CPU)</button>
+      </div>
+      <span class="pill ok" id="p99Badge">Est. p99 RPC: 3.1 ms</span>
+    </div>
+    <div class="sliders">
+      <div class="ctrl">
+        <div class="ctrl-lbl"><span>Live Heap (scan)</span><b id="vLive">2.2 GB</b></div>
+        <input type="range" id="sLive" min="0.8" max="5.6" step="0.2" value="2.2" />
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-lbl"><span>GOGC (%)</span><b id="vGogc">100%</b></div>
+        <input type="range" id="sGogc" min="50" max="300" step="25" value="100" />
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-lbl"><span>GOMEMLIMIT (6GB Pod)</span><b id="vLim">4.9 GB</b></div>
+        <input type="range" id="sLim" min="2.4" max="8.0" step="0.1" value="4.9" />
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-lbl"><span>GOMAXPROCS (limits.cpu=2)</span><b id="vProcs">2 P</b></div>
+        <input type="range" id="sProcs" min="2" max="64" step="2" value="2" />
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-hd">
+        <span>Heap Sawtooth &amp; GC Pacer (Container Limit = 6.0 GB)</span>
+        <span class="pill ok" id="gcBadge">Mark Assist: 0.2 ms</span>
+      </div>
+      <svg id="gcSvg" viewBox="0 0 440 210" width="100%" height="auto" role="img" aria-label="Go GC Pacer heap sawtooth chart showing LiveHeap, TargetHeap, GOMEMLIMIT, and 6 GB container OOM threshold"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>Linux 100ms CFS Period (cpu.max = 200ms / 100ms)</span>
+        <span class="pill ok" id="cfsBadge">Throttled: 0 ms</span>
+      </div>
+      <svg id="cfsSvg" viewBox="0 0 440 210" width="100%" height="auto" role="img" aria-label="Kubernetes Linux CFS 100ms CPU quota timeline showing thread parallelism versus throttling stall"></svg>
+    </div>
+  </div>
+
+  <div class="status" id="diagText"></div>
+</div>
+
+<script>
+(function() {
+  var sLive = document.getElementById('sLive');
+  var sGogc = document.getElementById('sGogc');
+  var sLim = document.getElementById('sLim');
+  var sProcs = document.getElementById('sProcs');
+  var presetBtns = document.querySelectorAll('.preset-btns button');
+
+  function clearActivePreset() {
+    for (var i = 0; i < presetBtns.length; i++) presetBtns[i].classList.remove('active');
+  }
+
+  function applyPreset(id, live, gogc, lim, procs) {
+    clearActivePreset();
+    document.getElementById(id).classList.add('active');
+    sLive.value = live; sGogc.value = gogc; sLim.value = lim; sProcs.value = procs;
+    render();
+  }
+
+  document.getElementById('pGolden').addEventListener('click', function() { applyPreset('pGolden', 2.2, 100, 4.9, 2); });
+  document.getElementById('pOom').addEventListener('click', function() { applyPreset('pOom', 3.6, 100, 8.0, 2); });
+  document.getElementById('pSpiral').addEventListener('click', function() { applyPreset('pSpiral', 4.7, 100, 4.9, 2); });
+  document.getElementById('pCfs').addEventListener('click', function() { applyPreset('pCfs', 2.2, 100, 4.9, 64); });
+
+  [sLive, sGogc, sLim, sProcs].forEach(function(el) {
+    el.addEventListener('input', function() { clearActivePreset(); render(); });
+  });
+
+  function yForGb(gb) {
+    // Plot Y: 0 GB -> 186, 8.2 GB -> 16
+    return Math.round(186 - (gb / 8.2) * 170);
+  }
+
+  function render() {
+    var live = parseFloat(sLive.value);
+    var gogc = parseInt(sGogc.value, 10);
+    var limRaw = parseFloat(sLim.value);
+    var limOff = limRaw >= 7.95;
+    var gomemlimit = limOff ? Infinity : limRaw;
+    var procs = parseInt(sProcs.value, 10);
+    var cgroupMem = 6.0;
+
+    document.getElementById('vLive').textContent = live.toFixed(1) + ' GB';
+    document.getElementById('vGogc').textContent = gogc + '%';
+    document.getElementById('vLim').textContent = limOff ? 'OFF (Inf)' : (limRaw.toFixed(1) + ' GB');
+    document.getElementById('vProcs').textContent = procs + ' P';
+
+    var gogcTarget = live * (1 + gogc / 100);
+    var rawTarget = Math.min(gomemlimit, gogcTarget);
+    // GC Pacer safety valve: if live >= gomemlimit * 0.96, heap still needs minimal runway
+    var effectivePeak = Math.max(live + 0.14, rawTarget);
+    var headroom = effectivePeak - live;
+    var oom = effectivePeak > cgroupMem;
+    var spiral = !limOff && (live / gomemlimit >= 0.88);
+
+    // Allocation rate ~ 0.8 GB/s -> cycles in 10s window
+    var cycles = Math.min(26, Math.max(2, Math.round((0.8 * 10) / Math.max(0.14, headroom))));
+    var assistMs = spiral ? Math.round(18 + (live / gomemlimit - 0.85) * 380) : (headroom < 0.7 ? 9.5 : 0.3);
+    if (assistMs < 0.2) assistMs = 0.2;
+
+    // CFS Throttling math: limits.cpu = 2.0 => 200ms quota per 100ms period
+    // Under burst, up to min(procs, 32) threads run simultaneously
+    var activeThreads = Math.min(procs, 32);
+    var burnWallMs = Math.min(100, 200 / activeThreads);
+    var throttledMs = Math.max(0, 100 - burnWallMs);
+
+    var p99 = 2.8 + assistMs + throttledMs;
+
+    // Update badges
+    var gcBadge = document.getElementById('gcBadge');
+    if (oom) {
+      gcBadge.textContent = 'OOMKILL 137 (' + effectivePeak.toFixed(1) + 'GB > 6GB)';
+      gcBadge.className = 'pill bad';
+    } else if (spiral) {
+      gcBadge.textContent = 'DEATH SPIRAL (Assist +' + assistMs.toFixed(0) + 'ms)';
+      gcBadge.className = 'pill bad';
+    } else {
+      gcBadge.textContent = 'Target ' + effectivePeak.toFixed(1) + 'GB | Assist +' + assistMs.toFixed(1) + 'ms';
+      gcBadge.className = headroom < 0.7 ? 'pill warn' : 'pill ok';
+    }
+
+    var cfsBadge = document.getElementById('cfsBadge');
+    if (throttledMs > 25) {
+      cfsBadge.textContent = 'CFS THROTTLED: ' + throttledMs.toFixed(1) + 'ms / 100ms';
+      cfsBadge.className = 'pill bad';
+    } else if (throttledMs > 0) {
+      cfsBadge.textContent = 'CFS Stall: ' + throttledMs.toFixed(1) + 'ms';
+      cfsBadge.className = 'pill warn';
+    } else {
+      cfsBadge.textContent = 'Zero CFS Throttling (100ms run)';
+      cfsBadge.className = 'pill ok';
+    }
+
+    var p99Badge = document.getElementById('p99Badge');
+    p99Badge.textContent = oom ? 'Pod CrashLoop (Exit 137)' : ('Est. p99 RPC: ' + p99.toFixed(1) + ' ms');
+    p99Badge.className = 'pill ' + ((oom || p99 > 40) ? 'bad' : (p99 > 12 ? 'warn' : 'ok'));
+
+    // Draw GC Sawtooth SVG
+    var gcOut = [];
+    var x0 = 42, x1 = 428, w = x1 - x0;
+    gcOut.push('<rect x="' + x0 + '" y="14" width="' + w + '" height="172" fill="var(--panel-alt)" rx="4"/>');
+
+    // OOM danger zone above 6.0 GB
+    var yCgroup = yForGb(cgroupMem);
+    gcOut.push('<rect x="' + x0 + '" y="14" width="' + w + '" height="' + (yCgroup - 14) + '" fill="rgba(220,38,38,0.11)"/>');
+    gcOut.push('<line x1="' + x0 + '" y1="' + yCgroup + '" x2="' + x1 + '" y2="' + yCgroup + '" stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="4,3"/>');
+    gcOut.push('<text x="' + (x0 + 5) + '" y="' + (yCgroup - 4) + '" font-size="9" font-weight="700" fill="var(--bad)">cgroup memory.max = 6.0 GB (K8s OOMKill 137)</text>');
+
+    // Y-axis grid labels
+    [0, 2, 4, 6, 8].forEach(function(g) {
+      var gy = yForGb(g);
+      gcOut.push('<text x="36" y="' + (gy + 3) + '" font-size="9" fill="var(--muted)" text-anchor="end">' + g + 'G</text>');
+    });
+
+    // LiveHeap baseline fill
+    var yLive = yForGb(Math.min(8.1, live));
+    gcOut.push('<rect x="' + x0 + '" y="' + yLive + '" width="' + w + '" height="' + (186 - yLive) + '" fill="rgba(37,99,235,0.14)"/>');
+    gcOut.push('<line x1="' + x0 + '" y1="' + yLive + '" x2="' + x1 + '" y2="' + yLive + '" stroke="var(--muted)" stroke-dasharray="2,2"/>');
+    gcOut.push('<text x="' + (x1 - 5) + '" y="' + (yLive + 11) + '" font-size="8.8" fill="var(--ink)" text-anchor="end">LiveHeap = ' + live.toFixed(1) + ' GB</text>');
+
+    // GOMEMLIMIT line if active
+    if (!limOff) {
+      var yLim = yForGb(Math.min(8.1, gomemlimit));
+      gcOut.push('<line x1="' + x0 + '" y1="' + yLim + '" x2="' + x1 + '" y2="' + yLim + '" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5,3"/>');
+      gcOut.push('<text x="' + (x0 + 5) + '" y="' + (yLim - 4) + '" font-size="9" font-weight="700" fill="var(--warn)">GOMEMLIMIT = ' + gomemlimit.toFixed(1) + ' GB</text>');
+    }
+
+    // Sawtooth path
+    var yPeak = yForGb(Math.min(8.1, effectivePeak));
+    var stepW = w / cycles;
+    var pts = ['M ' + x0 + ' ' + yLive];
+    for (var c = 0; c < cycles; c++) {
+      var sx = x0 + c * stepW;
+      var peakX = sx + stepW * 0.86;
+      var endX = sx + stepW;
+      pts.push('L ' + peakX.toFixed(1) + ' ' + yPeak);
+      pts.push('L ' + endX.toFixed(1) + ' ' + yLive);
+    }
+    var strokeCol = (oom || spiral) ? 'var(--bad)' : 'var(--accent)';
+    gcOut.push('<path d="' + pts.join(' ') + '" fill="none" stroke="' + strokeCol + '" stroke-width="1.8"/>');
+    gcOut.push('<text x="235" y="202" font-size="9" fill="var(--muted)" text-anchor="middle">10s Timeline (' + cycles + ' GC cycles | TargetHeap = min(GOMEMLIMIT, Live*(1+GOGC/100)) = ' + effectivePeak.toFixed(2) + ' GB)</text>');
+    document.getElementById('gcSvg').innerHTML = gcOut.join('');
+
+    // Draw CFS Quota SVG
+    var cfsOut = [];
+    var cx0 = 56, cx1 = 426, cw = cx1 - cx0;
+    cfsOut.push('<rect x="' + cx0 + '" y="14" width="' + cw + '" height="172" fill="var(--panel-alt)" rx="4"/>');
+    var shownRows = Math.min(8, procs);
+    var rowH = Math.floor(156 / shownRows);
+    var runW = (burnWallMs / 100) * cw;
+
+    if (throttledMs > 0) {
+      cfsOut.push('<rect x="' + (cx0 + runW) + '" y="14" width="' + (cw - runW) + '" height="172" fill="rgba(220,38,38,0.12)"/>');
+      cfsOut.push('<line x1="' + (cx0 + runW) + '" y1="14" x2="' + (cx0 + runW) + '" y2="186" stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="3,2"/>');
+      cfsOut.push('<text x="' + (cx0 + runW + (cw - runW) / 2) + '" y="102" font-size="10" font-weight="700" fill="var(--bad)" text-anchor="middle">CFS THROTTLED (' + throttledMs.toFixed(1) + ' ms)</text>');
+      cfsOut.push('<text x="' + (cx0 + runW + (cw - runW) / 2) + '" y="116" font-size="8.8" fill="var(--bad)" text-anchor="middle">200ms quota exhausted in ' + burnWallMs.toFixed(1) + 'ms!</text>');
+    }
+
+    for (var r = 0; r < shownRows; r++) {
+      var ry = 20 + r * rowH;
+      var lbl = (r === shownRows - 1 && procs > shownRows) ? ('..P' + (procs - 1)) : ('P' + r + '/M' + r);
+      cfsOut.push('<text x="50" y="' + (ry + Math.min(12, rowH - 3)) + '" font-size="9" fill="var(--muted)" text-anchor="end">' + lbl + '</text>');
+      cfsOut.push('<rect x="' + cx0 + '" y="' + ry + '" width="' + Math.max(3, runW - 1) + '" height="' + Math.max(8, rowH - 5) + '" rx="2" fill="var(--good)" opacity="0.85"/>');
+    }
+
+    [0, 25, 50, 75, 100].forEach(function(ms) {
+      var mx = cx0 + (ms / 100) * cw;
+      cfsOut.push('<text x="' + mx + '" y="202" font-size="9" fill="var(--muted)" text-anchor="middle">' + ms + 'ms</text>');
+    });
+    document.getElementById('cfsSvg').innerHTML = cfsOut.join('');
+
+    // Diagnostic explanation
+    var msg = '';
+    if (oom) {
+      msg = 'DIAGNOSIS: With GOMEMLIMIT disabled/too high, GOGC=' + gogc + '% waits until ' + effectivePeak.toFixed(2) + ' GB before finishing GC, crossing the 6.0 GB container cgroup limit -> Kernel OOMKills the Go pod (Exit 137).';
+    } else if (spiral && throttledMs > 0) {
+      msg = 'COMPOUND OUTAGE: LiveHeap consumes ' + Math.round((live / gomemlimit) * 100) + '% of GOMEMLIMIT (triggering back-to-back GC + ' + assistMs.toFixed(0) + 'ms Mark Assist) AND GOMAXPROCS=' + procs + ' burns 200ms CFS quota in ' + burnWallMs.toFixed(1) + 'ms!';
+    } else if (spiral) {
+      msg = 'GC DEATH SPIRAL: LiveHeap (' + live.toFixed(1) + ' GB) is ' + Math.round((live / gomemlimit) * 100) + '% of GOMEMLIMIT (' + gomemlimit.toFixed(1) + ' GB). Only ' + (headroom * 1024).toFixed(0) + ' MB of allocation runway remains—HTTP goroutines stall in runtime.gcAssistAlloc (+' + assistMs.toFixed(0) + ' ms).';
+    } else if (throttledMs > 0) {
+      msg = 'K8S CFS QUOTA TRAP: ' + activeThreads + ' OS threads burn the 200ms CPU quota in ' + burnWallMs.toFixed(1) + 'ms wall time; Linux CFS freezes ALL goroutines for the remaining ' + throttledMs.toFixed(1) + 'ms of the 100ms period! Match GOMAXPROCS to limits.cpu (Go 1.25+ default / automaxprocs).';
+    } else {
+      msg = 'HEALTHY OPERATING ENVELOPE: TargetHeap (' + effectivePeak.toFixed(2) + ' GB) stays safely below 6.0 GB cgroup max with ' + headroom.toFixed(2) + ' GB runway, and GOMAXPROCS=' + procs + ' matches the 2-CPU quota with 0ms CFS throttling.';
+    }
+    document.getElementById('diagText').textContent = msg;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ### Catching Rare p99.9 Spikes in Production: Go `trace.FlightRecorder`
 Standard `pprof` CPU sampling (`100 Hz`) averages over 30 seconds and completely washes out a single `180 ms` tail-latency stall. Go's **`runtime/trace.FlightRecorder`** (`golang.org/x/exp/trace` -> standard library `runtime/trace` in Go `1.25+`) maintains a `< 1%` overhead **in-memory ring buffer** of the last few seconds of exact goroutine scheduling, syscall, mutex, and `gcAssistAlloc` events—writing a snapshot to disk **only when a request actually breaches your SLA**!
 

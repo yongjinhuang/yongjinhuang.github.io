@@ -76,7 +76,8 @@ func main() {
     defer db.Close()
 
     orderRepo := repository.NewOrderRepository(db)
-    orderSvc := service.NewOrderService(orderRepo)
+    paymentClient := repository.NewStripePaymentClient(cfg.StripeSecretKey)
+    orderSvc := service.NewOrderService(orderRepo, paymentClient)
     orderHandler := handler.NewOrderHandler(orderSvc)
 
     r := gin.Default()
@@ -275,6 +276,398 @@ func processItems(ctx context.Context, items []Item, concurrency int) []Result {
     }
     return output
 }
+```
+
+```html preview title="Go G-M-P Work-Stealing Scheduler vs Python asyncio / GIL Execution Visualizer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Go G-M-P vs Python asyncio Visualizer</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 8px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 2px; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); border-radius: 6px; padding: 4px 8px; font-size: 11px;
+    font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 7px;
+  }
+  .metric {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 9px; font-variant-numeric: tabular-nums;
+  }
+  .metric .k { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .metric .v { font-size: 13px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px; }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px 6px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .explain {
+    font-size: 11.5px; color: var(--muted); padding: 6px 10px;
+    background: var(--panel-alt); border-radius: 7px; border-left: 3px solid var(--accent);
+  }
+  .explain strong { color: var(--ink); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @keyframes stealDash { to { stroke-dashoffset: -16; } }
+  .steal-arc { stroke-dasharray: 5 3; animation: stealDash 0.65s linear infinite; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="grp">
+      <span class="lbl">Workload</span>
+      <button type="button" id="wl-mixed" class="active">Mixed CPU + I/O</button>
+      <button type="button" id="wl-io">Pure I/O Fan-Out</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Python Mode</span>
+      <button type="button" id="py-gil" class="active">asyncio + GIL (1 Thread)</button>
+      <button type="button" id="py-pool">3.13t Free-Thread / Pool</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Tick</span>
+      <button type="button" id="btn-step">Step +10ms</button>
+      <button type="button" id="btn-play">Auto-Play</button>
+      <button type="button" id="btn-reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Scheduler Tick</div><div class="v" id="m-tick">T = 20ms (Step 3/6)</div></div>
+    <div class="metric"><div class="k">Go (GOMAXPROCS=2)</div><div class="v" id="m-go">P99: 28ms · 1 Steal</div></div>
+    <div class="metric"><div class="k">Python Latency</div><div class="v" id="m-py">P99: 112ms · Starved!</div></div>
+    <div class="metric"><div class="k">Loop Block / Steals</div><div class="v" id="m-ev">GIL Held 40ms / Steal ½ LRQ</div></div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="sched-svg" viewBox="0 0 880 278" role="img" aria-label="Go G-M-P scheduler vs Python asyncio event loop"></svg>
+  </div>
+
+  <div class="explain" id="note-box"></div>
+</div>
+
+<script>
+(function () {
+  var state = { workload: 'mixed', pyMode: 'gil', step: 2, timer: null };
+
+  // 6 deterministic 10ms frames showing enqueue, netpoller park, work-stealing, sysmon preempt, and completion
+  var mixedFrames = [
+    {
+      t: 0,
+      p0Run: 'G1 [CPU hash]', p0Q: ['G2 [I/O]', 'G3 [CPU]', 'G4 [I/O]'],
+      p1Run: 'G5 [I/O rpc]', p1Q: ['G6 [I/O]'],
+      netpoll: [], steal: false, preempt: false, goDone: 0,
+      pyGilRun: 'coro_1 [CPU hash 0/40ms]', pyGilQ: ['coro_2 [I/O]', 'coro_3 [CPU]', 'coro_4 [I/O]'], pySelector: ['coro_5 [sock]', 'coro_6 [sock]'], pyStarved: false, pyDone: 0,
+      pyPar0: 'W0: coro_1 [CPU]', pyPar1: 'W1: coro_3 [CPU]', pyParLoop: 'Loop: coro_2,4,5,6 → epoll', pyParDone: 0
+    },
+    {
+      t: 10,
+      p0Run: 'G3 [CPU preempt]', p0Q: ['G1 [10ms slice]', 'G4 [I/O]'],
+      p1Run: 'G6 [I/O rpc]', p1Q: [],
+      netpoll: ['G2 [kqueue]', 'G5 [kqueue]'], steal: false, preempt: true, goDone: 0,
+      pyGilRun: 'coro_1 [CPU BLOCKS LOOP!]', pyGilQ: ['coro_2 [WAIT]', 'coro_4 [WAIT]', 'coro_5 [READY!]'], pySelector: ['coro_6 [sock]'], pyStarved: true, pyDone: 0,
+      pyPar0: 'W0: coro_1 [CPU]', pyPar1: 'W1: coro_3 [CPU]', pyParLoop: 'Loop: coro_5,6 I/O callbacks!', pyParDone: 2
+    },
+    {
+      t: 20,
+      p0Run: 'G3 [CPU done]', p0Q: ['G1 [CPU]'],
+      p1Run: 'G4 [STOLEN ½!]', p1Q: ['G2 [woke]'],
+      netpoll: ['G5 [kqueue]', 'G6 [kqueue]'], steal: true, preempt: false, goDone: 1,
+      pyGilRun: 'coro_1 [CPU BLOCKS 30ms!]', pyGilQ: ['coro_5 [STARVED]', 'coro_6 [STARVED]', 'coro_2 [WAIT]'], pySelector: [], pyStarved: true, pyDone: 0,
+      pyPar0: 'W0: coro_1 [done]', pyPar1: 'W1: coro_3 [done]', pyParLoop: 'Loop: coro_2,4 I/O complete', pyParDone: 4
+    },
+    {
+      t: 30,
+      p0Run: 'G1 [CPU finish]', p0Q: [],
+      p1Run: 'G2 [I/O resp]', p1Q: ['G5 [woke]', 'G6 [woke]'],
+      netpoll: ['G4 [kqueue]'], steal: false, preempt: false, goDone: 3,
+      pyGilRun: 'coro_1 [CPU 40ms end]', pyGilQ: ['coro_5 [STARVED 30ms]', 'coro_6 [STARVED]', 'coro_3 [CPU]'], pySelector: [], pyStarved: true, pyDone: 1,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'All 6 tasks complete (32ms)', pyParDone: 6
+    },
+    {
+      t: 40,
+      p0Run: 'G5 [STOLEN ½!]', p0Q: [],
+      p1Run: 'G6 [I/O resp]', p1Q: ['G4 [woke]'],
+      netpoll: [], steal: true, preempt: false, goDone: 5,
+      pyGilRun: 'coro_3 [CPU BLOCKS AGAIN!]', pyGilQ: ['coro_5 [woke]', 'coro_6 [woke]', 'coro_2 [I/O]'], pySelector: [], pyStarved: true, pyDone: 2,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'All 6 tasks complete (32ms)', pyParDone: 6
+    },
+    {
+      t: 50,
+      p0Run: 'Idle (P0 parked)', p0Q: [],
+      p1Run: 'G4 [done · 28ms]', p1Q: [],
+      netpoll: [], steal: false, preempt: false, goDone: 6,
+      pyGilRun: 'Draining starved I/O...', pyGilQ: ['coro_4 [late]'], pySelector: [], pyStarved: false, pyDone: 5,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'All 6 tasks complete (32ms)', pyParDone: 6
+    }
+  ];
+
+  var ioFrames = [
+    {
+      t: 0,
+      p0Run: 'G1 [dial TCP]', p0Q: ['G2 [I/O]', 'G3 [I/O]'],
+      p1Run: 'G4 [dial TCP]', p1Q: ['G5 [I/O]', 'G6 [I/O]'],
+      netpoll: [], steal: false, preempt: false, goDone: 0,
+      pyGilRun: 'coro_1 [await send]', pyGilQ: ['coro_2..6 [yield]'], pySelector: [], pyStarved: false, pyDone: 0,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'Loop: 6 sockets registered', pyParDone: 0
+    },
+    {
+      t: 10,
+      p0Run: 'G3 [park→epoll]', p0Q: [],
+      p1Run: 'G6 [park→epoll]', p1Q: [],
+      netpoll: ['G1', 'G2', 'G4', 'G5'], steal: false, preempt: false, goDone: 0,
+      pyGilRun: 'Selector epoll_wait()', pyGilQ: [], pySelector: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'], pyStarved: false, pyDone: 0,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'epoll_wait() non-blocking', pyParDone: 0
+    },
+    {
+      t: 20,
+      p0Run: 'G1 [JSON parse]', p0Q: ['G2 [ready]', 'G4 [ready]'],
+      p1Run: 'G5 [JSON parse]', p1Q: [],
+      netpoll: ['G3', 'G6'], steal: true, preempt: false, goDone: 2,
+      pyGilRun: 'coro_1,2 [resume fast]', pyGilQ: ['coro_4,5 [ready]'], pySelector: ['c3', 'c6'], pyStarved: false, pyDone: 2,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'Loop: 4 sockets readable', pyParDone: 2
+    },
+    {
+      t: 30,
+      p0Run: 'G4 [done]', p0Q: [],
+      p1Run: 'G3 [woke→done]', p1Q: ['G6 [woke]'],
+      netpoll: [], steal: false, preempt: false, goDone: 5,
+      pyGilRun: 'coro_3,6 [resume fast]', pyGilQ: [], pySelector: [], pyStarved: false, pyDone: 5,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'Loop: finishing c6', pyParDone: 5
+    },
+    {
+      t: 40,
+      p0Run: 'All 6 Done (22ms)', p0Q: [],
+      p1Run: 'All 6 Done (22ms)', p1Q: [],
+      netpoll: [], steal: false, preempt: false, goDone: 6,
+      pyGilRun: 'All 6 Done (24ms)', pyGilQ: [], pySelector: [], pyStarved: false, pyDone: 6,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'All 6 Done (25ms + IPC)', pyParDone: 6
+    },
+    {
+      t: 50,
+      p0Run: 'All 6 Done (22ms)', p0Q: [],
+      p1Run: 'All 6 Done (22ms)', p1Q: [],
+      netpoll: [], steal: false, preempt: false, goDone: 6,
+      pyGilRun: 'All 6 Done (24ms)', pyGilQ: [], pySelector: [], pyStarved: false, pyDone: 6,
+      pyPar0: 'W0: idle', pyPar1: 'W1: idle', pyParLoop: 'All 6 Done (25ms + IPC)', pyParDone: 6
+    }
+  ];
+
+  var svg = document.getElementById('sched-svg');
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function drawPill(x, y, w, h, label, stroke, fill) {
+    svg.appendChild(el('rect', { x: x, y: y, width: w, height: h, rx: 5, fill: fill || 'var(--panel)', stroke: stroke || 'var(--border)', 'stroke-width': '1.3' }));
+    svg.appendChild(el('text', { x: x + 7, y: y + h / 2 + 3.5, fill: 'var(--ink)', 'font-size': '9.6', 'font-family': 'monospace', 'font-weight': '600' }, label));
+  }
+
+  function render() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var frames = state.workload === 'mixed' ? mixedFrames : ioFrames;
+    var f = frames[state.step];
+    var isMixed = state.workload === 'mixed';
+    var isGil = state.pyMode === 'gil';
+
+    var defs = el('defs', {});
+    var mk = el('marker', { id: 's-arr', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--good)' }));
+    defs.appendChild(mk);
+    svg.appendChild(defs);
+
+    // Column Headers & Divider
+    svg.appendChild(el('text', { x: 16, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      'GO RUNTIME SCHEDULER (M:N · 2KB Goroutines · Preemptive + Work-Stealing)'));
+    svg.appendChild(el('text', { x: 458, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      isGil ? 'PYTHON CPython: SINGLE-THREADED asyncio LOOP + GIL' : 'PYTHON 3.13t FREE-THREADED / ProcessPoolExecutor'));
+    svg.appendChild(el('line', { x1: 440, y1: 8, x2: 440, y2: 270, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+
+    // GO SIDE: P0/M0 and P1/M1
+    var pBoxes = [
+      { title: 'Processor P0 ⇄ OS Thread M0', y: 30, run: f.p0Run, q: f.p0Q },
+      { title: 'Processor P1 ⇄ OS Thread M1', y: 118, run: f.p1Run, q: f.p1Q }
+    ];
+    pBoxes.forEach(function (pb) {
+      svg.appendChild(el('rect', { x: 16, y: pb.y, width: 408, height: 76, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-width': '1.2' }));
+      svg.appendChild(el('text', { x: 25, y: pb.y + 15, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, pb.title));
+      drawPill(25, pb.y + 23, 148, 24, pb.run, 'var(--accent)', 'rgba(37,99,235,0.12)');
+      svg.appendChild(el('text', { x: 182, y: pb.y + 38, fill: 'var(--muted)', 'font-size': '9.5', 'font-weight': '700' }, 'LRQ:'));
+      if (pb.q.length === 0) {
+        svg.appendChild(el('text', { x: 214, y: pb.y + 38, fill: 'var(--muted)', 'font-size': '9.5', 'font-family': 'monospace' }, '[empty]'));
+      } else {
+        pb.q.forEach(function (gName, gi) {
+          drawPill(212 + gi * 68, pb.y + 23, 64, 24, gName.split(' ')[0], 'var(--border)', 'var(--panel)');
+        });
+      }
+      svg.appendChild(el('text', { x: 25, y: pb.y + 64, fill: 'var(--muted)', 'font-size': '9.2', 'font-family': 'monospace' },
+        f.preempt ? '⚡ sysmon 10ms async signal preempted CPU loop' : 'Stack: 2KB dynamic · Non-blocking netpoll park'));
+    });
+
+    // Work-stealing animated arc between P0 LRQ and P1
+    if (f.steal) {
+      svg.appendChild(el('path', {
+        d: 'M 260 78 C 290 98, 290 112, 245 138',
+        stroke: 'var(--good)', 'stroke-width': '2.2', fill: 'none', class: 'steal-arc', 'marker-end': 'url(#s-arr)'
+      }));
+      svg.appendChild(el('text', { x: 282, y: 111, fill: 'var(--good)', 'font-size': '9.6', 'font-weight': '700' }, 'Steals ½ LRQ!'));
+    }
+
+    // Netpoller bar
+    svg.appendChild(el('rect', { x: 16, y: 206, width: 408, height: 60, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--good)', 'stroke-width': '1.3' }));
+    svg.appendChild(el('text', { x: 25, y: 222, fill: 'var(--good)', 'font-size': '10', 'font-weight': '700' },
+      'Go Netpoller (epoll / kqueue / IOCP) — Completed: ' + f.goDone + '/6'));
+    svg.appendChild(el('text', { x: 25, y: 244, fill: 'var(--ink)', 'font-size': '9.6', 'font-family': 'monospace' },
+      f.netpoll.length ? 'Parked off OS thread: ' + f.netpoll.join(' · ') : '0 goroutines waiting on socket readiness'));
+
+    // PYTHON SIDE
+    if (isGil) {
+      var loopCol = f.pyStarved ? 'var(--bad)' : 'var(--accent)';
+      svg.appendChild(el('rect', { x: 456, y: 30, width: 408, height: 112, rx: 7, fill: 'var(--panel-alt)', stroke: loopCol, 'stroke-width': f.pyStarved ? '2' : '1.3' }));
+      svg.appendChild(el('text', { x: 466, y: 46, fill: loopCol, 'font-size': '10', 'font-weight': '700' },
+        f.pyStarved ? 'Single OS Thread (GIL LOCKED BY CPU COROUTINE!)' : 'Single OS Thread · asyncio Event Loop'));
+      drawPill(466, 55, 220, 26, f.pyGilRun, loopCol, f.pyStarved ? 'rgba(220,38,38,0.14)' : 'rgba(37,99,235,0.12)');
+      svg.appendChild(el('text', { x: 696, y: 72, fill: 'var(--muted)', 'font-size': '9.6', 'font-family': 'monospace' }, 'Done: ' + f.pyDone + '/6'));
+
+      svg.appendChild(el('text', { x: 466, y: 99, fill: 'var(--muted)', 'font-size': '9.4', 'font-weight': '700' }, 'Ready Callback Queue (cooperative — cannot preempt!):'));
+      svg.appendChild(el('text', { x: 466, y: 118, fill: f.pyStarved ? 'var(--bad)' : 'var(--ink)', 'font-size': '9.5', 'font-family': 'monospace' },
+        f.pyGilQ.length ? f.pyGilQ.join(' → ') : '[queue empty — loop responsive]'));
+
+      svg.appendChild(el('rect', { x: 456, y: 156, width: 408, height: 110, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-width': '1.2' }));
+      svg.appendChild(el('text', { x: 466, y: 173, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, 'OS Selector (epoll / kqueue) + Idle CPU Core #2'));
+      svg.appendChild(el('text', { x: 466, y: 194, fill: 'var(--muted)', 'font-size': '9.5', 'font-family': 'monospace' },
+        'Sockets waiting: ' + (f.pySelector.length ? f.pySelector.join(', ') : 'none (events ready, waiting on loop)')));
+      drawPill(466, 208, 386, 44, isMixed ? 'CPU Core #2: IDLE (GIL prevents parallel bytecode on 1 process)' : 'CPU Core #2: IDLE (Single-core asyncio handles pure I/O fine)', 'var(--border)', 'var(--panel)');
+    } else {
+      svg.appendChild(el('rect', { x: 456, y: 30, width: 408, height: 76, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--good)', 'stroke-width': '1.4' }));
+      svg.appendChild(el('text', { x: 466, y: 46, fill: 'var(--good)', 'font-size': '10', 'font-weight': '700' }, 'Async Event Loop Thread (Unblocked for Socket I/O)'));
+      drawPill(466, 55, 386, 26, f.pyParLoop, 'var(--good)', 'rgba(5,150,105,0.12)');
+      svg.appendChild(el('text', { x: 466, y: 97, fill: 'var(--muted)', 'font-size': '9.3', 'font-family': 'monospace' }, 'loop.run_in_executor() offloads CPU work · Completed: ' + f.pyParDone + '/6'));
+
+      svg.appendChild(el('rect', { x: 456, y: 118, width: 408, height: 148, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--accent)', 'stroke-width': '1.3' }));
+      svg.appendChild(el('text', { x: 466, y: 135, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, 'Parallel CPU Workers (3.13t --disable-gil OR ProcessPool)'));
+      drawPill(466, 146, 386, 30, f.pyPar0, 'var(--accent)', 'var(--panel)');
+      drawPill(466, 184, 386, 30, f.pyPar1, 'var(--accent)', 'var(--panel)');
+      svg.appendChild(el('text', { x: 466, y: 234, fill: 'var(--muted)', 'font-size': '9.2', 'font-family': 'monospace' },
+        'Trade-off: ProcessPool ~50MB RAM/worker + pickle IPC; 3.13t ~5-10% single-thread overhead'));
+    }
+
+    // Metrics
+    document.getElementById('m-tick').textContent = 'T = ' + f.t + 'ms (Step ' + (state.step + 1) + '/6)';
+    document.getElementById('m-go').textContent = isMixed ? 'P99: 28ms · 2 Steals' : 'P99: 22ms · 1 Steal';
+    if (isMixed && isGil) {
+      document.getElementById('m-py').textContent = 'P99: 112ms · Starved!';
+      document.getElementById('m-ev').textContent = 'Loop Frozen 40ms/CPU task';
+      document.getElementById('note-box').innerHTML =
+        '<strong>Why Mixed CPU + I/O Breaks Single-Thread <span class="mono">asyncio</span>:</strong> Go\'s <span class="mono">sysmon</span> preempts CPU-bound <span class="mono">G1</span> every ~10ms and <span class="mono">P1</span> steals half of <span class="mono">P0</span>\'s local run queue so ready I/O goroutines finish immediately. In CPython <span class="mono">asyncio</span>, cooperative <span class="mono">await</span> never interrupts synchronous CPU work—<span class="mono">coro_1</span> holds the event loop &amp; GIL for 40ms straight, starving ready socket callbacks.';
+    } else if (isMixed && !isGil) {
+      document.getElementById('m-py').textContent = 'P99: 32ms · Unblocked';
+      document.getElementById('m-ev').textContent = 'Offloaded via Executor';
+      document.getElementById('note-box').innerHTML =
+        '<strong>CPU Offload Restores Tail Latency:</strong> Dispatching CPU-heavy tasks via <span class="mono">loop.run_in_executor()</span> (to a <span class="mono">ProcessPoolExecutor</span> or Python 3.13t free-threaded worker pool) keeps the <span class="mono">asyncio</span> event loop responsive to <span class="mono">epoll/kqueue</span> wakeups, at the cost of higher memory footprint or IPC serialization.';
+    } else {
+      document.getElementById('m-py').textContent = isGil ? 'P99: 24ms · Responsive' : 'P99: 25ms · Responsive';
+      document.getElementById('m-ev').textContent = '0ms Loop Block · Pure I/O';
+      document.getElementById('note-box').innerHTML =
+        '<strong>Pure Network I/O Parity:</strong> When tasks spend 99% of wall-clock waiting on sockets, both Go\'s netpoller and Python\'s <span class="mono">asyncio</span> selector park descriptors in kernel <span class="mono">epoll/kqueue</span> with near-zero thread overhead. Go\'s advantage emerges as CPU serialization/JSON/crypto work mixes in.';
+    }
+  }
+
+  document.getElementById('wl-mixed').addEventListener('click', function () {
+    state.workload = 'mixed'; state.step = 2;
+    this.classList.add('active'); document.getElementById('wl-io').classList.remove('active');
+    render();
+  });
+  document.getElementById('wl-io').addEventListener('click', function () {
+    state.workload = 'io'; state.step = 2;
+    this.classList.add('active'); document.getElementById('wl-mixed').classList.remove('active');
+    render();
+  });
+  document.getElementById('py-gil').addEventListener('click', function () {
+    state.pyMode = 'gil';
+    this.classList.add('active'); document.getElementById('py-pool').classList.remove('active');
+    render();
+  });
+  document.getElementById('py-pool').addEventListener('click', function () {
+    state.pyMode = 'pool';
+    this.classList.add('active'); document.getElementById('py-gil').classList.remove('active');
+    render();
+  });
+  document.getElementById('btn-step').addEventListener('click', function () {
+    state.step = (state.step + 1) % 6;
+    render();
+  });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; document.getElementById('btn-play').textContent = 'Auto-Play'; }
+    state.step = 0;
+    render();
+  });
+  document.getElementById('btn-play').addEventListener('click', function () {
+    var btn = this;
+    if (state.timer) {
+      clearInterval(state.timer); state.timer = null; btn.textContent = 'Auto-Play'; btn.classList.remove('active');
+    } else {
+      btn.textContent = 'Pause'; btn.classList.add('active');
+      state.timer = setInterval(function () {
+        state.step = (state.step + 1) % 6;
+        render();
+      }, 950);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
 ```
 
 #### 4. Context
@@ -1153,12 +1546,24 @@ func Auth(secret string) gin.HandlerFunc {
             return
         }
 
+        if !strings.HasPrefix(authHeader, "Bearer ") {
+            c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+                "error": "Bearer token required",
+            })
+            return
+        }
+
         tokenString := strings.TrimPrefix(authHeader, "Bearer ")
         claims := &jwt.RegisteredClaims{}
 
-        token, err := jwt.ParseWithClaims(tokenString, claims, func(t *jwt.Token) (interface{}, error) {
-            return []byte(secret), nil
-        })
+        token, err := jwt.ParseWithClaims(
+            tokenString,
+            claims,
+            func(t *jwt.Token) (interface{}, error) {
+                return []byte(secret), nil
+            },
+            jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
+        )
 
         if err != nil || !token.Valid {
             c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{

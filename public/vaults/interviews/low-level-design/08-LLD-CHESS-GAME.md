@@ -100,7 +100,7 @@ classDiagram
         +Piece captured_piece
     }
     class Board {
-        +List~List~Piece~~ grid
+        +Piece[][] grid
         +get_piece(pos) Piece
         +move_piece(from_pos, to_pos) Move
         +is_under_attack(pos, by_color) bool

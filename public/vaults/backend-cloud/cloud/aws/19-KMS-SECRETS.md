@@ -217,17 +217,37 @@ Secrets Manager has built-in rotation support for:
 
 ### Lambda
 
+Initialize the SDK client and an in-memory TTL cache outside `handler()` so warm execution environments reuse decrypted credentials instead of calling Secrets Manager (and incurring KMS decryption latency/cost) on every invocation:
+
 ```python
-import boto3
 import json
+import time
+import boto3
+
+client = boto3.client('secretsmanager')
+_secret_cache: dict[str, tuple[dict, float]] = {}
+CACHE_TTL_SECONDS = 300
+
+
+def get_secret(secret_id: str) -> dict:
+    now = time.monotonic()
+    cached = _secret_cache.get(secret_id)
+    if cached and cached[1] > now:
+        return cached[0]
+
+    response = client.get_secret_value(SecretId=secret_id)
+    secret = json.loads(response['SecretString'])
+    _secret_cache[secret_id] = (secret, now + CACHE_TTL_SECONDS)
+    return secret
+
 
 def handler(event, context):
-    client = boto3.client('secretsmanager')
-    response = client.get_secret_value(SecretId='prod/myapp/db-credentials')
-    secret = json.loads(response['SecretString'])
+    secret = get_secret('prod/myapp/db-credentials')
     db_host = secret['host']
     db_password = secret['password']
 ```
+
+Alternatively, attach the **AWS Parameters and Secrets Lambda Extension** layer, which runs a local HTTP cache at `http://localhost:2773`.
 
 ### ECS Task Definition
 
@@ -321,4 +341,4 @@ aws secretsmanager restore-secret --secret-id my-secret
 | 4 KB direct encryption limit     | KMS Encrypt API only handles up to 4 KB. Use envelope encryption (GenerateDataKey) for larger payloads.                                                    |
 | Imported key material            | Cannot be automatically rotated. Must manually create new key and re-encrypt data.                                                                         |
 | Secret version staging           | During rotation, `AWSPENDING` label exists temporarily. Applications should always request `AWSCURRENT`.                                                   |
-| Parameter Store free tier limits | Standard parameters: 10,000 max, 4 KB max size, no throughput limit. Advanced: $0.05/parameter/month.                                                      |
+| Parameter Store free tier limits | Standard parameters: 10,000 max, 4 KB max size, 40 TPS shared default throughput limit (up to 10,000 TPS requires paid High-Throughput mode). Advanced: $0.05/parameter/month. |

@@ -180,14 +180,19 @@ rule is absolute: **source code dependencies must point inward**.
 
 ```mermaid
 flowchart TD
-    subgraph Outer["4. FRAMEWORKS &amp; DRIVERS (Web framework, DB, UI, external services)"]
-        subgraph Adapters["3. INTERFACE ADAPTERS (Controllers, Presenters, Gateways, Repositories)"]
-            subgraph UseCases["2. USE CASES (Application business rules, orchestration)"]
-                Entities["1. ENTITIES<br/>(Enterprise business rules, core domain objects)"]
+    subgraph Outer["4. FRAMEWORKS &amp; DRIVERS"]
+        FW["Web Framework, DB, UI, External Services"]
+        subgraph Adapters["3. INTERFACE ADAPTERS"]
+            AD["Controllers, Presenters, Gateways, Repositories"]
+            subgraph UseCases["2. USE CASES"]
+                UC["Application Business Rules &amp; Orchestration"]
+                subgraph Inner["1. ENTITIES"]
+                    EN["Enterprise Business Rules &amp; Core Domain Objects"]
+                end
             end
         end
     end
-    Outer -->|"Dependencies ALWAYS point inward"| Adapters --> UseCases --> Entities
+    FW -->|"depends inward"| AD -->|"depends inward"| UC -->|"depends inward"| EN
 ```
 
 **The Four Layers:**
@@ -513,6 +518,7 @@ def create_order(customer_email, items, db_path="orders.db"):
 
 from dataclasses import dataclass, field
 from abc import ABC, abstractmethod
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -592,7 +598,7 @@ class CreateOrderUseCase:
         self._discount = discount_policy or DiscountPolicy()
 
     def execute(self, customer_email: str,
-                items: list[dict[str, any]]) -> OrderEntity:
+                items: list[dict[str, Any]]) -> OrderEntity:
         # Validation
         if not customer_email or "@" not in customer_email:
             raise ValueError("Invalid email address")

@@ -58,7 +58,7 @@ flowchart TD
         B1["Broker 1<br/>- Topic-A Part-1 (Leader)<br/>- Topic-B Part-0 (Replica)"]
         B2["Broker 2<br/>- Topic-A Part-2 (Leader)<br/>- Topic-B Part-0 (Replica)"]
         B3["Broker 3<br/>- Topic-B Part-0 (Leader)<br/>- Topic-A Part-0 (Replica)"]
-        KRaft["ZooKeeper / KRaft Controller<br/>- Broker metadata &amp; Leader election<br/>- Topic config &amp; Cluster membership"]
+        KRaft["KRaft Controller (ZooKeeper removed in Kafka 4.0)<br/>- Broker metadata &amp; Leader election<br/>- Topic config &amp; Cluster membership"]
     end
     Cluster --> Consumers["Consumers"]
 ```
@@ -69,10 +69,10 @@ flowchart TD
 |---------|---------------|---------------------|
 | Metadata store | External ZK ensemble | Internal Raft consensus |
 | Dependency | Requires ZK cluster | Self-contained |
-| Scalability | ZK can be bottleneck | Better scaling |
+| Scalability | ZK can be bottleneck | Millions of partitions |
 | Operations | Two systems to manage | Single system |
-| Status | Deprecated (Kafka 3.5+) | Production-ready (Kafka 3.3+) |
-| Migration | Legacy clusters | New default |
+| Status | Deprecated (3.5+); **removed in Kafka 4.0** | Production-ready (3.3+); sole mode in 4.0+ |
+| Migration | Legacy 2.x/3.x clusters only | Required for Kafka 4.0+ |
 
 ### Broker Responsibilities
 
@@ -183,14 +183,14 @@ sequenceDiagram
     participant P as "Producer"
     participant B as "Broker"
 
-    rect rgb(60, 30, 30)
+    rect rgba(239, 68, 68, 0.12)
     Note over P,B: Without Idempotency
     P->>B: send(msg) — Broker writes msg
     B--xP: ack lost
     P->>B: retry(msg) — Broker writes DUPLICATE msg
     end
 
-    rect rgb(30, 60, 40)
+    rect rgba(16, 185, 129, 0.12)
     Note over P,B: With Idempotency (enable.idempotence=true)
     P->>B: send(PID=1, seq=0) — Broker writes msg
     B--xP: ack lost
@@ -653,11 +653,11 @@ Before compaction:
   Value:   1    2    3    4    5    6    7    8    9
 
 After compaction:
-  Offset:  5    6    7    8
-  Key:     A    C    A    B
-  Value:   6    7    8    9
+  Offset:  6    7    8
+  Key:     C    A    B
+  Value:   7    8    9
 
-Only the LATEST value for each key is retained.
+Only the LATEST value for each key is retained (older offsets 0-5, including Key A = 6, are removed).
 Useful for: changelogs, KTable state, configuration topics
 ```
 

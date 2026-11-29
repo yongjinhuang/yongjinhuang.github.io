@@ -211,13 +211,13 @@ class StripedHashMap:
         self._size = 0
         self._size_lock = threading.Lock()
 
-    def _stripe_index(self, key) -> int:
-        """Map a key to a stripe (lock index)."""
-        return hash(key) % self._num_stripes
-
     def _bucket_index(self, key) -> int:
         """Map a key to a bucket."""
         return hash(key) % len(self._buckets)
+
+    def _stripe_index(self, key) -> int:
+        """Map a bucket to a stripe (lock index) so every bucket has one owning lock."""
+        return self._bucket_index(key) % self._num_stripes
 
     def get(self, key):
         """O(1) average lookup with stripe-level locking."""

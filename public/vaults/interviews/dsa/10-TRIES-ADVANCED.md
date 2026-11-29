@@ -16,10 +16,10 @@ root to marked nodes represent complete words.
 
 **Properties:**
 
-- Insertion: O(m) where m = word length
-- Search: O(m)
-- Prefix search: O(m)
-- Space: O(ALPHABET*SIZE * m \_ n) where n = number of words
+- Insertion: `O(m)` where `m` = word length
+- Search: `O(m)`
+- Prefix search: `O(m)`
+- Space: `O(ALPHABET_SIZE * m * n)` where `n` = number of words
 
 ### 1.2 Trie Implementation
 
@@ -73,13 +73,13 @@ class Trie:
 
 ### 1.3 When to Use a Trie vs Hash Set
 
-| Feature           | Trie                       | Hash Set                     |
-| ----------------- | -------------------------- | ---------------------------- |
-| Exact word lookup | O(m)                       | O(m) average                 |
-| Prefix matching   | O(m)                       | O(n \* m) -- check all words |
-| Autocomplete      | Natural                    | Not supported                |
-| Space             | Higher (one node per char) | Lower (one entry per word)   |
-| Wildcard search   | O(26^m) but feasible       | Impossible efficiently       |
+| Feature           | Trie                       | Hash Set                       |
+| ----------------- | -------------------------- | ------------------------------ |
+| Exact word lookup | `O(m)`                     | `O(m)` average                 |
+| Prefix matching   | `O(m)`                     | `O(n * m)` -- check all words  |
+| Autocomplete      | Natural                    | Not supported                  |
+| Space             | Higher (one node per char) | Lower (one entry per word)     |
+| Wildcard search   | `O(26^m)` but feasible     | Impossible efficiently         |
 
 **Use a trie when:** prefix matching, autocomplete, wildcard search, or building words
 character by character.
@@ -97,10 +97,10 @@ formed by sequentially adjacent cells (no cell reused per word).
 is much more efficient than running Word Search I for each word individually.
 
 ```python
-class TrieNode:
+class WordSearchTrieNode:
     def __init__(self):
-        self.children = {}
-        self.word = None  # stores complete word at end nodes
+        self.children: dict[str, WordSearchTrieNode] = {}
+        self.word: str | None = None  # stores complete word at end nodes
 
 
 def find_words(
@@ -113,19 +113,19 @@ def find_words(
     Space: O(W * L) for the trie
     """
     # Build trie
-    root = TrieNode()
+    root = WordSearchTrieNode()
     for word in words:
         node = root
         for char in word:
             if char not in node.children:
-                node.children[char] = TrieNode()
+                node.children[char] = WordSearchTrieNode()
             node = node.children[char]
         node.word = word
 
     rows, cols = len(board), len(board[0])
     result = []
 
-    def dfs(r: int, c: int, node: TrieNode):
+    def dfs(r: int, c: int, node: WordSearchTrieNode):
         if (r < 0 or r >= rows or c < 0 or c >= cols
                 or board[r][c] == '#'
                 or board[r][c] not in node.children):
@@ -467,8 +467,8 @@ precision. The mask simulates 32-bit overflow.
 | 6   | Counting Bits           | Easy       | Bit: DP             | `dp[i] = dp[i>>1] + (i&1)`         |
 | 7   | Reverse Bits            | Easy       | Bit: shift          | Extract LSB, build result          |
 | 8   | Number of 1 Bits        | Easy       | Bit: `n & (n-1)`    | Clear lowest set bit               |
-| 9   | Sum of Two Integers     | Medium     | Bit: carry          | XOR for sum, AND for carry         |
-| 10  | Word Search II          | Hard       | Trie + DFS          | Prune trie branches after finding  |
+| 9   | Sum of Two Integers        | Medium     | Bit: carry              | XOR for sum, AND for carry            |
+| 10  | Design Autocomplete System | Hard       | Trie + frequency map    | Prefix traversal + top-3 by frequency |
 
 ---
 
@@ -514,14 +514,14 @@ precision. The mask simulates 32-bit overflow.
 
 ## 6. Quick Reference
 
-| Data Structure / Technique | When to Use                | Time          | Space        | Key Detail                   |
-| -------------------------- | -------------------------- | ------------- | ------------ | ---------------------------- |
-| Trie insert/search         | String prefix operations   | O(m)          | O(SIGMA*m*n) | Dict or array for children   |
-| Trie + DFS                 | Word search in grid        | O(m*n*4^L)    | O(W\*L)      | Trie prunes exploration      |
-| Trie + wildcard            | Pattern matching with `.`  | O(26^m) worst | O(W\*L)      | DFS on wildcard characters   |
-| XOR (single number)        | Find unique in pairs       | O(n)          | O(1)         | `a ^ a = 0`, `a ^ 0 = a`     |
-| XOR (missing number)       | Find missing in range      | O(n)          | O(1)         | XOR indices with values      |
-| `n & (n-1)`                | Clear lowest set bit       | O(1)          | O(1)         | Count bits, power-of-2 check |
-| `n & (-n)`                 | Isolate lowest set bit     | O(1)          | O(1)         | Useful in BIT/Fenwick tree   |
-| Shift + mask               | Reverse bits, extract bits | O(32)         | O(1)         | Process bit by bit           |
-| DP on bits                 | Count bits for range       | O(n)          | O(n)         | `dp[i] = dp[i>>1] + (i&1)`   |
+| Data Structure / Technique | When to Use                | Time             | Space               | Key Detail                   |
+| -------------------------- | -------------------------- | ---------------- | ------------------- | ---------------------------- |
+| Trie insert/search         | String prefix operations   | `O(m)`           | `O(SIGMA * m * n)`  | Dict or array for children   |
+| Trie + DFS                 | Word search in grid        | `O(m * n * 4^L)` | `O(W * L)`          | Trie prunes exploration      |
+| Trie + wildcard            | Pattern matching with `.`  | `O(26^m)` worst  | `O(W * L)`          | DFS on wildcard characters   |
+| XOR (single number)        | Find unique in pairs       | `O(n)`           | `O(1)`              | `a ^ a = 0`, `a ^ 0 = a`     |
+| XOR (missing number)       | Find missing in range      | `O(n)`           | `O(1)`              | XOR indices with values      |
+| `n & (n-1)`                | Clear lowest set bit       | `O(1)`           | `O(1)`              | Count bits, power-of-2 check |
+| `n & (-n)`                 | Isolate lowest set bit     | `O(1)`           | `O(1)`              | Useful in BIT/Fenwick tree   |
+| Shift + mask               | Reverse bits, extract bits | `O(32)`          | `O(1)`              | Process bit by bit           |
+| DP on bits                 | Count bits for range       | `O(n)`           | `O(n)`              | `dp[i] = dp[i>>1] + (i&1)`   |

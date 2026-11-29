@@ -93,8 +93,8 @@ flowchart TD
 | **Dagster/Airflow** | Orchestration                           |
 | **Spark/Flink**     | Stream processing                       |
 | **SageMaker**       | ML model training and inference         |
-| **Statsig**         | Experimentation (400+ experiments/year) |
-| **Rockset**         | Real-time aggregations                  |
+| **Statsig**                | Experimentation (400+ experiments/year)                                                  |
+| **ClickHouse / Pinot**     | Real-time OLAP & feature aggregations _(replaces legacy Rockset, sunset in 2024)_        |
 
 ### Video Delivery
 

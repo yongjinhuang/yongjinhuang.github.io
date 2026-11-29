@@ -87,7 +87,7 @@ Consumer groups:
 | ------- | ------- |
 | **Throughput** | Millions of events/sec |
 | **Partitions** | 1-32 (Standard), 1-100 (Premium/Dedicated) |
-| **Retention** | 1-90 days (Standard), up to unlimited (Dedicated) |
+| **Retention** | 1-7 days (Standard; 1 day Basic), up to 90 days (Premium/Dedicated) |
 | **Capture** | Auto-capture to Azure Blob Storage or Data Lake |
 | **Kafka compatible** | Use Kafka clients with Event Hubs endpoint |
 | **Schema Registry** | Avro, JSON Schema (built-in) |
@@ -100,7 +100,7 @@ Consumer groups:
 | **Management** | Fully managed | Self-managed |
 | **Protocol** | AMQP + Kafka compatible | Kafka protocol |
 | **Partitions** | Up to 100 | Unlimited |
-| **Retention** | Up to 90 days (Standard) | Unlimited |
+| **Retention** | 1-7 days (Standard), up to 90 days (Premium/Dedicated) | Unlimited |
 | **Stream processing** | Azure Stream Analytics | Kafka Streams |
 | **Capture** | Built-in to Blob/Data Lake | Kafka Connect to S3 |
 | **Pricing** | Per TU/hour + per event | Per broker |
@@ -173,7 +173,7 @@ Event Hubs: STREAM events (telemetry, logs, clickstream)
 | **Ordering** | FIFO (sessions) | Per partition | Best-effort |
 | **Delivery** | At-least-once | At-least-once | At-least-once |
 | **Max message** | 100 MB (Premium) | 1 MB | 1 MB |
-| **Retention** | 14 days | 90 days | 24 hours (retry) |
+| **Retention** | 14 days | 1-7d (Standard), 90d (Premium/Dedicated) | 24 hours (retry) |
 | **Replay** | No | Yes (offset-based) | No |
 | **Sessions** | Yes | No | No |
 | **Transactions** | Yes | No | No |

@@ -494,6 +494,491 @@ class SlidingWindowCounter:
   - 高流量且需要良好准确性：         Sliding Window Counter
 ```
 
+### 2.7 交互式模拟器：五种限流算法实时对比
+
+点击下方按钮在同一流量序列下同步观测五种限流器的内部状态、`200 OK` / `429 Too Many Requests` 裁决差异，尤其是 **窗口边界双倍洪峰（Boundary 2x Spike）** 场景下 `Fixed Window` 与 `Sliding Window` 的本质区别：
+
+```html preview title="限流算法实时对比模拟器 (Token / Leaky Bucket vs Fixed / Sliding Window)"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>限流算法实时对比模拟器</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-alt: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669;
+    --warn: #d97706;
+    --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-alt: #1f2733;
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --good: #3fb950;
+      --warn: #d29922;
+      --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-alt: #1f2733;
+    --ink: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .title-group h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted);
+  }
+  .clock-box {
+    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--panel); border: 1px solid var(--border);
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel);
+    color: var(--ink); padding: 5px 10px; border-radius: 6px; font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: border-color 0.15s, transform 0.08s;
+  }
+  button:hover { border-color: var(--accent); }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.burst { border-color: var(--warn); color: var(--warn); }
+  button.spike { border-color: var(--bad); color: var(--bad); }
+  .timeline-box {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 8px;
+  }
+  .algo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr));
+    gap: 8px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 9px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .card.breach { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad) inset; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .algo-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+    letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .badge.idle { background: var(--panel-alt); color: var(--muted); }
+  .badge.ok { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 45%, transparent); }
+  .badge.reject { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+  .meter-track {
+    height: 12px; background: var(--panel-alt); border-radius: 6px;
+    border: 1px solid var(--border); overflow: hidden; position: relative;
+  }
+  .meter-fill { height: 100%; transition: width 0.14s ease; }
+  .slots-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; height: 12px; }
+  .slot-cell {
+    border-radius: 3px; border: 1px solid var(--border); background: var(--panel-alt);
+    transition: background 0.14s;
+  }
+  .slot-cell.filled { background: var(--accent); border-color: var(--accent); }
+  .slot-cell.warn { background: var(--warn); border-color: var(--warn); }
+  .state-line { font-size: 11px; color: var(--muted); min-height: 30px; }
+  .stat-row {
+    display: flex; justify-content: space-between; font-size: 11px;
+    padding-top: 5px; border-top: 1px dashed var(--border);
+  }
+  .ok-txt { color: var(--good); font-weight: 700; }
+  .bad-txt { color: var(--bad); font-weight: 700; }
+  .explain {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 10px; font-size: 12px; color: var(--ink);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-group">
+      <h3>五种限流算法同步压测台</h3>
+      <span class="pill num">配额 Limit = 4 req / 4.0s 窗口（均值 1.0 req/s）</span>
+    </div>
+    <div class="clock-box num">虚拟时钟 T = <span id="clockVal">0.00</span>s | 固定窗口 #<span id="winIdx">0</span> [<span id="winRange">0.0–4.0s</span>)</div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="btnSingle">发送单次请求 (+1)</button>
+    <button class="burst" id="btnBurst">突发流量 (+5 Burst)</button>
+    <button class="spike" id="btnBoundary">窗口边界双倍洪峰 (3.8s→4.2s 发 8 次)</button>
+    <button id="btnStep">+0.5s 推进时间</button>
+    <button id="btnAuto">自动时钟: 开</button>
+    <button id="btnReset">重置</button>
+  </div>
+
+  <div class="timeline-box">
+    <svg id="tlSvg" viewBox="0 0 820 96" width="100%" height="auto" role="img" aria-label="限流时间轴与滑动窗口对比图"></svg>
+  </div>
+
+  <div class="algo-grid" id="algoGrid"></div>
+
+  <div class="explain">
+    <span id="explainText">点击「发送单次请求」、「突发流量」或「窗口边界双倍洪峰」，实时对比 5 种算法的状态演进。</span>
+    <span class="num" id="recentRate" style="color:var(--muted);font-size:11px;">近 4.0s 到达: 0 次</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  var LIMIT = 4;
+  var WIN = 4.0;
+  var RATE = 1.0; // 1 req/sec
+  var nowT = 0.0;
+  var autoRun = true;
+  var reqSeq = 0;
+  var events = []; // { id, t, verdicts: { tb, lb, fw, swl, swc } }
+
+  var state = {};
+  function resetState() {
+    nowT = 0.0;
+    reqSeq = 0;
+    events = [];
+    state = {
+      tb:  { tokens: LIMIT, lastT: 0, ok: 0, bad: 0, last: 'IDLE' },
+      lb:  { water: 0,      lastT: 0, ok: 0, bad: 0, last: 'IDLE' },
+      fw:  { winId: 0,      count: 0, ok: 0, bad: 0, last: 'IDLE', recentAccepted: [] },
+      swl: { log: [],                 ok: 0, bad: 0, last: 'IDLE' },
+      swc: { counts: {},              ok: 0, bad: 0, last: 'IDLE', lastEst: 0 }
+    };
+  }
+  resetState();
+
+  function advanceTo(targetT) {
+    if (targetT < nowT) return;
+    var dt = targetT - state.tb.lastT;
+    if (dt > 0) {
+      state.tb.tokens = Math.min(LIMIT, state.tb.tokens + dt * RATE);
+      state.tb.lastT = targetT;
+    }
+    var dtL = targetT - state.lb.lastT;
+    if (dtL > 0) {
+      state.lb.water = Math.max(0, state.lb.water - dtL * RATE);
+      state.lb.lastT = targetT;
+    }
+    var wId = Math.floor(targetT / WIN);
+    if (wId !== state.fw.winId) {
+      state.fw.winId = wId;
+      state.fw.count = 0;
+    }
+    state.swl.log = state.swl.log.filter(function(ts) { return ts > targetT - WIN + 1e-6; });
+    state.fw.recentAccepted = state.fw.recentAccepted.filter(function(ts) { return ts > targetT - WIN + 1e-6; });
+    nowT = targetT;
+  }
+
+  function fireRequestAt(t) {
+    advanceTo(t);
+    reqSeq += 1;
+
+    // 1. Token Bucket
+    var tbOk = state.tb.tokens >= 1 - 1e-6;
+    if (tbOk) { state.tb.tokens = Math.max(0, state.tb.tokens - 1); state.tb.ok++; state.tb.last = '200 OK'; }
+    else { state.tb.bad++; state.tb.last = '429'; }
+
+    // 2. Leaky Bucket
+    var lbOk = state.lb.water <= LIMIT - 1 + 1e-6;
+    if (lbOk) { state.lb.water += 1; state.lb.ok++; state.lb.last = '200 OK'; }
+    else { state.lb.bad++; state.lb.last = '429'; }
+
+    // 3. Fixed Window Counter
+    var wId = Math.floor(nowT / WIN);
+    if (wId !== state.fw.winId) { state.fw.winId = wId; state.fw.count = 0; }
+    var fwOk = state.fw.count < LIMIT;
+    if (fwOk) { state.fw.count++; state.fw.ok++; state.fw.last = '200 OK'; state.fw.recentAccepted.push(nowT); }
+    else { state.fw.bad++; state.fw.last = '429'; }
+
+    // 4. Sliding Window Log
+    state.swl.log = state.swl.log.filter(function(ts) { return ts > nowT - WIN + 1e-6; });
+    var swlOk = state.swl.log.length < LIMIT;
+    if (swlOk) { state.swl.log.push(nowT); state.swl.ok++; state.swl.last = '200 OK'; }
+    else { state.swl.bad++; state.swl.last = '429'; }
+
+    // 5. Sliding Window Counter
+    var currW = Math.floor(nowT / WIN);
+    var prevW = currW - 1;
+    var elapsedRatio = (nowT % WIN) / WIN;
+    var prevCnt = state.swc.counts[prevW] || 0;
+    var currCnt = state.swc.counts[currW] || 0;
+    var est = prevCnt * (1 - elapsedRatio) + currCnt;
+    var swcOk = est < LIMIT - 1e-6;
+    if (swcOk) {
+      state.swc.counts[currW] = currCnt + 1;
+      state.swc.ok++;
+      state.swc.last = '200 OK';
+      state.swc.lastEst = est + 1;
+    } else {
+      state.swc.bad++;
+      state.swc.last = '429';
+      state.swc.lastEst = est;
+    }
+
+    events.push({
+      id: reqSeq,
+      t: nowT,
+      verdicts: { tb: tbOk, lb: lbOk, fw: fwOk, swl: swlOk, swc: swcOk }
+    });
+    if (events.length > 40) events.shift();
+  }
+
+  function currentSwcEstimate() {
+    var currW = Math.floor(nowT / WIN);
+    var prevW = currW - 1;
+    var elapsedRatio = (nowT % WIN) / WIN;
+    var prevCnt = state.swc.counts[prevW] || 0;
+    var currCnt = state.swc.counts[currW] || 0;
+    return {
+      prevCnt: prevCnt,
+      currCnt: currCnt,
+      weight: 1 - elapsedRatio,
+      est: prevCnt * (1 - elapsedRatio) + currCnt
+    };
+  }
+
+  function renderTimeline() {
+    var svg = document.getElementById('tlSvg');
+    var span = 10.0;
+    var startT = Math.max(0, nowT - 7.5);
+    var endT = startT + span;
+    var x0 = 42, x1 = 798, W = x1 - x0;
+    function tx(t) { return x0 + ((t - startT) / span) * W; }
+
+    var parts = [];
+    // Sliding window shaded bracket [nowT - WIN, nowT]
+    var swStart = Math.max(startT, nowT - WIN);
+    var swX0 = tx(swStart), swX1 = tx(nowT);
+    parts.push('<rect x="' + swX0.toFixed(1) + '" y="14" width="' + Math.max(2, swX1 - swX0).toFixed(1) + '" height="54" rx="4" fill="var(--accent)" fill-opacity="0.11" stroke="var(--accent)" stroke-dasharray="3 2" stroke-width="1"/>');
+    parts.push('<text x="' + ((swX0 + swX1) / 2).toFixed(1) + '" y="26" text-anchor="middle" font-size="10" fill="var(--accent)" font-weight="600">滑动窗口 [' + Math.max(0, nowT - WIN).toFixed(1) + 's, ' + nowT.toFixed(1) + 's]</text>');
+
+    // Axis baseline
+    parts.push('<line x1="' + x0 + '" y1="68" x2="' + x1 + '" y2="68" stroke="var(--border)" stroke-width="1.5"/>');
+
+    // Fixed window boundaries every 4.0s
+    var firstBound = Math.ceil(startT / WIN) * WIN;
+    for (var b = firstBound; b <= endT + 0.01; b += WIN) {
+      var bx = tx(b);
+      parts.push('<line x1="' + bx.toFixed(1) + '" y1="10" x2="' + bx.toFixed(1) + '" y2="74" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="4 3"/>');
+      parts.push('<text x="' + bx.toFixed(1) + '" y="88" text-anchor="middle" font-size="10" fill="var(--warn)" font-weight="700">窗口边界 ' + b.toFixed(0) + '.0s</text>');
+    }
+
+    // 1-second ticks
+    for (var s = Math.ceil(startT); s <= Math.floor(endT); s++) {
+      if (Math.abs(s % WIN) < 1e-6) continue;
+      var sx = tx(s);
+      parts.push('<line x1="' + sx.toFixed(1) + '" y1="65" x2="' + sx.toFixed(1) + '" y2="71" stroke="var(--border)" stroke-width="1"/>');
+      parts.push('<text x="' + sx.toFixed(1) + '" y="86" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + s + 's</text>');
+    }
+
+    // Current time cursor
+    var cx = tx(nowT);
+    parts.push('<line x1="' + cx.toFixed(1) + '" y1="10" x2="' + cx.toFixed(1) + '" y2="72" stroke="var(--ink)" stroke-width="1.8"/>');
+
+    // Plot request pins (top row = Fixed Window verdict, bottom row = Sliding Window Counter verdict)
+    parts.push('<text x="6" y="43" font-size="9.5" fill="var(--muted)">Fixed</text>');
+    parts.push('<text x="6" y="59" font-size="9.5" fill="var(--muted)">Sliding</text>');
+    events.forEach(function(ev) {
+      if (ev.t < startT || ev.t > endT) return;
+      var ex = tx(ev.t);
+      var cFw = ev.verdicts.fw ? 'var(--good)' : 'var(--bad)';
+      var cSw = ev.verdicts.swc ? 'var(--good)' : 'var(--bad)';
+      parts.push('<circle cx="' + ex.toFixed(1) + '" cy="40" r="4.2" fill="' + cFw + '"/>');
+      parts.push('<circle cx="' + ex.toFixed(1) + '" cy="56" r="4.2" fill="' + cSw + '"/>');
+    });
+
+    svg.innerHTML = parts.join('');
+  }
+
+  function badgeHtml(last) {
+    if (last === '200 OK') return '<span class="badge ok num">200 OK</span>';
+    if (last === '429') return '<span class="badge reject num">429 拒绝</span>';
+    return '<span class="badge idle">待命</span>';
+  }
+
+  function renderCards() {
+    var swcInfo = currentSwcEstimate();
+    var fwBreach = state.fw.recentAccepted.length > LIMIT;
+
+    var cards = [
+      {
+        name: 'Token Bucket',
+        last: state.tb.last,
+        breach: false,
+        visual: (function() {
+          var full = Math.floor(state.tb.tokens + 1e-6);
+          var cells = [];
+          for (var i = 0; i < LIMIT; i++) {
+            cells.push('<div class="slot-cell ' + (i < full ? 'filled' : '') + '"></div>');
+          }
+          return '<div class="slots-row">' + cells.join('') + '</div>';
+        })(),
+        detail: '剩余令牌: <strong class="num">' + state.tb.tokens.toFixed(2) + ' / 4</strong><br/>补充速率: +1.0 token/s',
+        ok: state.tb.ok, bad: state.tb.bad
+      },
+      {
+        name: 'Leaky Bucket',
+        last: state.lb.last,
+        breach: false,
+        visual: '<div class="meter-track"><div class="meter-fill" style="width:' + Math.min(100, (state.lb.water / LIMIT) * 100).toFixed(1) + '%;background:var(--accent);"></div></div>',
+        detail: '队列水位: <strong class="num">' + state.lb.water.toFixed(2) + ' / 4</strong><br/>恒定泄出: 1.0 req/s',
+        ok: state.lb.ok, bad: state.lb.bad
+      },
+      {
+        name: 'Fixed Window',
+        last: state.fw.last,
+        breach: fwBreach,
+        visual: '<div class="meter-track"><div class="meter-fill" style="width:' + Math.min(100, (state.fw.count / LIMIT) * 100).toFixed(1) + '%;background:' + (fwBreach ? 'var(--bad)' : 'var(--warn)') + ';"></div></div>',
+        detail: '当前窗计数: <strong class="num">' + state.fw.count + ' / 4</strong><br/>' +
+          (fwBreach
+            ? '<span class="bad-txt num">近4s放行 ' + state.fw.recentAccepted.length + ' 次 (2x突刺!)</span>'
+            : '近4.0s放行: <span class="num">' + state.fw.recentAccepted.length + '</span> 次'),
+        ok: state.fw.ok, bad: state.fw.bad
+      },
+      {
+        name: 'Sliding Log',
+        last: state.swl.last,
+        breach: false,
+        visual: (function() {
+          var cnt = state.swl.log.length;
+          var cells = [];
+          for (var i = 0; i < LIMIT; i++) {
+            cells.push('<div class="slot-cell ' + (i < cnt ? 'filled' : '') + '"></div>');
+          }
+          return '<div class="slots-row">' + cells.join('') + '</div>';
+        })(),
+        detail: 'ZSET 条目: <strong class="num">' + state.swl.log.length + ' / 4</strong><br/>[' +
+          state.swl.log.map(function(v) { return v.toFixed(1) + 's'; }).join(', ') + ']',
+        ok: state.swl.ok, bad: state.swl.bad
+      },
+      {
+        name: 'Sliding Counter',
+        last: state.swc.last,
+        breach: false,
+        visual: '<div class="meter-track"><div class="meter-fill" style="width:' + Math.min(100, (swcInfo.est / LIMIT) * 100).toFixed(1) + '%;background:var(--good);"></div></div>',
+        detail: '加权估算: <strong class="num">' + swcInfo.est.toFixed(2) + ' / 4</strong><br/><span class="num">' +
+          swcInfo.prevCnt + '×' + swcInfo.weight.toFixed(2) + ' + ' + swcInfo.currCnt + '</span>',
+        ok: state.swc.ok, bad: state.swc.bad
+      }
+    ];
+
+    document.getElementById('algoGrid').innerHTML = cards.map(function(c) {
+      return '<div class="card' + (c.breach ? ' breach' : '') + '">' +
+        '<div class="card-head"><span class="algo-name">' + c.name + '</span>' + badgeHtml(c.last) + '</div>' +
+        c.visual +
+        '<div class="state-line">' + c.detail + '</div>' +
+        '<div class="stat-row num"><span class="ok-txt">200: ' + c.ok + '</span><span class="bad-txt">429: ' + c.bad + '</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    document.getElementById('clockVal').textContent = nowT.toFixed(2);
+    var wIdx = Math.floor(nowT / WIN);
+    document.getElementById('winIdx').textContent = wIdx;
+    document.getElementById('winRange').textContent = (wIdx * WIN).toFixed(1) + '–' + ((wIdx + 1) * WIN).toFixed(1) + 's';
+    var recentArrivals = events.filter(function(e) { return e.t > nowT - WIN + 1e-6; }).length;
+    document.getElementById('recentRate').textContent = '近 4.0s 到达: ' + recentArrivals + ' 次';
+    renderTimeline();
+    renderCards();
+  }
+
+  document.getElementById('btnSingle').addEventListener('click', function() {
+    fireRequestAt(nowT);
+    document.getElementById('explainText').textContent =
+      '单次请求 @ T=' + nowT.toFixed(2) + 's：对比各算法剩余配额与实时状态。';
+    renderAll();
+  });
+
+  document.getElementById('btnBurst').addEventListener('click', function() {
+    var base = nowT;
+    for (var i = 0; i < 5; i++) {
+      fireRequestAt(base + i * 0.04);
+    }
+    document.getElementById('explainText').textContent =
+      '突发 5 次请求（160ms 内）：桶满/窗口空时前 4 次返回 200 OK，第 5 次全部触发 429 限流。';
+    renderAll();
+  });
+
+  document.getElementById('btnBoundary').addEventListener('click', function() {
+    resetState();
+    // Jump near boundary of Window 0 [0, 4.0s): 3.80s..3.95s (4 reqs) + 4.05s..4.20s (4 reqs)
+    var stamps = [3.80, 3.85, 3.90, 3.95, 4.05, 4.10, 4.15, 4.20];
+    stamps.forEach(function(ts) { fireRequestAt(ts); });
+    document.getElementById('explainText').textContent =
+      '窗口边界洪峰验证：3.80s–4.20s（仅 0.4s 内）涌入 8 个请求！Fixed Window 跨窗重置放行全部 8/8（2倍超限），而 Sliding Log / Sliding Counter 精准拦截后 4 个请求 (429)！';
+    renderAll();
+  });
+
+  document.getElementById('btnStep').addEventListener('click', function() {
+    advanceTo(nowT + 0.5);
+    renderAll();
+  });
+
+  document.getElementById('btnAuto').addEventListener('click', function() {
+    autoRun = !autoRun;
+    this.textContent = '自动时钟: ' + (autoRun ? '开' : '关');
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function() {
+    resetState();
+    document.getElementById('explainText').textContent =
+      '状态已重置。点击「窗口边界双倍洪峰」可直接复现 Fixed Window 的 2x 边界突刺缺陷。';
+    renderAll();
+  });
+
+  setInterval(function() {
+    if (!autoRun) return;
+    advanceTo(nowT + 0.1);
+    renderAll();
+  }, 100);
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 3. 高层架构

@@ -92,9 +92,14 @@ jobs:
       - name: Terraform Plan
         id: plan
         run: |
-          terraform plan -no-color -input=false \
+          set +e
+          terraform plan -detailed-exitcode -no-color -input=false \
             -out=tfplan 2>&1 | tee plan_output.txt
-          echo "exitcode=$?" >> $GITHUB_OUTPUT
+          PLAN_EXIT=${PIPESTATUS[0]}
+          echo "exitcode=$PLAN_EXIT" >> "$GITHUB_OUTPUT"
+          if [ "$PLAN_EXIT" -eq 1 ]; then
+            exit 1
+          fi
         working-directory: ${{ env.WORKING_DIR }}
         continue-on-error: true
 
@@ -460,11 +465,16 @@ jobs:
       - name: Detect Drift
         id: drift
         run: |
+          # GitHub Actions runs bash with -eo pipefail; disable -e and read PIPESTATUS[0]
+          set +e
           terraform plan -detailed-exitcode -input=false \
             -out=tfplan 2>&1 | tee drift_output.txt
-          echo "exitcode=$?" >> $GITHUB_OUTPUT
+          PLAN_EXIT=${PIPESTATUS[0]}
+          echo "exitcode=$PLAN_EXIT" >> "$GITHUB_OUTPUT"
+          if [ "$PLAN_EXIT" -eq 1 ]; then
+            exit 1
+          fi
         working-directory: infrastructure/
-        continue-on-error: true
 
       # Exit code 2 means changes detected (drift)
       - name: Alert on Drift

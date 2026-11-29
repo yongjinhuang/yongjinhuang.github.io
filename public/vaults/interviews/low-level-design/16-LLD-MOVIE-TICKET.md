@@ -335,6 +335,7 @@ class ShowSeat:
 
     def unlock(self, user_id: str) -> bool:
         """Release a lock. Only the lock holder can unlock."""
+        self._check_lock_expiry()
         if self._status != SeatStatus.LOCKED:
             return False
         if self._locked_by != user_id:
@@ -345,13 +346,15 @@ class ShowSeat:
         return True
 
     def book(self, user_id: str) -> bool:
-        """Confirm booking. Seat must be locked by this user."""
+        """Confirm booking. Seat must hold an unexpired lock by this user."""
+        self._check_lock_expiry()
         if self._status != SeatStatus.LOCKED:
             return False
         if self._locked_by != user_id:
             return False
         self._status = SeatStatus.BOOKED
         self._booked_by = user_id
+        self._locked_by = None
         self._lock_expiry = None
         return True
 

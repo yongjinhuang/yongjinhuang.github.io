@@ -142,11 +142,15 @@ CREATE TABLE users (
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_isolation ON users
-    USING (market = current_setting('app.current_market'));
+    USING (market = current_setting('app.current_market', true));
 
--- 每次请求前：
-SET app.current_market = 'sg';
--- 现在所有查询自动过滤到 'sg' 的数据
+-- 每次请求在事务内使用 SET LOCAL（事务级作用域，COMMIT/ROLLBACK 后自动重置，
+-- 杜绝 PgBouncer 等连接池复用时跨租户上下文泄漏）：
+BEGIN;
+SET LOCAL app.current_market = 'sg';
+-- 当前事务内所有查询自动过滤到 'sg' 的数据
+SELECT * FROM users WHERE user_id = 42;
+COMMIT;
 ```
 
 **按市场分区：**

@@ -10,16 +10,16 @@ SQS eliminates the complexity of managing your own message broker. You send mess
 
 ### Queue Types
 
-| Feature       | Standard Queue                      | FIFO Queue                         |
-| ------------- | ----------------------------------- | ---------------------------------- |
-| Throughput    | Nearly unlimited                    | 300 msg/s (3,000 with batching)    |
-| Ordering      | Best-effort                         | Strict within message group        |
-| Delivery      | At-least-once (possible duplicates) | Exactly-once processing            |
-| Name suffix   | Any                                 | Must end in `.fifo`                |
-| Deduplication | None built-in                       | Content-based or explicit dedup ID |
-| Cost          | Lower                               | ~25% more expensive                |
+| Feature       | Standard Queue                      | FIFO Queue                                                                                   |
+| ------------- | ----------------------------------- | -------------------------------------------------------------------------------------------- |
+| Throughput    | Nearly unlimited                    | Default: 300 TPS (3,000 msg/s batched); **High Throughput mode: up to 70,000+ TPS** (region-dependent) |
+| Ordering      | Best-effort                         | Strict within `MessageGroupId`                                                               |
+| Delivery      | At-least-once (possible duplicates) | Exactly-once processing                                                                      |
+| Name suffix   | Any                                 | Must end in `.fifo`                                                                          |
+| Deduplication | None built-in                       | Content-based or explicit deduplication ID (queue-wide or per message group)                 |
+| Cost          | Lower                               | ~25% more expensive                                                                          |
 
-**Use Standard** when throughput matters more than ordering. **Use FIFO** when you need strict ordering or exactly-once semantics (financial transactions, command sequences).
+**Use Standard** when unbounded throughput matters more than strict ordering. **Use FIFO** when you need strict per-group ordering or exactly-once semantics (financial transactions, command sequences). Enable **High Throughput FIFO** (`DeduplicationScope=messageGroup` and `FifoThroughputLimit=perMessageGroupId`) to scale partitioned FIFO throughput up to tens of thousands of messages per second across distinct message groups.
 
 ### Message Lifecycle
 
@@ -120,12 +120,12 @@ SNS is a pub/sub service. You publish a message to a **topic**, and all **subscr
 
 ### Topic Types
 
-| Feature       | Standard Topic                               | FIFO Topic                            |
-| ------------- | -------------------------------------------- | ------------------------------------- |
-| Throughput    | Nearly unlimited                             | 300 publishes/s (3,000 with batching) |
-| Ordering      | No guarantee                                 | Strict within message group           |
-| Deduplication | None                                         | Content-based or message dedup ID     |
-| Subscribers   | SQS, Lambda, HTTP/S, Email, SMS, mobile push | SQS FIFO only                         |
+| Feature       | Standard Topic                               | FIFO Topic                                                                  |
+| ------------- | -------------------------------------------- | --------------------------------------------------------------------------- |
+| Throughput    | Nearly unlimited                             | 300 publishes/s (3,000 msg/s batched; higher regional quotas available)     |
+| Ordering      | No guarantee                                 | Strict within message group                                                 |
+| Deduplication | None                                         | Content-based or message dedup ID                                           |
+| Subscribers   | SQS, Lambda, HTTP/S, Email, SMS, mobile push | **SQS FIFO and SQS Standard queues**                                        |
 
 ### Subscription Protocols
 
@@ -225,7 +225,7 @@ aws sns list-subscriptions-by-topic \
 ## Common Gotchas
 
 1. **SQS message retention**: Max 14 days (default 4 days). Messages not consumed are lost after retention period.
-2. **FIFO throughput**: 300 msg/s without batching, 3,000 with batching. If you need more, use Standard queues.
+2. **FIFO throughput**: Default FIFO limit is 300 TPS without batching (3,000 msg/s with 10-message batches). Enable High Throughput FIFO (`DeduplicationScope=messageGroup`, `FifoThroughputLimit=perMessageGroupId`) to reach up to 70,000+ msg/s across multiple message groups, or use Standard queues when ordering is unnecessary.
 3. **Standard queue duplicates**: At-least-once means your consumer MUST be idempotent. Use a deduplication table or idempotency key.
 4. **SNS HTTP retries**: SNS retries failed HTTP/S deliveries with exponential backoff up to ~23 days by default. Configure a DLQ on the subscription to capture permanent failures.
 5. **SQS message ordering**: Standard queues provide best-effort ordering only. If you need strict order, use FIFO with a single message group ID (but this limits throughput).

@@ -719,13 +719,13 @@ View results   ◀──────  Aggregate output  ──── i-5000 (age
 **Basic Run Command:**
 
 ```bash
-# Run a shell command on ALL prod instances
+# Run a shell command on ALL prod instances (roll across 20% at a time, stop if >5% error rate)
 aws ssm send-command \
   --document-name "AWS-RunShellScript" \
   --targets '[{"Key": "tag:env", "Values": ["prod"]}]' \
   --parameters '{"commands": ["systemctl status checkout-api"]}' \
-  --max-concurrency "20%"  \  # Roll across 20% of fleet at a time
-  --max-errors "5%"  \        # Stop if >5% error rate
+  --max-concurrency "20%" \
+  --max-errors "5%" \
   --timeout-seconds 60 \
   --output-s3-bucket-name "ssm-run-output" \
   --output-s3-key-prefix "commands/"
@@ -802,12 +802,12 @@ aws ssm create-patch-baseline \
   }' \
   --rejected-patches "kernel*"  # Never auto-patch kernel
 
-# Create maintenance window (when to patch)
+# Create maintenance window: 2 AM every Sunday, 4-hour window, stop scheduling 1h before end
 aws ssm create-maintenance-window \
   --name "prod-patching-window" \
-  --schedule "cron(0 2 ? * SUN *)"  \  # 2 AM every Sunday
-  --duration 4 \                         # 4 hour window
-  --cutoff 1 \                           # Stop scheduling 1hr before end
+  --schedule "cron(0 2 ? * SUN *)" \
+  --duration 4 \
+  --cutoff 1 \
   --allow-unassociated-targets
 
 # Register target (what to patch)

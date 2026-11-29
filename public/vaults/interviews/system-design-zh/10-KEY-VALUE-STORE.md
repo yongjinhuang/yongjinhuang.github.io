@@ -370,6 +370,442 @@ Example with N = 3:
   Eventual: W=1, R=1   →  W + R = 2 < 3  ✗ may be stale
 ```
 
+```html preview title="Dynamo 可调 Quorum (N/W/R) 副本交集与 Vector Clock 因果冲突模拟器"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dynamo Quorum 与 Vector Clock 模拟器</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-alt: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669;
+    --warn: #d97706;
+    --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-alt: #1f2733;
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --good: #3fb950;
+      --warn: #d29922;
+      --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-alt: #1f2733;
+    --ink: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+    gap: 10px; align-items: stretch;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .p-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .p-head h4 { margin: 0; font-size: 13.5px; font-weight: 700; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  }
+  .badge.good { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 45%, transparent); }
+  .badge.warn { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+  .badge.bad  { background: color-mix(in srgb, var(--bad) 15%, transparent);  color: var(--bad);  border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .s-item {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 7px;
+  }
+  .s-item label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 3px 0 0; cursor: pointer; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); padding: 4px 8px; border-radius: 6px; font-size: 11.5px;
+    font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.danger { border-color: var(--bad); color: var(--bad); }
+  .svg-box {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px;
+  }
+  .note {
+    font-size: 11.5px; color: var(--muted); padding-top: 4px;
+    border-top: 1px dashed var(--border); margin-top: auto;
+  }
+  .chk { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid">
+    <!-- Left Panel: Tunable Quorum + Sloppy Quorum -->
+    <div class="panel">
+      <div class="p-head">
+        <h4>1. 可调 Quorum (<code class="num">N / W / R</code>) 与故障切换</h4>
+        <span class="badge good num" id="quorumBadge">W+R=4 &gt; N=3 强一致</span>
+      </div>
+
+      <div class="sliders">
+        <div class="s-item">
+          <label><span>副本数 N</span><span class="num" id="valN">3</span></label>
+          <input type="range" id="slN" min="3" max="5" value="3" />
+        </div>
+        <div class="s-item">
+          <label><span>写确认 W</span><span class="num" id="valW">2</span></label>
+          <input type="range" id="slW" min="1" max="3" value="2" />
+        </div>
+        <div class="s-item">
+          <label><span>读响应 R</span><span class="num" id="valR">2</span></label>
+          <input type="range" id="slR" min="1" max="3" value="2" />
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnPresetBal">均衡 (3,2,2)</button>
+        <button id="btnPresetAP">最终一致 (3,1,1)</button>
+        <button class="danger" id="btnToggleDown">注入故障: Node C 宕机</button>
+        <label class="chk"><input type="checkbox" id="chkSloppy" checked /> Sloppy Quorum</label>
+      </div>
+
+      <div class="svg-box">
+        <svg id="quorumSvg" viewBox="0 0 380 156" width="100%" height="auto" role="img" aria-label="Quorum 读写副本交集与 Sloppy Quorum Hinted Handoff 图"></svg>
+      </div>
+
+      <div class="note" id="quorumNote"></div>
+    </div>
+
+    <!-- Right Panel: Vector Clock Causality & Conflict Simulator -->
+    <div class="panel">
+      <div class="p-head">
+        <h4>2. Vector Clock 偏序演化与并发冲突</h4>
+        <span class="badge good num" id="vcBadge">因果有序 (无冲突)</span>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" id="btnWriteA">顺序写 → Node A</button>
+        <button id="btnWriteB">顺序写 → Node B</button>
+        <button class="danger" id="btnFork">并发冲突写 (B ∥ C)</button>
+        <button id="btnMerge">客户端合并 Siblings</button>
+        <button id="btnVcReset">重置</button>
+      </div>
+
+      <div class="svg-box">
+        <svg id="vcSvg" viewBox="0 0 380 192" width="100%" height="auto" role="img" aria-label="Vector Clock 因果演化与并发分支合并图"></svg>
+      </div>
+
+      <div class="note" id="vcNote"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // === Part 1: Quorum + Sloppy Quorum ===
+  var N = 3, W = 2, R = 2;
+  var nodeDown = false;
+  var sloppy = true;
+  var NAMES = ['Node A', 'Node B', 'Node C', 'Node D', 'Node E'];
+
+  function syncSliders() {
+    var slW = document.getElementById('slW');
+    var slR = document.getElementById('slR');
+    slW.max = String(N);
+    slR.max = String(N);
+    if (W > N) { W = N; slW.value = String(W); }
+    if (R > N) { R = N; slR.value = String(R); }
+    document.getElementById('valN').textContent = N;
+    document.getElementById('valW').textContent = W;
+    document.getElementById('valR').textContent = R;
+  }
+
+  function renderQuorum() {
+    syncSliders();
+    var downIdx = N - 1; // last preference list node can fail
+    var downName = NAMES[downIdx];
+    document.getElementById('btnToggleDown').textContent =
+      nodeDown ? ('恢复节点: ' + downName + ' 上线 (Handoff)') : ('注入故障: ' + downName + ' 宕机');
+
+    // Healthy indices in Preference List [0..N-1]
+    var healthy = [];
+    for (var i = 0; i < N; i++) {
+      if (!(nodeDown && i === downIdx)) healthy.push(i);
+    }
+
+    // Write picks first W healthy nodes; if insufficient & sloppy, uses standby Node S
+    var writeSet = healthy.slice(0, Math.min(W, healthy.length));
+    var usedStandby = false;
+    var writeFailed = false;
+    if (writeSet.length < W) {
+      if (sloppy) usedStandby = true;
+      else writeFailed = true;
+    }
+
+    // Worst-case Read picks last R healthy nodes in Preference List to test overlap guarantee
+    var readSet = healthy.slice(Math.max(0, healthy.length - R));
+    var readFailed = readSet.length < R && !sloppy;
+
+    var overlap = writeSet.filter(function(idx) { return readSet.indexOf(idx) >= 0; });
+    var badge = document.getElementById('quorumBadge');
+    var note = document.getElementById('quorumNote');
+
+    if (writeFailed || readFailed) {
+      badge.className = 'badge bad num';
+      badge.textContent = '503 Quorum 不足 (Strict)';
+      note.innerHTML = '<strong>Strict Quorum 拒绝请求：</strong>存活主副本数 (' + healthy.length + ') 小于所需配额 (max(W,R)=' + Math.max(W, R) + ')。勾选 <code>Sloppy Quorum</code> 可启用备用节点临时兜底。';
+    } else if (usedStandby) {
+      badge.className = 'badge warn num';
+      badge.textContent = 'Sloppy 写入可用 (Hinted)';
+      note.innerHTML = '<strong>Sloppy Quorum + Hinted Handoff：</strong>' + downName + ' 宕机，协调者将第 ' + W + ' 份副本写入备用节点 <code>Node S</code>（携带 <code>Hint→' + downName + '</code>），待恢复后自动回传。';
+    } else if (W + R > N) {
+      badge.className = 'badge good num';
+      badge.textContent = 'W+R=' + (W + R) + ' > N=' + N + ' 强一致 (交集≥' + overlap.length + ')';
+      note.innerHTML = '<strong>鸽巢原理生效：</strong>最坏错位抽样下读写集合仍在 <strong>' + overlap.map(function(x){return NAMES[x];}).join(', ') + '</strong> 重叠（<code>|W ∩ R| = ' + overlap.length + ' ≥ 1</code>），协调者按最高版本返回最新值。';
+    } else {
+      badge.className = 'badge warn num';
+      badge.textContent = 'W+R=' + (W + R) + ' ≤ N=' + N + ' 最终一致 (交集=' + overlap.length + ')';
+      note.innerHTML = '<strong>存在陈旧读风险 (Stale Read)：</strong><code>W + R ≤ N</code> 时读写副本集可以完全不相交（<code>|W ∩ R| = 0</code>），读请求可能命中尚未异步同步的旧副本。';
+    }
+
+    // Draw SVG nodes: Preference List [0..N-1] + Standby Node S
+    var totalCols = N + 1;
+    var gap = 360 / totalCols;
+    var out = [];
+    out.push('<text x="12" y="18" font-size="10" fill="var(--muted)" font-weight="600">Preference List (前 N=' + N + ' 顺时针主副本) + 故障溢出备用节点</text>');
+
+    for (var k = 0; k < N; k++) {
+      var cx = 14 + gap * k + gap / 2;
+      var isDown = nodeDown && k === downIdx;
+      var inW = !writeFailed && writeSet.indexOf(k) >= 0;
+      var inR = !readFailed && readSet.indexOf(k) >= 0;
+      var inBoth = inW && inR;
+
+      var stroke = isDown ? 'var(--bad)' : (inBoth ? 'var(--good)' : (inW ? 'var(--accent)' : (inR ? 'var(--warn)' : 'var(--border)')));
+      var fill = inBoth ? 'color-mix(in srgb, var(--good) 16%, var(--panel))' : 'var(--panel)';
+      out.push('<rect x="' + (cx - 26).toFixed(1) + '" y="30" width="52" height="68" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (inBoth ? '2.4' : '1.6') + '"' + (isDown ? ' stroke-dasharray="4 2"' : '') + '/>');
+      out.push('<text x="' + cx.toFixed(1) + '" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (isDown ? 'var(--bad)' : 'var(--ink)') + '">' + NAMES[k].replace('Node ', 'N-') + '</text>');
+      out.push('<text x="' + cx.toFixed(1) + '" y="63" text-anchor="middle" font-size="9.5" fill="' + (isDown ? 'var(--bad)' : 'var(--muted)') + '">' + (isDown ? 'DOWN' : (inW ? 'v2 (新)' : 'v1 (旧)')) + '</text>');
+
+      if (!isDown) {
+        var tag = inBoth ? 'W ∩ R' : (inW ? 'Write W' : (inR ? 'Read R' : 'Idle'));
+        var tColor = inBoth ? 'var(--good)' : (inW ? 'var(--accent)' : (inR ? 'var(--warn)' : 'var(--muted)'));
+        out.push('<text x="' + cx.toFixed(1) + '" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + tColor + '">' + tag + '</text>');
+      } else {
+        out.push('<text x="' + cx.toFixed(1) + '" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--bad)">不可达</text>');
+      }
+    }
+
+    // Standby Node S
+    var sx = 14 + gap * N + gap / 2;
+    var sStroke = usedStandby ? 'var(--warn)' : 'var(--border)';
+    out.push('<rect x="' + (sx - 27).toFixed(1) + '" y="30" width="54" height="68" rx="8" fill="var(--panel)" stroke="' + sStroke + '" stroke-width="' + (usedStandby ? '2.2' : '1.3') + '" stroke-dasharray="3 2"/>');
+    out.push('<text x="' + sx.toFixed(1) + '" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Node S</text>');
+    out.push('<text x="' + sx.toFixed(1) + '" y="63" text-anchor="middle" font-size="9" fill="' + (usedStandby ? 'var(--warn)' : 'var(--muted)') + '">' + (usedStandby ? 'Hint→' + downName.replace('Node ', 'N-') : 'Standby') + '</text>');
+    out.push('<text x="' + sx.toFixed(1) + '" y="86" text-anchor="middle" font-size="9" font-weight="700" fill="' + (usedStandby ? 'var(--warn)' : 'var(--muted)') + '">' + (usedStandby ? 'v2 暂存' : '待命') + '</text>');
+
+    // Legend bar at bottom
+    out.push('<rect x="12" y="112" width="356" height="34" rx="6" fill="var(--panel)" stroke="var(--border)"/>');
+    out.push('<text x="22" y="133" font-size="10.5" fill="var(--ink)">写集 W=[' + (writeFailed ? '失败' : writeSet.map(function(i){return NAMES[i].replace('Node ','N-');}).concat(usedStandby ? ['S(Hint)'] : []).join(',')) + ']   |   读集 R=[' + (readFailed ? '失败' : readSet.map(function(i){return NAMES[i].replace('Node ','N-');}).join(',')) + ']   |   交集数: ' + overlap.length + '</text>');
+
+    document.getElementById('quorumSvg').innerHTML = out.join('');
+  }
+
+  document.getElementById('slN').addEventListener('input', function() { N = Number(this.value); renderQuorum(); });
+  document.getElementById('slW').addEventListener('input', function() { W = Number(this.value); renderQuorum(); });
+  document.getElementById('slR').addEventListener('input', function() { R = Number(this.value); renderQuorum(); });
+  document.getElementById('chkSloppy').addEventListener('change', function() { sloppy = this.checked; renderQuorum(); });
+  document.getElementById('btnPresetBal').addEventListener('click', function() {
+    N = 3; W = 2; R = 2; nodeDown = false;
+    document.getElementById('slN').value = '3';
+    document.getElementById('slW').value = '2';
+    document.getElementById('slR').value = '2';
+    renderQuorum();
+  });
+  document.getElementById('btnPresetAP').addEventListener('click', function() {
+    N = 3; W = 1; R = 1; nodeDown = false;
+    document.getElementById('slN').value = '3';
+    document.getElementById('slW').value = '1';
+    document.getElementById('slR').value = '1';
+    renderQuorum();
+  });
+  document.getElementById('btnToggleDown').addEventListener('click', function() {
+    nodeDown = !nodeDown;
+    renderQuorum();
+  });
+
+  // === Part 2: Vector Clock Simulator ===
+  var vcState = null;
+  function resetVc() {
+    vcState = {
+      chain: [{ label: 'v1', clock: { A: 1, B: 0, C: 0 }, desc: '初始加购: [鼠标]' }],
+      fork: null // { left: {...}, right: {...} }
+    };
+  }
+  resetVc();
+
+  function fmtClock(c) {
+    var parts = [];
+    ['A', 'B', 'C'].forEach(function(k) {
+      if (c[k] > 0) parts.push(k + ':' + c[k]);
+    });
+    return '[' + (parts.length ? parts.join(', ') : '0') + ']';
+  }
+
+  function cloneClock(c) { return { A: c.A || 0, B: c.B || 0, C: c.C || 0 }; }
+
+  function renderVc() {
+    var badge = document.getElementById('vcBadge');
+    var note = document.getElementById('vcNote');
+    var svg = document.getElementById('vcSvg');
+    var out = [];
+
+    document.getElementById('btnMerge').disabled = !vcState.fork;
+    document.getElementById('btnWriteA').disabled = Boolean(vcState.fork);
+    document.getElementById('btnWriteB').disabled = Boolean(vcState.fork);
+    document.getElementById('btnFork').disabled = Boolean(vcState.fork);
+
+    var chain = vcState.chain.slice(-3); // show up to last 3 linear versions + fork
+    var startX = 48;
+    var stepX = vcState.fork ? 92 : 112;
+
+    for (var i = 0; i < chain.length; i++) {
+      var x = startX + i * stepX;
+      var y = 96;
+      if (i > 0) {
+        var px = startX + (i - 1) * stepX;
+        out.push('<line x1="' + (px + 36) + '" y1="' + y + '" x2="' + (x - 36) + '" y2="' + y + '" stroke="var(--good)" stroke-width="2"/>');
+      }
+      out.push('<rect x="' + (x - 36) + '" y="' + (y - 26) + '" width="72" height="52" rx="7" fill="var(--panel)" stroke="var(--good)" stroke-width="1.8"/>');
+      out.push('<text x="' + x + '" y="' + (y - 7) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + chain[i].label + '</text>');
+      out.push('<text x="' + x + '" y="' + (y + 11) + '" text-anchor="middle" font-size="9.5" fill="var(--good)" font-weight="700">' + fmtClock(chain[i].clock) + '</text>');
+    }
+
+    if (vcState.fork) {
+      var baseX = startX + (chain.length - 1) * stepX;
+      var fx = baseX + 108;
+      var ly = 48, ry = 144;
+      out.push('<line x1="' + (baseX + 36) + '" y1="90" x2="' + (fx - 46) + '" y2="' + ly + '" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="4 2"/>');
+      out.push('<line x1="' + (baseX + 36) + '" y1="102" x2="' + (fx - 46) + '" y2="' + ry + '" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="4 2"/>');
+
+      // Left sibling (Node B)
+      out.push('<rect x="' + (fx - 46) + '" y="' + (ly - 24) + '" width="96" height="48" rx="7" fill="var(--panel)" stroke="var(--bad)" stroke-width="2"/>');
+      out.push('<text x="' + (fx + 2) + '" y="' + (ly - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">' + vcState.fork.left.label + ' (Node B)</text>');
+      out.push('<text x="' + (fx + 2) + '" y="' + (ly + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">' + fmtClock(vcState.fork.left.clock) + '</text>');
+
+      // Right sibling (Node C)
+      out.push('<rect x="' + (fx - 46) + '" y="' + (ry - 24) + '" width="96" height="48" rx="7" fill="var(--panel)" stroke="var(--bad)" stroke-width="2"/>');
+      out.push('<text x="' + (fx + 2) + '" y="' + (ry - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">' + vcState.fork.right.label + ' (Node C)</text>');
+      out.push('<text x="' + (fx + 2) + '" y="' + (ry + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">' + fmtClock(vcState.fork.right.clock) + '</text>');
+
+      out.push('<text x="' + (fx + 2) + '" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bad)">⚡ 互不支配 (CONCURRENT)</text>');
+
+      badge.className = 'badge bad num';
+      badge.textContent = 'CONFLICT 并发分叉!';
+      note.innerHTML = '<strong>检测到并发冲突：</strong><code>' + fmtClock(vcState.fork.left.clock) + '</code> 的 B 分量更大，而 <code>' + fmtClock(vcState.fork.right.clock) + '</code> 的 C 分量更大，互不支配！服务端保留两个 Siblings，点击「客户端合并 Siblings」执行无损消解。';
+    } else {
+      var head = chain[chain.length - 1];
+      badge.className = 'badge good num';
+      badge.textContent = '最新 ' + fmtClock(head.clock) + ' 无冲突';
+      if (chain.length >= 2) {
+        var prev = chain[chain.length - 2];
+        note.innerHTML = '<strong>因果支配成立：</strong>新版本 <code>' + fmtClock(head.clock) + '</code> 每一维均 <code>≥ ' + fmtClock(prev.clock) + '</code>，可直接安全覆盖旧版本（无需保留分支）。';
+      } else {
+        note.innerHTML = '当前单一祖先版本 <code>' + fmtClock(head.clock) + '</code>。点击「并发冲突写 (B ∥ C)」模拟两个客户端基于同一旧版本并发提交。';
+      }
+    }
+
+    svg.innerHTML = out.join('');
+  }
+
+  document.getElementById('btnWriteA').addEventListener('click', function() {
+    if (vcState.fork) return;
+    var last = vcState.chain[vcState.chain.length - 1];
+    var next = cloneClock(last.clock);
+    next.A += 1;
+    vcState.chain.push({ label: 'v' + (vcState.chain.length + 1), clock: next });
+    renderVc();
+  });
+
+  document.getElementById('btnWriteB').addEventListener('click', function() {
+    if (vcState.fork) return;
+    var last = vcState.chain[vcState.chain.length - 1];
+    var next = cloneClock(last.clock);
+    next.B += 1;
+    vcState.chain.push({ label: 'v' + (vcState.chain.length + 1), clock: next });
+    renderVc();
+  });
+
+  document.getElementById('btnFork').addEventListener('click', function() {
+    if (vcState.fork) return;
+    var base = vcState.chain[vcState.chain.length - 1];
+    var cLeft = cloneClock(base.clock);  cLeft.B += 1;
+    var cRight = cloneClock(base.clock); cRight.C += 1;
+    var vNum = vcState.chain.length + 1;
+    vcState.fork = {
+      left:  { label: 'v' + vNum + 'a', clock: cLeft },
+      right: { label: 'v' + vNum + 'b', clock: cRight }
+    };
+    renderVc();
+  });
+
+  document.getElementById('btnMerge').addEventListener('click', function() {
+    if (!vcState.fork) return;
+    var L = vcState.fork.left.clock;
+    var RClock = vcState.fork.right.clock;
+    var merged = {
+      A: Math.max(L.A, RClock.A) + 1, // Coordinator A increments after client semantic merge
+      B: Math.max(L.B, RClock.B),
+      C: Math.max(L.C, RClock.C)
+    };
+    vcState.fork = null;
+    vcState.chain.push({ label: 'v' + (vcState.chain.length + 1) + '(合)', clock: merged });
+    renderVc();
+  });
+
+  document.getElementById('btnVcReset').addEventListener('click', function() {
+    resetVc();
+    renderVc();
+  });
+
+  renderQuorum();
+  renderVc();
+})();
+</script>
+</body>
+</html>
+```
+
 ### 5.4 Vector Clocks 用于冲突解决
 
 当副本收到并发写入时，我们需要一种机制来检测和解决冲突。**Vector clocks** 跟踪每个值的因果历史。

@@ -497,15 +497,29 @@ invert it (Gaussian elimination in GF(2^8)), multiply by known shards.
 
 ### 7.4 分片放置策略
 
+要同时容忍**整个可用区（AZ）级宕机**与**机架（Rack）级故障**，核心不变量是：
+
+> **单个 AZ 内放置的分片数上限必须 `<= m`**（即任意单个 AZ 整体故障后，剩余存活分片数 `(k + m) - max_per_AZ >= k`）。
+> 若将 `RS(10,4)` 的 14 个分片按 `5 + 5 + 4` 放入 3 个 AZ，一旦包含 5 个分片的 AZ 宕机，仅剩 `9 < 10` 个分片，将直接导致无法重建数据！
+
 ```
-To tolerate AZ failure AND rack failure:
+方案 A：4 个可用区部署 RS(10,4)（共 14 个分片，存储开销 1.4x，单 AZ 最多 4 个分片）
+  AZ-1: d0, d1, d2, p0   （4 个分片，分散在 4 个不同机架）
+  AZ-2: d3, d4, d5, p1   （4 个分片，分散在 4 个不同机架）
+  AZ-3: d6, d7, d8       （3 个分片，分散在 3 个不同机架）
+  AZ-4: d9, p2, p3       （3 个分片，分散在 3 个不同机架）
 
-Shard placement for RS(10,4), 3 AZs:
-AZ-1: d0, d1, d2, d3, p0   (5 shards across 5 different racks)
-AZ-2: d4, d5, d6, d7, p1   (5 shards across 5 different racks)
-AZ-3: d8, d9, p2, p3        (4 shards across 4 different racks)
+  容灾验证：任意单个 AZ 整体宕机最多丢失 4 个分片，其余 3 个 AZ 至少保留
+            14 - 4 = 10 >= k 个存活分片，仍可完整重建数据。
 
-Can lose entire AZ-3 (4 shards) and still reconstruct from AZ-1 + AZ-2 (10 shards).
+方案 B：仅 3 个可用区时采用 RS(8,4) 或 RS(6,3)（存储开销 1.5x）
+  以 RS(8,4)（共 12 个分片，k=8, m=4）为例：
+  AZ-1: d0, d1, d2, p0   （4 个分片，跨 4 个不同机架）
+  AZ-2: d3, d4, d5, p1   （4 个分片，跨 4 个不同机架）
+  AZ-3: d6, d7, p2, p3   （4 个分片，跨 4 个不同机架）
+
+  容灾验证：任意单个 AZ 整体宕机丢失 4 个分片，剩余两个 AZ 恰好保留
+            12 - 4 = 8 == k 个存活分片（RS(6,3) 同理：3 + 3 + 3，任意单 AZ 故障剩 6 == k）。
 ```
 
 ---

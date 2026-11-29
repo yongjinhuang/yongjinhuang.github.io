@@ -920,15 +920,19 @@ import (
 )
 
 type APIClient struct {
-    rateLimiter <-chan time.Time
-    maxRetries  int
+    ticker     *time.Ticker
+    maxRetries int
 }
 
 func NewAPIClient(requestsPerSecond int, maxRetries int) *APIClient {
     return &APIClient{
-        rateLimiter: time.Tick(time.Second / time.Duration(requestsPerSecond)),
-        maxRetries:  maxRetries,
+        ticker:     time.NewTicker(time.Second / time.Duration(requestsPerSecond)),
+        maxRetries: maxRetries,
     }
+}
+
+func (c *APIClient) Close() {
+    c.ticker.Stop()
 }
 
 func (c *APIClient) Request(ctx context.Context, endpoint string) (string, error) {
@@ -936,7 +940,7 @@ func (c *APIClient) Request(ctx context.Context, endpoint string) (string, error
         select {
         case <-ctx.Done():
             return "", ctx.Err()
-        case <-c.rateLimiter:
+        case <-c.ticker.C:
             // Rate limit: wait for next slot
         }
 

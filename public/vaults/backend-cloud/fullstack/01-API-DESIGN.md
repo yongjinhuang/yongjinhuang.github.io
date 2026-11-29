@@ -346,7 +346,6 @@ async function handlePayment(req: Request, res: Response) {
 ### Rate Limiting
 
 ```typescript
-// Token bucket algorithm with Redis
 import { Redis } from 'ioredis';
 
 const redis = new Redis(process.env.REDIS_URL);
@@ -357,13 +356,16 @@ interface RateLimitResult {
   resetAt: number;
 }
 
-async function checkRateLimit(
+// 1. Fixed Window Counter with Redis
+// Simple O(1) counter per discrete time bucket; note that a client can burst up to
+// 2x maxRequests across a window boundary (e.g., end of window N + start of N+1).
+async function checkFixedWindowRateLimit(
   key: string,
   maxRequests: number,
   windowSeconds: number
 ): Promise<RateLimitResult> {
   const now = Math.floor(Date.now() / 1000);
-  const windowKey = `ratelimit:${key}:${Math.floor(now / windowSeconds)}`;
+  const windowKey = `ratelimit:fw:${key}:${Math.floor(now / windowSeconds)}`;
 
   const pipeline = redis.pipeline();
   pipeline.incr(windowKey);
@@ -379,11 +381,68 @@ async function checkRateLimit(
   };
 }
 
-// Middleware
+// 2. True Token Bucket with Atomic Redis Lua Script
+// Refills continuously at `refillRatePerSec` up to `capacity`, allowing controlled bursts
+// without fixed-window boundary spikes or read-modify-write race conditions.
+const TOKEN_BUCKET_LUA = `
+  local key = KEYS[1]
+  local capacity = tonumber(ARGV[1])
+  local refill_rate = tonumber(ARGV[2])
+  local now_ms = tonumber(ARGV[3])
+
+  local bucket = redis.call('HMGET', key, 'tokens', 'last_refill_ms')
+  local tokens = tonumber(bucket[1]) or capacity
+  local last_refill = tonumber(bucket[2]) or now_ms
+
+  local elapsed_sec = math.max(0, (now_ms - last_refill) / 1000.0)
+  tokens = math.min(capacity, tokens + elapsed_sec * refill_rate)
+
+  local allowed = 0
+  if tokens >= 1.0 then
+    tokens = tokens - 1.0
+    allowed = 1
+  end
+
+  local ttl_sec = math.ceil(capacity / refill_rate) * 2
+  redis.call('HMSET', key, 'tokens', tokens, 'last_refill_ms', now_ms)
+  redis.call('EXPIRE', key, ttl_sec)
+
+  local wait_sec = allowed == 1 and 0 or math.ceil((1.0 - tokens) / refill_rate)
+  return { allowed, math.floor(tokens), wait_sec }
+`;
+
+async function checkTokenBucketRateLimit(
+  key: string,
+  capacity: number,
+  refillRatePerSec: number
+): Promise<RateLimitResult> {
+  const nowMs = Date.now();
+  const [allowed, remaining, waitSec] = (await redis.eval(
+    TOKEN_BUCKET_LUA,
+    1,
+    `ratelimit:tb:${key}`,
+    capacity,
+    refillRatePerSec,
+    nowMs
+  )) as [number, number, number];
+
+  return {
+    allowed: allowed === 1,
+    remaining,
+    resetAt: Math.floor(nowMs / 1000) + waitSec,
+  };
+}
+
+// Middleware (using Token Bucket; swap in checkFixedWindowRateLimit for fixed windows)
 function rateLimiter(maxRequests: number, windowSeconds: number) {
+  const refillRatePerSec = maxRequests / windowSeconds;
   return async (req: Request, res: Response, next: NextFunction) => {
     const key = req.user?.id || req.ip;
-    const result = await checkRateLimit(key, maxRequests, windowSeconds);
+    const result = await checkTokenBucketRateLimit(
+      key,
+      maxRequests,
+      refillRatePerSec
+    );
 
     res.set('X-RateLimit-Limit', String(maxRequests));
     res.set('X-RateLimit-Remaining', String(result.remaining));

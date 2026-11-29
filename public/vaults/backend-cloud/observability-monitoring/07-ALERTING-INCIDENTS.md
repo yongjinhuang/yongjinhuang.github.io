@@ -198,12 +198,14 @@ External (Status Page):
 
 ## 7. Incident Management Tools
 
-| Tool | Type | Strengths | Pricing |
-|------|------|-----------|---------|
+| Tool | Type | Strengths | Pricing / Status |
+|------|------|-----------|------------------|
 | **PagerDuty** | Industry standard | Robust scheduling, AI noise reduction | $21-49/user/mo |
-| **OpsGenie** | Atlassian (Jira integration) | Alert routing, Jira/Confluence integration | $9-35/user/mo |
-| **Incident.io** | Modern, Slack-native | Slack workflows, auto-documentation | $16-25/user/mo |
-| **Grafana OnCall** | Open-source | Free, Grafana integration | Free / Cloud |
+| **Jira Service Management (Opsgenie)** | Atlassian unified IT/incident platform | Alert routing, on-call schedules, Jira/Compass integration | Standalone Opsgenie sunset (EOL April 2027); consolidated into JSM |
+| **incident.io** | Modern, Slack-native | Slack workflows, on-call + auto-postmortems | $16-25/user/mo |
+| **Grafana Cloud IRM** | Grafana unified alerting & incident suite | Unified Alerting, OnCall scheduling, Incident response | Replaces standalone OSS Grafana OnCall (maintenance/sunset) |
+
+> **2025-2027 Tooling Consolidation:** Atlassian closed new standalone **Opsgenie** sales in June 2025 with end-of-support in April 2027, migrating alerting and on-call into **Jira Service Management (JSM)** and Compass. Similarly, Grafana transitioned standalone **Grafana OnCall** into **Grafana Cloud IRM (Incident Response & Management)**.
 
 ---
 

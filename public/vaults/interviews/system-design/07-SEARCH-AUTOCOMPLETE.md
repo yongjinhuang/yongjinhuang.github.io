@@ -368,16 +368,16 @@ Nodes: 11                                 Nodes: 6  (45% reduction)
 
 **Space savings:** For a corpus of N strings with average length L:
 
-| Metric | Standard Trie        | Compressed Trie                       |
-| ------ | -------------------- | ------------------------------------- |
-| Nodes  | O(N \* L)            | O(N)                                  |
-| Space  | ~40 bytes/node * N*L | ~(40 + avg_label_len) bytes/node \* N |
-| Lookup | O(L)                 | O(L) (same)                           |
+| Metric | Standard Trie            | Compressed Trie                        |
+| ------ | ------------------------ | -------------------------------------- |
+| Nodes  | `O(N * L)`               | `O(N)`                                 |
+| Space  | `~40 bytes/node * N * L` | `~(40 + avg_label_len) bytes/node * N` |
+| Lookup | `O(L)`                   | `O(L)` (same)                          |
 
 For 5M queries with avg length 20:
 
-- Standard: 5M _ 20 _ 40B = 4 GB
-- Compressed: 5M \* 60B = 300 MB (>10x reduction)
+- Standard: `5M * 20 * 40B = 4 GB`
+- Compressed: `5M * 60B = 300 MB` (>10x reduction)
 
 ### Alternative: Redis Sorted Sets (ZRANGEBYLEX)
 

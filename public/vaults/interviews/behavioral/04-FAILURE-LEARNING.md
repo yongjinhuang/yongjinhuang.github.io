@@ -379,4 +379,4 @@ When describing how you responded to a failure, cover these points:
 
 ---
 
-_Continue to the next topics in the series. See the [Framework guide](./00-FRAMEWORK.md) for the full table of contents._
+_Next: [05 - Teamwork & Collaboration](./05-TEAMWORK-COLLABORATION.md)_

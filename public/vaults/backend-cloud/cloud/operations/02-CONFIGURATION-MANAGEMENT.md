@@ -1574,4 +1574,4 @@ A: Push (Ansible): ad-hoc tasks, small fleets, immediate need.
 ---
 
 _Part of the Cloud Operations Interview Prep Series_
-_Previous: 01-INCIDENT-RESPONSE.md | Next: 03-OBSERVABILITY.md_
+_Previous: [01-FLEET-MANAGEMENT.md](./01-FLEET-MANAGEMENT.md) | Next: [03-MONITORING-ALERTING.md](./03-MONITORING-ALERTING.md)_

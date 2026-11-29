@@ -404,7 +404,7 @@ Links to related runbooks.
 
 ### Runbook: High CPU on Application Server
 
-```markdown
+````markdown
 # Application Server — High CPU (>85% for 10 min)
 
 ## Symptoms
@@ -414,55 +414,55 @@ Links to related runbooks.
 
 ## Diagnosis
 
+```bash
 # 1. Which instances are affected?
-
 aws cloudwatch get-metric-statistics \
- --namespace AWS/EC2 \
- --metric-name CPUUtilization \
- --dimensions Name=AutoScalingGroupName,Value=app-prod-asg \
- --start-time $(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%S) \
- --end-time $(date -u +%Y-%m-%dT%H:%M:%S) \
- --period 60 --statistics Average
+  --namespace AWS/EC2 \
+  --metric-name CPUUtilization \
+  --dimensions Name=AutoScalingGroupName,Value=app-prod-asg \
+  --start-time "$(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%S)" \
+  --end-time "$(date -u +%Y-%m-%dT%H:%M:%S)" \
+  --period 60 --statistics Average
 
 # 2. What process is consuming CPU?
-
 ssh app-prod-01
 top -bn1 | head -20
 
 # 3. Is there a traffic spike?
-
-# Check: Grafana → Application → RPS dashboard
+# Check: Grafana -> Application -> RPS dashboard
 
 # 4. Recent deploys?
-
 kubectl rollout history deployment/app-prod
+```
 
 ## Mitigation (in order of preference)
 
 ### Option A — Scale out (preferred, least risk)
 
+```bash
 aws autoscaling set-desired-capacity \
- --auto-scaling-group-name app-prod-asg \
- --desired-capacity 12 # was 8; add 4 instances
-
+  --auto-scaling-group-name app-prod-asg \
+  --desired-capacity 12 # was 8; add 4 instances
 # Verify: wait 3 min, check CPU per instance
-
 # Rollback: set desired-capacity back to 8
+```
 
 ### Option B — Rollback recent deploy
 
+```bash
 kubectl rollout undo deployment/app-prod
 kubectl rollout status deployment/app-prod
-
 # Verify: check CPU drops within 5 min after rollout
+```
 
 ### Option C — Kill runaway process (last resort)
 
+```bash
 ssh app-prod-01
 ps aux | sort -k3 -r | head -5
 kill -15 <PID> # SIGTERM first
-
 # If no response after 30s: kill -9 <PID>
+```
 
 ## Resolution Criteria
 
@@ -473,72 +473,75 @@ kill -15 <PID> # SIGTERM first
 ## Escalation
 
 App team lead: @dave-k (Slack), +1-555-0102 (PD)
-```
+````
 
 ### Runbook: Disk Full
 
-```markdown
+````markdown
 # Host — Disk Full (>90% utilization)
 
 ## Diagnosis
 
+```bash
 # Which partition?
-
 df -h
 
 # What's consuming space?
-
-du -sh /var/log/_ | sort -rh | head -20
-du -sh /tmp/_ | sort -rh | head -10
+du -sh /var/log/* | sort -rh | head -20
+du -sh /tmp/* | sort -rh | head -10
 
 # Application logs specifically:
-
-du -sh /var/log/app/\* | sort -rh | head -10
+du -sh /var/log/app/* | sort -rh | head -10
 
 # Docker if applicable:
-
 docker system df
 docker system prune --dry-run
+```
 
 ## Mitigation
 
 ### Step 1 — Rotate/compress logs (safe)
 
+```bash
 logrotate -f /etc/logrotate.conf
-find /var/log -name "\*.log" -mtime +7 -exec gzip {} \;
+find /var/log -name "*.log" -mtime +7 -exec gzip {} \;
+```
 
 ### Step 2 — Clear temp files (safe)
 
+```bash
 find /tmp -mtime +1 -delete
 find /var/tmp -mtime +7 -delete
+```
 
 ### Step 3 — Docker cleanup (verify no active containers first)
 
-docker images -f "dangling=true" -q | xargs docker rmi
+```bash
+docker images -f "dangling=true" -q | xargs -r docker rmi
 docker volume prune -f
+```
 
 ### Step 4 — Expand volume (if AWS EBS)
 
+```bash
 # Increase EBS volume size (no downtime on modern kernels)
-
 aws ec2 modify-volume --volume-id vol-XXXXXXXX --size 100 # was 50GB
 
 # After resize, grow filesystem:
-
 sudo growpart /dev/xvda 1
 sudo resize2fs /dev/xvda1 # ext4
-
-# OR: sudo xfs_growfs / # xfs
+# OR: sudo xfs_growfs /   # xfs
+```
 
 ## Resolution Criteria
 
 - Disk utilization < 70%
 - Application writing logs without errors
-```
+````
 
 ### Runbook: OOM (Out of Memory)
 
-```markdown
+````markdown
 # Application — OOM Kills / Memory Exhaustion
 
 ## Symptoms
@@ -549,45 +552,49 @@ sudo resize2fs /dev/xvda1 # ext4
 
 ## Diagnosis
 
+```bash
 # Kubernetes OOM check:
-
 kubectl get pods -n production | grep -v Running
 kubectl describe pod <pod-name> -n production | grep -A5 "Last State"
-
 # Look for: Reason: OOMKilled
 
 # Memory usage per pod:
-
 kubectl top pods -n production --sort-by=memory | head -20
 
 # Memory leak indicators (steady growth over time):
-
-# Check: Grafana → Memory usage per pod → last 24h trend
+# Check: Grafana -> Memory usage per pod -> last 24h trend
+```
 
 ## Mitigation
 
 ### Immediate: Restart affected pods
 
+```bash
 kubectl rollout restart deployment/app-prod -n production
+```
 
 ### Short-term: Increase memory limit
 
+```bash
 kubectl patch deployment app-prod -n production \
- --patch '{"spec":{"template":{"spec":{"containers":[{"name":"app","resources":{"limits":{"memory":"2Gi"},"requests":{"memory":"1Gi"}}}]}}}}'
+  --patch '{"spec":{"template":{"spec":{"containers":[{"name":"app","resources":{"limits":{"memory":"2Gi"},"requests":{"memory":"1Gi"}}}]}}}}'
+```
 
 ### If memory leak suspected: rollback
 
+```bash
 kubectl rollout undo deployment/app-prod -n production
+```
 
 ## Escalation
 
 - If steady growth pattern: file bug, assign to service owner
 - If all pods affected simultaneously: likely traffic-related, scale out first
-```
+````
 
 ### Runbook: Connection Pool Exhaustion
 
-```markdown
+````markdown
 # Database — Connection Pool Exhaustion
 
 ## Symptoms
@@ -598,116 +605,115 @@ kubectl rollout undo deployment/app-prod -n production
 
 ## Diagnosis
 
-# PostgreSQL: check current connections
-
-psql -h db-prod.internal -U admin -c "
-SELECT count(\*), state, wait_event_type, wait_event
+```sql
+-- PostgreSQL: check current connections (via psql -h db-prod.internal -U admin)
+SELECT count(*), state, wait_event_type, wait_event
 FROM pg_stat_activity
 GROUP BY state, wait_event_type, wait_event
-ORDER BY count DESC;"
+ORDER BY count DESC;
 
-# Which application is holding connections?
-
-psql -h db-prod.internal -U admin -c "
-SELECT application_name, count(\*), state
+-- Which application is holding connections?
+SELECT application_name, count(*), state
 FROM pg_stat_activity
 WHERE state != 'idle'
 GROUP BY application_name, state
-ORDER BY count DESC;"
+ORDER BY count DESC;
 
-# Long-running queries (potential locks):
-
-psql -h db-prod.internal -U admin -c "
+-- Long-running queries (potential locks):
 SELECT pid, now() - pg_stat_activity.query_start AS duration, query, state
 FROM pg_stat_activity
 WHERE (now() - pg_stat_activity.query_start) > interval '5 minutes'
-ORDER BY duration DESC;"
+ORDER BY duration DESC;
+```
 
 ## Mitigation
 
 ### Step 1 — Kill idle connections (safe)
 
-psql -h db-prod.internal -U admin -c "
+```sql
 SELECT pg_terminate_backend(pid)
 FROM pg_stat_activity
 WHERE state = 'idle'
-AND query_start < now() - interval '10 minutes'
-AND pid != pg_backend_pid();"
+  AND query_start < now() - interval '10 minutes'
+  AND pid != pg_backend_pid();
+```
 
 ### Step 2 — Kill long-running blocking queries
 
-# Identify blocking query PID from above, then:
-
-psql -h db-prod.internal -U admin -c "SELECT pg_terminate_backend(<PID>);"
+```sql
+-- Identify blocking query PID from above, then:
+SELECT pg_terminate_backend(<PID>);
+```
 
 ### Step 3 — Reduce pool size at application level
 
-# If using PgBouncer, reduce pool_size temporarily
-
-# If direct connections, reduce app replicas
+- If using PgBouncer, reduce `pool_size` temporarily
+- If direct connections, reduce app replicas
 
 ### Step 4 — Increase max_connections (requires DB restart — last resort)
 
-# Document in change ticket, get IC approval
+- Document in change ticket, get IC approval
 
 ## Resolution Criteria
 
 - Connection count < 80% of max_connections
 - Application error rate < 0.1%
 - No connection timeout errors in logs
-```
+````
 
 ### Runbook: Certificate Expiry
 
-```markdown
+````markdown
 # TLS Certificate Expiring / Expired
 
 ## Detection (proactive — before expiry)
 
+```bash
 # Check cert expiry:
-
 echo | openssl s_client -servername api.example.com \
- -connect api.example.com:443 2>/dev/null | \
- openssl x509 -noout -dates
+  -connect api.example.com:443 2>/dev/null | \
+  openssl x509 -noout -dates
 
 # Or via AWS ACM:
-
 aws acm list-certificates --query 'CertificateSummaryList[*].[DomainName,Status]'
 aws acm describe-certificate --certificate-arn arn:aws:acm:... | jq '.Certificate.NotAfter'
+```
 
 ## Mitigation
 
 ### AWS ACM (auto-renew managed certs — usually automatic)
 
+```bash
 # Verify auto-renewal is on:
-
 aws acm describe-certificate --certificate-arn arn:aws:acm:... | \
- jq '.Certificate.RenewalEligibility'
+  jq '.Certificate.RenewalEligibility'
 
 # Trigger manual renewal if needed:
-
 aws acm renew-certificate --certificate-arn arn:aws:acm:...
+```
 
 ### Let's Encrypt (certbot)
 
+```bash
 certbot renew --cert-name api.example.com --dry-run
 certbot renew --cert-name api.example.com
 systemctl reload nginx
+```
 
 ### Manual cert replacement
 
+```bash
 # 1. Obtain new cert from CA
-
-# 2. Validate: openssl x509 -in new.crt -noout -text
-
-# 3. Check key matches: openssl x509 -noout -modulus -in new.crt | md5sum
-
-# openssl rsa -noout -modulus -in new.key | md5sum
-
+# 2. Validate certificate contents
+openssl x509 -in new.crt -noout -text
+# 3. Verify certificate and private key modulus match
+openssl x509 -noout -modulus -in new.crt | md5sum
+openssl rsa -noout -modulus -in new.key | md5sum
 # 4. Deploy to load balancer / web server
-
-# 5. Verify: echo | openssl s_client -connect api.example.com:443
+# 5. Verify live endpoint
+echo | openssl s_client -connect api.example.com:443
 ```
+````
 
 ---
 

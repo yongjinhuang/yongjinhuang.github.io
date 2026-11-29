@@ -38,8 +38,8 @@ graph TD
 
     USER --> REWRITE
     REWRITE --> EMB_Q
-    EMB_Q --> VSEARCH
-    EMB_Q --> BM25
+    REWRITE -->|Rewritten text query| BM25
+    EMB_Q -->|Dense vector| VSEARCH
     VSEARCH --> VDB
     BM25 --> PG
     VSEARCH --> RERANK
@@ -192,11 +192,12 @@ flowchart TD
     B --> B1[Expand acronyms]
     B --> B2[Decompose multi-part questions]
     B --> B3[Generate HyDE answer]
-    B1 --> C[Embed query using<br/>same embedding model]
-    B2 --> C
-    B3 --> C
+    B1 --> RW[Rewritten text query]
+    B2 --> RW
+    B3 --> C[Embed query / HyDE using<br/>same embedding model]
+    RW --> C
+    RW --> E[BM25 keyword search<br/>over rewritten text in parallel]
     C --> D[Vector search: top-K=20-50<br/>nearest chunks in Vector DB]
-    C --> E[BM25 keyword search<br/>in parallel]
     D --> F[Merge results<br/>Hybrid retrieval]
     E --> F
     F --> G[Rerank with cross-encoder<br/>Select top-N=5-10]

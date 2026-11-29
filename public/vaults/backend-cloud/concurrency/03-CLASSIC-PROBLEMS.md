@@ -163,53 +163,94 @@ class ForkState(Enum):
 
 
 def dining_philosophers_chandy_misra():
-    """Chandy-Misra solution: forks are dirty/clean, passed between neighbors."""
+    """Chandy-Misra solution: forks are dirty/clean, passed between neighbors.
+
+    Non-eating (thinking or hungry) philosophers immediately clean and yield any
+    requested dirty fork, keeping only clean forks until they finish eating.
+    """
 
     class Fork:
         def __init__(self, owner: int):
             self.owner = owner
             self.state = ForkState.DIRTY
-            self.lock = threading.Lock()
-            self.requested_by: int | None = None
-            self.request_event = threading.Event()
+            self.requester: int | None = None
 
-    # Fork i starts with philosopher min(i, (i+1)%5)
-    forks = [Fork(owner=min(i, (i + 1) % 5)) for i in range(5)]
+    cond = threading.Condition()
+    active = set(range(5))
+    # Fork i sits between philosopher (i - 1) % 5 and philosopher i;
+    # assign initial dirty ownership to the lower-ID neighbor (acyclic DAG).
+    forks = [Fork(owner=min(i, (i - 1) % 5)) for i in range(5)]
+
+    def yield_dirty_forks(pid: int, left: Fork, right: Fork) -> None:
+        """Must be called while holding cond: clean & yield any requested dirty fork."""
+        changed = False
+        for fork in (left, right):
+            if (
+                fork.owner == pid
+                and fork.state == ForkState.DIRTY
+                and fork.requester is not None
+            ):
+                fork.state = ForkState.CLEAN
+                fork.owner = fork.requester
+                fork.requester = None
+                changed = True
+        if changed:
+            cond.notify_all()
 
     def philosopher(pid: int) -> None:
-        left_fork_idx = pid
-        right_fork_idx = (pid + 1) % 5
+        left_idx = pid
+        right_idx = (pid + 1) % 5
+        left = forks[left_idx]
+        right = forks[right_idx]
 
-        for _ in range(3):
-            time.sleep(0.01)  # Think
-
-            # Request both forks
-            for fork_idx in [left_fork_idx, right_fork_idx]:
-                fork = forks[fork_idx]
-                while True:
-                    with fork.lock:
-                        if fork.owner == pid:
+        try:
+            for _ in range(3):
+                # Think while remaining responsive to neighbor fork requests
+                deadline = time.monotonic() + 0.01
+                with cond:
+                    while True:
+                        yield_dirty_forks(pid, left, right)
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
                             break
-                        fork.requested_by = pid
-                        fork.request_event.set()
-                    time.sleep(0.001)
-                    with fork.lock:
-                        if fork.owner == pid:
+                        cond.wait(timeout=remaining)
+
+                # Hungry: yield dirty forks on request, request missing forks, wait until owning both
+                with cond:
+                    while True:
+                        yield_dirty_forks(pid, left, right)
+                        if left.owner == pid and right.owner == pid:
                             break
+                        for fork in (left, right):
+                            if fork.owner != pid and fork.requester != pid:
+                                fork.requester = pid
+                                cond.notify_all()
+                        cond.wait()
 
-            # Eat
-            time.sleep(0.01)
+                # Eat (exclusively owns both forks)
+                time.sleep(0.01)
 
-            # After eating, forks become dirty
-            # Give away dirty forks if requested
-            for fork_idx in [left_fork_idx, right_fork_idx]:
-                fork = forks[fork_idx]
-                with fork.lock:
-                    fork.state = ForkState.DIRTY
-                    if fork.requested_by is not None:
-                        fork.state = ForkState.CLEAN
-                        fork.owner = fork.requested_by
-                        fork.requested_by = None
+                # Done eating: forks become dirty; satisfy any deferred requests immediately
+                with cond:
+                    left.state = ForkState.DIRTY
+                    right.state = ForkState.DIRTY
+                    yield_dirty_forks(pid, left, right)
+        finally:
+            # Release owned forks cleanly on exit so active neighbors never block forever
+            with cond:
+                active.discard(pid)
+                for idx, fork in ((left_idx, left), (right_idx, right)):
+                    if fork.owner == pid:
+                        fork.state = ForkState.DIRTY
+                        if fork.requester is not None:
+                            fork.state = ForkState.CLEAN
+                            fork.owner = fork.requester
+                            fork.requester = None
+                        else:
+                            neighbor = (pid - 1) % 5 if idx == pid else idx
+                            if neighbor in active:
+                                fork.owner = neighbor
+                cond.notify_all()
 
     threads = [threading.Thread(target=philosopher, args=(i,)) for i in range(5)]
     for t in threads:

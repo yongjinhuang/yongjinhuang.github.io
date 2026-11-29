@@ -426,7 +426,7 @@ sequenceDiagram
     participant A as "Participant A"
     participant B as "Participant B"
 
-    rect rgb(35, 50, 70)
+    rect rgba(59, 130, 246, 0.12)
     Note over C,B: Phase 1: PREPARE (Voting)
     C->>A: Prepare ("Can you commit?")
     C->>B: Prepare ("Can you commit?")
@@ -434,7 +434,7 @@ sequenceDiagram
     B-->>C: Vote YES (Prepared)
     end
 
-    rect rgb(35, 60, 45)
+    rect rgba(16, 185, 129, 0.12)
     Note over C,B: Phase 2: COMMIT (Or ABORT if any voted NO)
     C->>A: COMMIT
     C->>B: COMMIT
@@ -899,39 +899,53 @@ class IdempotentProcessor:
         self._key_ttl = 86400  # 24 hours
 
     def process_payment(self, idempotency_key: str, payment: dict) -> dict:
-        """Process a payment idempotently."""
-        # Step 1: Check if already processed
+        """Process a payment idempotently without TOCTOU double-charge races."""
+        # Step 1: Fast-path cache check for already completed requests
         cached_result = self._cache.get(f"idem:{idempotency_key}")
         if cached_result is not None:
-            return cached_result  # Return previous result (idempotent)
+            return cached_result
 
-        # Step 2: Check database (cache may have expired)
-        db_result = self._db.execute(
-            "SELECT result FROM idempotency_keys WHERE key = %s",
-            (idempotency_key,)
+        # Step 2: Atomically claim the idempotency key BEFORE executing payment
+        claim = self._db.execute(
+            """INSERT INTO idempotency_keys (key, status, result, created_at)
+               VALUES (%s, 'IN_PROGRESS', NULL, %s)
+               ON CONFLICT (key) DO NOTHING""",
+            (idempotency_key, time.time()),
         )
-        if db_result:
-            result = db_result["result"]
-            self._cache.set(f"idem:{idempotency_key}", result, ex=self._key_ttl)
-            return result
+        if claim.affected_rows == 0:
+            # Key was already claimed by a prior or concurrent request
+            existing = self._db.execute(
+                "SELECT status, result FROM idempotency_keys WHERE key = %s",
+                (idempotency_key,),
+            )
+            if existing and existing["status"] == "COMPLETED":
+                result = existing["result"]
+                self._cache.set(f"idem:{idempotency_key}", result, ex=self._key_ttl)
+                return result
+            raise RuntimeError(
+                f"Payment for idempotency key {idempotency_key} is already in progress"
+            )
 
-        # Step 3: Process (first time for this key)
+        # Step 3: Exclusively own execution for this idempotency key
         try:
             result = self._execute_payment(payment)
 
-            # Step 4: Store result with idempotency key (atomically)
+            # Step 4: Persist completed result and warm cache
             self._db.execute(
-                """INSERT INTO idempotency_keys (key, result, created_at)
-                   VALUES (%s, %s, %s)
-                   ON CONFLICT (key) DO NOTHING""",
-                (idempotency_key, result, time.time())
+                """UPDATE idempotency_keys
+                   SET status = 'COMPLETED', result = %s
+                   WHERE key = %s""",
+                (result, idempotency_key),
             )
-
             self._cache.set(f"idem:{idempotency_key}", result, ex=self._key_ttl)
             return result
 
-        except Exception as e:
-            # Do NOT store the error -- allow retry
+        except Exception:
+            # Release claim on failure so the client can safely retry
+            self._db.execute(
+                "DELETE FROM idempotency_keys WHERE key = %s AND status = 'IN_PROGRESS'",
+                (idempotency_key,),
+            )
             raise
 
     def _execute_payment(self, payment: dict) -> dict:

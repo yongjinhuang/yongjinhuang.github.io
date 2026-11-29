@@ -93,6 +93,10 @@ Grant access only under specific conditions:
   AND request.time < timestamp("2025-01-01T00:00:00Z")
 ```
 
+### IAM Deny Policies (IAM v2, GA)
+
+IAM v2 **Deny policies** are generally available and attach to an Organization, Folder, or Project. Deny rules are evaluated **before** any IAM v1 Allow bindings -- if a deny rule matches a principal and permission (with optional IAM Conditions and exception principals), access is blocked even if the principal holds `roles/owner`.
+
 ---
 
 ## Service Accounts
@@ -211,7 +215,7 @@ Outside the perimeter:
 | **Cross-account** | Service account impersonation | AssumeRole |
 | **External identity** | Workload Identity Federation | IAM Roles Anywhere |
 | **Conditions** | IAM Conditions | IAM Conditions |
-| **Policies** | Allow only (deny policies in preview) | Allow + explicit deny |
+| **Policies** | Allow policies (v1) + Deny policies (IAM v2, GA) | Allow + explicit deny |
 | **Resource policies** | Limited (buckets, Pub/Sub) | Broad (S3, SQS, KMS, etc.) |
 | **Organization policies** | Org Policy Service (constraints) | Service Control Policies (SCPs) |
 

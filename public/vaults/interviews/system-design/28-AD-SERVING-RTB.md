@@ -500,7 +500,8 @@ t=20ms   CTR prediction (batch inference on 500 candidates)
           | - ~200ms would be too slow → pre-cached scores + delta
           |
 t=30ms   eCPM ranking
-          | eCPM = bid * predicted_CTR * quality_score
+          | CPC bid: eCPM = bid_cpc * predicted_CTR * 1000 * quality_score
+          | CPM bid: eCPM = bid_cpm * quality_score
           | Select top-K ads (K=5 for fallback)
           |
 t=35ms   Budget pacing check
@@ -742,17 +743,22 @@ Ad served
 The ad ranking formula is:
 
 ```
-eCPM = bid_price_cpm * predicted_CTR * quality_score
+For CPC-bid campaigns (converting per-click bid to expected revenue per 1,000 impressions):
+  eCPM = bid_cpc * predicted_CTR * 1000 * quality_score
+
+For CPM-bid campaigns (already priced per 1,000 impressions):
+  eCPM = bid_cpm * quality_score
 
 Where:
-  bid_price_cpm   = advertiser's max bid (CPM or derived from CPC)
+  bid_cpc         = advertiser's max bid per click (USD)
+  bid_cpm         = advertiser's max bid per 1,000 impressions (USD)
   predicted_CTR   = P(click | impression context, ad, user)
-  quality_score   = relevance/landing page quality (0-1)
+  quality_score   = relevance / landing page quality (0-1)
 
-Example:
-  Ad A: bid=$5.00 CPM, predicted_CTR=0.01, QS=0.8 → eCPM = $0.04
-  Ad B: bid=$2.00 CPM, predicted_CTR=0.05, QS=0.9 → eCPM = $0.09
-  Ad B wins despite lower bid because higher predicted CTR
+Example (CPC auction):
+  Ad A: bid_cpc = $0.50, predicted_CTR = 0.01 (1%), QS = 0.8 → eCPM = $0.50 * 0.01 * 1000 * 0.8 = $4.00
+  Ad B: bid_cpc = $0.20, predicted_CTR = 0.05 (5%), QS = 0.9 → eCPM = $0.20 * 0.05 * 1000 * 0.9 = $9.00
+  Ad B wins despite a lower CPC bid because of its 5x higher predicted CTR.
 ```
 
 ### Feature Engineering

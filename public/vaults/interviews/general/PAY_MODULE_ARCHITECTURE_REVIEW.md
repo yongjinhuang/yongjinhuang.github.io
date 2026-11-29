@@ -175,12 +175,12 @@ graph LR
 
     A -.->|拆分为| B & C & D & E & F
 
-    style A fill:#f96,stroke:#333
-    style B fill:#6f9,stroke:#333
-    style C fill:#6f9,stroke:#333
-    style D fill:#6f9,stroke:#333
-    style E fill:#6f9,stroke:#333
-    style F fill:#6f9,stroke:#333
+    style A fill:#f96,stroke:#333,color:#111827
+    style B fill:#6f9,stroke:#333,color:#111827
+    style C fill:#6f9,stroke:#333,color:#111827
+    style D fill:#6f9,stroke:#333,color:#111827
+    style E fill:#6f9,stroke:#333,color:#111827
+    style F fill:#6f9,stroke:#333,color:#111827
 ```
 
 **风险：** 任何修改都可能引发意想不到的副作用。多人协作时必然产生合并冲突。
@@ -237,9 +237,9 @@ graph TB
     C --> D[整个支付服务不可用]
     D --> E[影响其他正常渠道]
 
-    style A fill:#f66,stroke:#333
-    style D fill:#f66,stroke:#333
-    style E fill:#f66,stroke:#333
+    style A fill:#f66,stroke:#333,color:#111827
+    style D fill:#f66,stroke:#333,color:#111827
+    style E fill:#f66,stroke:#333,color:#111827
 ```
 
 **建议：** 引入 Resilience4j：
@@ -341,7 +341,7 @@ graph TB
     B & C & D & E & F -->|完成| G
     G -->|全部完成后返回| A
 
-    style G fill:#ff9,stroke:#333
+    style G fill:#ff9,stroke:#333,color:#111827
 ```
 
 **问题：**
@@ -399,9 +399,9 @@ graph LR
     C --> D[第四优先级<br>端到端流程<br>E2E测试]
 
     style A fill:#f66,stroke:#333,color:#fff
-    style B fill:#f96,stroke:#333
-    style C fill:#ff9,stroke:#333
-    style D fill:#9f9,stroke:#333
+    style B fill:#f96,stroke:#333,color:#111827
+    style C fill:#ff9,stroke:#333,color:#111827
+    style D fill:#9f9,stroke:#333,color:#111827
 ```
 
 最低要求：退款金额计算、订单状态流转、通知重试逻辑这三个场景必须有测试覆盖。

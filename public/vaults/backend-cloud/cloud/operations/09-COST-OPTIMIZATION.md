@@ -86,7 +86,7 @@ DATA TRANSFER COST MATRIX
 
                     ┌──────────┬──────────┬──────────┬──────────┐
                     │  Same AZ │ Cross AZ │ Internet │  Direct  │
-                    │          │          │  Egress  │ Connect  │
+                    │          │ (1-way*) │  Egress  │ Connect  │
 ┌───────────────────┼──────────┼──────────┼──────────┼──────────┤
 │ EC2 → EC2         │   FREE   │ $0.01/GB │ $0.09/GB │ $0.02/GB │
 │ EC2 → S3          │   FREE   │   FREE   │    N/A   │   FREE   │
@@ -94,12 +94,14 @@ DATA TRANSFER COST MATRIX
 │ RDS → EC2 (same)  │   FREE   │ $0.01/GB │   N/A    │   N/A    │
 │ CloudFront → user │   N/A    │   N/A    │ $0.0085+ │   N/A    │
 └───────────────────┴──────────┴──────────┴──────────┴──────────┘
+  *Cross-AZ EC2/Pod traffic is billed $0.01/GB out + $0.01/GB in = $0.02/GB effective round-trip!
 
 REAL-WORLD EXAMPLE:
-  App servers in us-east-1a calling RDS in us-east-1b:
-  • 10 million requests/day × 10KB response = 100GB/day
-  • 100GB × $0.01 = $1/day = $365/year just for cross-AZ traffic
-  • Solution: Deploy RDS in same AZ as primary app tier
+  App pods across 3 AZs calling microservices or cache/DB in other AZs:
+  • 10 million requests/day × 10KB payload = 100GB/day crossing AZ boundaries
+  • 100GB × $0.02/GB (out + in across AZs) = $2/day = $730/year per 100GB/day
+  • Solution: Enable Kubernetes Topology-Aware Routing (`service.kubernetes.io/topology-mode: Auto`)
+    and use AZ-local read replicas/caches — NEVER move the entire app tier into a single AZ (sacrifices HA)
 ```
 
 ### API Call Costs (Often Overlooked)
@@ -971,7 +973,7 @@ INGRESS (into AWS):
 
 WITHIN AWS:
   Same AZ (private IP)     FREE
-  Cross-AZ                 $0.01/GB each direction
+  Cross-AZ                 $0.01/GB each direction ($0.02/GB effective round-trip!)
   Cross-Region             $0.01–$0.02/GB (varies by region pair)
 
 EGRESS (out of AWS):
@@ -1015,15 +1017,31 @@ MONTHLY SAVINGS EXAMPLE:
 
 ### Cross-AZ Traffic Optimization
 
-```bash
-# Find top cross-AZ traffic contributors using VPC Flow Logs
-# First, query Athena on Flow Logs
+Keep multi-AZ high availability intact by routing pod-to-pod traffic within the same zone using **Kubernetes Topology-Aware Routing** and serving reads from **AZ-local database/cache replicas** (rather than pinning the app to a single AZ):
 
+```yaml
+# Keep Kubernetes Service traffic within the caller's AZ when healthy endpoints exist
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-service
+  annotations:
+    service.kubernetes.io/topology-mode: Auto
+spec:
+  selector:
+    app: checkout
+  ports:
+    - port: 8080
+```
+
+```sql
+-- Find top cross-AZ traffic contributors using Athena on VPC Flow Logs
+-- ($0.01/GB egress + $0.01/GB ingress = $0.02/GB total cross-AZ transfer cost)
 SELECT
   srcaddr,
   dstaddr,
   SUM(bytes) as total_bytes,
-  SUM(bytes) * 0.01 / 1073741824 as estimated_cost_usd
+  SUM(bytes) * 0.02 / 1073741824 as estimated_roundtrip_cost_usd
 FROM vpc_flow_logs
 WHERE
   SUBSTRING(availability_zone, 1, 10) != SUBSTRING(dst_az, 1, 10)
@@ -1131,8 +1149,8 @@ PHASE 2 TOTAL SAVINGS: ~$103,400/month
 
 ```
 ACTION 8: Cross-AZ Traffic Reduction
-  Move app tier to same AZ as RDS primary:
-  Cross-AZ traffic reduced: 300TB/month × $0.01 = $3,000/month saved
+  Enable K8s Topology-Aware Routing + AZ-local read/cache replicas (preserving multi-AZ HA):
+  Cross-AZ traffic reduced: 150TB/month × $0.02/GB (out + in) = $3,000/month saved
 
 ACTION 9: CloudFront for API responses
   Before: 500TB/month EC2 direct egress × $0.09 = $45,000

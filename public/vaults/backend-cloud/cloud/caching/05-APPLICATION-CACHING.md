@@ -160,11 +160,15 @@ app.use(session({
 ### Response-Level Cache
 
 ```javascript
-// Express middleware for API response caching
+// Express middleware for public API response caching
 async function cacheMiddleware(req, res, next) {
   if (req.method !== "GET") return next();
 
-  const key = `api:${req.originalUrl}`;
+  // WARNING: Never share `api:${req.originalUrl}` across authenticated users!
+  // Either bypass when auth/session headers are present, or scope by user/tenant ID:
+  if (req.headers.authorization || req.headers.cookie) return next();
+
+  const key = `api:v1:${req.originalUrl}`;
   const cached = await redis.get(key);
 
   if (cached) {
@@ -172,11 +176,13 @@ async function cacheMiddleware(req, res, next) {
     return res.json(JSON.parse(cached));
   }
 
-  // Intercept res.json to cache the response
+  // Intercept res.json and cache ONLY 2xx responses (never cache 4xx/5xx errors!)
   const originalJson = res.json.bind(res);
   res.json = (body) => {
-    redis.set(key, JSON.stringify(body), "EX", 300);
     res.set("X-Cache", "MISS");
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      redis.set(key, JSON.stringify(body), "EX", 300).catch(() => {});
+    }
     return originalJson(body);
   };
 

@@ -95,10 +95,9 @@ Hash matching:
   Hash storage:             1B x 32 bytes (SHA-256) = 32GB (fits in RAM cluster)
 
 ML inference:
-  Text classifier:          300M items x 200ms avg = 60M CPU-core-seconds/day
-  Image classifier:         150M items x 500ms avg = 75M GPU-seconds/day
-  Video classifier:         40M items x 5,000ms avg = 200M GPU-seconds/day
-  GPU requirement:          ~2,300 A100-equivalents for video alone (peak)
+  Text classifier:          300M items x 20ms batched = 6M CPU-core-seconds/day
+  Image classifier:         150M items @ ~500 img/s/A100 = 0.3M GPU-seconds/day (~4 A100s avg, 8 w/ 2x headroom)
+  Video classifier:         40M items x 60 frames @ ~200 fps/A100 = 12M GPU-seconds/day (~140 A100s avg, 280 w/ 2x headroom)
 
 Human review:
   Reviewers:                50,000 globally (3 shifts, 24/7 coverage)
@@ -317,10 +316,11 @@ CREATE TABLE content (
                                                -- pending | approved | rejected | under_review | appealing
   created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
   published_at      TIMESTAMPTZ,
-  removed_at        TIMESTAMPTZ,
-  INDEX idx_creator (creator_id, created_at),
-  INDEX idx_status (status, created_at)
+  removed_at        TIMESTAMPTZ
 );
+
+CREATE INDEX idx_content_creator ON content (creator_id, created_at);
+CREATE INDEX idx_content_status ON content (status, created_at);
 ```
 
 ### Moderation Job Table
@@ -332,7 +332,7 @@ CREATE TABLE moderation_jobs (
   job_type          VARCHAR(20)   NOT NULL,        -- pre_publish | reactive | re_review
   status            VARCHAR(20)   NOT NULL DEFAULT 'queued',
                                                -- queued | processing | complete | failed
-  priority          INT           NOT NULL DEFAULT 50,  -- 0 (highest) to 100 (lowest)
+  priority          INT           NOT NULL DEFAULT 50,  -- 0 (lowest) to 100 (highest urgency)
   hash_match        BOOLEAN       NOT NULL DEFAULT FALSE,
   hash_match_detail JSONB,
   ml_scores         JSONB,                         -- {toxicity: 0.02, nsfw: 0.01, ...}
@@ -343,10 +343,11 @@ CREATE TABLE moderation_jobs (
   review_type       VARCHAR(20)   DEFAULT 'automated', -- automated | human
   created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
   completed_at      TIMESTAMPTZ,
-  processing_time_ms INT,
-  INDEX idx_content (content_id),
-  INDEX idx_status_priority (status, priority, created_at)
+  processing_time_ms INT
 );
+
+CREATE INDEX idx_mod_jobs_content ON moderation_jobs (content_id);
+CREATE INDEX idx_mod_jobs_status_priority ON moderation_jobs (status, priority DESC, created_at);
 ```
 
 ### Human Review Queue Table
@@ -367,11 +368,12 @@ CREATE TABLE review_queue (
   region            CHAR(2),                       -- route to regional reviewers
   language          CHAR(5),                       -- route to language-capable reviewers
   sensitive_flag    BOOLEAN       NOT NULL DEFAULT FALSE, -- requires senior reviewer
-  created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
-  INDEX idx_priority (status, priority_score DESC, created_at),
-  INDEX idx_reviewer (assigned_reviewer, status),
-  INDEX idx_sla (sla_deadline, status)
+  created_at        TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
+
+CREATE INDEX idx_review_queue_priority ON review_queue (status, priority_score DESC, created_at);
+CREATE INDEX idx_review_queue_reviewer ON review_queue (assigned_reviewer, status);
+CREATE INDEX idx_review_queue_sla ON review_queue (sla_deadline, status);
 ```
 
 ### Content Hash Table
@@ -386,9 +388,10 @@ CREATE TABLE content_hashes (
   source            VARCHAR(30)   NOT NULL,
   added_at          TIMESTAMPTZ   NOT NULL DEFAULT now(),
   is_active         BOOLEAN       NOT NULL DEFAULT TRUE,
-  match_count       BIGINT        NOT NULL DEFAULT 0,
-  UNIQUE INDEX idx_hash (hash_type, hash_value)
+  match_count       BIGINT        NOT NULL DEFAULT 0
 );
+
+CREATE UNIQUE INDEX idx_content_hashes_type_val ON content_hashes (hash_type, hash_value);
 ```
 
 ### Reports Table
@@ -409,11 +412,12 @@ CREATE TABLE reports (
   action_taken      VARCHAR(30),
   reporter_quality_score FLOAT,               -- tracks report accuracy over time
   created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
-  resolved_at       TIMESTAMPTZ,
-  INDEX idx_content (content_id, created_at),
-  INDEX idx_reporter (reporter_id, created_at),
-  INDEX idx_status (status, created_at)
+  resolved_at       TIMESTAMPTZ
 );
+
+CREATE INDEX idx_reports_content ON reports (content_id, created_at);
+CREATE INDEX idx_reports_reporter ON reports (reporter_id, created_at);
+CREATE INDEX idx_reports_status ON reports (status, created_at);
 ```
 
 ### Appeals Table
@@ -435,11 +439,12 @@ CREATE TABLE appeals (
   reviewer_id       VARCHAR(36),
   resolution_notes  TEXT,
   created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
-  resolved_at       TIMESTAMPTZ,
-  INDEX idx_appellant (appellant_id, created_at),
-  INDEX idx_content (content_id),
-  INDEX idx_tier_status (tier, status, created_at)
+  resolved_at       TIMESTAMPTZ
 );
+
+CREATE INDEX idx_appeals_appellant ON appeals (appellant_id, created_at);
+CREATE INDEX idx_appeals_content ON appeals (content_id);
+CREATE INDEX idx_appeals_tier_status ON appeals (tier, status, created_at);
 ```
 
 ### Policy Table
@@ -458,9 +463,10 @@ CREATE TABLE policies (
   effective_date    TIMESTAMPTZ,
   deprecated_at     TIMESTAMPTZ,
   created_by        VARCHAR(36)   NOT NULL,
-  created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
-  UNIQUE INDEX idx_name_version (policy_name, version)
+  created_at        TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
+
+CREATE UNIQUE INDEX idx_policies_name_version ON policies (policy_name, version);
 ```
 
 ---
@@ -767,8 +773,8 @@ Where:
     Breaking news context          = 3.0
     Time since report (decay):     = 1.0 / (1 + hours_since_report / 6)
 
-final_priority = min(100, priority_score × 10)
-# 0 = highest urgency, 100 = lowest urgency
+final_priority = min(100, priority_score × 0.3)
+# 100 = highest urgency, 0 = lowest urgency (sorted DESC in review_queue)
 ```
 
 ### Auto-Reject Precision Requirements
@@ -843,29 +849,33 @@ Before expensive hash lookup, use Redis Bloom Filter:
 ### Hash Matching Flow
 
 ```
-+----------+                                    +----------+
-| Content  |                                    | NCMEC    |
-| Submitted+---+                                | Database |
-+----------+   |                                +----+-----+
-               |                                     |
-               v                                     v
-         +-----+-----+      Not in        +----------+----------+
-         | Redis     |      Bloom         | Hash Registry DB    |
-         | Bloom     +-----Filter-------->+ (PostgreSQL +       |
-         | Filter    |                   |  BK-tree index)      |
-         +-----+-----+                   +----------+----------+
-               |                                    |
-               | In Bloom                           | Hash Found
-               v                                    v
-         +-----+-----+                    +---------+---------+
-         | Exact     | Match!             | Auto-Reject +     |
-         | Hash DB   +-------------------> Law Enforcement   |
-         | Lookup    |                   | Report (CSAM)     |
-         +-----+-----+                   +-------------------+
-               |
-               | No Match
-               v
-         Proceed to ML pipeline
++----------+                                    +--------------------+
+| Content  |                                    | NCMEC / GIFCT Feed |
+| Submitted+---+                                +---------+----------+
++----------+   |                                          | (sync)
+               |                                          v
+               v                                +---------+----------+
+         +-----+-----+                          | Hash Registry DB   |
+         | Redis     |                          | (PostgreSQL +      |
+         | Bloom     |                          |  BK-tree index)    |
+         | Filter    |                          +---------+----------+
+         +--+-----+--+                                    |
+            |     |                                       |
+   Not in   |     | In Bloom (possible match)             |
+   Bloom    |     +-------------------+                   |
+            |                         v                   |
+            |                   +-----+-----+             |
+            |                   | Exact     |<------------+
+            |                   | Hash DB   |  Match!     +-------------------+
+            |                   | Lookup    +------------>| Auto-Reject +     |
+            |                   +-----+-----+             | Law Enforcement   |
+            |                         |                   | Report (CSAM)     |
+            |        False positive   |                   +-------------------+
+            |        (No Match)       |
+            +------------+------------+
+                         |
+                         v
+               Proceed to ML pipeline
 ```
 
 ---
@@ -1649,9 +1659,9 @@ Hash Database: Sharded by hash_value prefix
   - All shards replicated 3× for durability
 
 Review Queue: Partition by priority_score range + region
-  - Critical (0-20): separate high-priority queue
-  - Standard (20-80): main queue
-  - Low (80-100): background queue
+  - Critical (80-100): separate high-priority queue (1hr SLA)
+  - Standard (20-80): main queue (24hr SLA)
+  - Low (0-20): background queue
 ```
 
 ---

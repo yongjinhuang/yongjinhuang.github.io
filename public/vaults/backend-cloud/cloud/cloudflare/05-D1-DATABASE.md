@@ -144,14 +144,50 @@ export default {
 
 ## Replication and Consistency
 
+When **D1 Global Read Replication** is enabled on a database, Cloudflare automatically maintains regional read replicas across the globe alongside the single primary Durable Object-backed SQLite instance. Without read replication (or without using the Sessions API), queries route directly to the primary.
+
 | Operation | Consistency | Latency |
 | --------- | ----------- | ------- |
-| **Read** | Eventually consistent (from nearest replica) | <5ms |
-| **Write** | Strongly consistent (at primary) | 50-200ms |
-| **Read-after-write** | Session consistent (same Worker invocation) | <5ms |
-| **Batch** | Atomic (all-or-nothing at primary) | 50-200ms |
+| **Read (via `withSession` replica)** | Sequential / bookmark-consistent within session | <5-20ms (nearest regional replica) |
+| **Read (direct `env.DB` without session)** | Strongly consistent (routed to primary) | 50-200ms (distance to primary) |
+| **Write** | Strongly consistent (serialized at primary) | 50-200ms |
+| **Batch** | Atomic transaction (all-or-nothing at primary) | 50-200ms |
 
-**Session consistency:** Within the same Worker request, reads after writes will see the written data. Across different requests, there may be replication lag.
+### Sessions API (`withSession`) & Bookmark Consistency
+
+To avoid stale reads across distributed regional replicas (read-your-own-writes), D1 provides the **Sessions API** (`env.DB.withSession(constraintOrBookmark)`). Each session tracks a **commit bookmark** representing the database state sequence number:
+
+- `'first-unconstrained'` (default): First read hits the nearest regional replica regardless of lag; subsequent queries in the session never go backward in state.
+- `'first-primary'`: First query goes to the primary to capture the latest bookmark, guaranteeing linearizable freshness before subsequent replica reads.
+- `<bookmark>` string: Pass the bookmark returned by `session.getBookmark()` (e.g., via a response header or cookie) into the next HTTP request so a user always sees a replica caught up to at least their own prior write.
+
+```javascript
+export default {
+  async fetch(request, env) {
+    const incomingBookmark =
+      request.headers.get("x-d1-bookmark") ?? "first-unconstrained";
+    const session = env.DB.withSession(incomingBookmark);
+
+    if (request.method === "POST") {
+      const { name, email } = await request.json();
+      await session
+        .prepare("INSERT INTO users (name, email) VALUES (?, ?)")
+        .bind(name, email)
+        .run();
+    }
+
+    // Guaranteed to see at least the state at incomingBookmark (and any write above)
+    const { results } = await session
+      .prepare("SELECT id, name, email FROM users ORDER BY id DESC LIMIT 20")
+      .all();
+
+    const latestBookmark = session.getBookmark();
+    return Response.json(results, {
+      headers: latestBookmark ? { "x-d1-bookmark": latestBookmark } : {},
+    });
+  },
+};
+```
 
 ---
 
@@ -208,13 +244,13 @@ export default {
 | Feature | D1 | Supabase (Postgres) | PlanetScale (MySQL) | DynamoDB |
 | ------- | -- | ------------------- | ------------------- | -------- |
 | **Engine** | SQLite | PostgreSQL | MySQL (Vitess) | NoSQL |
-| **Max size** | 10 GB | 8 GB (free) - 500 GB | 5 GB (free) - unlimited | Unlimited |
-| **Edge reads** | Yes (replicas at edge) | No (single region) | No (single region) | No (single region) |
-| **Consistency** | Eventual reads, strong writes | Strong | Strong | Eventual or strong |
-| **Pricing** | Free tier generous | Free tier, then per-usage | Free tier, then per-row | Per RCU/WCU |
+| **Max size** | 10 GB | 500 MB (free) - 500 GB+ | Cluster-dependent (unlimited sharded) | Unlimited |
+| **Edge reads** | Yes (regional read replicas) | Read replicas (paid) | Read-only regions (paid) | Global Tables (multi-region) |
+| **Consistency** | Sequential sessions (`withSession`), strong writes | Strong | Strong | Eventual or strong |
+| **Pricing** | Generous free tier + usage | Free tier, then compute/usage | Instance-based (~$39+/mo; retired free tier & per-row billing) | Per RCU/WCU or on-demand |
 | **SQL** | SQLite SQL | Full PostgreSQL | MySQL | No (DynamoDB API) |
-| **Workers integration** | Native binding | HTTP/TCP (Hyperdrive) | HTTP | HTTP |
-| **Serverless** | Yes | Yes | Yes | Yes |
+| **Workers integration** | Native binding | HTTP/TCP (Hyperdrive) | HTTP / Hyperdrive | HTTP (AWS SDK) |
+| **Serverless** | Yes | Managed instances | Managed Vitess clusters | Yes |
 
 ---
 
@@ -224,7 +260,7 @@ export default {
 
 2. **When would you use D1 vs Hyperdrive?** D1 for new databases that fit in 10 GB and are read-heavy. Hyperdrive for existing PostgreSQL/MySQL databases that you can't migrate -- it provides connection pooling and query caching at the edge.
 
-3. **What are D1's consistency guarantees?** Reads are eventually consistent (served from nearest replica). Writes are strongly consistent (serialized at primary). Within the same Worker request, reads after writes are session-consistent.
+3. **What are D1's consistency guarantees?** Writes are strongly consistent and serialized at the single primary. With Global Read Replication enabled, Workers use the **Sessions API** (`env.DB.withSession(bookmark)`) to achieve sequential read-your-own-writes consistency across regional replicas: passing `session.getBookmark()` between requests ensures replicas never serve a state older than the client's bookmark.
 
 4. **Can D1 replace PostgreSQL?** For small, read-heavy workloads at the edge, yes. For large datasets, write-heavy workloads, complex queries, or when you need PostgreSQL extensions (PostGIS, pgvector), no.
 

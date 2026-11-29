@@ -97,16 +97,16 @@ def safe_append(item):
 
 **Key Points:**
 
-- Global Interpreter Lock in CPython allows only one thread to execute Python bytecode
-- Exists because CPython's memory management is not thread-safe
-- Threads still useful for I/O-bound work (GIL released during I/O)
-- Bypass with multiprocessing, C extensions, or asyncio
+- Global Interpreter Lock in standard CPython allows only one thread to execute Python bytecode at a time
+- Exists because standard CPython's reference-counted memory management was not historically thread-safe
+- Threads still useful for I/O-bound work (GIL released during I/O and inside C extensions like NumPy/PyTorch)
+- Bypass with `multiprocessing`, C/Rust extensions, `asyncio`, or PEP 703 free-threaded builds (`python3.13t` experimental in 3.13; `python3.14t` officially supported in 3.14 via PEP 779)
 
 **Follow-ups:**
 
-- Does the GIL mean Python threads are useless? (No, I/O-bound work benefits)
+- Does the GIL mean Python threads are useless? (No: I/O-bound work benefits on all builds, and CPU-bound threads scale across cores on free-threaded Python 3.13t/3.14t)
 - How does Go avoid this problem? (No GIL, goroutines are truly parallel)
-- Will the GIL be removed? (PEP 703 is working on a free-threaded Python)
+- Has the GIL been removed? (Default CPython builds still enable the GIL for single-thread speed and C-ABI compatibility, while `python3.13t`/`python3.14t` free-threaded builds disable the GIL using biased reference counting and fine-grained object locks)
 
 ---
 
@@ -807,13 +807,20 @@ class TaskScheduler:
             finally:
                 sem.release()
 
+        with lock:
+            if remaining == 0:
+                return results
+
         while not completed.is_set():
-            while ready:
-                task_name = ready.popleft()
+            while True:
+                with lock:
+                    if not ready:
+                        break
+                    task_name = ready.popleft()
                 sem.acquire()
                 threading.Thread(target=execute, args=(task_name,)).start()
             if not completed.is_set():
-                completed.wait(timeout=0.1)
+                completed.wait(timeout=0.05)
 
         return results
 ```

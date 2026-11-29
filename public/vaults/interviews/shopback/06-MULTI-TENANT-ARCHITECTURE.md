@@ -142,11 +142,15 @@ CREATE TABLE users (
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_isolation ON users
-    USING (market = current_setting('app.current_market'));
+    USING (market = current_setting('app.current_market', true));
 
--- Before each request:
-SET app.current_market = 'sg';
--- Now all queries automatically filtered to 'sg' data
+-- Wrap each request in a transaction using SET LOCAL (transaction-scoped,
+-- so tenant context never leaks across pooled PgBouncer connections):
+BEGIN;
+SET LOCAL app.current_market = 'sg';
+-- All queries in this transaction are automatically filtered to 'sg'
+SELECT * FROM users WHERE user_id = 42;
+COMMIT;
 ```
 
 **Partitioning by Market:**

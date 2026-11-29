@@ -187,6 +187,384 @@ async def stream_responses_sse(
         )
 ```
 
+```html preview title="Little's Law DB Pool Starvation vs Fuyao 3-Phase Bounded SSE Backpressure Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .topbar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 10px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); border-radius: 7px; padding: 6px 10px; font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active {
+    background: var(--accent); color: #ffffff; border-color: var(--accent);
+  }
+  .slider-row { display: flex; flex-direction: column; gap: 3px; }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .slider-head strong { color: var(--ink); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .scenario-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .scenario-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-variant-numeric: tabular-nums;
+  }
+  .kpi .k-label { font-size: 11px; color: var(--muted); }
+  .kpi .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="scenario-label" style="margin-bottom:5px;">Architecture Mode</div>
+      <div class="seg-group" role="group" aria-label="Architecture Mode">
+        <button class="btn" id="mode-naive" type="button">Naive Session-Per-Stream</button>
+        <button class="btn active" id="mode-split" type="button">Fuyao 3-Phase Split</button>
+      </div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-head">
+        <span>Arrival Rate (&lambda;)</span>
+        <strong id="lbl-rate">50 req/s</strong>
+      </div>
+      <input type="range" id="rng-rate" min="5" max="120" step="5" value="50" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-head">
+        <span>SSE Stream Duration (W<sub>stream</sub>)</span>
+        <strong id="lbl-dur">30 s</strong>
+      </div>
+      <input type="range" id="rng-dur" min="5" max="60" step="5" value="30" />
+    </div>
+  </div>
+
+  <div class="canvas-card">
+    <div class="scenario-bar">
+      <span class="scenario-label">Client &amp; Network Fault Injection</span>
+      <div class="seg-group">
+        <button class="btn active" id="sc-normal" type="button">Fast Client (120 tok/s)</button>
+        <button class="btn" id="sc-slow" type="button">Slow Mobile Client (Backpressure)</button>
+        <button class="btn" id="sc-cancel" type="button">Client Ctrl+C Disconnect</button>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 860 235" width="100%" height="auto" role="img" aria-label="Little's Law PostgreSQL Pool vs Fuyao 3-Phase Bounded SSE Pipeline">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+        </marker>
+      </defs>
+
+      <!-- Phase 1 Box -->
+      <rect x="12" y="18" width="175" height="92" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" />
+      <text x="24" y="38" fill="var(--ink)" font-size="12" font-weight="700" id="svg-p1-title">Phase 1: Claim (~4ms)</text>
+      <text x="24" y="56" fill="var(--muted)" font-size="11" id="svg-p1-line1">Auth + Redis Quota Reserve</text>
+      <text x="24" y="73" fill="var(--muted)" font-size="11" id="svg-p1-line2">INSERT status='IN_PROGRESS'</text>
+      <text x="24" y="92" fill="var(--good)" font-size="11" font-weight="700" id="svg-p1-hold">COMMIT &amp; Release DB Immediately</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="187" y1="64" x2="218" y2="64" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+
+      <!-- Phase 2 Box: Bounded Queue & SSE Stream -->
+      <rect x="222" y="12" width="386" height="106" rx="8" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.8" id="svg-p2-box" />
+      <text x="236" y="33" fill="var(--ink)" font-size="12" font-weight="700" id="svg-p2-title">Phase 2: Pure Async SSE Pump (0 DB Connections Held)</text>
+      <text x="236" y="51" fill="var(--muted)" font-size="11" id="svg-p2-sub">httpx.stream() -&gt; asyncio.Queue(maxsize=64) -&gt; id: run_7a:seq</text>
+
+      <!-- Queue 16 visual blocks representing 64 chunks (4 chunks/slot) -->
+      <g id="queue-slots" transform="translate(236, 62)"></g>
+      <text x="236" y="104" fill="var(--muted)" font-size="10.5" id="svg-q-caption">Queue Fill: 6 / 64 frames (~24 KB/stream) | : heartbeat 15s keepalive active</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="608" y1="64" x2="640" y2="64" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)" />
+
+      <!-- Phase 3 Box -->
+      <rect x="644" y="18" width="204" height="92" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" id="svg-p3-box" />
+      <text x="656" y="38" fill="var(--ink)" font-size="12" font-weight="700" id="svg-p3-title">Phase 3: Shielded Settle (~5ms)</text>
+      <text x="656" y="56" fill="var(--muted)" font-size="11" id="svg-p3-line1">asyncio.shield(finalize)</text>
+      <text x="656" y="73" fill="var(--muted)" font-size="11" id="svg-p3-line2">Acquire Fresh DB -&gt; Save Usage</text>
+      <text x="656" y="92" fill="var(--good)" font-size="11" font-weight="700" id="svg-p3-status">Status: COMPLETED + OTel EMF</text>
+
+      <!-- Bottom PostgreSQL Pool Panel -->
+      <rect x="12" y="132" width="836" height="92" rx="8" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.5" />
+      <text x="26" y="153" fill="var(--ink)" font-size="12" font-weight="700">PostgreSQL Connection Pool (max_connections = 200) — Little's Law: L_db = &lambda; &times; W_db</text>
+      <text x="834" y="153" text-anchor="end" fill="var(--good)" font-size="12" font-weight="700" id="svg-pool-badge">Active DB Conns: 0.45 / 200 (0.2%)</text>
+
+      <!-- 40 cells representing 200 DB connections (5 connections per cell) -->
+      <g id="pool-cells" transform="translate(26, 165)"></g>
+      <text x="26" y="212" fill="var(--muted)" font-size="11" id="svg-pool-foot">Each block = 5 PostgreSQL backends. Decoupling 30s LLM I/O from SQLAlchemy session hold time shrinks W_db by 3,333x.</text>
+    </svg>
+  </div>
+
+  <div class="metrics">
+    <div class="kpi">
+      <div class="k-label">Concurrent Open SSE (L<sub>sse</sub>)</div>
+      <div class="k-val" id="kpi-sse">1,500</div>
+      <div class="k-sub" id="kpi-sse-sub">&lambda; (50/s) &times; W<sub>stream</sub> (30s)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">DB Connections Needed (L<sub>db</sub>)</div>
+      <div class="k-val good" id="kpi-db">0.45 / 200</div>
+      <div class="k-sub" id="kpi-db-sub">W<sub>db</sub> = 9 ms (4ms + 5ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Per-Stream Buffer &amp; Backpressure</div>
+      <div class="k-val good" id="kpi-mem">Bounded (64 frames)</div>
+      <div class="k-sub" id="kpi-mem-sub">~36 MB total across 1,500 streams</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Audit &amp; Billing Settlement</div>
+      <div class="k-val good" id="kpi-settle">100% Exact</div>
+      <div class="k-sub" id="kpi-settle-sub">Shielded finally commits EMF</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = { mode: 'split', rate: 50, dur: 30, scenario: 'normal' };
+
+  var qGroup = document.getElementById('queue-slots');
+  var qRects = [];
+  for (var i = 0; i < 16; i++) {
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', String(i * 22));
+    r.setAttribute('y', '0');
+    r.setAttribute('width', '18');
+    r.setAttribute('height', '24');
+    r.setAttribute('rx', '3');
+    r.setAttribute('stroke', 'var(--border)');
+    r.setAttribute('stroke-width', '1');
+    qGroup.appendChild(r);
+    qRects.push(r);
+  }
+
+  var pGroup = document.getElementById('pool-cells');
+  var pRects = [];
+  for (var j = 0; j < 40; j++) {
+    var pr = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    pr.setAttribute('x', String(j * 20.2));
+    pr.setAttribute('y', '0');
+    pr.setAttribute('width', '16.5');
+    pr.setAttribute('height', '28');
+    pr.setAttribute('rx', '3');
+    pr.setAttribute('stroke', 'var(--border)');
+    pr.setAttribute('stroke-width', '1');
+    pGroup.appendChild(pr);
+    pRects.push(pr);
+  }
+
+  function render() {
+    var lam = state.rate;
+    var wStream = state.dur;
+    var effectiveDur = state.scenario === 'slow' ? Math.round(wStream * 1.4) : (state.scenario === 'cancel' ? Math.max(3, Math.round(wStream * 0.35)) : wStream);
+    var lSse = lam * effectiveDur;
+
+    document.getElementById('lbl-rate').textContent = lam + ' req/s';
+    document.getElementById('lbl-dur').textContent = wStream + ' s';
+
+    var isNaive = state.mode === 'naive';
+    var wDbSec = isNaive ? effectiveDur : 0.009; // 4ms claim + 5ms settle
+    var lDb = lam * wDbSec;
+    var poolMax = 200;
+    var activeCells = Math.min(40, Math.ceil((lDb / poolMax) * 40));
+    var starved = lDb > poolMax;
+
+    // Queue visualization (16 blocks = 64 chunks)
+    var qFilled = state.scenario === 'slow' ? 16 : (state.scenario === 'cancel' ? 2 : 3);
+    var qColor = state.scenario === 'slow' ? (isNaive ? 'var(--bad)' : 'var(--warn)') : 'var(--good)';
+    for (var i = 0; i < 16; i++) {
+      qRects[i].setAttribute('fill', i < qFilled ? qColor : 'var(--panel)');
+    }
+
+    // Pool cells visualization
+    var cellColor = starved ? 'var(--bad)' : (lDb > 140 ? 'var(--warn)' : 'var(--good)');
+    for (var j = 0; j < 40; j++) {
+      pRects[j].setAttribute('fill', j < activeCells ? cellColor : 'var(--panel)');
+    }
+
+    // Phase labels
+    if (isNaive) {
+      document.getElementById('svg-p1-title').textContent = 'Depends(get_db) Yields Session';
+      document.getElementById('svg-p1-line1').textContent = 'SQLAlchemy AsyncSession opened';
+      document.getElementById('svg-p1-line2').textContent = 'Held across StreamingResponse!';
+      document.getElementById('svg-p1-hold').textContent = 'IDLE IN TRANSACTION (' + effectiveDur + 's)';
+      document.getElementById('svg-p1-hold').setAttribute('fill', 'var(--bad)');
+      document.getElementById('svg-p2-title').textContent = 'Naive Stream: DB Session Locked Open During Entire LLM Wait';
+      document.getElementById('svg-p2-box').setAttribute('stroke', 'var(--bad)');
+    } else {
+      document.getElementById('svg-p1-title').textContent = 'Phase 1: Claim (~4ms)';
+      document.getElementById('svg-p1-line1').textContent = 'Auth + Redis Quota Reserve';
+      document.getElementById('svg-p1-line2').textContent = "INSERT status='IN_PROGRESS'";
+      document.getElementById('svg-p1-hold').textContent = 'COMMIT & Release DB Immediately';
+      document.getElementById('svg-p1-hold').setAttribute('fill', 'var(--good)');
+      document.getElementById('svg-p2-title').textContent = 'Phase 2: Pure Async SSE Pump (0 DB Connections Held)';
+      document.getElementById('svg-p2-box').setAttribute('stroke', 'var(--accent)');
+    }
+
+    // Scenario specifics
+    var qCap = document.getElementById('svg-q-caption');
+    var p3Status = document.getElementById('svg-p3-status');
+    var kpiMem = document.getElementById('kpi-mem');
+    var kpiMemSub = document.getElementById('kpi-mem-sub');
+    var kpiSettle = document.getElementById('kpi-settle');
+    var kpiSettleSub = document.getElementById('kpi-settle-sub');
+
+    if (state.scenario === 'normal') {
+      qCap.textContent = isNaive
+        ? 'Unbounded list/buffer in naive proxy | DB backend pinned idle while tokens stream'
+        : 'Queue Fill: 12 / 64 frames (~24 KB/stream) | : heartbeat 15s keepalive prevents ALB 60s drop';
+      p3Status.textContent = 'Status: COMPLETED + OTel EMF';
+      p3Status.setAttribute('fill', 'var(--good)');
+      kpiMem.textContent = isNaive ? 'Unbounded Buffer' : 'Bounded (64 frames)';
+      kpiMem.className = 'k-val ' + (isNaive ? 'warn' : 'good');
+      kpiMemSub.textContent = isNaive ? 'Risks pod OOM under bursty output' : '~' + Math.max(1, Math.round(lSse * 0.024)) + ' MB RAM across ' + lSse.toLocaleString() + ' streams';
+      kpiSettle.textContent = starved ? 'Pool Timeout 503!' : '100% Exact';
+      kpiSettle.className = 'k-val ' + (starved ? 'bad' : 'good');
+      kpiSettleSub.textContent = starved ? (Math.round(lDb - poolMax)).toLocaleString() + ' streams blocked on SQLAlchemy pool' : 'Usage + TTFT flushed in ~5ms';
+    } else if (state.scenario === 'slow') {
+      qCap.textContent = isNaive
+        ? 'OOM RISK: Unbounded chunks accumulate in RAM while slow mobile client stalls TCP window!'
+        : 'BACKPRESSURE ACTIVE: Queue 64/64 full -> queue.put() pauses upstream httpx read (30s timeout guard)';
+      p3Status.textContent = isNaive ? 'OOMKill / Leak Risk' : 'Protected (30s Slow-Abort)';
+      p3Status.setAttribute('fill', isNaive ? 'var(--bad)' : 'var(--warn)');
+      kpiMem.textContent = isNaive ? 'OOM Growth!' : 'Capped at 64 Chunks';
+      kpiMem.className = 'k-val ' + (isNaive ? 'bad' : 'good');
+      kpiMemSub.textContent = isNaive ? '120 tok/s piles up in Python heap' : 'TCP window pauses upstream LLM socket';
+      kpiSettle.textContent = isNaive ? 'Cascading Stall' : 'Graceful Timeout';
+      kpiSettle.className = 'k-val ' + (isNaive ? 'bad' : 'warn');
+      kpiSettleSub.textContent = isNaive ? 'Slow clients hold DB pool 40% longer' : 'Aborts stuck reader >30s & settles tokens';
+    } else {
+      qCap.textContent = isNaive
+        ? 'LEAK: Upstream LLM keeps generating unbilled tokens until response ends; finally block may cancel mid-commit!'
+        : 'request.is_disconnected() == True -> producer.cancel() stops LLM tokens immediately!';
+      p3Status.textContent = isNaive ? 'Unshielded Cancel!' : 'Shielded CANCELLED Commit';
+      p3Status.setAttribute('fill', isNaive ? 'var(--bad)' : 'var(--good)');
+      kpiMem.textContent = isNaive ? 'Wasted Upstream GPU' : 'Producer Cancelled <15ms';
+      kpiMem.className = 'k-val ' + (isNaive ? 'bad' : 'good');
+      kpiMemSub.textContent = isNaive ? 'Continues burning output tokens' : 'Closes upstream httpx stream immediately';
+      kpiSettle.textContent = isNaive ? 'Partial Token Leak' : 'asyncio.shield() Safe';
+      kpiSettle.className = 'k-val ' + (isNaive ? 'bad' : 'good');
+      kpiSettleSub.textContent = isNaive ? 'CancelledError interrupts DB commit' : 'Persists partial usage + CANCELLED status';
+    }
+
+    // Pool & Little's Law KPIs
+    var dbStr = lDb < 10 ? lDb.toFixed(2) : Math.round(lDb).toLocaleString();
+    var pct = Math.round((lDb / poolMax) * 100);
+    var badge = document.getElementById('svg-pool-badge');
+    badge.textContent = starved
+      ? 'STARVED: Needs ' + dbStr + ' / 200 Conns (' + pct + '% — 503 Queueing!)'
+      : 'Active DB Conns: ' + dbStr + ' / 200 (' + pct + '%)';
+    badge.setAttribute('fill', cellColor);
+
+    document.getElementById('svg-pool-foot').textContent = isNaive
+      ? 'Naive trap: L_db = ' + lam + ' req/s * ' + effectiveDur + 's = ' + Math.round(lDb) + ' idle-in-transaction connections (exhausts 200-conn pool at >' + Math.floor(200 / effectiveDur) + ' req/s).'
+      : '3-Phase Split: L_db = ' + lam + ' req/s * 0.009s = ' + lDb.toFixed(2) + ' active DB connections even with ' + lSse.toLocaleString() + ' concurrent SSE streams!';
+
+    document.getElementById('kpi-sse').textContent = lSse.toLocaleString();
+    document.getElementById('kpi-sse-sub').textContent = 'λ (' + lam + '/s) × W (' + effectiveDur + 's)';
+
+    var kpiDb = document.getElementById('kpi-db');
+    kpiDb.textContent = dbStr + ' / 200';
+    kpiDb.className = 'k-val ' + (starved ? 'bad' : (lDb > 140 ? 'warn' : 'good'));
+    document.getElementById('kpi-db-sub').textContent = isNaive
+      ? 'W_db = ' + effectiveDur + 's (Pool exhausted!)'
+      : 'W_db = 9 ms (Claim 4ms + Settle 5ms)';
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    document.getElementById('mode-naive').classList.toggle('active', m === 'naive');
+    document.getElementById('mode-split').classList.toggle('active', m === 'split');
+    render();
+  }
+  function setScenario(sc) {
+    state.scenario = sc;
+    ['normal', 'slow', 'cancel'].forEach(function(k) {
+      document.getElementById('sc-' + k).classList.toggle('active', k === sc);
+    });
+    render();
+  }
+
+  document.getElementById('mode-naive').addEventListener('click', function() { setMode('naive'); });
+  document.getElementById('mode-split').addEventListener('click', function() { setMode('split'); });
+  document.getElementById('sc-normal').addEventListener('click', function() { setScenario('normal'); });
+  document.getElementById('sc-slow').addEventListener('click', function() { setScenario('slow'); });
+  document.getElementById('sc-cancel').addEventListener('click', function() { setScenario('cancel'); });
+
+  document.getElementById('rng-rate').addEventListener('input', function(e) {
+    state.rate = Number(e.target.value);
+    render();
+  });
+  document.getElementById('rng-dur').addEventListener('input', function(e) {
+    state.dur = Number(e.target.value);
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ### `FuyaoChatModel` (LangChain / LangGraph Integration) Design Details
 - **Preserved Thinking & Tool Call Integrity**: Modern reasoning models (`claude-opus-5-5`, etc.) bind `thinking` blocks to exact conversation prefixes. `FuyaoChatModel._agenerate` and `_astream` preserve opaque thinking blocks and compaction blocks inside `AIMessage.additional_kwargs` rather than stripping non-text blocks—preventing 400 history-validation errors and prompt-cache invalidation on subsequent LangGraph steps.
 - **Deterministic Tool Ordering**: LangGraph nodes dynamically assemble tool registries; `FuyaoChatModel` canonically sorts tool schemas by name before serialization so dictionary iteration order differences never bust upstream prefix caches.

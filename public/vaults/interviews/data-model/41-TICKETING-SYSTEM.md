@@ -200,7 +200,7 @@ erDiagram
     }
     agents {
         UUID agent_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
         VARCHAR email
         ARRAY skills
@@ -210,24 +210,24 @@ erDiagram
     }
     teams {
         UUID team_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
         ENUM assignment_mode
     }
     tickets {
         UUID ticket_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR subject
         TEXT description
         ENUM status
         ENUM priority
         VARCHAR category
-        AGENTS assigned_agent_id FK
-        TEAMS assigned_team_id FK
-        USERS requester_id FK
+        UUID assigned_agent_id FK
+        UUID assigned_team_id FK
+        UUID requester_id FK
         VARCHAR requester_email
         ENUM channel
-        SLA_POLICIES sla_policy_id FK
+        UUID sla_policy_id FK
         TIMESTAMP first_response_due
         TIMESTAMP resolution_due
         TIMESTAMP first_responded_at
@@ -236,8 +236,8 @@ erDiagram
     }
     comments {
         UUID comment_id PK
-        TICKETS ticket_id FK
-        USERS author_id FK
+        UUID ticket_id FK
+        UUID author_id FK
         ENUM author_type
         TEXT body
         BOOLEAN is_internal
@@ -246,14 +246,14 @@ erDiagram
     }
     sla_policies {
         UUID sla_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
         JSONB conditions_json
         JSONB targets_json
     }
     automation_rules {
         UUID rule_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
         ENUM trigger
         JSONB conditions_json
@@ -263,7 +263,7 @@ erDiagram
     }
     custom_fields {
         UUID field_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
         ENUM field_type
         JSONB options_json

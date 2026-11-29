@@ -46,7 +46,7 @@ Cache Hit Ratio: 95%
 
 Bandwidth:
   - Average response size: 200 KB
-  - Total data served: 10B * 200 KB = 2,000 TB/day = ~2 EB/day (egress)
+  - Total data served: 10B * 200 KB = 2,000 TB/day = ~2 PB/day (egress)
   - Origin fetches: 500M * 200 KB = 100 TB/day (origin egress)
   - CDN saves origin: 95% of bandwidth = 1,900 TB/day
 
@@ -801,7 +801,7 @@ Adaptive Bitrate (ABR) Algorithm:
   Network degrades (2 Mbps) -> switch to 720p segments
   Network poor (500 Kbps) -> switch to 360p segments
 
-  Player decision: estimated_bandwidth * 0.8 < chosen_bitrate
+  Player decision: chosen_bitrate <= estimated_bandwidth * 0.8
 
 HLS vs DASH:
   HLS:  Apple standard, .m3u8 playlist, .ts segments

@@ -115,42 +115,63 @@ class Solution {
 
 ### 3. 交换数组元素使两数组之和相等
 
-**题目**：给定两个整数数组，交换元素使两个数组之和相等。返回最小交换次数。
+**题目**：给定两个整数数组，交换元素使两个数组之和相等。面试时应先向面试官澄清：**仅允许交换 1 对元素**（[LeetCode 888. 公平的糖果交换](https://leetcode.com/problems/fair-candy-swap/)）还是求**任意多对交换下的最小交换次数**（`k >= 0`）。
 
 ```typescript
+// 变体 A：单次交换（LeetCode 888）— 时间 O(n + m)，空间 O(m)
+// newSum1 = sum1 - a + b = sum2 - b + a  =>  a - b = (sum1 - sum2) / 2
+function fairCandySwap(arr1: number[], arr2: number[]): [number, number] | null {
+  const sum1 = arr1.reduce((acc, x) => acc + x, 0);
+  const sum2 = arr2.reduce((acc, x) => acc + x, 0);
+  if ((sum1 - sum2) % 2 !== 0) return null;
+
+  const diff = (sum1 - sum2) / 2;
+  const set2 = new Set(arr2);
+  for (const a of arr1) {
+    const neededB = a - diff;
+    if (set2.has(neededB)) return [a, neededB];
+  }
+  return null;
+}
+
+// 变体 B：最小多次交换通用解（精确支持重复元素与 k >= 2 次交换，
+// 例如 arr1 = [5, 5, 5, 5], arr2 = [3, 3, 3, 3] => minSwaps = 2）
+// 从 arr1 选 k 个元素（和为 S1）与 arr2 中 k 个元素（和为 S2）互换，
+// 两数组和相等当且仅当 S1 - S2 === (sum1 - sum2) / 2。
 function minSwaps(arr1: number[], arr2: number[]): number {
-  const sum1 = arr1.reduce((a, b) => a + b, 0);
-  const sum2 = arr2.reduce((a, b) => a + b, 0);
+  const sum1 = arr1.reduce((acc, x) => acc + x, 0);
+  const sum2 = arr2.reduce((acc, x) => acc + x, 0);
   const totalSum = sum1 + sum2;
 
-  // 总和必须是偶数才能平均分配
   if (totalSum % 2 !== 0) return -1;
-
-  const target = totalSum / 2;
-  let diff = sum1 - target; // arr1 需要减少的量
-
+  const diff = sum1 - totalSum / 2;
   if (diff === 0) return 0;
 
-  // 对于每次可能的交换（arr1 中的 a，arr2 中的 b）：
-  // new_sum1 = sum1 - a + b，所以变化量 = a - b
-  // 我们需要变化量 = diff，即 a - b = diff
+  const maxK = Math.min(arr1.length, arr2.length);
+  const buildKSubsetSums = (arr: number[]): Set<number>[] => {
+    const dp: Set<number>[] = Array.from({ length: maxK + 1 }, () => new Set());
+    dp[0].add(0);
+    for (const val of arr) {
+      // 逆序遍历 k，保证每个下标元素至多被选中一次，天然正确处理重复值
+      for (let k = maxK; k >= 1; k--) {
+        for (const prev of dp[k - 1]) {
+          dp[k].add(prev + val);
+        }
+      }
+    }
+    return dp;
+  };
 
-  const set2 = new Set(arr2);
-  // 排序 arr1 以优先尝试最大差值
-  const sorted1 = [...arr1].sort((a, b) => b - a);
+  const sums1 = buildKSubsetSums(arr1);
+  const sums2 = buildKSubsetSums(arr2);
 
-  let swaps = 0;
-  for (const a of sorted1) {
-    if (diff === 0) break;
-    const needed_b = a - diff;
-    if (set2.has(needed_b)) {
-      set2.delete(needed_b);
-      diff -= a - needed_b;
-      swaps++;
+  for (let k = 1; k <= maxK; k++) {
+    for (const s1 of sums1[k]) {
+      if (sums2[k].has(s1 - diff)) return k;
     }
   }
 
-  return diff === 0 ? swaps : -1;
+  return -1;
 }
 ```
 

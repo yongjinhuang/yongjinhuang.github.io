@@ -274,6 +274,7 @@ CREATE EXTERNAL DATABASE IF NOT EXISTS;
 
 -- Create an external table
 CREATE EXTERNAL TABLE spectrum_schema.web_logs (
+  user_id      BIGINT,
   request_time TIMESTAMP,
   url          VARCHAR(1000),
   status_code  INT,
@@ -309,7 +310,7 @@ GROUP BY order_date, product_id;
 REFRESH MATERIALIZED VIEW daily_sales;
 
 -- Auto-refresh when base tables change
-CREATE MATERIALIZED VIEW daily_sales
+CREATE MATERIALIZED VIEW daily_sales_auto
 AUTO REFRESH YES
 AS
 SELECT order_date, product_id, SUM(amount) AS total_sales
