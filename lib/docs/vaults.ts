@@ -61,6 +61,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   // Systems, Networking & Security
   'linux-kernel-and-os-internals': 'Linux Kernel, Memory & io_uring',
   'network-stack-and-protocols': 'Network Stack, QUIC & Packet Debugging',
+  'vpn-tunnels-mesh-and-proxy-internals':
+    'VPN Internals, WireGuard, Mesh & TUN Proxies',
   'appsec-cryptography-and-zero-trust': 'Applied Crypto, AppSec & Zero-Trust',
   'compilers-runtimes-and-memory-models': 'Compilers, GC & Memory Models',
 
