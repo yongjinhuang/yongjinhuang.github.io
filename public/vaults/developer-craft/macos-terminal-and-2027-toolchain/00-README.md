@@ -43,12 +43,14 @@ $$
 | **Shell & History** | Oh-My-Zsh + `nvm` + `~/.zsh_history` | **Deferred Zsh + Atuin + zoxide** | Zsh `.zwc` + Rust SQLite | Prompt startup $620\,\text{ms} \to 14\,\text{ms}$; encrypted SQLite history |
 | **macOS Windowing** | Dragging mice / SIP-disabled `yabai` | **AeroSpace + Raycast + Karabiner** | Swift `AXUIElement` + C++ | $0\,\text{ms}$ workspace switch with **SIP fully enabled** |
 | **Python Toolchain** | `pyenv` + `pip` + `poetry` + `mypy` + `black` | **`uv` + `ruff` + `ty`** (Astral) | Rust + APFS `clonefile` | $10\text{--}100\times$ faster installs, lints, and incremental typechecks |
-| **TS / JS Toolchain** | `tsc` (JS) + `eslint` + `babel`/`webpack` | **`tsgo` (TS 7) + `oxlint` + `Rolldown`** | Go + Rust + `pnpm` | $10\times$ faster full typechecks; unified Rust AST bundling |
+| **TS / Web / CSS** | `tsc` (JS) + `eslint` + `PostCSS` + `webpack` | **`tsgo` + `oxlint` + `Rolldown` + LightningCSS** | Go + Rust + `pnpm` | $10\times$ faster full typechecks; $100\times$ Rust CSS/AST pass |
+| **Java 21–25 & Go** | Cold `mvn` + IDE-only debug + `tools.go` | **`mvnd` + `jbang` + Arthas TUI + Go 1.24 `tool`** | GraalVM + Bytecode + Go | $< 650\,\text{ms}$ warm JVM builds; 0-restart live `trace`/`tt` |
 | **Containers & Linux** | Docker Desktop ($8\,\text{GB}$ static VM) | **OrbStack** | Swift + Dynamic Balloon VM | $2\,\text{s}$ boot, dynamic RAM release, zero-config `*.orb.local` HTTPS |
 | **Local Data & SSH** | Local Postgres / pandas + raw `~/.ssh/id_rsa` | **DuckDB CLI + FIDO2 `ed25519-sk`** | C++ SIMD + Hardware Key | $5\,\text{GB/s}$ local Parquet SQL; non-extractable YubiKey/Touch ID SSH |
 | **Code Editors & LSP** | 70-plugin global VS Code / legacy Vimscript | **Neovim 0.11+ + Scoped VS Code + Zed** | LuaJIT + Rust (`blink.cmp` / GPUI) | $< 18\,\text{ms}$ `nvim` cold start; $120\,\text{Hz}$ Metal UI; native `tsgo`/`ty` |
 | **DB & Search Clients** | Heavy JVM GUIs / raw `curl` / plaintext `.env` | **TablePlus + `psql`/`pspg` + Elasticvue + `op`** | Swift + C + Rust/Tauri | Zero plaintext creds; $0\,\text{GB}$ Kibana JVM overhead; lock-safe SQL |
 | **K8s, APIs & TUIs** | Cloud Postman + raw `kubectl` + global `kubectx` | **`k9s` + `kubie` + Bruno / Yaak + `hurl` + `lazygit`** | Go + Rust + Tauri | Per-PTY isolated `$KUBECONFIG`; Git-versioned `.bru` & `.hurl` specs |
+| **Inner-Loop CLI** | Fragile `sed` + 5 tabs + browser CI logs | **`ast-grep` + `process-compose` + `mirrord` + `lnav`** | Rust + Go + C++ SQLite | AST-exact polyglot codemods; staging traffic mirror; SQL on logs |
 
 ---
 
@@ -495,9 +497,9 @@ Zig + Metal GPU terminal internals, OSC 133/52 sequences, Tmux vs. Zellij for pe
 Instant i3-style tree tiling without disabling SIP, Karabiner-Elements dual-role `CapsLock` Hyper + home-row modifiers, Raycast programmable workflows, and GNU Stow + `Brewfile` vs. `nix-darwin` + Home Manager.
 
   </doc-card>
-  <doc-card title="03 · Next-Gen Polyglot Tooling (uv, ty, tsgo, Oxc)" icon="rocket" badge="Build & Check" href="./03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC.md">
+  <doc-card title="03 · Next-Gen Polyglot Tooling (Py, TS/CSS, Go, Java)" icon="rocket" badge="Build & Check" href="./03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC.md">
 
-Astral's unified Python stack (`uv` workspaces, PEP 723 single-file scripts, `ruff`, `ty`), Microsoft's Go-ported TypeScript 7 (`tsgo`), VoidZero's `oxlint` + `Rolldown`, `pnpm` catalogs, and Go 1.24+ `tool` directives.
+Astral's Python stack (`uv`, PEP 723 scripts, `ruff`, `ty`), Go-ported TypeScript 7 (`tsgo`), `oxlint` + `Rolldown` + Lightning CSS / Tailwind v4 Oxide, Go 1.24+ `tool` stanzas, and terminal-first Java 21–25 (`mvnd`, `jbang`, Arthas TUI).
 
   </doc-card>
   <doc-card title="04 · OrbStack, Split Proxies, FIDO2 SSH & DuckDB" icon="shield" badge="Infra & Data CLI" href="./04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI.md">
@@ -518,6 +520,11 @@ Biometric zero-plaintext `1Password CLI` (`op run`) + SSH/K8s bastion tunnels, T
   <doc-card title="07 · k9s, Git-Native API Clients & Daily Craft" icon="globe" badge="K8s & Force Multipliers" href="./07-K9S-API-CLIENTS-AND-FORCE-MULTIPLIERS.md">
 
 Per-shell isolated `kubie` contexts, production-hardened `k9s` skins & custom `stern`/`netshoot` plugins, Git-versioned API & gRPC testing (`Bruno`, `Yaak`, `xh`, `hurl`, `grpcurl`, Proxyman), `lazygit`, `yazi`, `mise`, and native Swift macOS utilities.
+
+  </doc-card>
+  <doc-card title="08 · Terminal Inner Loop: ast-grep, gh & mirrord" icon="sparkles" badge="CLI-Agent Isomorphism" href="./08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE.md">
+
+CLI-Agent isomorphism math, Tree-sitter polyglot refactoring (`ast-grep`), bare-metal full-stack orchestration (`process-compose` + `watchexec` + `mirrord` staging traffic bridge), `gh-dash` + `gh run view --log-failed`, `lnav` log SQL, and headless Playwright UI checks.
 
   </doc-card>
 </doc-cards>
