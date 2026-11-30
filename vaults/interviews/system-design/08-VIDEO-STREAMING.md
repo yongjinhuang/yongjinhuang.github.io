@@ -1374,8 +1374,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Up["Uploaded Video"] --> Audio["Audio Fingerprinting<br/>(Chromaprint / Dejavu)"]
-    Audio --> Video["Video Fingerprinting<br/>(Perceptual hash, scene detection)"]
+    Up["Uploaded Video"] --> Audio["Audio Fingerprinting<br/>(Chromaprint / Dejavu)"] & Video["Video Fingerprinting<br/>(Perceptual hash, scene detection)"]
     Audio & Video --> Match["Matching Engine<br/>Compare against reference DB (billions of fingerprints via LSH)"]
     Match --> Found{"Match Found?"}
     Found -->|"YES"| Policy["Apply Policy:<br/>- Block upload<br/>- Monetize for rights holder<br/>- Allow with ads"]

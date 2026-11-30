@@ -424,21 +424,21 @@ apply(apply(doc, op1), op2') == apply(apply(doc, op2), op1')
 
 ```
 transform(Insert("B", pos=1), Insert("X", pos=1)):
-  -> 如果我们决定 "A 优先于 B"（例如通过 userId 字典序或客户端顺序决胜）：
-     op1' = Insert("B", pos=2)   -- B 必须右移因为 X 在位置 1 被插入
-     op2' = Insert("X", pos=1)   -- X 保持在 pos=1
+  -> 如果我们决定 "A 优先于 B"（例如通过 userId_A < userId_B 字典序决胜）：
+     op1' = Insert("B", pos=1)   -- A 优先，B 保持在 pos=1（插在 X 之前）
+     op2' = Insert("X", pos=2)   -- X 必须右移 1 位，因为 B 已在 pos=1 插入
 
-结果：
-  两个客户端："AC"
-    -> 应用 Insert("X", pos=1) -> "AXC"
-    -> 应用 Insert("B", pos=2) -> "AXBC"
+收敛性验证（两条路径收敛到相同状态 "ABXC"）：
+  客户端 A（先本地应用 op1，再应用转换后的 op2'）：
+    "AC" -> apply Insert("B", pos=1) -> "ABC"
+         -> apply Insert("X", pos=2) -> "ABXC"
 
-  或者：
-    -> 应用 Insert("B", pos=1) -> "ABC"
-    -> 应用 Insert("B" 转换后 pos=2) 上面有误...
+  客户端 B（先本地应用 op2，再应用转换后的 op1'）：
+    "AC" -> apply Insert("X", pos=1) -> "AXC"
+         -> apply Insert("B", pos=1) -> "ABXC"
 ```
 
-让我们更精确一些：
+对应的通用转换实现如下：
 
 ```python
 def transform_insert_insert(op1, op2):

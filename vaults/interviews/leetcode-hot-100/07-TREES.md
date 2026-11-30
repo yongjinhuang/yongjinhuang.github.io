@@ -175,7 +175,7 @@ class Solution:
         )
 ```
 
-**Time**: O(n \* m) where n is the size of root and m is the size of subRoot
+**Time**: `O(n * m)` where `n` is the size of `root` and `m` is the size of `subRoot`
 **Space**: O(h) recursion stack where h is height of root
 **Edge Cases**: subRoot is None (True), root is None (False), identical trees, subRoot matches a leaf
 
@@ -559,3 +559,24 @@ class Solution:
 **Time**: O(n)
 **Space**: O(h) recursion stack; O(n) worst case for skewed tree
 **Edge Cases**: all negative values (pick the least negative single node), single node, path is a single node, path goes through root, path entirely in one subtree
+
+---
+
+## Summary Table
+
+| #   | Problem                                             | Difficulty | Pattern                        | Time          | Space          |
+| --- | --------------------------------------------------- | ---------- | ------------------------------ | ------------- | -------------- |
+| 226 | Invert Binary Tree                                  | Easy       | DFS / Recursion                | `O(n)`        | `O(h)`         |
+| 104 | Maximum Depth of Binary Tree                        | Easy       | DFS / Recursion                | `O(n)`        | `O(h)`         |
+| 100 | Same Tree                                           | Easy       | DFS / Recursion                | `O(min(n,m))` | `O(min(h1,h2))`|
+| 543 | Diameter of Binary Tree                             | Easy       | Postorder DFS + global max     | `O(n)`        | `O(h)`         |
+| 572 | Subtree of Another Tree                             | Easy       | DFS + tree comparison          | `O(n * m)`    | `O(h)`         |
+| 110 | Balanced Binary Tree                                | Easy       | Bottom-up DFS with `-1` guard  | `O(n)`        | `O(h)`         |
+| 235 | Lowest Common Ancestor of a BST                     | Medium     | BST split-point walk           | `O(h)`        | `O(1)`         |
+| 102 | Binary Tree Level Order Traversal                   | Medium     | BFS queue                      | `O(n)`        | `O(n)`         |
+| 98  | Validate Binary Search Tree                         | Medium     | DFS with `(lo, hi)` bounds     | `O(n)`        | `O(h)`         |
+| 230 | Kth Smallest Element in a BST                       | Medium     | Iterative inorder traversal    | `O(h + k)`    | `O(h)`         |
+| 199 | Binary Tree Right Side View                         | Medium     | BFS level-end / right-first DFS| `O(n)`        | `O(n)`         |
+| 105 | Construct Binary Tree from Preorder and Inorder     | Medium     | Divide & conquer + index map   | `O(n)`        | `O(n)`         |
+| 297 | Serialize and Deserialize Binary Tree               | Hard       | Preorder + `#` null sentinel   | `O(n)`        | `O(n)`         |
+| 124 | Binary Tree Maximum Path Sum                        | Hard       | Postorder DFS + global max     | `O(n)`        | `O(h)`         |

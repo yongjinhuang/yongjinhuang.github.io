@@ -274,6 +274,451 @@ def largest_rectangle_area_sentinel(heights: list[int]) -> int:
     return max_area
 ```
 
+```html preview title="Monotonic Stack & Deque Simulator: Histogram Rectangles & Sliding Window Max"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monotonic Stack and Deque Simulator</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px; max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .tabs { display: inline-flex; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .tabs button { border: none; background: transparent; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .tabs button.active { background: var(--accent); color: #ffffff; }
+  select, .ctrl-btn {
+    background: var(--panel-alt); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  select:hover, .ctrl-btn:hover { border-color: var(--accent); }
+  .scrubber { display: flex; align-items: center; gap: 6px; flex: 1 1 150px; min-width: 140px; margin-left: auto; }
+  input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .step-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stage { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 12px; font-variant-numeric: tabular-nums; }
+  .mk { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+  .mv { font-size: 13.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .trace-h { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .trace-b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--ink); }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+  .acc { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="tabs" id="modeTabs">
+      <button type="button" data-mode="hist" class="active">Histogram Stack (LC #84)</button>
+      <button type="button" data-mode="deque">Sliding Window Deque (LC #239)</button>
+    </div>
+    <select id="presetSel" aria-label="Preset input"></select>
+    <button type="button" class="ctrl-btn" id="prevBtn">&lt; Prev</button>
+    <button type="button" class="ctrl-btn" id="nextBtn">Next &gt;</button>
+    <div class="scrubber">
+      <input type="range" id="stepRange" min="0" max="1" value="0" aria-label="Step scrubber" />
+      <span class="step-tag" id="stepLabel">0 / 0</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="viz" viewBox="0 0 880 264" width="100%" height="auto" role="img" aria-label="Monotonic stack and deque step-by-step simulator"></svg>
+  </div>
+
+  <div class="bottom">
+    <div class="card"><div class="metrics" id="metrics"></div></div>
+    <div class="card">
+      <div class="trace-h" id="traceTitle">Invariant Step Trace</div>
+      <div class="trace-b" id="traceBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var histPresets = [
+    { label: "[2, 1, 5, 6, 2, 3] (max=10)", arr: [2, 1, 5, 6, 2, 3], openStep: 6 },
+    { label: "[6, 2, 5, 4, 5, 1, 6] (max=12)", arr: [6, 2, 5, 4, 5, 1, 6], openStep: 8 },
+    { label: "[2, 4, 6, 8, 2] (max=12)", arr: [2, 4, 6, 8, 2], openStep: 5 }
+  ];
+  var dequePresets = [
+    { label: "[1,3,-1,-3,5,3,6,7], k=3", arr: [1, 3, -1, -3, 5, 3, 6, 7], k: 3, openStep: 4 },
+    { label: "[9,7,2,4,6,1,8], k=3", arr: [9, 7, 2, 4, 6, 1, 8], k: 3, openStep: 4 },
+    { label: "[4,2,12,3,8,5,9], k=4", arr: [4, 2, 12, 3, 8, 5, 9], k: 4, openStep: 4 }
+  ];
+
+  var mode = "hist";
+  var presetIdx = 0;
+  var steps = [];
+  var cur = 0;
+
+  function buildHistSteps(arr) {
+    var list = [];
+    var stack = [-1];
+    var maxArea = 0;
+    var bestRect = null;
+    var ext = arr.concat([0]); // right sentinel 0 at index n
+
+    for (var i = 0; i < ext.length; i++) {
+      var curH = ext[i];
+      while (stack[stack.length - 1] !== -1 && arr[stack[stack.length - 1]] > curH) {
+        var popIdx = stack.pop();
+        var h = arr[popIdx];
+        var leftBound = stack[stack.length - 1];
+        var rightBound = i;
+        var w = rightBound - leftBound - 1;
+        var area = h * w;
+        if (area > maxArea) {
+          maxArea = area;
+          bestRect = { l: leftBound + 1, r: rightBound - 1, h: h, area: area };
+        }
+        list.push({
+          kind: "pop", i: i, curH: curH, stack: stack.slice(),
+          popped: { idx: popIdx, h: h },
+          rect: { left: leftBound, right: rightBound, w: w, h: h, area: area },
+          maxArea: maxArea, bestRect: bestRect ? Object.assign({}, bestRect) : null,
+          msg: "h[" + i + "]=" + curH + " < top h[" + popIdx + "]=" + h + " => POP idx " + popIdx + ": area = " + h + " * (" + rightBound + " - (" + leftBound + ") - 1) = " + h + " * " + w + " = " + area
+        });
+      }
+      if (i < arr.length) {
+        stack.push(i);
+        list.push({
+          kind: "push", i: i, curH: curH, stack: stack.slice(),
+          popped: null, rect: null, maxArea: maxArea,
+          bestRect: bestRect ? Object.assign({}, bestRect) : null,
+          msg: "i=" + i + " (h=" + curH + ") >= stack top => PUSH idx " + i + "; stack remains monotonic non-decreasing."
+        });
+      }
+    }
+    return list;
+  }
+
+  function buildDequeSteps(arr, k) {
+    var list = [];
+    var dq = [];
+    var res = [];
+    for (var i = 0; i < arr.length; i++) {
+      var expired = [];
+      while (dq.length > 0 && dq[0] <= i - k) {
+        expired.push(dq.shift());
+      }
+      var dominated = [];
+      while (dq.length > 0 && arr[dq[dq.length - 1]] <= arr[i]) {
+        dominated.push(dq.pop());
+      }
+      dq.push(i);
+      if (i >= k - 1) {
+        res.push(arr[dq[0]]);
+      }
+      var parts = [];
+      if (expired.length) parts.push("popleft expired idx " + expired.join(","));
+      if (dominated.length) parts.push("pop back dominated [" + dominated.map(function(d){return d + ":" + arr[d];}).join(", ") + "] <= " + arr[i]);
+      parts.push("append " + i + ":" + arr[i]);
+      if (i >= k - 1) parts.push("window [" + (i - k + 1) + ".." + i + "] max = nums[dq[0]] = " + arr[dq[0]]);
+      else parts.push("warming window (" + (i + 1) + "/" + k + ")");
+
+      list.push({
+        i: i, k: k, dq: dq.slice(), expired: expired, dominated: dominated,
+        res: res.slice(), winStart: Math.max(0, i - k + 1), formed: i >= k - 1,
+        msg: parts.join(" | ")
+      });
+    }
+    return list;
+  }
+
+  function renderHist(arr, s) {
+    var svg = document.getElementById("viz");
+    var n = arr.length;
+    var maxH = Math.max(6, Math.max.apply(null, arr));
+    var plotL = 56, plotR = 565, plotT = 28, plotB = 216;
+    var plotW = plotR - plotL, plotH = plotB - plotT;
+    var totalCols = n + 2; // col 0 is sentinel -1, cols 1..n are 0..n-1, col n+1 is sentinel n
+    var stepX = plotW / totalCols;
+    var barW = Math.min(46, stepX * 0.76);
+    var padX = (stepX - barW) / 2;
+
+    function xCol(idx) { return plotL + (idx + 1) * stepX; }
+    function yVal(v) { return plotB - (v / (maxH + 0.8)) * plotH; }
+
+    var out = [];
+    for (var g = 0; g <= maxH; g += (maxH > 7 ? 2 : 1)) {
+      var gy = yVal(g);
+      out.push('<line x1="' + plotL + '" y1="' + gy + '" x2="' + plotR + '" y2="' + gy + '" stroke="var(--border)" stroke-width="' + (g === 0 ? 1.5 : 0.7) + '" stroke-dasharray="' + (g === 0 ? "" : "3 3") + '"/>');
+      out.push('<text x="' + (plotL - 7) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10" font-family="monospace" fill="var(--muted)">' + g + '</text>');
+    }
+
+    // Best rectangle dashed outline
+    if (s.bestRect) {
+      var bx1 = xCol(s.bestRect.l) + padX;
+      var bx2 = xCol(s.bestRect.r) + padX + barW;
+      var by1 = yVal(s.bestRect.h);
+      out.push('<rect x="' + bx1 + '" y="' + by1 + '" width="' + (bx2 - bx1) + '" height="' + (plotB - by1) + '" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="5 3"/>');
+    }
+
+    // Bars including sentinels -1 and n
+    for (var idx = -1; idx <= n; idx++) {
+      var cx = xCol(idx) + padX;
+      var isSent = idx === -1 || idx === n;
+      var h = isSent ? 0 : arr[idx];
+      var inStack = s.stack.indexOf(idx) !== -1;
+      var isScan = s.i === idx;
+      var isPopped = s.popped && s.popped.idx === idx;
+
+      if (!isSent && h > 0) {
+        var by = yVal(h);
+        var fillC = isPopped ? "var(--warn)" : (inStack ? "var(--accent)" : "var(--muted)");
+        var fillOp = isPopped ? "0.48" : (inStack ? "0.32" : "0.2");
+        var stC = isScan ? "var(--bad)" : (isPopped ? "var(--warn)" : (inStack ? "var(--accent)" : "var(--border)"));
+        out.push('<rect x="' + cx + '" y="' + by + '" width="' + barW + '" height="' + (plotB - by) + '" rx="3" fill="' + fillC + '" fill-opacity="' + fillOp + '" stroke="' + stC + '" stroke-width="' + (isScan || isPopped || inStack ? 2 : 1.1) + '"/>');
+        out.push('<text x="' + (cx + barW / 2) + '" y="' + (by - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" font-family="monospace" fill="var(--ink)">' + h + '</text>');
+      } else {
+        out.push('<rect x="' + cx + '" y="' + (plotB - 8) + '" width="' + barW + '" height="8" rx="2" fill="var(--panel-alt)" stroke="var(--muted)" stroke-dasharray="2 2"/>');
+        out.push('<text x="' + (cx + barW / 2) + '" y="' + (plotB - 12) + '" text-anchor="middle" font-size="9.5" font-family="monospace" fill="var(--muted)">0</text>');
+      }
+      out.push('<text x="' + (cx + barW / 2) + '" y="' + (plotB + 15) + '" text-anchor="middle" font-size="10" font-family="monospace" fill="' + (isScan ? "var(--accent)" : "var(--muted)") + '">' + (idx === n ? "n(" + n + ")" : idx) + '</text>');
+      if (isScan) {
+        out.push('<text x="' + (cx + barW / 2) + '" y="' + (plotB + 29) + '" text-anchor="middle" font-size="10" font-weight="800" font-family="monospace" fill="var(--accent)">i=' + idx + '</text>');
+      }
+    }
+
+    // Active popped area overlay: spans [left+1 .. right-1]
+    if (s.rect) {
+      var rx1 = xCol(s.rect.left + 1) + padX;
+      var rx2 = xCol(s.rect.right - 1) + padX + barW;
+      var ry = yVal(s.rect.h);
+      out.push('<rect x="' + rx1 + '" y="' + ry + '" width="' + (rx2 - rx1) + '" height="' + (plotB - ry) + '" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="2.2"/>');
+      out.push('<rect x="' + ((rx1 + rx2) / 2 - 64) + '" y="' + Math.max(8, ry + (plotB - ry) / 2 - 11) + '" width="128" height="22" rx="5" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>');
+      out.push('<text x="' + ((rx1 + rx2) / 2) + '" y="' + (Math.max(8, ry + (plotB - ry) / 2 - 11) + 15) + '" text-anchor="middle" font-size="11" font-weight="800" font-family="monospace" fill="var(--accent)">' + s.rect.h + ' * ' + s.rect.w + ' = ' + s.rect.area + '</text>');
+
+      // Left & right boundary ticks
+      var lxBound = xCol(s.rect.left) + padX + barW / 2;
+      var rxBound = xCol(s.rect.right) + padX + barW / 2;
+      out.push('<line x1="' + lxBound + '" y1="246" x2="' + rxBound + '" y2="246" stroke="var(--warn)" stroke-width="1.6"/>');
+      out.push('<text x="' + ((lxBound + rxBound) / 2) + '" y="258" text-anchor="middle" font-size="10" font-weight="700" font-family="monospace" fill="var(--warn)">left=' + s.rect.left + ', right=' + s.rect.right + ' => w = ' + s.rect.right + ' - (' + s.rect.left + ') - 1 = ' + s.rect.w + '</text>');
+    } else {
+      out.push('<text x="305" y="18" text-anchor="middle" font-size="11" font-weight="700" font-family="monospace" fill="var(--muted)">Scan i=' + s.i + ': stack holds strictly increasing bar heights</text>');
+    }
+
+    // Right panel: Monotonic Increasing Stack
+    out.push('<rect x="592" y="12" width="274" height="240" rx="8" fill="var(--panel-alt)" stroke="var(--border)"/>');
+    out.push('<text x="729" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">MONOTONIC INCREASING STACK</text>');
+    out.push('<text x="729" y="44" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--muted)">bottom (-1 sentinel) -> top</text>');
+
+    var st = s.stack;
+    var slotH = 24, slotGap = 4;
+    var baseY = 218;
+    for (var k = 0; k < st.length; k++) {
+      var sIdx = st[k];
+      var sVal = sIdx === -1 ? "0 (sentinel)" : String(arr[sIdx]);
+      var sy = baseY - k * (slotH + slotGap);
+      var isTop = k === st.length - 1;
+      out.push('<rect x="614" y="' + sy + '" width="230" height="' + slotH + '" rx="5" fill="var(--panel)" stroke="' + (isTop ? "var(--accent)" : "var(--border)") + '" stroke-width="' + (isTop ? 1.8 : 1) + '"/>');
+      out.push('<text x="626" y="' + (sy + 16) + '" font-size="11" font-weight="700" font-family="monospace" fill="var(--ink)">idx=' + sIdx + '</text>');
+      out.push('<text x="834" y="' + (sy + 16) + '" text-anchor="end" font-size="11" font-family="monospace" fill="' + (isTop ? "var(--accent)" : "var(--muted)") + '">h=' + sVal + '</text>');
+    }
+
+    if (s.popped) {
+      var py = Math.max(54, baseY - st.length * (slotH + slotGap) - 8);
+      out.push('<rect x="614" y="' + py + '" width="230" height="26" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 2"/>');
+      out.push('<text x="729" y="' + (py + 17) + '" text-anchor="middle" font-size="11" font-weight="800" font-family="monospace" fill="var(--warn)">POPPED idx=' + s.popped.idx + ' (h=' + s.popped.h + ')</text>');
+    }
+
+    svg.innerHTML = out.join("");
+
+    document.getElementById("metrics").innerHTML =
+      '<div><span class="mk">Scan Index i</span><span class="mv">' + (s.i === arr.length ? "n=" + s.i + " (sentinel 0)" : "i=" + s.i + " (h=" + s.curH + ")") + '</span></div>' +
+      '<div><span class="mk">Action</span><span class="mv ' + (s.kind === "pop" ? "warn" : "acc") + '">' + s.kind.toUpperCase() + '</span></div>' +
+      '<div><span class="mk">Candidate Area</span><span class="mv acc">' + (s.rect ? s.rect.area : "--") + '</span></div>' +
+      '<div><span class="mk">Max Area</span><span class="mv good">' + s.maxArea + '</span></div>' +
+      '<div><span class="mk">Amortized</span><span class="mv">O(n) time</span></div>';
+    document.getElementById("traceBody").textContent = s.msg;
+  }
+
+  function renderDeque(arr, s) {
+    var svg = document.getElementById("viz");
+    var n = arr.length;
+    var out = [];
+
+    // 1. Input array + active window [winStart .. i]
+    out.push('<text x="20" y="22" font-size="11" font-weight="700" fill="var(--muted)">INPUT ARRAY nums[]  —  Active Sliding Window [' + s.winStart + '..' + s.i + '] (k=' + s.k + ')</text>');
+    var cellW = Math.min(88, (836 - (n - 1) * 6) / n);
+    var startX = 22;
+    for (var j = 0; j < n; j++) {
+      var cx = startX + j * (cellW + 6);
+      var inWin = j >= s.winStart && j <= s.i;
+      var inDq = s.dq.indexOf(j) !== -1;
+      var isMax = s.dq[0] === j;
+      var stroke = isMax ? "var(--good)" : (inWin ? "var(--accent)" : "var(--border)");
+      var op = j > s.i ? "0.42" : (inWin ? "1" : "0.52");
+      out.push('<g opacity="' + op + '">');
+      out.push('<rect x="' + cx + '" y="32" width="' + cellW + '" height="52" rx="6" fill="' + (inWin ? "var(--panel)" : "var(--panel-alt)") + '" stroke="' + stroke + '" stroke-width="' + (isMax ? 2.4 : (inWin ? 1.6 : 1)) + '"/>');
+      out.push('<text x="' + (cx + 7) + '" y="46" font-size="9.5" font-family="monospace" fill="var(--muted)">[' + j + ']</text>');
+      if (isMax) {
+        out.push('<text x="' + (cx + cellW - 6) + '" y="46" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--good)">MAX</text>');
+      } else if (inDq) {
+        out.push('<text x="' + (cx + cellW - 6) + '" y="46" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--accent)">in dq</text>');
+      }
+      out.push('<text x="' + (cx + cellW / 2) + '" y="72" text-anchor="middle" font-size="15" font-weight="800" font-family="monospace" fill="var(--ink)">' + arr[j] + '</text>');
+      out.push('</g>');
+    }
+
+    // Window bracket
+    var wx1 = startX + s.winStart * (cellW + 6) - 3;
+    var wx2 = startX + s.i * (cellW + 6) + cellW + 3;
+    out.push('<rect x="' + wx1 + '" y="29" width="' + (wx2 - wx1) + '" height="58" rx="8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3"/>');
+
+    // 2. Monotonic Decreasing Deque visualization
+    out.push('<rect x="20" y="102" width="840" height="84" rx="8" fill="var(--panel-alt)" stroke="var(--border)"/>');
+    out.push('<text x="32" y="120" font-size="11" font-weight="800" fill="var(--ink)">MONOTONIC DECREASING DEQUE  dq (stores indices; values strictly decreasing front -> back)</text>');
+
+    // Expired badge on left
+    var expTxt = s.expired.length ? ("popleft expired: idx " + s.expired.join(",")) : "front valid (> i - k)";
+    out.push('<rect x="32" y="132" width="168" height="40" rx="6" fill="var(--panel)" stroke="' + (s.expired.length ? "var(--warn)" : "var(--border)") + '" stroke-dasharray="3 2"/>');
+    out.push('<text x="116" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="' + (s.expired.length ? "var(--warn)" : "var(--muted)") + '">FRONT GATE (age)</text>');
+    out.push('<text x="116" y="164" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--ink)">' + expTxt + '</text>');
+
+    // Active deque elements in center
+    var dqStartX = 222;
+    var dqSlotW = 104;
+    for (var q = 0; q < s.dq.length; q++) {
+      var dIdx = s.dq[q];
+      var qx = dqStartX + q * (dqSlotW + 8);
+      var qFront = q === 0;
+      out.push('<rect x="' + qx + '" y="130" width="' + dqSlotW + '" height="44" rx="6" fill="var(--panel)" stroke="' + (qFront ? "var(--good)" : "var(--accent)") + '" stroke-width="' + (qFront ? 2.2 : 1.5) + '"/>');
+      out.push('<text x="' + (qx + dqSlotW / 2) + '" y="146" text-anchor="middle" font-size="10" font-weight="700" font-family="monospace" fill="' + (qFront ? "var(--good)" : "var(--muted)") + '">' + (qFront ? "dq[0] MAX" : "dq[" + q + "]") + '</text>');
+      out.push('<text x="' + (qx + dqSlotW / 2) + '" y="166" text-anchor="middle" font-size="12.5" font-weight="800" font-family="monospace" fill="var(--ink)">idx ' + dIdx + ' : ' + arr[dIdx] + '</text>');
+    }
+
+    // Dominated badge on right
+    var domTxt = s.dominated.length
+      ? ("popped <= " + arr[s.i] + ": [" + s.dominated.map(function(d){return arr[d];}).join(",") + "]")
+      : "0 dominated elements";
+    out.push('<rect x="662" y="132" width="186" height="40" rx="6" fill="var(--panel)" stroke="' + (s.dominated.length ? "var(--bad)" : "var(--border)") + '" stroke-dasharray="3 2"/>');
+    out.push('<text x="755" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="' + (s.dominated.length ? "var(--bad)" : "var(--muted)") + '">BACK GATE (monotonic)</text>');
+    out.push('<text x="755" y="164" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--ink)">' + domTxt + '</text>');
+
+    // 3. Output result[] strip
+    var totalOut = n - s.k + 1;
+    out.push('<text x="20" y="208" font-size="11" font-weight="700" fill="var(--muted)">OUTPUT  result[] (recorded once i &gt;= k - 1 = ' + (s.k - 1) + '):</text>');
+    for (var r = 0; r < totalOut; r++) {
+      var ox = 22 + r * 74;
+      var hasVal = r < s.res.length;
+      var latest = r === s.res.length - 1 && s.formed;
+      out.push('<rect x="' + ox + '" y="216" width="66" height="36" rx="6" fill="' + (hasVal ? "var(--panel)" : "var(--panel-alt)") + '" stroke="' + (latest ? "var(--good)" : "var(--border)") + '" stroke-width="' + (latest ? 2 : 1) + '"/>');
+      out.push('<text x="' + (ox + 33) + '" y="239" text-anchor="middle" font-size="13" font-weight="800" font-family="monospace" fill="' + (hasVal ? "var(--ink)" : "var(--muted)") + '">' + (hasVal ? s.res[r] : "·") + '</text>');
+    }
+
+    svg.innerHTML = out.join("");
+
+    document.getElementById("metrics").innerHTML =
+      '<div><span class="mk">Scan Index i</span><span class="mv">i=' + s.i + ' (val=' + arr[s.i] + ')</span></div>' +
+      '<div><span class="mk">Deque Size</span><span class="mv acc">' + s.dq.length + ' / k=' + s.k + '</span></div>' +
+      '<div><span class="mk">Front dq[0]</span><span class="mv good">idx ' + s.dq[0] + ' (' + arr[s.dq[0]] + ')</span></div>' +
+      '<div><span class="mk">Evicted Back</span><span class="mv bad">' + s.dominated.length + '</span></div>' +
+      '<div><span class="mk">Complexity</span><span class="mv">O(n) time, O(k) space</span></div>';
+    document.getElementById("traceBody").textContent = s.msg;
+  }
+
+  function syncPresets() {
+    var sel = document.getElementById("presetSel");
+    var list = mode === "hist" ? histPresets : dequePresets;
+    sel.innerHTML = list.map(function(p, idx) {
+      return '<option value="' + idx + '">' + p.label + '</option>';
+    }).join("");
+    presetIdx = 0;
+    loadData();
+  }
+
+  function loadData() {
+    if (mode === "hist") {
+      var hp = histPresets[presetIdx];
+      steps = buildHistSteps(hp.arr);
+      cur = Math.min(hp.openStep, steps.length - 1);
+    } else {
+      var dp = dequePresets[presetIdx];
+      steps = buildDequeSteps(dp.arr, dp.k);
+      cur = Math.min(dp.openStep, steps.length - 1);
+    }
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById("stepRange").max = String(steps.length - 1);
+    document.getElementById("stepRange").value = String(cur);
+    document.getElementById("stepLabel").textContent = cur + " / " + (steps.length - 1);
+    if (mode === "hist") {
+      renderHist(histPresets[presetIdx].arr, steps[cur]);
+    } else {
+      renderDeque(dequePresets[presetIdx].arr, steps[cur]);
+    }
+  }
+
+  document.getElementById("modeTabs").addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    mode = btn.getAttribute("data-mode");
+    var btns = this.querySelectorAll("button[data-mode]");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+    btn.classList.add("active");
+    syncPresets();
+  });
+
+  document.getElementById("presetSel").addEventListener("change", function() {
+    presetIdx = Number(this.value);
+    loadData();
+  });
+  document.getElementById("prevBtn").addEventListener("click", function() {
+    if (cur > 0) { cur--; renderAll(); }
+  });
+  document.getElementById("nextBtn").addEventListener("click", function() {
+    if (cur < steps.length - 1) { cur++; renderAll(); }
+  });
+  document.getElementById("stepRange").addEventListener("input", function() {
+    cur = Number(this.value);
+    renderAll();
+  });
+
+  syncPresets();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ### 2.6 Sliding Window Maximum

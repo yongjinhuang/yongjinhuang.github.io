@@ -1,6 +1,6 @@
 # Azure Networking
 
-Azure networking is closer to AWS than GCP -- VNets are regional, subnets are zonal. The standout service is Azure Front Door, a global CDN + load balancer + WAF in one product.
+In Azure networking, both VNets and subnets are regional -- unlike AWS (where subnets are bound to a single Availability Zone), Azure subnets span all Availability Zones within a region. The standout service is Azure Front Door, a global CDN + load balancer + WAF in one product.
 
 ---
 

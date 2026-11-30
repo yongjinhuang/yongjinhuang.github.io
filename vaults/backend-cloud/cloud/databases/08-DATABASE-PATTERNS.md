@@ -11,7 +11,7 @@ This guide covers the architectural patterns that come up in system design inter
 3. [Sharding](#sharding)
 4. [CQRS](#cqrs)
 5. [Event Sourcing](#event-sourcing)
-6. [Change Data Capture (CDC)](#change-data-capture)
+6. [Change Data Capture (CDC)](#change-data-capture-cdc)
 7. [Database Migrations](#database-migrations)
 8. [Common Interview Questions](#common-interview-questions)
 
@@ -301,15 +301,21 @@ Problem:
   2. Publish to Kafka (fails)
   Result: inconsistency
 
-Solution (Outbox):
-  1. In the SAME transaction:
-     - Update the users table
-     - INSERT into outbox table: { event_type: "UserUpdated", payload: {...} }
-  2. CDC (Debezium) reads outbox table changes
-  3. Publishes to Kafka
-  4. Marks outbox row as published
+Solution (Outbox — Atomic Write Step):
+  In the SAME local DB transaction:
+    - UPDATE users SET email = 'new@co.com' WHERE id = 1;
+    - INSERT INTO outbox (id, aggregate_id, event_type, payload) VALUES (...);
 
-Both steps happen in one DB transaction = atomic guarantee
+Relay Mechanism A — Log-Tailing CDC (Debezium Outbox Event Router):
+  - Debezium tails PostgreSQL WAL / MySQL binlog for INSERTs on `outbox`
+  - Streams each event to Kafka WITHOUT querying or updating outbox rows
+  - Cleanup: either `DELETE` the outbox row right after `INSERT` in the same TX
+    (WAL still records the INSERT!) or drop old time-partitioned outbox tables
+
+Relay Mechanism B — Polling Publisher (when log-based CDC is unavailable):
+  - Worker polls `SELECT ... FROM outbox WHERE published_at IS NULL FOR UPDATE SKIP LOCKED`
+  - Publishes batch to Kafka, then `UPDATE`s `published_at = NOW()` (or `DELETE`s)
+  - Consumers must be idempotent (duplicate delivery if worker crashes after Kafka ACK)
 ```
 
 ---

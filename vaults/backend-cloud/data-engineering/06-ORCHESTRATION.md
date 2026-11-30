@@ -55,7 +55,7 @@ The de facto standard for data pipeline orchestration, created at Airbnb in 2014
 ```mermaid
 flowchart TD
     subgraph Airflow["APACHE AIRFLOW ARCHITECTURE"]
-        Web["Web Server<br/>(Flask UI)"]
+        Web["API / Web Server<br/>(FastAPI + React UI in Airflow 3.0)"]
         Sched["Scheduler<br/>(triggers DAG runs)"]
         DB[("Metadata Database (PostgreSQL / MySQL)<br/>(DAG state, task history, configs)")]
         W1["Executor Worker 1<br/>(Celery / K8s / Local)"]
@@ -85,7 +85,7 @@ default_args = {
 with DAG(
     dag_id='daily_etl',
     default_args=default_args,
-    schedule_interval='@daily',
+    schedule='@daily',
     start_date=datetime(2024, 1, 1),
     catchup=False,
     tags=['etl', 'production'],
@@ -134,7 +134,7 @@ with DAG(
 ```python
 from airflow.decorators import dag, task
 
-@dag(schedule_interval='@daily', start_date=datetime(2024, 1, 1))
+@dag(schedule='@daily', start_date=datetime(2024, 1, 1), catchup=False)
 def daily_etl():
 
     @task
@@ -271,12 +271,12 @@ etl_pipeline("https://api.example.com/data", "analytics.events")
 | **Learning Curve** | Moderate | Moderate | Gentle |
 | **Local Dev** | Difficult | Excellent (`dagster dev`) | Easy (just Python) |
 | **Testing** | Manual | Built-in | Built-in |
-| **UI** | Web UI (Flask) | Dagit (React) | Prefect Cloud/Server |
-| **Scheduling** | Cron + sensors | Cron + sensors | Cron + triggers |
-| **Dynamic DAGs** | Limited | Supported | Native |
-| **Data Quality** | External (Great Expectations) | Built-in asset checks | External |
-| **Best For** | Large-scale batch ETL | Data-asset-focused teams | Python-native, dynamic |
-| **2025 Update** | Airflow 3.0 (event-driven) | Components framework | Python 3.10+, Incidents |
+| **UI** | Airflow UI (FastAPI + React in Airflow 3.0) | Dagster UI (React, formerly Dagit) | Prefect Cloud/Server |
+| **Scheduling** | Cron, timetables, asset/event-driven | Cron + sensors + auto-materialize | Cron + triggers |
+| **Dynamic DAGs** | Dynamic task mapping (`.expand()`) | Supported | Native |
+| **Data Quality** | External (Great Expectations, dbt) | Built-in asset checks | External |
+| **Best For** | Large-scale batch & event-driven ETL | Data-asset-focused teams | Python-native, dynamic |
+| **2025+ Architecture** | Airflow 3.0 (FastAPI API server + React UI, DAG versioning, event-driven) | Components framework, Dagster+ | Prefect 3.0 transactional semantics |
 
 ---
 

@@ -6,18 +6,18 @@ Kubernetes is the **industry-standard container orchestration platform**. It aut
 
 ## File Index
 
-| #   | File                   | Topic                 | Key Areas                                                                                   |
-| --- | ---------------------- | --------------------- | ------------------------------------------------------------------------------------------- |
-| 00  | INDEX.md               | This file             | Overview, K8s timeline, certifications                                                      |
-| 01  | ARCHITECTURE.md        | Cluster Architecture  | Control plane, etcd, API server lifecycle, scheduler internals                              |
-| 02  | PODS-WORKLOADS.md      | Pods & Workloads      | Pod internals, init/sidecar containers, probes, Deployments, StatefulSets, DaemonSets, Jobs |
-| 03  | SERVICES-NETWORKING.md | Services & Networking | CNI, Service types, kube-proxy, DNS, Ingress, Gateway API, NetworkPolicies                  |
-| 04  | STORAGE.md             | Storage               | Volumes, PV/PVC, StorageClass, CSI, StatefulSet storage, snapshots                          |
-| 05  | CONFIGURATION.md       | Configuration         | ConfigMaps, Secrets, external secret management, Kustomize, Helm                            |
-| 06  | RBAC-SECURITY.md       | Security              | Authentication, RBAC, admission controllers, Pod Security, supply chain                     |
-| 07  | OBSERVABILITY.md       | Observability         | Metrics, logging, tracing, debugging, autoscaling, troubleshooting                          |
-| 08  | PRODUCTION-PATTERNS.md | Production Patterns   | HA, GitOps, multi-cluster, upgrades, zero-downtime, cost optimization                       |
-| 09  | HELM-OPERATORS.md      | Helm & Operators      | Helm deep-dive, CRDs, Operator pattern, operator frameworks                                 |
+| #   | File                                                   | Topic                 | Key Areas                                                                                   |
+| --- | ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------- |
+| 00  | [00-INDEX.md](00-INDEX.md)                             | This file             | Overview, K8s timeline, certifications                                                      |
+| 01  | [01-ARCHITECTURE.md](01-ARCHITECTURE.md)               | Cluster Architecture  | Control plane, etcd, API server lifecycle, scheduler internals                              |
+| 02  | [02-PODS-WORKLOADS.md](02-PODS-WORKLOADS.md)           | Pods & Workloads      | Pod internals, init/sidecar containers, probes, Deployments, StatefulSets, DaemonSets, Jobs |
+| 03  | [03-SERVICES-NETWORKING.md](03-SERVICES-NETWORKING.md) | Services & Networking | CNI, Service types, kube-proxy, DNS, Ingress, Gateway API, NetworkPolicies                  |
+| 04  | [04-STORAGE.md](04-STORAGE.md)                         | Storage               | Volumes, PV/PVC, StorageClass, CSI, StatefulSet storage, snapshots                          |
+| 05  | [05-CONFIGURATION.md](05-CONFIGURATION.md)             | Configuration         | ConfigMaps, Secrets, external secret management, Kustomize, Helm                            |
+| 06  | [06-RBAC-SECURITY.md](06-RBAC-SECURITY.md)             | Security              | Authentication, RBAC, admission controllers, Pod Security, supply chain                     |
+| 07  | [07-OBSERVABILITY.md](07-OBSERVABILITY.md)             | Observability         | Metrics, logging, tracing, debugging, autoscaling, troubleshooting                          |
+| 08  | [08-PRODUCTION-PATTERNS.md](08-PRODUCTION-PATTERNS.md) | Production Patterns   | HA, GitOps, multi-cluster, upgrades, zero-downtime, cost optimization                       |
+| 09  | [09-HELM-OPERATORS.md](09-HELM-OPERATORS.md)           | Helm & Operators      | Helm deep-dive, CRDs, Operator pattern, operator frameworks                                 |
 
 ---
 

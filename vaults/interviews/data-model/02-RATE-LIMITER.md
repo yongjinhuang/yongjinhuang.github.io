@@ -66,13 +66,13 @@ graph TD
 - Count requests by ZRANGEBYSCORE over `[now - window, now]`
 - ZREMRANGEBYSCORE to prune old entries
 
-### token_bucket_state (Redis)
+### token_bucket_state (Redis Hash)
 
-| Field            | Type                     | Description                                                                                                            |
-| ---------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| key              | STRING                   | Pattern: `bucket:{user_id}:{endpoint}`. One bucket per user-endpoint combination.                                      |
-| tokens           | FLOAT (stored as string) | Current number of available tokens. Decremented on each request. Can be fractional due to refill math.                 |
-| last_refill_time | FLOAT (epoch seconds)    | Timestamp of last token refill. Used to calculate how many tokens to add: `elapsed * (max_requests / window_seconds)`. |
+| Field            | Type                     | Description                                                                                                                                       |
+| ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| key              | STRING                   | Pattern: `bucket:{user_id}:{endpoint}`. Stored as a Redis Hash holding `tokens` and `last_refill_time` for one user-endpoint pair.                |
+| tokens           | FLOAT (stored as string) | Current number of available tokens. Refilled and decremented atomically inside a server-side Redis Lua script (`EVALSHA`).                        |
+| last_refill_time | FLOAT (epoch seconds)    | Timestamp of last token refill. Used inside Lua to compute refilled tokens: `min(capacity, tokens + elapsed * (max_requests / window_seconds))`.  |
 
 **Why FLOAT for tokens?** The refill rate is often fractional (e.g., 1.67 tokens/sec for 100/min). Storing as float avoids rounding errors that would accumulate over time.
 
@@ -130,14 +130,16 @@ flowchart TD
 flowchart TD
     A[Request arrives] --> B[Extract user_id + endpoint]
     B --> C[Lookup rule + compute refill_rate]
-    C --> D[Redis GET bucket state]
-    D --> E[Calculate elapsed time + new tokens]
-    E --> F{new_tokens >= 1.0?}
-    F -->|Yes| G[Deduct 1 token]
-    G --> H[Redis SET updated bucket state]
-    H --> I[Allow request]
-    F -->|No| J[Return 429 with Retry-After]
+    C --> D["Execute atomic Redis Lua script (EVALSHA)<br/>Single RTT: KEYS[1]=bucket_key, ARGV=capacity, refill_rate, now"]
+    D --> E["Inside Redis Lua (atomic, single-threaded):<br/>HMGET tokens, last_refill_time<br/>Compute refilled_tokens = min(capacity, tokens + elapsed * refill_rate)"]
+    E --> F{refilled_tokens >= 1.0?}
+    F -->|Yes| G["Deduct 1.0 token<br/>HSET tokens, last_refill_time + EXPIRE"]
+    G --> I[Return allowed + remaining tokens]
+    F -->|No| H["Leave bucket unchanged<br/>Compute retry_after_ms"]
+    H --> J[Return HTTP 429 with Retry-After]
 ```
+
+**Why execute Token Bucket via `EVALSHA` (Lua script) instead of client `GET` + `SET`?** A client-side read-modify-write (`GET` bucket -> compute -> `SET` bucket) suffers from a classic race condition: two concurrent requests can both read `tokens = 1.0`, both compute `0.0`, and both pass through, violating the rate limit, while also costing 2 network round-trips. Because Redis executes Lua scripts atomically on its single-threaded command loop, `EVALSHA` performs the `HMGET`, refill math, token deduction, and `HSET`/`EXPIRE` in a single atomic RTT with zero lock contention.
 
 **Why token bucket over fixed window?** Fixed window has a boundary problem: a user could make 100 requests at 11:59:59 and 100 more at 12:00:01, effectively doubling their rate. Token bucket smooths this by tracking a continuous refill rate.
 

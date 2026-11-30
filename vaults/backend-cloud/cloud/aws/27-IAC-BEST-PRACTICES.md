@@ -42,7 +42,7 @@ Drift occurs when actual infrastructure state diverges from what your IaC define
 | Feature          | CloudFormation              | CDK                              | Terraform                    | Pulumi                           |
 | ---------------- | --------------------------- | -------------------------------- | ---------------------------- | -------------------------------- |
 | Language         | YAML/JSON                   | TypeScript, Python, Java, Go, C# | HCL                          | TypeScript, Python, Go, C#, Java |
-| State management | AWS-managed (no state file) | AWS-managed (compiles to CFN)    | Self-managed (S3 + DynamoDB) | Self-managed or Pulumi Cloud     |
+| State management | AWS-managed (no state file) | AWS-managed (compiles to CFN)    | Self-managed (S3 `use_lockfile` / DynamoDB) | Self-managed or Pulumi Cloud     |
 | Multi-cloud      | No                          | No                               | Yes                          | Yes                              |
 | Drift detection  | Built-in                    | Via CloudFormation               | `terraform plan`             | `pulumi preview`                 |
 | Learning curve   | Moderate                    | Low (if you know the language)   | Moderate                     | Low (if you know the language)   |
@@ -142,24 +142,27 @@ Key principle: **same templates, different parameters per environment**. Never c
 
 ## 4. State Management (Terraform-Specific)
 
-### Remote State with S3 + DynamoDB Locking
+### Remote State with S3 Locking
 
-Never use local state. Configure remote state from day one.
+Never use local state. Configure remote state with state locking from day one.
+
+Terraform 1.10+ supports native S3 conditional-write state locking (`use_lockfile = true`), removing the need for a separate DynamoDB table (`dynamodb_table` is deprecated in newer Terraform versions, though still widely seen in existing stacks):
 
 ```hcl
-# backend.tf
+# backend.tf (Terraform 1.10+: native S3 lockfile)
 terraform {
   backend "s3" {
-    bucket         = "mycompany-terraform-state"
-    key            = "environments/prod/networking/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    dynamodb_table = "terraform-state-lock"
+    bucket       = "mycompany-terraform-state"
+    key          = "environments/prod/networking/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+    # Legacy (< 1.10): dynamodb_table = "terraform-state-lock"
   }
 }
 ```
 
-Bootstrap the state bucket and lock table manually or with a separate, minimal Terraform config that uses local state.
+Bootstrap the state bucket (and DynamoDB lock table if running Terraform < 1.10) manually or with a separate, minimal Terraform config that uses local state.
 
 ### State Isolation
 
@@ -442,10 +445,12 @@ jobs:
 
       - name: Post Plan to PR
         uses: actions/github-script@v7
+        env:
+          PLAN_OUTPUT: ${{ steps.plan.outputs.stdout }}
         with:
           script: |
-            const output = `${{ steps.plan.outputs.stdout }}`;
-            github.rest.issues.createComment({
+            const output = process.env.PLAN_OUTPUT ?? '';
+            await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -610,7 +615,9 @@ resource "aws_db_instance" "this" {
     prevent_destroy = true
   }
 }
+```
 
+```yaml
 # CloudFormation
 Resources:
   Database:

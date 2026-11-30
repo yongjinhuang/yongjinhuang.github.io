@@ -86,6 +86,7 @@ classDiagram
         +RackLocation location
         +date due_date
         +Member borrowed_by
+        +Member reserved_for
     }
     class Member {
         +str member_id
@@ -237,6 +238,7 @@ class BookItem:
         self._status = BookStatus.AVAILABLE
         self._due_date: date | None = None
         self._borrowed_by: "Member | None" = None
+        self._reserved_for: "Member | None" = None
 
     @property
     def book(self) -> Book:
@@ -262,11 +264,23 @@ class BookItem:
     def borrowed_by(self) -> "Member | None":
         return self._borrowed_by
 
+    @property
+    def reserved_for(self) -> "Member | None":
+        return self._reserved_for
+
     def checkout(self, member: "Member", loan_days: int) -> None:
-        if self._status != BookStatus.AVAILABLE:
-            raise ValueError(f"Book item {self._barcode} is not available (status: {self._status.value})")
+        if self._status == BookStatus.RESERVED:
+            if self._reserved_for is None or self._reserved_for.member_id != member.member_id:
+                raise ValueError(
+                    f"Book item {self._barcode} is reserved for another member"
+                )
+        elif self._status != BookStatus.AVAILABLE:
+            raise ValueError(
+                f"Book item {self._barcode} is not available (status: {self._status.value})"
+            )
         self._status = BookStatus.BORROWED
         self._borrowed_by = member
+        self._reserved_for = None
         self._due_date = date.today() + timedelta(days=loan_days)
 
     def return_item(self) -> int:
@@ -278,17 +292,21 @@ class BookItem:
             days_overdue = (date.today() - self._due_date).days
         self._status = BookStatus.AVAILABLE
         self._borrowed_by = None
+        self._reserved_for = None
         self._due_date = None
         return days_overdue
 
-    def mark_reserved(self) -> None:
+    def mark_reserved(self, member: "Member") -> None:
         self._status = BookStatus.RESERVED
+        self._reserved_for = member
 
     def mark_available(self) -> None:
         self._status = BookStatus.AVAILABLE
+        self._reserved_for = None
 
     def mark_lost(self) -> None:
         self._status = BookStatus.LOST
+        self._reserved_for = None
 
     def is_overdue(self) -> bool:
         if self._status != BookStatus.BORROWED or self._due_date is None:
@@ -698,7 +716,7 @@ class Library:
             # Check reservation queue
             next_member = self._reservations.next_in_line(item.book.isbn)
             if next_member is not None:
-                item.mark_reserved()
+                item.mark_reserved(next_member)
                 self._event_bus.publish(Notification(
                     event=LibraryEvent.RESERVATION_AVAILABLE,
                     member=next_member,

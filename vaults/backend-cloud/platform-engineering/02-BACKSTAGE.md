@@ -123,16 +123,16 @@ flowchart TD
 Backstage migrated to a new backend system that simplifies plugin integration:
 
 ```typescript
-// New backend system (recommended)
+// New backend system (GA in Backstage v1.24+ — root package exports, no /alpha suffix)
 import { createBackend } from '@backstage/backend-defaults';
 
 const backend = createBackend();
 
-backend.add(import('@backstage/plugin-catalog-backend/alpha'));
-backend.add(import('@backstage/plugin-scaffolder-backend/alpha'));
-backend.add(import('@backstage/plugin-techdocs-backend/alpha'));
+backend.add(import('@backstage/plugin-catalog-backend'));
+backend.add(import('@backstage/plugin-scaffolder-backend'));
+backend.add(import('@backstage/plugin-techdocs-backend'));
 backend.add(import('@backstage/plugin-auth-backend'));
-backend.add(import('@backstage/plugin-search-backend/alpha'));
+backend.add(import('@backstage/plugin-search-backend'));
 
 backend.start();
 ```
@@ -175,9 +175,10 @@ flowchart TD
     DomFin["Domain: finance"] -->|"hasPart"| SysPay["System: payments"]
     DomShip["Domain: shipping"] -->|"hasPart"| SysLog["System: logistics"]
 
+    SysLog -->|"hasPart"| CompCheckout["Component: checkout-service"]
     SysPay -->|"hasPart"| CompPay["Component: payment-service"]
     CompPay -->|"providesAPI"| ApiPay["API: payment-api"]
-    ApiPay -->|"consumesAPI"| CompPay
+    CompCheckout -->|"consumesAPI"| ApiPay
     CompPay -->|"dependsOn"| ResDB[("Resource: payments-database")]
 
     CompPay -->|"ownedBy"| GrpPay["Group: payments-team"]

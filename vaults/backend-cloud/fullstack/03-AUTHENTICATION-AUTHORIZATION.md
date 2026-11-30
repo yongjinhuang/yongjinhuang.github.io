@@ -945,10 +945,29 @@ Implementation:
       role: membership.rows[0].role,
     };
 
-    // Set PostgreSQL context for RLS
-    await db.query(`SET LOCAL app.org_id = '${req.org.id}'`);
-
     next();
+  }
+
+  // Run tenant-scoped queries inside an explicit transaction on a single pooled
+  // client so `set_config(..., true)` (transaction-local) applies to every query
+  // and cannot leak across pooled connections or vanish in auto-commit mode:
+  async function withOrgRls<T>(
+    orgId: string,
+    fn: (client: PoolClient) => Promise<T>
+  ): Promise<T> {
+    const client = await db.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("SELECT set_config('app.org_id', $1, true)", [orgId]);
+      const result = await fn(client);
+      await client.query('COMMIT');
+      return result;
+    } catch (err) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
   }
 ```
 
@@ -1237,6 +1256,12 @@ router.post('/register', async (req, res, next) => {
   }
 });
 
+// Precomputed Argon2id hash with identical cost parameters (64MB, t=3, p=4)
+// so login attempts for non-existent emails still pay full hashing latency.
+const DUMMY_PASSWORD_HASH_PROMISE = hashPassword(
+  'dummy-timing-defense-secret-do-not-use'
+);
+
 router.post('/login', async (req, res, next) => {
   try {
     const input = LoginSchema.parse(req.body);
@@ -1247,8 +1272,14 @@ router.post('/login', async (req, res, next) => {
     ]);
     const user = result.rows[0];
 
-    // Constant-time comparison even if user not found
-    if (!user || !(await verifyPassword(user.password_hash, input.password))) {
+    // Always run Argon2id verification (against dummy hash if user is missing)
+    // to prevent short-circuit timing user-enumeration attacks
+    const candidateHash = user
+      ? user.password_hash
+      : await DUMMY_PASSWORD_HASH_PROMISE;
+    const isPasswordValid = await verifyPassword(candidateHash, input.password);
+
+    if (!user || !isPasswordValid) {
       return res.status(401).json({
         success: false,
         error: {
@@ -1428,6 +1459,20 @@ const AuthContext = createContext<AuthContextType | null>(null);
 let accessToken: string | null = null;
 let tokenExpiresAt: number = 0;
 
+// Decode a Base64URL-encoded JWT payload segment safely before calling atob()
+function decodeJwtPayload(token: string): { exp: number; [key: string]: unknown } {
+  const segment = token.split('.')[1];
+  if (!segment) {
+    throw new Error('Malformed JWT');
+  }
+  const base64 = segment
+    .replace(/-/g, '+')
+    .replace(/_/g, '/')
+    .padEnd(Math.ceil(segment.length / 4) * 4, '=');
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 async function refreshAccessToken(): Promise<string | null> {
   try {
     const response = await fetch('/api/auth/refresh', {
@@ -1444,8 +1489,8 @@ async function refreshAccessToken(): Promise<string | null> {
     const data = await response.json();
     accessToken = data.data.accessToken;
 
-    // Parse JWT to get expiration (without verifying - that is the server's job)
-    const payload = JSON.parse(atob(accessToken.split('.')[1]));
+    // Parse Base64URL JWT payload to get expiration (verification stays on the server)
+    const payload = decodeJwtPayload(accessToken!);
     tokenExpiresAt = payload.exp * 1000;
 
     return accessToken;
@@ -1503,7 +1548,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await response.json();
     accessToken = data.data.accessToken;
 
-    const payload = JSON.parse(atob(accessToken.split('.')[1]));
+    const payload = decodeJwtPayload(accessToken!);
     tokenExpiresAt = payload.exp * 1000;
 
     setUser(data.data.user);

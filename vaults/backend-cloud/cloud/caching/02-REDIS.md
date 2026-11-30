@@ -1,6 +1,6 @@
 # Redis Deep Dive
 
-Redis is the most popular in-memory data store, used as a cache, database, message broker, and more. It powers real-time features at Twitter, GitHub, Snapchat, and StackOverflow. As a backend engineer, Redis is likely in every system you build.
+Redis is the most popular in-memory data store, used as a cache, database, message broker, and more. It powers real-time features at Twitter, GitHub, Snapchat, and StackOverflow. As a backend engineer, Redis (or its Linux Foundation BSD-3 open-source fork **Valkey**, forked from Redis 7.2.4 in 2024 after Redis switched to RSALv2/SSPLv1 and adopted by AWS ElastiCache, GCP Memorystore, and Linux distros) is likely in every system you build.
 
 ---
 
@@ -33,7 +33,7 @@ Redis is not just a key-value store -- it supports rich data structures.
 | **Stream** | XADD, XREAD, XREADGROUP, XACK | Event streaming, message queues |
 | **HyperLogLog** | PFADD, PFCOUNT, PFMERGE | Approximate unique counting (12 KB per counter) |
 | **Bitmap** | SETBIT, GETBIT, BITCOUNT, BITOP | Feature flags, daily active users |
-| **Geo** | GEOADD, GEODIST, GEORADIUS | Nearby search, location-based features |
+| **Geo** | GEOADD, GEODIST, GEOSEARCH (replaces deprecated GEORADIUS) | Nearby radius/bounding-box search, location features |
 
 ### Sorted Set Examples
 
@@ -248,7 +248,7 @@ With pipelining:
 
 | Technique | How | Savings |
 | --------- | --- | ------- |
-| **Use hashes for small objects** | Store small objects as hash fields (ziplist encoding) | 10x vs individual keys |
+| **Use hashes for small objects** | Store small objects as hash fields (`listpack` encoding in Redis 7+, replacing `ziplist` to eliminate O(N²) cascade updates) | 10x vs individual keys |
 | **Short key names** | `u:123:p` instead of `user:123:profile` | Proportional to key length |
 | **Integer values** | Redis stores small integers in shared pool | 8 bytes vs string overhead |
 | **Expiration** | Set TTL on all cache keys | Prevents unbounded growth |
@@ -259,21 +259,31 @@ With pipelining:
 
 ## Common Patterns
 
-### Distributed Lock (Redlock)
+### Distributed Locking: Single-Instance Mutex vs Redlock & Fencing Tokens
+
+#### 1. Single-Instance Lock (Efficiency / Stampede Prevention)
+
+Use a **unique random token per acquisition** (e.g., UUID) and an atomic Lua compare-and-delete so an expired holder never deletes another client's lock:
 
 ```redis
--- Acquire lock
-SET lock:resource "owner-id" NX EX 30
--- NX: only if not exists, EX: 30 second TTL
+-- Acquire lock with unique random token (e.g., "c81d4e2e-bcf2-...")
+SET lock:resource "c81d4e2e-bcf2-4b64-8812-9a1b2c3d4e5f" NX PX 30000
+-- NX: only if not exists, PX: 30,000 ms TTL
 
--- Release lock (Lua for atomicity)
+-- Release lock (Lua compare-and-delete for atomicity)
 EVAL "
   if redis.call('GET', KEYS[1]) == ARGV[1] then
     return redis.call('DEL', KEYS[1])
   end
   return 0
-" 1 lock:resource "owner-id"
+" 1 lock:resource "c81d4e2e-bcf2-4b64-8812-9a1b2c3d4e5f"
 ```
+
+#### 2. Multi-Master Redlock vs Consensus + Fencing Tokens (Correctness)
+
+- **Why single-instance fails failover safety:** Redis replication is asynchronous — if the primary crashes after `SET` before replicating to a replica, the promoted replica allows a second client to acquire the same lock.
+- **Redlock:** Acquires the lock sequentially across $N = 2k + 1$ (typically 5) **independent** Redis masters (not cluster shards or replicas); the client holds the lock only if it wins a majority ($\ge 3$) in elapsed time strictly less than `TTL - clock_drift`.
+- **Correctness caveat (Kleppmann critique):** Even with Redlock, a stop-the-world GC pause, process stall, or network delay can cause Client A's lease to expire while Client A still writes to a downstream resource concurrently with Client B. When **data correctness** depends on mutual exclusion, use a consensus system (etcd, ZooKeeper, Raft) that issues monotonically increasing **fencing tokens**, and have the storage server reject writes carrying `token < max_seen_token`.
 
 ### Session Store
 
@@ -295,7 +305,7 @@ ZREVRANK game:leaderboard "player-1"  -- player's rank
 
 ## Common Interview Questions
 
-1. **Why is Redis fast?** In-memory (no disk I/O for reads), single-threaded event loop (no context switching or locking), efficient data structures (ziplist, skiplist), I/O multiplexing (epoll).
+1. **Why is Redis fast?** In-memory (no disk I/O for reads), single-threaded event loop (no context switching or locking), compact data structures (`listpack` in Redis 7+ replacing `ziplist`, `skiplist`, SDS), I/O multiplexing (`epoll`/`kqueue`).
 
 2. **Redis is single-threaded. How does it handle concurrent requests?** Event-driven I/O multiplexing (epoll/kqueue). One thread processes commands sequentially, but I/O is non-blocking. Network I/O threads handle reading/writing (Redis 6+). CPU-bound operations are the bottleneck, not I/O.
 

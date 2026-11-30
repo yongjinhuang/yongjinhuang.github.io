@@ -54,9 +54,10 @@ Monthly token cost:  200M * 30 * $0.003/1K = ~$18,000 (GPT-4 class)
 Embedding cost (one-time ingestion):
   100M chunks * 256 tokens * $0.0001/1K = ~$2,560
 
-GPU inference (self-hosted):
-  ~4 A100 GPUs for 10 QPS with 70B model
-  Cost: 4 * $2/hr = $8/hr = ~$5,760/month
+GPU inference (self-hosted Llama 3.1 70B AWQ INT4 on A100 80GB):
+  Baseline (1.2 QPS avg + HA): 4 A100 GPUs (~0.8 QPS/GPU w/ continuous batching)
+  Baseline fixed cost:         4 * $2/hr = $8/hr = ~$5,760/month
+  Peak burst (10 QPS):         Auto-scale up to 16-20 A100 GPUs (~13 needed + headroom)
 ```
 
 ---
@@ -128,7 +129,7 @@ data), RAG grounds responses in specific, up-to-date documents.
 +-------------------+----------------------------------+---------------------------+
 ```
 
-### Complete RAG Pipeline (ASCII Diagram)
+### Complete RAG Pipeline
 
 ```mermaid
 flowchart LR
@@ -762,7 +763,7 @@ Step-back: "What are the economic indicators of France in 2024?"
 Retrieves broader economic context, which likely contains the specific answer.
 ```
 
-### Retrieval Pipeline (ASCII Diagram)
+### Retrieval Pipeline
 
 ```mermaid
 flowchart TD
@@ -969,8 +970,11 @@ With KV Cache:
   Token 3: Compute K3,V3, cache them, attend to all cached  -> output token4
   ... (linear in sequence length!)
 
-Memory cost: ~2 * num_layers * hidden_dim * seq_len * 2 bytes (FP16)
-  For Llama 70B, 4K context: ~2 * 80 * 8192 * 4096 * 2 = ~10 GB per request
+Memory cost (Grouped-Query Attention, GQA):
+  KV bytes = 2 (K+V) * num_layers * num_kv_heads * head_dim * seq_len * 2 bytes (FP16)
+  For Llama 3 70B (80 layers, 8 KV heads, head_dim=128) at 4K context:
+    2 * 80 * 8 * 128 * 4096 * 2 = 1,342,177,280 B ≈ 1.25 GB per request
+    (8x smaller than naive 64-head MHA, which would take ~10 GB per request)
 ```
 
 #### Continuous Batching
@@ -1112,24 +1116,23 @@ eventSource.onmessage = (event) => {
 ### GPU Provisioning and Auto-Scaling
 
 ```
-Sizing for 10 QPS with Llama 70B (INT4):
+Sizing for Llama 3.1 70B (AWQ INT4 on A100 80GB):
 
-Single A100 80GB throughput:
-  - ~30 tokens/second per request
-  - With continuous batching: ~8 concurrent requests
-  - Average response: 500 tokens -> ~17 seconds
-  - Effective throughput: ~8/17 = ~0.47 QPS per GPU
+Single A100 80GB capacity & throughput:
+  - Model weights (INT4): ~35 GB; remaining ~37 GB (at 0.9 util) holds ~24 KV-cache slots (4K ctx @ 1.25 GB each)
+  - Aggregate decode throughput with vLLM PagedAttention + continuous batching: ~400 tokens/sec/GPU
+  - Average response: 500 output tokens -> ~0.80 QPS per GPU
 
-For 10 QPS peak:
-  - Need: 10 / 0.47 = ~22 GPUs
-  - With headroom (80% target utilization): ~28 GPUs
-  - Cost: 28 * $2/hr = $56/hr = ~$40,320/month
+Replica sizing (1.2 QPS avg, 10 QPS peak):
+  - Baseline / HA floor (1.2 QPS avg): 4 A100 GPUs (~3.2 QPS capacity) -> 4 * $2/hr = ~$5,760/month
+  - Peak burst (10 QPS): 10 / 0.80 = 12.5 -> 16 GPUs (at ~78% utilization; HPA maxReplicas = 20)
+  - If sustained 10 QPS 24/7: 16 * $2/hr = $32/hr = ~$23,040/month
 
 Auto-scaling policy:
-  Scale-up trigger:   p95 latency > 3s OR GPU utilization > 80%
-  Scale-down trigger: GPU utilization < 30% for 10 minutes
-  Min replicas: 4 (for availability)
-  Max replicas: 40 (cost cap)
+  Scale-up trigger:   p95 latency > 3s OR GPU utilization > 70%
+  Scale-down trigger: GPU utilization < 30% for 5 minutes
+  Min replicas: 4 (baseline 1.2 QPS + multi-AZ HA)
+  Max replicas: 20 (handles >10 QPS peak with headroom)
   Scale increment: 4 GPUs at a time
 
 Alternative with GPT-4o-mini API:

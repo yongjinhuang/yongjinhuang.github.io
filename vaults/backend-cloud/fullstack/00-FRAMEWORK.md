@@ -8,15 +8,15 @@
 | [01](./01-API-DESIGN.md)                   | **API Design**                     | REST, GraphQL, gRPC, versioning           |
 | [02](./02-DATABASE-FUNDAMENTALS.md)        | **Database Fundamentals**          | SQL, NoSQL, optimization, ORMs            |
 | [03](./03-AUTHENTICATION-AUTHORIZATION.md) | **Authentication & Authorization** | JWT, OAuth 2.0, RBAC, security            |
-| [04](./04-SYSTEM-DESIGN.md)                | **System Design**                  | Architecture, scaling, trade-offs         |
-| [05](./05-DEVOPS-DEPLOYMENT.md)            | **DevOps & Deployment**            | CI/CD, Docker, Kubernetes, IaC            |
-| [06](./06-TESTING-STRATEGIES.md)           | **Testing Strategies**             | Unit, integration, E2E, TDD               |
-| [07](./07-PERFORMANCE-OPTIMIZATION.md)     | **Performance Optimization**       | Frontend, backend, database tuning        |
-| [08](./08-SECURITY.md)                     | **Security**                       | OWASP, XSS, CSRF, injection, encryption   |
-| [09](./09-REAL-TIME-SYSTEMS.md)            | **Real-Time Systems**              | WebSockets, SSE, message queues           |
-| [10](./10-MICROSERVICES.md)                | **Microservices**                  | Patterns, communication, observability    |
-| [11](./11-FRONTEND-BACKEND-INTEGRATION.md) | **Frontend-Backend Integration**   | State management, data fetching, SSR      |
-| [12](./12-BEHAVIORAL-AND-LEADERSHIP.md)    | **Behavioral & Leadership**        | Cross-functional collaboration, ownership |
+| [04](./04-DEPLOYMENT-DEVOPS.md)            | **Deployment & DevOps**               | CI/CD, Docker, Kubernetes, IaC                   |
+| [05](./05-TESTING-STRATEGY.md)             | **Testing Strategy**                  | Unit, integration, E2E, TDD                      |
+| [06](./06-CACHING-STRATEGIES.md)           | **Caching Strategies**                | Browser, CDN, Redis, HTTP caching, invalidation  |
+| [07](./07-MESSAGE-QUEUES-ASYNC.md)         | **Message Queues & Async Processing** | Queues, workers, retries, idempotency            |
+| [08](./08-MONITORING-DEBUGGING.md)         | **Monitoring & Debugging**            | Structured logging, tracing, metrics, alerting   |
+| [09](./09-SECURITY-FULL-STACK.md)          | **Full-Stack Security**               | OWASP Top 10, XSS, CSRF, SSRF, CSP, headers      |
+| [10](./10-MICROSERVICES-VS-MONOLITH.md)    | **Microservices vs Monolith**         | Service boundaries, sagas, gateways, trade-offs  |
+| [11](./11-GOLANG-PYTHON-PATTERNS.md)       | **Go & Python Backend Patterns**      | Gin, goroutines, channels, Django/DRF, Celery    |
+| [12](./12-SYSTEM-DESIGN-LITE.md)           | **System Design Lite**                | Product architecture, scaling, trade-offs        |
 
 ---
 
@@ -598,26 +598,24 @@ router.get('/', authenticate, async (req, res) => {
     const offset = (page - 1) * limit;
     const status = req.query.status as string | undefined;
 
-    const params: (string | number)[] = [limit, offset];
-    let whereClause = '';
-
-    if (status) {
-      whereClause = 'WHERE status = $3';
-      params.push(status);
-    }
+    const listParams: (string | number)[] = status
+      ? [limit, offset, status]
+      : [limit, offset];
+    const listWhereClause = status ? 'WHERE t.status = $3' : '';
+    const countWhereClause = status ? 'WHERE status = $1' : '';
 
     const [tasksResult, countResult] = await Promise.all([
       pool.query(
         `SELECT t.*, u.name as assignee_name
          FROM tasks t
          LEFT JOIN users u ON t.assignee_id = u.id
-         ${whereClause}
+         ${listWhereClause}
          ORDER BY t.created_at DESC
          LIMIT $1 OFFSET $2`,
-        params
+        listParams
       ),
       pool.query(
-        `SELECT COUNT(*) FROM tasks ${whereClause}`,
+        `SELECT COUNT(*) FROM tasks ${countWhereClause}`,
         status ? [status] : []
       ),
     ]);

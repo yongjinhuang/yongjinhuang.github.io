@@ -480,6 +480,11 @@ Type:    String (compressed JSON)
 TTL:     None (updated on every flag change)
 Size:    ~50-200 KB per environment
 
+# Per-flag config hash (used by SSE Gateway for O(1) incremental patch lookups)
+Key:     flags:{env_sdk_key}
+Type:    Hash (field = flag_key, value = serialized single-flag JSON)
+TTL:     None (updated alongside config:{env_sdk_key})
+
 # Flag config version counter
 Key:     version:{env_sdk_key}
 Type:    String (integer)
@@ -1171,9 +1176,10 @@ async def update_flag(flag_key: str, env_key: str, changes: dict) -> None:
         after_value=new_config,
     )
 
-    # 3. Update Redis cache
+    # 3. Update Redis cache (String for full bootstrap + Hash for incremental patches)
     config = await db.get_full_environment_config(env_key)
     await redis.set(f"config:{env_sdk_key}", compress(json.dumps(config)))
+    await redis.hset(f"flags:{env_sdk_key}", flag_key, json.dumps(new_config))
     await redis.set(f"version:{env_sdk_key}", new_version)
 
     # 4. Publish update event via Redis Pub/Sub
@@ -1202,20 +1208,20 @@ class SSEGateway:
         conn = SSEConnection(env_sdk_key)
         self.connections.setdefault(env_sdk_key, []).append(conn)
 
-        # Send initial config
-        config = await redis.get(f"config:{env_sdk_key}")
-        await conn.send_event("put", config)
+        # Send initial config (decompress full environment snapshot)
+        raw_config = await redis.get(f"config:{env_sdk_key}")
+        await conn.send_event("put", decompress(raw_config))
 
         # Subscribe to Redis Pub/Sub for this environment
         async for message in redis.subscribe(f"flag_updates:{env_sdk_key}"):
             update = json.loads(message)
-            # Send incremental patch to SDK
-            flag_config = await redis.hget(
-                f"config:{env_sdk_key}", update["flagKey"]
+            # Read single flag from dedicated Hash key (avoids WRONGTYPE against String config:{key})
+            flag_json = await redis.hget(
+                f"flags:{env_sdk_key}", update["flagKey"]
             )
             await conn.send_event("patch", json.dumps({
                 "path": f"/flags/{update['flagKey']}",
-                "data": flag_config,
+                "data": json.loads(flag_json) if flag_json else None,
             }))
 
     async def on_disconnect(self, conn: SSEConnection) -> None:

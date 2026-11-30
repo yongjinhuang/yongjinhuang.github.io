@@ -110,7 +110,7 @@ graph TD
 | value     | BYTES              | Message payload. Kafka treats it as opaque bytes. The application chooses serialization (JSON, Avro, Protobuf). Avro with Schema Registry is common for schema evolution.                                            |
 | timestamp | BIGINT             | Epoch milliseconds. Either create-time (set by producer) or log-append-time (set by broker). Used for time-based retention and time-index seeking.                                                                   |
 | offset    | BIGINT             | Monotonically increasing sequence number within the partition. Auto-assigned by the broker on append. The offset is the record's "address" — consumers track their position by offset.                               |
-| headers   | MAP<STRING, BYTES> | Optional metadata key-value pairs. Used for tracing (correlation IDs), routing, or content-type hints without parsing the value.                                                                                     |
+| headers   | `MAP<STRING, BYTES>` | Optional metadata key-value pairs. Used for tracing (correlation IDs), routing, or content-type hints without parsing the value.                                                                                     |
 
 **Why is the key critical for ordering?** Kafka only guarantees ordering within a partition. If you need all events for user 123 processed in order, hash the user_id as the key. All user-123 events go to the same partition and are consumed in order.
 
@@ -120,8 +120,8 @@ graph TD
 | --------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | group_id              | STRING                           | Unique name for the consumer group (e.g., `order-processing-service`). Multiple groups can independently consume the same topic.                                            |
 | topic                 | STRING                           | Which topic this group consumes. A group can subscribe to multiple topics.                                                                                                  |
-| partition_assignments | MAP<consumer_id, partition_id[]> | Which consumer in the group reads which partitions. Rebalanced automatically when consumers join or leave. Each partition is assigned to exactly one consumer in the group. |
-| committed_offset      | MAP<partition_id, BIGINT>        | Last processed offset per partition. Stored in `__consumer_offsets`. On restart, the consumer resumes from this offset.                                                     |
+| partition_assignments | `MAP<consumer_id, partition_id[]>` | Which consumer in the group reads which partitions. Rebalanced automatically when consumers join or leave. Each partition is assigned to exactly one consumer in the group. |
+| committed_offset      | `MAP<partition_id, BIGINT>`        | Last processed offset per partition. Stored in `__consumer_offsets`. On restart, the consumer resumes from this offset.                                                     |
 
 **Why consumer groups?** They enable horizontal scaling of consumption. A topic with 12 partitions can be consumed by 12 consumers in a group, each reading 1 partition. Adding a 13th consumer is pointless (it would be idle). Removing consumers triggers rebalancing so remaining consumers pick up the orphaned partitions.
 

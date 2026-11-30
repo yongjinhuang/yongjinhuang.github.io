@@ -534,7 +534,7 @@ class AsyncHandler(Handler):
 
     Producer (calling thread) puts records on a queue.
     Consumer (background thread) drains the queue and calls the
-    wrapped handler's emit().
+    wrapped handler's handle() for thread-safe emission.
     """
 
     def __init__(self, wrapped: Handler, queue_size: int = 10000):
@@ -574,20 +574,7 @@ class AsyncHandler(Handler):
             self.emit(record)
 
     def _process(self) -> None:
-        """Background worker: drain queue and emit records."""
-        while True:
-            record = self._queue.get()
-            if record is None:
-                # Drain remaining
-                while not self._queue.empty():
-                    remaining = self._queue.get_nowait()
-                    if remaining is not None:
-                        self._wrapped.emit(remaining)
-                break
-            self._wrapped.emit(remaining=record)
-
-    def _process(self) -> None:
-        """Background worker: drain queue and emit records."""
+        """Background worker: drain queue and dispatch records safely."""
         while True:
             record = self._queue.get()
             if record is None:
@@ -595,9 +582,9 @@ class AsyncHandler(Handler):
                 while not self._queue.empty():
                     remaining = self._queue.get_nowait()
                     if remaining is not None:
-                        self._wrapped.emit(remaining)
+                        self._wrapped.handle(remaining)
                 break
-            self._wrapped.emit(record)
+            self._wrapped.handle(record)
 
     def close(self) -> None:
         self.stop()

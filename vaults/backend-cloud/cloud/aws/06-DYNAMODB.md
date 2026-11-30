@@ -220,6 +220,398 @@ One query with `PK = CUSTOMER#c-100` returns the customer profile and all their 
 3. Add GSIs for patterns that do not fit the base table
 4. Do NOT model first, query second -- that is relational thinking
 
+```html preview title="DynamoDB Single-Table Partition Hash, Sort-Key Item Collection & GSI Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 7px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .ap-group { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ap-btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    font: inherit; font-weight: 600; font-size: 11.5px; padding: 4px 9px;
+    border-radius: 5px; cursor: pointer;
+  }
+  .ap-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .ap-btn.scan-btn.active { background: var(--warn); border-color: var(--warn); color: #ffffff; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tog-btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    font: inherit; font-weight: 600; font-size: 11.5px; padding: 4px 9px; border-radius: 5px; cursor: pointer;
+  }
+  .tog-btn.hot-on {
+    background: color-mix(in srgb, var(--bad) 15%, var(--panel));
+    border-color: var(--bad); color: var(--bad); font-weight: 700;
+  }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px 5px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .wire-anim { stroke-dasharray: 6 5; animation: moveDash 0.85s linear infinite; }
+  @keyframes moveDash { to { stroke-dashoffset: -22; } }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: 8px;
+  }
+  .stat-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 10px; font-variant-numeric: tabular-nums;
+  }
+  .stat-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .stat-val { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 1px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="ap-group" role="tablist" aria-label="Single-Table Access Patterns">
+      <button type="button" class="ap-btn active" id="ap-itemcol" onclick="setAp('itemcol')">AP1: Customer + Orders (PK)</button>
+      <button type="button" class="ap-btn" id="ap-range" onclick="setAp('range')">AP2: SK B-Tree Slice</button>
+      <button type="button" class="ap-btn" id="ap-gsi" onclick="setAp('gsi')">AP3: Pending via GSI1</button>
+      <button type="button" class="ap-btn scan-btn" id="ap-scan" onclick="setAp('scan')">Anti-Pattern: Full Scan + Filter</button>
+    </div>
+    <div class="toggles">
+      <button type="button" class="tog-btn" id="consBtn" onclick="toggleCons()">Read: Eventual (0.5x RCU)</button>
+      <button type="button" class="tog-btn" id="hotBtn" onclick="toggleHot()">Hot Key Burst: OFF</button>
+    </div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="ddbSvg" viewBox="0 0 900 256" role="img" aria-label="DynamoDB Request Router MD5 Partition Hash, Sorted Item Collections, and Sparse GSI Diagram"></svg>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+</div>
+
+<script>
+(function() {
+  var state = {
+    ap: 'itemcol', // 'itemcol' | 'range' | 'gsi' | 'scan'
+    strong: false,
+    hotKey: false
+  };
+
+  var partitions = [
+    {
+      id: 'P1', range: '0x0000..0x5554', y: 26,
+      items: [
+        { pk: 'CUSTOMER#c-100', sk: 'PROFILE',          kb: 1.4, pending: false },
+        { pk: 'CUSTOMER#c-100', sk: 'ORDER#2025-01-15', kb: 2.4, pending: false },
+        { pk: 'CUSTOMER#c-100', sk: 'ORDER#2025-03-22', kb: 2.4, pending: true }
+      ]
+    },
+    {
+      id: 'P2', range: '0x5555..0xAAA9', y: 104,
+      items: [
+        { pk: 'CUSTOMER#c-200', sk: 'PROFILE',          kb: 1.2, pending: false },
+        { pk: 'CUSTOMER#c-200', sk: 'ORDER#2025-02-10', kb: 2.1, pending: true },
+        { pk: 'PRODUCT#p-500',  sk: 'METADATA',         kb: 6.5, pending: false }
+      ]
+    },
+    {
+      id: 'P3', range: '0xAAAA..0xFFFF', y: 182,
+      items: [
+        { pk: 'PRODUCT#p-500',  sk: 'REVIEW#r-001',     kb: 4.8, pending: false },
+        { pk: 'PRODUCT#p-800',  sk: 'METADATA',         kb: 7.2, pending: false },
+        { pk: 'SESSION#s-991',  sk: 'TOKEN',            kb: 6.8, pending: false }
+      ]
+    }
+  ];
+
+  var gsiItems = [
+    { pk: 'STATUS#PENDING', sk: '2025-02-10#c-200', kb: 1.5 },
+    { pk: 'STATUS#PENDING', sk: '2025-03-22#c-100', kb: 1.6 },
+    { pk: 'STATUS#SHIPPED', sk: '2025-01-15#c-100', kb: 1.5 }
+  ];
+
+  window.setAp = function(ap) {
+    state.ap = ap;
+    ['itemcol', 'range', 'gsi', 'scan'].forEach(function(k) {
+      document.getElementById('ap-' + k).classList.toggle('active', k === ap);
+    });
+    render();
+  };
+
+  window.toggleCons = function() {
+    state.strong = !state.strong;
+    document.getElementById('consBtn').textContent = state.strong
+      ? 'Read: Strong (1.0x RCU)'
+      : 'Read: Eventual (0.5x RCU)';
+    render();
+  };
+
+  window.toggleHot = function() {
+    state.hotKey = !state.hotKey;
+    var btn = document.getElementById('hotBtn');
+    btn.classList.toggle('hot-on', state.hotKey);
+    btn.textContent = state.hotKey ? 'Hot Key Burst: 3,600 RCU/s!' : 'Hot Key Burst: OFF';
+    render();
+  };
+
+  function computeMetrics() {
+    var ap = state.ap;
+    var gsiStrongWarn = (ap === 'gsi' && state.strong);
+    var effStrong = gsiStrongWarn ? false : state.strong;
+    var factor = effStrong ? 1.0 : 0.5;
+
+    if (ap === 'itemcol') {
+      var kb1 = 1.4 + 2.4 + 2.4; // 6.2 KB
+      var units1 = Math.ceil(kb1 / 4); // 2
+      return {
+        hashTxt: 'MD5("CUSTOMER#c-100") = 0x2F81',
+        expr: 'Query PK="CUSTOMER#c-100" (fetches Profile + all Orders in 1 RTT)',
+        partsTouched: '1 / 3 (P1)',
+        kbRead: kb1.toFixed(1),
+        returned: '3 / 3 items',
+        rcu: (units1 * factor).toFixed(1),
+        units: units1,
+        factor: factor,
+        gsiStrongWarn: false,
+        throttled: state.hotKey
+      };
+    }
+    if (ap === 'range') {
+      var kb2 = 2.4; // Only ORDER#2025-03-22
+      var units2 = Math.ceil(kb2 / 4); // 1
+      return {
+        hashTxt: 'MD5("CUSTOMER#c-100") = 0x2F81',
+        expr: 'Query PK="CUSTOMER#c-100" AND SK >= "ORDER#2025-03"',
+        partsTouched: '1 / 3 (P1 B-Tree)',
+        kbRead: kb2.toFixed(1),
+        returned: '1 / 1 item',
+        rcu: (units2 * factor).toFixed(1),
+        units: units2,
+        factor: factor,
+        gsiStrongWarn: false,
+        throttled: state.hotKey
+      };
+    }
+    if (ap === 'gsi') {
+      var kb3 = 1.5 + 1.6; // 3.1 KB
+      var units3 = Math.ceil(kb3 / 4); // 1
+      return {
+        hashTxt: 'MD5("STATUS#PENDING") = 0x9C14',
+        expr: 'Query GSI1: GSI1PK="STATUS#PENDING" AND GSI1SK >= "2025-01"',
+        partsTouched: 'GSI1 Only (Sparse)',
+        kbRead: kb3.toFixed(1),
+        returned: '2 / 2 items',
+        rcu: (units3 * factor).toFixed(1),
+        units: units3,
+        factor: factor,
+        gsiStrongWarn: gsiStrongWarn,
+        throttled: false
+      };
+    }
+    // Scan
+    var totalKb = 0;
+    partitions.forEach(function(p) { p.items.forEach(function(it) { totalKb += it.kb; }); }); // 34.8 KB
+    var unitsS = Math.ceil(totalKb / 4); // 9
+    return {
+      hashTxt: 'NO PK HASH -> FULL SCAN',
+      expr: 'Scan + FilterExpression: status = "PENDING" (filters AFTER disk read!)',
+      partsTouched: '3 / 3 (ALL SSDs)',
+      kbRead: totalKb.toFixed(1),
+      returned: '2 kept / 9 read',
+      rcu: (unitsS * factor).toFixed(1),
+      units: unitsS,
+      factor: factor,
+      gsiStrongWarn: false,
+      throttled: state.hotKey
+    };
+  }
+
+  function renderSvg(m) {
+    var svg = document.getElementById('ddbSvg');
+    var ap = state.ap;
+    var o = '';
+
+    o += '<defs>' +
+      '<marker id="dAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker>' +
+      '<marker id="dGood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--good)"/></marker>' +
+      '<marker id="dWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--warn)"/></marker>' +
+      '<marker id="dBad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--bad)"/></marker>' +
+      '</defs>';
+
+    // Left: Request Router Node (x=10..182)
+    o += '<rect x="10" y="54" width="172" height="148" rx="8" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.6"/>';
+    o += '<text x="96" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent)">REQUEST ROUTER</text>';
+    o += '<text x="96" y="92" text-anchor="middle" font-size="9" font-family="monospace" fill="var(--ink)">' + m.hashTxt + '</text>';
+    o += '<rect x="20" y="102" width="152" height="38" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>';
+    o += '<text x="96" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">Keyspace Ring Lookup</text>';
+    o += '<text x="96" y="131" text-anchor="middle" font-size="9.2" font-family="monospace" fill="var(--ink)">' +
+      (ap === 'gsi' ? 'Route -> GSI1 Shard' : (ap === 'scan' ? 'Broadcast -> P1, P2, P3' : 'O(1) Jump -> Partition P1')) + '</text>';
+
+    // Token Bucket Meter inside Router
+    var p1Load = state.hotKey ? '3,600 / 3,000 RCU/s' : '420 / 3,000 RCU/s';
+    var barW = state.hotKey ? 148 : 32;
+    o += '<text x="22" y="156" font-size="8.8" font-weight="700" fill="' + (state.hotKey ? 'var(--bad)' : 'var(--muted)') + '">P1 Token Bucket: ' + p1Load + '</text>';
+    o += '<rect x="20" y="162" width="152" height="10" rx="4" fill="var(--panel)" stroke="var(--border)" stroke-width="0.9"/>';
+    o += '<rect x="22" y="164" width="' + barW + '" height="6" rx="3" fill="' + (state.hotKey ? 'var(--bad)' : 'var(--good)') + '"/>';
+    o += '<text x="96" y="189" text-anchor="middle" font-size="8.5" fill="' + (state.hotKey ? 'var(--bad)' : 'var(--muted)') + '">' +
+      (state.hotKey ? 'HTTP 400 Throttled (Hot Key!)' : 'Hard limit: 3k RCU / 1k WCU per part') + '</text>';
+
+    // Center: 3 Base Table Physical Partitions (x=216..632)
+    o += '<text x="424" y="17" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">BASE SINGLE TABLE: 3 PHYSICAL STORAGE PARTITIONS (Sorted by SK B-Tree)</text>';
+
+    for (var pIdx = 0; pIdx < partitions.length; pIdx++) {
+      var p = partitions[pIdx];
+      var pActive = (ap === 'scan') || ((ap === 'itemcol' || ap === 'range') && pIdx === 0);
+      var pThrottled = pActive && pIdx === 0 && state.hotKey;
+      var pStroke = pThrottled ? 'var(--bad)' : (pActive ? (ap === 'scan' ? 'var(--warn)' : 'var(--accent)') : 'var(--border)');
+
+      o += '<rect x="216" y="' + p.y + '" width="416" height="70" rx="7" fill="var(--panel-alt)" stroke="' + pStroke + '" stroke-width="' + (pActive ? 1.7 : 1.1) + '" opacity="' + (pActive || ap === 'gsi' ? 1 : 0.55) + '"/>';
+      o += '<text x="226" y="' + (p.y + 14) + '" font-size="9.2" font-weight="800" fill="var(--ink)">' + p.id + ' [' + p.range + ']</text>';
+      if (pThrottled) {
+        o += '<text x="622" y="' + (p.y + 14) + '" text-anchor="end" font-size="9" font-weight="800" fill="var(--bad)">THROTTLED (>3,000 RCU/s)</text>';
+      }
+
+      // Render 3 items inside each partition
+      for (var r = 0; r < p.items.length; r++) {
+        var it = p.items[r];
+        var iy = p.y + 20 + r * 15.5;
+        var rowState = 'idle'; // 'hit' | 'wasted' | 'skipped' | 'idle'
+        if (ap === 'itemcol' && pIdx === 0) rowState = 'hit';
+        else if (ap === 'range' && pIdx === 0) rowState = (r === 2 ? 'hit' : 'skipped');
+        else if (ap === 'scan') rowState = (it.pending ? 'hit' : 'wasted');
+
+        var rFill = 'var(--panel)';
+        var rTxt = 'var(--muted)';
+        var tag = it.kb.toFixed(1) + ' KB';
+        if (rowState === 'hit') {
+          rFill = 'color-mix(in srgb, var(--good) 18%, var(--panel))';
+          rTxt = 'var(--ink)';
+          tag = 'READ ' + it.kb.toFixed(1) + 'KB';
+        } else if (rowState === 'wasted') {
+          rFill = 'color-mix(in srgb, var(--warn) 16%, var(--panel))';
+          rTxt = 'var(--ink)';
+          tag = 'DROP ' + it.kb.toFixed(1) + 'KB';
+        } else if (rowState === 'skipped') {
+          tag = 'B-TREE SKIP';
+        }
+
+        o += '<rect x="224" y="' + iy + '" width="400" height="14" rx="3" fill="' + rFill + '"/>';
+        o += '<text x="230" y="' + (iy + 10.5) + '" font-size="8.8" font-family="monospace" fill="' + rTxt + '">' + it.pk + '</text>';
+        o += '<text x="368" y="' + (iy + 10.5) + '" font-size="8.8" font-family="monospace" font-weight="' + (rowState === 'hit' ? '700' : '400') + '" fill="' + rTxt + '">' + it.sk + '</text>';
+        var tagCol = rowState === 'hit' ? 'var(--good)' : (rowState === 'wasted' ? 'var(--warn)' : 'var(--muted)');
+        o += '<text x="618" y="' + (iy + 10.5) + '" text-anchor="end" font-size="8.4" font-family="monospace" font-weight="700" fill="' + tagCol + '">' + tag + '</text>';
+      }
+
+      // Router -> Partition Wire
+      if (pActive) {
+        var wCol = pThrottled ? 'var(--bad)' : (ap === 'scan' ? 'var(--warn)' : 'var(--accent)');
+        var wMark = pThrottled ? 'dBad' : (ap === 'scan' ? 'dWarn' : 'dAcc');
+        o += '<path d="M 182 124 L 216 ' + (p.y + 35) + '" fill="none" stroke="' + wCol + '" stroke-width="2.2" class="wire-anim" marker-end="url(#' + wMark + ')"/>';
+      }
+    }
+
+    // Right: Sparse GSI1 (StatusIndex) Box (x=666..890)
+    var gsiActive = (ap === 'gsi');
+    o += '<rect x="666" y="42" width="224" height="172" rx="8" fill="var(--panel-alt)" stroke="' + (gsiActive ? 'var(--good)' : 'var(--border)') + '" stroke-width="' + (gsiActive ? 1.9 : 1.2) + '"/>';
+    o += '<text x="778" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="' + (gsiActive ? 'var(--good)' : 'var(--ink)') + '">GSI1: StatusIndex (Sparse)</text>';
+    o += '<text x="778" y="74" text-anchor="middle" font-size="8.6" fill="var(--muted)">Async CDC Stream (Eventual Reads Only)</text>';
+
+    for (var g = 0; g < gsiItems.length; g++) {
+      var gi = gsiItems[g];
+      var gy = 86 + g * 28;
+      var gHit = gsiActive && g < 2;
+      o += '<rect x="676" y="' + gy + '" width="204" height="23" rx="4" fill="' +
+        (gHit ? 'color-mix(in srgb, var(--good) 18%, var(--panel))' : 'var(--panel)') +
+        '" stroke="' + (gHit ? 'var(--good)' : 'var(--border)') + '" stroke-width="1"/>';
+      o += '<text x="682" y="' + (gy + 10.5) + '" font-size="8.4" font-family="monospace" font-weight="700" fill="var(--ink)">' + gi.pk + '</text>';
+      o += '<text x="682" y="' + (gy + 20) + '" font-size="8.2" font-family="monospace" fill="var(--muted)">SK: ' + gi.sk + ' (' + gi.kb + 'KB)</text>';
+    }
+
+    o += '<text x="778" y="186" text-anchor="middle" font-size="8.6" fill="var(--muted)">Profiles/Products lack GSI1PK -></text>';
+    o += '<text x="778" y="198" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--good)">0 bytes projected (free filtering!)</text>';
+
+    // Async CDC dashed arrow Base -> GSI1
+    o += '<path d="M 632 138 L 666 138" fill="none" stroke="var(--border)" stroke-width="1.3" stroke-dasharray="3 3"/>';
+
+    // Router -> GSI1 direct arc when AP3 is active
+    if (gsiActive) {
+      o += '<path d="M 182 88 C 310 2, 570 2, 666 64" fill="none" stroke="var(--good)" stroke-width="2.4" class="wire-anim" marker-end="url(#dGood)"/>';
+    }
+
+    svg.innerHTML = o;
+  }
+
+  function renderStats(m) {
+    var grid = document.getElementById('statsGrid');
+    var warnNote = m.gsiStrongWarn ? ' (Forced Eventual: GSI disallows Strong!)' : '';
+    var healthVal = m.throttled ? 'HTTP 400 THROTTLED' : (state.ap === 'scan' ? '78% Wasted Disk I/O' : 'Optimal O(log N)');
+    var healthCol = m.throttled ? 'var(--bad)' : (state.ap === 'scan' ? 'var(--warn)' : 'var(--good)');
+
+    grid.innerHTML =
+      '<div class="stat-card">' +
+        '<div class="stat-lbl">Partitions Touched</div>' +
+        '<div class="stat-val">' + m.partsTouched + '</div>' +
+        '<div class="stat-sub">' + m.returned + '</div>' +
+      '</div>' +
+      '<div class="stat-card">' +
+        '<div class="stat-lbl">Bytes Read Before Filter</div>' +
+        '<div class="stat-val">' + m.kbRead + ' KB</div>' +
+        '<div class="stat-sub">ceil(' + m.kbRead + ' / 4 KB) = ' + m.units + ' read unit(s)</div>' +
+      '</div>' +
+      '<div class="stat-card">' +
+        '<div class="stat-lbl">Consumed Capacity</div>' +
+        '<div class="stat-val" style="color:var(--accent)">' + m.rcu + ' RCU</div>' +
+        '<div class="stat-sub">' + m.units + ' * ' + m.factor + 'x' + warnNote + '</div>' +
+      '</div>' +
+      '<div class="stat-card">' +
+        '<div class="stat-lbl">Engine Verdict</div>' +
+        '<div class="stat-val" style="color:' + healthCol + '">' + healthVal + '</div>' +
+        '<div class="stat-sub">' + m.expr + '</div>' +
+      '</div>';
+  }
+
+  function render() {
+    var m = computeMetrics();
+    renderSvg(m);
+    renderStats(m);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## DynamoDB Streams

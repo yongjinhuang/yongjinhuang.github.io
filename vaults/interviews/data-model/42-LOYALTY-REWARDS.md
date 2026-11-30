@@ -206,9 +206,9 @@ erDiagram
 
     members {
         UUID member_id PK
-        USERS user_id FK
+        UUID user_id FK
         ENUM enrollment_status
-        TIERS current_tier_id FK
+        UUID current_tier_id FK
         DATE tier_qualified_until
         BIGINT lifetime_earned
         BIGINT lifetime_redeemed
@@ -216,7 +216,7 @@ erDiagram
         TIMESTAMP joined_at
     }
     points_balances {
-        COMPOSITE member_id PK, FK
+        UUID member_id PK, FK
         VARCHAR point_type PK
         BIGINT balance
         BIGINT held_amount
@@ -224,7 +224,7 @@ erDiagram
     }
     points_ledger {
         UUID entry_id PK
-        MEMBERS member_id FK
+        UUID member_id FK
         VARCHAR point_type
         ENUM operation
         BIGINT amount
@@ -235,12 +235,12 @@ erDiagram
     }
     point_lots {
         UUID lot_id PK
-        MEMBERS member_id FK
+        UUID member_id FK
         BIGINT earned_amount
         BIGINT remaining_amount
         TIMESTAMP earned_at
         TIMESTAMP expires_at
-        EARNING_RULES source_rule_id FK
+        UUID source_rule_id FK
     }
     tiers {
         UUID tier_id PK
@@ -251,9 +251,9 @@ erDiagram
         JSONB benefits_json
     }
     tier_history {
-        MEMBERS member_id FK
-        TIERS old_tier_id FK
-        TIERS new_tier_id FK
+        UUID member_id FK
+        UUID old_tier_id FK
+        UUID new_tier_id FK
         ENUM change_type
         BIGINT qualifying_points
         DATE qualification_window_start
@@ -282,8 +282,8 @@ erDiagram
     }
     redemptions {
         UUID redemption_id PK
-        MEMBERS member_id FK
-        REWARDS reward_id FK
+        UUID member_id FK
+        UUID reward_id FK
         BIGINT points_spent
         ENUM status
         UUID hold_id

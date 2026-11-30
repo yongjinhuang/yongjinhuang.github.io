@@ -155,12 +155,12 @@ SELECT specific_column FROM big_table WHERE partition_date = '2024-01-15';
 
 ### Batch Loading (Free)
 
-```
-gcloud bq load --source_format=CSV my_dataset.my_table gs://bucket/data.csv
+```bash
+bq load --source_format=CSV my_dataset.my_table gs://bucket/data.csv
 
-Methods: Cloud Storage load, BigQuery API, scheduled queries
-Cost: Free (you pay for storage only)
-Latency: Minutes
+# Methods: Cloud Storage load (bq CLI / API), scheduled queries
+# Cost: Free (you pay for storage only)
+# Latency: Minutes
 ```
 
 ### Streaming Inserts

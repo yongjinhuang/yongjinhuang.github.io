@@ -1,6 +1,6 @@
 # The 2027 macOS & Native CLI Stack: Sub-50ms Cognitive Flow
 
-Between 2020 and 2027, the daily developer environment on Apple Silicon underwent a foundational systems rewrite. Interpreted CLI wrappers, Electron terminal emulators, single-threaded AST linters, and static-RAM Linux hypervisors were systematically replaced by ahead-of-time (AOT) compiled binaries written in **Zig**, **Rust**, and **Go** (`Ghostty`, `uv`, `ruff`, `ty`, `tsgo`, `oxlint`, `Rolldown`, `OrbStack`, `AeroSpace`, `Atuin`, `DuckDB`).
+Between 2020 and 2027, the daily developer environment on Apple Silicon underwent a foundational systems rewrite. Interpreted CLI wrappers, Electron terminal emulators, single-threaded AST linters, cloud-synced API suites, and static-RAM Linux hypervisors were systematically replaced by ahead-of-time (AOT) compiled binaries and native workbenches written in **Zig**, **Rust**, **Go**, **LuaJIT**, and **Swift** (`Ghostty`, `Neovim 0.11+`, `Zed`, `uv`, `ruff`, `ty`, `tsgo`, `oxlint`, `Rolldown`, `OrbStack`, `AeroSpace`, `Atuin`, `DuckDB`, `k9s`, `xh`, `hurl`).
 
 This guide documents the architecture, configuration, and failure modes of a zero-friction macOS workstation engineered around one invariant: **every interactive local action must complete below the $50\,\text{ms}$ human perceptual immediacy threshold**.
 
@@ -43,9 +43,14 @@ $$
 | **Shell & History** | Oh-My-Zsh + `nvm` + `~/.zsh_history` | **Deferred Zsh + Atuin + zoxide** | Zsh `.zwc` + Rust SQLite | Prompt startup $620\,\text{ms} \to 14\,\text{ms}$; encrypted SQLite history |
 | **macOS Windowing** | Dragging mice / SIP-disabled `yabai` | **AeroSpace + Raycast + Karabiner** | Swift `AXUIElement` + C++ | $0\,\text{ms}$ workspace switch with **SIP fully enabled** |
 | **Python Toolchain** | `pyenv` + `pip` + `poetry` + `mypy` + `black` | **`uv` + `ruff` + `ty`** (Astral) | Rust + APFS `clonefile` | $10\text{--}100\times$ faster installs, lints, and incremental typechecks |
-| **TS / JS Toolchain** | `tsc` (JS) + `eslint` + `babel`/`webpack` | **`tsgo` (TS 7) + `oxlint` + `Rolldown`** | Go + Rust + `pnpm` | $10\times$ faster full typechecks; unified Rust AST bundling |
+| **TS / Web / CSS** | `tsc` (JS) + `eslint` + `PostCSS` + `webpack` | **`tsgo` + `oxlint` + `Rolldown` + LightningCSS** | Go + Rust + `pnpm` | $10\times$ faster full typechecks; $100\times$ Rust CSS/AST pass |
+| **Java 21–25 & Go** | Cold `mvn` + IDE-only debug + `tools.go` | **`mvnd` + `jbang` + Arthas TUI + Go 1.24 `tool`** | GraalVM + Bytecode + Go | $< 650\,\text{ms}$ warm JVM builds; 0-restart live `trace`/`tt` |
 | **Containers & Linux** | Docker Desktop ($8\,\text{GB}$ static VM) | **OrbStack** | Swift + Dynamic Balloon VM | $2\,\text{s}$ boot, dynamic RAM release, zero-config `*.orb.local` HTTPS |
 | **Local Data & SSH** | Local Postgres / pandas + raw `~/.ssh/id_rsa` | **DuckDB CLI + FIDO2 `ed25519-sk`** | C++ SIMD + Hardware Key | $5\,\text{GB/s}$ local Parquet SQL; non-extractable YubiKey/Touch ID SSH |
+| **Code Editors & LSP** | 70-plugin global VS Code / legacy Vimscript | **Neovim 0.11+ + Scoped VS Code + Zed** | LuaJIT + Rust (`blink.cmp` / GPUI) | $< 18\,\text{ms}$ `nvim` cold start; $120\,\text{Hz}$ Metal UI; native `tsgo`/`ty` |
+| **DB & Search Clients** | Heavy JVM GUIs / raw `curl` / plaintext `.env` | **TablePlus + `psql`/`pspg` + Elasticvue + `op`** | Swift + C + Rust/Tauri | Zero plaintext creds; $0\,\text{GB}$ Kibana JVM overhead; lock-safe SQL |
+| **K8s, APIs & TUIs** | Cloud Postman + raw `kubectl` + global `kubectx` | **`k9s` + `kubie` + Bruno / Yaak + `hurl` + `lazygit`** | Go + Rust + Tauri | Per-PTY isolated `$KUBECONFIG`; Git-versioned `.bru` & `.hurl` specs |
+| **Inner-Loop CLI** | Fragile `sed` + 5 tabs + browser CI logs | **`ast-grep` + `process-compose` + `mirrord` + `lnav`** | Rust + Go + C++ SQLite | AST-exact polyglot codemods; staging traffic mirror; SQL on logs |
 
 ---
 
@@ -492,14 +497,34 @@ Zig + Metal GPU terminal internals, OSC 133/52 sequences, Tmux vs. Zellij for pe
 Instant i3-style tree tiling without disabling SIP, Karabiner-Elements dual-role `CapsLock` Hyper + home-row modifiers, Raycast programmable workflows, and GNU Stow + `Brewfile` vs. `nix-darwin` + Home Manager.
 
   </doc-card>
-  <doc-card title="03 · Next-Gen Polyglot Tooling (uv, ty, tsgo, Oxc)" icon="rocket" badge="Build & Check" href="./03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC.md">
+  <doc-card title="03 · Next-Gen Polyglot Tooling (Py, TS/CSS, Go, Java)" icon="rocket" badge="Build & Check" href="./03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC.md">
 
-Astral's unified Python stack (`uv` workspaces, PEP 723 single-file scripts, `ruff`, `ty`), Microsoft's Go-ported TypeScript 7 (`tsgo`), VoidZero's `oxlint` + `Rolldown`, `pnpm` catalogs, and Go 1.24+ `tool` directives.
+Astral's Python stack (`uv`, PEP 723 scripts, `ruff`, `ty`), Go-ported TypeScript 7 (`tsgo`), `oxlint` + `Rolldown` + Lightning CSS / Tailwind v4 Oxide, Go 1.24+ `tool` stanzas, and terminal-first Java 21–25 (`mvnd`, `jbang`, Arthas TUI).
 
   </doc-card>
   <doc-card title="04 · OrbStack, Split Proxies, FIDO2 SSH & DuckDB" icon="shield" badge="Infra & Data CLI" href="./04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI.md">
 
 Lightweight Apple Silicon Linux containers with `*.orb.local` TLS, Surge/sing-box TUN vs. `HTTP_PROXY` split-horizon routing without breaking gRPC/localhost, YubiKey `ed25519-sk` SSH keys, and vectorized local Parquet analytics with DuckDB.
+
+  </doc-card>
+  <doc-card title="05 · Neovim 0.11+, VS Code Profiles & Zed" icon="code" badge="Editor Triad" href="./05-NEOVIM-011-VSCODE-PROFILES-AND-ZED.md">
+
+Compositional modal AST grammar, Neovim 0.11+ native `vim.lsp.config` + `blink.cmp` + `oil.nvim` + `flash.nvim`, latency-tuned VS Code language profiles & high-ROI extensions (`vscode-neovim`, `tsgo`, `ty`, Error Lens), and $120\,\text{Hz}$ Zed GPUI pairing.
+
+  </doc-card>
+  <doc-card title="06 · PostgreSQL, Elasticsearch, Redis & Secrets" icon="chart" badge="Data Workbench" href="./06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS.md">
+
+Biometric zero-plaintext `1Password CLI` (`op run`) + SSH/K8s bastion tunnels, TablePlus vs. DataGrip vs. weaponized `~/.psqlrc` + `pspg`, lightweight OrbStack Elasticsearch with Elasticvue & `xh`+`jq` DSL pipelines, and Redis/Redpanda TUIs.
+
+  </doc-card>
+  <doc-card title="07 · k9s, Git-Native API Clients & Daily Craft" icon="globe" badge="K8s & Force Multipliers" href="./07-K9S-API-CLIENTS-AND-FORCE-MULTIPLIERS.md">
+
+Per-shell isolated `kubie` contexts, production-hardened `k9s` skins & custom `stern`/`netshoot` plugins, Git-versioned API & gRPC testing (`Bruno`, `Yaak`, `xh`, `hurl`, `grpcurl`, Proxyman), `lazygit`, `yazi`, `mise`, and native Swift macOS utilities.
+
+  </doc-card>
+  <doc-card title="08 · Terminal Inner Loop: ast-grep, gh & mirrord" icon="sparkles" badge="CLI-Agent Isomorphism" href="./08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE.md">
+
+CLI-Agent isomorphism math, Tree-sitter polyglot refactoring (`ast-grep`), bare-metal full-stack orchestration (`process-compose` + `watchexec` + `mirrord` staging traffic bridge), `gh-dash` + `gh run view --log-failed`, `lnav` log SQL, and headless Playwright UI checks.
 
   </doc-card>
 </doc-cards>
@@ -508,7 +533,7 @@ Lightweight Apple Silicon Linux containers with `*.orb.local` TLS, Surge/sing-bo
 
 ## 5. Incremental Migration Playbook (Zero Downtime)
 
-Attempting to swap your shell, window manager, keyboard layers, nix store, and build tools on the same Monday morning guarantees muscle-memory paralysis. Roll out the 2027 stack in four isolated phases:
+Attempting to swap your shell, window manager, keyboard layers, nix store, and build tools on the same Monday morning guarantees muscle-memory paralysis. Roll out the 2027 stack in five isolated phases:
 
 <doc-steps>
   <doc-step title="Phase 1: Drop-In Native CLI Replacements (30 Minutes, Zero Risk)">
@@ -529,6 +554,11 @@ Bind `CapsLock` tap to `Escape` and hold to `Hyper` (`Cmd+Ctrl+Opt+Shift`) first
   <doc-step title="Phase 4: OrbStack + Split-Horizon Proxy + FIDO2 Hardware SSH">
 
 Migrate Docker Desktop volumes into OrbStack (`orb migrate docker`), configure `NO_PROXY` and `/etc/resolver` split DNS so VPN/TUN proxies never hijack `.orb.local` or gRPC, and generate resident `ed25519-sk` hardware keys on primary + backup YubiKeys.
+
+  </doc-step>
+  <doc-step title="Phase 5: Modal Editor Triad + Zero-Plaintext Data & Isolated K8s Stack">
+
+Split bloated global VS Code plugins into language-scoped Profiles backed by `vscode-neovim` while adopting Neovim 0.11+ (`vim.lsp.config` + `blink.cmp` + `oil.nvim`) for terminal/SSH surgery. Replace plaintext `.env` DB credentials and cloud Postman workspaces with `op run`, `~/.psqlrc` + TablePlus, Elasticvue + `xh`, `.bru`/`.hurl` specs, and `kubie`-isolated `k9s`.
 
   </doc-step>
 </doc-steps>

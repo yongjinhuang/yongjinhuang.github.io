@@ -1,5 +1,9 @@
 # Prioritization & Deadlines
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Teamwork & Collaboration](./05-TEAMWORK-COLLABORATION.md)
+
+---
+
 ## What Interviewers Are Looking For
 
 Prioritization questions reveal how you think under pressure and whether you can make sound trade-off decisions. Engineering time is always the bottleneck, and interviewers want to understand your decision-making framework. They are looking for:
@@ -225,3 +229,7 @@ When discussing estimation in interviews, show that you account for:
 - Deployment and rollout time
 - Team availability (vacations, on-call rotations)
 - Context switching overhead
+
+---
+
+_Next: [07 - Ambiguity & Problem Solving](./07-AMBIGUITY-PROBLEM-SOLVING.md)_

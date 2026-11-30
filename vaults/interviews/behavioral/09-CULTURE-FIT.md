@@ -1,5 +1,9 @@
 # Culture Fit
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Growth & Career](./08-GROWTH-CAREER.md)
+
+---
+
 ## What Interviewers Are Looking For
 
 Culture fit questions are often the most subjective part of the interview, but they serve a real purpose. Interviewers are not looking for someone who is exactly like everyone else on the team. They are assessing whether you will thrive in their specific environment and whether your values and work style will complement the team. They evaluate:
@@ -244,3 +248,7 @@ If asked about remote work, be prepared to discuss:
 - What you miss about in-person work (shows honest reflection)
 - How you manage boundaries and avoid burnout when working from home
 - Your home office setup and work routine (signals you take it seriously)
+
+---
+
+_Next: [10 - Story Bank](./10-STORY-BANK.md)_

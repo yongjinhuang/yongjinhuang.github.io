@@ -79,6 +79,329 @@ packet-beta
 
 **Why 12 bits for sequence?** 4096 IDs per millisecond per machine = 4M IDs per second per machine. This handles even the most aggressive burst traffic. If a machine exhausts 4096 in a single millisecond (rare), it waits until the next millisecond, introducing at most 1ms of latency.
 
+```html preview title="Interactive 64-Bit Snowflake ID Bit-Packer & B-Tree Locality vs UUIDv4 Lab"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 12px; line-height: 1.38;
+  }
+  .wrap { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .sliders, .btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  label {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-weight: 600; font-size: 11.5px; font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] { width: 72px; accent-color: var(--accent); cursor: pointer; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel);
+    color: var(--ink); padding: 5px 9px; border-radius: 6px; font-size: 11.5px;
+    font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted);
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .id-readout { color: var(--ink); font-size: 12px; font-weight: 700; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 9px;
+  }
+  .metrics {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
+  }
+  .metric {
+    padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    background: var(--panel-alt); border: 1px solid var(--border);
+  }
+  .good-txt { color: var(--good); }
+  .bad-txt { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="sliders">
+      <label>DC <span class="mono" id="dcVal">03</span>
+        <input type="range" id="dcRange" min="0" max="31" value="3" />
+      </label>
+      <label>Worker <span class="mono" id="wkVal">17</span>
+        <input type="range" id="wkRange" min="0" max="31" value="17" />
+      </label>
+    </div>
+    <div class="btns">
+      <button class="primary" id="btnMint">Mint Next ID (+seq)</button>
+      <button id="btnBurst">Burst 4 IDs (Same ms)</button>
+      <button id="btnTick">+1 ms Tick (seq=0)</button>
+      <button id="btnReset">Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>64-BIT SNOWFLAKE REGISTER: (ts_ms &lt;&lt; 22) | (dc &lt;&lt; 17) | (worker &lt;&lt; 12) | seq</span>
+      <span class="mono id-readout" id="idOut">int64: —</span>
+    </div>
+    <svg id="bitSvg" viewBox="0 0 760 88" width="100%" height="auto" role="img" aria-label="64-bit Snowflake binary layout"></svg>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <span>SNOWFLAKE PK (8 B) — SEQUENTIAL RIGHTMOST APPEND</span>
+        <span class="mono good-txt" id="sfSummary">0 mid-splits</span>
+      </div>
+      <svg id="sfTreeSvg" viewBox="0 0 360 152" width="100%" height="auto" role="img" aria-label="Snowflake B-tree sequential rightmost leaf append"></svg>
+      <div class="metrics mono" id="sfMetrics"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span>RANDOM UUIDv4 PK (16 B) — SCATTERED PAGE SPLITS</span>
+        <span class="mono bad-txt" id="uuSummary">0 mid-splits</span>
+      </div>
+      <svg id="uuTreeSvg" viewBox="0 0 360 152" width="100%" height="auto" role="img" aria-label="UUIDv4 B-tree random leaf page splits"></svg>
+      <div class="metrics mono" id="uuMetrics"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CUSTOM_EPOCH_DELTA = 91824501120n; // ~2.9 years after 2024-01-01 epoch
+  var state = {};
+
+  function reset() {
+    state = {
+      tsDelta: CUSTOM_EPOCH_DELTA,
+      dc: parseInt(document.getElementById('dcRange').value, 10),
+      wk: parseInt(document.getElementById('wkRange').value, 10),
+      seq: 0,
+      inserts: 6,
+      // Snowflake leaves: capacity 4 keys/leaf, sequential fill from left to right
+      sfLeaves: [4, 2],
+      sfRightAlloc: 1,
+      // UUIDv4 leaves: random mid-tree splits leave 50%-filled pages
+      uuLeaves: [3, 2, 2],
+      uuMidSplits: 1,
+      uuDirtyPages: 3,
+      prng: 1337
+    };
+  }
+
+  function nextRand(max) {
+    state.prng = (state.prng * 1103515245 + 12345) & 0x7fffffff;
+    return state.prng % max;
+  }
+
+  function currentBigIntId() {
+    return (state.tsDelta << 22n) |
+           (BigInt(state.dc) << 17n) |
+           (BigInt(state.wk) << 12n) |
+           BigInt(state.seq);
+  }
+
+  function insertOneKey() {
+    state.inserts += 1;
+    // Snowflake always appends to rightmost leaf
+    var lastIdx = state.sfLeaves.length - 1;
+    if (state.sfLeaves[lastIdx] < 4) {
+      state.sfLeaves[lastIdx] += 1;
+    } else {
+      if (state.sfLeaves.length >= 5) state.sfLeaves.shift();
+      state.sfLeaves.push(1);
+      state.sfRightAlloc += 1;
+    }
+    // UUIDv4 lands in a random leaf; if full (4), triggers a 50/50 mid-tree split (2 + 2 + 1 -> 3 & 2)
+    var idx = nextRand(state.uuLeaves.length);
+    state.uuDirtyPages += 1;
+    if (state.uuLeaves[idx] < 4) {
+      state.uuLeaves[idx] += 1;
+    } else {
+      state.uuMidSplits += 1;
+      state.uuLeaves.splice(idx, 1, 3, 2);
+      if (state.uuLeaves.length > 5) state.uuLeaves.pop();
+    }
+  }
+
+  function renderBits() {
+    var idVal = currentBigIntId();
+    var bin = idVal.toString(2).padStart(64, '0');
+    var hex = '0x' + idVal.toString(16).padStart(16, '0');
+    document.getElementById('idOut').textContent = 'int64: ' + idVal.toString() + '  (' + hex + ')';
+
+    var out = [];
+    var x0 = 8, bw = 11.4, gap = 0.25;
+    var segs = [
+      { s: 0, e: 0, label: '0', col: 'var(--muted)' },
+      { s: 1, e: 41, label: '41b timestamp_ms (' + state.tsDelta.toString() + ' ms)', col: 'var(--accent)' },
+      { s: 42, e: 46, label: '5b DC=' + state.dc, col: 'var(--good)' },
+      { s: 47, e: 51, label: '5b WK=' + state.wk, col: 'var(--warn)' },
+      { s: 52, e: 63, label: '12b seq=' + state.seq, col: 'var(--bad)' }
+    ];
+
+    segs.forEach(function (seg) {
+      var sx = x0 + seg.s * (bw + gap);
+      var sw = (seg.e - seg.s + 1) * (bw + gap) - gap;
+      out.push('<line x1="' + sx + '" y1="18" x2="' + (sx + sw) + '" y2="18" stroke="' + seg.col + '" stroke-width="2"/>');
+      if (sw > 30) {
+        out.push('<text x="' + (sx + sw / 2) + '" y="13" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace" fill="' + seg.col + '">' + seg.label + '</text>');
+      }
+    });
+
+    for (var i = 0; i < 64; i++) {
+      var bit = bin[i];
+      var col = i === 0 ? 'var(--muted)' : (i <= 41 ? 'var(--accent)' : (i <= 46 ? 'var(--good)' : (i <= 51 ? 'var(--warn)' : 'var(--bad)')));
+      var x = x0 + i * (bw + gap);
+      var activeBg = bit === '1' ? 'color-mix(in srgb, ' + col + ' 18%, var(--panel))' : 'var(--panel-alt)';
+      out.push('<rect x="' + x.toFixed(1) + '" y="24" width="10.6" height="32" rx="2" fill="' + activeBg + '" stroke="' + col + '" stroke-width="0.9"/>');
+      out.push('<text x="' + (x + 5.3).toFixed(1) + '" y="44" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">' + bit + '</text>');
+    }
+    [0, 1, 41, 42, 46, 47, 51, 52, 63].forEach(function (idx) {
+      var lx = x0 + idx * (bw + gap) + 5.3;
+      out.push('<text x="' + lx.toFixed(1) + '" y="71" text-anchor="middle" font-size="8.5" font-family="ui-monospace, monospace" fill="var(--muted)">' + idx + '</text>');
+    });
+    out.push('<text x="380" y="84" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">MSB timestamp bits keep IDs monotonically increasing → 100% sequential B-tree inserts</text>');
+    document.getElementById('bitSvg').innerHTML = out.join('');
+  }
+
+  function renderTree(svgId, leaves, isSnowflake) {
+    var out = [];
+    // Root node
+    out.push('<rect x="125" y="6" width="110" height="28" rx="5" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.3"/>');
+    out.push('<text x="180" y="24" text-anchor="middle" font-size="10" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">B-Tree Root</text>');
+
+    var n = leaves.length;
+    var w = 58, gap = 10;
+    var totalW = n * w + (n - 1) * gap;
+    var startX = (360 - totalW) / 2;
+
+    leaves.forEach(function (fillCount, idx) {
+      var lx = startX + idx * (w + gap);
+      var isTarget = isSnowflake ? (idx === n - 1) : (fillCount <= 2);
+      var stroke = isTarget ? (isSnowflake ? 'var(--good)' : 'var(--bad)') : 'var(--border)';
+      out.push('<line x1="180" y1="34" x2="' + (lx + w / 2) + '" y2="62" stroke="' + stroke + '" stroke-width="1.2"/>');
+      out.push('<rect x="' + lx + '" y="62" width="' + w + '" height="64" rx="5" fill="var(--panel)" stroke="' + stroke + '" stroke-width="1.4"/>');
+      for (var s = 0; s < 4; s++) {
+        var sy = 68 + s * 13;
+        var filled = s < fillCount;
+        var slotFill = filled ? (isSnowflake ? 'var(--good)' : 'var(--warn)') : 'var(--panel-alt)';
+        out.push('<rect x="' + (lx + 6) + '" y="' + sy + '" width="' + (w - 12) + '" height="9.5" rx="2" fill="' + slotFill + '" opacity="' + (filled ? '0.82' : '1') + '"/>');
+      }
+      var pct = Math.round((fillCount / 4) * 100) + '%';
+      out.push('<text x="' + (lx + w / 2) + '" y="141" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, monospace" fill="var(--muted)">P' + (idx + 1) + ':' + pct + '</text>');
+    });
+    document.getElementById(svgId).innerHTML = out.join('');
+  }
+
+  function renderAll() {
+    document.getElementById('dcVal').textContent = String(state.dc).padStart(2, '0');
+    document.getElementById('wkVal').textContent = String(state.wk).padStart(2, '0');
+    renderBits();
+    renderTree('sfTreeSvg', state.sfLeaves, true);
+    renderTree('uuTreeSvg', state.uuLeaves, false);
+
+    var sfSum = state.sfLeaves.reduce(function (a, b) { return a + b; }, 0);
+    var sfFill = Math.round((sfSum / (state.sfLeaves.length * 4)) * 100);
+    var uuSum = state.uuLeaves.reduce(function (a, b) { return a + b; }, 0);
+    var uuFill = Math.round((uuSum / (state.uuLeaves.length * 4)) * 100);
+
+    document.getElementById('sfSummary').textContent = '0 mid-splits | ' + sfFill + '% fill';
+    document.getElementById('uuSummary').textContent = state.uuMidSplits + ' mid-splits | ' + uuFill + '% fill';
+
+    document.getElementById('sfMetrics').innerHTML =
+      '<span class="metric">key_bytes: ' + (state.inserts * 8) + ' B</span>' +
+      '<span class="metric">hot_buffer_pages: 1 (rightmost)</span>' +
+      '<span class="metric">right_allocs: ' + state.sfRightAlloc + '</span>';
+
+    document.getElementById('uuMetrics').innerHTML =
+      '<span class="metric">key_bytes: ' + (state.inserts * 16) + ' B (2x)</span>' +
+      '<span class="metric">dirty_pages_touched: ' + state.uuDirtyPages + '</span>' +
+      '<span class="metric">50%_page_splits: ' + state.uuMidSplits + '</span>';
+  }
+
+  document.getElementById('dcRange').addEventListener('input', function (e) {
+    state.dc = parseInt(e.target.value, 10);
+    renderAll();
+  });
+  document.getElementById('wkRange').addEventListener('input', function (e) {
+    state.wk = parseInt(e.target.value, 10);
+    renderAll();
+  });
+  document.getElementById('btnMint').addEventListener('click', function () {
+    state.seq = (state.seq + 1) & 4095;
+    if (state.seq === 0) state.tsDelta += 1n;
+    insertOneKey();
+    renderAll();
+  });
+  document.getElementById('btnBurst').addEventListener('click', function () {
+    for (var i = 0; i < 4; i++) {
+      state.seq = (state.seq + 1) & 4095;
+      if (state.seq === 0) state.tsDelta += 1n;
+      insertOneKey();
+    }
+    renderAll();
+  });
+  document.getElementById('btnTick').addEventListener('click', function () {
+    state.tsDelta += 1n;
+    state.seq = 0;
+    insertOneKey();
+    renderAll();
+  });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    reset();
+    renderAll();
+  });
+
+  reset();
+  renderAll();
+})();
+</script>
+</body>
+</html>
+```
+
 ### coordination_leases (ZooKeeper/etcd)
 
 | Field        | Type       | Description                                                                                                                                   |

@@ -364,7 +364,7 @@ environments/
 terraform plan -var-file=environments/production.tfvars
 ```
 
-For sensitive values, use environment variables:
+For sensitive values, use environment variables (and omit `db_password` from `.tfvars` files so `.tfvars` does not override `TF_VAR_*`):
 
 ```bash
 export TF_VAR_db_password="$(aws secretsmanager get-secret-value \
@@ -373,14 +373,13 @@ export TF_VAR_db_password="$(aws secretsmanager get-secret-value \
 terraform apply -var-file=environments/production.tfvars
 ```
 
-Variable precedence (last wins):
+Variable precedence (lowest to highest — last wins):
 
-1. Default values in `variable` blocks
-2. `terraform.tfvars` (auto-loaded)
-3. `*.auto.tfvars` (auto-loaded, alphabetical)
-4. `-var-file` flag
-5. `-var` flag
-6. `TF_VAR_*` environment variables
+1. Default values in `variable` blocks (lowest)
+2. `TF_VAR_*` environment variables (lowest runtime precedence)
+3. `terraform.tfvars` or `terraform.tfvars.json` (auto-loaded)
+4. `*.auto.tfvars` or `*.auto.tfvars.json` (auto-loaded, alphabetical)
+5. `-var` and `-var-file` flags on the CLI, in the order specified (highest)
 
 ---
 

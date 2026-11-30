@@ -204,8 +204,8 @@ class Solution:
         return islands
 ```
 
-**Time**: O(m _ n) — every cell visited at most once.
-**Space**: O(m _ n) — visited set in the worst case.
+**Time**: `O(m * n)` — every cell visited at most once.
+**Space**: `O(m * n)` — visited set in the worst case.
 **Edge Cases**:
 
 - Empty grid → 0
@@ -321,8 +321,8 @@ class Solution:
         return [[r, c] for r, c in pacific & atlantic]
 ```
 
-**Time**: O(m _ n) — each cell visited at most twice (once per ocean).
-**Space**: O(m _ n) — two reachable sets.
+**Time**: `O(m * n)` — each cell visited at most twice (once per ocean).
+**Space**: `O(m * n)` — two reachable sets.
 **Edge Cases**:
 
 - 1x1 grid → that single cell
@@ -481,8 +481,8 @@ class Solution:
         return components
 ```
 
-**Time**: O(E \* α(n)) ≈ O(E) — α is the inverse Ackermann function, effectively constant.
-**Space**: O(n) — parent and rank arrays.
+**Time**: `O(E * α(n))` ≈ `O(E)` — α is the inverse Ackermann function, effectively constant.
+**Space**: `O(n)` — parent and rank arrays.
 **Edge Cases**:
 
 - No edges → `n` components
@@ -527,8 +527,8 @@ class Solution:
         return all(union(u, v) for u, v in edges)
 ```
 
-**Time**: O(E \* α(n)) ≈ O(n) since E = n - 1.
-**Space**: O(n) — parent array.
+**Time**: `O(E * α(n))` ≈ `O(n)` since `E = n - 1`.
+**Space**: `O(n)` — parent array.
 **Edge Cases**:
 
 - `n = 1`, no edges → valid tree
@@ -590,8 +590,8 @@ class Solution:
         return minutes if fresh == 0 else -1
 ```
 
-**Time**: O(m _ n) — every cell processed at most once.
-**Space**: O(m _ n) — queue can hold all cells.
+**Time**: `O(m * n)` — every cell processed at most once.
+**Space**: `O(m * n)` — queue can hold all cells.
 **Edge Cases**:
 
 - No fresh oranges → 0 (already done)
@@ -652,8 +652,8 @@ class Solution:
         return 0
 ```
 
-**Time**: O(n _ k^2) — `n` words of length `k`; generating each pattern is O(k), and we do this for every word.
-**Space**: O(n _ k) — pattern map and visited set.
+**Time**: `O(n * k^2)` — `n` words of length `k`; generating each pattern is `O(k)`, and we do this for every word.
+**Space**: `O(n * k)` — pattern map and visited set.
 **Edge Cases**:
 
 - `endWord` not in word list → 0

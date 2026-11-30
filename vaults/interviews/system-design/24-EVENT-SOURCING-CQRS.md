@@ -649,28 +649,80 @@ TECHNOLOGIES:
 **Optimistic Concurrency with PostgreSQL**
 
 ```sql
--- Append event with version check (prevents lost updates)
+-- Append event ONLY when current aggregate version == $4 (expected_version).
+-- $4 = -1 means stream must not exist yet (first event gets version = 0).
+-- Two concurrent writers passing the same expected_version both compute
+-- version = $4 + 1, so UNIQUE (aggregate_type, aggregate_id, version)
+-- guarantees one commits and the loser fails with a unique-violation / 0 rows.
 INSERT INTO events (
     event_id, aggregate_type, aggregate_id,
     version, event_type, payload, metadata
 )
-VALUES (
+SELECT
     $1, $2, $3,
-    (
-        -- expected_version + 1 must equal next available version
-        SELECT COALESCE(MAX(version), -1) + 1
-        FROM events
-        WHERE aggregate_type = $2 AND aggregate_id = $3
-        -- If this returns a version != expected_version + 1,
-        -- the UNIQUE constraint on (aggregate_type, aggregate_id, version)
-        -- will raise a conflict error
-    ),
-    $4, $5, $6
-)
+    $4 + 1,
+    $5, $6, $7
+WHERE (
+    SELECT COALESCE(MAX(version), -1)
+    FROM events
+    WHERE aggregate_type = $2 AND aggregate_id = $3
+) = $4
 ON CONFLICT ON CONSTRAINT uq_aggregate_version DO NOTHING
-RETURNING version;
+RETURNING version, global_position;
 
--- If 0 rows returned -> concurrency conflict -> retry or fail
+-- If 0 rows returned -> expected_version mismatch or concurrent write won -> raise 409 Conflict
+```
+
+```python
+class PostgresEventStore:
+    def __init__(self, pool):
+        self.pool = pool
+
+    def append(
+        self,
+        aggregate_type: str,
+        aggregate_id: str,
+        events: list[Event],
+        expected_version: int,
+    ) -> int:
+        with self.pool.connection() as conn:
+            with conn.transaction():
+                # Verify current stream head matches expected_version (-1 for new stream)
+                row = conn.execute(
+                    """SELECT COALESCE(MAX(version), -1) AS current_version
+                       FROM events
+                       WHERE aggregate_type = %s AND aggregate_id = %s""",
+                    (aggregate_type, aggregate_id),
+                ).fetchone()
+                current_version = row["current_version"]
+                if current_version != expected_version:
+                    raise ConcurrencyConflictError(current_version, expected_version)
+
+                next_version = expected_version
+                for event in events:
+                    next_version += 1
+                    try:
+                        conn.execute(
+                            """INSERT INTO events (
+                                   event_id, aggregate_type, aggregate_id,
+                                   version, event_type, payload, metadata
+                               ) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                            (
+                                event.event_id,
+                                aggregate_type,
+                                aggregate_id,
+                                next_version,
+                                event.event_type,
+                                json.dumps(event.payload),
+                                json.dumps(event.metadata),
+                            ),
+                        )
+                    except UniqueViolation as exc:
+                        # uq_aggregate_version (aggregate_type, aggregate_id, version)
+                        # caught a concurrent writer racing at the exact same version
+                        raise ConcurrencyConflictError(next_version, expected_version) from exc
+
+                return next_version
 ```
 
 **EventStoreDB Append Pattern**

@@ -245,10 +245,11 @@ This is the Google SRE recommended alerting strategy (from _The Site Reliability
 
 ```
 BURN RATE CONCEPT:
-  If SLO = 99.9%, error budget = 0.1%
+  If SLO = 99.9%, error budget = 0.1% over 30 days (720 hours)
   Burn rate 1x = consuming budget at exactly the rate that
-                 exhausts it over 30 days
-  Burn rate 14.4x = would exhaust budget in 2 hours (30d / 14.4 ≈ 2h)
+                 exhausts it over 30 days (720h)
+  Burn rate 14.4x = consumes 2% of 30-day budget in 1 hour
+                    (exhausts full budget in 720h / 14.4 = 50 hours)
 
 MULTI-WINDOW ALERT TABLE:
 ┌────────────────┬──────────────┬──────────────┬───────────┐
@@ -286,7 +287,363 @@ groups:
           severity: page
         annotations:
           summary: 'Payment SLO burning at >14.4x rate'
-          description: 'Error budget will be exhausted in ~2h'
+          description: 'Burning >2% of 30-day error budget per hour (~50h to full exhaustion)'
+```
+
+Experiment with SLO targets, outage error rates, and incident durations below to see how the **1h + 5m multi-window detector** suppresses brief spikes, fires on genuine budget threats, resets within minutes after recovery, and shifts your **30-day error budget** policy state:
+
+```html preview title="Multi-Window SLO Burn-Rate (1h + 5m) & 30-Day Error Budget Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px; line-height: 1.44;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .controls {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 10px; align-items: end;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .lbl { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
+  .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .btn {
+    padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); color: var(--ink); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chart-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+    gap: 8px;
+  }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="field">
+      <div class="lbl"><span>SLO Availability Target</span><span class="val" id="sloBudgetTxt">43.2m / 30d</span></div>
+      <div class="seg" id="sloBtns">
+        <button type="button" class="btn" data-slo="99.0">99.0%</button>
+        <button type="button" class="btn active" data-slo="99.9">99.9%</button>
+        <button type="button" class="btn" data-slo="99.95">99.95%</button>
+        <button type="button" class="btn" data-slo="99.99">99.99%</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="lbl"><span>Outage Error Rate</span><span class="val" id="errVal">3.0%</span></div>
+      <input id="errSlider" type="range" min="0.2" max="10" step="0.2" value="3.0" aria-label="Outage HTTP 5xx error rate percent" />
+    </div>
+    <div class="field">
+      <div class="lbl"><span>Outage Duration</span><span class="val" id="durVal">35 min</span></div>
+      <input id="durSlider" type="range" min="2" max="90" step="1" value="35" aria-label="Outage duration in minutes" />
+    </div>
+    <div class="field">
+      <div class="lbl"><span>SRE Scenarios</span></div>
+      <div class="seg" id="presetBtns">
+        <button type="button" class="btn" data-slo="99.9" data-err="4.0" data-dur="3">3m Blip</button>
+        <button type="button" class="btn active" data-slo="99.9" data-err="3.0" data-dur="35">35m SEV1</button>
+        <button type="button" class="btn" data-slo="99.95" data-err="1.2" data-dur="60">Tight 99.95%</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <svg id="viz" viewBox="0 0 860 258" role="img" aria-label="Left: 1h and 5m multi-window burn-rate curves and alert firing interval. Right: 30-day error budget depletion curve."></svg>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Instantaneous Burn Rate</div>
+      <div class="kpi-val" id="kpiBurn">30.0x</div>
+      <div class="kpi-sub" id="kpiExhaust">Exhausts 30d (720h) in 24.0h</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">1h + 5m Alert Verdict</div>
+      <div class="kpi-val bad" id="kpiAlert">PAGE SEV1 (Fires @ +29m)</div>
+      <div class="kpi-sub" id="kpiReset">5m window clears alert 4m after fix!</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Incident Budget Burned</div>
+      <div class="kpi-val" id="kpiConsumed">2.4% (1.05m eq.)</div>
+      <div class="kpi-sub" id="kpiReq">2,592,000 failed req/mo budget @1k RPS</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">30-Day Budget Remaining</div>
+      <div class="kpi-val good" id="kpiRemain">72.6% · Healthy</div>
+      <div class="kpi-sub" id="kpiPolicy">Includes 25% baseline monthly noise</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var curSlo = 99.9;
+  var errSlider = document.getElementById('errSlider');
+  var durSlider = document.getElementById('durSlider');
+  var svg = document.getElementById('viz');
+
+  function render() {
+    var errPct = parseFloat(errSlider.value); // e.g. 3.0 (%)
+    var durMin = parseInt(durSlider.value, 10);
+    var budgetPct = 100 - curSlo; // e.g. 0.1 (%)
+    var totalBudgetMin = 43200 * (budgetPct / 100);
+    var allowedReq = Math.round(2592000 * 1000 * (budgetPct / 100));
+
+    document.getElementById('sloBudgetTxt').textContent = totalBudgetMin.toFixed(totalBudgetMin < 10 ? 2 : 1) + 'm / 30d';
+    document.getElementById('errVal').textContent = errPct.toFixed(1) + '%';
+    document.getElementById('durVal').textContent = durMin + ' min';
+
+    var instBurn = errPct / budgetPct; // e.g. 3.0 / 0.1 = 30x
+    var baseBurn = 0.25;               // quiet background 0.25x burn
+
+    // Simulate t = 0..160 minutes; outage starts at t0 = 15m, ends at 15 + durMin
+    var T_MAX = 160;
+    var T_START = 15;
+    var T_END = T_START + durMin;
+    var raw = [];
+    for (var t = -60; t <= T_MAX; t++) {
+      raw[t + 60] = (t >= T_START && t < T_END) ? instBurn : baseBurn;
+    }
+
+    var b5 = [], b60 = [];
+    var fireStart = -1, fireEnd = -1, single1hEnd = -1;
+    var peak1h = 0;
+
+    for (var m = 0; m <= T_MAX; m++) {
+      var s5 = 0, s60 = 0;
+      for (var k = 0; k < 5; k++) s5 += raw[m + 60 - k];
+      for (var j = 0; j < 60; j++) s60 += raw[m + 60 - j];
+      var v5 = s5 / 5;
+      var v60 = s60 / 60;
+      b5.push(v5);
+      b60.push(v60);
+      if (v60 > peak1h) peak1h = v60;
+
+      var both = (v5 > 14.4 && v60 > 14.4);
+      if (both && fireStart === -1) fireStart = m;
+      if (both) fireEnd = m;
+      if (v60 > 14.4) single1hEnd = m;
+    }
+
+    // Incident fraction of 30-day (43,200 min) error budget:
+    // (durMin / 43200) * instBurn * 100%
+    var incBudgetBurnPct = (durMin / 43200) * instBurn * 100;
+    var eqDowntimeMin = totalBudgetMin * (incBudgetBurnPct / 100);
+    var baselineMonthPct = 25.0; // 0.25x background across 30d = 25%
+    var remainPct = Math.max(0, 100 - baselineMonthPct - incBudgetBurnPct);
+
+    // KPI updates
+    var exhaustHrs = 720 / instBurn;
+    document.getElementById('kpiBurn').textContent = instBurn.toFixed(1) + 'x';
+    document.getElementById('kpiExhaust').textContent = 'Steady burn exhausts 720h in ' + (exhaustHrs < 10 ? exhaustHrs.toFixed(1) : Math.round(exhaustHrs)) + 'h';
+
+    var kpiAlert = document.getElementById('kpiAlert');
+    var kpiReset = document.getElementById('kpiReset');
+    if (fireStart !== -1) {
+      var delayAfterStart = fireStart - T_START;
+      var resetAfterFix = Math.max(0, fireEnd - T_END + 1);
+      var savedTail = Math.max(0, single1hEnd - fireEnd);
+      kpiAlert.className = 'kpi-val bad';
+      kpiAlert.textContent = 'SEV1 PAGE (t=' + fireStart + 'm..' + fireEnd + 'm)';
+      kpiReset.textContent = 'Fires +' + delayAfterStart + 'm in; 5m clears +' + resetAfterFix + 'm after fix (saves ' + savedTail + 'm stale page)';
+    } else if (peak1h > 6.0) {
+      kpiAlert.className = 'kpi-val warn';
+      kpiAlert.textContent = 'BELOW 14.4x (Peak 1h: ' + peak1h.toFixed(1) + 'x)';
+      kpiReset.textContent = 'Triggers SEV2 (6x window), no SEV1 page';
+    } else {
+      kpiAlert.className = 'kpi-val good';
+      kpiAlert.textContent = 'SUPPRESSED (Peak 1h: ' + peak1h.toFixed(1) + 'x)';
+      kpiReset.textContent = '1h window absorbs brief spike (<2% budget)';
+    }
+
+    var kpiC = document.getElementById('kpiConsumed');
+    kpiC.textContent = incBudgetBurnPct.toFixed(1) + '% (' + eqDowntimeMin.toFixed(2) + 'm eq.)';
+    kpiC.className = 'kpi-val ' + (incBudgetBurnPct > 20 ? 'bad' : (incBudgetBurnPct > 5 ? 'warn' : 'good'));
+    document.getElementById('kpiReq').textContent = allowedReq.toLocaleString() + ' failed req/mo budget @1k RPS';
+
+    var kpiR = document.getElementById('kpiRemain');
+    var stateName = remainPct > 50 ? 'Healthy' : (remainPct > 10 ? 'Warning (Slow Deploys)' : (remainPct > 0 ? 'Critical (Freeze!)' : 'Exhausted (0%)'));
+    kpiR.textContent = remainPct.toFixed(1) + '% · ' + stateName;
+    kpiR.className = 'kpi-val ' + (remainPct > 50 ? 'good' : (remainPct > 10 ? 'warn' : 'bad'));
+
+    // Plot 1 (Left): x = 44..424 (380px for 0..160m), y = 30..218 (188px)
+    var yMaxBurn = Math.max(22, Math.min(120, Math.max(instBurn * 1.12, 24)));
+    function px1(m) { return 44 + (m / T_MAX) * 380; }
+    function py1(b) { return 218 - (Math.min(b, yMaxBurn) / yMaxBurn) * 184; }
+
+    var path5 = '', path60 = '';
+    for (var i = 0; i <= T_MAX; i++) {
+      var cmd = (i === 0 ? 'M ' : ' L ');
+      path5 += cmd + px1(i).toFixed(1) + ' ' + py1(b5[i]).toFixed(1);
+      path60 += cmd + px1(i).toFixed(1) + ' ' + py1(b60[i]).toFixed(1);
+    }
+
+    var y14 = py1(14.4);
+    var outageBoxX = px1(T_START);
+    var outageBoxW = px1(Math.min(T_MAX, T_END)) - outageBoxX;
+    var fireBand = '';
+    if (fireStart !== -1) {
+      var fx = px1(fireStart);
+      var fw = Math.max(3, px1(fireEnd) - fx);
+      fireBand = '<rect x="' + fx + '" y="32" width="' + fw + '" height="186" fill="var(--bad)" fill-opacity="0.16"/>'
+        + '<text x="' + (fx + fw / 2) + '" y="45" text-anchor="middle" fill="var(--bad)" font-size="9.5" font-weight="700">BOTH &gt; 14.4x</text>';
+    }
+
+    // Plot 2 (Right): 30-Day Budget Remaining, x = 478..844 (366px for Day 0..30), y = 32..218
+    function px2(day) { return 478 + (day / 30) * 366; }
+    function py2(pct) { return 218 - (Math.max(0, Math.min(100, pct)) / 100) * 184; }
+
+    // Day 0..12 gentle slope (-25%/30 per day), Day 12 step drop of incBudgetBurnPct, Day 12..30 gentle slope
+    var d12Before = 100 - (12 / 30) * baselineMonthPct;
+    var d12After = Math.max(0, d12Before - incBudgetBurnPct);
+    var d30End = Math.max(0, d12After - (18 / 30) * baselineMonthPct);
+    var budgetPath = 'M ' + px2(0) + ' ' + py2(100)
+      + ' L ' + px2(12) + ' ' + py2(d12Before)
+      + ' L ' + px2(12.2) + ' ' + py2(d12After)
+      + ' L ' + px2(30) + ' ' + py2(d30End);
+
+    // Unmitigated steady burn projection from Day 12
+    var daysToZero = exhaustHrs / 24;
+    var projEndDay = Math.min(30, 12 + daysToZero * (d12Before / 100));
+    var projEndPct = Math.max(0, d12Before - ((projEndDay - 12) / daysToZero) * 100);
+    var projPath = 'M ' + px2(12) + ' ' + py2(d12Before) + ' L ' + px2(projEndDay) + ' ' + py2(projEndPct);
+
+    svg.innerHTML = ''
+      // Titles
+      + '<text x="44" y="18" fill="var(--ink)" font-size="11.5" font-weight="700">Multi-Window Burn-Rate Convolution (0–160 min)</text>'
+      + '<text x="478" y="18" fill="var(--ink)" font-size="11.5" font-weight="700">30-Day Error Budget Trajectory (Day 0–30)</text>'
+
+      // Left chart axes & outage shading
+      + '<rect x="' + outageBoxX + '" y="32" width="' + outageBoxW + '" height="186" fill="var(--warn)" fill-opacity="0.09"/>'
+      + fireBand
+      + '<line x1="44" y1="32" x2="44" y2="218" stroke="var(--border)" stroke-width="1.2"/>'
+      + '<line x1="44" y1="218" x2="424" y2="218" stroke="var(--border)" stroke-width="1.2"/>'
+
+      // 14.4x threshold line
+      + '<line x1="44" y1="' + y14 + '" x2="424" y2="' + y14 + '" stroke="var(--bad)" stroke-dasharray="4,3" stroke-width="1.3"/>'
+      + '<text x="422" y="' + (y14 - 4) + '" text-anchor="end" fill="var(--bad)" font-size="9.5" font-weight="700" font-family="monospace">14.4x SEV1 (50h)</text>'
+
+      // Burn curves: 5m (dashed warn) and 1h (solid accent)
+      + '<path d="' + path5 + '" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="4,2"/>'
+      + '<path d="' + path60 + '" fill="none" stroke="var(--accent)" stroke-width="2.3"/>'
+
+      // Left X-axis labels & legend
+      + '<text x="44" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">0m</text>'
+      + '<text x="' + px1(40) + '" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">40m</text>'
+      + '<text x="' + px1(80) + '" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">80m</text>'
+      + '<text x="' + px1(120) + '" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">120m</text>'
+      + '<text x="424" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">160m</text>'
+      + '<text x="44" y="250" fill="var(--accent)" font-size="10" font-weight="700">━ 1h Long Window</text>'
+      + '<text x="165" y="250" fill="var(--warn)" font-size="10" font-weight="700">┅ 5m Short Window (Fast Reset)</text>'
+
+      // Right chart axes & policy zones
+      + '<line x1="478" y1="' + py2(50) + '" x2="844" y2="' + py2(50) + '" stroke="var(--warn)" stroke-dasharray="3,3" stroke-width="1"/>'
+      + '<text x="842" y="' + (py2(50) - 4) + '" text-anchor="end" fill="var(--warn)" font-size="9" font-weight="600">50% Warning</text>'
+      + '<line x1="478" y1="' + py2(10) + '" x2="844" y2="' + py2(10) + '" stroke="var(--bad)" stroke-dasharray="3,3" stroke-width="1"/>'
+      + '<text x="842" y="' + (py2(10) - 4) + '" text-anchor="end" fill="var(--bad)" font-size="9" font-weight="600">10% Deploy Freeze</text>'
+      + '<line x1="478" y1="32" x2="478" y2="218" stroke="var(--border)" stroke-width="1.2"/>'
+      + '<line x1="478" y1="218" x2="844" y2="218" stroke="var(--border)" stroke-width="1.2"/>'
+      + '<text x="472" y="38" text-anchor="end" fill="var(--muted)" font-size="9.5" font-family="monospace">100%</text>'
+      + '<text x="472" y="218" text-anchor="end" fill="var(--muted)" font-size="9.5" font-family="monospace">0%</text>'
+
+      // Unmitigated dashed projection + Actual mitigated budget trajectory
+      + '<path d="' + projPath + '" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4,3"/>'
+      + '<path d="' + budgetPath + '" fill="none" stroke="var(--good)" stroke-width="2.4"/>'
+      + '<circle cx="' + px2(12.2) + '" cy="' + py2(d12After) + '" r="4" fill="var(--accent)"/>'
+      + '<text x="' + (px2(12.2) + 6) + '" y="' + Math.max(44, py2(d12After) - 5) + '" fill="var(--ink)" font-size="9.5" font-weight="700" font-family="monospace">Day 12 (-' + incBudgetBurnPct.toFixed(1) + '%)</text>'
+
+      // Right X-axis labels & legend
+      + '<text x="478" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">D0</text>'
+      + '<text x="' + px2(10) + '" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">D10</text>'
+      + '<text x="' + px2(20) + '" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">D20</text>'
+      + '<text x="844" y="233" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">D30</text>'
+      + '<text x="478" y="250" fill="var(--good)" font-size="10" font-weight="700">━ Actual Remaining</text>'
+      + '<text x="615" y="250" fill="var(--bad)" font-size="10" font-weight="700">┅ Unmitigated Burn (' + (exhaustHrs < 10 ? exhaustHrs.toFixed(1) : Math.round(exhaustHrs)) + 'h)</text>';
+  }
+
+  document.querySelectorAll('#sloBtns .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#sloBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('#presetBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      curSlo = parseFloat(b.getAttribute('data-slo'));
+      render();
+    });
+  });
+
+  errSlider.addEventListener('input', function () {
+    document.querySelectorAll('#presetBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+    render();
+  });
+  durSlider.addEventListener('input', function () {
+    document.querySelectorAll('#presetBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+    render();
+  });
+
+  document.querySelectorAll('#presetBtns .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#presetBtns .btn').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      curSlo = parseFloat(b.getAttribute('data-slo'));
+      errSlider.value = b.getAttribute('data-err');
+      durSlider.value = b.getAttribute('data-dur');
+      document.querySelectorAll('#sloBtns .btn').forEach(function (sb) {
+        sb.classList.toggle('active', parseFloat(sb.getAttribute('data-slo')) === curSlo);
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
 ```
 
 ### Stakeholder Negotiation Framework
@@ -319,8 +676,11 @@ Total minutes in 30 days:
 Error budget (allowed downtime):
   43,200 × (1 - 0.999) = 43.2 minutes/month
 
-Error budget as request ratio (at 1000 RPS):
-  43,200s × 1000 req/s × 0.001 = 43,200,000 failed requests/month
+Total seconds in 30 days:
+  30 × 24 × 3,600 = 2,592,000 seconds
+
+Error budget as request count (at 1,000 RPS):
+  2,592,000s × 1,000 req/s × 0.001 = 2,592,000 failed requests/month
 ```
 
 ### Error Budget State Machine
@@ -1211,4 +1571,4 @@ SLO TIGHTENING RULE:
 
 ---
 
-_Next: [12-INCIDENT-MANAGEMENT.md](./12-INCIDENT-MANAGEMENT.md) — Incident command structure, war rooms, blameless postmortems in depth_
+_Related: [04-INCIDENT-MANAGEMENT.md](./04-INCIDENT-MANAGEMENT.md) — Incident command structure, war rooms, blameless postmortems in depth_

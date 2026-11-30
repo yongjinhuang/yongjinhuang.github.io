@@ -165,6 +165,497 @@ The core challenge is: **Given a point (lat, lng) and radius r, find all busines
 within distance r.** A naive approach scanning all 200M businesses is O(n) per query
 and far too slow. We need a spatial index.
 
+```html preview title="Geohash Bit-Interleaving, 9-Cell Seam Fix & Adaptive Quadtree Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 7px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    border-radius: 6px; padding: 4px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+    gap: 10px; align-items: stretch;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .card-hdr { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .chunks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .chunk {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 4px; text-align: center;
+  }
+  .chunk-ch { font-size: 15px; font-weight: 800; color: var(--accent); }
+  .chunk-bits { font-size: 10px; letter-spacing: 0.03em; margin-top: 1px; }
+  .b-lng { color: var(--accent); font-weight: 700; }
+  .b-lat { color: var(--warn); font-weight: 700; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stat {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 14px; font-weight: 700; margin-top: 1px; }
+  .map-svg { cursor: crosshair; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-alt); touch-action: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 9px; font-size: 10.5px; color: var(--muted); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="grp" role="group" aria-label="Spatial index mode">
+      <button type="button" class="btn" data-mode="1cell">1-Cell Only (Seam Miss!)</button>
+      <button type="button" class="btn active" data-mode="9cell">9-Cell + Haversine</button>
+      <button type="button" class="btn" data-mode="quadtree">Adaptive Quadtree</button>
+    </div>
+    <div class="grp">
+      <button type="button" class="btn" id="btn-seam">Snap to Seam</button>
+      <button type="button" class="btn" id="btn-sf">SF Center</button>
+      <label class="grp" style="font-size:11.5px;font-weight:600;color:var(--muted);">
+        <span>Radius:</span>
+        <input type="range" id="s-rad" min="400" max="2000" step="100" value="1100" />
+        <span class="mono" id="v-rad" style="color:var(--ink);min-width:46px;">1100m</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-hdr">
+        <span>Click / Drag Query Pin on SF Viewport</span>
+        <span class="mono" id="coord-lbl">(37.7749, -122.4194)</span>
+      </div>
+      <svg id="map-svg" class="map-svg" viewBox="0 0 340 218" width="100%" height="auto" role="img" aria-label="Interactive 2D spatial index map showing Geohash cells or Quadtree subdivisions, search radius circle, and candidate filtering"></svg>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--good)"></i>Returned (&le; R)</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Post-filtered (&gt; R)</span>
+        <span><i class="dot" style="background:var(--bad)"></i>Missed Across Seam!</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span>Geohash 30-Bit Interleaving (Prec=6)</span>
+        <span class="mono" id="gh-full" style="color:var(--accent);">"9q8yyk"</span>
+      </div>
+      <div class="chunks" id="gh-chunks"></div>
+      <div style="font-size:10.5px;color:var(--muted);">
+        Bit color: <span class="b-lng">Even = Longitude</span> | <span class="b-lat">Odd = Latitude</span> &rarr; 5 bits per Base32 char (queried at <span class="mono" id="gh-qprec">5-char</span> grid)
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-lbl">Candidates Fetched</div>
+          <div class="stat-val mono" id="st-cand">0 / 38 POIs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">Exact Matches (&le; Radius)</div>
+          <div class="stat-val mono" id="st-hit" style="color:var(--good)">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">Missed Across Cell Seam</div>
+          <div class="stat-val mono" id="st-miss" style="color:var(--good)">0 (Safe)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">Cells / Leaves Scanned</div>
+          <div class="stat-val mono" id="st-cells">9 cells</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var BASE32 = '0123456789bcdefghjkmnpqrstuvwxyz';
+  // Viewport around San Francisco: ~10.5 km wide x 8.9 km tall
+  var BOUNDS = { minLat: 37.735, maxLat: 37.815, minLng: -122.475, maxLng: -122.365 };
+  var W = 340, H = 218;
+
+  // Deterministic clustered SF POIs (dense Downtown/Mission, sparse Sunset/Bay)
+  var POIS = [
+    [37.7756, -122.4180], [37.7738, -122.4215], [37.7772, -122.4152], [37.7712, -122.4232],
+    [37.7795, -122.4125], [37.7815, -122.4090], [37.7845, -122.4065], [37.7868, -122.4040],
+    [37.7882, -122.4015], [37.7898, -122.4075], [37.7830, -122.4145], [37.7765, -122.4285],
+    [37.7720, -122.4318], [37.7685, -122.4265], [37.7648, -122.4218], [37.7615, -122.4192],
+    [37.7585, -122.4185], [37.7555, -122.4210], [37.7660, -122.4120], [37.7705, -122.4075],
+    [37.7745, -122.4035], [37.7785, -122.3980], [37.7822, -122.3945], [37.7925, -122.4135],
+    [37.7958, -122.4055], [37.7985, -122.4195], [37.8020, -122.4120], [37.8050, -122.4220],
+    [37.7695, -122.4460], [37.7760, -122.4520], [37.7835, -122.4590], [37.7510, -122.4490],
+    [37.7445, -122.4310], [37.7485, -122.4125], [37.7540, -122.3985], [37.7630, -122.3935],
+    [37.7915, -122.4365], [37.7995, -122.4445]
+  ].map(function(c, i) { return { id: i, lat: c[0], lng: c[1] }; });
+
+  function encodeGeohashDetailed(lat, lng, precision) {
+    var latR = [-90.0, 90.0], lngR = [-180.0, 180.0];
+    var isLng = true, bitsVal = 0, count = 0;
+    var chars = [], groups = [], curBits = [];
+
+    while (chars.length < precision) {
+      if (isLng) {
+        var midX = (lngR[0] + lngR[1]) / 2;
+        if (lng >= midX) { bitsVal = bitsVal * 2 + 1; curBits.push({ b: 1, t: 'lng' }); lngR[0] = midX; }
+        else { bitsVal = bitsVal * 2; curBits.push({ b: 0, t: 'lng' }); lngR[1] = midX; }
+      } else {
+        var midY = (latR[0] + latR[1]) / 2;
+        if (lat >= midY) { bitsVal = bitsVal * 2 + 1; curBits.push({ b: 1, t: 'lat' }); latR[0] = midY; }
+        else { bitsVal = bitsVal * 2; curBits.push({ b: 0, t: 'lat' }); latR[1] = midY; }
+      }
+      isLng = !isLng;
+      count++;
+      if (count === 5) {
+        var ch = BASE32[bitsVal];
+        chars.push(ch);
+        groups.push({ ch: ch, bits: curBits });
+        bitsVal = 0; count = 0; curBits = [];
+      }
+    }
+    return { hash: chars.join(''), groups: groups, box: { minLat: latR[0], maxLat: latR[1], minLng: lngR[0], maxLng: lngR[1] } };
+  }
+
+  function decodeBox(gh) {
+    var latR = [-90.0, 90.0], lngR = [-180.0, 180.0], isLng = true;
+    for (var i = 0; i < gh.length; i++) {
+      var v = BASE32.indexOf(gh[i]);
+      for (var mask = 16; mask >= 1; mask >>= 1) {
+        var bit = (v & mask) !== 0;
+        if (isLng) {
+          var mx = (lngR[0] + lngR[1]) / 2;
+          if (bit) lngR[0] = mx; else lngR[1] = mx;
+        } else {
+          var my = (latR[0] + latR[1]) / 2;
+          if (bit) latR[0] = my; else latR[1] = my;
+        }
+        isLng = !isLng;
+      }
+    }
+    return { minLat: latR[0], maxLat: latR[1], minLng: lngR[0], maxLng: lngR[1] };
+  }
+
+  function haversineMeters(lat1, lng1, lat2, lng2) {
+    var R = 6371000;
+    var toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLng = (lng2 - lng1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  // Build Adaptive Quadtree over BOUNDS (capacity = 3 per leaf for clear visual subdivision)
+  function buildQuadtree(box, pts, depth) {
+    var node = { box: box, pts: pts, children: null };
+    if (pts.length > 3 && depth < 4) {
+      var mLat = (box.minLat + box.maxLat) / 2;
+      var mLng = (box.minLng + box.maxLng) / 2;
+      var subBoxes = [
+        { minLat: mLat, maxLat: box.maxLat, minLng: box.minLng, maxLng: mLng },
+        { minLat: mLat, maxLat: box.maxLat, minLng: mLng, maxLng: box.maxLng },
+        { minLat: box.minLat, maxLat: mLat, minLng: box.minLng, maxLng: mLng },
+        { minLat: box.minLat, maxLat: mLat, minLng: mLng, maxLng: box.maxLng }
+      ];
+      node.children = subBoxes.map(function(sb) {
+        var subPts = pts.filter(function(p) {
+          return p.lat >= sb.minLat && p.lat <= sb.maxLat && p.lng >= sb.minLng && p.lng <= sb.maxLng;
+        });
+        return buildQuadtree(sb, subPts, depth + 1);
+      });
+      node.pts = [];
+    }
+    return node;
+  }
+  var QTREE = buildQuadtree(BOUNDS, POIS, 0);
+
+  function boxIntersectsCircle(box, cLat, cLng, radM) {
+    var clLat = Math.max(box.minLat, Math.min(cLat, box.maxLat));
+    var clLng = Math.max(box.minLng, Math.min(cLng, box.maxLng));
+    return haversineMeters(cLat, cLng, clLat, clLng) <= radM;
+  }
+
+  function collectLeaves(node, out) {
+    if (!node.children) { out.push(node); return; }
+    node.children.forEach(function(ch) { collectLeaves(ch, out); });
+  }
+  var ALL_LEAVES = [];
+  collectLeaves(QTREE, ALL_LEAVES);
+
+  function projectX(lng) { return ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * W; }
+  function projectY(lat) { return ((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * H; }
+  function unprojectLng(x) { return BOUNDS.minLng + (x / W) * (BOUNDS.maxLng - BOUNDS.minLng); }
+  function unprojectLat(y) { return BOUNDS.maxLat - (y / H) * (BOUNDS.maxLat - BOUNDS.minLat); }
+
+  var qLat = 37.7749, qLng = -122.4194;
+  var radiusM = 1100;
+  var mode = '9cell';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // Enumerate visible 6-char geohash cells inside BOUNDS (each ~1.2km x 0.6km -> crisp grid)
+  var GRID_PREC = 6;
+  var sampleCell = decodeBox('9q8yyk');
+  var cellH = sampleCell.maxLat - sampleCell.minLat;
+  var cellW = sampleCell.maxLng - sampleCell.minLng;
+  var VISIBLE_CELLS = {};
+  for (var la = BOUNDS.minLat - cellH; la <= BOUNDS.maxLat + cellH; la += cellH * 0.8) {
+    for (var ln = BOUNDS.minLng - cellW; ln <= BOUNDS.maxLng + cellW; ln += cellW * 0.8) {
+      var gh = encodeGeohashDetailed(la, ln, GRID_PREC).hash;
+      if (!VISIBLE_CELLS[gh]) VISIBLE_CELLS[gh] = decodeBox(gh);
+    }
+  }
+
+  function get9Neighbors(lat, lng) {
+    var center = encodeGeohashDetailed(lat, lng, GRID_PREC);
+    var b = center.box;
+    var dLat = b.maxLat - b.minLat;
+    var dLng = b.maxLng - b.minLng;
+    var set = {};
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        var h = encodeGeohashDetailed(lat + dy * dLat, lng + dx * dLng, GRID_PREC).hash;
+        set[h] = true;
+      }
+    }
+    return { center: center.hash, all: set };
+  }
+
+  function render() {
+    document.getElementById('coord-lbl').textContent = '(' + qLat.toFixed(4) + ', ' + qLng.toFixed(4) + ')';
+    document.getElementById('v-rad').textContent = radiusM + 'm';
+
+    var detail = encodeGeohashDetailed(qLat, qLng, 6);
+    document.getElementById('gh-full').textContent = '"' + detail.hash + '"';
+    document.getElementById('gh-qprec').textContent = GRID_PREC + '-char (~1.2x0.6km)';
+
+    var chunksEl = document.getElementById('gh-chunks');
+    chunksEl.innerHTML = '';
+    detail.groups.forEach(function(g) {
+      var d = document.createElement('div');
+      d.className = 'chunk';
+      var bitHtml = g.bits.map(function(bit) {
+        return '<span class="' + (bit.t === 'lng' ? 'b-lng' : 'b-lat') + '">' + bit.b + '</span>';
+      }).join('');
+      d.innerHTML = '<div class="chunk-ch mono">' + g.ch + '</div><div class="chunk-bits mono">' + bitHtml + '</div>';
+      chunksEl.appendChild(d);
+    });
+
+    var svg = document.getElementById('map-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var candidateSet = {};
+    var scannedCount = 0;
+
+    if (mode === '1cell' || mode === '9cell') {
+      var nb = get9Neighbors(qLat, qLng);
+      var activeCells = mode === '1cell' ? (function(){ var o={}; o[nb.center]=true; return o; })() : nb.all;
+      scannedCount = Object.keys(activeCells).length;
+
+      Object.keys(VISIBLE_CELLS).forEach(function(gh) {
+        var bx = VISIBLE_CELLS[gh];
+        var x = projectX(bx.minLng), y = projectY(bx.maxLat);
+        var w = projectX(bx.maxLng) - x, h = projectY(bx.minLat) - y;
+        var isScanned = Boolean(activeCells[gh]);
+        var isCenter = gh === nb.center;
+        svg.appendChild(el('rect', {
+          x: x, y: y, width: w, height: h,
+          fill: isCenter ? 'var(--accent)' : (isScanned ? 'var(--good)' : 'none'),
+          'fill-opacity': isCenter ? '0.16' : (isScanned ? '0.09' : '0'),
+          stroke: isScanned ? 'var(--accent)' : 'var(--border)',
+          'stroke-width': isScanned ? '1.1' : '0.55',
+          opacity: isScanned ? '0.95' : '0.55'
+        }));
+      });
+
+      POIS.forEach(function(p) {
+        var pgh = encodeGeohashDetailed(p.lat, p.lng, GRID_PREC).hash;
+        if (activeCells[pgh]) candidateSet[p.id] = true;
+      });
+      document.getElementById('st-cells').textContent = scannedCount + (scannedCount === 1 ? ' cell' : ' cells');
+    } else {
+      ALL_LEAVES.forEach(function(leaf) {
+        var bx = leaf.box;
+        var hits = boxIntersectsCircle(bx, qLat, qLng, radiusM);
+        if (hits) {
+          scannedCount++;
+          leaf.pts.forEach(function(p) { candidateSet[p.id] = true; });
+        }
+        var x = projectX(bx.minLng), y = projectY(bx.maxLat);
+        var w = projectX(bx.maxLng) - x, h = projectY(bx.minLat) - y;
+        svg.appendChild(el('rect', {
+          x: x, y: y, width: w, height: h,
+          fill: hits ? 'var(--accent)' : 'none',
+          'fill-opacity': hits ? '0.11' : '0',
+          stroke: hits ? 'var(--accent)' : 'var(--border)',
+          'stroke-width': hits ? '1.2' : '0.7'
+        }));
+      });
+      document.getElementById('st-cells').textContent = scannedCount + ' / ' + ALL_LEAVES.length + ' leaves';
+    }
+
+    // Draw exact Haversine radius ellipse in Mercator-like screen coords
+    var qx = projectX(qLng), qy = projectY(qLat);
+    var dLatDeg = radiusM / 111320;
+    var dLngDeg = radiusM / (111320 * Math.cos((qLat * Math.PI) / 180));
+    var rx = Math.abs(projectX(qLng + dLngDeg) - qx);
+    var ry = Math.abs(projectY(qLat + dLatDeg) - qy);
+    svg.appendChild(el('ellipse', {
+      cx: qx, cy: qy, rx: rx, ry: ry,
+      fill: 'var(--accent)', 'fill-opacity': '0.07',
+      stroke: 'var(--accent)', 'stroke-width': '1.5', 'stroke-dasharray': '4,3'
+    }));
+
+    var candTotal = 0, exactHits = 0, missedCount = 0;
+    POIS.forEach(function(p) {
+      var dist = haversineMeters(qLat, qLng, p.lat, p.lng);
+      var inRadius = dist <= radiusM;
+      var inCand = Boolean(candidateSet[p.id]);
+      if (inCand) candTotal++;
+
+      var fill = 'var(--muted)', rad = 3.1, op = '0.45';
+      if (inRadius && inCand) {
+        exactHits++; fill = 'var(--good)'; rad = 4.6; op = '1';
+      } else if (inRadius && !inCand) {
+        missedCount++; fill = 'var(--bad)'; rad = 5.2; op = '1';
+      } else if (!inRadius && inCand) {
+        fill = 'var(--warn)'; rad = 3.8; op = '0.9';
+      }
+
+      svg.appendChild(el('circle', {
+        cx: projectX(p.lng), cy: projectY(p.lat), r: rad,
+        fill: fill, opacity: op, stroke: 'var(--panel)', 'stroke-width': '1'
+      }));
+    });
+
+    // Query Pin
+    svg.appendChild(el('circle', { cx: qx, cy: qy, r: 5.8, fill: 'var(--ink)', stroke: 'var(--panel)', 'stroke-width': '1.8' }));
+    svg.appendChild(el('circle', { cx: qx, cy: qy, r: 2.2, fill: 'var(--panel)' }));
+
+    document.getElementById('st-cand').textContent = candTotal + ' / ' + POIS.length + ' POIs';
+    document.getElementById('st-hit').textContent = exactHits.toString();
+    var missEl = document.getElementById('st-miss');
+    if (missedCount > 0) {
+      missEl.textContent = missedCount + ' MISSED!';
+      missEl.style.color = 'var(--bad)';
+    } else {
+      missEl.textContent = '0 (100% recall)';
+      missEl.style.color = 'var(--good)';
+    }
+  }
+
+  // Interactive click & drag on SVG
+  var svgElRef = document.getElementById('map-svg');
+  var dragging = false;
+  function moveFromEvent(e) {
+    var rect = svgElRef.getBoundingClientRect();
+    var x = ((e.clientX - rect.left) / rect.width) * W;
+    var y = ((e.clientY - rect.top) / rect.height) * H;
+    x = Math.max(8, Math.min(W - 8, x));
+    y = Math.max(8, Math.min(H - 8, y));
+    qLng = unprojectLng(x);
+    qLat = unprojectLat(y);
+    render();
+  }
+  svgElRef.addEventListener('pointerdown', function(e) {
+    dragging = true;
+    svgElRef.setPointerCapture(e.pointerId);
+    moveFromEvent(e);
+  });
+  svgElRef.addEventListener('pointermove', function(e) {
+    if (dragging) moveFromEvent(e);
+  });
+  svgElRef.addEventListener('pointerup', function() { dragging = false; });
+
+  document.querySelectorAll('[data-mode]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('[data-mode]').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      mode = b.getAttribute('data-mode');
+      render();
+    });
+  });
+
+  document.getElementById('btn-seam').addEventListener('click', function() {
+    // Place query pin right beside the eastern/northern seam of "9q8yyk" and switch to 1-Cell to highlight seam bug
+    var b = decodeBox('9q8yyk');
+    qLat = b.maxLat - 0.00035;
+    qLng = b.maxLng - 0.00045;
+    radiusM = 1100;
+    document.getElementById('s-rad').value = '1100';
+    mode = '1cell';
+    document.querySelectorAll('[data-mode]').forEach(function(x) {
+      x.classList.toggle('active', x.getAttribute('data-mode') === '1cell');
+    });
+    render();
+  });
+
+  document.getElementById('btn-sf').addEventListener('click', function() {
+    qLat = 37.7749;
+    qLng = -122.4194;
+    render();
+  });
+
+  document.getElementById('s-rad').addEventListener('input', function(e) {
+    radiusM = parseInt(e.target.value, 10);
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ### 3.1 Geohash
 
 #### How Geohash Works
@@ -175,27 +666,36 @@ bisecting the coordinate space and interleaving the bits.
 **Step-by-step encoding of (37.7749, -122.4194):**
 
 ```
-Longitude range: [-180, 180]
-Latitude range:  [-90, 90]
+Longitude range: [-180.0, 180.0]   (even bit index: 0, 2, 4, ...)
+Latitude range:  [ -90.0,  90.0]   (odd  bit index: 1, 3, 5, ...)
+Rule at each step: if coord >= midpoint -> bit 1 (keep upper half), else bit 0 (keep lower half).
 
-Step 1 (longitude): -122.4194 in [-180, 0]?  Yes -> bit 0
-Step 2 (latitude):   37.7749  in [0, 90]?    Yes -> bit 1
-Step 3 (longitude): -122.4194 in [-180, -90]? No -> bit 1
-Step 4 (latitude):   37.7749  in [45, 90]?   No  -> bit 0
-Step 5 (longitude): -122.4194 in [-135, -90]? Yes, [-135,-112.5]?
-  -122.4194 in [-90, -45]? ... (continue bisecting)
+Step  1 (lng): -122.4194 >=    0.0000?  No  -> 0   lng in [-180.0000,    0.0000]
+Step  2 (lat):   37.7749 >=    0.0000?  Yes -> 1   lat in [   0.0000,   90.0000]
+Step  3 (lng): -122.4194 >=  -90.0000?  No  -> 0   lng in [-180.0000,  -90.0000]
+Step  4 (lat):   37.7749 >=   45.0000?  No  -> 0   lat in [   0.0000,   45.0000]
+Step  5 (lng): -122.4194 >= -135.0000?  Yes -> 1   lng in [-135.0000,  -90.0000]  => 01001 =  9 -> '9'
 
-Binary result: 0 1 1 0 0 1 0 0 1 1 1 1 1 1 0 0 0 0 1 0 ...
-               ^L ^l ^L ^l ^L ^l ^L ^l ^L ^l
-               (L=longitude bit, l=latitude bit)
+Step  6 (lat):   37.7749 >=   22.5000?  Yes -> 1   lat in [  22.5000,   45.0000]
+Step  7 (lng): -122.4194 >= -112.5000?  No  -> 0   lng in [-135.0000, -112.5000]
+Step  8 (lat):   37.7749 >=   33.7500?  Yes -> 1   lat in [  33.7500,   45.0000]
+Step  9 (lng): -122.4194 >= -123.7500?  Yes -> 1   lng in [-123.7500, -112.5000]
+Step 10 (lat):   37.7749 >=   39.3750?  No  -> 0   lat in [  33.7500,   39.3750]  => 10110 = 22 -> 'q'
 
-Group into 5-bit chunks and map to base-32:
-01100 = 12 -> 'c'  (NOT standard base32, uses 0-9 b-z excluding a,i,l,o)
-10011 = 19 -> 'q'
-11110 = 30 -> 'w'
-...
+Step 11 (lng): -122.4194 >= -118.1250?  No  -> 0   lng in [-123.7500, -118.1250]
+Step 12 (lat):   37.7749 >=   36.5625?  Yes -> 1   lat in [  36.5625,   39.3750]
+Step 13 (lng): -122.4194 >= -120.9375?  No  -> 0   lng in [-123.7500, -120.9375]
+Step 14 (lat):   37.7749 >=   37.9688?  No  -> 0   lat in [  36.5625,   37.9688]
+Step 15 (lng): -122.4194 >= -122.3438?  No  -> 0   lng in [-123.7500, -122.3438]  => 01000 =  8 -> '8'
 
-Result: "9q8yy..." (San Francisco)
+Steps 16-20 (lat/lng/lat/lng/lat):      1 1 1 1 0                                 => 11110 = 30 -> 'y'
+Steps 21-25 (lng/lat/lng/lat/lng):      1 1 1 1 0                                 => 11110 = 30 -> 'y'
+Steps 26-30 (lat/lng/lat/lng/lat):      1 0 0 1 0                                 => 10010 = 18 -> 'k'
+
+Geohash Base32 alphabet (0-9, b-z excluding a, i, l, o):
+  01001 (9) -> '9' | 10110 (22) -> 'q' | 01000 (8) -> '8' | 11110 (30) -> 'y' | 11110 (30) -> 'y'
+
+Result: "9q8yy" (precision 5) / "9q8yyk" (precision 6, San Francisco)
 ```
 
 #### Geohash Grid Hierarchy

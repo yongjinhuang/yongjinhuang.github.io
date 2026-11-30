@@ -25,8 +25,8 @@ graph TD
     end
 
     subgraph Data Stores
-        ClickHouse[(ClickHouse\nevents + profiles\n+ aggregates)]
-        Redis[(Redis\nIdentity Graph)]
+        ClickHouse[(ClickHouse<br/>events + profiles<br/>+ aggregates)]
+        Redis[(Redis<br/>Identity Graph)]
     end
 
     subgraph Query Layer
@@ -46,6 +46,131 @@ graph TD
     StreamProc --> ClickHouse
     ClickHouse --> QuerySvc
     QuerySvc --> Dashboard
+```
+
+---
+
+## Table Responsibilities
+
+| Table                      | Purpose                                                         | Storage                                 | Key Characteristic                                                  |
+| -------------------------- | --------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------- |
+| **events**                 | Immutable raw product telemetry (`page_view`, `checkout`, etc.) | ClickHouse (`ReplacingMergeTree`)       | Columnar compression (10-100x), ordered for funnel/retention scans  |
+| **identity_graph**         | Maps `anonymous_id` and `device_id` to canonical `distinct_id`  | Redis (hot) + ClickHouse (durable)      | Sub-millisecond lookup in stream processor on every ingested event  |
+| **user_profiles**          | Latest user traits, cohort `first_seen_at`, and `anonymous_ids` | ClickHouse (`ReplacingMergeTree`)       | Deduplicated on `(project_id, distinct_id)` during background merge |
+| **event_counts_minutely**  | Continuous rollups of event counts + HyperLogLog unique sketches| ClickHouse (`AggregatingMergeTree` MV)  | Serves `< 100ms` dashboard time-series queries without raw scans    |
+| **experiment_assignments** | Variant exposure logs and goal conversion status per user       | ClickHouse (`ReplacingMergeTree`)       | Powers A/B conversion rates and statistical significance engines    |
+
+---
+
+## Detailed Field Descriptions
+
+### events (ClickHouse `ReplacingMergeTree`)
+
+| Column          | Type                    | Constraints / Engine Key                                       | Why It Exists                                                                                           |
+| --------------- | ----------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| project_id      | UUID                    | Partition/Sorting key #1                                       | Hard multi-tenant isolation prefix so every customer query prunes other tenants' granules immediately.  |
+| event_name      | LowCardinality(String)  | Sorting key #2                                                 | Dictionary-encoded action name; placing it early in `ORDER BY` skips 99% of data on funnel queries.     |
+| distinct_id     | String                  | Sorting key #3                                                 | Canonical user identifier (resolved via `identity_graph`) grouping cross-device user journeys.          |
+| event_time      | DateTime64(3)           | Partitioned `toYYYYMM(event_time)`, Sorting key #4             | Client-side business timestamp (clock-skew adjusted) used for funnels, retention, and late events.      |
+| insert_id       | String                  | Sorting key #5 (dedup key)                                     | Client-generated UUID dropped in stream dedup and collapsed by `ReplacingMergeTree` on SDK retries.     |
+| anonymous_id    | String                  | NOT NULL                                                       | Pre-login SDK cookie/install UUID preserved so pre-login events can be stitched retroactively.          |
+| device_id       | String                  | NOT NULL                                                       | Hardware/browser identifier linking multiple anonymous sessions on the same device.                     |
+| session_id      | UUID                    | Assigned by Streamizer                                         | Groups events separated by `<= 30` minutes of inactivity for session-duration and bounce metrics.       |
+| properties_json | Map(String, String)     | Columnar dynamic sub-columns                                   | Arbitrary customer event properties (`plan`, `cart_value`) without per-tenant schema migrations.        |
+| country / city  | LowCardinality(String)  | Enriched at Collector                                          | Derived from client IP at ingest (IP discarded afterward if privacy mode enabled).                      |
+| device_info     | String (JSON)           | Enriched from User-Agent                                       | OS, browser, app version, and screen dimensions for platform breakdown charts.                          |
+
+**Why `ORDER BY (project_id, event_name, distinct_id, event_time, insert_id)` in ClickHouse?** Unlike OLTP databases that create B-tree indexes per column, ClickHouse physically sorts columnar blocks on disk by the sorting key and keeps a sparse primary index in RAM (1 mark per 8,192 rows). Putting `(project_id, event_name, distinct_id)` first lets both single-event trends and per-user funnel window functions stream contiguous compressed blocks sequentially.
+
+### identity_graph (Redis + ClickHouse) & user_profiles (ClickHouse)
+
+| Column                         | Type             | Constraints                     | Why It Exists                                                                                           |
+| ------------------------------ | ---------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| identity_graph.project_id      | UUID             | PK (composite)                  | Prevents `anonymous_id` collisions or cross-project identity leakage.                                   |
+| identity_graph.alias_id        | STRING           | PK (composite, Redis Hash key)  | Either `anonymous_id` or `device_id` looked up on every incoming event in `< 1ms`.                      |
+| identity_graph.distinct_id     | STRING           | NOT NULL                        | Canonical authenticated `user_id` written when the SDK fires `identify(user_id)`.                       |
+| identity_graph.linked_at       | TIMESTAMP        | NOT NULL                        | Audit timestamp used to bound retroactive backfills of recent pre-login events.                         |
+| user_profiles.project_id       | UUID             | PK (composite)                  | Tenant namespace.                                                                                       |
+| user_profiles.distinct_id      | String           | PK (composite)                  | Canonical user profile key.                                                                             |
+| user_profiles.anonymous_ids    | `Array(String)`  | NOT NULL                        | All known device/anonymous aliases merged into this profile.                                            |
+| user_profiles.traits_json      | String (JSON)    | Merged on `identify`            | Latest mutable user attributes (`tier = "enterprise"`, `company = "Acme"`) for cohort filtering.        |
+| user_profiles.first_seen_at    | DateTime64(3)    | Immutable once set              | Anchors Week-0 acquisition cohorts for N-week retention matrices.                                       |
+| user_profiles.last_seen_at     | DateTime64(3)    | Updated by stream processor     | Powers DAU/WAU/MAU stickiness and churn-risk cohorts.                                                   |
+| user_profiles.total_events     | UInt64           | Monotonic counter               | Power-user segmentation metric.                                                                         |
+
+### event_counts_minutely (`AggregatingMergeTree`) & experiment_assignments
+
+| Column                                | Type                                       | Constraints                  | Why It Exists                                                                                           |
+| ------------------------------------- | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| event_counts_minutely.project_id      | UUID                                       | PK (composite)               | Tenant partition prefix.                                                                                |
+| event_counts_minutely.event_name      | LowCardinality(String)                     | PK (composite)               | Pre-aggregated event type.                                                                              |
+| event_counts_minutely.minute_bucket   | DateTime                                   | PK (composite)               | `toStartOfMinute(event_time)`; supports rolling up to hourly/daily/monthly in milliseconds.             |
+| event_counts_minutely.count           | `SimpleAggregateFunction(sum, UInt64)`     | Incremental sum              | Exact event count merged automatically even when late-arriving offline mobile events land days later.   |
+| event_counts_minutely.unique_users    | `AggregateFunction(uniqHLL12, String)`     | 12 KB HyperLogLog sketch     | Unionable HLL sketch: merging 30 days of minute buckets yields unique monthly users without raw scans!  |
+| experiment_assignments.project_id     | UUID                                       | PK (composite)               | Tenant namespace.                                                                                       |
+| experiment_assignments.experiment_id  | UUID                                       | PK (composite)               | Experiment identifier.                                                                                  |
+| experiment_assignments.distinct_id    | String                                     | PK (composite)               | Exposed user.                                                                                           |
+| experiment_assignments.variant_key    | LowCardinality(String)                     | NOT NULL                     | Assigned bucket (`control`, `treatment_a`).                                                             |
+| experiment_assignments.assigned_at    | DateTime64(3)                              | NOT NULL                     | Exposure timestamp; conversions are only counted if `conversion_time >= assigned_at`.                   |
+| experiment_assignments.converted      | Boolean                                    | DEFAULT false                | Flipped to `true` when the user emits the experiment's target goal event.                               |
+| experiment_assignments.converted_at   | Nullable(DateTime64(3))                    | NULLABLE                     | Time-to-convert metric for survival/experiment analysis.                                                |
+
+---
+
+## ER Diagram
+
+```mermaid
+erDiagram
+    identity_graph ||..o{ events : "resolves anonymous_id to distinct_id"
+    user_profiles ||--o{ events : "groups journey by (project_id, distinct_id)"
+    events ||..o{ event_counts_minutely : "materialized view aggregates count + HLL"
+    user_profiles ||--o{ experiment_assignments : "tracks variant exposure and conversion"
+
+    events {
+        UUID project_id PK
+        VARCHAR event_name PK
+        STRING distinct_id PK
+        TIMESTAMP event_time PK
+        STRING insert_id PK
+        STRING anonymous_id
+        STRING device_id
+        UUID session_id
+        MAP properties_json
+        VARCHAR country
+        VARCHAR city
+        JSONB device_info
+    }
+    identity_graph {
+        UUID project_id PK
+        STRING alias_id PK
+        STRING distinct_id
+        TIMESTAMP linked_at
+    }
+    user_profiles {
+        UUID project_id PK
+        STRING distinct_id PK
+        ARRAY anonymous_ids
+        JSONB traits_json
+        TIMESTAMP first_seen_at
+        TIMESTAMP last_seen_at
+        BIGINT total_events
+    }
+    event_counts_minutely {
+        UUID project_id PK
+        VARCHAR event_name PK
+        TIMESTAMP minute_bucket PK
+        BIGINT count
+        HLL_SKETCH unique_users
+    }
+    experiment_assignments {
+        UUID project_id PK
+        UUID experiment_id PK
+        STRING distinct_id PK
+        VARCHAR variant_key
+        TIMESTAMP assigned_at
+        BOOLEAN converted
+        TIMESTAMP converted_at
+    }
 ```
 
 ---
@@ -114,26 +239,26 @@ flowchart TD
     G --> H[Write to Kafka]
     H --> I[Stream Processor]
     I --> J[Query Redis Identity Graph]
-    J --> K{anonymous_id\nmapped?}
+    J --> K{anonymous_id<br/>mapped?}
     K -- Yes --> L[Set distinct_id from mapping]
-    K -- No --> M[Use anonymous_id\nas temporary distinct_id]
-    L --> N[Assign session_id\n30-min inactivity window]
+    K -- No --> M[Use anonymous_id<br/>as temporary distinct_id]
+    L --> N[Assign session_id<br/>30-min inactivity window]
     M --> N
-    N --> O{Duplicate\ninsert_id?}
+    N --> O{Duplicate<br/>insert_id?}
     O -- Yes --> P[Drop event]
     O -- No --> Q[Batch insert to ClickHouse]
     Q --> R[Update user_profiles]
-    Q --> S[Materialized view updates\nevent_counts_minutely]
+    Q --> S[Materialized view updates<br/>event_counts_minutely]
 ```
 
 ### Identity Resolution Flow
 
 ```mermaid
 flowchart TD
-    A[identify call arrives:\nanonymous_id + user_id] --> B[Store in Redis:\nanonymous_id -> user_id]
-    B --> C[Store in Redis:\ndevice_id -> user_id]
-    C --> D[Retroactively update\nrecent events]
-    D --> E[Add anonymous_id to\nuser_profiles.anonymous_ids array]
+    A[identify call arrives:<br/>anonymous_id + user_id] --> B[Store in Redis:<br/>anonymous_id -> user_id]
+    B --> C[Store in Redis:<br/>device_id -> user_id]
+    C --> D[Retroactively update<br/>recent events]
+    D --> E[Add anonymous_id to<br/>user_profiles.anonymous_ids array]
 
     F[New event arrives] --> G[Look up anonymous_id in Redis]
     G --> H{Mapping exists?}
@@ -141,7 +266,7 @@ flowchart TD
     H -- No --> J[Use anonymous_id as distinct_id]
 
     K[Same user logs in on Device B] --> L[Store anonymous_id_B -> user_id]
-    L --> M[Events from both devices\nnow attributed to same user]
+    L --> M[Events from both devices<br/>now attributed to same user]
 ```
 
 ---

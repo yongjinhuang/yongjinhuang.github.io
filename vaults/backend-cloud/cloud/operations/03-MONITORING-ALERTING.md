@@ -714,7 +714,7 @@ groups:
           slo: payment_api_availability
         annotations:
           summary: 'Fast burn rate — SLO budget depleting rapidly'
-          description: 'At this rate, the error budget will be exhausted in ~1 hour'
+          description: 'Burning 2% of 30-day error budget per hour (full budget exhausted in 50 hours at 14.4x)'
 ```
 
 ### AlertManager routing
@@ -748,9 +748,10 @@ route:
       receiver: slack-warnings
 
 receivers:
+  # Alertmanager does not expand env vars in YAML; mount secret files instead
   - name: pagerduty-platform
     pagerduty_configs:
-      - service_key: '{{ env "PAGERDUTY_KEY_PLATFORM" }}'
+      - service_key_file: '/etc/alertmanager/secrets/pagerduty_platform_key'
         description: '{{ .CommonAnnotations.summary }}'
         details:
           runbook: '{{ .CommonAnnotations.runbook }}'
@@ -758,7 +759,7 @@ receivers:
 
   - name: slack-warnings
     slack_configs:
-      - api_url: '{{ env "SLACK_WEBHOOK_URL" }}'
+      - api_url_file: '/etc/alertmanager/secrets/slack_webhook_url'
         channel: '#alerts-warnings'
         title: '{{ .CommonAnnotations.summary }}'
         text: '{{ .CommonAnnotations.description }}'

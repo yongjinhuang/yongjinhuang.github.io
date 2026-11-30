@@ -11,6 +11,7 @@ Caching is the single most impactful performance optimization in backend systems
 | System | One-Liner | Best For |
 | ------ | --------- | -------- |
 | **Redis** | Swiss army knife: data structures, caching, pub/sub, streams | Most caching use cases, sessions, rate limiting |
+| **Valkey** | Linux Foundation BSD-3 fork of Redis 7.2 (drop-in compatible) | Open-source Redis replacement (AWS ElastiCache, GCP Memorystore) |
 | **Memcached** | Simple, multi-threaded key-value cache | Pure caching with high concurrency |
 | **KeyDB** | Multi-threaded Redis fork | Redis workloads needing multi-threading |
 

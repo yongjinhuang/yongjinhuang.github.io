@@ -376,5 +376,5 @@ aws cloudformation create-change-set \
 | Replacement updates       | Some property changes cause resource replacement (new physical ID). Always check change set before applying.                |
 | CloudFormation drift      | Resources modified outside CFN will drift. Run drift detection regularly. Drifted resources are not auto-corrected.         |
 | CDK bootstrap required    | CDK deploy fails in new accounts/regions without `cdk bootstrap`. Each account-region pair needs bootstrapping once.        |
-| Template size limits      | 51,200 bytes for direct upload, 460,800 bytes via S3. Use S3 for larger templates.                                          |
+| Template size limits      | 51,200 bytes for direct upload, 1 MB (1,000,000 bytes) via S3. Use S3 for larger templates.                                 |
 | Deletion protection       | Enable `termination-protection` on production stacks to prevent accidental deletion.                                        |

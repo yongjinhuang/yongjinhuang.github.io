@@ -261,9 +261,9 @@ A union filesystem (UnionFS) merges multiple directories (layers) into a single 
 +------------------------------------------+
 |           Upper (writable layer)          |  <-- Container's changes go here
 +------------------------------------------+
-|           Lower 3 (read-only)             |  <-- FROM python:3.12
+|           Lower 3 (read-only, top)        |  <-- COPY app.py /app/
 |           Lower 2 (read-only)             |  <-- RUN pip install flask
-|           Lower 1 (read-only)             |  <-- COPY app.py /app/
+|           Lower 1 (read-only, base)       |  <-- FROM python:3.12
 +------------------------------------------+
 ```
 

@@ -92,6 +92,322 @@ This means:
 # For databases, this is terrible. Always use volumes for data directories.
 ```
 
+### 2.4 Interactive OverlayFS Lab
+
+Trigger real container syscalls below to watch how Linux OverlayFS resolves top-down lookups across `upperdir` and `lowerdir`, stages atomic `copy_up` copies through `workdir/`, and masks deleted read-only files with `c 0,0` character-device whiteouts.
+
+```html preview title="OverlayFS Union Mount, Copy-on-Write (copy_up) & Whiteout Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .toolbar-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted); margin-right: 4px;
+  }
+  button {
+    font: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 5px 9px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  }
+  button:hover { border-color: var(--accent); }
+  button:active { transform: translateY(1px); }
+  button.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  button.reset-btn { margin-left: auto; color: var(--muted); background: transparent; }
+  .grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    align-items: stretch;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .kpi {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 8px;
+  }
+  .kpi-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .trace-box {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 9px; font-size: 11.5px; flex: 1;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .trace-title { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .step-pill {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10.5px;
+    font-weight: 700; margin-right: 4px;
+  }
+  .pill-good { background: rgba(5, 150, 105, 0.15); color: var(--good); }
+  .pill-warn { background: rgba(217, 119, 6, 0.16); color: var(--warn); }
+  .pill-bad { background: rgba(220, 38, 38, 0.15); color: var(--bad); }
+  .merged-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .file-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    padding: 2px 7px; border-radius: 5px; border: 1px solid var(--border); background: var(--panel);
+  }
+  .file-chip.upper { border-color: var(--warn); color: var(--warn); font-weight: 600; }
+  .file-chip.new { border-color: var(--good); color: var(--good); font-weight: 600; }
+  .file-chip.hidden { text-decoration: line-through; opacity: 0.55; border-style: dashed; color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar" role="toolbar" aria-label="Container filesystem syscalls">
+    <span class="toolbar-label">Syscall:</span>
+    <button type="button" id="op-cat" class="mono">cat /app/app.py</button>
+    <button type="button" id="op-cow" class="mono">write 1B &rarr; /opt/model.bin</button>
+    <button type="button" id="op-rm" class="mono">rm /app/config.json</button>
+    <button type="button" id="op-touch" class="mono">touch /tmp/run.pid</button>
+    <button type="button" id="op-reset" class="reset-btn">Reset Container</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <svg id="ovl-svg" viewBox="0 0 520 296" width="100%" height="auto" role="img" aria-label="OverlayFS four-directory stack diagram"></svg>
+    </div>
+
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">upperdir RW Delta</div>
+          <div class="kpi-val" id="kpi-upper">0 KB</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">lowerdir RO Total</div>
+          <div class="kpi-val" id="kpi-lower">176.0 MB</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Last Op Copy-Up</div>
+          <div class="kpi-val" id="kpi-amp">0 B</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Lookup Winner</div>
+          <div class="kpi-val" id="kpi-src" style="font-size:12.5px">Mount Ready</div>
+        </div>
+      </div>
+
+      <div class="trace-box">
+        <div class="trace-title">merged/ Unified VFS View (PID 1)</div>
+        <div class="merged-list" id="merged-files"></div>
+        <div class="trace-title" style="margin-top:4px">Kernel VFS / OverlayFS Trace</div>
+        <div id="trace-desc">Click any container syscall above to inspect lookup order, copy-up staging in <code class="mono">workdir/</code>, or character-device whiteouts.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = {
+    modelCopiedUp: false,
+    modelWrites: 0,
+    configDeleted: false,
+    pidCreated: false,
+    activeOp: 'init',
+    lastCopyBytes: '0 B',
+    winner: 'lowerdir (RO)',
+    traceHtml: 'Container started: <code class="mono">upperdir/</code> is empty (0 KB). All reads resolve directly to shared <code class="mono">lowerdir</code> inodes in host page cache.'
+  };
+
+  function setActiveBtn(id) {
+    ['op-cat', 'op-cow', 'op-rm', 'op-touch'].forEach(function(bid) {
+      var el = document.getElementById(bid);
+      if (el) el.classList.toggle('active', bid === id);
+    });
+  }
+
+  document.getElementById('op-cat').addEventListener('click', function() {
+    setActiveBtn('op-cat');
+    state.activeOp = 'cat';
+    state.lastCopyBytes = '0 B (Zero CoW)';
+    state.winner = 'Lower 3 (ino 8120)';
+    state.traceHtml = '<span class="step-pill pill-good">READ HIT</span> <code class="mono">open("/app/app.py", O_RDONLY)</code> checks <code class="mono">upperdir</code> (miss) &rarr; hits <code class="mono">Lower 3</code> immediately. Returns read-only inode <code class="mono">8120</code> with zero copy-up.';
+    render();
+  });
+
+  document.getElementById('op-cow').addEventListener('click', function() {
+    setActiveBtn('op-cow');
+    state.modelWrites += 1;
+    if (!state.modelCopiedUp) {
+      state.modelCopiedUp = true;
+      state.activeOp = 'cow-first';
+      state.lastCopyBytes = '128.0 MB (copy_up!)';
+      state.winner = 'upperdir (ino 9901)';
+      state.traceHtml = '<span class="step-pill pill-warn">COPY_UP</span> First <code class="mono">O_WRONLY</code> on <code class="mono">/opt/model.bin</code> copies all <b>128 MB</b> from <code class="mono">Lower 2</code> into <code class="mono">workdir/</code>, atomically renames to <code class="mono">upperdir</code> (<code class="mono">ino 9901</code>), then writes 1 byte!';
+    } else {
+      state.activeOp = 'cow-subseq';
+      state.lastCopyBytes = '0 B (Already Upper)';
+      state.winner = 'upperdir (ino 9901)';
+      state.traceHtml = '<span class="step-pill pill-good">DIRECT RW</span> Write #' + state.modelWrites + ' hits <code class="mono">upperdir/opt/model.bin</code> directly. No second <code class="mono">copy_up</code> needed; <code class="mono">Lower 2</code> remains untouched.';
+    }
+    render();
+  });
+
+  document.getElementById('op-rm').addEventListener('click', function() {
+    setActiveBtn('op-rm');
+    state.configDeleted = true;
+    state.activeOp = 'rm';
+    state.lastCopyBytes = '0 B (mknod c 0,0)';
+    state.winner = 'Whiteout (ENOENT)';
+    state.traceHtml = '<span class="step-pill pill-bad">WHITEOUT</span> <code class="mono">unlink("/app/config.json")</code> creates char device <code class="mono">c 0,0</code> in <code class="mono">upperdir</code>. <code class="mono">merged/</code> hides the file, but the 2 KB blob still lives in immutable <code class="mono">Lower 3</code>!';
+    render();
+  });
+
+  document.getElementById('op-touch').addEventListener('click', function() {
+    setActiveBtn('op-touch');
+    state.pidCreated = true;
+    state.activeOp = 'touch';
+    state.lastCopyBytes = '0 B (New Upper Inode)';
+    state.winner = 'upperdir (ino 9905)';
+    state.traceHtml = '<span class="step-pill pill-good">O_CREAT</span> New file <code class="mono">/tmp/run.pid</code> (4 KB) is allocated directly inside <code class="mono">upperdir</code> (<code class="mono">ino 9905</code>) without touching any lower layer.';
+    render();
+  });
+
+  document.getElementById('op-reset').addEventListener('click', function() {
+    setActiveBtn('');
+    state = {
+      modelCopiedUp: false, modelWrites: 0, configDeleted: false, pidCreated: false,
+      activeOp: 'init', lastCopyBytes: '0 B', winner: 'Mount Ready',
+      traceHtml: 'Container reset: <code class="mono">upperdir/</code> cleared back to 0 KB. Immutable <code class="mono">lowerdir</code> layers unchanged.'
+    };
+    render();
+  });
+
+  function render() {
+    var upperKB = (state.modelCopiedUp ? 128 * 1024 : 0) + (state.pidCreated ? 4 : 0);
+    var upperStr = upperKB >= 1024 ? (upperKB / 1024).toFixed(1) + ' MB' : upperKB + ' KB';
+    document.getElementById('kpi-upper').textContent = upperStr;
+    document.getElementById('kpi-amp').textContent = state.lastCopyBytes;
+    document.getElementById('kpi-src').textContent = state.winner;
+    document.getElementById('trace-desc').innerHTML = state.traceHtml;
+
+    var files = [
+      { name: '/app/app.py (L3)', cls: '' },
+      { name: state.configDeleted ? '/app/config.json (hidden)' : '/app/config.json (L3)', cls: state.configDeleted ? 'hidden' : '' },
+      { name: state.modelCopiedUp ? '/opt/model.bin (upper v' + state.modelWrites + ')' : '/opt/model.bin (L2)', cls: state.modelCopiedUp ? 'upper' : '' },
+      { name: '/bin/python3 (L1)', cls: '' }
+    ];
+    if (state.pidCreated) files.push({ name: '/tmp/run.pid (upper)', cls: 'new' });
+    document.getElementById('merged-files').innerHTML = files.map(function(f) {
+      return '<span class="file-chip ' + f.cls + '">' + f.name + '</span>';
+    }).join('');
+
+    var upperItems = [];
+    if (state.modelCopiedUp) upperItems.push('/opt/model.bin [128MB RW]');
+    if (state.configDeleted) upperItems.push('config.json [c 0,0 whiteout]');
+    if (state.pidCreated) upperItems.push('/tmp/run.pid [4KB new]');
+    var upperText = upperItems.length ? upperItems.join('  |  ') : '(empty — 0 bytes modified yet)';
+
+    var workActive = state.activeOp === 'cow-first';
+    var arrowSvg = '';
+    if (state.activeOp === 'cat') {
+      arrowSvg = '<path d="M 456 46 L 456 156" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#arr-good)"/>' +
+        '<text x="448" y="103" text-anchor="end" font-size="10" font-weight="700" fill="var(--good)">VFS lookup &rarr; L3 hit</text>';
+    } else if (state.activeOp === 'cow-first') {
+      arrowSvg = '<path d="M 442 206 L 442 92" stroke="var(--warn)" stroke-width="2.8" marker-end="url(#arr-warn)"/>' +
+        '<text x="434" y="138" text-anchor="end" font-size="10" font-weight="700" fill="var(--warn)">copy_up 128 MB via workdir</text>';
+    } else if (state.activeOp === 'cow-subseq' || state.activeOp === 'touch') {
+      arrowSvg = '<path d="M 456 46 L 456 84" stroke="var(--good)" stroke-width="2.5" marker-end="url(#arr-good)"/>' +
+        '<text x="448" y="69" text-anchor="end" font-size="10" font-weight="700" fill="var(--good)">direct upperdir write</text>';
+    } else if (state.activeOp === 'rm') {
+      arrowSvg = '<path d="M 456 96 L 456 154" stroke="var(--bad)" stroke-width="2.2" stroke-dasharray="3 3"/>' +
+        '<text x="448" y="132" text-anchor="end" font-size="10" font-weight="700" fill="var(--bad)">c 0,0 masks Lower 3</text>';
+    }
+
+    var svg = '' +
+      '<defs>' +
+        '<marker id="arr-good" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--good)"/></marker>' +
+        '<marker id="arr-warn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--warn)"/></marker>' +
+      '</defs>' +
+      // Merged layer
+      '<rect x="12" y="10" width="496" height="44" rx="7" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.8"/>' +
+      '<text x="22" y="27" font-size="11.5" font-weight="700" fill="var(--accent)">merged/ (Unified Container Mount Point)</text>' +
+      '<text x="22" y="43" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--ink)">Visible: app.py' +
+        (state.configDeleted ? '' : ', config.json') + ', model.bin' + (state.modelCopiedUp ? '*' : '') + ', python3' + (state.pidCreated ? ', run.pid+' : '') + '</text>' +
+
+      // Upper + Workdir row
+      '<rect x="12" y="66" width="356" height="52" rx="7" fill="var(--panel-alt)" stroke="' + (upperItems.length ? 'var(--warn)' : 'var(--border)') + '" stroke-width="1.5"/>' +
+      '<text x="22" y="84" font-size="11" font-weight="700" fill="var(--ink)">upperdir/ (Writable Container Layer)</text>' +
+      '<text x="22" y="103" font-size="10" font-family="ui-monospace, monospace" fill="' + (upperItems.length ? 'var(--warn)' : 'var(--muted)') + '">' + upperText + '</text>' +
+
+      '<rect x="376" y="66" width="132" height="52" rx="7" fill="var(--panel-alt)" stroke="' + (workActive ? 'var(--warn)' : 'var(--border)') + '" stroke-dasharray="4 2" stroke-width="1.4"/>' +
+      '<text x="386" y="84" font-size="10.5" font-weight="700" fill="var(--muted)">workdir/</text>' +
+      '<text x="386" y="102" font-size="9.8" font-family="ui-monospace, monospace" fill="' + (workActive ? 'var(--warn)' : 'var(--muted)') + '">' + (workActive ? 'staging 128MB!' : 'atomic staging') + '</text>' +
+
+      // Lower 3
+      '<rect x="12" y="132" width="496" height="44" rx="7" fill="var(--panel)" stroke="' + (state.activeOp === 'cat' ? 'var(--good)' : 'var(--border)') + '" stroke-width="1.4"/>' +
+      '<text x="22" y="149" font-size="11" font-weight="700" fill="var(--ink)">Lower 3 (Top RO) — COPY app/ /app/</text>' +
+      '<text x="22" y="166" font-size="10" font-family="ui-monospace, monospace" fill="var(--muted)">/app/app.py (4KB, ino 8120)  |  /app/config.json (2KB, ino 8121 — immutable)</text>' +
+
+      // Lower 2
+      '<rect x="12" y="186" width="496" height="44" rx="7" fill="var(--panel)" stroke="' + (state.activeOp === 'cow-first' ? 'var(--warn)' : 'var(--border)') + '" stroke-width="1.4"/>' +
+      '<text x="22" y="203" font-size="11" font-weight="700" fill="var(--ink)">Lower 2 (Mid RO) — COPY model.bin &amp; pip install</text>' +
+      '<text x="22" y="220" font-size="10" font-family="ui-monospace, monospace" fill="var(--muted)">/opt/model.bin (128MB, ino 5402)  |  /usr/lib/flask/ (14MB)</text>' +
+
+      // Lower 1
+      '<rect x="12" y="240" width="496" height="44" rx="7" fill="var(--panel)" stroke="var(--border)" stroke-width="1.4"/>' +
+      '<text x="22" y="257" font-size="11" font-weight="700" fill="var(--ink)">Lower 1 (Base RO) — FROM python:3.12-slim</text>' +
+      '<text x="22" y="274" font-size="10" font-family="ui-monospace, monospace" fill="var(--muted)">/bin/python3 (34MB, ino 1044)  |  /lib/x86_64-linux-gnu/libc.so.6</text>' +
+      arrowSvg;
+
+    document.getElementById('ovl-svg').innerHTML = svg;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 3. Image Manifest and Config

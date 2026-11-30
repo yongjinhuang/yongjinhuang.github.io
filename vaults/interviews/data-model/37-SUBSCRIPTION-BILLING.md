@@ -191,7 +191,7 @@ erDiagram
     }
     plan_prices {
         UUID price_id PK
-        PLANS plan_id FK
+        UUID plan_id FK
         ENUM billing_interval
         ENUM pricing_model
         INT unit_amount_cents
@@ -199,7 +199,7 @@ erDiagram
         VARCHAR meter_name
     }
     price_tiers {
-        COMPOSITE price_id PK, FK
+        UUID price_id PK, FK
         INT tier_start PK
         INT tier_end
         INT unit_amount
@@ -207,22 +207,22 @@ erDiagram
     }
     subscriptions {
         UUID subscription_id PK
-        CUSTOMERS customer_id FK
-        PLANS plan_id FK
-        PLAN_PRICES price_id FK
+        UUID customer_id FK
+        UUID plan_id FK
+        UUID price_id FK
         ENUM status
         INT quantity
         TIMESTAMP trial_end
         TIMESTAMP current_period_start
         TIMESTAMP current_period_end
         INT billing_anchor_day
-        COUPONS coupon_id FK
+        UUID coupon_id FK
         BOOLEAN cancel_at_period_end
     }
     invoices {
         UUID invoice_id PK
-        SUBSCRIPTIONS subscription_id FK
-        CUSTOMERS customer_id FK
+        UUID subscription_id FK
+        UUID customer_id FK
         ENUM status
         INT subtotal
         INT discount
@@ -235,7 +235,7 @@ erDiagram
     }
     invoice_line_items {
         UUID line_id PK
-        INVOICES invoice_id FK
+        UUID invoice_id FK
         ENUM type
         TEXT description
         INT quantity
@@ -244,17 +244,17 @@ erDiagram
     }
     payments {
         UUID payment_id PK
-        INVOICES invoice_id FK
+        UUID invoice_id FK
         INT amount
         ENUM status
-        PAYMENT_METHODS payment_method_id FK
+        UUID payment_method_id FK
         VARCHAR idempotency_key UK
         INT attempt_number
         TIMESTAMP next_retry_at
     }
     usage_events {
         UUID event_id PK
-        SUBSCRIPTIONS subscription_id FK
+        UUID subscription_id FK
         VARCHAR meter_name
         INT quantity
         TIMESTAMP timestamp

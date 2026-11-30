@@ -1,5 +1,9 @@
 # Teamwork & Collaboration
 
+[Back to Framework](./00-FRAMEWORK.md) | [Previous: Failure & Learning](./04-FAILURE-LEARNING.md)
+
+---
+
 ## What Interviewers Are Looking For
 
 Teamwork questions are among the most common in behavioral interviews because almost no meaningful engineering work happens in isolation. Interviewers are probing for several specific signals:
@@ -215,3 +219,7 @@ When telling teamwork stories, show that you can operate across this entire spec
 5. **Leading**: Setting direction and enabling the team to execute
 
 The strongest candidates have stories at multiple points on this spectrum. Prepare at least one story for each level.
+
+---
+
+_Next: [06 - Prioritization & Deadlines](./06-PRIORITIZATION-DEADLINES.md)_

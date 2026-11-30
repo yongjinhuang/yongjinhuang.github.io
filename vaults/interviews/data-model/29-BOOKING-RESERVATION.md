@@ -53,6 +53,166 @@ graph TD
 
 ---
 
+## Table Responsibilities
+
+| Table                | Purpose                                                       | Storage                   | Key Characteristic                                                |
+| -------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------- |
+| **listings**         | Host properties, geo-coordinates, guest capacity & base price | PostgreSQL + Geo Index    | Read-heavy property metadata synced to spatial search index       |
+| **pricing_rules**    | Dynamic seasonal, weekend, and early-bird price modifiers     | PostgreSQL                | Evaluated in priority order per night before checkout quote       |
+| **availability**     | Per-listing, per-date inventory row (`available/held/booked`) | PostgreSQL                | Composite PK `(listing_id, stay_date)` + `calendar_version` lock  |
+| **holds**            | 15-minute checkout locks with full `price_snapshot_json`      | PostgreSQL                | Prevents double-booking during payment entry; swept every minute  |
+| **bookings**         | Confirmed reservations, payout/refund policy, idempotency key | PostgreSQL                | Immutable financial contract once payment succeeds                |
+| **waitlist_entries** | Guest demand queue for sold-out dates                         | PostgreSQL                | Triggered on booking cancellation in priority order               |
+
+---
+
+## Detailed Field Descriptions
+
+### listings & pricing_rules (PostgreSQL)
+
+| Column                            | Type                                                 | Constraints              | Why It Exists                                                                                           |
+| --------------------------------- | ---------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| listings.listing_id               | UUID                                                 | PK                       | Unique property identifier.                                                                             |
+| listings.host_id                  | UUID                                                 | NOT NULL, INDEX          | Property owner receiving payouts and managing calendar blocks.                                          |
+| listings.title                    | VARCHAR(255)                                         | NOT NULL                 | Search result headline.                                                                                 |
+| listings.property_type            | ENUM('entire_home', 'private_room', 'hotel_room')    | NOT NULL, INDEX          | Core search filter dimension.                                                                           |
+| listings.lat / lng                | DECIMAL(9,6)                                         | NOT NULL                 | Coordinates indexed via PostGIS / H3 cells for bounding-box and radius queries.                         |
+| listings.timezone                 | VARCHAR(64)                                          | NOT NULL                 | IANA timezone (`America/Los_Angeles`) interpreting local `DATE` check-in/check-out cutoffs.             |
+| listings.max_guests               | INT                                                  | NOT NULL, CHECK (`> 0`)  | Enforces occupancy filter (`max_guests >= requested_guests`).                                           |
+| listings.amenities                | `VARCHAR[]`                                          | GIN INDEX                | Multi-select filter tags (`wifi`, `pool`, `ev_charger`).                                                |
+| listings.base_price_cents         | INT                                                  | NOT NULL, CHECK (`> 0`)  | Default nightly rate in cents when no `price_override` or `pricing_rules` match.                        |
+| listings.currency                 | VARCHAR(3)                                           | NOT NULL                 | ISO 4217 listing currency.                                                                              |
+| listings.cancellation_policy      | ENUM('flexible', 'moderate', 'strict')               | NOT NULL                 | Governs refund percentage based on days remaining before check-in.                                      |
+| pricing_rules.rule_id             | UUID                                                 | PK                       | Unique dynamic pricing rule identifier.                                                                 |
+| pricing_rules.listing_id          | UUID                                                 | FK -> listings, INDEX    | Property to which the rule applies.                                                                     |
+| pricing_rules.rule_type           | ENUM('seasonal', 'weekend', 'early_bird', 'length')  | NOT NULL                 | Categorizes rule evaluation logic.                                                                      |
+| pricing_rules.priority            | INT                                                  | NOT NULL                 | Resolves overlaps deterministically (`seasonal` > `weekend` > `early_bird`).                            |
+| pricing_rules.start_date/end_date | DATE                                                 | NULLABLE                 | Date window for seasonal/event rules (`NULL` for recurring weekend rules).                              |
+| pricing_rules.adjustment_factor   | DECIMAL(5,3)                                         | NOT NULL                 | Multiplier (e.g., `1.250` for +25% weekend surge, `0.900` for 10% early-bird discount).                 |
+
+### availability (PostgreSQL — Per-Date Inventory)
+
+| Column               | Type                                                   | Constraints                     | Why It Exists                                                                                           |
+| -------------------- | ------------------------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| listing_id           | UUID                                                   | PK (composite), FK -> listings  | Co-locates all calendar dates of one property in B-tree index order.                                    |
+| stay_date            | DATE                                                   | PK (composite)                  | Each night (`checkin <= stay_date < checkout`) is one explicit row—eliminating range-overlap races.     |
+| status               | ENUM('available', 'held', 'booked', 'blocked_by_host') | NOT NULL, INDEX                 | Only `available` rows can transition to `held`; `checkout` day itself stays `available` for next guest. |
+| price_override_cents | INT                                                    | NULLABLE                        | Explicit host override for a specific date (e.g., New Year's Eve), taking precedence over `pricing_rules`.|
+| hold_id              | UUID                                                   | FK -> holds, NULLABLE           | Points to the active 15-minute checkout hold locking this night.                                        |
+| booking_id           | UUID                                                   | FK -> bookings, NULLABLE        | Points to the confirmed booking occupying this night.                                                   |
+| calendar_version     | INT                                                    | NOT NULL, DEFAULT 1             | Optimistic lock incremented on every mutation; multi-night `UPDATE` must match expected row count `N`.  |
+
+**Why check `affected_rows == nights_count` during the optimistic `UPDATE`?** A 4-night stay updates 4 `availability` rows in one SQL statement (`WHERE listing_id = $1 AND stay_date = ANY($2) AND status = 'available' AND calendar_version = ANY($3)`). If a concurrent guest grabs even 1 overlapping night, PostgreSQL updates fewer than 4 rows, the transaction immediately rolls back, and double-booking is structurally impossible.
+
+### holds, bookings & waitlist_entries (PostgreSQL)
+
+| Column                               | Type                                                 | Constraints              | Why It Exists                                                                                           |
+| ------------------------------------ | ---------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| holds.hold_id                        | UUID                                                 | PK                       | Short-lived reservation lock created when the guest clicks "Reserve."                                   |
+| holds.listing_id                     | UUID                                                 | FK -> listings, INDEX    | Target property.                                                                                        |
+| holds.guest_id                       | UUID                                                 | NOT NULL, INDEX          | Guest completing checkout.                                                                              |
+| holds.checkin_date / checkout_date   | DATE                                                 | NOT NULL                 | Requested `[checkin, checkout)` date interval.                                                          |
+| holds.price_snapshot_json            | JSONB                                                | NOT NULL                 | Freezes per-night breakdown, cleaning fee, and taxes so host edits mid-checkout cannot alter the total. |
+| holds.status                         | ENUM('active', 'converted', 'expired', 'released')   | NOT NULL, INDEX          | Lifecycle state swept every minute by the `HoldExpiry` worker (`WHERE status='active' AND expires_at < NOW()`).|
+| holds.expires_at                     | TIMESTAMP                                            | NOT NULL, INDEX          | 15-minute TTL deadline protecting hosts from abandoned checkouts.                                       |
+| bookings.booking_id                  | UUID                                                 | PK                       | Confirmed reservation identifier.                                                                       |
+| bookings.listing_id                  | UUID                                                 | FK -> listings, INDEX    | Booked property.                                                                                        |
+| bookings.guest_id                    | UUID                                                 | NOT NULL, INDEX          | Confirmed guest.                                                                                        |
+| bookings.checkin_date / checkout_date| DATE                                                 | NOT NULL                 | Confirmed stay dates (`DATE`, not `TIMESTAMP`, avoiding DST/timezone off-by-one bugs).                  |
+| bookings.total_cents                 | INT                                                  | NOT NULL                 | Total charged in cents matching `holds.price_snapshot_json`.                                            |
+| bookings.cancellation_policy         | ENUM('flexible', 'moderate', 'strict')               | NOT NULL                 | Snapshotted at booking time so later policy edits by the host do not retroactively penalize the guest.  |
+| bookings.status                      | ENUM('confirmed', 'cancelled', 'completed')          | NOT NULL                 | Reservation state machine.                                                                              |
+| bookings.idempotency_key             | VARCHAR(64)                                          | UNIQUE, NOT NULL         | Prevents duplicate charges/bookings if the client retries confirmation.                                 |
+| waitlist_entries.waitlist_id         | UUID                                                 | PK                       | Demand capture entry for unavailable dates.                                                             |
+| waitlist_entries.listing_id          | UUID                                                 | FK -> listings, INDEX    | Desired property.                                                                                       |
+| waitlist_entries.guest_id            | UUID                                                 | NOT NULL                 | Interested guest.                                                                                       |
+| waitlist_entries.checkin_date/checkout| DATE                                                | NOT NULL                 | Desired date window matched on booking cancellation.                                                    |
+| waitlist_entries.priority_score      | INT                                                  | NOT NULL                 | Ranks waitlisted guests (FIFO timestamp + loyalty tier).                                                |
+| waitlist_entries.status              | ENUM('waiting', 'notified', 'converted', 'expired')  | NOT NULL                 | Tracks the 4-hour exclusive booking window once notified.                                               |
+| waitlist_entries.notified_at         | TIMESTAMP                                            | NULLABLE                 | Timestamp when cancellation alert was sent; drives cascade to the next guest on timeout.                |
+
+---
+
+## ER Diagram
+
+```mermaid
+erDiagram
+    listings ||--o{ pricing_rules : "configures dynamic rates"
+    listings ||--o{ availability : "has 1 row per calendar night"
+    listings ||--o{ holds : "locked temporarily at checkout"
+    listings ||--o{ bookings : "reserved for stay dates"
+    listings ||--o{ waitlist_entries : "queues demand when full"
+    holds ||--o{ availability : "marks nights status=held"
+    bookings ||--o{ availability : "marks nights status=booked"
+    holds ||--o| bookings : "converts into on payment"
+
+    listings {
+        UUID listing_id PK
+        UUID host_id
+        VARCHAR title
+        ENUM property_type
+        DECIMAL lat
+        DECIMAL lng
+        VARCHAR timezone
+        INT max_guests
+        ARRAY amenities
+        INT base_price_cents
+        VARCHAR currency
+        ENUM cancellation_policy
+    }
+    pricing_rules {
+        UUID rule_id PK
+        UUID listing_id FK
+        ENUM rule_type
+        INT priority
+        DATE start_date
+        DATE end_date
+        DECIMAL adjustment_factor
+    }
+    availability {
+        UUID listing_id PK, FK
+        DATE stay_date PK
+        ENUM status
+        INT price_override_cents
+        UUID hold_id FK
+        UUID booking_id FK
+        INT calendar_version
+    }
+    holds {
+        UUID hold_id PK
+        UUID listing_id FK
+        UUID guest_id
+        DATE checkin_date
+        DATE checkout_date
+        JSONB price_snapshot_json
+        ENUM status
+        TIMESTAMP expires_at
+    }
+    bookings {
+        UUID booking_id PK
+        UUID listing_id FK
+        UUID guest_id
+        DATE checkin_date
+        DATE checkout_date
+        INT total_cents
+        ENUM cancellation_policy
+        ENUM status
+        VARCHAR idempotency_key UK
+    }
+    waitlist_entries {
+        UUID waitlist_id PK
+        UUID listing_id FK
+        UUID guest_id
+        DATE checkin_date
+        DATE checkout_date
+        INT priority_score
+        ENUM status
+        TIMESTAMP notified_at
+    }
+```
+
+---
+
 ## Data Flow
 
 1. **Search listings** -- Guest searches by location (geo-query on lat/lng within radius), dates (check availability rows for status=available across the date range), guest count (max_guests >= requested), and filters (amenities, property_type).
@@ -99,7 +259,7 @@ flowchart TD
     E --> F[Compute per-night pricing via pricing_rules]
     F --> G[Guest clicks Reserve]
     G --> H[Create hold with 15-min TTL]
-    H --> I{UPDATE availability\nWHERE status=available\nAND version matches}
+    H --> I{UPDATE availability<br/>WHERE status=available<br/>AND version matches}
     I -- Row count matches --> J[Hold placed successfully]
     I -- Row count mismatch --> K[Dates unavailable - rollback]
     J --> L[Guest enters payment details]
@@ -114,7 +274,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph Hold Expiry
-        HE1[Background job scans holds\nwhere expires_at < NOW] --> HE2[Reset availability to available]
+        HE1[Background job scans holds<br/>where expires_at < NOW] --> HE2[Reset availability to available]
         HE2 --> HE3[Set hold status=expired]
         HE3 --> HE4[Increment calendar_version]
     end
@@ -123,9 +283,9 @@ flowchart TD
         C1[Guest cancels booking] --> C2[Apply refund policy]
         C2 --> C3[Reset availability to available]
         C3 --> C4[Set booking status=cancelled]
-        C4 --> C5{Waitlisted guests\nfor these dates?}
+        C4 --> C5{Waitlisted guests<br/>for these dates?}
         C5 -- Yes --> C6[Notify top-priority guest]
-        C6 --> C7{Guest books\nwithin window?}
+        C6 --> C7{Guest books<br/>within window?}
         C7 -- Yes --> C8[Waitlist status=converted]
         C7 -- No --> C9[Notify next guest]
         C5 -- No --> C10[Dates remain available]

@@ -360,14 +360,13 @@ type Author {
 
 type Asset {
   id: ID!
-  url: String!
+  url(transform: ImageTransformInput): String!
   title: String
   description: String
   contentType: String!
   width: Int
   height: Int
   size: Int!
-  url(transform: ImageTransformInput): String!
 }
 
 input ImageTransformInput {
@@ -1497,12 +1496,14 @@ Permission Check Algorithm:
     if override and override[action] is defined:
       return override[action]
 
-    // Fall back to role-based permission
-    return ROLE_PERMISSIONS[membership.role][action]
+    // Fall back to role-based permission ("YES" | "OWN" | "NO")
+    permission = ROLE_PERMISSIONS[membership.role][action]
 
     // Special case: "OWN" means only for entries created by this user
     if permission == "OWN":
       return entry.created_by == user.id
+
+    return permission == "YES"
 ```
 
 ### Comments and Change Requests

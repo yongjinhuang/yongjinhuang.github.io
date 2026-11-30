@@ -490,16 +490,16 @@ def solve_sudoku(board: list[list[str]]) -> None:
 
 ## 3. Time Complexity Analysis
 
-| Problem                 | # of Solutions | Time Complexity | Why                                               |
-| ----------------------- | -------------- | --------------- | ------------------------------------------------- |
-| Subsets                 | 2^n            | O(n \* 2^n)     | Include/exclude each element                      |
-| Permutations            | n!             | O(n \* n!)      | n choices, then n-1, then n-2...                  |
-| Combinations (k from n) | C(n,k)         | O(k \* C(n,k))  | Choosing k elements                               |
-| Combination Sum         | Varies         | O(n^(T/M))      | Depends on target and min value                   |
-| N-Queens                | ~n!            | O(n!)           | Constrained placement                             |
-| Word Search             | 4^L            | O(m*n * 4^L)    | 4 choices per cell, L depth                       |
-| Palindrome Partition    | 2^n            | O(n \* 2^n)     | Cut or don't cut at each position                 |
-| Sudoku                  | 9^empty        | O(9^E)          | 9 choices per empty cell (with pruning much less) |
+| Problem                 | # of Solutions | Time Complexity   | Why                                               |
+| ----------------------- | -------------- | ----------------- | ------------------------------------------------- |
+| Subsets                 | `2^n`          | `O(n * 2^n)`      | Include/exclude each element                      |
+| Permutations            | `n!`           | `O(n * n!)`       | `n` choices, then `n-1`, then `n-2`...            |
+| Combinations (k from n) | `C(n,k)`       | `O(k * C(n,k))`   | Choosing `k` elements                             |
+| Combination Sum         | Varies         | `O(n^(T/M))`      | Depends on target and min value                   |
+| N-Queens                | `~n!`          | `O(n!)`           | Constrained placement                             |
+| Word Search             | `4^L`          | `O(m * n * 4^L)`  | 4 choices per cell, `L` depth                     |
+| Palindrome Partition    | `2^n`          | `O(n * 2^n)`      | Cut or don't cut at each position                 |
+| Sudoku                  | `9^empty`      | `O(9^E)`          | 9 choices per empty cell (with pruning much less) |
 
 ---
 
@@ -558,13 +558,13 @@ def solve_sudoku(board: list[list[str]]) -> None:
 
 ## 6. Quick Reference
 
-| Pattern                 | When to Use               | Template                         | Time           | Key Detail                   |
-| ----------------------- | ------------------------- | -------------------------------- | -------------- | ---------------------------- |
-| Subsets                 | Generate power set        | `for i in range(start, n)`       | O(n \* 2^n)    | Start index prevents reuse   |
-| Permutations            | All orderings             | `for num in remaining`           | O(n \* n!)     | Track used elements          |
-| Combinations            | Choose k from n           | `for i in range(start, n)`       | O(k \* C(n,k)) | Stop when `len == k`         |
-| Combination Sum         | Target sum, reuse allowed | `backtrack(i, ...)`              | O(n^(T/M))     | Same index for reuse         |
-| Combination Sum II      | Target sum, no reuse      | `backtrack(i+1, ...)`            | O(2^n)         | Skip same-level duplicates   |
-| Grid search             | Find path in 2D           | `for dr,dc in directions`        | O(4^L)         | Mark/unmark visited          |
-| Constraint satisfaction | Place items under rules   | Check constraints before placing | Varies         | Use sets for fast validation |
-| Partitioning            | Split string/array        | `for end in range(start+1, n+1)` | O(n \* 2^n)    | Validate each partition      |
+| Pattern                 | When to Use               | Template                         | Time             | Key Detail                   |
+| ----------------------- | ------------------------- | -------------------------------- | ---------------- | ---------------------------- |
+| Subsets                 | Generate power set        | `for i in range(start, n)`       | `O(n * 2^n)`     | Start index prevents reuse   |
+| Permutations            | All orderings             | `for num in remaining`           | `O(n * n!)`      | Track used elements          |
+| Combinations            | Choose k from n           | `for i in range(start, n)`       | `O(k * C(n,k))`  | Stop when `len == k`         |
+| Combination Sum         | Target sum, reuse allowed | `backtrack(i, ...)`              | `O(n^(T/M))`     | Same index for reuse         |
+| Combination Sum II      | Target sum, no reuse      | `backtrack(i+1, ...)`            | `O(2^n)`         | Skip same-level duplicates   |
+| Grid search             | Find path in 2D           | `for dr,dc in directions`        | `O(4^L)`         | Mark/unmark visited          |
+| Constraint satisfaction | Place items under rules   | Check constraints before placing | Varies           | Use sets for fast validation |
+| Partitioning            | Split string/array        | `for end in range(start+1, n+1)` | `O(n * 2^n)`     | Validate each partition      |

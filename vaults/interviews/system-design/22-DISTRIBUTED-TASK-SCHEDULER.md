@@ -570,17 +570,21 @@ class TaskQueue:
         self.DELAYED_KEY = "tasks:delayed"
         self.INFLIGHT_KEY = "tasks:inflight"
 
-    def enqueue(self, task: dict, queue: str, priority: int = 0,
+    VALID_PRIORITIES = ("high", "normal", "low")
+
+    def enqueue(self, task: dict, queue: str, priority: str = "normal",
                 delay_seconds: float = 0) -> str:
-        task_json = json.dumps(task)
+        if priority not in self.VALID_PRIORITIES:
+            raise ValueError(f"Invalid priority '{priority}'; expected one of {self.VALID_PRIORITIES}")
+        task_payload = {**task, "queue": queue, "priority": priority}
+        task_json = json.dumps(task_payload)
         if delay_seconds > 0:
             execute_at = time.time() + delay_seconds
             self.redis.zadd(self.DELAYED_KEY, {task_json: execute_at})
         else:
-            # Score = -priority so highest priority is dequeued first
-            score = -priority * 1e12 + time.time()
+            # FIFO ordering within the dedicated priority ZSET key
             key = self.QUEUE_KEY.format(task_queue=queue, priority=priority)
-            self.redis.zadd(key, {task_json: score})
+            self.redis.zadd(key, {task_json: time.time()})
         return task["id"]
 
     def dequeue(self, queue: str, worker_id: str) -> dict | None:
@@ -613,7 +617,10 @@ class TaskQueue:
             pipe = self.redis.pipeline()
             pipe.zrem(self.DELAYED_KEY, task_json)
             pipe.zadd(
-                self.QUEUE_KEY.format(task_queue=task["queue"], priority="normal"),
+                self.QUEUE_KEY.format(
+                    task_queue=task["queue"],
+                    priority=task.get("priority", "normal")
+                ),
                 {task_json: time.time()}
             )
             pipe.execute()
@@ -1511,13 +1518,13 @@ BEGIN
   INSERT INTO workflow_executions_archive
   SELECT we.* FROM workflow_executions we
   JOIN namespaces n ON we.namespace_id = n.id
-  WHERE we.status IN ('SUCCESS', 'FAILED', 'CANCELLED')
+  WHERE we.status IN ('COMPLETED', 'FAILED', 'CANCELLED', 'TIMED_OUT')
     AND we.closed_at < NOW() - (n.retention_days || ' days')::interval;
 
   DELETE FROM workflow_executions we
   USING namespaces n
   WHERE we.namespace_id = n.id
-    AND we.status IN ('SUCCESS', 'FAILED', 'CANCELLED')
+    AND we.status IN ('COMPLETED', 'FAILED', 'CANCELLED', 'TIMED_OUT')
     AND we.closed_at < NOW() - (n.retention_days || ' days')::interval;
 END;
 $$;

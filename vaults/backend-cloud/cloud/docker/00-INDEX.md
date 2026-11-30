@@ -55,13 +55,13 @@ Docker is the industry-standard tool for packaging and running applications in c
 | 2017-01 | 1.13     | Docker Compose v3, `docker system prune`                 |
 | 2017-03 | 17.03    | Moby Project, multi-stage builds, new versioning (YY.MM) |
 | 2017-06 | 17.06    | Docker CE/EE split, secrets management                   |
-| 2018-11 | 18.09    | BuildKit as default builder backend                      |
+| 2018-11 | 18.09    | BuildKit introduced as opt-in builder (`DOCKER_BUILDKIT=1`) |
 | 2019-07 | 19.03    | Rootless mode (experimental), GPU support                |
 | 2020-06 | 19.03.12 | cgroups v2 support                                       |
 | 2020-12 | 20.10    | Compose v2 (Go rewrite), cgroups v2 GA                   |
 | 2021-08 | 20.10.8  | Docker Desktop licensing changes                         |
 | 2022-05 | 20.10.16 | Compose v2 GA, `docker compose` (no hyphen)              |
-| 2023-02 | 23.0     | New versioning again, containerd image store             |
+| 2023-02 | 23.0     | BuildKit default builder on Docker Engine, containerd image store |
 | 2023-07 | 24.0     | containerd image store GA, `docker init`                 |
 | 2024-03 | 25.0     | CDI device support, improved OCI support                 |
 | 2024-10 | 27.0     | Compose Watch GA, improved BuildKit                      |

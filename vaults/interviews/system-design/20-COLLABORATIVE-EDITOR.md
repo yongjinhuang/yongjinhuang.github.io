@@ -78,7 +78,7 @@ Storage:
 Snapshots:
   Snapshot every 500 ops:    Reduces replay cost
   Snapshot size:             100 KB
-  New snapshots/day:         1M active docs x 10 snapshots = 10 snapshots
+  New snapshots/day:         1M active docs x 10 snapshots = 10M snapshots
   Snapshot storage/day:      10M x 100 KB = 1 TB/day
 
 Bandwidth:
@@ -404,6 +404,398 @@ apply(apply(doc, op1), op2') == apply(apply(doc, op2), op1')
 
 This is the convergence property. If it holds, all clients will reach the same state regardless of the order they apply operations.
 
+```html preview title="OT Server Diamond vs CRDT (RGA/Yjs) Concurrent Edit Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    border-radius: 6px; padding: 4px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .editors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 8px;
+  }
+  .ed-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .ed-hdr { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .ed-doc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .ed-op { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="grp" role="group" aria-label="Sync engine mode">
+      <button type="button" class="btn" data-mode="naive">Naive (No Transform)</button>
+      <button type="button" class="btn active" data-mode="ot">OT (Server Diamond)</button>
+      <button type="button" class="btn" data-mode="crdt">CRDT (RGA / Yjs)</button>
+    </div>
+    <div class="grp" role="group" aria-label="Concurrent edit scenarios">
+      <button type="button" class="btn active" data-scen="cat">"cat" -&gt; "craot"</button>
+      <button type="button" class="btn" data-scen="tie">Tie-Break "AC" -&gt; "ABXC"</button>
+      <button type="button" class="btn" data-scen="del">Ins vs Del "Hello !"</button>
+    </div>
+    <div class="grp">
+      <button type="button" class="btn" id="btn-step">Step Phase (3/3)</button>
+    </div>
+  </div>
+
+  <div class="editors">
+    <div class="ed-card" id="card-a">
+      <div class="ed-hdr"><span>Client A (userId="alice")</span><span class="mono" id="rev-a">rev=2</span></div>
+      <div class="ed-doc" id="doc-a">"craot"</div>
+      <div class="ed-op" id="op-a">Local: Insert("r", pos=1)</div>
+    </div>
+    <div class="ed-card" id="card-b">
+      <div class="ed-hdr"><span>Client B (userId="bob")</span><span class="mono" id="rev-b">rev=2</span></div>
+      <div class="ed-doc" id="doc-b">"craot"</div>
+      <div class="ed-op" id="op-b">Local: Insert("o", pos=2)</div>
+    </div>
+    <div class="ed-card" id="card-verdict">
+      <div class="ed-hdr"><span>Convergence Verdict</span><span class="mono" id="verdict-tag">CONVERGED</span></div>
+      <div class="ed-doc" id="verdict-main" style="font-size:13.5px;">A == B ("craot")</div>
+      <div class="ed-op" id="verdict-sub">TP1 diamond satisfied</div>
+    </div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="ot-svg" viewBox="0 0 680 198" width="100%" height="auto" role="img" aria-label="OT convergence diamond and CRDT RGA character cell linked structure"></svg>
+  </div>
+</div>
+
+<script>
+(function() {
+  var SCENARIOS = {
+    cat: {
+      base: 'cat',
+      opA: { type: 'ins', pos: 1, str: 'r', label: 'Ins("r", 1)' },
+      opB: { type: 'ins', pos: 2, str: 'o', label: 'Ins("o", 2)' },
+      rgaCells: [
+        { id: '0,S', ch: 'c', after: 'HEAD', tomb: false, origin: 'base' },
+        { id: '1,A', ch: 'r', after: '0,S',  tomb: false, origin: 'A' },
+        { id: '0,S2', ch: 'a', after: '0,S', tomb: false, origin: 'base' },
+        { id: '1,B', ch: 'o', after: '0,S2', tomb: false, origin: 'B' },
+        { id: '0,S3', ch: 't', after: '0,S2', tomb: false, origin: 'base' }
+      ]
+    },
+    tie: {
+      base: 'AC',
+      opA: { type: 'ins', pos: 1, str: 'B', label: 'Ins("B", 1)' },
+      opB: { type: 'ins', pos: 1, str: 'X', label: 'Ins("X", 1)' },
+      rgaCells: [
+        { id: '0,S', ch: 'A', after: 'HEAD', tomb: false, origin: 'base' },
+        { id: '1,A', ch: 'B', after: '0,S',  tomb: false, origin: 'A' },
+        { id: '1,B', ch: 'X', after: '0,S',  tomb: false, origin: 'B' },
+        { id: '0,S2', ch: 'C', after: '0,S', tomb: false, origin: 'base' }
+      ]
+    },
+    del: {
+      base: 'Hello World',
+      opA: { type: 'del', pos: 6, count: 5, label: 'Del(6, 5)' },
+      opB: { type: 'ins', pos: 11, str: '!', label: 'Ins("!", 11)' },
+      rgaCells: [
+        { id: '0..5', ch: 'Hello ', after: 'HEAD', tomb: false, origin: 'base' },
+        { id: '6..10', ch: 'World', after: '0..5', tomb: true,  origin: 'A-del' },
+        { id: '11,B', ch: '!',      after: '6..10',tomb: false, origin: 'B' }
+      ]
+    }
+  };
+
+  function applyOp(str, op) {
+    if (op.type === 'ins') {
+      var p = Math.max(0, Math.min(str.length, op.pos));
+      return str.slice(0, p) + op.str + str.slice(p);
+    } else {
+      var d = Math.max(0, Math.min(str.length, op.pos));
+      return str.slice(0, d) + str.slice(d + op.count);
+    }
+  }
+
+  // Transform(op1, op2) where op1 has higher tie-break priority (userId_A < userId_B)
+  function transformPair(opA, opB) {
+    var aPrime = JSON.parse(JSON.stringify(opA));
+    var bPrime = JSON.parse(JSON.stringify(opB));
+
+    if (opA.type === 'ins' && opB.type === 'ins') {
+      if (opA.pos <= opB.pos) {
+        bPrime.pos = opB.pos + opA.str.length;
+      } else {
+        aPrime.pos = opA.pos + opB.str.length;
+      }
+      aPrime.label = 'Ins("' + aPrime.str + '", ' + aPrime.pos + ')';
+      bPrime.label = 'Ins("' + bPrime.str + '", ' + bPrime.pos + ')';
+    } else if (opA.type === 'del' && opB.type === 'ins') {
+      if (opB.pos <= opA.pos) {
+        aPrime.pos = opA.pos + opB.str.length;
+      } else if (opB.pos >= opA.pos + opA.count) {
+        bPrime.pos = opB.pos - opA.count;
+      } else {
+        bPrime.pos = opA.pos;
+      }
+      aPrime.label = 'Del(' + aPrime.pos + ', ' + aPrime.count + ')';
+      bPrime.label = 'Ins("' + bPrime.str + '", ' + bPrime.pos + ')';
+    }
+    return { aPrime: aPrime, bPrime: bPrime };
+  }
+
+  var mode = 'ot';
+  var scenKey = 'cat';
+  var phase = 3; // 1 = local optimistic, 2 = in-flight/transform, 3 = final settled
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    var sc = SCENARIOS[scenKey];
+    var localA = applyOp(sc.base, sc.opA);
+    var localB = applyOp(sc.base, sc.opB);
+    var tf = transformPair(sc.opA, sc.opB);
+
+    var finalA, finalB, bEdgeLabel, aEdgeLabel;
+    if (mode === 'naive') {
+      finalA = applyOp(localA, sc.opB);
+      finalB = applyOp(localB, sc.opA);
+      bEdgeLabel = sc.opB.label + ' (untransformed)';
+      aEdgeLabel = sc.opA.label + ' (untransformed)';
+    } else {
+      finalA = applyOp(localA, tf.bPrime);
+      finalB = applyOp(localB, tf.aPrime);
+      bEdgeLabel = "opB' = " + tf.bPrime.label;
+      aEdgeLabel = "opA' = " + tf.aPrime.label;
+    }
+
+    var shownA = phase === 1 ? localA : (phase === 2 ? localA : finalA);
+    var shownB = phase === 1 ? localB : (phase === 2 ? localB : finalB);
+    var converged = finalA === finalB;
+
+    document.getElementById('btn-step').textContent = 'Step Phase (' + phase + '/3)';
+    document.getElementById('rev-a').textContent = mode === 'crdt' ? 'clock=2' : ('rev=' + (phase === 3 ? 2 : 1));
+    document.getElementById('rev-b').textContent = mode === 'crdt' ? 'clock=2' : ('rev=' + (phase === 3 ? 2 : 0));
+    document.getElementById('doc-a').textContent = '"' + shownA + '"';
+    document.getElementById('doc-b').textContent = '"' + shownB + '"';
+    document.getElementById('op-a').textContent = '1st: ' + sc.opA.label + (phase === 3 ? (' -> 2nd: ' + (mode === 'crdt' ? 'merge(B)' : bEdgeLabel)) : '');
+    document.getElementById('op-b').textContent = '1st: ' + sc.opB.label + (phase === 3 ? (' -> 2nd: ' + (mode === 'crdt' ? 'merge(A)' : aEdgeLabel)) : '');
+
+    var vCard = document.getElementById('card-verdict');
+    var vTag = document.getElementById('verdict-tag');
+    var vMain = document.getElementById('verdict-main');
+    var vSub = document.getElementById('verdict-sub');
+
+    if (phase < 3) {
+      vTag.textContent = 'IN FLIGHT';
+      vTag.style.color = 'var(--warn)';
+      vCard.style.borderColor = 'var(--warn)';
+      vMain.textContent = 'A="' + shownA + '" vs B="' + shownB + '"';
+      vSub.textContent = phase === 1 ? 'Optimistic 0ms local apply; ops sent over WS' : 'Transforming concurrent ops against pending queue';
+    } else if (converged) {
+      vTag.textContent = 'CONVERGED';
+      vTag.style.color = 'var(--good)';
+      vCard.style.borderColor = 'var(--good)';
+      vMain.textContent = 'A == B ("' + finalA + '")';
+      vSub.textContent = mode === 'crdt' ? 'Commutative RGA ID sort + tombstone retention' : 'TP1 holds: apply(doc,A)+B\' == apply(doc,B)+A\'';
+    } else {
+      vTag.textContent = 'DIVERGED!';
+      vTag.style.color = 'var(--bad)';
+      vCard.style.borderColor = 'var(--bad)';
+      vMain.textContent = '"' + finalA + '" != "' + finalB + '"';
+      vSub.textContent = 'Stale indices corrupted state without OT/CRDT!';
+    }
+
+    var svg = document.getElementById('ot-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var defs = el('defs', {});
+    var mk = el('marker', { id: 'arw', viewBox: '0 0 8 8', refX: '7', refY: '4', markerWidth: '6', markerHeight: '6', orient: 'auto' });
+    mk.appendChild(el('path', { d: 'M0,1 L7,4 L0,7 Z', fill: 'var(--muted)' }));
+    defs.appendChild(mk);
+    svg.appendChild(defs);
+
+    if (mode !== 'crdt') {
+      // Draw TP1 Diamond Diagram
+      // Top S0: (340, 26), Left SA: (135, 99), Right SB: (545, 99), Bottom: (340, 172)
+      function nodeBox(cx, cy, w, title, val, strokeCol) {
+        svg.appendChild(el('rect', {
+          x: cx - w / 2, y: cy - 20, width: w, height: 40, rx: 7,
+          fill: 'var(--panel-alt)', stroke: strokeCol || 'var(--border)', 'stroke-width': '1.5'
+        }));
+        svg.appendChild(el('text', { x: cx, y: cy - 5, 'text-anchor': 'middle', 'font-size': '9.8', 'font-weight': '700', fill: 'var(--muted)' }, title));
+        svg.appendChild(el('text', { x: cx, y: cy + 12, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', class: 'mono', fill: 'var(--ink)' }, val));
+      }
+
+      nodeBox(340, 26, 150, 'Initial State (rev=0)', '"' + sc.base + '"', 'var(--accent)');
+
+      // Top -> Left & Top -> Right arrows
+      svg.appendChild(el('line', { x1: 265, y1: 36, x2: 175, y2: 75, stroke: 'var(--muted)', 'stroke-width': '1.6', 'marker-end': 'url(#arw)' }));
+      svg.appendChild(el('text', { x: 196, y: 51, 'text-anchor': 'end', 'font-size': '10.5', class: 'mono', fill: 'var(--ink)', 'font-weight': '600' }, sc.opA.label));
+
+      svg.appendChild(el('line', { x1: 415, y1: 36, x2: 505, y2: 75, stroke: 'var(--muted)', 'stroke-width': '1.6', 'marker-end': 'url(#arw)' }));
+      svg.appendChild(el('text', { x: 484, y: 51, 'text-anchor': 'start', 'font-size': '10.5', class: 'mono', fill: 'var(--ink)', 'font-weight': '600' }, sc.opB.label));
+
+      nodeBox(135, 99, 162, 'Client A Optimistic', '"' + localA + '"', phase >= 1 ? 'var(--accent)' : 'var(--border)');
+      nodeBox(545, 99, 162, 'Client B Optimistic', '"' + localB + '"', phase >= 1 ? 'var(--accent)' : 'var(--border)');
+
+      var bottomOpac = phase >= 2 ? '1' : '0.28';
+      var gBot = el('g', { opacity: bottomOpac });
+      var botCol = converged ? 'var(--good)' : 'var(--bad)';
+
+      gBot.appendChild(el('line', { x1: 175, y1: 121, x2: 262, y2: 158, stroke: botCol, 'stroke-width': '1.6', 'marker-end': 'url(#arw)' }));
+      gBot.appendChild(el('text', { x: 194, y: 151, 'text-anchor': 'end', 'font-size': '10.5', class: 'mono', fill: botCol, 'font-weight': '700' }, bEdgeLabel));
+
+      gBot.appendChild(el('line', { x1: 505, y1: 121, x2: 418, y2: 158, stroke: botCol, 'stroke-width': '1.6', 'marker-end': 'url(#arw)' }));
+      gBot.appendChild(el('text', { x: 486, y: 151, 'text-anchor': 'start', 'font-size': '10.5', class: 'mono', fill: botCol, 'font-weight': '700' }, aEdgeLabel));
+      svg.appendChild(gBot);
+
+      if (phase === 3) {
+        var finalTxt = converged ? ('"' + finalA + '"') : ('A:"' + finalA + '" != B:"' + finalB + '"');
+        nodeBox(340, 172, 236, converged ? 'Converged State (rev=2)' : 'Diverged Replicas!', finalTxt, botCol);
+      } else {
+        nodeBox(340, 172, 210, 'Pending Cross-Apply...', 'click Step Phase', 'var(--border)');
+      }
+    } else {
+      // Draw CRDT RGA Linked Array with Immutable IDs + Tombstones
+      svg.appendChild(el('text', { x: 14, y: 20, 'font-size': '11', 'font-weight': '700', fill: 'var(--muted)' },
+        'CRDT RGA / YATA SEQUENCE: Immutable (clock, siteId) IDs + left-origin pointers eliminate index shifting'));
+
+      var cells = sc.rgaCells;
+      var totalW = 652;
+      var gap = 12;
+      var cw = Math.min(118, (totalW - gap * (cells.length - 1)) / cells.length);
+      var startX = (680 - (cw * cells.length + gap * (cells.length - 1))) / 2;
+
+      cells.forEach(function(c, i) {
+        var x = startX + i * (cw + gap);
+        var y = 42;
+        var stroke = c.tomb ? 'var(--bad)' : (c.origin === 'A' ? 'var(--accent)' : (c.origin === 'B' ? 'var(--good)' : 'var(--border)'));
+
+        svg.appendChild(el('rect', {
+          x: x, y: y, width: cw, height: 92, rx: 8,
+          fill: 'var(--panel-alt)', stroke: stroke,
+          'stroke-width': c.origin === 'base' ? '1.2' : '1.8',
+          'stroke-dasharray': c.tomb ? '4,3' : 'none'
+        }));
+
+        svg.appendChild(el('text', {
+          x: x + cw / 2, y: y + 18, 'text-anchor': 'middle', 'font-size': '9.8', class: 'mono', fill: 'var(--muted)'
+        }, 'id:(' + c.id + ')'));
+
+        var chText = el('text', {
+          x: x + cw / 2, y: y + 50, 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', class: 'mono',
+          fill: c.tomb ? 'var(--bad)' : 'var(--ink)'
+        }, '"' + c.ch + '"');
+        if (c.tomb) chText.setAttribute('text-decoration', 'line-through');
+        svg.appendChild(chText);
+
+        svg.appendChild(el('text', {
+          x: x + cw / 2, y: y + 70, 'text-anchor': 'middle', 'font-size': '9.5', class: 'mono', fill: 'var(--muted)'
+        }, 'after:' + c.after));
+
+        svg.appendChild(el('text', {
+          x: x + cw / 2, y: y + 84, 'text-anchor': 'middle', 'font-size': '9.5', 'font-weight': '700',
+          fill: c.tomb ? 'var(--bad)' : 'var(--good)'
+        }, c.tomb ? 'TOMBSTONE' : 'VISIBLE'));
+
+        if (i < cells.length - 1) {
+          svg.appendChild(el('line', {
+            x1: x + cw + 1, y1: y + 46, x2: x + cw + gap - 2, y2: y + 46,
+            stroke: 'var(--muted)', 'stroke-width': '1.4', 'marker-end': 'url(#arw)'
+          }));
+        }
+      });
+
+      svg.appendChild(el('text', {
+        x: 340, y: 164, 'text-anchor': 'middle', 'font-size': '11.5', class: 'mono', fill: 'var(--ink)', 'font-weight': '600'
+      }, 'Visible Readout (skip tombstones): "' + finalA + '"  |  merge(A, B) == merge(B, A) without central server'));
+      svg.appendChild(el('text', {
+        x: 340, y: 183, 'text-anchor': 'middle', 'font-size': '10.5', fill: 'var(--muted)'
+      }, 'Same left-origin siblings tie-break deterministically by siteId (A < B), keeping all peers identical.'));
+    }
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('[data-mode]').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      mode = b.getAttribute('data-mode');
+      phase = 3;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-scen]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('[data-scen]').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      scenKey = b.getAttribute('data-scen');
+      phase = 3;
+      render();
+    });
+  });
+
+  document.getElementById('btn-step').addEventListener('click', function() {
+    phase = (phase % 3) + 1;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 #### Example: Two Concurrent Inserts
 
 ```
@@ -424,21 +816,17 @@ The transform function must produce consistent results:
 
 ```
 transform(Insert("B", pos=1), Insert("X", pos=1)):
-  -> If we decide "A wins over B" (e.g., by userId tie-break or client order):
-     op1' = Insert("B", pos=2)   -- B must shift right because X was inserted at 1
-     op2' = Insert("X", pos=1)   -- X stays at pos=1
+  -> Tie-break: suppose User A wins over User B (userId_A < userId_B),
+     so A's character ("B") precedes B's character ("X"):
+     op1' = Insert("B", pos=1)   -- A stays at pos=1 (inserted before X)
+     op2' = Insert("X", pos=2)   -- B shifts right by len("B")=1 because B was inserted at 1
 
-Result:
-  Both clients: "AC"
-    -> apply Insert("X", pos=1) -> "AXC"
-    -> apply Insert("B", pos=2) -> "AXBC"
-
-  OR:
-    -> apply Insert("B", pos=1) -> "ABC"
-    -> apply Insert("B" transformed pos=2) is wrong above...
+Result (both application orders converge to "ABXC"):
+  Client A (op1 then op2'): "AC" -> Insert("B", pos=1) -> "ABC" -> Insert("X", pos=2) -> "ABXC"
+  Client B (op2 then op1'): "AC" -> Insert("X", pos=1) -> "AXC" -> Insert("B", pos=1) -> "ABXC"
 ```
 
-Let's be more precise:
+Implementation in Python:
 
 ```python
 def transform_insert_insert(op1, op2):
@@ -790,81 +1178,49 @@ Case 3: Client has pending ops from before disconnect
 
 ## 9. Conflict Resolution with Concrete Examples
 
-### Scenario 1: Concurrent Insert at Same Position
+### Scenario 1: Concurrent Inserts (Index Shift & Tie-Breaking)
 
 ```
-Initial document: "cat"
-                   012
+Initial document (rev=0): "cat"
+                           012
 
-User A (at pos 1): Insert("r")    -> wants "cart"
-User B (at pos 1): Insert("o")    -> wants "coat"
+User A submits: op_A = Insert("r", pos=1, clientRev=0)  -- locally: "cat" -> "crat"
+User B submits: op_B = Insert("o", pos=2, clientRev=0)  -- locally: "cat" -> "caot"
 
-Both users submit simultaneously. Server receives A's op first.
+Both operations are generated concurrently against rev=0. Server receives A's op first.
 
-Server processes A's op (clientRev=0):
-  No pending ops to transform against.
-  Apply: "cat" -> "cart"  (rev=1)
-  Ack A with rev=1
-  Broadcast to B: Insert("r", pos=1) at rev=1
+1. Server processes User A's op (clientRev=0 == serverRev=0):
+   - No intervening ops to transform against.
+   - Apply Insert("r", pos=1) to "cat" -> "crat" (rev=1).
+   - Send ack(rev=1) to Client A; broadcast Insert("r", pos=1, rev=1) to Client B.
 
-Server receives B's op (clientRev=0):
-  B's op is based on rev=0, but server is now at rev=1.
-  Must transform B's op against A's op.
-  transform(Insert("o",1), Insert("r",1)):
-    Same position. Tie-break: A's userId < B's userId -> A wins.
-    B's op shifts right: Insert("o", pos=2)
-  Apply transformed op: "cart" -> "coart" ... wait, that's wrong.
+2. Server processes User B's op (clientRev=0 < serverRev=1):
+   - Transform op_B = Insert("o", pos=2) against rev=1 op Insert("r", pos=1):
+     Since pos_B (2) > pos_A (1), B's insertion index shifts right by len("r") = 1:
+     op_B' = Insert("o", pos=3)
+   - Apply Insert("o", pos=3) to "crat" (0:'c', 1:'r', 2:'a', 3:'t') -> "craot" (rev=2).
+   - Send ack(rev=2) to Client B; broadcast Insert("o", pos=3, rev=2) to Client A.
 
-Let me redo:
-  "cart" + Insert("o", pos=2) = "caort"   (inserting o at index 2)
+3. Client A convergence:
+   - Local state after optimistic apply: "crat", pending = [Insert("r", pos=1)].
+   - Receives ack(rev=1) -> pending = [].
+   - Receives broadcast Insert("o", pos=3, rev=2) -> applies to "crat" -> "craot".
 
-Hmm, let's trace carefully:
-  "c a r t"
-   0 1 2 3
-  Insert "o" at pos=2: "c a o r t" -> "caort"
+4. Client B convergence:
+   - Local state after optimistic apply: "caot", pending = [Insert("o", pos=2)].
+   - Receives broadcast Insert("r", pos=1, rev=1) before its own ack:
+     transform(pending=Insert("o", pos=2), server=Insert("r", pos=1))
+       -> pending' = Insert("o", pos=3)
+       -> server'  = Insert("r", pos=1)
+   - Applies server' = Insert("r", pos=1) to "caot" (0:'c', 1:'a', 2:'o', 3:'t') -> "craot".
+   - Receives ack(rev=2) -> pops pending', pending = [].
 
-User B's local state (before receiving server events):
-  "cat" -> Insert("o", pos=1) -> "coat"
-  Then receives server broadcast: Insert("r", pos=1)
-  Transforms: Insert("r",1) against pending Insert("o",1)
-  Since A won tie-break, B's pending op shifted right to pos=2.
-  So server broadcast Insert("r",pos=1) is applied first:
-    "coat" ... wait, B already applied locally.
+All replicas (Server, Client A, Client B) converge to "craot" at rev=2.
 
-Correct client-side view:
-  B locally applied Insert("o",1): state = "coat"
-  B's pending: [Insert("o",1) with clientRev=0]
-
-  Server ack arrives for A's op: Insert("r",1), rev=1
-  Client B transforms this against pending ops:
-    transform(server: Insert("r",1), pending: Insert("o",1)):
-      They have same position. A wins. Server op stays at pos=1, pending shifts to pos=2.
-
-  Transformed server op: Insert("r", pos=1)
-  B applies to local state "coat": Insert("r", pos=1) -> "coart"...
-
-  Hmm, apply Insert("r",1) to "coat":
-    "c o a t"
-     0 1 2 3
-    Insert "r" at pos=1: "c r o a t" -> "croat"
-
-  And B's pending becomes Insert("o", pos=2).
-
-  When server acks B's transformed op (Insert("o",2) at rev=2):
-  Both A and B must have "croat".
-  Server applies Insert("o",2) to "cart":
-    "c a r t"
-     0 1 2 3
-    Insert "o" at pos=2: "c a o r t" -> "caort"  <- WRONG, server has "cart" after A's op
-
-  Final state on server (rev=2): "caort"
-  Final state on client B: apply Insert("r",1) to "coat" = "croat"
-
-  DIVERGENCE. The transform function must handle this correctly.
-
-The correct tie-breaking ensures both clients see the same ordering.
-In practice, OT libraries (ShareDB, etc.) handle this correctly.
-The key insight: tie-breaking must be deterministic and the same on both client and server.
+Same-position note: If both users had inserted at pos=1 (op_A = Insert("r", 1),
+op_B = Insert("o", 1)) with deterministic tie-break userId_A < userId_B, the server
+transforms op_B to Insert("o", pos=2) ("crat" -> "croat") while Client B transforms
+incoming op_A to Insert("r", pos=1) ("coat" -> "croat"), again converging identically.
 ```
 
 ### Scenario 2: Insert Then Delete Overlap

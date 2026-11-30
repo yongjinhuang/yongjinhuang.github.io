@@ -218,9 +218,11 @@ CREATE TABLE tenant_acme.projects (
 );
 -- No tenant_id column needed -- schema provides isolation
 
--- Switch schema per request
-SET search_path TO tenant_acme, public;
+-- Switch schema per transaction (safe with PgBouncer transaction pooling)
+BEGIN;
+SET LOCAL search_path TO tenant_acme, public;
 SELECT * FROM projects;  -- queries tenant_acme.projects
+COMMIT;
 ```
 
 ### Strategy C: Separate Database Per Tenant
@@ -354,13 +356,15 @@ class TenantMiddleware:
         # Set tenant context for the request lifecycle
         request.state.tenant = tenant
 
-        # Set PostgreSQL session variable for RLS
+        # Set transaction-scoped PostgreSQL variable for RLS (SET LOCAL resets on COMMIT/ROLLBACK,
+        # preventing cross-tenant context leaks under PgBouncer transaction pooling)
         async with db.connection() as conn:
-            await conn.execute(
-                "SET app.current_tenant_id = %s", [str(tenant_id)]
-            )
-            request.state.db = conn
-            response = await call_next(request)
+            async with conn.transaction():
+                await conn.execute(
+                    "SET LOCAL app.current_tenant_id = %s", [str(tenant_id)]
+                )
+                request.state.db = conn
+                response = await call_next(request)
 
         return response
 
@@ -437,7 +441,9 @@ class TenantConnectionManager:
         self.max_shared_connections = 500
         self.max_dedicated_connections = 50
 
-    async def get_connection(self, tenant: Tenant):
+    @asynccontextmanager
+    async def tenant_transaction(self, tenant: Tenant):
+        """Acquire a connection + transaction with transaction-local tenant scope (PgBouncer-safe)."""
         if tenant.isolation == 'dedicated':
             pool = self.dedicated_pools.get(tenant.id)
             if not pool:
@@ -447,24 +453,25 @@ class TenantConnectionManager:
                     max_size=self.max_dedicated_connections
                 )
                 self.dedicated_pools[tenant.id] = pool
-            conn = await pool.acquire()
-            return conn
+            async with pool.acquire() as conn:
+                async with conn.transaction():
+                    yield conn
+            return
 
-        # Shared pool with schema routing
+        # Shared pool (PgBouncer transaction mode): MUST use SET LOCAL inside BEGIN...COMMIT
         region = tenant.data_region
         pool = self.shared_pools.get(region)
-        conn = await pool.acquire()
-
-        if tenant.isolation == 'schema':
-            await conn.execute(
-                f"SET search_path TO tenant_{tenant.id}, public"
-            )
-        else:
-            await conn.execute(
-                "SET app.current_tenant_id = %s", [str(tenant.id)]
-            )
-
-        return conn
+        async with pool.acquire() as conn:
+            async with conn.transaction():
+                if tenant.isolation == 'schema':
+                    await conn.execute(
+                        f"SET LOCAL search_path TO tenant_{tenant.id}, public"
+                    )
+                else:
+                    await conn.execute(
+                        "SET LOCAL app.current_tenant_id = %s", [str(tenant.id)]
+                    )
+                yield conn
 ```
 
 ---
@@ -488,7 +495,7 @@ class TenantConnectionManager:
 
 ```python
 class TenantRateLimiter:
-    """Sliding window rate limiter per tenant."""
+    """1-second sliding window counter rate limiter per tenant."""
 
     def __init__(self, redis: Redis):
         self.redis = redis
@@ -496,25 +503,35 @@ class TenantRateLimiter:
     async def check_rate_limit(
         self, tenant_id: str, plan_limits: dict
     ) -> tuple[bool, dict]:
-        key = f"rate:{tenant_id}:{current_minute()}"
+        now = time.time()
+        sec = int(now)
+        elapsed_ratio = now - sec
+        curr_key = f"rate:{tenant_id}:{sec}"
+        prev_key = f"rate:{tenant_id}:{sec - 1}"
         limit = plan_limits['api_rate_per_second']
 
-        pipe = self.redis.pipeline()
-        pipe.incr(key)
-        pipe.expire(key, 120)  # 2 min TTL
-        count, _ = await pipe.execute()
+        prev_raw, curr_raw = await self.redis.mget(prev_key, curr_key)
+        prev_count = int(prev_raw or 0)
+        curr_count = int(curr_raw or 0)
+        estimated = prev_count * (1.0 - elapsed_ratio) + curr_count
 
-        remaining = max(0, limit - count)
-        allowed = count <= limit
+        allowed = estimated < limit
+        if allowed:
+            pipe = self.redis.pipeline()
+            pipe.incr(curr_key)
+            pipe.expire(curr_key, 3)  # 3s TTL covers current + next second
+            curr_count, _ = await pipe.execute()
+            estimated += 1
 
+        remaining = max(0, int(limit - estimated))
         headers = {
             'X-RateLimit-Limit': str(limit),
             'X-RateLimit-Remaining': str(remaining),
-            'X-RateLimit-Reset': str(next_minute_epoch()),
+            'X-RateLimit-Reset': str(sec + 1),
         }
 
         if not allowed:
-            headers['Retry-After'] = str(seconds_until_reset())
+            headers['Retry-After'] = '1'
 
         return allowed, headers
 ```
@@ -904,7 +921,7 @@ Layer 1: Application Cache (in-process, 100ms TTL)
 Layer 2: Redis (distributed, 5 min TTL)
   ├─ Tenant metadata: tenant:{id} -> {plan, status, config}
   ├─ User sessions: session:{token} -> {user_id, tenant_id, role}
-  ├─ Rate counters: rate:{tenant_id}:{minute} -> count
+  ├─ Rate counters: rate:{tenant_id}:{second} -> count
   └─ Feature flags: feature:{tenant_id}:{key} -> enabled
 
 Layer 3: Read Replicas (per region)
@@ -976,7 +993,7 @@ flowchart TD
 Defense in depth with 4 layers:
 
 1. **API Gateway**: Extract and validate tenant context on every request
-2. **Middleware**: Set PostgreSQL session variable (`app.current_tenant_id`)
+2. **Middleware**: Set transaction-local PostgreSQL variable (`SET LOCAL app.current_tenant_id` inside `BEGIN...COMMIT`, safe with PgBouncer transaction pooling)
 3. **Row-Level Security**: Database enforces tenant_id filter automatically
 4. **Query Builder**: Application code always includes `WHERE tenant_id = ?` as a safety net
    Additionally, run automated penetration tests that attempt cross-tenant data access.

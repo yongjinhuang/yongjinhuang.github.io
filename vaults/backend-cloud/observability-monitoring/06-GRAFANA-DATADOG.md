@@ -252,7 +252,7 @@ Pipelines process logs before indexing:
 ### Real User Monitoring (RUM)
 
 Monitors actual user browser sessions:
-- Page load times, Core Web Vitals (LCP, FID, CLS)
+- Page load times, Core Web Vitals (LCP, INP, CLS -- INP replaced FID in March 2024)
 - JavaScript errors with stack traces
 - User journeys and session replays
 - Resource loading waterfall

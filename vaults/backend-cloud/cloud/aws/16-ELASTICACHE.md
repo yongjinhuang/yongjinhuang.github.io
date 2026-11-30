@@ -1,23 +1,26 @@
-# ElastiCache (Redis & Memcached)
+# ElastiCache (Valkey, Redis OSS & Memcached)
 
-Amazon ElastiCache is a fully managed in-memory data store and cache service. It deploys, operates, and scales Redis or Memcached clusters in your VPC, eliminating the operational burden of patching, monitoring, failover, and backups. Use it to reduce database load, accelerate response times, and build real-time features like leaderboards, session stores, and rate limiters.
+Amazon ElastiCache is a fully managed in-memory data store and cache service. It deploys, operates, and scales **Valkey**, **Redis OSS**, or **Memcached** clusters in your VPC, eliminating the operational burden of patching, monitoring, failover, and backups. Use it to reduce database load, accelerate response times, and build real-time features like leaderboards, session stores, and rate limiters.
 
 ---
 
-## Redis vs Memcached
+## Valkey vs Redis OSS vs Memcached
 
-| Feature             | Redis                                                       | Memcached                      |
-| ------------------- | ----------------------------------------------------------- | ------------------------------ |
-| **Data structures** | Strings, hashes, lists, sets, sorted sets, streams, bitmaps | Strings only                   |
-| **Persistence**     | RDB snapshots + AOF                                         | None                           |
-| **Replication**     | Primary-replica with auto failover                          | None                           |
-| **Cluster mode**    | Hash-slot sharding (16,384 slots)                           | Client-side consistent hashing |
-| **Threading**       | Single-threaded event loop (I/O threads since Redis 6)      | Multi-threaded                 |
-| **Pub/Sub**         | Yes                                                         | No                             |
-| **Lua scripting**   | Yes                                                         | No                             |
-| **Transactions**    | MULTI/EXEC                                                  | No                             |
+**Valkey** is the Linux Foundation-backed open-source fork of Redis 7.2. It is 100% wire-protocol and API compatible with Redis OSS (existing Redis SDKs work unchanged) while offering lower memory overhead, enhanced multi-threaded I/O, and **~20% lower pricing on node-based clusters (~33% lower on ElastiCache Serverless)** compared to Redis OSS.
 
-**Rule of thumb:** Use Redis unless you need multi-threaded performance for simple key-value blobs and do not care about persistence or data structures.
+| Feature             | Valkey                                                      | Redis OSS                                                   | Memcached                      |
+| ------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------ |
+| **Wire protocol**   | RESP2 / RESP3 (drop-in Redis-compatible)                    | RESP2 / RESP3                                               | Memcached text/binary          |
+| **Data structures** | Strings, hashes, lists, sets, sorted sets, streams, bitmaps | Strings, hashes, lists, sets, sorted sets, streams, bitmaps | Strings only                   |
+| **Persistence**     | RDB snapshots + AOF                                         | RDB snapshots + AOF                                         | None                           |
+| **Replication**     | Primary-replica with auto failover                          | Primary-replica with auto failover                          | None                           |
+| **Cluster mode**    | Hash-slot sharding (16,384 slots)                           | Hash-slot sharding (16,384 slots)                           | Client-side consistent hashing |
+| **Threading**       | Event loop + enhanced multi-threaded I/O                    | Single-threaded event loop (I/O threads since Redis 6)      | Multi-threaded                 |
+| **Pub/Sub & Lua**   | Yes                                                         | Yes                                                         | No                             |
+| **Transactions**    | MULTI/EXEC                                                  | MULTI/EXEC                                                  | No                             |
+| **Relative cost**   | **Lowest** (~20% cheaper nodes, ~33% cheaper Serverless)    | Standard baseline                                           | Node-based only                |
+
+**Rule of thumb:** Default to **Valkey** for all new deployments -- it gives you every Redis feature with active open-source governance and lower AWS pricing. Choose Memcached only if you strictly want an ephemeral, multi-threaded string cache with no replication or persistence.
 
 ---
 
@@ -80,12 +83,12 @@ Snapshots cause brief latency spikes. Schedule during off-peak hours.
 
 ## ElastiCache Serverless
 
-Auto-scales based on demand. No capacity planning. Pay per ECPU (compute) + per GB-hr (storage). Costs more per operation at steady state but saves money for spiky or low-traffic workloads. Eliminates under-provisioning risk.
+Auto-scales based on demand for Valkey, Redis OSS, and Memcached. No capacity planning. Pay per ECPU (compute) + per GB-hr (storage) -- Valkey Serverless is priced ~33% lower than Redis OSS Serverless. Costs more per operation at steady state than reserved nodes, but saves money for spiky or low-traffic workloads and eliminates under-provisioning risk.
 
 ```bash
 aws elasticache create-serverless-cache \
   --serverless-cache-name my-cache \
-  --engine redis \
+  --engine valkey \
   --subnet-ids subnet-abc123 subnet-def456 \
   --security-group-ids sg-0abc123
 ```

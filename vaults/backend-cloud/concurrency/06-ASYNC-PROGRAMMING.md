@@ -519,13 +519,9 @@ async def good_async():
     await asyncio.sleep(5)  # Event loop can run other coroutines
 
 
-# CORRECT: Run blocking code in executor
+# CORRECT: Offload blocking code to a worker thread (Python 3.9+)
 async def good_async_with_blocking_lib():
-    loop = asyncio.get_event_loop()
-    result = await loop.run_in_executor(
-        None,  # Default ThreadPoolExecutor
-        time.sleep, 5  # Blocking call runs in a thread
-    )
+    await asyncio.to_thread(time.sleep, 5)  # Blocking call runs in a thread pool
 ```
 
 ### Pitfall 2: Forgetting to Await
@@ -589,30 +585,29 @@ import asyncio
 import threading
 
 
-# Calling async from sync thread (e.g., a Flask route handler)
-def sync_function():
+# Calling async from a synchronous worker thread
+def sync_function(loop: asyncio.AbstractEventLoop):
     # WRONG: asyncio.run() creates a new event loop. Cannot nest event loops.
-    # If already inside an event loop, this will raise RuntimeError.
+    # WRONG: asyncio.get_event_loop() raises RuntimeError in worker threads without a loop.
 
-    # CORRECT: Use asyncio.run_coroutine_threadsafe() for cross-thread calls
-    loop = asyncio.get_event_loop()
+    # CORRECT: Pass the running loop explicitly and schedule via run_coroutine_threadsafe()
     future = asyncio.run_coroutine_threadsafe(
         fetch_data(), loop
     )
-    result = future.result(timeout=5)  # Blocks until coroutine completes
+    return future.result(timeout=5)  # Blocks worker thread until coroutine completes
 
 
 # Calling sync blocking code from async
 async def async_function():
-    loop = asyncio.get_event_loop()
+    # Run blocking I/O in a thread pool (convenience wrapper around get_running_loop)
+    result = await asyncio.to_thread(blocking_io_function)
 
-    # Run blocking I/O in a thread pool
-    result = await loop.run_in_executor(None, blocking_io_function)
-
-    # Run CPU-bound work in a process pool
+    # Run CPU-bound work in a process pool using asyncio.get_running_loop()
+    loop = asyncio.get_running_loop()
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor() as pool:
         result = await loop.run_in_executor(pool, cpu_bound_function)
+    return result
 
 
 def blocking_io_function():

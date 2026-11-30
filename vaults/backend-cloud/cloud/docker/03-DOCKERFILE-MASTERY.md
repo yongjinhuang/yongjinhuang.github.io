@@ -520,7 +520,7 @@ $ docker buildx build \
 
 ## 5. BuildKit Features
 
-BuildKit is the next-generation build engine (default since Docker 18.09). Enable explicitly with:
+BuildKit is the next-generation build engine — introduced as an opt-in backend in Docker 18.09 (and enabled earlier in Docker Desktop) before becoming the default builder on Linux Docker Engine in Docker 23.0. On older Docker Engine releases (18.09–20.10), enable it explicitly with:
 
 ```bash
 $ export DOCKER_BUILDKIT=1

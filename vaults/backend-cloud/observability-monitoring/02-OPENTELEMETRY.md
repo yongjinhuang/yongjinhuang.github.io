@@ -120,9 +120,9 @@ flowchart LR
     SP --> Simple["SimpleSpanProcessor<br/>(sync, for testing)"]
     SP --> Batch["BatchSpanProcessor<br/>(async, for production)"]
     Batch --> SE["SpanExporter"]
-    SE --> E1["OTLPSpanExporter (gRPC or HTTP)"]
-    SE --> E2["ConsoleSpanExporter"]
-    SE --> E3["JaegerExporter"]
+    SE --> E1["OTLPSpanExporter (gRPC :4317)"]
+    SE --> E2["OTLPSpanExporter (HTTP :4318)"]
+    SE --> E3["ConsoleSpanExporter (dev/debug)"]
 ```
 
 ### MeterProvider
@@ -234,11 +234,13 @@ flowchart TD
 Key-value pairs that provide context about the operation.
 
 ```python
-span.set_attribute("http.method", "POST")
-span.set_attribute("http.url", "https://api.example.com/payments")
-span.set_attribute("http.status_code", 200)
-span.set_attribute("db.system", "postgresql")
-span.set_attribute("db.statement", "SELECT * FROM users WHERE id = ?")
+# Stable OTel Semantic Conventions (v1.21+)
+span.set_attribute("http.request.method", "POST")
+span.set_attribute("url.full", "https://api.example.com/payments")
+span.set_attribute("url.path", "/payments")
+span.set_attribute("http.response.status_code", 200)
+span.set_attribute("db.system.name", "postgresql")
+span.set_attribute("db.query.text", "SELECT * FROM users WHERE id = $1")
 ```
 
 ### Span Events
@@ -317,11 +319,11 @@ Monotonically increasing value. Only supports `add()` with non-negative values.
 
 ```python
 counter = meter.create_counter(
-    name="http.requests",
+    name="http.server.request.count",
     description="Total HTTP requests",
-    unit="1"
+    unit="{request}"
 )
-counter.add(1, {"method": "GET", "status": 200})
+counter.add(1, {"http.request.method": "GET", "http.response.status_code": 200})
 ```
 
 ### UpDownCounter
@@ -330,7 +332,7 @@ Can increase or decrease. Good for tracking things like active connections.
 
 ```python
 active = meter.create_up_down_counter(
-    name="http.active_requests",
+    name="http.server.active_requests",
     description="Currently active HTTP requests"
 )
 active.add(1)   # request started
@@ -343,11 +345,11 @@ Records the distribution of values. Automatically bucketized.
 
 ```python
 histogram = meter.create_histogram(
-    name="http.request.duration",
+    name="http.server.request.duration",
     description="HTTP request duration",
-    unit="ms"
+    unit="s"
 )
-histogram.record(45.2, {"method": "POST", "endpoint": "/api/users"})
+histogram.record(0.0452, {"http.request.method": "POST", "url.path": "/api/users"})
 ```
 
 ### Gauge (Async)
@@ -468,9 +470,9 @@ The Collector is a vendor-agnostic proxy that receives, processes, and exports t
 flowchart LR
     Src["Telemetry Sources<br/>- OTel SDK<br/>- Jaeger<br/>- Prometheus<br/>- Zipkin<br/>- Fluent"]
     subgraph Coll["OTel Collector"]
-        Rec["Receivers<br/>- otlp<br/>- jaeger<br/>- prometheus<br/>- zipkin<br/>- filelog"]
-        Proc["Processors<br/>- batch<br/>- memory_limiter<br/>- filter<br/>- transform<br/>- tail_sampling"]
-        Exp["Exporters<br/>- otlp<br/>- prometheus<br/>- jaeger<br/>- loki<br/>- datadog"]
+        Rec["Receivers<br/>- otlp<br/>- prometheus<br/>- zipkin<br/>- filelog"]
+        Proc["Processors<br/>- memory_limiter (first)<br/>- filter / transform<br/>- tail_sampling<br/>- batch (last)"]
+        Exp["Exporters<br/>- otlp / otlphttp (Jaeger, Tempo)<br/>- prometheus<br/>- loki<br/>- datadog"]
         Rec --> Proc --> Exp
     end
     Back["Backends"]
@@ -498,22 +500,22 @@ receivers:
             - targets: ['app:8080']
 
 processors:
-  batch:
-    timeout: 5s
-    send_batch_size: 1024
   memory_limiter:
     check_interval: 1s
     limit_mib: 512
     spike_limit_mib: 128
   attributes:
     actions:
-      - key: environment
+      - key: deployment.environment.name
         value: production
         action: upsert
   filter:
     traces:
       span:
-        - 'attributes["http.target"] == "/health"'
+        - 'attributes["url.path"] == "/health"'
+  batch:
+    timeout: 5s
+    send_batch_size: 1024
 
 exporters:
   otlp/tempo:
@@ -529,7 +531,7 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch, filter]
+      processors: [memory_limiter, filter, batch]
       exporters: [otlp/tempo]
     metrics:
       receivers: [otlp, prometheus]
@@ -537,7 +539,7 @@ service:
       exporters: [otlp/mimir]
     logs:
       receivers: [otlp]
-      processors: [memory_limiter, batch, attributes]
+      processors: [memory_limiter, attributes, batch]
       exporters: [loki]
 ```
 
@@ -567,12 +569,13 @@ Semantic conventions define standard attribute names and values for common opera
 ### Common Semantic Conventions
 
 ```
-HTTP:
-  http.request.method      = "GET"
+HTTP (OTel Semantic Conventions v1.21+):
+  http.request.method       = "GET"
   http.response.status_code = 200
-  url.full                 = "https://api.example.com/users"
-  server.address           = "api.example.com"
-  server.port              = 443
+  url.full                  = "https://api.example.com/users"
+  url.path                  = "/users"
+  server.address            = "api.example.com"
+  server.port               = 443
 
 Database:
   db.system                = "postgresql"
@@ -736,6 +739,7 @@ processors:
 ### Python
 
 ```python
+import time
 from opentelemetry import trace, metrics
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
@@ -751,17 +755,17 @@ resource = Resource.create({
     "service.version": "2.1.0"
 })
 
-# Setup tracing
+# Setup tracing (OTLPSpanExporter sends OTLP/gRPC to Collector, Tempo, or Jaeger)
 tracer_provider = TracerProvider(resource=resource)
 tracer_provider.add_span_processor(
-    BatchSpanProcessor(OTLPSpanExporter(endpoint="http://collector:4317"))
+    BatchSpanProcessor(OTLPSpanExporter(endpoint="http://collector:4317", insecure=True))
 )
 trace.set_tracer_provider(tracer_provider)
 tracer = trace.get_tracer(__name__)
 
 # Setup metrics
 metric_reader = PeriodicExportingMetricReader(
-    OTLPMetricExporter(endpoint="http://collector:4317"),
+    OTLPMetricExporter(endpoint="http://collector:4317", insecure=True),
     export_interval_millis=60000
 )
 meter_provider = MeterProvider(resource=resource, metric_readers=[metric_reader])
@@ -769,28 +773,30 @@ metrics.set_meter_provider(meter_provider)
 meter = metrics.get_meter(__name__)
 
 # Create instruments
-request_counter = meter.create_counter("http.requests.total")
-request_duration = meter.create_histogram("http.request.duration", unit="ms")
+request_counter = meter.create_counter("http.server.request.count")
+request_duration = meter.create_histogram("http.server.request.duration", unit="ms")
 
-# Use in application code
+# Use in application code (OTel v1.21+ semantic conventions)
 def handle_request(method, path):
     with tracer.start_as_current_span("handle_request") as span:
-        span.set_attribute("http.method", method)
-        span.set_attribute("http.path", path)
-        start = time.time()
+        span.set_attribute("http.request.method", method)
+        span.set_attribute("url.path", path)
+        start = time.perf_counter()
         try:
             result = process(method, path)
+            span.set_attribute("http.response.status_code", 200)
             span.set_status(trace.StatusCode.OK)
-            request_counter.add(1, {"method": method, "status": 200})
+            request_counter.add(1, {"http.request.method": method, "http.response.status_code": 200})
             return result
         except Exception as e:
+            span.set_attribute("http.response.status_code", 500)
             span.set_status(trace.StatusCode.ERROR, str(e))
             span.record_exception(e)
-            request_counter.add(1, {"method": method, "status": 500})
+            request_counter.add(1, {"http.request.method": method, "http.response.status_code": 500})
             raise
         finally:
-            duration = (time.time() - start) * 1000
-            request_duration.record(duration, {"method": method})
+            duration = (time.perf_counter() - start) * 1000
+            request_duration.record(duration, {"http.request.method": method, "url.path": path})
 ```
 
 ### Node.js

@@ -11,22 +11,14 @@ working code -- as opposed to the distributed infrastructure focus of system des
 
 ## LLD vs. System Design: What is the Difference?
 
-```
-+------------------------------------------------------------------+
-|              SYSTEM DESIGN (HLD)          |    LOW-LEVEL DESIGN   |
-|              High-Level Design            |    (LLD / OOD)        |
-+-------------------------------------------+-----------------------+
-| Focus: Distributed architecture           | Focus: Classes, code  |
-| Scope: Entire system at 10,000 ft         | Scope: One component  |
-| Output: Architecture diagrams, APIs       | Output: Class diagrams|
-|         data models, infra choices        |         working code  |
-| Asks: "How do services talk?"             | Asks: "How do objects |
-|       "How does data flow?"               |        collaborate?"  |
-| Tools: Load balancers, caches, queues,    | Tools: OOP, patterns, |
-|        databases, CDNs                    |        SOLID, DI      |
-| Time:  45-60 min whiteboard               | Time: 45-90 min code  |
-+-------------------------------------------+-----------------------+
-```
+| Aspect    | System Design (HLD)                         | Low-Level Design (LLD / OOD)                |
+| --------- | ------------------------------------------- | ------------------------------------------- |
+| **Focus** | Distributed architecture                    | Classes, interfaces, and working code       |
+| **Scope** | Entire system at 10,000 ft                  | Internals of a single service or component  |
+| **Output**| Architecture diagrams, APIs, infra choices  | Class diagrams, state machines, clean code  |
+| **Asks**  | "How do services talk? How does data flow?" | "How do objects collaborate and evolve?"    |
+| **Tools** | Load balancers, caches, queues, DBs, CDNs   | OOP, SOLID, design patterns, concurrency    |
+| **Time**  | 45-60 min whiteboard                        | 45-90 min machine coding / design           |
 
 **Key distinction:** System design interviews ask you to decide _which_ services and databases to use.
 LLD interviews ask you to write the _classes and methods_ inside one of those services.
@@ -52,17 +44,19 @@ flowchart TD
 
 ## How to Use This Guide
 
-1. **Start with Foundations** -- Read `01-OOP-PRINCIPLES.md` and `02-DESIGN-PATTERNS.md` first.
+1. **Start with Foundations (`01`--`02`)** -- Read `01-OOP-PRINCIPLES.md` and `02-DESIGN-PATTERNS.md` first.
    These give you the vocabulary and tools you will use in every LLD interview.
 
-2. **Practice the Classic Problems** -- Files `03` through `08` are the most frequently asked
-   LLD interview questions. Work through them in order.
+2. **Practice the Classic Problems (`03`--`08`)** -- Files `03` through `08` cover the foundational
+   LLD interview questions (Parking Lot, LRU Cache, Elevator, Task Scheduler, File System, Chess).
 
-3. **Study Architecture** -- `09-CLEAN-ARCHITECTURE.md` teaches you how to structure large codebases,
-   a skill that separates senior candidates from junior ones.
+3. **Study Architecture & Concurrency (`09`--`10`)** -- `09-CLEAN-ARCHITECTURE.md` and
+   `10-CONCURRENCY-PATTERNS.md` cover layered/hexagonal architecture, locks, async patterns, and deadlock
+   prevention -- essential senior-level follow-up topics.
 
-4. **Master Concurrency** -- `10-CONCURRENCY-PATTERNS.md` covers thread safety and async patterns,
-   commonly asked as follow-up questions in LLD interviews.
+4. **Tackle Extended Real-World Systems (`11`--`18`)** -- Files `11` through `18` cover high-frequency
+   machine-coding problems: Vending Machine, Hotel Booking, Library Management, Snake Game, Splitwise,
+   Movie Ticket Booking, ATM, and Logging Framework.
 
 5. **Code everything** -- Unlike system design, LLD interviews expect working code. Type out every
    example, do not just read them.
@@ -116,26 +110,13 @@ flowchart TD
 
 LLD interviews are evaluated on these dimensions:
 
-```
-+---------------------+------+------------------------------------------+
-| Dimension           | Wt.  | What They Evaluate                       |
-+---------------------+------+------------------------------------------+
-| Problem Breakdown   | 20%  | Can you decompose a vague problem into   |
-|                     |      | concrete classes and interfaces?          |
-+---------------------+------+------------------------------------------+
-| OOP & Patterns      | 25%  | Do you use inheritance, composition,     |
-|                     |      | and design patterns appropriately?        |
-+---------------------+------+------------------------------------------+
-| Code Quality        | 25%  | Is the code clean, modular, and testable?|
-|                     |      | Good naming, small functions, no duplication|
-+---------------------+------+------------------------------------------+
-| Extensibility       | 15%  | Can the design handle new requirements   |
-|                     |      | without major rewrites?                  |
-+---------------------+------+------------------------------------------+
-| Communication       | 15%  | Do you explain trade-offs and justify    |
-|                     |      | your choices clearly?                    |
-+---------------------+------+------------------------------------------+
-```
+| Dimension             | Weight | What They Evaluate                                                            |
+| --------------------- | ------ | ----------------------------------------------------------------------------- |
+| **Problem Breakdown** | 20%    | Can you decompose a vague problem into concrete classes and interfaces?       |
+| **OOP & Patterns**    | 25%    | Do you use inheritance, composition, and design patterns appropriately?       |
+| **Code Quality**      | 25%    | Is the code clean, modular, and testable with good naming and no duplication? |
+| **Extensibility**     | 15%    | Can the design handle new requirements without major rewrites?                |
+| **Communication**     | 15%    | Do you explain trade-offs and justify your choices clearly?                   |
 
 ---
 

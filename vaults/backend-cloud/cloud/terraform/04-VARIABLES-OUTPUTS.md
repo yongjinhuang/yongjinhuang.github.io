@@ -82,24 +82,23 @@ variable "fixed_record" { type = tuple([string, number, bool]) }
 
 ## Variable Precedence
 
-When the same variable is set in multiple places, the **last one wins**.
+When the same variable is set in multiple places, the **last one wins** (lowest to highest priority):
 
-| Priority    | Source                         | Notes                             |
-| ----------- | ------------------------------ | --------------------------------- |
-| 1 (lowest)  | `default` in declaration       | Fallback only                     |
-| 2           | `terraform.tfvars`             | Auto-loaded if present            |
-| 3           | `*.auto.tfvars` (alphabetical) | Auto-loaded, lexicographic order  |
-| 4           | `-var-file=foo.tfvars`         | Explicit file, in order specified |
-| 5           | `-var 'key=value'`             | CLI flag                          |
-| 6 (highest) | `TF_VAR_key` env var           | Overrides everything              |
+| Priority    | Source                                     | Notes                                                   |
+| ----------- | ------------------------------------------ | ------------------------------------------------------- |
+| 1 (lowest)  | `default` in declaration                   | Fallback only when nothing else sets the variable       |
+| 2           | `TF_VAR_<name>` env var                    | Lowest runtime precedence; overridden by `.tfvars`/CLI  |
+| 3           | `terraform.tfvars` (or `.json`)            | Auto-loaded if present                                  |
+| 4           | `*.auto.tfvars` / `.json` (alphabetical)   | Auto-loaded, lexicographic order                        |
+| 5 (highest) | `-var` and `-var-file` CLI flags           | Evaluated in the exact order provided on command line   |
 
 ```bash
-export TF_VAR_region="us-west-2"                      # priority 6
-terraform apply -var="region=us-east-1"                # priority 5
-terraform apply -var-file="prod.tfvars"                # priority 4
-# region.auto.tfvars with region = "eu-west-1"        # priority 3
-# terraform.tfvars with region = "ap-southeast-1"     # priority 2
-# default = "us-east-1" in variable block             # priority 1
+# Highest to lowest precedence (later CLI flags override earlier ones):
+terraform apply -var-file="prod.tfvars" -var="region=us-east-1" # priority 5 (highest; -var wins here)
+# region.auto.tfvars with region = "eu-west-1"                  # priority 4
+# terraform.tfvars with region = "ap-southeast-1"               # priority 3
+export TF_VAR_region="us-west-2"                                # priority 2 (lowest runtime precedence)
+# default = "us-east-1" in variable block                       # priority 1 (lowest)
 ```
 
 ---

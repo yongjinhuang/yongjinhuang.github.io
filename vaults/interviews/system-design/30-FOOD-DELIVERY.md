@@ -38,8 +38,8 @@ Daily orders:              10,000,000 orders/day
 Active restaurants:        200,000 restaurants
 Active drivers:            500,000 drivers online at peak
 Concurrent users:          1,000,000 at peak
-Peak orders:               50,000 orders/hour ~ 14 orders/sec
-Order acceptance peak:     ~1,000 order state transitions/sec
+Peak orders (4x avg):      ~1,670,000 orders/hour (~464 orders/sec)
+Order state transitions:   ~2,320 transitions/sec at peak
 Driver location updates:   500,000 drivers * 1 update/4 sec = 125,000 updates/sec
 ```
 
@@ -552,7 +552,7 @@ def can_accept_order(restaurant_id):
         return False, "Restaurant is closed"
 
     # Check order throttling (Redis counter)
-    active_orders = redis.get(f"active_orders:{restaurant_id}") or 0
+    active_orders = int(redis.get(f"active_orders:{restaurant_id}") or 0)
     if active_orders >= restaurant.max_concurrent_orders:
         return False, "Restaurant at capacity"
 
@@ -1017,7 +1017,7 @@ def detect_gps_spoofing(driver_id, new_location, new_timestamp):
         return False
 
     distance_km = haversine(last.location, new_location)
-    time_elapsed_hours = (new_timestamp - last.timestamp).seconds / 3600
+    time_elapsed_hours = (new_timestamp - last.timestamp).total_seconds() / 3600
     speed_kmh = distance_km / max(time_elapsed_hours, 0.001)
 
     if speed_kmh > 200:  # Impossible by road vehicle
@@ -1178,9 +1178,9 @@ Restaurant + menu data:
 ### Driver Location Scaling
 
 ```
-500K driver updates/sec challenge:
-  - Partition driver IDs into 64 Redis shards
-  - Each shard handles ~2K drivers
+125K-140K driver location updates/sec challenge (500K online drivers @ 1 update/4s):
+  - Partition driver IDs / H3 regions across 64 Redis shards
+  - Each shard tracks ~7,800 drivers (~2,200 GEOADD ops/sec)
   - Location writes: GEOADD (O(log N))
   - Geo query: GEORADIUS scoped to 1-3 shards based on area
 

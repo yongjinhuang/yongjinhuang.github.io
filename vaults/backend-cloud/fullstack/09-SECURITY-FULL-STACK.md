@@ -123,18 +123,31 @@ CSRF tricks an authenticated user's browser into making unwanted requests to a s
 - **Check Origin/Referer headers:** Verify that requests originate from your own domain.
 
 ```typescript
-// Express CSRF protection
-import csrf from 'csurf';
+// Express CSRF protection using `csrf-csrf` (HMAC Double-Submit Cookie pattern)
+// Note: The legacy `csurf` package was archived in 2022 due to token-validation vulnerabilities; do not use it.
+import { doubleCsrf } from 'csrf-csrf';
 
-const csrfProtection = csrf({ cookie: { httpOnly: true, sameSite: 'strict' } });
-
-app.get('/form', csrfProtection, (req, res) => {
-  res.render('form', { csrfToken: req.csrfToken() });
+const { generateToken, doubleCsrfProtection } = doubleCsrf({
+  getSecret: () => process.env.CSRF_SECRET!,
+  // Bind the CSRF token HMAC to the authenticated user/session identifier
+  getSessionIdentifier: (req) => req.session?.id ?? '',
+  cookieName: '__Host-psifi.x-csrf-token',
+  cookieOptions: {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+  },
 });
 
-app.post('/transfer', csrfProtection, (req, res) => {
-  // CSRF token is automatically validated by the middleware
+app.get('/csrf-token', (req, res) => {
+  res.json({ csrfToken: generateToken(req, res) });
+});
+
+app.post('/transfer', doubleCsrfProtection, (req, res) => {
+  // Validated against HMAC-signed __Host- cookie + x-csrf-token header
   processTransfer(req.body);
+  res.json({ ok: true });
 });
 ```
 
@@ -161,28 +174,63 @@ POST /api/fetch-url
 
 ```typescript
 import { URL } from 'node:url';
+import dns from 'node:dns';
 import ipaddr from 'ipaddr.js';
-import dns from 'node:dns/promises';
+import { Agent, fetch as undiciFetch } from 'undici';
 
-async function validateUrl(input: string): Promise<URL> {
+function isPublicIp(rawAddress: string): boolean {
+  // ipaddr.process() unwraps IPv4-mapped IPv6 addresses (e.g., ::ffff:169.254.169.254 -> 169.254.169.254)
+  // before checking that the address is globally routable ('unicast')
+  const normalized = ipaddr.process(rawAddress);
+  return normalized.range() === 'unicast';
+}
+
+// Custom DNS lookup pinned inside the HTTP agent to defeat DNS rebinding (TOCTOU)
+// and validate BOTH IPv4 (A) and IPv6 (AAAA) records
+const ssrfSafeAgent = new Agent({
+  connect: {
+    lookup(hostname, _options, callback) {
+      dns.lookup(hostname, { all: true, verbatim: true }, (err, records) => {
+        if (err) return callback(err, '', 4);
+        if (records.length === 0) {
+          return callback(new Error('DNS resolution returned no records'), '', 4);
+        }
+
+        for (const record of records) {
+          if (!isPublicIp(record.address)) {
+            return callback(
+              new Error(`Blocked non-public IP (${record.address}) for ${hostname}`),
+              '',
+              4
+            );
+          }
+        }
+
+        // Pin the socket connection exclusively to the already-validated IP record(s)
+        if (_options.all) {
+          callback(null, records);
+        } else {
+          callback(null, records[0].address, records[0].family);
+        }
+      });
+    },
+  },
+});
+
+export async function safeServerFetch(input: string) {
   const url = new URL(input);
-
-  // Only allow HTTP(S)
   if (!['http:', 'https:'].includes(url.protocol)) {
     throw new Error('Only HTTP and HTTPS protocols are allowed');
   }
-
-  // Resolve hostname to IP and check for private ranges
-  const addresses = await dns.resolve4(url.hostname);
-  for (const addr of addresses) {
-    const parsed = ipaddr.parse(addr);
-    const range = parsed.range();
-    if (range !== 'unicast') {
-      throw new Error(`Resolved to non-public IP range: ${range}`);
-    }
+  const bareHost = url.hostname.replace(/^\[|\]$/g, '');
+  if (ipaddr.isValid(bareHost) && !isPublicIp(bareHost)) {
+    throw new Error('Literal non-public IP addresses are blocked');
   }
 
-  return url;
+  return undiciFetch(url, {
+    dispatcher: ssrfSafeAgent,
+    redirect: 'error', // Block open-redirect hops to 169.254.169.254 / internal hosts
+  });
 }
 ```
 

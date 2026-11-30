@@ -296,6 +296,308 @@ nslookup postgres-headless.default.svc.cluster.local
 
 **Used for:** StatefulSets (database replicas need to discover each other), client-side load balancing, service mesh endpoints.
 
+### 3.6 Interactive Packet Walkthrough: Service VIPs, SNAT/DNAT & Dataplanes
+
+Step through each L3/L4 packet hop across traffic flows and compare how `kube-proxy` (`iptables` vs `IPVS`) and `Cilium eBPF` rewrite source/destination `IP:port` tuples and preserve (or mask) client source IPs.
+
+```html preview title="Kubernetes Packet Walkthrough: Pod CNI, Service VIPs & kube-proxy vs Cilium eBPF"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  }
+  .seg-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .seg-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 3px; }
+  button {
+    font: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 4px 8px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  }
+  @media (min-width: 740px) {
+    .grid { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .pkt-box {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-variant-numeric: tabular-nums;
+  }
+  .pkt-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+  .pkt-row:last-child { border-bottom: 0; }
+  .pkt-key { color: var(--muted); }
+  .pkt-val { font-weight: 700; text-align: right; }
+  .stepper { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .hop-note {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 11.5px; flex: 1;
+  }
+  .tag {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .tag-good { background: rgba(5,150,105,0.15); color: var(--good); }
+  .tag-warn { background: rgba(217,119,6,0.16); color: var(--warn); }
+  .tag-bad { background: rgba(220,38,38,0.15); color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="seg-group" role="group" aria-label="Traffic flow">
+      <span class="seg-label">Flow:</span>
+      <button type="button" data-flow="clusterip" class="active">Pod &rarr; ClusterIP</button>
+      <button type="button" data-flow="np-cluster">LB/NodePort (Cluster)</button>
+      <button type="button" data-flow="np-local">LB/NodePort (Local)</button>
+      <button type="button" data-flow="headless">Headless DNS</button>
+    </div>
+    <div class="seg-group" role="group" aria-label="Dataplane mode">
+      <span class="seg-label">Dataplane:</span>
+      <button type="button" data-dp="iptables" class="active">iptables</button>
+      <button type="button" data-dp="ipvs">IPVS</button>
+      <button type="button" data-dp="ebpf">Cilium eBPF</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <svg id="k8s-svg" viewBox="0 0 540 265" width="100%" height="auto" role="img" aria-label="Kubernetes packet traversal across nodes and namespaces"></svg>
+      <div class="stepper">
+        <span class="seg-label">Hop:</span>
+        <button type="button" id="prev-hop">&larr; Prev</button>
+        <div id="hop-pills" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+        <button type="button" id="next-hop">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pkt-box" id="pkt-inspector"></div>
+      <div class="hop-note" id="hop-desc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = { flow: 'clusterip', dp: 'iptables', hop: 1 };
+
+  function getScenario(flow, dp) {
+    var dpComplexity = dp === 'iptables' ? 'O(N) chain rules (~50k @ 10k svcs)' : 'O(1) kernel hash lookup';
+    if (flow === 'headless') {
+      return {
+        srcPreserved: true,
+        hops: [
+          { label: '1. CoreDNS A-Query', activeNode: 'podA', src: '10.244.1.5:53112', dst: '10.96.0.10:53 (CoreDNS)', nat: 'None (clusterIP: None)', note: 'Pod A queries <code class="tag">postgres-headless.default.svc</code>. CoreDNS returns raw Pod IPs <code class="tag">[10.244.1.10, 10.244.2.15]</code> instead of a virtual IP.' },
+          { label: '2. Pod A Direct SYN', activeNode: 'node1', src: '10.244.1.5:48200', dst: '10.244.2.15:5432', nat: 'Bypassed (No VIP DNAT)', note: 'Client selects <code class="tag">10.244.2.15</code> directly. Neither kube-proxy nor eBPF service LB rewrites the destination.' },
+          { label: '3. Cross-Node CNI', activeNode: 'wire', src: '10.244.1.5:48200', dst: '10.244.2.15:5432', nat: 'Flat CNI (BGP / VXLAN)', note: 'Node 1 routes packet to Node 2 (<code class="tag">10.0.2.8</code>) via BGP native route or VXLAN UDP:8472 tunnel without NAT.' },
+          { label: '4. Pod C veth0 Delivery', activeNode: 'podC', src: '10.244.1.5:48200', dst: '10.244.2.15:5432', nat: 'Exact Pod Source IP', note: 'Pod C receives original Pod A IP <code class="tag">10.244.1.5</code>. Used by StatefulSets and gRPC client-side LB.' }
+        ],
+        complexity: 'Direct CNI (No VIP table)'
+      };
+    }
+
+    if (flow === 'clusterip') {
+      var h2Nat = dp === 'iptables'
+        ? 'DNAT via KUBE-SVC (-m statistic 0.50) + conntrack'
+        : dp === 'ipvs'
+        ? 'DNAT via IPVS virtual server hash (rr) + conntrack'
+        : 'Socket-level BPF connect4() rewrites sockaddr_in!';
+      var h1Dst = dp === 'ebpf' ? '10.96.45.12:80 -> 10.244.2.15:8080 (at connect!)' : '10.96.45.12:80 (ClusterIP VIP)';
+      return {
+        srcPreserved: true,
+        complexity: dpComplexity,
+        hops: [
+          { label: '1. Pod A Socket', activeNode: 'podA', src: '10.244.1.5:49210', dst: h1Dst, nat: dp === 'ebpf' ? 'cgroup/connect4 hook' : 'veth0 -> cni0 bridge', note: dp === 'ebpf' ? 'Cilium intercepts <code class="tag">connect()</code> at the socket layer and rewrites VIP <code class="tag">10.96.45.12:80</code> to <code class="tag">10.244.2.15:8080</code> before any sk_buff hits netfilter!' : 'Pod A sends TCP SYN to virtual ClusterIP <code class="tag">10.96.45.12:80</code> via its <code class="tag">eth0@veth</code> pair.' },
+          { label: '2. Node 1 Dataplane', activeNode: 'node1', src: '10.244.1.5:49210', dst: '10.244.2.15:8080 (DNAT)', nat: h2Nat, note: dp === 'iptables' ? 'Netfilter walks <code class="tag">KUBE-SERVICES &rarr; KUBE-SVC-X &rarr; KUBE-SEP-Y</code> (O(N)), DNATs dst to <code class="tag">10.244.2.15:8080</code>, and records tuple in <code class="tag">nf_conntrack</code>.' : dp === 'ipvs' ? 'Kernel IPVS matches VIP <code class="tag">10.96.45.12:80</code> in O(1) hash table, selects <code class="tag">10.244.2.15:8080</code> via round-robin.' : 'Packet already carries Pod C IP <code class="tag">10.244.2.15:8080</code>; bypasses iptables chains completely.' },
+          { label: '3. CNI Cross-Node', activeNode: 'wire', src: '10.244.1.5:49210', dst: '10.244.2.15:8080', nat: 'No SNAT (Pod CIDR routable)', note: 'Node 1 forwards packet to Node 2 (<code class="tag">10.0.2.8</code>). Source IP remains Pod A (<code class="tag">10.244.1.5</code>).' },
+          { label: '4. Pod C Delivery', activeNode: 'podC', src: '10.244.1.5:49210', dst: '10.244.2.15:8080', nat: 'Reverse DNAT on reply', note: 'Pod C sees real Pod A IP. Reply returns to Node 1 where conntrack/BPF rewrites src back to <code class="tag">10.96.45.12:80</code>.' }
+        ]
+      };
+    }
+
+    if (flow === 'np-cluster') {
+      var dsr = dp === 'ebpf';
+      return {
+        srcPreserved: dsr,
+        complexity: dpComplexity,
+        hops: [
+          { label: '1. External -> Node 1', activeNode: 'ext', src: '203.0.113.42:54100', dst: '10.0.1.5:30080 (NodePort)', nat: 'Cloud LB -> Node 1', note: 'External client hits Node 1 (<code class="tag">10.0.1.5:30080</code>), which has <b>no local replica</b> of the target Pod.' },
+          { label: '2. Node 1 LB + SNAT', activeNode: 'node1', src: dsr ? '203.0.113.42:54100 (DSR)' : '10.0.1.5:61024 (SNAT!)', dst: '10.244.2.15:8080 (DNAT)', nat: dsr ? 'eBPF DSR / Geneve opt' : 'DNAT + MASQUERADE SNAT!', note: dsr ? 'In Cilium eBPF DSR mode, Node 1 forwards client IP intact so Node 2 can reply directly; standard kube-proxy MUST SNAT here!' : '<b>Source IP lost!</b> kube-proxy applies <code class="tag">KUBE-MARK-MASQ</code> SNAT (<code class="tag">src=10.0.1.5</code>) so Node 2 sends the reply back through Node 1 for reverse DNAT.' },
+          { label: '3. Extra Node Hop', activeNode: 'wire', src: dsr ? '203.0.113.42:54100' : '10.0.1.5:61024', dst: '10.244.2.15:8080', nat: 'Extra Hairpin Node Hop', note: '<code class="tag">externalTrafficPolicy: Cluster</code> balances evenly across all pods cluster-wide, but incurs an extra cross-node hop.' },
+          { label: '4. Pod C on Node 2', activeNode: 'podC', src: dsr ? '203.0.113.42:54100' : '10.0.1.5:61024 (Node 1 IP)', dst: '10.244.2.15:8080', nat: dsr ? 'Client IP preserved (DSR)' : 'Client IP hidden by SNAT', note: dsr ? 'Pod C sees <code class="tag">203.0.113.42</code> via Cilium DSR.' : 'Pod C logs show <code class="tag">10.0.1.5</code> (Node 1) instead of real client <code class="tag">203.0.113.42</code>!' }
+        ]
+      };
+    }
+
+    // np-local
+    return {
+      srcPreserved: true,
+      complexity: dpComplexity,
+      hops: [
+        { label: '1. LB Health Check', activeNode: 'ext', src: '203.0.113.42:54100', dst: '10.0.2.8:30080 (Node 2)', nat: 'Node 1 healthz = 503', note: 'With <code class="tag">externalTrafficPolicy: Local</code>, Node 1 fails LB <code class="tag">healthCheckNodePort</code> (no local pod), so Cloud LB sends traffic straight to Node 2!' },
+        { label: '2. Node 2 Local DNAT', activeNode: 'node2', src: '203.0.113.42:54100', dst: '10.244.2.15:8080 (DNAT)', nat: 'DNAT only — ZERO SNAT!', note: 'Node 2 rewrites dst to local Pod C (<code class="tag">10.244.2.15:8080</code>) without masquerading source IP because reply naturally traverses Node 2.' },
+        { label: '3. Local veth Bridge', activeNode: 'podC', src: '203.0.113.42:54100', dst: '10.244.2.15:8080', nat: '0 Cross-Node Hops', note: 'Packet stays entirely inside Node 2 (<code class="tag">eth0 &rarr; cni0 &rarr; vethC</code>) with zero cross-node latency.' },
+        { label: '4. Pod C Delivery', activeNode: 'podC', src: '203.0.113.42:54100', dst: '10.244.2.15:8080', nat: 'True Client IP Preserved', note: 'Pod C sees exact client IP <code class="tag">203.0.113.42</code>. Trade-off: uneven pod counts per node cause uneven per-pod load.' }
+      ]
+    };
+  }
+
+  document.querySelectorAll('[data-flow]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.flow = btn.getAttribute('data-flow');
+      state.hop = 1;
+      document.querySelectorAll('[data-flow]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-dp]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.dp = btn.getAttribute('data-dp');
+      document.querySelectorAll('[data-dp]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      render();
+    });
+  });
+
+  document.getElementById('prev-hop').addEventListener('click', function() {
+    if (state.hop > 0) { state.hop -= 1; render(); }
+  });
+  document.getElementById('next-hop').addEventListener('click', function() {
+    if (state.hop < 3) { state.hop += 1; render(); }
+  });
+
+  function render() {
+    var sc = getScenario(state.flow, state.dp);
+    var cur = sc.hops[state.hop];
+
+    document.getElementById('hop-pills').innerHTML = sc.hops.map(function(h, idx) {
+      return '<button type="button" data-h="' + idx + '" class="' + (idx === state.hop ? 'active' : '') + '">' + (idx + 1) + '</button>';
+    }).join('');
+    document.querySelectorAll('[data-h]').forEach(function(b) {
+      b.addEventListener('click', function() { state.hop = Number(b.getAttribute('data-h')); render(); });
+    });
+
+    var srcBadge = sc.srcPreserved
+      ? '<span class="tag tag-good">Preserved</span>'
+      : '<span class="tag tag-bad">Hidden (SNAT)</span>';
+
+    document.getElementById('pkt-inspector').innerHTML =
+      '<div class="pkt-row"><span class="pkt-key">Active Step</span><span class="pkt-val">' + cur.label + '</span></div>' +
+      '<div class="pkt-row"><span class="pkt-key">SRC IP:Port</span><span class="pkt-val" style="color:' + (cur.src.indexOf('SNAT') >= 0 || cur.src.indexOf('Node 1') >= 0 ? 'var(--bad)' : 'var(--good)') + '">' + cur.src + '</span></div>' +
+      '<div class="pkt-row"><span class="pkt-key">DST IP:Port</span><span class="pkt-val" style="color:var(--accent)">' + cur.dst + '</span></div>' +
+      '<div class="pkt-row"><span class="pkt-key">NAT / Hook</span><span class="pkt-val">' + cur.nat + '</span></div>' +
+      '<div class="pkt-row"><span class="pkt-key">Lookup Cost</span><span class="pkt-val">' + sc.complexity + '</span></div>' +
+      '<div class="pkt-row"><span class="pkt-key">Client Source IP</span><span class="pkt-val">' + srcBadge + '</span></div>';
+
+    document.getElementById('hop-desc').innerHTML = cur.note;
+
+    var hi = function(id) { return cur.activeNode === id ? 'var(--accent)' : 'var(--border)'; };
+    var hw = function(id) { return cur.activeNode === id ? '2.3' : '1.3'; };
+    var dpTitle = state.dp === 'iptables' ? 'kube-proxy (iptables)' : state.dp === 'ipvs' ? 'kube-proxy (IPVS)' : 'Cilium eBPF Maps';
+    var isExt = state.flow === 'np-cluster' || state.flow === 'np-local';
+
+    var pathLine = '';
+    if (state.flow === 'np-local') {
+      pathLine = '<path d="M 96 58 Q 270 12 426 68" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#k-arr)"/>' +
+        '<path d="M 435 128 L 435 166" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#k-arr)"/>';
+    } else if (isExt) {
+      pathLine = '<path d="M 96 68 L 146 92" fill="none" stroke="var(--warn)" stroke-width="2.4" marker-end="url(#k-arr)"/>' +
+        '<path d="M 308 110 L 364 188" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#k-arr)"/>';
+    } else {
+      pathLine = '<path d="M 225 166 L 225 128" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#k-arr)"/>' +
+        '<path d="M 308 106 L 364 188" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#k-arr)"/>';
+    }
+
+    var pktPos = { ext: [54, 62], podA: [225, 198], node1: [225, 102], wire: [336, 148], node2: [435, 102], podC: [435, 198] }[cur.activeNode] || [225, 102];
+
+    document.getElementById('k8s-svg').innerHTML =
+      '<defs><marker id="k-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent)"/></marker></defs>' +
+      // External Client
+      '<rect x="10" y="34" width="88" height="62" rx="8" fill="var(--panel-alt)" stroke="' + hi('ext') + '" stroke-width="' + hw('ext') + '" opacity="' + (isExt ? '1' : '0.45') + '"/>' +
+      '<text x="54" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">External</text>' +
+      '<text x="54" y="70" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">203.0.113.42</text>' +
+      '<text x="54" y="84" text-anchor="middle" font-size="9" fill="var(--muted)">Cloud NLB</text>' +
+
+      // Service VIP banner
+      '<rect x="142" y="10" width="386" height="28" rx="6" fill="var(--panel-alt)" stroke="var(--border)"/>' +
+      '<text x="335" y="28" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--ink)">' +
+        (state.flow === 'headless' ? 'Service: postgres-headless (clusterIP: None -> DNS A records)' : 'Service VIP: 10.96.45.12:80 | NodePort: :30080 -> targetPort :8080') +
+      '</text>' +
+
+      // Node 1
+      '<rect x="142" y="48" width="166" height="206" rx="9" fill="var(--panel-alt)" stroke="var(--border)"/>' +
+      '<text x="152" y="65" font-size="11" font-weight="700" fill="var(--ink)">Node 1 (10.0.1.5)</text>' +
+      '<rect x="152" y="76" width="146" height="50" rx="6" fill="var(--panel)" stroke="' + hi('node1') + '" stroke-width="' + hw('node1') + '"/>' +
+      '<text x="225" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">' + dpTitle + '</text>' +
+      '<text x="225" y="112" text-anchor="middle" font-size="9.2" font-family="ui-monospace, monospace" fill="var(--muted)">' +
+        (state.flow === 'np-local' ? 'healthz: 503 (0 local)' : 'DNAT' + (state.flow === 'np-cluster' && state.dp !== 'ebpf' ? ' + MASQ SNAT' : '')) + '</text>' +
+
+      '<rect x="152" y="166" width="146" height="74" rx="6" fill="var(--panel)" stroke="' + hi('podA') + '" stroke-width="' + hw('podA') + '"/>' +
+      '<text x="225" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Pod A (Client)</text>' +
+      '<text x="225" y="203" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">10.244.1.5 (netns)</text>' +
+      '<text x="225" y="220" text-anchor="middle" font-size="9" fill="var(--muted)">eth0 &harr; vethA &harr; cni0</text>' +
+
+      // Node 2
+      '<rect x="356" y="48" width="172" height="206" rx="9" fill="var(--panel-alt)" stroke="var(--border)"/>' +
+      '<text x="366" y="65" font-size="11" font-weight="700" fill="var(--ink)">Node 2 (10.0.2.8)</text>' +
+      '<rect x="366" y="76" width="152" height="50" rx="6" fill="var(--panel)" stroke="' + hi('node2') + '" stroke-width="' + hw('node2') + '"/>' +
+      '<text x="442" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">' + dpTitle + '</text>' +
+      '<text x="442" y="112" text-anchor="middle" font-size="9.2" font-family="ui-monospace, monospace" fill="var(--muted)">healthz: 200 (1 local)</text>' +
+
+      '<rect x="366" y="166" width="152" height="74" rx="6" fill="var(--panel)" stroke="' + hi('podC') + '" stroke-width="' + hw('podC') + '"/>' +
+      '<text x="442" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--good)">Pod C (app=web)</text>' +
+      '<text x="442" y="203" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--ink)">10.244.2.15:8080</text>' +
+      '<text x="442" y="220" text-anchor="middle" font-size="9" fill="var(--muted)">eth0 &harr; vethC &harr; cni0</text>' +
+
+      pathLine +
+      '<circle cx="' + pktPos[0] + '" cy="' + pktPos[1] + '" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>';
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 4. kube-proxy Modes

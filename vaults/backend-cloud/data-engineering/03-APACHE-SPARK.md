@@ -275,6 +275,8 @@ flowchart LR
 | `MEMORY_AND_DISK_SER` | Low | High | Partial | Partial | Yes |
 | `DISK_ONLY` | Low | High | No | Yes | Yes |
 
+> **Default Storage Level (`df.cache()` vs `rdd.cache()`):** DataFrame and Dataset `df.cache()` defaults to `MEMORY_AND_DISK` (spilling partitions that do not fit in RAM to disk rather than recomputing from lineage). Only the low-level `rdd.cache()` API defaults to `MEMORY_ONLY`.
+
 ### When to Cache
 
 - DataFrame used **multiple times** in the same job
@@ -394,7 +396,7 @@ Adaptive Query Execution uses runtime statistics to optimize: dynamic join switc
 Through RDD lineage -- if a partition is lost, Spark recomputes it from the lineage graph (DAG). For streaming, checkpointing saves state to reliable storage.
 
 **Q: What is the difference between cache() and persist()?**
-`cache()` = `persist(MEMORY_ONLY)`. `persist()` allows specifying storage levels (MEMORY_AND_DISK, DISK_ONLY, etc.).
+`cache()` calls `persist()` with the API's default storage level: DataFrame/Dataset `df.cache()` defaults to `MEMORY_AND_DISK`, whereas only low-level `rdd.cache()` defaults to `MEMORY_ONLY`. `persist(storageLevel)` lets you explicitly specify any storage level (`MEMORY_ONLY`, `MEMORY_AND_DISK_SER`, `DISK_ONLY`, etc.).
 
 **Q: How do you handle data skew in Spark?**
 Salting (add random prefix to skewed keys), AQE skew join (automatic), broadcast join, custom partitioning.

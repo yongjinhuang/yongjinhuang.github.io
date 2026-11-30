@@ -2,13 +2,15 @@
 
 ## Interview Format
 
-Your interview consists of **2 rounds** (2h15m total):
+ShopBack's full engineering hiring loop consists of **4 rounds** (Rounds 2 & 3 are often scheduled back-to-back as a **2h15m** live technical block):
 
-| Round   | Duration | Platform          | Focus                              |
-| ------- | -------- | ----------------- | ---------------------------------- |
-| Round 2 | 1 hour   | HackerRank (Live) | Technical Assessment - Live Coding |
-| _Break_ | 15 min   | -                 | -                                  |
-| Round 3 | 1 hour   | HackerRank (Live) | Domain Knowledge - System Design   |
+| Round   | Duration | Platform          | Focus                                                        |
+| ------- | -------- | ----------------- | ------------------------------------------------------------ |
+| Round 1 | ~30 min  | Phone / Video     | Recruiter Screen — Background, motivation & role alignment   |
+| Round 2 | 1 hour   | HackerRank (Live) | Technical Assessment — Live Coding                           |
+| _Break_ | 15 min   | -                 | _(When Rounds 2 & 3 are paired back-to-back)_                |
+| Round 3 | 1 hour   | HackerRank (Live) | Domain Knowledge — System Design                             |
+| Round 4 | 1 hour   | Google Meet       | Cultural & Behavioral — Engineering Manager / Bar Raiser     |
 
 ## Preparation Materials
 

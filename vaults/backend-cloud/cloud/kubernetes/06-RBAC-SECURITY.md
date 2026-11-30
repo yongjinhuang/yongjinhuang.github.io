@@ -407,11 +407,13 @@ spec:
 
 PSA replaced PodSecurityPolicy (removed in 1.25). It enforces three security levels at the namespace level:
 
-| Level          | Description          | Allows                                                                 |
-| -------------- | -------------------- | ---------------------------------------------------------------------- |
-| **Privileged** | Unrestricted         | Everything (no restrictions)                                           |
-| **Baseline**   | Minimal restrictions | Most standard workloads (no privileged, no host network/PID/IPC)       |
-| **Restricted** | Heavily restricted   | Must run as non-root, drop all capabilities, read-only root filesystem |
+| Level          | Description          | Key Controls                                                                                                                                      |
+| -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Privileged** | Unrestricted         | Everything allowed (no restrictions; used for CNI/CSI system daemons)                                                                             |
+| **Baseline**   | Minimal restrictions | Blocks known privilege escalations: no `privileged`, no `hostNetwork`/`hostPID`/`hostIPC`, no `hostPath` volumes, restricted capabilities/sysctls |
+| **Restricted** | Heavily restricted   | Baseline + `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]` (only `NET_BIND_SERVICE` may be added), `seccompProfile` (`RuntimeDefault` or `Localhost`), and safe volume types only (`configMap`, `emptyDir`, `projected`, `secret`, `downwardAPI`, `persistentVolumeClaim`, `csi`, `ephemeral`) |
+
+> **Note:** `readOnlyRootFilesystem: true` is a critical container hardening best practice (recommended by the CIS Kubernetes Benchmark), **not** a requirement enforced by the built-in PSA `Restricted` profile. Enforce it via Kyverno, OPA Gatekeeper, or `ValidatingAdmissionPolicy` when needed.
 
 ```yaml
 # Apply Restricted enforcement to a namespace

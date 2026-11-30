@@ -310,17 +310,19 @@ aws configservice put-config-rule --config-rule '{
 ### Open Policy Agent (OPA) for Infrastructure
 
 ```rego
-# policies/deny_public_s3.rego
+# policies/deny_public_s3.rego (OPA v1.0+ syntax)
 package terraform.s3
 
-deny[msg] {
+import rego.v1
+
+deny contains msg if {
   resource := input.resource_changes[_]
   resource.type == "aws_s3_bucket_acl"
   resource.change.after.acl == "public-read"
   msg := sprintf("S3 bucket '%s' must not have public-read ACL", [resource.address])
 }
 
-deny[msg] {
+deny contains msg if {
   resource := input.resource_changes[_]
   resource.type == "aws_s3_bucket"
   not resource.change.after.server_side_encryption_configuration
@@ -383,14 +385,14 @@ prowler aws --compliance cis_aws_2.0 --output-formats json-asff
 
 ### CIS Hardened AMI with Packer
 
-```json
-// packer/hardened-al2.pkr.hcl
+```hcl
+# packer/hardened-al2.pkr.hcl
 source "amazon-ebs" "al2-hardened" {
   ami_name      = "cis-hardened-al2-{{timestamp}}"
   instance_type = "t3.medium"
   source_ami_filter {
-    filters = { name = "amzn2-ami-hvm-*-x86_64-gp2" }
-    owners  = ["137112412989"]
+    filters     = { name = "amzn2-ami-hvm-*-x86_64-gp2" }
+    owners      = ["137112412989"]
     most_recent = true
   }
   ssh_username = "ec2-user"
@@ -400,7 +402,7 @@ build {
   sources = ["source.amazon-ebs.al2-hardened"]
 
   provisioner "ansible" {
-    playbook_file = "ansible/cis-hardening.yml"
+    playbook_file   = "ansible/cis-hardening.yml"
     extra_arguments = ["--tags", "cis_level1"]
   }
 
@@ -1055,25 +1057,33 @@ cosign sign --key cosign.key myrepo/myapp:v1.2.3@sha256:<digest>
 
 # Verify before deployment
 cosign verify --key cosign.pub myrepo/myapp:v1.2.3
+```
 
+```yaml
 # Kyverno policy to enforce signature verification
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
 metadata:
   name: verify-image-signature
 spec:
-  validationFailureAction: enforce
+  validationFailureAction: Enforce
   rules:
     - name: verify-signature
       match:
-        resources:
-          kinds: ["Pod"]
+        any:
+          - resources:
+              kinds:
+                - Pod
       verifyImages:
-        - image: "myrepo/*"
-          key: |-
-            -----BEGIN PUBLIC KEY-----
-            MFkwEwYH...
-            -----END PUBLIC KEY-----
+        - imageReferences:
+            - 'myrepo/*'
+          attestors:
+            - entries:
+                - keys:
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      MFkwEwYH...
+                      -----END PUBLIC KEY-----
 ```
 
 ---

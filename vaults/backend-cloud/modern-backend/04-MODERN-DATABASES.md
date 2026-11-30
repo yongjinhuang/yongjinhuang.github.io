@@ -907,6 +907,346 @@ flowchart LR
 +------------------------------------------------------------------+
 ```
 
+```html preview title="Serverless Postgres Connection Pooler (Direct vs Session vs Transaction) & Neon CoW Branching Lab"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Serverless Postgres Pooler & Neon CoW Lab</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 8px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 2px; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); border-radius: 6px; padding: 4px 8px; font-size: 11px;
+    font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  input[type="range"] { accent-color: var(--accent); width: 110px; cursor: pointer; }
+  .val-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+    padding: 2px 6px; border-radius: 5px; background: var(--panel-alt); border: 1px solid var(--border);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 7px;
+  }
+  .metric {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 9px; font-variant-numeric: tabular-nums;
+  }
+  .metric .k { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .metric .v { font-size: 13px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px; }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px 6px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .explain {
+    font-size: 11.5px; color: var(--muted); padding: 6px 10px;
+    background: var(--panel-alt); border-radius: 7px; border-left: 3px solid var(--accent);
+  }
+  .explain strong { color: var(--ink); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @keyframes flowAnim { to { stroke-dashoffset: -16; } }
+  .flow { stroke-dasharray: 5 3; animation: flowAnim 0.7s linear infinite; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="grp">
+      <span class="lbl">Pool Mode</span>
+      <button type="button" class="pm-btn" data-m="direct">Direct TCP</button>
+      <button type="button" class="pm-btn" data-m="session">Session</button>
+      <button type="button" class="pm-btn active" data-m="txn">Transaction</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Lambda Burst</span>
+      <input type="range" id="burst-slider" min="50" max="600" step="25" value="300" aria-label="Concurrent Lambda burst count" />
+      <span class="val-pill" id="burst-val">300 fn</span>
+    </div>
+    <div class="grp">
+      <span class="lbl">Neon CoW</span>
+      <button type="button" id="cow-fork" class="active">1. Fork @ 0/1A40</button>
+      <button type="button" id="cow-write">2. Write P2 (+8KB)</button>
+      <button type="button" id="cow-reset">Base Only</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">PG Backends (max=100)</div><div class="v" id="m-pg">24 / 100 · 240 MB RAM</div></div>
+    <div class="metric"><div class="k">53300 Errors / Queue</div><div class="v" id="m-err">0 errors · 4 queued</div></div>
+    <div class="metric"><div class="k">P95 Connect + Query</div><div class="v" id="m-lat">11 ms (TLS reused)</div></div>
+    <div class="metric"><div class="k">Neon Branch Storage</div><div class="v" id="m-cow">0 KB delta (100% CoW)</div></div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="db-svg" viewBox="0 0 880 272" role="img" aria-label="Postgres connection pooler multiplexing and Neon copy-on-write LSN branching diagram"></svg>
+  </div>
+
+  <div class="explain" id="db-explain"></div>
+</div>
+
+<script>
+(function () {
+  var state = { mode: 'txn', burst: 300, cowStage: 1 }; // cowStage: 0=base, 1=forked, 2=mutated
+  var svg = document.getElementById('db-svg');
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var burst = state.burst;
+    var activeSql = Math.max(1, Math.round(burst * 0.08)); // ~8% actively inside SQL transaction at any millisecond
+    var maxConn = 100;
+    var poolCap = 24;
+
+    var pgUsed, rejected, queued, p95;
+    if (state.mode === 'direct') {
+      pgUsed = Math.min(maxConn, burst);
+      rejected = Math.max(0, burst - maxConn);
+      queued = 0;
+      p95 = rejected > 0 ? 'FAIL (SQLSTATE 53300)' : '62 ms (+50ms TCP/TLS)';
+    } else if (state.mode === 'session') {
+      pgUsed = Math.min(maxConn, burst);
+      rejected = burst > 200 ? burst - 200 : 0;
+      queued = Math.max(0, Math.min(100, burst - maxConn));
+      p95 = burst > maxConn ? (rejected > 0 ? 'TIMEOUT / Pin Exhaust' : '420 ms (Idle Hold)') : '14 ms';
+    } else {
+      pgUsed = Math.min(poolCap, activeSql);
+      rejected = 0;
+      queued = Math.max(0, activeSql - poolCap);
+      p95 = (9 + queued * 2) + ' ms (Multiplexed)';
+    }
+
+    var defs = el('defs', {});
+    var mk = el('marker', { id: 'p-arr', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--accent)' }));
+    var mkGood = el('marker', { id: 'g-arr', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mkGood.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--good)' }));
+    defs.appendChild(mk); defs.appendChild(mkGood);
+    svg.appendChild(defs);
+
+    // Headers & Center Divider
+    svg.appendChild(el('text', { x: 16, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      '1. CONNECTION MULTIPLEXING (' + burst + ' LAMBDAS → max_connections = 100)'));
+    svg.appendChild(el('text', { x: 458, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      '2. NEON PAGESERVER COPY-ON-WRITE (CoW) BRANCHING BY WAL LSN'));
+    svg.appendChild(el('line', { x1: 442, y1: 8, x2: 442, y2: 264, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+
+    // LEFT HALF: Lambda Invocations -> Pooler -> Postgres Backends
+    svg.appendChild(el('rect', { x: 16, y: 32, width: 118, height: 162, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-width': '1.2' }));
+    svg.appendChild(el('text', { x: 24, y: 48, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, 'Serverless Burst'));
+    svg.appendChild(el('text', { x: 24, y: 64, fill: 'var(--accent)', 'font-size': '11', 'font-family': 'monospace', 'font-weight': '700' }, burst + ' isolates'));
+    svg.appendChild(el('text', { x: 24, y: 84, fill: 'var(--good)', 'font-size': '9.4', 'font-family': 'monospace' }, 'SQL active: ' + activeSql));
+    svg.appendChild(el('text', { x: 24, y: 100, fill: 'var(--muted)', 'font-size': '9.4', 'font-family': 'monospace' }, 'Idle JS/HTTP: ' + (burst - activeSql)));
+    if (rejected > 0) {
+      svg.appendChild(el('rect', { x: 23, y: 114, width: 104, height: 42, rx: 5, fill: 'rgba(220,38,38,0.14)', stroke: 'var(--bad)' }));
+      svg.appendChild(el('text', { x: 28, y: 130, fill: 'var(--bad)', 'font-size': '9.2', 'font-weight': '700', 'font-family': 'monospace' }, 'FATAL 53300:'));
+      svg.appendChild(el('text', { x: 28, y: 145, fill: 'var(--bad)', 'font-size': '9.2', 'font-family': 'monospace' }, rejected + ' dropped!'));
+    } else {
+      svg.appendChild(el('rect', { x: 23, y: 114, width: 104, height: 42, rx: 5, fill: 'rgba(5,150,105,0.11)', stroke: 'var(--good)' }));
+      svg.appendChild(el('text', { x: 28, y: 131, fill: 'var(--good)', 'font-size': '9.2', 'font-weight': '700', 'font-family': 'monospace' }, '0 Dropped'));
+      svg.appendChild(el('text', { x: 28, y: 145, fill: 'var(--muted)', 'font-size': '9', 'font-family': 'monospace' }, '100% served'));
+    }
+
+    // Middle Pooler Box
+    var poolStroke = state.mode === 'txn' ? 'var(--good)' : (state.mode === 'session' ? 'var(--warn)' : 'var(--bad)');
+    svg.appendChild(el('rect', { x: 158, y: 52, width: 122, height: 122, rx: 7, fill: 'var(--panel-alt)', stroke: poolStroke, 'stroke-width': '1.6' }));
+    svg.appendChild(el('text', { x: 166, y: 69, fill: poolStroke, 'font-size': '10', 'font-weight': '700' },
+      state.mode === 'direct' ? 'Bypassed (Direct)' : (state.mode === 'session' ? 'PgBouncer Session' : 'Txn Pooler (-pooler)')));
+    svg.appendChild(el('text', { x: 166, y: 88, fill: 'var(--ink)', 'font-size': '9.2', 'font-family': 'monospace' },
+      state.mode === 'direct' ? '1 client = 1 backend' : (state.mode === 'session' ? 'Pinned until close' : 'Release on COMMIT')));
+    svg.appendChild(el('text', { x: 166, y: 106, fill: 'var(--muted)', 'font-size': '9', 'font-family': 'monospace' },
+      'Wait queue: ' + queued));
+    svg.appendChild(el('text', { x: 166, y: 124, fill: 'var(--muted)', 'font-size': '8.8', 'font-family': 'monospace' },
+      state.mode === 'txn' ? 'SET LOCAL: SAFE' : 'Session vars: pinned'));
+    svg.appendChild(el('text', { x: 166, y: 140, fill: 'var(--muted)', 'font-size': '8.8', 'font-family': 'monospace' },
+      state.mode === 'txn' ? 'Pool cap: 24 conns' : 'Cap: max_connections'));
+
+    svg.appendChild(el('line', { x1: 134, y1: 112, x2: 156, y2: 112, stroke: 'var(--accent)', 'stroke-width': '2', class: 'flow', 'marker-end': 'url(#p-arr)' }));
+    svg.appendChild(el('line', { x1: 280, y1: 112, x2: 302, y2: 112, stroke: poolStroke, 'stroke-width': '2', class: 'flow', 'marker-end': 'url(#p-arr)' }));
+
+    // Postgres Backend 10x10 Grid (100 max_connections)
+    svg.appendChild(el('rect', { x: 304, y: 32, width: 124, height: 162, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-width': '1.2' }));
+    svg.appendChild(el('text', { x: 312, y: 47, fill: 'var(--ink)', 'font-size': '9.6', 'font-weight': '700' }, 'Postgres (100 slots)'));
+    for (var idx = 0; idx < 100; idx++) {
+      var gx = 313 + (idx % 10) * 10.6;
+      var gy = 56 + Math.floor(idx / 10) * 10.6;
+      var cellCol = 'var(--panel)';
+      if (idx < Math.min(pgUsed, activeSql)) {
+        cellCol = 'var(--good)'; // actively executing SQL
+      } else if (idx < pgUsed) {
+        cellCol = 'var(--warn)'; // pinned idle backend wasting 10MB RAM!
+      }
+      svg.appendChild(el('rect', { x: gx, y: gy, width: 8.2, height: 8.2, rx: 1.5, fill: cellCol, stroke: 'var(--border)', 'stroke-width': '0.6' }));
+    }
+    svg.appendChild(el('text', { x: 312, y: 176, fill: 'var(--muted)', 'font-size': '8.8', 'font-family': 'monospace' },
+      '■ Executing  ■ Idle-Pinned'));
+    svg.appendChild(el('text', { x: 312, y: 188, fill: 'var(--ink)', 'font-size': '9', 'font-family': 'monospace', 'font-weight': '700' },
+      'RAM: ~' + (pgUsed * 10) + ' MB backend'));
+
+    // Bottom Left Legend bar
+    svg.appendChild(el('rect', { x: 16, y: 204, width: 412, height: 54, rx: 6, fill: 'var(--panel-alt)', stroke: 'var(--border)' }));
+    svg.appendChild(el('text', { x: 24, y: 221, fill: 'var(--ink)', 'font-size': '9.8', 'font-weight': '700' },
+      'Why Serverless Exhausts Direct/Session Pools:'));
+    svg.appendChild(el('text', { x: 24, y: 237, fill: 'var(--muted)', 'font-size': '9.3', 'font-family': 'monospace' },
+      'Each backend fork costs ~10MB RAM + 50ms handshake. Transaction mode'));
+    svg.appendChild(el('text', { x: 24, y: 250, fill: 'var(--muted)', 'font-size': '9.3', 'font-family': 'monospace' },
+      'shares ' + poolCap + ' warm backends across ' + burst + ' isolates by unpinning on COMMIT.'));
+
+    // RIGHT HALF: Neon Copy-on-Write Branching
+    // Main WAL stream + Shared Base Pages P0..P3
+    svg.appendChild(el('text', { x: 458, y: 40, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, 'main Branch Timeline (Safekeeper WAL → Pageserver)'));
+    svg.appendChild(el('line', { x1: 462, y1: 56, x2: 852, y2: 56, stroke: 'var(--accent)', 'stroke-width': '2.2', 'marker-end': 'url(#p-arr)' }));
+
+    var lsns = [
+      { x: 482, lbl: '0/1A00' },
+      { x: 595, lbl: '0/1A40 (Fork LSN)' },
+      { x: 775, lbl: '0/1A80 (main HEAD)' }
+    ];
+    lsns.forEach(function (pt, li) {
+      svg.appendChild(el('circle', { cx: pt.x, cy: 56, r: li === 1 && state.cowStage > 0 ? 5.5 : 4, fill: li === 1 && state.cowStage > 0 ? 'var(--good)' : 'var(--accent)' }));
+      svg.appendChild(el('text', { x: pt.x - 22, y: 73, fill: 'var(--muted)', 'font-size': '9', 'font-family': 'monospace' }, pt.lbl));
+    });
+
+    // Shared 8KB Pages in Pageserver
+    svg.appendChild(el('rect', { x: 458, y: 86, width: 406, height: 68, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)' }));
+    svg.appendChild(el('text', { x: 468, y: 101, fill: 'var(--muted)', 'font-size': '9.5', 'font-weight': '700' },
+      'Shared Immutable 8KB Page Versions in Pageserver / S3:'));
+    var basePages = ['P0 (8KB)', 'P1 (8KB)', 'P2 (8KB @ 1A40)', 'P3 (8KB)'];
+    basePages.forEach(function (bp, bi) {
+      var px = 468 + bi * 98;
+      svg.appendChild(el('rect', { x: px, y: 110, width: 90, height: 34, rx: 5, fill: 'var(--panel)', stroke: 'var(--accent)', 'stroke-width': '1.2' }));
+      svg.appendChild(el('text', { x: px + 7, y: 130, fill: 'var(--ink)', 'font-size': '9', 'font-family': 'monospace' }, bp));
+    });
+
+    // PR Child Branch
+    if (state.cowStage === 0) {
+      svg.appendChild(el('rect', { x: 458, y: 170, width: 406, height: 88, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--border)', 'stroke-dasharray': '4 3' }));
+      svg.appendChild(el('text', { x: 472, y: 210, fill: 'var(--muted)', 'font-size': '10.2', 'font-family': 'monospace' },
+        'Click "1. Fork @ 0/1A40" above to create an instant zero-copy PR branch.'));
+    } else {
+      // Fork line from 0/1A40 down to pr-482
+      svg.appendChild(el('path', {
+        d: 'M 595 62 L 595 170',
+        stroke: 'var(--good)', 'stroke-width': '2', fill: 'none', class: 'flow', 'marker-end': 'url(#g-arr)'
+      }));
+      svg.appendChild(el('rect', { x: 458, y: 172, width: 406, height: 86, rx: 7, fill: 'var(--panel-alt)', stroke: 'var(--good)', 'stroke-width': '1.5' }));
+      svg.appendChild(el('text', { x: 468, y: 189, fill: 'var(--good)', 'font-size': '10', 'font-weight': '700' },
+        'Child Branch pr-482 (Parent LSN = 0/1A40 · Provisioned in ~0.4s)'));
+
+      for (var ci = 0; ci < 4; ci++) {
+        var cpx = 468 + ci * 98;
+        var isDelta = state.cowStage === 2 && ci === 2;
+        svg.appendChild(el('rect', {
+          x: cpx, y: 200, width: 90, height: 44, rx: 5,
+          fill: isDelta ? 'rgba(217,119,6,0.15)' : 'rgba(5,150,105,0.09)',
+          stroke: isDelta ? 'var(--warn)' : 'var(--good)',
+          'stroke-width': isDelta ? '1.8' : '1.1',
+          'stroke-dasharray': isDelta ? '' : '3 2'
+        }));
+        svg.appendChild(el('text', { x: cpx + 6, y: 217, fill: 'var(--ink)', 'font-size': '9', 'font-family': 'monospace', 'font-weight': '700' },
+          isDelta ? "P2' (CoW Delta)" : 'P' + ci + ' → Ref'));
+        svg.appendChild(el('text', { x: cpx + 6, y: 233, fill: isDelta ? 'var(--warn)' : 'var(--muted)', 'font-size': '8.6', 'font-family': 'monospace' },
+          isDelta ? '+8 KB new WAL' : '0 KB (shared)'));
+      }
+    }
+
+    // Metrics update
+    document.getElementById('m-pg').textContent = pgUsed + ' / 100 · ' + (pgUsed * 10) + ' MB';
+    document.getElementById('m-err').textContent = rejected > 0 ? (rejected + ' ERR 53300!') : ('0 err · ' + queued + ' queued');
+    document.getElementById('m-err').style.color = rejected > 0 ? 'var(--bad)' : 'var(--ink)';
+    document.getElementById('m-lat').textContent = p95;
+    document.getElementById('m-cow').textContent = state.cowStage === 0 ? 'No child branch' : (state.cowStage === 1 ? '0 KB delta (CoW)' : '+8 KB delta (P2\')');
+
+    var exp = document.getElementById('db-explain');
+    if (state.mode === 'direct') {
+      exp.innerHTML = '<strong>Direct TCP Exhaustion:</strong> With <strong>' + burst + '</strong> concurrent Lambda cold starts opening direct Postgres connections, every isolate holds a ~10MB backend process even while waiting on HTTP/JSON. Anything past <span class="mono">max_connections=100</span> immediately fails with <span class="mono">FATAL: sorry, too many clients already (53300)</span>.';
+    } else if (state.mode === 'session') {
+      exp.innerHTML = '<strong>Session Mode Bottleneck:</strong> PgBouncer Session mode avoids repeated TLS handshakes, but keeps a server connection pinned for the client\'s entire lifetime—so idle serverless isolates still starve the 100-slot backend pool. Meanwhile, Neon\'s <span class="mono">pr-482</span> branch reads <span class="mono">GetPage@LSN(0/1A40)</span> with ' + (state.cowStage === 2 ? 'only an <strong>8 KB CoW delta</strong> on <span class="mono">P2\'</span>.' : '<strong>zero duplicated storage</strong>.');
+    } else {
+      exp.innerHTML = '<strong>Transaction Pooling + CoW Branching:</strong> PgBouncer/Supavisor Transaction mode assigns a Postgres backend <em>only</em> between <span class="mono">BEGIN</span> and <span class="mono">COMMIT</span> (~8% of request wall-clock), multiplexing <strong>' + burst + '</strong> Lambdas onto <strong>' + pgUsed + '</strong> warm backends. Pair with Neon LSN branching (<span class="mono">' + (state.cowStage === 2 ? '+8 KB CoW delta' : '0 KB copy') + '</span>) for isolated CI migration tests.';
+    }
+  }
+
+  document.querySelectorAll('.pm-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.pm-btn').forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      state.mode = this.getAttribute('data-m');
+      render();
+    });
+  });
+
+  document.getElementById('burst-slider').addEventListener('input', function () {
+    state.burst = parseInt(this.value, 10);
+    document.getElementById('burst-val').textContent = state.burst + ' fn';
+    render();
+  });
+
+  function setCow(stage, btnId) {
+    state.cowStage = stage;
+    ['cow-fork', 'cow-write', 'cow-reset'].forEach(function (id) {
+      document.getElementById(id).classList.toggle('active', id === btnId);
+    });
+    render();
+  }
+  document.getElementById('cow-fork').addEventListener('click', function () { setCow(1, 'cow-fork'); });
+  document.getElementById('cow-write').addEventListener('click', function () { setCow(2, 'cow-write'); });
+  document.getElementById('cow-reset').addEventListener('click', function () { setCow(0, 'cow-reset'); });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## Migration Strategies

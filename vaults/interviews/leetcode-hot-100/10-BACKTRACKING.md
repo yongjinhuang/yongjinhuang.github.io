@@ -74,8 +74,8 @@ def subsets(nums: list[int]) -> list[list[int]]:
     return result
 ```
 
-**Time**: O(n _ 2^n) -- 2^n subsets, each copied in O(n).
-**Space**: O(n) recursion depth, O(n _ 2^n) for output.
+**Time**: `O(n * 2^n)` -- `2^n` subsets, each copied in `O(n)`.
+**Space**: `O(n)` recursion depth, `O(n * 2^n)` for output.
 **Edge Cases**: Empty input returns `[[]]`. Single element returns `[[], [x]]`.
 
 ---
@@ -110,8 +110,8 @@ def subsets_with_dup(nums: list[int]) -> list[list[int]]:
     return result
 ```
 
-**Time**: O(n _ 2^n) worst case.
-**Space**: O(n) recursion depth, O(n _ 2^n) for output.
+**Time**: `O(n * 2^n)` worst case.
+**Space**: `O(n)` recursion depth, `O(n * 2^n)` for output.
 **Edge Cases**: All elements identical (e.g., `[1,1,1]`) produces subsets of lengths 0 through n only.
 
 ---
@@ -148,8 +148,8 @@ def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
     return result
 ```
 
-**Time**: O(n^(target/min_candidate)) -- bounded by the maximum depth of recursion.
-**Space**: O(target/min_candidate) recursion depth.
+**Time**: `O(n^(target / min_candidate))` -- bounded by the maximum depth of recursion.
+**Space**: `O(target / min_candidate)` recursion depth.
 **Edge Cases**: Target is 0 returns `[[]]`. Single candidate equal to target returns `[[candidate]]`. No valid combination returns `[]`.
 
 ---
@@ -228,8 +228,8 @@ def permute(nums: list[int]) -> list[list[int]]:
     return result
 ```
 
-**Time**: O(n \* n!) -- n! permutations, each copied in O(n).
-**Space**: O(n) for recursion depth and visited array.
+**Time**: `O(n * n!)` -- `n!` permutations, each copied in `O(n)`.
+**Space**: `O(n)` for recursion depth and visited array.
 **Edge Cases**: Single element returns `[[x]]`. Two elements returns both orderings.
 
 ---
@@ -274,8 +274,8 @@ def exist(board: list[list[str]], word: str) -> bool:
     return False
 ```
 
-**Time**: O(m _ n _ 3^L) where L is the word length. Each cell branches to at most 3 neighbors (excluding where we came from).
-**Space**: O(L) recursion depth.
+**Time**: `O(m * n * 3^L)` where `L` is the word length. Each cell branches to at most 3 neighbors (excluding where we came from).
+**Space**: `O(L)` recursion depth.
 **Edge Cases**: Single-character word. Word longer than total grid cells. Grid is 1x1.
 
 ---
@@ -314,8 +314,8 @@ def partition(s: str) -> list[list[str]]:
     return result
 ```
 
-**Time**: O(n \* 2^n) -- up to 2^n partitions, palindrome check is O(n).
-**Space**: O(n) recursion depth.
+**Time**: `O(n * 2^n)` -- up to `2^n` partitions, palindrome check is `O(n)`.
+**Space**: `O(n)` recursion depth.
 **Edge Cases**: Single character (always a palindrome). All identical characters (e.g., `"aaa"` has many valid partitions). Empty string returns `[[]]`.
 
 ---
@@ -356,8 +356,8 @@ def letter_combinations(digits: str) -> list[str]:
     return result
 ```
 
-**Time**: O(4^n \* n) where n is the number of digits. At most 4 letters per digit, and joining takes O(n).
-**Space**: O(n) recursion depth.
+**Time**: `O(4^n * n)` where `n` is the number of digits. At most 4 letters per digit, and joining takes `O(n)`.
+**Space**: `O(n)` recursion depth.
 **Edge Cases**: Empty input returns `[]`. Single digit returns its mapped letters individually. Digits with 4 letters (7, 9) increase branching factor.
 
 ---

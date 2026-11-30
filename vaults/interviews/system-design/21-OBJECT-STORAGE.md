@@ -42,8 +42,8 @@ An object storage system provides durable, scalable, and highly available storag
 
 - Objects stored: 1 trillion (10^12)
 - Average object size: 1 MB
-- Total storage: 1 PB = 10^15 bytes
-- Storage growth: 10 PB/year
+- Total storage: 1 EB = 1,000 PB = 10^18 bytes
+- Storage growth: 100 PB/year
 
 **Request Scale**
 
@@ -68,9 +68,9 @@ An object storage system provides durable, scalable, and highly available storag
 **Data Node Capacity**
 
 - Each data node holds 100 TB (10 × 10 TB HDDs)
-- For 100 PB of raw data: 1,000 data nodes
-- With RS(10,4) erasure coding: 1,000 × 1.4 overhead = 1,400 physical nodes
-- (vs 3,000 nodes for 3× replication)
+- For 1 EB (1,000 PB) of raw data: 10,000 data nodes
+- With RS(10,4) erasure coding: 10,000 × 1.4 overhead = 14,000 physical nodes
+- (vs 30,000 nodes for 3× replication)
 
 ---
 
@@ -1017,8 +1017,8 @@ Consistent hashing ring for data node selection:
 - Rebalancing is gradual: migrate 1-2% of data per hour per new node
 
 Capacity planning:
-- Current: 1,400 data nodes x 100 TB = 140 PB (with RS overhead)
-- Add 100 nodes/quarter as data grows
+- Current: 14,000 data nodes x 100 TB = 1.4 EB (1,000 PB raw + 40% RS(10,4) parity overhead)
+- Add 350 nodes/quarter (~25 PB raw/quarter) as data grows
 - Automation: when cluster utilization > 70%, trigger auto-scaling
 
 Multi-rack and multi-AZ placement:
@@ -1382,7 +1382,7 @@ Principle 5: Optimize for the common case
   - Different code paths for each
 
 Principle 6: Erasure coding beats replication at scale
-  - At exabyte scale, 2.1 PB saved per EB of data (1.4x vs 3x overhead)
+  - At exabyte scale, 1.6 EB (1,600 PB) saved per EB of raw data (1.4x vs 3.0x overhead)
   - EC complexity is engineering cost; justified by massive savings
 ```
 

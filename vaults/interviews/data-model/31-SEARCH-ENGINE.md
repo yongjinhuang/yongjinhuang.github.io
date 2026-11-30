@@ -55,6 +55,131 @@ graph TD
 
 ---
 
+## Table Responsibilities
+
+| Structure           | Purpose                                                        | Storage                              | Key Characteristic                                                |
+| ------------------- | -------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------- |
+| **index_shards**    | Cluster shard topology, analyzers, and `refresh_interval`      | Cluster State (Raft / Master nodes)  | Routes writes by `hash(_id) % primary_shards`                     |
+| **segments**        | Self-contained immutable mini-indexes + `live_docs` bitset     | On-disk Lucene files (OS page cache) | Write-once immutability enables lock-free concurrent reads        |
+| **term_dictionary** | Compact Finite State Transducer (FST) mapping `term -> offset` | Memory-mapped `.tip` + `.tim` blocks | Prefix-compressed FST fits in RAM for O(term_len) offset lookup   |
+| **inverted_index**  | Delta-encoded posting lists (`doc_id`, `tf`, `positions`, `norms`)| On-disk `.doc`, `.pos`, `.nvd`   | Frame-of-Reference bit-packing + skip pointers for fast AND/OR    |
+| **doc_values**      | Columnar field values indexed by internal `doc_id`             | Memory-mapped `.dvd` columnar files  | Powers `SORT BY price` and facet aggregations without heap bloat  |
+| **stored_fields**   | Block-compressed raw `_source` JSON documents                  | LZ4/Zstd `.fdt` blocks               | Read ONLY in the final fetch phase for top-N winning `doc_id`s    |
+
+---
+
+## Detailed Field Descriptions
+
+### index_shards & segments (Cluster Metadata + Lucene Segment Header)
+
+| Column                         | Type                         | Constraints               | Why It Exists                                                                                           |
+| ------------------------------ | ---------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| index_shards.index_name        | VARCHAR(128)                 | PK (composite)            | Logical index namespace (e.g., `products_v3`).                                                          |
+| index_shards.shard_id          | INT                          | PK (composite)            | Unit of horizontal data partitioning (`hash(_id) % num_primary_shards`).                                |
+| index_shards.role              | ENUM('primary', 'replica')   | PK (composite)            | Primaries sequence indexing & translog durability; replicas scale concurrent read throughput.           |
+| index_shards.refresh_interval  | INT                          | NOT NULL, DEFAULT 1000    | Buffer flush cadence in ms controlling near-real-time search visibility vs segment-creation rate.       |
+| index_shards.analyzer_config   | JSONB                        | NOT NULL                  | Tokenizer, lowercase, stop-word, and stemmer pipeline shared identically between indexing and querying. |
+| segments.segment_id            | VARCHAR(64)                  | PK                        | Immutable Lucene segment generation name (e.g., `_4f`) flushed from the in-memory indexing buffer.      |
+| segments.shard_id              | INT                          | FK -> index_shards        | Owning shard directory.                                                                                 |
+| segments.max_doc               | INT                          | NOT NULL                  | Upper bound of dense 32-bit internal `doc_id`s (`0 .. max_doc - 1`) inside this segment.                |
+| segments.live_docs             | BITSET                       | Mutable deletion mask     | Only mutable file per segment: clears a bit on DELETE/UPDATE until background merge reclaims space.     |
+| segments.size_bytes            | BIGINT                       | NOT NULL                  | Drives tiered `MergePolicy` selection of similarly sized small segments for background compaction.      |
+
+**Why dense 32-bit internal `doc_id`s (`0..max_doc-1`) per segment instead of 128-bit UUIDs in posting lists?** A popular term like `"wireless"` may appear in 50 million documents. Storing 16-byte UUIDs would consume 800 MB for a single posting list! Sorted 32-bit integers allow **delta encoding** (`[102, 105, 106] -> [102, +3, +1]`) + SIMD bit-packing down to a few bits per document, shrinking posting lists by ~10x and keeping them hot in the OS page cache.
+
+### term_dictionary (`.tip` FST Index + `.tim` Term Blocks)
+
+| Column               | Type         | Constraints              | Why It Exists                                                                                           |
+| -------------------- | ------------ | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| segment_id           | VARCHAR(64)  | PK (composite), FK       | Each immutable segment maintains its own self-contained term dictionary.                                |
+| field_name           | VARCHAR(128) | PK (composite)           | Scopes terms per field (`title:run` vs `description:run`) so field boosts and norms stay independent.   |
+| term                 | STRING       | PK (composite, FST)      | Analyzed token; prefix-index stored in a RAM-resident Finite State Transducer (FST) pointing to block.  |
+| doc_freq             | INT          | NOT NULL                 | Number of documents in the segment containing `term`; feeds BM25 Inverse Document Frequency (`IDF`).    |
+| total_term_freq      | BIGINT       | NOT NULL                 | Total occurrences across all docs in the segment for corpus statistics.                                 |
+| block_offset         | BIGINT       | NOT NULL                 | Exact byte offset into the `inverted_index` `.doc` posting file for O(1) disk/page-cache seek.          |
+
+### inverted_index (Posting Lists + Positions + Norms)
+
+| Column               | Type         | Constraints              | Why It Exists                                                                                           |
+| -------------------- | ------------ | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| segment_id           | VARCHAR(64)  | PK (composite), FK       | Owning segment.                                                                                         |
+| block_offset         | BIGINT       | PK (composite)           | Target address referenced by `term_dictionary.block_offset`.                                            |
+| doc_ids_delta        | `INT[]`      | FOR bit-packed + skips   | Sorted internal `doc_id` list with skip-list pointers every 128 docs so `AND` intersections leapfrog.   |
+| term_freqs           | `INT[]`      | Parallel to `doc_ids`    | Per-document term frequency (`TF`) plugged into BM25 saturating TF formula.                             |
+| positions            | `INT[][]`    | `.pos` file              | Token word positions within each matching document, required to verify `"running shoes"` phrase adjacency.|
+| norms                | `BYTE[]`     | `.nvd` 1-byte quantized  | Pre-computed field-length normalization factor so matches in short titles outscore matches in huge bodies.|
+
+### doc_values & stored_fields (Columnar Sort/Aggs vs Row `_source` Fetch)
+
+| Column                            | Type          | Constraints              | Why It Exists                                                                                           |
+| --------------------------------- | ------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| doc_values.segment_id             | VARCHAR(64)   | PK (composite), FK       | Owning segment.                                                                                         |
+| doc_values.field_name             | VARCHAR(128)  | PK (composite)           | Non-analyzed field (`price`, `created_at`, `brand.keyword`).                                            |
+| doc_values.doc_id                 | INT           | PK (composite)           | O(1) columnar array lookup `doc_id -> value` for sorting, range filters, and histograms.                |
+| doc_values.column_value           | BYTES/NUMERIC | GCD/delta compressed     | Stored column-wise on disk (OS page cache) instead of JVM heap to avoid OutOfMemory pauses.             |
+| stored_fields.segment_id          | VARCHAR(64)   | PK (composite), FK       | Owning segment.                                                                                         |
+| stored_fields.doc_id              | INT           | PK (composite)           | Internal segment document ordinal.                                                                      |
+| stored_fields._id                 | VARCHAR(255)  | Indexed in `_id` lookup  | External application primary key used for routing, deduplication, and delete/update lookups.            |
+| stored_fields._source             | BYTES         | LZ4/Zstd 16KB blocks     | Compressed original JSON document decompressed ONLY for the final global top-N results in phase 2.      |
+
+---
+
+## ER Diagram
+
+```mermaid
+erDiagram
+    index_shards ||--o{ segments : "flushes and merges immutable segments"
+    segments ||--o{ term_dictionary : "indexes analyzed terms via FST"
+    term_dictionary ||--|| inverted_index : "points to posting block_offset"
+    segments ||--o{ doc_values : "stores columnar sort/agg values"
+    segments ||--o{ stored_fields : "compresses _source JSON per doc_id"
+
+    index_shards {
+        VARCHAR index_name PK
+        INT shard_id PK
+        ENUM role PK
+        INT refresh_interval
+        JSONB analyzer_config
+    }
+    segments {
+        VARCHAR segment_id PK
+        INT shard_id FK
+        INT max_doc
+        BITSET live_docs
+        BIGINT size_bytes
+    }
+    term_dictionary {
+        VARCHAR segment_id PK, FK
+        VARCHAR field_name PK
+        STRING term PK
+        INT doc_freq
+        BIGINT total_term_freq
+        BIGINT block_offset
+    }
+    inverted_index {
+        VARCHAR segment_id PK, FK
+        BIGINT block_offset PK
+        ARRAY doc_ids_delta
+        ARRAY term_freqs
+        ARRAY positions
+        BYTES norms
+    }
+    doc_values {
+        VARCHAR segment_id PK, FK
+        VARCHAR field_name PK
+        INT doc_id PK
+        BYTES column_value
+    }
+    stored_fields {
+        VARCHAR segment_id PK, FK
+        INT doc_id PK
+        VARCHAR _id
+        BYTES _source
+    }
+```
+
+---
+
 ## Data Flow
 
 ### Indexing (Write Path)
@@ -105,21 +230,21 @@ graph TD
 
 ```mermaid
 flowchart TD
-    A[JSON document submitted] --> B[Coordinating node routes\nto primary shard by _id hash]
+    A[JSON document submitted] --> B[Coordinating node routes<br/>to primary shard by _id hash]
     B --> C[Text analysis pipeline]
     C --> C1[Tokenizer: split into tokens]
     C1 --> C2[Lowercase filter]
     C2 --> C3[Stop word removal]
     C3 --> C4[Stemmer]
     C4 --> D[Add to in-memory buffer]
-    D --> E{Refresh interval\nelapsed?}
+    D --> E{Refresh interval<br/>elapsed?}
     E -- Yes --> F[Flush to new immutable segment]
-    F --> G[Segment contains:\ninverted index + doc values\n+ stored fields + norms]
+    F --> G[Segment contains:<br/>inverted index + doc values<br/>+ stored fields + norms]
     G --> H[Documents become searchable]
     E -- No --> D
     G --> I[Replicate to replica shards]
-    G --> J{Too many small\nsegments?}
-    J -- Yes --> K[Merge segments\n+ remove deleted docs]
+    G --> J{Too many small<br/>segments?}
+    J -- Yes --> K[Merge segments<br/>+ remove deleted docs]
     J -- No --> L[Done]
 ```
 
@@ -127,21 +252,21 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Query string received] --> B[Parse and analyze query\nwith same analyzer as index]
-    B --> C[Coordinating node fans out\nto all shards in parallel]
+    A[Query string received] --> B[Parse and analyze query<br/>with same analyzer as index]
+    B --> C[Coordinating node fans out<br/>to all shards in parallel]
     C --> D[Per-shard search]
-    D --> D1[Look up terms in\nTerm Dictionary / FST]
-    D1 --> D2[Load posting lists\nfrom inverted index]
+    D --> D1[Look up terms in<br/>Term Dictionary / FST]
+    D1 --> D2[Load posting lists<br/>from inverted index]
     D2 --> D3{Multi-term query?}
     D3 -- AND --> D4[Intersect posting lists]
     D3 -- OR --> D5[Union posting lists]
-    D3 -- Phrase --> D6[Check term positions\nfor adjacency]
-    D4 --> E[Score with BM25:\nTF x IDF x norms]
+    D3 -- Phrase --> D6[Check term positions<br/>for adjacency]
+    D4 --> E[Score with BM25:<br/>TF x IDF x norms]
     D5 --> E
     D6 --> E
     E --> F[Return top-N doc IDs + scores]
-    F --> G[Coordinating node merges\ntop-N from all shards]
-    G --> H[Fetch stored_fields\nfor final top-N]
+    F --> G[Coordinating node merges<br/>top-N from all shards]
+    G --> H[Fetch stored_fields<br/>for final top-N]
     H --> I[Return results to client]
 ```
 

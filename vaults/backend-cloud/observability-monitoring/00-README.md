@@ -24,7 +24,7 @@ flowchart TD
     Metrics --> M1
     Traces --> T1
 
-    Alert["ALERTING<br/>PagerDuty / OpsGenie"]
+    Alert["ALERTING &amp; INCIDENTS<br/>PagerDuty / Jira Service Management (Opsgenie sunset) / Grafana IRM"]
     Dash["DASHBOARDS<br/>Grafana / Datadog"]
 
     L1 & M1 & T1 --> Alert & Dash

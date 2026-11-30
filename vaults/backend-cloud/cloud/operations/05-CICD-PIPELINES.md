@@ -1034,17 +1034,19 @@ spec:
 **OPA policy — prevent deploy from untrusted registries:**
 
 ```rego
-# policy/registry.rego
+# policy/registry.rego (OPA v1.0+ syntax)
 package kubernetes.admission
 
-deny[msg] {
+import rego.v1
+
+deny contains msg if {
   input.request.kind.kind == "Pod"
   image := input.request.object.spec.containers[_].image
   not startswith(image, "ghcr.io/org/")
   msg := sprintf("Image '%v' is from untrusted registry", [image])
 }
 
-deny[msg] {
+deny contains msg if {
   input.request.kind.kind == "Pod"
   image := input.request.object.spec.containers[_].image
   # Reject :latest tag in production

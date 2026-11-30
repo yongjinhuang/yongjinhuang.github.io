@@ -11,9 +11,10 @@ Cloudflare Queues is a message queue built for Workers, enabling asynchronous pr
 3. [Producer and Consumer](#producer-and-consumer)
 4. [Batching and Retry](#batching-and-retry)
 5. [Dead Letter Queues](#dead-letter-queues)
-6. [Patterns](#patterns)
-7. [Comparison with Other Queues](#comparison-with-other-queues)
-8. [Common Interview Questions](#common-interview-questions)
+6. [Event Notifications & Pub/Sub Architecture](#event-notifications--pubsub-architecture)
+7. [Patterns](#patterns)
+8. [Comparison with Other Queues](#comparison-with-other-queues)
+9. [Common Interview Questions](#common-interview-questions)
 
 ---
 
@@ -226,6 +227,34 @@ export default {
   },
 };
 ```
+
+---
+
+## Event Notifications & Pub/Sub Architecture
+
+> **Note on Cloudflare Pub/Sub (MQTT):** Cloudflare previously ran an experimental MQTT-based **Cloudflare Pub/Sub** private beta, which has been **discontinued**. Production event-driven and pub/sub workloads on Cloudflare are built with **Event Notifications + Queues** (durable async pipelines) and **Durable Objects WebSockets** (low-latency real-time pub/sub rooms).
+
+### R2 & Cloudflare Event Notifications
+
+Cloudflare services can publish native change events directly into a Queue without requiring a custom producer Worker in the middle. For example, **R2 Event Notifications** push `object-create` (`PutObject`, `CopyObject`, `CompleteMultipartUpload`) and `object-delete` (`DeleteObject`, `LifecycleDeletion`) events straight to a target Queue:
+
+```bash
+# Send R2 uploads under uploads/ to image-processing-queue
+wrangler r2 bucket notification create my-bucket \
+  --event-type object-create \
+  --prefix "uploads/" \
+  --queue image-processing-queue
+```
+
+Multiple notification rules (with distinct prefixes/suffixes) on the same R2 bucket can route events to different Queues for specialized downstream consumers.
+
+### How Fan-Out Works in Queues
+
+Unlike SNS topics where multiple subscribers each get a copy of every message from a single topic, **a single Cloudflare Queue is point-to-point** (competing consumers share a single cursor; each message is processed once per queue, via push-based Worker consumers or pull-based HTTP consumers). To achieve **pub/sub fan-out**:
+
+1. **Multi-Queue Producer Fan-Out:** Have an ingest/router Worker call `Promise.all` across multiple Queue bindings (`IMAGE_QUEUE`, `EMAIL_QUEUE`, `ANALYTICS_QUEUE`) so each downstream consumer has isolated retries, batch sizes, and DLQs.
+2. **R2 Multi-Rule Notifications:** Attach multiple R2 event notification rules targeting separate Queues.
+3. **Real-Time Ephemeral Fan-Out:** Use Durable Objects with WebSocket Hibernation to broadcast live events to thousands of connected clients.
 
 ---
 

@@ -57,23 +57,315 @@ GPS receivers + atomic clocks in every GCP data center
 No other cloud provider has this capability.
 ```
 
-### Architecture
+### Architecture & TrueTime Interactive Explorer
 
-```
-+--Spanner Instance--+
-| Node 1  Node 2  Node 3  (compute, can scale independently)
-+-----+-----+-----+------+
-      |     |     |
-+-----v-----v-----v------+
-| Colossus (distributed  |  (Google's distributed filesystem)
-| storage)               |
-+-------------------------+
+Spanner separates stateless compute nodes from **Colossus** (Google's distributed filesystem), partitioning tables by primary-key range into **splits** where each split is managed by an independent cross-zone/region **Paxos** group. Explore how TrueTime's bounded uncertainty `[earliest, latest]` (`2ε`) and **commit-wait** guarantee global external consistency without cross-shard coordination:
 
-Splits (partitions):
-  Data split by primary key range
-  Each split replicated across zones/regions via Paxos
-  Splits auto-merge/split based on size and load
+```html preview title="Spanner TrueTime Commit-Wait & Paxos Split Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px; line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 10px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; align-items: center;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 600; }
+  .ctrl-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); color: var(--ink); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="ctrl-group">
+      <div class="ctrl-top">
+        <span>TrueTime Uncertainty (ε)</span>
+        <span class="ctrl-val" id="epsLabel">±3.5 ms (2ε = 7.0 ms)</span>
+      </div>
+      <input id="epsSlider" type="range" min="1" max="12" step="0.5" value="3.5" aria-label="TrueTime clock uncertainty epsilon in milliseconds" />
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-top">
+        <span>NTP Skew on EU Leader (No TrueTime)</span>
+        <span class="ctrl-val" id="ntpLabel">-28 ms lag</span>
+      </div>
+      <input id="ntpSlider" type="range" min="0" max="60" step="2" value="28" aria-label="NTP clock lag in milliseconds" />
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-top"><span>Hardware / Failure Presets</span></div>
+      <div class="presets">
+        <button type="button" class="btn active" data-eps="3.5" data-ntp="28">Normal GPS+Atomic</button>
+        <button type="button" class="btn" data-eps="7.0" data-ntp="28">GPS Antenna Fail (Atomic Holdover)</button>
+        <button type="button" class="btn" data-eps="1.5" data-ntp="4">Tight Skew</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="viz" viewBox="0 0 860 284" role="img" aria-label="Spanner TrueTime commit-wait timeline compared with NTP skew and Paxos split architecture"></svg>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">T1 TT.now() [earliest, latest]</div>
+      <div class="kpi-val" id="kpiWindow">[14.5, 21.5] ms</div>
+      <div class="kpi-sub" id="kpiWait">Commit-wait 2ε = 7.0 ms</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Spanner External Consistency</div>
+      <div class="kpi-val good" id="kpiSpanner">s₁ (21.5) &lt; s₂ (33.5)</div>
+      <div class="kpi-sub">Guaranteed s₁ &lt; s₂ across regions</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Effective T1 Commit Latency</div>
+      <div class="kpi-val" id="kpiLatency">10.0 ms</div>
+      <div class="kpi-sub" id="kpiLatencySub">Paxos RTT (10ms) overlaps 2ε wait</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Standard NTP DB Comparison</div>
+      <div class="kpi-val bad" id="kpiNtp">ANOMALY: s₂ (2.0) &lt; s₁ (18.0)</div>
+      <div class="kpi-sub" id="kpiNtpSub">T2 snapshot misses T1 write</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var epsSlider = document.getElementById('epsSlider');
+  var ntpSlider = document.getElementById('ntpSlider');
+  var presetBtns = document.querySelectorAll('.presets .btn');
+  var svg = document.getElementById('viz');
+
+  var T1_START = 18;      // Real wall-clock ms when T1 prepares commit on Split A (US)
+  var PAXOS_RTT = 10;     // Intra-region / multi-zone Paxos quorum replication ms
+  var HANDOFF_GAP = 2;    // Client causal trigger from T1 ACK -> T2 start on Split B (EU)
+
+  function xOf(ms) {
+    // Timeline spans 0..80 ms across x = 195..835 (640px = 8px/ms)
+    return 195 + ms * 8;
+  }
+
+  function render() {
+    var eps = parseFloat(epsSlider.value);
+    var ntpLag = parseFloat(ntpSlider.value);
+
+    document.getElementById('epsLabel').textContent = '±' + eps.toFixed(1) + ' ms (2ε = ' + (2 * eps).toFixed(1) + ' ms)';
+    document.getElementById('ntpLabel').textContent = (ntpLag === 0 ? '0 ms skew' : '-' + ntpLag.toFixed(0) + ' ms lag');
+
+    var t1Earliest = T1_START - eps;
+    var t1Latest = T1_START + eps;
+    var s1 = t1Latest; // Spanner picks s1 >= TT.now().latest
+    var commitWaitEnd = T1_START + 2 * eps; // Real time when TT.now().earliest >= s1
+    var t1Ack = T1_START + Math.max(PAXOS_RTT, 2 * eps);
+    var effLatency = t1Ack - T1_START;
+
+    var t2Start = t1Ack + HANDOFF_GAP;
+    var s2 = t2Start + eps; // EU leader picks s2 = TT.now().latest
+
+    // Standard NTP database without commit-wait: commits after Paxos RTT (10ms) with local clock
+    var ntpT1Commit = T1_START;
+    var ntpT2Wall = T1_START + PAXOS_RTT + HANDOFF_GAP; // 30 ms real time
+    var ntpS2 = ntpT2Wall - ntpLag;
+    var ntpConsistent = ntpS2 > ntpT1Commit;
+
+    document.getElementById('kpiWindow').textContent = '[' + t1Earliest.toFixed(1) + ', ' + t1Latest.toFixed(1) + '] ms';
+    document.getElementById('kpiWait').textContent = 'Commit-wait 2ε = ' + (2 * eps).toFixed(1) + ' ms';
+    document.getElementById('kpiSpanner').textContent = 's₁ (' + s1.toFixed(1) + ') < s₂ (' + s2.toFixed(1) + ')';
+    document.getElementById('kpiLatency').textContent = effLatency.toFixed(1) + ' ms';
+    document.getElementById('kpiLatencySub').textContent = (2 * eps <= PAXOS_RTT)
+      ? '2ε hidden inside ' + PAXOS_RTT + 'ms Paxos quorum!'
+      : 'Wait adds +' + (2 * eps - PAXOS_RTT).toFixed(1) + 'ms past Paxos RTT';
+
+    var kpiNtp = document.getElementById('kpiNtp');
+    var kpiNtpSub = document.getElementById('kpiNtpSub');
+    if (ntpConsistent) {
+      kpiNtp.className = 'kpi-val good';
+      kpiNtp.textContent = 'OK: s₂ (' + ntpS2.toFixed(1) + ') > s₁ (' + ntpT1Commit.toFixed(1) + ')';
+      kpiNtpSub.textContent = 'NTP skew smaller than causal gap (' + (PAXOS_RTT + HANDOFF_GAP) + 'ms)';
+    } else {
+      kpiNtp.className = 'kpi-val bad';
+      kpiNtp.textContent = 'ANOMALY: s₂ (' + ntpS2.toFixed(1) + ') ≤ s₁ (' + ntpT1Commit.toFixed(1) + ')';
+      kpiNtpSub.textContent = 'T2 timestamp precedes T1 — stale read!';
+    }
+
+    var ticks = '';
+    for (var m = 0; m <= 80; m += 10) {
+      var tx = xOf(m);
+      ticks += '<line x1="' + tx + '" y1="22" x2="' + tx + '" y2="164" stroke="var(--border)" stroke-dasharray="2,3" stroke-width="1"/>';
+      ticks += '<text x="' + tx + '" y="16" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="monospace">' + m + 'ms</text>';
+    }
+
+    var xT1 = xOf(T1_START);
+    var xE1 = xOf(Math.max(0, t1Earliest));
+    var xL1 = xOf(t1Latest);
+    var xPaxosEnd = xOf(T1_START + PAXOS_RTT);
+    var xWaitEnd = xOf(commitWaitEnd);
+    var xAck = xOf(t1Ack);
+    var xT2 = xOf(t2Start);
+    var xE2 = xOf(t2Start - eps);
+    var xS2 = xOf(Math.min(79, s2));
+
+    var ntpX1 = xOf(ntpT1Commit);
+    var ntpX2 = xOf(Math.max(1, Math.min(79, ntpS2)));
+
+    svg.innerHTML = ''
+      + ticks
+      // Lane labels
+      + '<text x="10" y="45" fill="var(--ink)" font-size="11.5" font-weight="700">T1: Split A (us-central1)</text>'
+      + '<text x="10" y="60" fill="var(--muted)" font-size="10">Paxos Leader · Write User #42</text>'
+      + '<text x="10" y="102" fill="var(--ink)" font-size="11.5" font-weight="700">T2: Split B (europe-west1)</text>'
+      + '<text x="10" y="117" fill="var(--muted)" font-size="10">Causal write after T1 ACK</text>'
+      + '<text x="10" y="150" fill="var(--ink)" font-size="11" font-weight="700">NTP Clock DB (No Wait)</text>'
+      + '<line x1="188" y1="22" x2="188" y2="166" stroke="var(--border)" stroke-width="1.2"/>'
+
+      // T1 TT.now() uncertainty bracket
+      + '<rect x="' + xE1 + '" y="30" width="' + Math.max(4, xL1 - xE1) + '" height="14" rx="3" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1"/>'
+      + '<text x="' + ((xE1 + xL1) / 2) + '" y="40" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">TT [e, l]</text>'
+
+      // Paxos RTT bar & Commit-Wait 2e bar
+      + '<rect x="' + xT1 + '" y="48" width="' + (xPaxosEnd - xT1) + '" height="10" rx="2" fill="var(--good)" fill-opacity="0.3" stroke="var(--good)" stroke-width="1"/>'
+      + '<text x="' + ((xT1 + xPaxosEnd) / 2) + '" y="56" text-anchor="middle" fill="var(--ink)" font-size="8.5" font-weight="600">Paxos</text>'
+      + '<rect x="' + xT1 + '" y="61" width="' + Math.max(4, xWaitEnd - xT1) + '" height="11" rx="2" fill="var(--warn)" fill-opacity="0.32" stroke="var(--warn)" stroke-width="1"/>'
+      + '<text x="' + (xWaitEnd + 4) + '" y="70" fill="var(--warn)" font-size="9.5" font-weight="700">2ε wait → ACK @ ' + t1Ack.toFixed(1) + 'ms</text>'
+
+      // s1 marker
+      + '<line x1="' + xL1 + '" y1="26" x2="' + xL1 + '" y2="76" stroke="var(--accent)" stroke-width="2"/>'
+      + '<circle cx="' + xL1 + '" cy="30" r="3.5" fill="var(--accent)"/>'
+      + '<text x="' + (xL1 + 4) + '" y="29" fill="var(--accent)" font-size="10" font-weight="700" font-family="monospace">s₁=' + s1.toFixed(1) + '</text>'
+
+      // Causal arrow T1 ACK -> T2 Start
+      + '<path d="M ' + xAck + ' 72 L ' + xT2 + ' 92" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3,2" fill="none"/>'
+      + '<circle cx="' + xAck + '" cy="72" r="3" fill="var(--good)"/>'
+
+      // T2 TT.now() & s2 marker
+      + '<rect x="' + xE2 + '" y="93" width="' + Math.max(4, xS2 - xE2) + '" height="14" rx="3" fill="var(--good)" fill-opacity="0.2" stroke="var(--good)" stroke-width="1"/>'
+      + '<line x1="' + xS2 + '" y1="89" x2="' + xS2 + '" y2="120" stroke="var(--good)" stroke-width="2"/>'
+      + '<circle cx="' + xS2 + '" cy="93" r="3.5" fill="var(--good)"/>'
+      + '<text x="' + (xS2 + 5) + '" y="103" fill="var(--good)" font-size="10" font-weight="700" font-family="monospace">s₂=' + s2.toFixed(1) + ' (s₂ &gt; s₁)</text>'
+
+      // NTP comparison lane
+      + '<line x1="195" y1="146" x2="835" y2="146" stroke="var(--border)" stroke-width="1.5"/>'
+      + '<circle cx="' + ntpX1 + '" cy="146" r="4.5" fill="var(--accent)"/>'
+      + '<text x="' + ntpX1 + '" y="161" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="monospace">T1=' + ntpT1Commit.toFixed(0) + 'ms</text>'
+      + '<circle cx="' + ntpX2 + '" cy="146" r="5" fill="' + (ntpConsistent ? 'var(--good)' : 'var(--bad)') + '"/>'
+      + '<text x="' + ntpX2 + '" y="138" text-anchor="middle" fill="' + (ntpConsistent ? 'var(--good)' : 'var(--bad)') + '" font-size="9.5" font-weight="700" font-family="monospace">T2_ntp=' + ntpS2.toFixed(0) + 'ms</text>'
+
+      // Divider & Architecture Diagram (replaces broken ASCII box)
+      + '<line x1="10" y1="176" x2="850" y2="176" stroke="var(--border)" stroke-width="1"/>'
+      + '<text x="10" y="193" fill="var(--muted)" font-size="10" font-weight="700" letter-spacing="0.05em">SPANNER COMPUTE NODES, KEY-RANGE PAXOS SPLITS &amp; COLOSSUS STORAGE</text>'
+
+      // Compute + Paxos Split Boxes
+      + '<rect x="12" y="201" width="260" height="44" rx="6" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.3"/>'
+      + '<text x="22" y="217" fill="var(--ink)" font-size="11" font-weight="700">Split A: Primary Key [1 .. 5000)</text>'
+      + '<text x="22" y="233" fill="var(--muted)" font-size="10" font-family="monospace">Paxos Group 1 · Leader: Node us-central1</text>'
+
+      + '<rect x="296" y="201" width="260" height="44" rx="6" fill="var(--panel-alt)" stroke="var(--good)" stroke-width="1.3"/>'
+      + '<text x="306" y="217" fill="var(--ink)" font-size="11" font-weight="700">Split B: Primary Key [5000 .. ∞)</text>'
+      + '<text x="306" y="233" fill="var(--muted)" font-size="10" font-family="monospace">Paxos Group 2 · Leader: Node europe-west1</text>'
+
+      + '<rect x="580" y="201" width="268" height="44" rx="6" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.2"/>'
+      + '<text x="590" y="217" fill="var(--ink)" font-size="11" font-weight="700">Auto-Split / Merge &amp; GPS+Atomic</text>'
+      + '<text x="590" y="233" fill="var(--muted)" font-size="10">Stateless compute scales independently</text>'
+
+      // Colossus Storage Layer
+      + '<line x1="142" y1="245" x2="142" y2="256" stroke="var(--muted)" stroke-width="1.2"/>'
+      + '<line x1="426" y1="245" x2="426" y2="256" stroke="var(--muted)" stroke-width="1.2"/>'
+      + '<line x1="714" y1="245" x2="714" y2="256" stroke="var(--muted)" stroke-width="1.2"/>'
+      + '<rect x="12" y="256" width="836" height="24" rx="5" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.2"/>'
+      + '<text x="430" y="272" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">Colossus Distributed Filesystem — Immutable SSTables replicated across zones &amp; regions</text>';
+  }
+
+  epsSlider.addEventListener('input', function () {
+    presetBtns.forEach(function (b) { b.classList.remove('active'); });
+    render();
+  });
+  ntpSlider.addEventListener('input', function () {
+    presetBtns.forEach(function (b) { b.classList.remove('active'); });
+    render();
+  });
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      presetBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      epsSlider.value = btn.getAttribute('data-eps');
+      ntpSlider.value = btn.getAttribute('data-ntp');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
 ```
+
+**Splits (partitions):**
+
+- Data is partitioned dynamically by primary key range into **splits**
+- Each split is replicated across Availability Zones or regions via an independent **Paxos** state machine with a lease-holding leader
+- Splits automatically split and merge based on byte size and QPS hotspots without application resharding
 
 ### Key Features
 

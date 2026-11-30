@@ -184,12 +184,14 @@ terraform show -json tfplan > tfplan.json
 conftest test tfplan.json -p policy/
 ```
 
-Example OPA policy (`policy/s3.rego`):
+Example OPA policy (`policy/s3.rego`, OPA v1.0+ syntax):
 
 ```rego
 package main
 
-deny[msg] {
+import rego.v1
+
+deny contains msg if {
     resource := input.resource_changes[_]
     resource.type == "aws_s3_bucket"
     resource.change.after.acl == "public-read"
@@ -197,7 +199,7 @@ deny[msg] {
                    [resource.address])
 }
 
-deny[msg] {
+deny contains msg if {
     resource := input.resource_changes[_]
     resource.type == "aws_instance"
     not resource.change.after.metadata_options

@@ -141,7 +141,7 @@ These building blocks appear across multiple system design questions:
 
 ## Coverage Map: System Design vs Web Business
 
-Cross-reference with the [Web Business Knowledge](../web-business/00-README.md) guide. This helps you study both the **how** (system design) and the **why** (business logic) together.
+Cross-reference with the [Web Business Knowledge](../../product-growth/web-business/00-README.md) guide. This helps you study both the **how** (system design) and the **why** (business logic) together.
 
 ### Covered (system design topic exists)
 

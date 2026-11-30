@@ -43,9 +43,9 @@ ECS is AWS's container orchestrator. You define what to run (task definitions), 
 | Server management     | You manage EC2 instances                        | AWS manages infrastructure              |
 | Pricing model         | Pay for EC2 instances (even idle)               | Pay per task (vCPU + memory per second) |
 | GPU support           | Yes                                             | No                                      |
-| Placement control     | Full (placement strategies, constraints)        | Limited (AZ spread)                     |
-| EBS volumes           | Yes                                             | Ephemeral storage only (up to 200 GB)   |
-| Privileged containers | Yes                                             | No                                      |
+| Placement control     | Full (placement strategies, constraints)        | Limited (AZ spread)                                                       |
+| Storage               | EBS, EFS, instance store, bind mounts           | Attachable EBS volumes, EFS shared file systems, ephemeral (up to 200 GB) |
+| Privileged containers | Yes                                             | No                                                                        |
 | Maximum task size     | Limited by instance type                        | 16 vCPU, 120 GB memory                  |
 | Startup time          | Seconds (if capacity exists)                    | 30-60 seconds                           |
 | Cost at steady state  | Cheaper (reserved instances, savings plans)     | ~30-40% more expensive                  |
@@ -104,11 +104,12 @@ ECS is AWS's container orchestrator. You define what to run (task definitions), 
 
 ### Service Discovery and Service Mesh
 
-| Service                 | Purpose           | How It Works                                                                                                                    |
-| ----------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **AWS Cloud Map**       | Service discovery | Registers tasks as DNS records or API-discoverable instances. Other services resolve `my-service.my-namespace` to get task IPs. |
-| **AWS App Mesh**        | Service mesh      | Envoy sidecar proxies for traffic management, observability, and mTLS between services.                                         |
-| **ECS Service Connect** | Simplified mesh   | Built on Cloud Map + App Mesh. Easier to configure. Provides per-service load balancing and observability.                      |
+| Service                 | Purpose               | How It Works                                                                                                                                      |
+| ----------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AWS Cloud Map**       | Service discovery     | Registers tasks as DNS records or API-discoverable instances. Other services resolve `my-service.my-namespace` to get task IPs.                   |
+| **ECS Service Connect** | Managed ECS mesh      | Managed Envoy proxy per task integrated with Cloud Map. Provides automatic retries, outlier detection, per-service load balancing, and telemetry. |
+| **Amazon VPC Lattice**  | Cross-VPC L7 mesh     | Fully managed application-layer networking, IAM auth, and routing across ECS, EKS, Lambda, and EC2 without sidecars.                              |
+| **AWS App Mesh**        | Legacy mesh (deprecated) | Deprecated (end of support September 2026). Migrate new and existing workloads to **ECS Service Connect** or **Amazon VPC Lattice**.           |
 
 ### ECS Auto Scaling
 
@@ -354,9 +355,9 @@ aws ecr batch-delete-image \
 | Multi-cloud strategy          | AWS-only                       | Need portability                   |
 | Ecosystem needs               | AWS-native tooling is enough   | Need Helm, Istio, ArgoCD, etc.     |
 | Operational overhead          | Want less                      | Willing to accept more             |
-| Control plane cost            | Free                           | ~$73/month                         |
-| Service mesh                  | ECS Service Connect / App Mesh | Istio, Linkerd, App Mesh           |
-| GitOps                        | Possible but limited           | ArgoCD, Flux native support        |
+| Control plane cost            | Free                               | ~$73/month                         |
+| Service mesh                  | ECS Service Connect / VPC Lattice  | Istio, Linkerd, VPC Lattice        |
+| GitOps                        | Possible but limited               | ArgoCD, Flux native support        |
 | Batch workloads               | Basic (run-task)               | Mature (Jobs, CronJobs)            |
 | Startup team                  | Prefer ECS                     | Prefer ECS (unless K8s experience) |
 | Enterprise with platform team | Either                         | Often EKS                          |

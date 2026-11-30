@@ -163,10 +163,13 @@ graph TD
 ```mermaid
 erDiagram
     organizations ||--o{ projects : "relates"
+    organizations ||--o{ audit_log : "tracks changes"
     projects ||--o{ environments : "relates"
     projects ||--o{ flags : "relates"
     projects ||--o{ segments : "relates"
-    flags }o--o{ environments : "via flag_environments, composite PK"
+    flags ||--o{ flag_environments : "per-environment config"
+    environments ||--o{ flag_environments : "flag states"
+    environments ||..o{ sdk_connections : "live SDK streams"
     flags ||--o{ experiments : "relates"
     experiments }o--|| environments : "relates"
 
@@ -177,17 +180,17 @@ erDiagram
     }
     projects {
         UUID project_id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         VARCHAR name
     }
     environments {
         UUID env_id PK
-        PROJECTS project_id FK
+        UUID project_id FK
         VARCHAR name
     }
     flags {
         UUID flag_id PK
-        PROJECTS project_id FK
+        UUID project_id FK
         VARCHAR key UK
         VARCHAR name
         TEXT description
@@ -196,8 +199,8 @@ erDiagram
         BOOLEAN is_archived
     }
     flag_environments {
-        COMPOSITE flag_id PK, FK
-        COMPOSITE env_id PK, FK
+        UUID flag_id PK, FK
+        UUID env_id PK, FK
         BOOLEAN enabled
         JSONB targeting_rules_json
         JSONB fallthrough_variation
@@ -205,7 +208,7 @@ erDiagram
     }
     segments {
         UUID segment_id PK
-        PROJECTS project_id FK
+        UUID project_id FK
         VARCHAR name
         JSONB rules_json
         ARRAY included_users
@@ -213,8 +216,8 @@ erDiagram
     }
     experiments {
         UUID experiment_id PK
-        FLAGS flag_id FK
-        ENVIRONMENTS env_id FK
+        UUID flag_id FK
+        UUID env_id FK
         VARCHAR metric_name
         JSONB variants_json
         ENUM status
@@ -224,7 +227,7 @@ erDiagram
     }
     audit_log {
         UUID id PK
-        ORGANIZATIONS org_id FK
+        UUID org_id FK
         UUID user_id
         VARCHAR action
         VARCHAR resource_type

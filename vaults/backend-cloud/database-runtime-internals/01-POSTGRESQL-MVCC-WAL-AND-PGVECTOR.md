@@ -53,6 +53,509 @@ CREATE TABLE events_compact (
 
 > **TOAST (The Oversized-Attribute Storage Technique)**: Because a tuple cannot span multiple 8 KB pages, whenever a row exceeds ~`2,000 bytes` (`TOAST_TUPLE_THRESHOLD`), PostgreSQL transparently compresses (`pglz` or `lz4`—always set `default_toast_compression = lz4` in PG 14+) and slices variable-length attributes (`jsonb`, `text`, `vector`) into 2 KB chunks in a shadow `pg_toast` table.
 
+```html preview title="PostgreSQL 8 KB Heap Page, MVCC HOT Chain & Column Tetris Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); color: var(--ink);
+    padding: 5px 9px; transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.good { border-color: var(--good); color: var(--good); }
+  button.warn { border-color: var(--warn); color: var(--warn); }
+  .kpis {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    font-variant-numeric: tabular-nums; font-size: 11.5px;
+  }
+  .kpi { display: flex; align-items: center; gap: 4px; }
+  .kpi b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 10px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-weight: 700; font-size: 12px;
+  }
+  .badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .badge.dirty { border-color: var(--warn); color: var(--warn); }
+  .badge.clean { border-color: var(--good); color: var(--good); }
+  .log {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; padding: 6px 8px; border-radius: 6px;
+    background: var(--panel-alt); border-left: 3px solid var(--accent);
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .seg-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg-toggle button { border: 0; border-radius: 0; padding: 4px 8px; font-size: 11px; }
+  .seg-toggle button.active { background: var(--accent); color: #fff; }
+  svg text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="btns">
+      <button class="primary" id="btnInsert">+ INSERT</button>
+      <button class="good" id="btnHot">HOT UPDATE (status)</button>
+      <button class="warn" id="btnCold">COLD UPDATE (acct_id)</button>
+      <button id="btnSelect">SELECT (Prune &amp; Hint Bits)</button>
+      <button id="btnReset">Reset</button>
+    </div>
+    <div class="kpis">
+      <span class="kpi"><span style="color:var(--muted)">pd_lower:</span><b id="kLower">28</b></span>
+      <span class="kpi"><span style="color:var(--muted)">pd_upper:</span><b id="kUpper">8120</b></span>
+      <span class="kpi"><span style="color:var(--muted)">Free Hole:</span><b id="kFree">8092 B</b></span>
+      <span class="kpi"><span style="color:var(--muted)">Index Writes:</span><b id="kIdx" style="color:var(--accent)">2</b></span>
+      <span class="kpi"><span style="color:var(--muted)">XID:</span><b id="kXid">101</b></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-hd">
+        <span>8 KB Heap Page 7 (BLCKSZ = 8192) &amp; B-Tree Index Indirection</span>
+        <span class="badge clean" id="bufState">BUFFER: CLEAN</span>
+      </div>
+      <svg id="heapSvg" viewBox="0 0 480 285" width="100%" height="auto" role="img" aria-label="PostgreSQL 8 KB heap page layout with line pointers, free space hole, MVCC tuples, and B-tree index pointers"></svg>
+      <div class="log" id="opLog">Ready: LP 1 points to live Tuple v1 (xmin=100, xmax=0). Click HOT UPDATE vs COLD UPDATE to compare index amplification.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>Column Tetris (MAXALIGN = 8B Word Packing)</span>
+        <div class="seg-toggle">
+          <button id="btnBloated" class="active">Bloated (72B)</button>
+          <button id="btnCompact">Tetris (56B)</button>
+        </div>
+      </div>
+      <svg id="tetrisSvg" viewBox="0 0 420 245" width="100%" height="auto" role="img" aria-label="PostgreSQL 8-byte CPU word alignment diagram comparing bloated column ordering against Column Tetris"></svg>
+      <div class="log" id="tetrisStat">Bloated order wastes 19B padding/row (72B total). Across 500M rows = 36.0 GB heap.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var compactMode = false;
+  var xid = 100;
+  var indexWrites = 2;
+  var dirty = false;
+  var lsn = 4096;
+  var lps = [];
+  var tuples = [];
+  var idxEntries = [];
+
+  function rowByteSize() { return compactMode ? 56 : 72; }
+
+  function resetState() {
+    xid = 100;
+    indexWrites = 2;
+    dirty = false;
+    lsn = 4096;
+    var sz = rowByteSize();
+    lps = [{ lp: 1, state: 'NORMAL', targetTuple: 0, redirectLp: null, off: 8192 - sz }];
+    tuples = [{
+      id: 0, lp: 1, ver: 1, xmin: 100, xmax: 0, ctidLp: 1,
+      hotUpdated: false, heapOnly: false, hintCommitted: false,
+      dead: false, pruned: false, acct: 42, status: 200, size: sz, off: 8192 - sz
+    }];
+    idxEntries = [
+      { idx: 'pk_id', key: 'id=1', lp: 1, fresh: false },
+      { idx: 'idx_acct', key: 'acct=42', lp: 1, fresh: false }
+    ];
+    setLog('Initialized Page 7: INSERT id=1, acct=42 -> wrote LP 1 (offset ' + (8192 - sz) + ') + 2 B-tree index entries.');
+    renderHeap();
+  }
+
+  function latestLiveTuple() {
+    for (var i = tuples.length - 1; i >= 0; i--) {
+      if (!tuples[i].pruned && tuples[i].xmax === 0) return tuples[i];
+    }
+    return null;
+  }
+
+  function clearIdxFresh() {
+    for (var i = 0; i < idxEntries.length; i++) idxEntries[i].fresh = false;
+  }
+
+  function calcPdUpper() {
+    var active = tuples.filter(function(t) { return !t.pruned; });
+    if (!active.length) return 8192;
+    return active[active.length - 1].off;
+  }
+
+  function doInsert() {
+    if (lps.length >= 5) {
+      setLog('Demo capped at 5 line pointers to keep byte offsets legible. Click SELECT (Prune) or Reset!');
+      return;
+    }
+    clearIdxFresh();
+    xid++;
+    lsn += 128;
+    dirty = true;
+    var sz = rowByteSize();
+    var newOff = calcPdUpper() - sz;
+    var newLp = lps.length + 1;
+    var rowId = idxEntries.filter(function(e) { return e.idx === 'pk_id'; }).length + 1;
+    var acct = 40 + newLp * 3;
+    var tIdx = tuples.length;
+    lps.push({ lp: newLp, state: 'NORMAL', targetTuple: tIdx, redirectLp: null, off: newOff });
+    tuples.push({
+      id: tIdx, lp: newLp, ver: 1, xmin: xid, xmax: 0, ctidLp: newLp,
+      hotUpdated: false, heapOnly: false, hintCommitted: false,
+      dead: false, pruned: false, acct: acct, status: 200, size: sz, off: newOff
+    });
+    idxEntries.push({ idx: 'pk_id', key: 'id=' + rowId, lp: newLp, fresh: true });
+    idxEntries.push({ idx: 'idx_acct', key: 'acct=' + acct, lp: newLp, fresh: true });
+    indexWrites += 2;
+    setLog('INSERT (xid=' + xid + '): pd_lower +4B (LP ' + newLp + '), pd_upper -' + sz + 'B -> ' + newOff + '. Added +2 index entries.');
+    renderHeap();
+  }
+
+  function doHotUpdate() {
+    var cur = latestLiveTuple();
+    if (!cur) return;
+    if (lps.length >= 5) {
+      setLog('Page line pointers full for demo—click SELECT (Prune & Hint Bits) to reclaim dead HOT tuples in-place!');
+      return;
+    }
+    clearIdxFresh();
+    xid++;
+    lsn += 96;
+    dirty = true;
+    var sz = rowByteSize();
+    var newOff = calcPdUpper() - sz;
+    var newLp = lps.length + 1;
+
+    cur.xmax = xid;
+    cur.ctidLp = newLp;
+    cur.hotUpdated = true;
+    cur.dead = true;
+
+    var tIdx = tuples.length;
+    lps.push({ lp: newLp, state: 'NORMAL', targetTuple: tIdx, redirectLp: null, off: newOff });
+    tuples.push({
+      id: tIdx, lp: newLp, ver: cur.ver + 1, xmin: xid, xmax: 0, ctidLp: newLp,
+      hotUpdated: false, heapOnly: true, hintCommitted: false,
+      dead: false, pruned: false, acct: cur.acct, status: cur.status + 1, size: sz, off: newOff
+    });
+    setLog('HOT UPDATE (xid=' + xid + '): Non-indexed status updated on same page! Old LP ' + cur.lp + ' sets HEAP_HOT_UPDATED -> ctid=(7,' + newLp + '). ZERO B-tree index writes!');
+    renderHeap();
+  }
+
+  function doColdUpdate() {
+    var cur = latestLiveTuple();
+    if (!cur) return;
+    if (lps.length >= 5) {
+      setLog('Demo capped at 5 line pointers—click SELECT (Prune) or Reset first.');
+      return;
+    }
+    clearIdxFresh();
+    xid++;
+    lsn += 220;
+    dirty = true;
+    var sz = rowByteSize();
+    var newOff = calcPdUpper() - sz;
+    var newLp = lps.length + 1;
+
+    cur.xmax = xid;
+    cur.ctidLp = newLp;
+    cur.hotUpdated = false;
+    cur.dead = true;
+
+    var newAcct = cur.acct + 10;
+    var tIdx = tuples.length;
+    lps.push({ lp: newLp, state: 'NORMAL', targetTuple: tIdx, redirectLp: null, off: newOff });
+    tuples.push({
+      id: tIdx, lp: newLp, ver: cur.ver + 1, xmin: xid, xmax: 0, ctidLp: newLp,
+      hotUpdated: false, heapOnly: false, hintCommitted: false,
+      dead: false, pruned: false, acct: newAcct, status: cur.status, size: sz, off: newOff
+    });
+    idxEntries.push({ idx: 'pk_id', key: 'id->LP' + newLp, lp: newLp, fresh: true });
+    idxEntries.push({ idx: 'idx_acct', key: 'acct=' + newAcct, lp: newLp, fresh: true });
+    indexWrites += 2;
+    setLog('COLD UPDATE (xid=' + xid + '): Indexed acct_id changed! Every index on the table must insert a new entry (+2 B-tree writes -> write amplification).');
+    renderHeap();
+  }
+
+  function doSelectPrune() {
+    clearIdxFresh();
+    var hinted = 0;
+    var prunedBytes = 0;
+    for (var i = 0; i < tuples.length; i++) {
+      var t = tuples[i];
+      if (t.pruned) continue;
+      if (!t.hintCommitted) {
+        t.hintCommitted = true;
+        hinted++;
+      }
+      if (t.dead && t.hotUpdated) {
+        t.pruned = true;
+        prunedBytes += t.size;
+        var lpObj = lps[t.lp - 1];
+        if (lpObj) {
+          lpObj.state = 'REDIRECT';
+          lpObj.redirectLp = t.ctidLp;
+          lpObj.off = null;
+        }
+      }
+    }
+    // Re-pack remaining unpruned tuples tightly toward 8192 (single-page defragmentation)
+    var cursor = 8192;
+    for (var j = 0; j < tuples.length; j++) {
+      if (!tuples[j].pruned) {
+        cursor -= tuples[j].size;
+        tuples[j].off = cursor;
+        if (lps[tuples[j].lp - 1] && lps[tuples[j].lp - 1].state === 'NORMAL') {
+          lps[tuples[j].lp - 1].off = cursor;
+        }
+      }
+    }
+    // Collapse chained redirects (LP1 -> LP2 -> LP3 becomes LP1 -> LP3)
+    for (var k = 0; k < lps.length; k++) {
+      if (lps[k].state === 'REDIRECT') {
+        var dest = lps[k].redirectLp;
+        while (dest && lps[dest - 1] && lps[dest - 1].state === 'REDIRECT') {
+          dest = lps[dest - 1].redirectLp;
+        }
+        lps[k].redirectLp = dest;
+      }
+    }
+    if (hinted > 0 || prunedBytes > 0) dirty = true;
+    setLog('SELECT scan: Set HEAP_XMIN_COMMITTED hint bits on ' + hinted + ' tuple(s) (dirting buffer!) & heap_page_prune reclaimed ' + prunedBytes + 'B via LP_REDIRECT.');
+    renderHeap();
+  }
+
+  function setLog(msg) {
+    document.getElementById('opLog').textContent = msg;
+  }
+
+  function renderHeap() {
+    var pdLower = 24 + lps.length * 4;
+    var pdUpper = calcPdUpper();
+    document.getElementById('kLower').textContent = pdLower;
+    document.getElementById('kUpper').textContent = pdUpper;
+    document.getElementById('kFree').textContent = (pdUpper - pdLower) + ' B';
+    document.getElementById('kIdx').textContent = indexWrites;
+    document.getElementById('kXid').textContent = xid;
+
+    var bufBadge = document.getElementById('bufState');
+    bufBadge.textContent = dirty ? 'BUFFER: DIRTY (LSN ' + lsn + ')' : 'BUFFER: CLEAN';
+    bufBadge.className = 'badge ' + (dirty ? 'dirty' : 'clean');
+
+    var svg = document.getElementById('heapSvg');
+    var out = [];
+    out.push('<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/></marker>');
+    out.push('<marker id="arrGood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--good)"/></marker></defs>');
+
+    // Left: B-Tree Index Box
+    out.push('<rect x="6" y="8" width="136" height="268" rx="6" fill="var(--panel-alt)" stroke="var(--border)"/>');
+    out.push('<text x="14" y="24" font-size="10.5" font-weight="700" fill="var(--ink)">B-Tree Indexes</text>');
+    var shownIdx = idxEntries.slice(-7);
+    for (var i = 0; i < shownIdx.length; i++) {
+      var e = shownIdx[i];
+      var iy = 34 + i * 32;
+      var stroke = e.fresh ? 'var(--warn)' : 'var(--border)';
+      out.push('<rect x="12" y="' + iy + '" width="124" height="26" rx="4" fill="var(--panel)" stroke="' + stroke + '" stroke-width="' + (e.fresh ? '1.6' : '1') + '"/>');
+      out.push('<text x="17" y="' + (iy + 11) + '" font-size="9" fill="var(--muted)">' + e.idx + (e.fresh ? ' [NEW]' : '') + '</text>');
+      out.push('<text x="17" y="' + (iy + 22) + '" font-size="9.5" font-weight="600" fill="var(--ink)">' + e.key + ' -&gt;(7,' + e.lp + ')</text>');
+      var targetLpY = 47 + (e.lp - 1) * 20;
+      out.push('<path d="M 136 ' + (iy + 13) + ' C 155 ' + (iy + 13) + ', 155 ' + targetLpY + ', 172 ' + targetLpY + '" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr)"/>');
+    }
+
+    // Right: 8KB Heap Page
+    out.push('<rect x="172" y="8" width="302" height="268" rx="6" fill="var(--panel-alt)" stroke="var(--border)" stroke-width="1.4"/>');
+    // PageHeaderData (0..24)
+    out.push('<rect x="176" y="12" width="294" height="22" rx="3" fill="var(--panel)" stroke="var(--border)"/>');
+    out.push('<text x="182" y="26" font-size="9.5" font-weight="700" fill="var(--ink)">PageHeader (0..24B) pd_lower=' + pdLower + ' pd_upper=' + pdUpper + '</text>');
+
+    // Line Pointers (growing down)
+    for (var l = 0; l < lps.length; l++) {
+      var lp = lps[l];
+      var ly = 37 + l * 20;
+      var isRedir = lp.state === 'REDIRECT';
+      out.push('<rect x="178" y="' + ly + '" width="136" height="17" rx="3" fill="var(--panel)" stroke="' + (isRedir ? 'var(--good)' : 'var(--accent)') + '"/>');
+      var lpLabel = isRedir ? ('LP ' + lp.lp + ' REDIRECT->LP ' + lp.redirectLp) : ('LP ' + lp.lp + ' -> off ' + lp.off);
+      out.push('<text x="183" y="' + (ly + 12) + '" font-size="9" font-weight="600" fill="' + (isRedir ? 'var(--good)' : 'var(--ink)') + '">' + lpLabel + '</text>');
+    }
+
+    // Free space indicator
+    var lpBottom = 37 + lps.length * 20;
+    var activeTuples = tuples.filter(function(t) { return !t.pruned; });
+    var tupTop = 272 - activeTuples.length * 30;
+    var midY = Math.round((lpBottom + tupTop) / 2);
+    if (tupTop - lpBottom > 18) {
+      out.push('<line x1="322" y1="' + lpBottom + '" x2="322" y2="' + (tupTop - 4) + '" stroke="var(--muted)" stroke-dasharray="2,3"/>');
+      out.push('<text x="235" y="' + (midY + 3) + '" font-size="9.5" fill="var(--muted)">Free Space Hole (' + (pdUpper - pdLower) + ' B)</text>');
+    }
+
+    // Tuples growing upward from 8192
+    for (var m = 0; m < activeTuples.length; m++) {
+      var t = activeTuples[m];
+      var ty = 272 - (m + 1) * 30;
+      var tStroke = t.dead ? 'var(--bad)' : (t.heapOnly ? 'var(--good)' : 'var(--accent)');
+      var tFill = t.dead ? 'rgba(220,38,38,0.08)' : 'var(--panel)';
+      out.push('<rect x="178" y="' + ty + '" width="290" height="27" rx="4" fill="' + tFill + '" stroke="' + tStroke + '" stroke-width="1.2"/>');
+      var flags = [];
+      if (t.hotUpdated) flags.push('HOT_UPD');
+      if (t.heapOnly) flags.push('HEAP_ONLY');
+      if (t.hintCommitted) flags.push('HINT_OK');
+      var flagTxt = flags.length ? ' [' + flags.join('|') + ']' : '';
+      out.push('<text x="183" y="' + (ty + 11) + '" font-size="9" font-weight="700" fill="' + (t.dead ? 'var(--bad)' : 'var(--ink)') + '">off ' + t.off + ': v' + t.ver + ' xmin=' + t.xmin + ' xmax=' + t.xmax + ' ctid=(7,' + t.ctidLp + ')' + '</text>');
+      out.push('<text x="183" y="' + (ty + 22) + '" font-size="8.5" fill="var(--muted)">acct=' + t.acct + ' status=' + t.status + ' (' + t.size + 'B)' + flagTxt + '</text>');
+
+      // HOT ctid chain arrow from dead HOT tuple to newer tuple
+      if (t.hotUpdated && t.ctidLp !== t.lp) {
+        for (var n = 0; n < activeTuples.length; n++) {
+          if (activeTuples[n].lp === t.ctidLp) {
+            var destY = 272 - (n + 1) * 30 + 13;
+            out.push('<path d="M 468 ' + (ty + 13) + ' C 479 ' + (ty + 13) + ', 479 ' + destY + ', 468 ' + destY + '" fill="none" stroke="var(--good)" stroke-width="1.5" marker-end="url(#arrGood)"/>');
+          }
+        }
+      }
+    }
+
+    svg.innerHTML = out.join('');
+  }
+
+  function renderTetris() {
+    var svg = document.getElementById('tetrisSvg');
+    var out = [];
+    // Each row = one 8-byte CPU word (8 cells of width 42px)
+    var words = compactMode ? [
+      { label: 'W0..2', cells: [{ name: 'HeapTupleHeaderData (23B + 1B pad = 24B)', len: 8, kind: 'hdr' }] },
+      { label: 'W3', cells: [{ name: 'created_at (8B)', len: 8, kind: 'col' }] },
+      { label: 'W4', cells: [{ name: 'account_id (8B)', len: 8, kind: 'col' }] },
+      { label: 'W5', cells: [{ name: 'org_id (8B)', len: 8, kind: 'col' }] },
+      { label: 'W6', cells: [
+        { name: 'status(2B)', len: 2, kind: 'col2' },
+        { name: 'retry(2B)', len: 2, kind: 'col2' },
+        { name: 'proc(1B)', len: 1, kind: 'col3' },
+        { name: 'pad(3B)', len: 3, kind: 'pad' }
+      ]}
+    ] : [
+      { label: 'W0..2', cells: [{ name: 'HeapTupleHeaderData (23B + 1B pad = 24B)', len: 8, kind: 'hdr' }] },
+      { label: 'W3', cells: [{ name: 'proc(1B)', len: 1, kind: 'col3' }, { name: '7B ALIGN PAD', len: 7, kind: 'pad' }] },
+      { label: 'W4', cells: [{ name: 'created_at (8B)', len: 8, kind: 'col' }] },
+      { label: 'W5', cells: [{ name: 'status(2B)', len: 2, kind: 'col2' }, { name: '6B ALIGN PAD', len: 6, kind: 'pad' }] },
+      { label: 'W6', cells: [{ name: 'account_id (8B)', len: 8, kind: 'col' }] },
+      { label: 'W7', cells: [{ name: 'retry(2B)', len: 2, kind: 'col2' }, { name: '6B ALIGN PAD', len: 6, kind: 'pad' }] },
+      { label: 'W8', cells: [{ name: 'org_id (8B)', len: 8, kind: 'col' }] }
+    ];
+
+    for (var b = 0; b < 8; b++) {
+      out.push('<text x="' + (68 + b * 42) + '" y="14" font-size="9" fill="var(--muted)" text-anchor="middle">+' + b + '</text>');
+    }
+
+    for (var r = 0; r < words.length; r++) {
+      var wy = 22 + r * 30;
+      out.push('<text x="6" y="' + (wy + 17) + '" font-size="9.5" font-weight="600" fill="var(--muted)">' + words[r].label + '</text>');
+      var bytePos = 0;
+      for (var c = 0; c < words[r].cells.length; c++) {
+        var cell = words[r].cells[c];
+        var cx = 48 + bytePos * 42;
+        var cw = cell.len * 42 - 2;
+        var fill = 'var(--panel-alt)';
+        var stroke = 'var(--border)';
+        var textCol = 'var(--ink)';
+        if (cell.kind === 'col' || cell.kind === 'col2' || cell.kind === 'col3') {
+          fill = 'rgba(37,99,235,0.14)'; stroke = 'var(--accent)';
+        } else if (cell.kind === 'pad') {
+          fill = 'rgba(220,38,38,0.16)'; stroke = 'var(--bad)'; textCol = 'var(--bad)';
+        }
+        out.push('<rect x="' + cx + '" y="' + wy + '" width="' + cw + '" height="24" rx="4" fill="' + fill + '" stroke="' + stroke + '"/>');
+        out.push('<text x="' + (cx + cw / 2) + '" y="' + (wy + 15) + '" font-size="8.8" font-weight="600" fill="' + textCol + '" text-anchor="middle">' + cell.name + '</text>');
+        bytePos += cell.len;
+      }
+    }
+    svg.innerHTML = out.join('');
+
+    var stat = document.getElementById('tetrisStat');
+    if (compactMode) {
+      stat.textContent = 'Column Tetris (8B -> 2B -> 1B): Only 3B tail pad (56B/row, 145 rows/page). Saves ~8.0 GB across 500M rows!';
+    } else {
+      stat.textContent = 'Bloated order wastes 19B padding/row (72B/row, 113 rows/page). Across 500M rows = 36.0 GB heap (+8.0 GB wasted).';
+    }
+  }
+
+  document.getElementById('btnInsert').addEventListener('click', doInsert);
+  document.getElementById('btnHot').addEventListener('click', doHotUpdate);
+  document.getElementById('btnCold').addEventListener('click', doColdUpdate);
+  document.getElementById('btnSelect').addEventListener('click', doSelectPrune);
+  document.getElementById('btnReset').addEventListener('click', resetState);
+  document.getElementById('btnBloated').addEventListener('click', function() {
+    compactMode = false;
+    this.classList.add('active');
+    document.getElementById('btnCompact').classList.remove('active');
+    renderTetris();
+    resetState();
+  });
+  document.getElementById('btnCompact').addEventListener('click', function() {
+    compactMode = true;
+    this.classList.add('active');
+    document.getElementById('btnBloated').classList.remove('active');
+    renderTetris();
+    resetState();
+  });
+
+  renderTetris();
+  resetState();
+})();
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 2. MVCC Visibility, Hint Bits & HOT Updates

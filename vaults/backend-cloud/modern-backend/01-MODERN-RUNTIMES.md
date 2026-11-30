@@ -11,8 +11,8 @@ This is not about picking a "winner." It is about understanding the engineering 
 ```mermaid
 flowchart TD
     subgraph Comp["RUNTIME ARCHITECTURE COMPARISON"]
-        subgraph Node["NODE.JS 22+ (C/C++, npm, TS via transpiler/strip)"]
-            N1["Your JS"] --> N2["V8 Engine"] --> N3["libuv Event Loop (C/C++)"] --> N4["OpenSSL"]
+        subgraph Node["NODE.JS 22+ / 24+ (C/C++, npm, built-in TS strip)"]
+            N1["Your JS / TS"] --> N2["V8 Engine"] --> N3["libuv Event Loop (C/C++)"] --> N4["OpenSSL"]
         end
         subgraph Bun["BUN 1.x (Zig/C++, npm+bun, native TS)"]
             B1["Your JS / TS"] --> B2["JavaScriptCore (WebKit)"] --> B3["Custom I/O Event Loop (Zig)"] --> B4["BoringSSL"]
@@ -36,8 +36,8 @@ Node.js 22 (LTS from October 2024) represents the most significant modernization
 Node.js now includes a permission model inspired by Deno's security-first approach. This is critical for running untrusted code and for defense-in-depth in production.
 
 ```bash
-# Run with restricted permissions
-node --experimental-permission \
+# Run with restricted permissions (--permission stabilized in Node 22.13+ / 24+)
+node --permission \
   --allow-fs-read=/app/data \
   --allow-fs-write=/app/logs \
   --allow-child-process \
@@ -142,6 +142,20 @@ node --env-file=.env app.js
 node --env-file=.env --env-file=.env.local app.js
 ```
 
+### Built-in TypeScript Execution (Node 22.18+ / 24+)
+
+Node.js 22.18+ and 24+ execute `.ts` files natively out of the box with zero flags by stripping type annotations via Amaro (SWC-based parser) at load time:
+
+```bash
+# Direct .ts execution (unflagged in Node 22.18+ and Node 24+)
+node server.ts
+
+# Enable non-erasable TypeScript syntax (enums, namespaces, parameter properties)
+node --experimental-transform-types server.ts
+```
+
+Note that Node strips types at runtime without performing type checking, so CI pipelines still run `tsc --noEmit`.
+
 ### Native WebSocket Client
 
 ```javascript
@@ -194,9 +208,9 @@ flowchart TD
 **Why JavaScriptCore?**
 
 - JSC has a 4-tier JIT compilation pipeline (LLInt -> Baseline -> DFG -> FTL)
-- The FTL tier uses LLVM backend for maximum optimization
-- JSC has faster startup than V8 because the interpreter tier (LLInt) is lighter
-- V8's 2-tier pipeline (Sparkplug -> TurboFan) optimizes differently -- better peak throughput for long-running code, but slower to reach peak performance
+- The FTL tier uses the B3 backend for aggressive low-level optimization
+- JSC has faster cold startup than V8 because its interpreter tier (LLInt) does less upfront work
+- V8 also uses a **4-tier execution pipeline** (`Ignition` bytecode interpreter -> `Sparkplug` baseline non-optimizing JIT -> `Maglev` mid-tier SSA optimizing JIT -> `TurboFan` speculative optimizing JIT) -- tuned for higher peak throughput on long-running server code, though slightly heavier to warm up than LLInt
 
 **Trade-off**: JSC has less investment in certain V8-specific optimizations like TurboFan's speculative optimization. For very long-running server processes, V8 can sometimes produce faster hot-path code. Bun compensates by implementing hot paths (HTTP, file I/O) in native Zig instead of JavaScript.
 
@@ -439,7 +453,7 @@ flowchart TD
     end
 ```
 
-**Interview insight**: Deno's permission model is the most mature. Node's is experimental. Bun has no permission model. For security-critical applications (fintech, healthcare), Deno's permissions are a genuine differentiator.
+**Interview insight**: Deno's permission model is the most mature (including network host allowlists/denylists). Node.js stabilized `--permission` in Node 22.13+ / 24+ for filesystem, child processes, workers, and addons. Bun has no runtime permission model. For security-critical applications (fintech, healthcare), Deno's fine-grained `--allow-net` / `--deny-net` controls remain a genuine differentiator.
 
 ### JSR Registry
 
@@ -522,14 +536,14 @@ kv.listenQueue(async (msg) => {
 +-------------------+------------------+------------------+------------------+
 | JS Engine         | V8               | JavaScriptCore   | V8               |
 | Implementation    | C/C++            | Zig              | Rust             |
-| TypeScript        | Via transpiler   | Native           | Native           |
+| TypeScript        | Built-in (22.18+)| Native           | Native           |
 | Startup Time      | ~40ms            | ~7ms             | ~25ms            |
 | HTTP Throughput   | ~80k req/s       | ~150k req/s      | ~110k req/s      |
 | npm Compatibility | 100%             | ~98%             | ~95%             |
 | Package Manager   | npm/yarn/pnpm    | bun install      | deno add (+ npm) |
 | Test Runner       | Built-in (stable)| Built-in         | Built-in         |
 | Bundler           | No (use esbuild) | Built-in         | No (use esbuild) |
-| Permission Model  | Experimental     | None             | Stable           |
+| Permission Model  | Stable (--perm.) | None             | Stable           |
 | Windows Support   | Excellent        | Good             | Good             |
 | Docker Image Size | ~180MB (alpine)  | ~150MB (alpine)  | ~130MB (alpine)  |
 | Maturity          | 15+ years        | ~3 years         | ~6 years         |

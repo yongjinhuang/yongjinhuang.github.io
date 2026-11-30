@@ -42,14 +42,16 @@ L4: Database
 
 ```
 L0 Browser:  max-age=60        (1 minute)
-L1 CDN:      s-maxage=300      (5 minutes)
-L2 Local:    TTL=30s           (30 seconds)
-L3 Redis:    TTL=3600          (1 hour)
-
-Principle: shorter TTL at higher tiers (closer to user)
-  -> Fresher data at the expense of more cache misses
-  -> Each tier absorbs misses for the next
+L1 CDN:      s-maxage=300      (5 minutes, purgeable via API / Surrogate-Key)
+L2 Local:    TTL=5-30s         (5-30 seconds, unshared per-pod heap)
+L3 Redis:    TTL=3600          (1 hour, shared + invalidated on write)
 ```
+
+**Why L2 Local uses a shorter TTL (5–30s) than both L1 CDN and L3 Redis:**
+
+- **L3 Redis** is a single shared store across all pods and can be invalidated (`DEL`) immediately on writes or CDC events, so a long TTL (e.g., 1 hour) is safe.
+- **L1 CDN** is shared at each edge PoP and supports instant API / cache-tag purges plus `stale-while-revalidate`.
+- **L2 Application Local Cache** lives in each pod's isolated process memory with **no cross-pod sharing**. Without a pub/sub invalidation broadcast to every pod, an update on Pod A leaves Pods B..N serving stale entries — and load-balanced requests from the same user can see values flip-flop between pods. Using a micro-TTL (`5–30s`) absorbs massive hot-key read spikes (collapsing 50,000 req/s into 1 Redis fetch per pod per window) while strictly bounding per-pod staleness.
 
 ### Cascading Invalidation
 

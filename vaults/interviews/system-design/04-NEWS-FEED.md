@@ -306,18 +306,19 @@ CREATE TABLE media (
 ```mermaid
 flowchart TD
     Clients["CLIENTS<br/>(Mobile Apps, Web Browsers)"] --> GW["API Gateway + Load Balancer<br/>(Rate limiting, Auth, Routing)"]
-    GW --> WritePath & ReadPath
+    GW --> PostSvc & FeedSvc
 
     subgraph WritePath["WRITE PATH"]
-        PostSvc["Post Service"] --> FanoutSvc["Fan-out Service"]
+        PostSvc["Post Service"] --> PostDB["Post DB (PostgreSQL)"]
+        PostSvc --> Kafka["MESSAGE QUEUE (Kafka)"]
+        Kafka --> FanoutSvc["Fan-out Service"]
     end
     subgraph ReadPath["READ PATH"]
         FeedSvc["Feed Service"] --> FeedCache["Feed Cache (Redis)"]
+        FeedSvc -.->|"cache miss / hydrate"| PostDB
     end
 
-    FanoutSvc & FeedCache --> Kafka["MESSAGE QUEUE (Kafka)"]
-    Kafka --> PostDB["Post DB (PostgreSQL)"]
-    Kafka --> RedisCache["Feed Cache (Redis)"]
+    FanoutSvc -->|"ZADD follower feeds"| FeedCache
     Kafka --> NotifSvc["Notification Service"]
     Kafka --> AnalyticsSvc["Analytics Service"]
     Clients -.-> CDN["CDN (Media)<br/>S3 / CloudFront / Akamai"]
@@ -516,8 +517,8 @@ QualityScore = normalize(
     likes * 1.0
   + comments * 3.0        // comments are higher signal
   + shares * 5.0          // shares are highest signal
-  - hides * -10.0         // negative signal
-  - reports * -50.0       // strong negative signal
+  - hides * 10.0          // negative signal
+  - reports * 50.0        // strong negative signal
 )
 ```
 

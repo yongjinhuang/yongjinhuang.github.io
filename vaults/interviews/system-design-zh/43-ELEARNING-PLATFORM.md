@@ -4,22 +4,22 @@
 
 ## 目录
 
-1. [需求澄清](#requirements-clarification)
-2. [API 设计](#api-design)
-3. [数据模型](#data-model)
-4. [高层架构](#high-level-architecture)
-5. [深入探讨：视频内容管道](#deep-dive-video-content-pipeline)
-6. [深入探讨：进度跟踪](#deep-dive-progress-tracking)
-7. [深入探讨：测验与评估引擎](#deep-dive-quiz--assessment-engine)
-8. [深入探讨：证书生成](#deep-dive-certificate-generation)
-9. [深入探讨：课程发现](#deep-dive-course-discovery)
-10. [深入探讨：直播课堂](#deep-dive-live-classes)
-11. [深入探讨：讲师分析](#deep-dive-instructor-analytics)
-12. [深入探讨：离线访问](#deep-dive-offline-access)
-13. [扩展策略](#scaling-strategy)
-14. [部署架构](#deployment-architecture)
-15. [常见面试追问](#common-interview-follow-ups)
-16. [总结](#summary)
+1. [需求澄清](#需求澄清)
+2. [API 设计](#api-设计)
+3. [数据模型](#数据模型)
+4. [高层架构](#高层架构)
+5. [深入探讨：视频内容管道](#深入探讨视频内容管道)
+6. [深入探讨：进度跟踪](#深入探讨进度跟踪)
+7. [深入探讨：测验与评估引擎](#深入探讨测验与评估引擎)
+8. [深入探讨：证书生成](#深入探讨证书生成)
+9. [深入探讨：课程发现](#深入探讨课程发现)
+10. [深入探讨：直播课堂](#深入探讨直播课堂)
+11. [深入探讨：讲师分析](#深入探讨讲师分析)
+12. [深入探讨：离线访问](#深入探讨离线访问)
+13. [扩展策略](#扩展策略)
+14. [部署架构](#部署架构)
+15. [常见面试追问](#常见面试追问)
+16. [总结](#总结)
 
 ---
 
@@ -27,115 +27,116 @@
 
 ### 需要提出的澄清问题
 
-- What types of content do instructors upload? (video, documents, code exercises, interactive labs)
-- Do we need real-time live classes or only pre-recorded content?
-- What assessment types are required? (MCQ, coding exercises, peer-reviewed essays, timed exams)
-- Do we need offline access for mobile learners?
-- How are instructors compensated? (revenue share, subscription model, per-course purchase)
-- Do we issue verifiable certificates? Accredited degrees?
-- What is the geographic distribution of learners? Do we need multi-language subtitles?
-- Are there regulatory requirements (FERPA, GDPR, accessibility WCAG)?
+- 讲师会上传哪些类型的内容？（视频、文档、编程练习、交互式实验环境）
+- 是否需要实时直播课堂，还是仅支持预录内容？
+- 需要支持哪些评估类型？（单选题/多选题、编程题、同行评审论文、限时考试）
+- 移动端学习者是否需要离线访问？
+- 讲师如何获得分成？（收入分成、订阅池分成、单课购买买断）
+- 是否颁发可验证的结业证书？是否包含认证学位项目？
+- 学习者的全球地理分布如何？是否需要多语言字幕？
+- 是否有合规与无障碍要求（FERPA、GDPR、WCAG 无障碍标准）？
 
 ### 功能需求
 
-| #   | Requirement           | Description                                                                                    |
-| --- | --------------------- | ---------------------------------------------------------------------------------------------- |
-| 1   | Course Creation       | Instructors create courses with sections, lessons (video/text/code), pricing, and metadata     |
-| 2   | Video Delivery        | Upload, transcode, and stream video lectures with adaptive bitrate and subtitle support        |
-| 3   | Progress Tracking     | Track video watch position, lesson completion, section completion, and overall course progress |
-| 4   | Quizzes & Assignments | Support MCQ, coding exercises, essay submissions with auto and manual grading                  |
-| 5   | Certificates          | Generate verifiable completion certificates with unique codes                                  |
-| 6   | Enrollment            | Browse, purchase/enroll, and manage course enrollments with payment processing                 |
-| 7   | Reviews & Ratings     | Learners rate and review courses; aggregate ratings displayed on course pages                  |
-| 8   | Instructor Dashboard  | Revenue analytics, engagement metrics, student progress overview, Q&A management               |
-| 9   | Search & Discovery    | Full-text search, category browsing, personalized recommendations                              |
-| 10  | Discussion Forums     | Per-course Q&A threads, upvoting, instructor responses                                         |
-| 11  | Live Classes          | Scheduled live video sessions with chat, screen sharing, and recording                         |
-| 12  | Notifications         | Enrollment confirmation, new content alerts, deadline reminders, certificate issued            |
+| #   | 功能模块     | 描述                                                                   |
+| --- | ------------ | ---------------------------------------------------------------------- |
+| 1   | 课程创建     | 讲师创建包含章节、课时（视频/图文/代码）、定价和元数据的课程           |
+| 2   | 视频分发     | 上传、转码并流式传输视频讲座，支持自适应码率（ABR）与多语言字幕        |
+| 3   | 进度跟踪     | 跟踪视频观看位置、课时完成状态、章节完成度以及课程整体进度             |
+| 4   | 测验与作业   | 支持选择题、编程练习、论述题提交，兼具自动评分与人工批改能力           |
+| 5   | 证书颁发     | 生成带有唯一验证码的可验证结业证书                                     |
+| 6   | 选课报名     | 浏览、购买/注册课程并管理选课状态，集成支付处理流程                    |
+| 7   | 评价与评分   | 学习者对课程进行评分与评论；课程详情页展示聚合评分                     |
+| 8   | 讲师工作台   | 收入分析、参与度指标、学员进度概览、问答（Q&A）管理                    |
+| 9   | 搜索与发现   | 全文检索、分类浏览、个性化课程推荐                                     |
+| 10  | 讨论区论坛   | 按课程划分的问答帖、点赞排序、讲师/助教回复                            |
+| 11  | 直播课堂     | 定时直播视频会议，支持实时聊天、屏幕共享与云端录制                     |
+| 12  | 消息通知     | 报名确认、新内容上线提醒、截止日期催办、证书颁发通知                   |
 
 ### 非功能需求
 
-| #   | Requirement              | Target                                                         |
-| --- | ------------------------ | -------------------------------------------------------------- |
-| 1   | Video start latency      | < 2 seconds globally (p95)                                     |
-| 2   | Video rebuffer ratio     | < 0.5% of playback time                                        |
-| 3   | API response latency     | < 200ms (p95) for reads, < 500ms for writes                    |
-| 4   | Availability             | 99.95% (< 4.4 hours downtime/year)                             |
-| 5   | Progress sync latency    | < 5 seconds (eventual consistency acceptable)                  |
-| 6   | Search latency           | < 150ms (p95)                                                  |
-| 7   | Concurrent video streams | 2M simultaneous viewers at peak                                |
-| 8   | Offline content          | Download and view without network; sync on reconnect           |
-| 9   | Accessibility            | WCAG 2.1 AA compliance (captions, screen reader, keyboard nav) |
-| 10  | Data durability          | Zero loss of enrollment, progress, or payment data             |
+| #   | 指标项           | 目标                                                           |
+| --- | ---------------- | -------------------------------------------------------------- |
+| 1   | 视频首帧启动延迟 | 全球 < 2 秒（P95）                                             |
+| 2   | 视频卡顿重缓冲率 | < 播放时长的 0.5%                                              |
+| 3   | API 响应延迟     | 读请求 < 200ms（P95），写请求 < 500ms                          |
+| 4   | 可用性           | 99.95%（全年停机时间 < 4.4 小时）                              |
+| 5   | 进度同步延迟     | < 5 秒（可接受最终一致性）                                     |
+| 6   | 搜索延迟         | < 150ms（P95）                                                 |
+| 7   | 并发视频流       | 峰值同时支持 200 万并发观看者                                  |
+| 8   | 离线内容         | 无网络时可下载与观看；恢复联网后自动同步学习进度               |
+| 9   | 无障碍支持       | 符合 WCAG 2.1 AA 标准（字幕、屏幕阅读器、全键盘导航）          |
+| 10  | 数据持久性       | 选课记录、学习进度与支付账单数据零丢失                         |
 
 ### 规模估算
 
 ```
-Users:
-  Registered learners:           100M
-  Monthly active learners:       20M
-  Daily active learners:         5M
-  Registered instructors:        500K
-  Active instructors (monthly):  100K
+用户规模：
+  注册学习者：                   1 亿 (100M)
+  月活跃学习者 (MAL)：           2000 万 (20M)
+  日活跃学习者 (DAL)：           500 万 (5M)
+  注册讲师：                     50 万 (500K)
+  月活跃讲师：                   10 万 (100K)
 
-Content:
-  Total courses:                 500K
-  Total video hours:             5M hours of content
-  New courses/day:               500
-  New video uploads/day:         10,000 lectures (~50,000 hours/month)
+内容规模：
+  课程总数：                     50 万门 (500K)
+  视频总时长：                   500 万小时 (5M hours)
+  每日新增课程：                 500 门
+  每日新上传视频：               10,000 节课（约 50,000 小时/月）
 
-Engagement:
-  Video views/day:               50M video play events
-  Concurrent streams (peak):     2M simultaneous
-  Enrollments/day:               1M
-  Quiz submissions/day:          10M
-  Certificate issuances/day:     200K
-  Reviews submitted/day:         100K
+互动规模：
+  每日视频播放次数：             5000 万次播放事件 (50M)
+  峰值并发视频流：               200 万路同时在线 (2M)
+  每日新增报名：                 100 万次 (1M)
+  每日测验提交：                 1000 万次 (10M)
+  每日颁发证书：                 20 万张 (200K)
+  每日新增评价：                 10 万条 (100K)
 
-Payments:
-  Transactions/day:              500K purchases
-  Revenue/day:                   ~$5M (avg $10/transaction)
+支付交易：
+  每日交易笔数：                 50 万笔购买 (500K)
+  每日营收流水：                 约 $5M（平均客单价 $10/笔）
 ```
 
 ### 粗略计算
 
-**Video Storage:**
+**视频存储：**
 
 ```
-Existing library:      5M hours × 3 resolutions × avg 1.5 GB/hr = 22.5 PB
-New uploads/month:     50,000 hrs × 3 resolutions × 1.5 GB/hr = 225 TB/month
-Annual growth:         ~2.7 PB/year
-Subtitle storage:      5M hours × 2 languages avg × 50 KB = 500 GB (negligible)
+存量视频库：           500 万小时 × 3 种清晰度 × 平均 1.5 GB/小时 = 22.5 PB
+每月新增上传：         50,000 小时 × 3 种清晰度 × 1.5 GB/小时 = 225 TB/月
+年度存储增长：         约 2.7 PB/年
+字幕存储：             500 万小时 × 平均 2 种语言 × 50 KB = 500 GB（可忽略不计）
 ```
 
-**Video Bandwidth:**
+**视频带宽：**
 
 ```
-Concurrent streams:    2M peak
-Average bitrate:       3 Mbps (720p adaptive)
-Peak bandwidth:        2M × 3 Mbps = 6 Tbps
-Daily egress:          50M plays × 15 min avg × 3 Mbps = 337 PB/month
-CDN cost estimate:     ~$0.02/GB = ~$6.7M/month at scale
+峰值并发视频流：       200 万路 (2M peak)
+平均码率：             3 Mbps（720p 自适应码率）
+峰值出站带宽：         200 万 × 3 Mbps = 6 Tbps
+每日出站流量：         5000 万次播放 × 平均 15 分钟 (900 秒) × 3 Mbps ÷ 8
+                       = 50M × 337.5 MB = 16.88 PB/天，约 506 PB/月
+CDN 成本估算：         按大规模企业协议价 ~$0.013/GB（公开阶梯价 $0.02/GB）计算 ≈ $6.6M–$10.1M/月
 ```
 
-**API Throughput:**
+**API 吞吐量：**
 
 ```
-Read QPS (catalog/progress):    50M views/day / 86400 = ~580 QPS avg, 3K peak
-Write QPS (progress updates):   50M views × 5 progress pings/view = 250M/day
-                                = ~2,900 writes/sec avg, ~15K peak
-Enrollment writes:              1M/day = ~12/sec avg, ~100/sec peak
-Quiz submissions:               10M/day = ~116/sec avg, ~600/sec peak
+读 QPS（目录/进度查询）：       5000 万次访问/天 ÷ 86,400 ≈ 580 QPS（均值），峰值 ~3K QPS
+写 QPS（播放进度心跳上报）：    5000 万次观看 × 每次 5 个心跳 = 2.5 亿次/天
+                                ≈ 2,900 次写入/秒（均值），峰值 ~15K QPS
+选课注册写入：                  100 万次/天 ≈ 12 次/秒（均值），峰值 ~100 次/秒
+测验提交写入：                  1000 万次/天 ≈ 116 次/秒（均值），峰值 ~600 次/秒
 ```
 
-**Database Storage:**
+**数据库存储：**
 
 ```
-Enrollment records:    100M users × 5 courses avg × 500 bytes = 250 GB
-Progress records:      100M users × 5 courses × 20 lessons × 200 bytes = 2 TB
-Quiz attempts:         10M/day × 365 × 2 KB = 7.3 TB/year
-Reviews:               100K/day × 365 × 1 KB = 36.5 GB/year
-Certificates:          200K/day × 365 × 1 KB = 73 GB/year
+选课注册记录：         1 亿用户 × 平均 5 门课 × 500 字节 = 250 GB
+学习进度记录：         1 亿用户 × 5 门课 × 20 节课 × 200 字节 = 2 TB
+测验作答记录：         1000 万次/天 × 365 × 2 KB = 7.3 TB/年
+课程评价记录：         10 万条/天 × 365 × 1 KB = 36.5 GB/年
+结业证书记录：         20 万张/天 × 365 × 1 KB = 73 GB/年
 ```
 
 ---
@@ -2272,7 +2273,7 @@ flowchart TD
 
 **问：如何处理视频盗版和防止未经授权的屏幕录制？**
 
-Multi-layered approach: (1) DRM encryption (Widevine/FairPlay) prevents direct download of raw video files; (2) Forensic watermarking: embed an invisible, unique watermark per user session (learner_id + timestamp encoded into video frames using spread-spectrum technique). If a pirated copy surfaces, extract the watermark to identify the source account. (3) Token-based URL signing: video segment URLs expire after 4 hours and are tied to the user's session. (4) Concurrent stream limits: max 2 simultaneous streams per account. (5) HDCP enforcement on desktop for premium content. (6) Disable right-click and devtools detection (minor deterrent, not a real barrier). 权衡： aggressive DRM hurts legitimate users (compatibility issues), so apply strict DRM only to premium/paid content, not free preview content.
+多层纵深防御方案：(1) DRM 加密（Widevine / FairPlay），防止直接下载原始视频文件；(2) 数字取证水印（Forensic Watermarking）：利用扩频技术在视频帧中嵌入肉眼不可见的会话级唯一水印（编码 `learner_id + timestamp`），一旦盗版录屏流出即可提取水印溯源泄露账号；(3) 基于令牌的签名 URL：视频分片 URL 在 4 小时后过期并与当前用户会话绑定；(4) 并发流限制：单账号最多允许 2 路同时播放；(5) 高价值付费内容在桌面端强制要求 HDCP 硬件链路保护；(6) 禁用右键与开发者工具检测（仅作为基础威慑，非核心防线）。权衡：过于激进的 DRM 会损害正常用户体验（浏览器/设备兼容性问题），因此仅对高价值付费课程启用严格 DRM，免费试看课时无需加密。
 
 **问：如何设计系统以支持带有实时反馈的编程练习？**
 

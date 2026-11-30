@@ -391,8 +391,8 @@ class Solution:
         return dummy.next
 ```
 
-**Time**: O(n log k) -- n is total nodes, k is number of lists
-**Space**: O(k) for the heap, O(log k) for divide-and-conquer recursion stack
+**Time**: `O(n log k)` -- `n` is total nodes, `k` is number of lists
+**Space**: `O(k)` for the `merged` list in iterative pairwise merge (`O(1)` auxiliary if merged in-place by stride; `O(log k)` call stack if recursive), and `O(k)` for the min-heap
 **Edge Cases**: empty input list, lists containing empty lists, all lists have one element, k = 1
 
 ---

@@ -120,9 +120,13 @@ class BankAccount:
             self._balance -= amount
 
     def transfer_to(self, other: "BankAccount", amount: float) -> None:
-        with self._lock:  # First acquisition
-            self.withdraw(amount)  # Second acquisition (same thread) -- OK with RLock!
-            other.deposit(amount)
+        if self is other:
+            return
+        # Consistent global lock ordering prevents AB-BA deadlock
+        first, second = sorted([self, other], key=id)
+        with first._lock, second._lock:
+            self.withdraw(amount)  # Re-acquires self._lock on same thread -- OK with RLock!
+            other.deposit(amount)  # Re-acquires other._lock on same thread -- OK with RLock!
 
     @property
     def balance(self) -> float:
@@ -591,10 +595,11 @@ async def channel_example():
     result = await receiver(channel)
     await sender_task
     print(f"Received: {result}")  # [2, 4, 6, 8, 10]
-
+```
 
 ### Fan-Out / Fan-In
 
+```python
 async def fan_out_fan_in():
     """Distribute work across multiple workers, collect results."""
     work_queue: asyncio.Queue = asyncio.Queue()

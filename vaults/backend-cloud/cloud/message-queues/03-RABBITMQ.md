@@ -12,9 +12,10 @@ RabbitMQ is the most widely deployed open-source message broker. It implements A
 4. [Message Acknowledgement](#message-acknowledgement)
 5. [Clustering and High Availability](#clustering-and-high-availability)
 6. [Quorum Queues vs Classic Mirrored](#quorum-queues-vs-classic-mirrored)
-7. [Dead Letter Exchanges](#dead-letter-exchanges)
-8. [Comparison with Kafka](#comparison-with-kafka)
-9. [Common Interview Questions](#common-interview-questions)
+7. [RabbitMQ Streams](#rabbitmq-streams)
+8. [Dead Letter Exchanges](#dead-letter-exchanges)
+9. [Comparison with Kafka](#comparison-with-kafka)
+10. [Common Interview Questions](#common-interview-questions)
 
 ---
 
@@ -196,7 +197,7 @@ Cluster shares:
   - Queue DATA: depends on queue type (see below)
 ```
 
-### Classic Mirrored Queues (Deprecated)
+### Classic Mirrored Queues (Removed in RabbitMQ 4.0)
 
 ```
 Queue mirrored across nodes:
@@ -206,10 +207,11 @@ Queue mirrored across nodes:
 
 Problems:
   - Synchronization is blocking (slow for large queues)
-  - Network partition handling is complex
+  - Network partition handling is complex (split-brain risk)
   - Performance degrades with more mirrors
 
-DEPRECATED in RabbitMQ 3.13. Use Quorum Queues instead.
+DEPRECATED in RabbitMQ 3.9/3.13 and COMPLETELY REMOVED in RabbitMQ 4.0.
+Migrate all HA workloads to Quorum Queues or RabbitMQ Streams.
 ```
 
 ---
@@ -225,9 +227,9 @@ Quorum queues are the recommended HA queue type, based on Raft consensus.
 | **Performance** | Good | Degrades with mirrors | Best |
 | **Network partition** | Well-defined (leader election) | Split-brain risk | N/A |
 | **Poison message** | Built-in delivery limit | No | No |
-| **Priority** | No | Yes | Yes |
-| **Lazy mode** | Always (disk-first) | Optional | Optional |
-| **Status** | Recommended | Deprecated | Use for non-critical |
+| **Priority** | Yes (RabbitMQ 4.0+: high vs normal 2:1 fairness; no starvation) | Yes (0–255) | Yes (0–255 via `x-max-priority`) |
+| **Storage mode** | Disk-first Raft log | Optional lazy | Disk-backed payloads by default in CQv2 (3.12+) |
+| **Status** | Recommended | **Removed in 4.0** | Use for transient / single-node |
 
 ### Quorum Queue Internals
 
@@ -244,6 +246,24 @@ If leader dies:
   Followers elect new leader (Raft) -> automatic failover
   No data loss (committed = majority acknowledged)
 ```
+
+---
+
+## RabbitMQ Streams
+
+Introduced in RabbitMQ 3.9 (`x-queue-type: "stream"`), **Streams** model an append-only, Raft-replicated persistent log rather than a destructive FIFO queue:
+
+```
+Stream "events" (replicated append-only log):
+  Offset: [0] -> [1] -> [2] -> [3] -> [4] ... (retained by time/size policy)
+             ^                    ^
+             |                    +-- Consumer B (live tailing)
+             +-- Consumer A (replaying from offset 0 or timestamp)
+```
+
+- **Non-destructive reads & replay:** Consumers attach at `first`, `last`, `next`, a specific numeric offset, or a timestamp without deleting messages for other consumers.
+- **High throughput:** Using the native binary RabbitMQ Stream protocol (`port 5552`, OS sendfile zero-copy, sub-entry batching), a single stream achieves **1M+ messages/sec** (consumers can also read via standard AMQP 0-9-1 with `x-stream-offset`, at lower throughput).
+- **Super Streams:** Partitioned streams with key-based routing and single-active-consumer ordering guarantees, giving Kafka-like horizontal log scaling inside an existing RabbitMQ cluster.
 
 ---
 
@@ -285,12 +305,12 @@ Configure:
 
 | Feature | RabbitMQ | Kafka |
 | ------- | -------- | ----- |
-| **Model** | Message broker (push to consumer) | Distributed log (consumer pulls) |
-| **Message lifecycle** | Deleted after ACK | Retained (time/size-based) |
-| **Replay** | No (message gone after ACK) | Yes (seek to any offset) |
+| **Model** | Message broker (push to consumer; pull/log via Streams) | Distributed log (consumer pulls) |
+| **Message lifecycle** | Deleted after ACK (Quorum/Classic); retained in **Streams** | Retained (time/size-based or compacted) |
+| **Replay** | No on queues; **Yes on RabbitMQ Streams** (offset/timestamp) | Yes (seek to any offset) |
 | **Routing** | Flexible (exchanges, bindings, patterns) | Topic + partition key only |
 | **Ordering** | Per-queue (FIFO) | Per-partition |
-| **Throughput** | ~50K msg/s per queue | ~1M msg/s per topic |
+| **Throughput** | ~50K msg/s per quorum queue; 1M+ msg/s on Streams | ~1M msg/s per topic |
 | **Latency** | Lower per-message | Higher (batching) |
 | **Consumer model** | Push (prefetch) | Pull (poll) |
 | **Stream processing** | No (use external) | Kafka Streams, ksqlDB |

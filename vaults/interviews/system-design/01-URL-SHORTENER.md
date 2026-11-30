@@ -436,10 +436,11 @@ def base62_decode(s):
     return num
 
 # Examples:
-# base62_encode(1)          -> "1"
-# base62_encode(62)         -> "10"
-# base62_encode(123456789)  -> "8m0Kx"
-# base62_encode(3500000000000) -> "zzzzzz" (max 6-char)
+# base62_encode(1)             -> "1"
+# base62_encode(62)            -> "10"
+# base62_encode(123456789)     -> "8m0Kx"
+# base62_encode(56800235583)   -> "ZZZZZZ"  (max 6-char: 62^6 - 1)
+# base62_encode(3521614606207) -> "ZZZZZZZ" (max 7-char: 62^7 - 1)
 ```
 
 **Pros:** Zero collisions; simple; fast.
@@ -805,13 +806,13 @@ flowchart TD
     subgraph US["US-East-1 Data Center"]
         LB_US["LB (ALB)"] --> App_US["App Servers (ECS/K8s)<br/>10 instances"]
         App_US --> Redis_US["Redis Cluster"]
-        Redis_US --> DB_US["DB Primary + Replicas"]
+        App_US --> DB_US["DB Primary + Replicas"]
     end
 
     subgraph EU["EU-West-1 Data Center"]
         LB_EU["LB (ALB)"] --> App_EU["App Servers (ECS/K8s)<br/>10 instances"]
         App_EU --> Redis_EU["Redis Cluster"]
-        Redis_EU --> DB_EU["DB Replica (read-only)"]
+        App_EU --> DB_EU["DB Replica (read-only)"]
     end
 
     CDN_US --> LB_US

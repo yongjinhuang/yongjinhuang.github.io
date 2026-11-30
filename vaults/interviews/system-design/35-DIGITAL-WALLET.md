@@ -439,24 +439,34 @@ sequenceDiagram
 Every financial movement creates exactly two ledger entries: one debit and one credit of equal magnitude. The system is always balanced — the sum of all debits equals the sum of all credits across all accounts.
 
 ```
-Account Types and Normal Balances:
-+------------------+----------------+---------------------------+
-| Account Type     | Normal Balance | Example                   |
-+------------------+----------------+---------------------------+
-| User Wallet      | Credit (asset) | Alice's $1,000 balance    |
-| Merchant Wallet  | Credit (asset) | Shop's $5,000 balance     |
-| Escrow Account   | Credit (asset) | Marketplace hold $200     |
-| Platform Revenue | Credit (liab)  | Platform earnings $50K    |
-| Fee Pool         | Credit (liab)  | Collected fees $2K        |
-| Suspense         | Credit (liab)  | Unmatched items $0        |
-+------------------+----------------+---------------------------+
+Account Types and Normal Balances (Platform Balance-Sheet Perspective):
++---------------------------+--------------------+---------------------------------------+
+| Account Type              | Normal Balance     | Example                               |
++---------------------------+--------------------+---------------------------------------+
+| Safeguarding Bank Account | Debit (asset)      | Partner FBO cash holding $500M        |
+| Card / ACH Clearing       | Debit (asset)      | In-flight processor receivables $12M  |
+| User Wallet               | Credit (liability) | Platform owes Alice $1,000            |
+| Merchant Wallet           | Credit (liability) | Platform owes Shop $5,000             |
+| Escrow Account            | Credit (liability) | Marketplace buyer hold $200           |
+| Suspense                  | Credit (liability) | Unmatched incoming funds $0           |
+| Platform Revenue          | Credit (revenue)   | Recognized platform earnings $50K     |
+| Fee Pool                  | Credit (revenue)   | Collected transaction fees $2K        |
++---------------------------+--------------------+---------------------------------------+
+
+Wallet Top-Up: Alice funds $500 from Bank/Card
++-----+---------------------------+---------+---------+
+| Seq | Account                   | Debit   | Credit  |
++-----+---------------------------+---------+---------+
+|  1  | Safeguarding Bank Account | $500.00 |         |  <- debit increases cash asset
+|  2  | Alice's Wallet            |         | $500.00 |  <- credit increases wallet liability
++-----+---------------------------+---------+---------+
 
 P2P Transfer: Alice sends $50 to Bob
 +-----+------------------+--------+--------+
 | Seq | Account          | Debit  | Credit |
 +-----+------------------+--------+--------+
-|  1  | Alice's Wallet   | $50.00 |        |  <- debit reduces asset
-|  2  | Bob's Wallet     |        | $50.00 |  <- credit increases asset
+|  1  | Alice's Wallet   | $50.00 |        |  <- debit reduces Alice's wallet liability
+|  2  | Bob's Wallet     |        | $50.00 |  <- credit increases Bob's wallet liability
 +-----+------------------+--------+--------+
      Sum of Debits = Sum of Credits = $50 (BALANCED)
 

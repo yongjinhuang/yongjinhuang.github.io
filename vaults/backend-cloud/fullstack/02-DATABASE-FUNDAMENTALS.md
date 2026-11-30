@@ -181,6 +181,415 @@ INCLUDE (total, created_at);
 -- - Columns rarely used in WHERE, JOIN, or ORDER BY
 ```
 
+```html preview title="B-Tree Composite Index (user_id, status) INCLUDE (total) & Heap vs Clustered Lookup Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B-Tree Index Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 8px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 3px; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--panel-alt);
+    color: var(--ink); border-radius: 6px; padding: 4px 8px; font-size: 11.5px;
+    font-weight: 600; cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active {
+    background: var(--accent); color: #ffffff; border-color: var(--accent);
+  }
+  .query-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 6px;
+  }
+  .q-btn {
+    text-align: left; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+  }
+  .q-btn .q-tag { font-family: inherit; font-size: 10px; opacity: 0.85; font-weight: 700; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 7px;
+  }
+  .metric {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 9px; font-variant-numeric: tabular-nums;
+  }
+  .metric .k { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .metric .v { font-size: 13.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px; }
+  .canvas-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px 6px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .explain {
+    font-size: 11.5px; color: var(--muted); padding: 6px 10px;
+    background: var(--panel-alt); border-radius: 7px; border-left: 3px solid var(--accent);
+  }
+  .explain strong { color: var(--ink); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @keyframes dashFlow { to { stroke-dashoffset: -18; } }
+  .anim-edge { stroke-dasharray: 5 4; animation: dashFlow 0.75s linear infinite; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="group">
+      <span class="lbl">Engine</span>
+      <button type="button" id="eng-pg" class="active">PostgreSQL (Heap + ctid)</button>
+      <button type="button" id="eng-inno">MySQL InnoDB (Clustered PK)</button>
+    </div>
+    <div class="group" id="vm-wrap">
+      <span class="lbl">Visibility Map</span>
+      <button type="button" id="vm-clean" class="active">VM Bit = 1 (All-Visible)</button>
+      <button type="button" id="vm-dirty">VM Bit = 0 (Recent UPDATE)</button>
+    </div>
+  </div>
+
+  <div class="query-bar" role="group" aria-label="SQL Query Predicates">
+    <button type="button" class="q-btn active" data-q="cover">
+      <span class="q-tag">Q1 · Covering Equality</span>
+      <span>SELECT total WHERE user_id=42 AND status='paid'</span>
+    </button>
+    <button type="button" class="q-btn" data-q="rowfetch">
+      <span class="q-tag">Q2 · Non-Covering SELECT *</span>
+      <span>SELECT * WHERE user_id=42 AND status='paid'</span>
+    </button>
+    <button type="button" class="q-btn" data-q="prefix">
+      <span class="q-tag">Q3 · Leftmost Prefix</span>
+      <span>SELECT total WHERE user_id=42</span>
+    </button>
+    <button type="button" class="q-btn" data-q="miss">
+      <span class="q-tag">Q4 · Missing Leading Col</span>
+      <span>SELECT * WHERE status='paid'</span>
+    </button>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Planner Strategy</div><div class="v" id="m-plan">Index Only Scan</div></div>
+    <div class="metric"><div class="k">Index Pages Read</div><div class="v" id="m-idx">2 pages (Root→L2)</div></div>
+    <div class="metric"><div class="k">Heap / PK Reads</div><div class="v" id="m-heap">0 pages (VM hit)</div></div>
+    <div class="metric"><div class="k">Total 8K/16K I/Os</div><div class="v" id="m-io">2 page reads</div></div>
+  </div>
+
+  <div class="canvas-card">
+    <svg id="viz" viewBox="0 0 880 265" role="img" aria-label="Composite B-Tree and storage lookup diagram"></svg>
+  </div>
+
+  <div class="explain" id="explain-box"></div>
+</div>
+
+<script>
+(function () {
+  var state = { engine: 'pg', vmClean: true, query: 'cover' };
+
+  var leaves = [
+    { id: 'L0', x: 18, y: 152, keys: ['(12, paid)  |$45', '(18, open)  |$19'], ptrPg: ['ctid(4,1)', 'ctid(9,3)'], ptrInno: ['pk=101', 'pk=104'] },
+    { id: 'L1', x: 146, y: 152, keys: ['(27, paid)  |$80', '(42, open)  |$32'], ptrPg: ['ctid(4,4)', 'ctid(7,1)'], ptrInno: ['pk=106', 'pk=107'] },
+    { id: 'L2', x: 274, y: 152, keys: ['(42, paid)  |$99', '(42, pend)  |$64'], ptrPg: ['ctid(7,2)', 'ctid(11,4)'], ptrInno: ['pk=108', 'pk=149'] },
+    { id: 'L3', x: 402, y: 152, keys: ['(77, paid)  |$21', '(91, open)  |$50'], ptrPg: ['ctid(11,1)', 'ctid(4,2)'], ptrInno: ['pk=152', 'pk=160'] }
+  ];
+
+  var svg = document.getElementById('viz');
+
+  function el(tag, attrs, text) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var isPg = state.engine === 'pg';
+    var q = state.query;
+    document.getElementById('vm-wrap').style.opacity = isPg ? '1' : '0.42';
+    document.getElementById('vm-clean').disabled = !isPg;
+    document.getElementById('vm-dirty').disabled = !isPg;
+
+    var defs = el('defs', {});
+    var mk = el('marker', { id: 'arr', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--accent)' }));
+    var mkWarn = el('marker', { id: 'arr-warn', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mkWarn.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--warn)' }));
+    var mkBad = el('marker', { id: 'arr-bad', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    mkBad.appendChild(el('path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: 'var(--bad)' }));
+    defs.appendChild(mk); defs.appendChild(mkWarn); defs.appendChild(mkBad);
+    svg.appendChild(defs);
+
+    var usedIndex = q !== 'miss';
+    var hitLeaves = q === 'cover' || q === 'rowfetch' ? [2] : (q === 'prefix' ? [1, 2] : []);
+    var needsTableFetch = (q === 'rowfetch') || (isPg && (q === 'cover' || q === 'prefix') && !state.vmClean);
+
+    // Section headers
+    svg.appendChild(el('text', { x: 18, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      'SECONDARY B+TREE: idx_orders_cov (user_id, status) INCLUDE (total)'));
+    svg.appendChild(el('text', { x: 556, y: 18, fill: 'var(--muted)', 'font-size': '10.5', 'font-weight': '700' },
+      isPg ? 'POSTGRESQL STORAGE: UNORDERED 8KB HEAP + VISIBILITY MAP' : 'MYSQL INNODB STORAGE: CLUSTERED PK B+TREE (16KB LEAVES)'));
+
+    // Divider
+    svg.appendChild(el('line', { x1: 540, y1: 8, x2: 540, y2: 256, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+
+    // Root Node
+    var rootStroke = usedIndex ? 'var(--accent)' : 'var(--border)';
+    svg.appendChild(el('rect', { x: 108, y: 30, width: 320, height: 54, rx: 7, fill: 'var(--panel-alt)', stroke: rootStroke, 'stroke-width': usedIndex ? '2' : '1.2' }));
+    svg.appendChild(el('text', { x: 118, y: 46, fill: 'var(--ink)', 'font-size': '10.5', 'font-weight': '700' }, 'Root Page #1 (Separators on user_id, status)'));
+    svg.appendChild(el('text', { x: 118, y: 68, fill: 'var(--muted)', 'font-size': '10.5', 'font-family': 'monospace' },
+      '< (27,paid)  |  >= (27,paid)  |  >= (42,paid)  |  >= (77,paid)'));
+
+    // Root -> Leaf pointers
+    for (var i = 0; i < 4; i++) {
+      var lx = leaves[i].x + 58;
+      var rx = 148 + i * 78;
+      var activeBranch = (q === 'prefix' && i === 1) || ((q === 'cover' || q === 'rowfetch') && i === 2);
+      svg.appendChild(el('path', {
+        d: 'M ' + rx + ' 84 L ' + lx + ' 148',
+        stroke: activeBranch ? 'var(--accent)' : 'var(--border)',
+        'stroke-width': activeBranch ? '2.2' : '1.1',
+        fill: 'none',
+        class: activeBranch ? 'anim-edge' : '',
+        'marker-end': activeBranch ? 'url(#arr)' : ''
+      }));
+    }
+
+    // Sibling pointer L1 -> L2 for range scan
+    for (var s = 0; s < 3; s++) {
+      var sx1 = leaves[s].x + 118;
+      var sx2 = leaves[s + 1].x;
+      var sibActive = q === 'prefix' && s === 1;
+      svg.appendChild(el('line', {
+        x1: sx1, y1: 196, x2: sx2, y2: 196,
+        stroke: sibActive ? 'var(--good)' : 'var(--border)',
+        'stroke-width': sibActive ? '2.2' : '1',
+        'marker-end': sibActive ? 'url(#arr)' : ''
+      }));
+    }
+
+    // Leaf Nodes
+    leaves.forEach(function (lf, idx) {
+      var isHit = hitLeaves.indexOf(idx) !== -1;
+      var isScatter = q === 'miss';
+      var strokeCol = isHit ? 'var(--accent)' : (isScatter ? 'var(--bad)' : 'var(--border)');
+      svg.appendChild(el('rect', {
+        x: lf.x, y: lf.y, width: 118, height: 96, rx: 6,
+        fill: 'var(--panel-alt)', stroke: strokeCol, 'stroke-width': isHit ? '2' : '1.2'
+      }));
+      svg.appendChild(el('text', { x: lf.x + 6, y: lf.y + 14, fill: isHit ? 'var(--accent)' : 'var(--muted)', 'font-size': '10', 'font-weight': '700' },
+        'Leaf ' + lf.id + (idx < 3 ? '  next→' : '')));
+
+      for (var r = 0; r < 2; r++) {
+        var rowY = lf.y + 24 + r * 34;
+        var tupleMatch =
+          (q === 'cover' && idx === 2 && r === 0) ||
+          (q === 'rowfetch' && idx === 2 && r === 0) ||
+          (q === 'prefix' && ((idx === 1 && r === 1) || (idx === 2)));
+        var paidScatter = q === 'miss' && lf.keys[r].indexOf('paid') !== -1;
+        svg.appendChild(el('rect', {
+          x: lf.x + 5, y: rowY, width: 108, height: 29, rx: 4,
+          fill: tupleMatch ? 'rgba(37,99,235,0.13)' : (paidScatter ? 'rgba(220,38,38,0.12)' : 'var(--panel)'),
+          stroke: tupleMatch ? 'var(--accent)' : (paidScatter ? 'var(--bad)' : 'var(--border)'),
+          'stroke-width': '1'
+        }));
+        svg.appendChild(el('text', { x: lf.x + 8, y: rowY + 12, fill: 'var(--ink)', 'font-size': '9.4', 'font-family': 'monospace' }, lf.keys[r]));
+        svg.appendChild(el('text', { x: lf.x + 8, y: rowY + 24, fill: 'var(--muted)', 'font-size': '9', 'font-family': 'monospace' },
+          isPg ? lf.ptrPg[r] : lf.ptrInno[r]));
+      }
+    });
+
+    // Right side: Storage Engine Internals
+    if (isPg) {
+      // Visibility Map bar
+      var vmFill = state.vmClean ? 'var(--good)' : 'var(--warn)';
+      svg.appendChild(el('rect', { x: 556, y: 30, width: 306, height: 34, rx: 6, fill: 'var(--panel-alt)', stroke: vmFill, 'stroke-width': '1.5' }));
+      svg.appendChild(el('text', { x: 566, y: 45, fill: 'var(--ink)', 'font-size': '10', 'font-weight': '700' },
+        'Visibility Map (VM): ' + (state.vmClean ? 'blk4=1  blk7=1  blk11=1 (All-Visible)' : 'blk4=1  blk7=0 (Dirty!)  blk11=1')));
+      svg.appendChild(el('text', { x: 566, y: 58, fill: 'var(--muted)', 'font-size': '9.4', 'font-family': 'monospace' },
+        state.vmClean ? 'Index-Only Scan skips heap xmin/xmax check' : 'blk7 bit=0 forces heap fetch to check tuple xmin/xmax'));
+
+      var blocks = [
+        { id: 'Heap blk #4 (unsorted)', y: 76, rows: ['(4,1) id=101 u=12 $45', '(4,2) id=160 u=91 $50'] },
+        { id: 'Heap blk #7 (8192 B)', y: 138, rows: ['(7,1) id=107 u=42 $32', '(7,2) id=108 u=42 $99 addr="NYC"'] },
+        { id: 'Heap blk #11 (8192 B)', y: 200, rows: ['(11,1) id=152 u=77 $21', '(11,4) id=149 u=42 $64'] }
+      ];
+
+      blocks.forEach(function (b, bi) {
+        var activeBlk =
+          q === 'miss' ||
+          (q === 'rowfetch' && bi === 1) ||
+          (!state.vmClean && (q === 'cover' || q === 'prefix') && bi === 1);
+        var bCol = q === 'miss' ? 'var(--bad)' : (activeBlk ? 'var(--warn)' : 'var(--border)');
+        svg.appendChild(el('rect', { x: 556, y: b.y, width: 306, height: 54, rx: 6, fill: 'var(--panel-alt)', stroke: bCol, 'stroke-width': activeBlk ? '1.8' : '1.1' }));
+        svg.appendChild(el('text', { x: 564, y: b.y + 14, fill: activeBlk ? bCol : 'var(--ink)', 'font-size': '10', 'font-weight': '700' }, b.id));
+        svg.appendChild(el('text', { x: 564, y: b.y + 30, fill: 'var(--muted)', 'font-size': '9.5', 'font-family': 'monospace' }, b.rows[0]));
+        svg.appendChild(el('text', { x: 564, y: b.y + 44, fill: 'var(--ink)', 'font-size': '9.5', 'font-family': 'monospace' }, b.rows[1]));
+      });
+
+      if (needsTableFetch) {
+        svg.appendChild(el('path', {
+          d: 'M 392 192 C 470 192, 488 168, 554 168',
+          stroke: 'var(--warn)', 'stroke-width': '2.1', fill: 'none', class: 'anim-edge', 'marker-end': 'url(#arr-warn)'
+        }));
+      }
+    } else {
+      // InnoDB Clustered PK B+Tree
+      var pkActive = q === 'rowfetch' || q === 'miss';
+      var pkCol = q === 'miss' ? 'var(--bad)' : (pkActive ? 'var(--warn)' : 'var(--border)');
+      svg.appendChild(el('rect', { x: 590, y: 34, width: 236, height: 48, rx: 6, fill: 'var(--panel-alt)', stroke: pkCol, 'stroke-width': pkActive ? '1.8' : '1.1' }));
+      svg.appendChild(el('text', { x: 600, y: 51, fill: 'var(--ink)', 'font-size': '10.2', 'font-weight': '700' }, 'Clustered PK Root (PRIMARY KEY id)'));
+      svg.appendChild(el('text', { x: 600, y: 68, fill: 'var(--muted)', 'font-size': '9.6', 'font-family': 'monospace' }, 'id < 130   |   id >= 130'));
+
+      var pkLeaves = [
+        { x: 556, title: 'PK Leaf A [id 101..129]', r1: 'id=107 | u=42 | open | $32 | SF', r2: 'id=108 | u=42 | paid | $99 | NYC', hit: q === 'rowfetch' || q === 'miss' },
+        { x: 714, title: 'PK Leaf B [id 130..170]', r1: 'id=149 | u=42 | pend | $64 | LA', r2: 'id=160 | u=91 | open | $50 | SEA', hit: q === 'miss' }
+      ];
+      pkLeaves.forEach(function (pl, pi) {
+        var c = q === 'miss' ? 'var(--bad)' : (pl.hit ? 'var(--warn)' : 'var(--border)');
+        svg.appendChild(el('path', {
+          d: 'M ' + (660 + pi * 90) + ' 82 L ' + (pl.x + 74) + ' 138',
+          stroke: c, 'stroke-width': pl.hit ? '1.9' : '1', fill: 'none',
+          class: pl.hit ? 'anim-edge' : '', 'marker-end': pl.hit ? (q === 'miss' ? 'url(#arr-bad)' : 'url(#arr-warn)') : ''
+        }));
+        svg.appendChild(el('rect', { x: pl.x, y: 142, width: 148, height: 96, rx: 6, fill: 'var(--panel-alt)', stroke: c, 'stroke-width': pl.hit ? '1.8' : '1.1' }));
+        svg.appendChild(el('text', { x: pl.x + 6, y: 157, fill: pl.hit ? c : 'var(--ink)', 'font-size': '9.8', 'font-weight': '700' }, pl.title));
+        svg.appendChild(el('text', { x: pl.x + 6, y: 173, fill: 'var(--muted)', 'font-size': '8.8' }, 'Full row stored in PK leaf:'));
+        svg.appendChild(el('text', { x: pl.x + 6, y: 193, fill: 'var(--muted)', 'font-size': '8.9', 'font-family': 'monospace' }, pl.r1));
+        svg.appendChild(el('text', { x: pl.x + 6, y: 214, fill: 'var(--ink)', 'font-size': '8.9', 'font-family': 'monospace' }, pl.r2));
+      });
+
+      if (q === 'rowfetch') {
+        svg.appendChild(el('path', {
+          d: 'M 392 192 C 470 192, 505 58, 588 58',
+          stroke: 'var(--warn)', 'stroke-width': '2.1', fill: 'none', class: 'anim-edge', 'marker-end': 'url(#arr-warn)'
+        }));
+      }
+    }
+
+    // Update metrics & explanation
+    var planEl = document.getElementById('m-plan');
+    var idxEl = document.getElementById('m-idx');
+    var heapEl = document.getElementById('m-heap');
+    var ioEl = document.getElementById('m-io');
+    var expEl = document.getElementById('explain-box');
+
+    if (q === 'cover') {
+      if (isPg && !state.vmClean) {
+        planEl.textContent = 'Index Only (Heap Check)';
+        idxEl.textContent = '2 pages (Root→L2)';
+        heapEl.textContent = '1 heap page (blk #7)';
+        ioEl.textContent = '3 page reads';
+        expEl.innerHTML = '<strong>MVCC Visibility Check Required:</strong> Although <span class="mono">INCLUDE (total)</span> stores <span class="mono">$99</span> in Leaf L2, PostgreSQL index entries carry no MVCC transaction visibility (<span class="mono">xmin/xmax</span>). Because Heap blk #7 has <span class="mono">VM=0</span>, Postgres must still read blk #7 via <span class="mono">ctid(7,2)</span> until <span class="mono">VACUUM</span> marks the page all-visible.';
+      } else {
+        planEl.textContent = isPg ? 'Index Only Scan' : 'Using index (Covering)';
+        idxEl.textContent = '2 pages (Root→L2)';
+        heapEl.textContent = isPg ? '0 pages (VM bit=1)' : '0 PK tree hops';
+        ioEl.textContent = '2 page reads';
+        expEl.innerHTML = isPg
+          ? '<strong>Zero Heap Reads:</strong> <span class="mono">(user_id=42, status=\'paid\')</span> matches the composite prefix directly to Leaf L2, <span class="mono">total</span> is satisfied from the leaf payload, and <span class="mono">VM[blk 7]=1</span> proves tuple visibility without touching the 8KB heap.'
+          : '<strong>Zero Clustered PK Traversals:</strong> InnoDB reads <span class="mono">(42, \'paid\', $99)</span> straight out of the secondary leaf page (<span class="mono">Extra: Using index</span>), completely avoiding a second B-tree lookup on <span class="mono">pk=108</span>.';
+      }
+    } else if (q === 'rowfetch') {
+      planEl.textContent = isPg ? 'Index Scan + Heap' : 'Index + PK Lookup';
+      idxEl.textContent = '2 pages (Root→L2)';
+      heapEl.textContent = isPg ? '1 heap page · ctid(7,2)' : '2 PK pages · id=108';
+      ioEl.textContent = isPg ? '3 page reads' : '4 page reads';
+      expEl.innerHTML = isPg
+        ? '<strong>Direct Heap Pointer (<span class="mono">ctid</span>):</strong> <span class="mono">SELECT *</span> needs <span class="mono">shipping_addr</span>, which is not in the index. PostgreSQL jumps directly to physical 8KB block #7, slot #2 in <strong>1 random I/O</strong>.'
+        : '<strong>Double B-Tree Traversal:</strong> InnoDB secondary leaves store logical <span class="mono">pk=108</span> (not physical disk offsets) so page splits in the clustered table never invalidate secondary indexes. Fetching <span class="mono">SELECT *</span> traverses the Clustered PK B-tree (<span class="mono">PK Root → PK Leaf A</span>).';
+    } else if (q === 'prefix') {
+      var dirty = isPg && !state.vmClean;
+      planEl.textContent = 'Prefix Range Scan';
+      idxEl.textContent = '3 pages (Root→L1→L2)';
+      heapEl.textContent = dirty ? '1 heap page (blk #7)' : '0 pages';
+      ioEl.textContent = (dirty ? 4 : 3) + ' page reads';
+      expEl.innerHTML = '<strong>Leftmost-Prefix Rule Satisfied:</strong> Filtering on leading column <span class="mono">user_id = 42</span> lands on the first matching key in Leaf L1 <span class="mono">(42, open)</span> and walks the horizontal leaf <span class="mono">next→</span> link into Leaf L2 <span class="mono">(42, paid), (42, pend)</span> in sorted order.';
+    } else {
+      planEl.textContent = isPg ? 'Seq Scan (Heap)' : 'Full Clustered Scan';
+      idxEl.textContent = '0 (Prefix skipped)';
+      heapEl.textContent = isPg ? 'All 3 heap blocks' : 'All PK tree pages';
+      ioEl.textContent = 'Full table scan';
+      expEl.innerHTML = '<strong>Leftmost-Prefix Violated:</strong> Because <span class="mono">idx_orders_cov</span> is sorted first by <span class="mono">user_id</span>, rows with <span class="mono">status = \'paid\'</span> are scattered across every leaf (<span class="mono">L0..L3</span>). Without <span class="mono">user_id</span> in <span class="mono">WHERE</span>, the optimizer falls back to a sequential table scan (or requires a separate index leading with <span class="mono">status</span>).';
+    }
+  }
+
+  document.getElementById('eng-pg').addEventListener('click', function () {
+    state.engine = 'pg';
+    this.classList.add('active');
+    document.getElementById('eng-inno').classList.remove('active');
+    render();
+  });
+  document.getElementById('eng-inno').addEventListener('click', function () {
+    state.engine = 'inno';
+    this.classList.add('active');
+    document.getElementById('eng-pg').classList.remove('active');
+    render();
+  });
+  document.getElementById('vm-clean').addEventListener('click', function () {
+    state.vmClean = true;
+    this.classList.add('active');
+    document.getElementById('vm-dirty').classList.remove('active');
+    render();
+  });
+  document.getElementById('vm-dirty').addEventListener('click', function () {
+    state.vmClean = false;
+    this.classList.add('active');
+    document.getElementById('vm-clean').classList.remove('active');
+    render();
+  });
+  document.querySelectorAll('.q-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.q-btn').forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      state.query = this.getAttribute('data-q');
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
+
 #### Transactions
 
 ```sql
@@ -890,31 +1299,38 @@ Hybrid approach (common in practice):
 ### Q1: "Explain the difference between a clustered and non-clustered index."
 
 ```
-Clustered Index:
-- Determines the physical order of data on disk
-- Only ONE per table (because data can only be sorted one way)
-- In PostgreSQL, the primary key is effectively the clustered index
-- Very fast for range queries on the clustered column
-- Example: Primary key on an auto-incrementing ID
-  - Rows are physically stored in ID order
+Clustered Index (e.g., MySQL InnoDB Primary Key, SQL Server):
+- Determines the physical order of row data inside the index leaf pages (Index-Organized Table)
+- Only ONE per table (because rows themselves live in the clustered B-tree leaves)
+- In MySQL InnoDB, the PRIMARY KEY is always the clustered index; secondary indexes store
+  (indexed_col, primary_key) and require a second B-tree lookup via the PK
+- Very fast for PK point lookups and range scans because no extra heap fetch is needed:
+  - Rows are physically ordered by ID in leaf pages
   - SELECT * FROM orders WHERE id BETWEEN 100 AND 200
-    → Sequential disk read (very fast)
+    → Contiguous leaf-page scan (very fast)
 
-Non-Clustered Index:
-- A separate structure that points to data locations
-- Multiple non-clustered indexes per table
-- Contains: indexed column values + pointers to actual rows
-- Extra lookup needed: index → pointer → data (called a "bookmark lookup")
-- Example: Index on email column
-  - Index stores (email, row_pointer) sorted by email
-  - Finding by email: search index → follow pointer → read row
+PostgreSQL Architecture Nuance (Common Interview Trap!):
+- PostgreSQL does NOT have true continuously maintained clustered indexes!
+- All PostgreSQL tables are stored as an unordered heap, and EVERY index — including the
+  PRIMARY KEY — is a secondary B-tree whose leaf entries store `ctid = (page, tuple_offset)`
+  pointers directly into 8 KB heap pages.
+- PostgreSQL's `CLUSTER orders USING orders_pkey;` command performs a one-time physical
+  table rewrite in index order (holding an ACCESS EXCLUSIVE lock), NOT ongoing maintenance;
+  subsequent INSERTs/HOT UPDATEs are NOT kept physically sorted.
+
+Non-Clustered (Secondary) Index:
+- A separate B-tree structure whose leaves store (indexed_columns, row_locator)
+- Multiple non-clustered indexes allowed per table
+- Row locator is a physical heap tuple pointer (`ctid` in PostgreSQL) or the clustered PK
+  value (in MySQL InnoDB)
+- Extra lookup needed: B-tree leaf → heap page / clustered PK ("heap fetch" / "bookmark lookup")
 
 Covering Index (optimization):
 - A non-clustered index that includes all columns needed by a query
-- Eliminates the bookmark lookup entirely
+- Eliminates the heap/bookmark lookup when heap pages are marked all-visible (Visibility Map)
 - CREATE INDEX idx_cover ON orders(user_id) INCLUDE (total, status)
 - Query: SELECT total, status FROM orders WHERE user_id = 1
-  → Answered entirely from the index (index-only scan)
+  → Answered entirely from the index leaf + Visibility Map (Index-Only Scan)
 ```
 
 ### Q2: "How would you handle the N+1 query problem?"

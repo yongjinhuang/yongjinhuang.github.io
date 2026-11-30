@@ -295,6 +295,332 @@ class Solution:
 
 Water above each bar is determined by `min(max_left, max_right) - height[i]`. Instead of precomputing both arrays, use two pointers from each end. Track `left_max` and `right_max` as the pointers converge. Process whichever side has the smaller max, because we know the other side has a wall at least as tall, so the water level at that position is determined by the smaller side.
 
+```html preview title="Trapping Rain Water: Converging Two-Pointer Invariant Explorer"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trapping Rain Water Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px; max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  select, button {
+    background: var(--panel-alt); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .scrubber { display: flex; align-items: center; gap: 7px; flex: 1 1 180px; min-width: 150px; margin-left: auto; }
+  input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .step-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; min-width: 68px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stage { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 12px; font-variant-numeric: tabular-nums; }
+  .mk { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+  .mv { font-size: 13.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .proof-title { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .proof-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--ink); }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .acc { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <span class="lbl">Preset</span>
+    <select id="presetSel" aria-label="Elevation preset">
+      <option value="0">LC #42 Classic [0,1,0,2,1,0,1,3,2,1,2,1] (6)</option>
+      <option value="1">Twin Basins [4,2,0,3,2,5] (9)</option>
+      <option value="2">Canyon Wall [3,0,1,0,4,0,2] (10)</option>
+      <option value="3">Mountain Peak [1,2,3,4,3,1] (0)</option>
+    </select>
+    <button type="button" id="firstBtn">|&lt;</button>
+    <button type="button" id="prevBtn">&lt; Prev</button>
+    <button type="button" id="playBtn" class="primary">Play</button>
+    <button type="button" id="nextBtn">Next &gt;</button>
+    <button type="button" id="lastBtn">&gt;|</button>
+    <div class="scrubber">
+      <input type="range" id="stepRange" min="0" max="1" value="0" aria-label="Step scrubber" />
+      <span class="step-tag" id="stepLabel">0 / 0</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="viz" viewBox="0 0 880 258" width="100%" height="auto" role="img" aria-label="Trapping Rain Water two-pointer elevation and water-level lock diagram"></svg>
+  </div>
+
+  <div class="bottom">
+    <div class="card">
+      <div class="metrics" id="metrics"></div>
+    </div>
+    <div class="card">
+      <div class="proof-title">Water-Level Lock Invariant</div>
+      <div class="proof-body" id="proofText"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var presets = [
+    [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1],
+    [4, 2, 0, 3, 2, 5],
+    [3, 0, 1, 0, 4, 0, 2],
+    [1, 2, 3, 4, 3, 1]
+  ];
+  var heights = presets[0];
+  var frames = [];
+  var cur = 0;
+  var timer = null;
+
+  function buildFrames(arr) {
+    var n = arr.length;
+    var list = [];
+    var l = 0, r = n - 1;
+    var lMax = arr[l], rMax = arr[r];
+    var water = 0;
+    var waterCols = new Array(n).fill(0);
+    var settled = new Array(n).fill(false);
+    settled[l] = true;
+    settled[r] = true;
+
+    list.push({
+      l: l, r: r, lMax: lMax, rMax: rMax, prevLMax: lMax, prevRMax: rMax,
+      activeIdx: null, side: "init", delta: 0, total: 0,
+      waterCols: waterCols.slice(), settled: settled.slice(),
+      note: "Init: left=0 (left_max=" + lMax + "), right=" + r + " (right_max=" + rMax + "). Boundary bars hold 0 water."
+    });
+
+    while (l < r) {
+      var pL = lMax, pR = rMax;
+      if (lMax <= rMax) {
+        l++;
+        lMax = Math.max(lMax, arr[l]);
+        var dL = lMax - arr[l];
+        water += dL;
+        waterCols[l] = dL;
+        settled[l] = true;
+        list.push({
+          l: l, r: r, lMax: lMax, rMax: rMax, prevLMax: pL, prevRMax: pR,
+          activeIdx: l, side: "left", delta: dL, total: water,
+          waterCols: waterCols.slice(), settled: settled.slice(),
+          note: "prev left_max (" + pL + ") <= right_max (" + pR + ") => right wall >= " + pL + " guaranteed! Move L->" + l + ", lock level=" + lMax + ", +" + dL + " water."
+        });
+      } else {
+        r--;
+        rMax = Math.max(rMax, arr[r]);
+        var dR = rMax - arr[r];
+        water += dR;
+        waterCols[r] = dR;
+        settled[r] = true;
+        list.push({
+          l: l, r: r, lMax: lMax, rMax: rMax, prevLMax: pL, prevRMax: pR,
+          activeIdx: r, side: "right", delta: dR, total: water,
+          waterCols: waterCols.slice(), settled: settled.slice(),
+          note: "prev left_max (" + pL + ") > right_max (" + pR + ") => left wall > " + pR + " guaranteed! Move R->" + r + ", lock level=" + rMax + ", +" + dR + " water."
+        });
+      }
+    }
+    return list;
+  }
+
+  function stopPlay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      document.getElementById("playBtn").textContent = "Play";
+    }
+  }
+
+  function render() {
+    var f = frames[cur];
+    var n = heights.length;
+    var maxH = Math.max(4, Math.max.apply(null, heights));
+    var svg = document.getElementById("viz");
+
+    var plotL = 52, plotR = 852, plotT = 34, plotB = 208;
+    var plotW = plotR - plotL;
+    var plotH = plotB - plotT;
+    var colStep = plotW / n;
+    var barW = Math.min(54, colStep * 0.74);
+    var barPad = (colStep - barW) / 2;
+
+    function yOf(val) { return plotB - (val / (maxH + 0.6)) * plotH; }
+
+    var out = [];
+
+    // Unscanned interior highlight (between l and r exclusive)
+    if (f.r - f.l > 1) {
+      var ux1 = plotL + (f.l + 1) * colStep;
+      var ux2 = plotL + f.r * colStep;
+      out.push('<rect x="' + ux1 + '" y="' + plotT + '" width="' + (ux2 - ux1) + '" height="' + plotH + '" fill="var(--panel-alt)" opacity="0.7"/>');
+      out.push('<text x="' + ((ux1 + ux2) / 2) + '" y="' + (plotT + 13) + '" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--muted)">unscanned [' + (f.l + 1) + '..' + (f.r - 1) + ']</text>');
+    }
+
+    // Horizontal elevation gridlines
+    for (var g = 0; g <= maxH; g++) {
+      var gy = yOf(g);
+      out.push('<line x1="' + plotL + '" y1="' + gy + '" x2="' + plotR + '" y2="' + gy + '" stroke="var(--border)" stroke-width="' + (g === 0 ? 1.5 : 0.8) + '" stroke-dasharray="' + (g === 0 ? "" : "3 3") + '"/>');
+      out.push('<text x="' + (plotL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10.5" font-family="monospace" fill="var(--muted)">' + g + '</text>');
+    }
+
+    // Bars and confirmed water columns
+    for (var i = 0; i < n; i++) {
+      var bx = plotL + i * colStep + barPad;
+      var h = heights[i];
+      var w = f.waterCols[i];
+      var by = yOf(h);
+      var bh = plotB - by;
+      var isActive = f.activeIdx === i;
+      var isL = f.l === i;
+      var isR = f.r === i;
+
+      // Water column above bar
+      if (w > 0) {
+        var wy = yOf(h + w);
+        var wh = by - wy;
+        out.push('<rect x="' + bx + '" y="' + wy + '" width="' + barW + '" height="' + wh + '" fill="var(--accent)" fill-opacity="' + (isActive ? "0.52" : "0.28") + '"/>');
+        out.push('<line x1="' + bx + '" y1="' + wy + '" x2="' + (bx + barW) + '" y2="' + wy + '" stroke="var(--accent)" stroke-width="2"/>');
+        out.push('<text x="' + (bx + barW / 2) + '" y="' + (wy - 5) + '" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="var(--accent)">+' + w + '</text>');
+      }
+
+      // Terrain bar
+      var strokeC = isActive ? "var(--accent)" : (isL ? "var(--good)" : (isR ? "var(--warn)" : "var(--border)"));
+      var strokeW = (isActive || isL || isR) ? "2" : "1";
+      if (h > 0) {
+        out.push('<rect x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="2" fill="var(--muted)" fill-opacity="' + (f.settled[i] ? "0.48" : "0.24") + '" stroke="' + strokeC + '" stroke-width="' + strokeW + '"/>');
+        out.push('<text x="' + (bx + barW / 2) + '" y="' + Math.min(plotB - 5, by + 14) + '" text-anchor="middle" font-size="10.5" font-weight="700" font-family="monospace" fill="var(--ink)">' + h + '</text>');
+      } else {
+        out.push('<line x1="' + bx + '" y1="' + plotB + '" x2="' + (bx + barW) + '" y2="' + plotB + '" stroke="' + strokeC + '" stroke-width="2.5"/>');
+      }
+
+      // X-axis index
+      out.push('<text x="' + (bx + barW / 2) + '" y="' + (plotB + 15) + '" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--muted)">' + i + '</text>');
+    }
+
+    // left_max & right_max reference lines
+    var lLineX2 = plotL + (f.l + 1) * colStep;
+    var lMaxY = yOf(f.lMax);
+    out.push('<line x1="' + plotL + '" y1="' + lMaxY + '" x2="' + lLineX2 + '" y2="' + lMaxY + '" stroke="var(--good)" stroke-width="2" stroke-dasharray="5 3"/>');
+    out.push('<rect x="' + (plotL + 4) + '" y="6" width="118" height="20" rx="4" fill="var(--panel-alt)" stroke="var(--good)"/>');
+    out.push('<text x="' + (plotL + 63) + '" y="20" text-anchor="middle" font-size="11" font-weight="700" font-family="monospace" fill="var(--good)">left_max = ' + f.lMax + '</text>');
+
+    var rLineX1 = plotL + f.r * colStep;
+    var rMaxY = yOf(f.rMax);
+    out.push('<line x1="' + rLineX1 + '" y1="' + rMaxY + '" x2="' + plotR + '" y2="' + rMaxY + '" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/>');
+    out.push('<rect x="' + (plotR - 126) + '" y="6" width="122" height="20" rx="4" fill="var(--panel-alt)" stroke="var(--warn)"/>');
+    out.push('<text x="' + (plotR - 65) + '" y="20" text-anchor="middle" font-size="11" font-weight="700" font-family="monospace" fill="var(--warn)">right_max = ' + f.rMax + '</text>');
+
+    // Decision badge at top center
+    var badgeTxt = f.l === f.r
+      ? "Pointers converged at idx " + f.l + " — Total Trapped Water = " + f.total
+      : ("Next compare: left_max (" + f.lMax + ") " + (f.lMax <= f.rMax ? "<=" : ">") + " right_max (" + f.rMax + ")  =>  advance " + (f.lMax <= f.rMax ? "LEFT" : "RIGHT"));
+    out.push('<text x="452" y="20" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="var(--ink)">' + badgeTxt + '</text>');
+
+    // L and R pointer badges under indices
+    var lx = plotL + f.l * colStep + colStep / 2;
+    var rx = plotL + f.r * colStep + colStep / 2;
+    if (f.l === f.r) {
+      out.push('<rect x="' + (lx - 26) + '" y="229" width="52" height="20" rx="4" fill="var(--accent)"/>');
+      out.push('<text x="' + lx + '" y="243" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="#ffffff">L==R</text>');
+    } else {
+      out.push('<rect x="' + (lx - 20) + '" y="229" width="40" height="20" rx="4" fill="var(--good)"/>');
+      out.push('<text x="' + lx + '" y="243" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="#ffffff">L=' + f.l + '</text>');
+      out.push('<rect x="' + (rx - 20) + '" y="229" width="40" height="20" rx="4" fill="var(--warn)"/>');
+      out.push('<text x="' + rx + '" y="243" text-anchor="middle" font-size="10.5" font-weight="800" font-family="monospace" fill="#ffffff">R=' + f.r + '</text>');
+    }
+
+    svg.innerHTML = out.join("");
+
+    document.getElementById("stepRange").max = String(frames.length - 1);
+    document.getElementById("stepRange").value = String(cur);
+    document.getElementById("stepLabel").textContent = cur + " / " + (frames.length - 1);
+
+    document.getElementById("metrics").innerHTML =
+      '<div><span class="mk">Left Ptr</span><span class="mv good">L=' + f.l + ' (h=' + heights[f.l] + ')</span></div>' +
+      '<div><span class="mk">Right Ptr</span><span class="mv warn">R=' + f.r + ' (h=' + heights[f.r] + ')</span></div>' +
+      '<div><span class="mk">left_max / right_max</span><span class="mv"><span class="good">' + f.lMax + '</span> / <span class="warn">' + f.rMax + '</span></span></div>' +
+      '<div><span class="mk">Step Water</span><span class="mv acc">+' + f.delta + '</span></div>' +
+      '<div><span class="mk">Total Water</span><span class="mv acc">' + f.total + '</span></div>';
+
+    document.getElementById("proofText").textContent = f.note;
+  }
+
+  function loadPreset(idx) {
+    stopPlay();
+    heights = presets[idx];
+    frames = buildFrames(heights);
+    cur = Math.min(5, frames.length - 1); // open mid-scan so locked water + invariant are immediately visible
+    render();
+  }
+
+  document.getElementById("presetSel").addEventListener("change", function() {
+    loadPreset(Number(this.value));
+  });
+  document.getElementById("firstBtn").addEventListener("click", function() { stopPlay(); cur = 0; render(); });
+  document.getElementById("prevBtn").addEventListener("click", function() { stopPlay(); if (cur > 0) { cur--; render(); } });
+  document.getElementById("nextBtn").addEventListener("click", function() { stopPlay(); if (cur < frames.length - 1) { cur++; render(); } });
+  document.getElementById("lastBtn").addEventListener("click", function() { stopPlay(); cur = frames.length - 1; render(); });
+  document.getElementById("stepRange").addEventListener("input", function() {
+    stopPlay();
+    cur = Number(this.value);
+    render();
+  });
+  document.getElementById("playBtn").addEventListener("click", function() {
+    if (timer) { stopPlay(); return; }
+    if (cur >= frames.length - 1) cur = 0;
+    this.textContent = "Pause";
+    timer = setInterval(function() {
+      if (cur < frames.length - 1) {
+        cur++;
+        render();
+      } else {
+        stopPlay();
+      }
+    }, 650);
+  });
+
+  loadPreset(0);
+})();
+</script>
+</body>
+</html>
+```
+
 ### Solution
 
 ```python

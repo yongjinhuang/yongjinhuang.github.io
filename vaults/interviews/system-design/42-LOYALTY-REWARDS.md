@@ -1030,13 +1030,14 @@ class TierEngine:
         member = db.query("SELECT * FROM members WHERE member_id = %s", [member_id])
         tiers = self._get_tiers_ordered()  # ordered by tier_level DESC
 
-        # Calculate qualifying points in rolling 12-month window
-        window_start = member.enrollment_date.replace(year=datetime.utcnow().year - 1)
+        # Calculate qualifying points in rolling 12-month window (leap-year safe)
+        now = datetime.utcnow()
+        window_start = now - timedelta(days=365)
         qualifying_points = db.query(
             """SELECT COALESCE(SUM(points), 0) FROM points_ledger
                WHERE member_id=%s AND entry_type='earn' AND point_type IN ('base','bonus')
-               AND created_at BETWEEN %s AND NOW()""",
-            [member_id, window_start])
+               AND created_at BETWEEN %s AND %s""",
+            [member_id, window_start, now])
 
         # Determine highest qualifying tier
         new_tier = tiers[-1]  # default: lowest
@@ -1046,19 +1047,19 @@ class TierEngine:
                 break
 
         if new_tier.tier_level > self._get_tier_level(member.current_tier):
-            return self._upgrade_member(member, new_tier, qualifying_points)
+            return self._upgrade_member(member, new_tier, qualifying_points, window_start, now)
         if new_tier.tier_level < self._get_tier_level(member.current_tier):
             return self._evaluate_downgrade(member, new_tier, qualifying_points)
         return {"tier": member.current_tier, "qualifying_points": qualifying_points, "changed": False}
 
-    def _upgrade_member(self, member, new_tier, qualifying_points):
+    def _upgrade_member(self, member, new_tier, qualifying_points, window_start, window_end):
         with db.transaction():
             db.execute("UPDATE members SET current_tier=%s, tier_since=NOW(), tier_expires=%s WHERE member_id=%s",
-                       [new_tier.tier_name, datetime.utcnow() + timedelta(days=365), member.member_id])
+                       [new_tier.tier_name, window_end + timedelta(days=365), member.member_id])
             db.execute("INSERT INTO tier_history (member_id,previous_tier,new_tier,change_type,qualifying_points,window_start,window_end) "
                        "VALUES (%s,%s,%s,'upgrade',%s,%s,%s)",
                        [member.member_id, member.current_tier, new_tier.tier_name,
-                        qualifying_points, window_start, datetime.utcnow()])
+                        qualifying_points, window_start.date(), window_end.date()])
         kafka.publish("tier.changed", {"member_id": member.member_id, "new_tier": new_tier.tier_name})
         redis.delete(f"tier:{member.member_id}")
         return {"tier": new_tier.tier_name, "changed": True, "change_type": "upgrade"}
@@ -1142,21 +1143,22 @@ sequenceDiagram
 ### FIFO Point Consumption (Oldest Points First)
 
 ```python
-def consume_points_fifo(member_id, points_needed):
+def consume_points_fifo(member_id, points_needed, allowed_types=('base', 'bonus', 'promotional')):
     """
     Consume points using FIFO: oldest lots expire first, so use them first.
-    Returns list of lot deductions.
+    Returns list of lot deductions (including point_type for per-bucket balance sync).
     """
     # Get active lots ordered by expiration (soonest first, NULL last)
     lots = db.query(
-        """SELECT lot_id, remaining_points, expires_at, version
+        """SELECT lot_id, point_type, remaining_points, expires_at, version
            FROM point_lots
            WHERE member_id = %s
+             AND point_type = ANY(%s)
              AND status IN ('active', 'partially_used')
              AND (expires_at IS NULL OR expires_at > NOW())
            ORDER BY expires_at ASC NULLS LAST, earned_at ASC
            FOR UPDATE""",
-        [member_id]
+        [member_id, list(allowed_types)]
     )
 
     remaining = points_needed
@@ -1184,6 +1186,7 @@ def consume_points_fifo(member_id, points_needed):
 
         deductions.append({
             "lot_id": lot.lot_id,
+            "point_type": lot.point_type,
             "points": deduct,
             "expires_at": lot.expires_at
         })
@@ -1308,14 +1311,15 @@ class ExpirationProcessor:
             db.commit()
 
     def _expire_lot(self, lot):
-        # Check activity-based extension: any earn/redeem in last 12 months extends expiry
-        last_activity = db.query(
-            "SELECT MAX(created_at) FROM points_ledger WHERE member_id=%s AND entry_type IN ('earn','redeem')",
-            [lot.member_id])
-        if last_activity and last_activity > lot.expires_at - timedelta(days=365):
-            db.execute("UPDATE point_lots SET expires_at=%s, version=version+1 WHERE lot_id=%s",
-                       [last_activity + timedelta(days=365), lot.lot_id])
-            return
+        # Activity-based extension applies ONLY to non-promotional points (Policy 2)
+        if lot.point_type != 'promotional':
+            last_activity = db.query(
+                "SELECT MAX(created_at) FROM points_ledger WHERE member_id=%s AND entry_type IN ('earn','redeem')",
+                [lot.member_id])
+            if last_activity and last_activity > lot.expires_at - timedelta(days=365):
+                db.execute("UPDATE point_lots SET expires_at=%s, version=version+1 WHERE lot_id=%s",
+                           [last_activity + timedelta(days=365), lot.lot_id])
+                return
 
         if lot.remaining_points == 0:
             db.execute("UPDATE point_lots SET status='fully_used' WHERE lot_id=%s", [lot.lot_id])
@@ -1507,7 +1511,8 @@ def transfer_points(source_member_id, target_program_id, points_amount):
     converted_points = int(points_amount * partner.conversion_rate)  # e.g., 1000 pts * 0.5 = 500 miles
 
     with db.transaction():
-        deductions = consume_points_fifo(source_member_id, points_amount)
+        # Partner transfers consume strictly transferable 'base' lots so lot & balance stay aligned
+        deductions = consume_points_fifo(source_member_id, points_amount, allowed_types=('base',))
         balance = db.query(
             "SELECT available, version FROM points_balances WHERE member_id=%s AND point_type='base' FOR UPDATE",
             [source_member_id])

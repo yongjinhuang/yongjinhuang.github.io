@@ -254,7 +254,7 @@ def coinChange(coins: list[int], amount: int) -> int:
 ```python
 def wordBreak(s: str, wordDict: list[str]) -> bool:
     word_set = set(wordDict)
-    max_word_len = max(len(w) for w in wordDict)
+    max_word_len = max((len(w) for w in wordDict), default=0)
 
     dp = [False] * (len(s) + 1)
     dp[0] = True

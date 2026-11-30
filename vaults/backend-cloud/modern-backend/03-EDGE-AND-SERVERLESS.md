@@ -657,39 +657,54 @@ export async function handler(event) {
 ## Edge Middleware Pattern
 
 ```typescript
-// Edge middleware (Vercel/Next.js pattern)
+// Edge middleware (Vercel/Next.js 15+ pattern)
 // middleware.ts -- runs at the edge before your application
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { geolocation } from '@vercel/functions';
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl;
 
-  // A/B testing at the edge
-  const bucket =
-    request.cookies.get('ab-bucket')?.value ??
-    (Math.random() > 0.5 ? 'control' : 'experiment');
-
-  if (!request.cookies.get('ab-bucket')) {
-    const response = NextResponse.next();
-    response.cookies.set('ab-bucket', bucket, { maxAge: 86400 * 30 });
-  }
-
-  // Geolocation-based routing
-  const country = request.geo?.country ?? 'US';
-  if (country === 'CN' && !url.pathname.startsWith('/zh')) {
-    return NextResponse.redirect(new URL(`/zh${url.pathname}`, request.url));
-  }
-
-  // Bot detection
+  // Bot detection first (avoid setting cookies or redirecting blocked bots)
   const ua = request.headers.get('user-agent') ?? '';
   if (isBot(ua) && url.pathname.startsWith('/api')) {
     return new NextResponse('Forbidden', { status: 403 });
   }
 
+  // A/B testing bucket (resolved once, persisted on whichever response we return)
+  const existingBucket = request.cookies.get('ab-bucket')?.value;
+  const bucket =
+    existingBucket ?? (Math.random() > 0.5 ? 'control' : 'experiment');
+
+  // Geolocation-based routing (request.geo was removed in Next.js 15;
+  // use @vercel/functions geolocation() with CDN geo header fallbacks)
+  const country =
+    geolocation(request).country ??
+    request.headers.get('x-vercel-ip-country') ??
+    request.headers.get('cf-ipcountry') ??
+    'US';
+
+  if (country === 'CN' && !url.pathname.startsWith('/zh')) {
+    const redirectResponse = NextResponse.redirect(
+      new URL(`/zh${url.pathname}`, request.url)
+    );
+    if (!existingBucket) {
+      redirectResponse.cookies.set('ab-bucket', bucket, {
+        maxAge: 86400 * 30,
+      });
+    }
+    return redirectResponse;
+  }
+
+  // Reuse a single NextResponse.next() instance so both cookies and headers survive
+  const response = NextResponse.next();
+  if (!existingBucket) {
+    response.cookies.set('ab-bucket', bucket, { maxAge: 86400 * 30 });
+  }
+
   // Feature flags at the edge
   const flags = getFeatureFlags(request);
-  const response = NextResponse.next();
   response.headers.set('x-feature-flags', JSON.stringify(flags));
 
   return response;

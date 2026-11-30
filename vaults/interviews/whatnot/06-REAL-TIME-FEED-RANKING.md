@@ -45,7 +45,7 @@ flowchart TD
     end
     Retrieval --> Candidates["Candidate Sources<br/>- Live idx<br/>- Following<br/>- Category<br/>- Trending"]
     Ranking --> ML["ML Model (SageMaker)<br/>- Features<br/>- Embeddings<br/>- Scores"]
-    Candidates --> FS[("Feature Store<br/>(Redis + Rockset)")]
+    Candidates --> FS[("Feature Store<br/>(Redis + ClickHouse/Pinot)")]
     ML --> FS
 ```
 
@@ -82,7 +82,7 @@ flowchart TD
 flowchart TD
     subgraph FS["Feature Store Architecture"]
         RT["REAL-TIME FEATURES (Redis, &lt; 100ms)<br/>- stream:{id}:viewers -&gt; 12,345<br/>- stream:{id}:bid_count -&gt; 47<br/>- stream:{id}:chat_rate -&gt; 15.2 msg/s<br/>- stream:{id}:started_at -&gt; 1710000000<br/>- user:{id}:last_categories -&gt; [cards, shoes]<br/>- user:{id}:last_watched -&gt; [stream1, ...]"]
-        NRT["NEAR-REAL-TIME FEATURES (Rockset, &lt; 1s)<br/>- seller_quality_score (computed hourly)<br/>- category_conversion_rate (computed hourly)<br/>- user_spend_percentile (computed daily)"]
+        NRT["NEAR-REAL-TIME FEATURES (ClickHouse / Pinot, &lt; 1s)<br/>- Replaces legacy Rockset (sunset 2024)<br/>- seller_quality_score (rolling window)<br/>- category_conversion_rate (rolling window)<br/>- user_spend_percentile (computed daily)"]
         Batch["BATCH FEATURES (Snowflake -&gt; Redis, daily)<br/>- user_embedding (128-dim vector)<br/>- seller_embedding (128-dim vector)<br/>- user_category_affinity ({cards: 0.8, ...})<br/>- user_price_preference ({min: 5, max: 50})"]
     end
 ```

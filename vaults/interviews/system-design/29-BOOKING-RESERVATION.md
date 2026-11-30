@@ -627,19 +627,21 @@ COMMIT;
 Recommendation:
 - Use SELECT FOR UPDATE NOWAIT for booking confirmation
 - Order row locks by (listing_id, date ASC) to avoid deadlock
-- Use Redis SETNX for fast pre-check before hitting DB:
-    SETNX hold:{listing_id}:{checkin}:{checkout} {hold_id}  EX 900
-    If 0 (key exists) → fast-fail without DB query
+- Use per-night Redis keys (atomic Lua MSETNX/SET NX) for fast pre-check before hitting DB:
+    KEYS = [hold:{listing_id}:2026-07-01, ..., hold:{listing_id}:2026-07-06]  (EX 900)
+    (Range-string keys like hold:{id}:{checkin}:{checkout} miss overlapping sub-ranges!)
+    If any night key exists → rollback acquired night keys in Lua & fast-fail 409 without DB query
 ```
 
 ### Distributed Lock Flow
 
 ```
-Guest A                    Redis                     PostgreSQL
+Guest A (Jul 1-4)          Redis (Atomic Lua)        PostgreSQL
   |                          |                            |
-  |-- SETNX hold:lst:d1:d7 ->|                            |
-  |   (EX 900 seconds)       |                            |
-  |<- OK (acquired) ---------|                            |
+  |-- Acquire per-night keys |                            |
+  |   hold:lst:2026-07-01..03|                            |
+  |   (all-or-nothing EX 900)|                            |
+  |<- OK (all 3 nights set) -|                            |
   |                          |                            |
   |--------------- BEGIN TRANSACTION ------------------>  |
   |                          |            SELECT ... FOR UPDATE NOWAIT
@@ -647,12 +649,13 @@ Guest A                    Redis                     PostgreSQL
   |                          |            INSERT INTO holds ...
   |--------------- COMMIT ----------------------------->  |
   |                          |                            |
-  |-- DEL hold:lst:d1:d7 --->|                            |
-  |                          |                            |
+  |   (Keep per-night hold   |                            |
+  |    keys until confirm/TTL)|                           |
 
-Guest B (concurrent, same dates):
-  |-- SETNX hold:lst:d1:d7 ->|                            |
-  |<- 0 (key exists) --------|                            |
+Guest B (concurrent, overlapping Jul 2-5):
+  |-- Acquire per-night keys |                            |
+  |   hold:lst:2026-07-02..04|                            |
+  |<- 0 (2026-07-02 exists!) |                            |
   |   → return 409 Conflict immediately (no DB hit)       |
 ```
 
@@ -699,13 +702,13 @@ sequenceDiagram
     participant PG as "PostgreSQL"
 
     G->>BS: POST /hold
-    BS->>R: SETNX hold_lock
+    BS->>R: Lua acquire per-night keys hold:{lst}:{night} EX 900
     R-->>BS: OK
     BS->>PG: BEGIN TX -> SELECT FOR UPDATE -> INSERT holds(+15m) -> UPDATE availability='HELD' -> COMMIT
-    BS->>R: SET hold:{id} EX 900
+    BS->>R: SET hold_meta:{hold_id} EX 900
     BS-->>G: 201 {hold_id, expires_at} (15 min countdown)
-    Note over G,PG: 14+ min later: hold TTL expires before payment completes
-    R-->>BS: TTL expiry event (Redis keyspace notification)
+    Note over G,PG: 15 min later: hold TTL expires before payment completes
+    R-->>BS: Fast path: Redis keyspace notification (or 30s DB sweeper fallback)
     BS->>PG: BEGIN TX -> UPDATE holds='EXPIRED', availability='AVAILABLE' -> COMMIT
     BS->>PG: Publish hold.expired event (Kafka)
     BS-->>G: WebSocket: "Hold expired, please re-search"
@@ -714,8 +717,10 @@ sequenceDiagram
 ### TTL Expiry Handling
 
 ```python
-# Hold expiry worker (consumes Redis keyspace notifications)
-# Redis config: notify-keyspace-events "Ex"
+# Two-layer hold expiry:
+# 1. Fast path: Redis keyspace notifications (notify-keyspace-events "Ex") for ~sub-second release.
+# 2. Durable safety net: Periodic DB sweeper (every 30s), because Redis Pub/Sub keyspace
+#    notifications are fire-and-forget and can be missed during worker restarts or failover.
 
 def on_hold_expired(hold_id: str):
     with db.transaction():
@@ -724,9 +729,9 @@ def on_hold_expired(hold_id: str):
             hold_id
         )
         if not hold:
-            return  # already converted or released
+            return  # already converted, released, or swept
 
-        # Release availability
+        # Release availability rows in PostgreSQL
         db.execute(
             """UPDATE availability
                SET status='AVAILABLE', hold_id=NULL
@@ -734,12 +739,28 @@ def on_hold_expired(hold_id: str):
             hold_id
         )
 
-    # Async: notify waitlist
+    # Ensure per-night Redis lock keys are cleaned up
+    nights = iter_nights(hold.checkin_date, hold.checkout_date)
+    redis.delete(*[f"hold:{hold.listing_id}:{night}" for night in nights])
+
+    # Async: notify waitlist & guest
     kafka.produce('hold.expired', {'hold_id': hold_id, 'listing_id': hold.listing_id,
                                     'checkin': hold.checkin_date, 'checkout': hold.checkout_date})
-
-    # Async: notify guest via WebSocket / push
     notify_guest_hold_expired(hold.guest_id, hold_id)
+
+
+def sweep_expired_holds(batch_size: int = 500):
+    """Scheduled every 30s to catch any holds missed by Redis Pub/Sub."""
+    stale_ids = db.query_column(
+        """SELECT id FROM holds
+           WHERE status = 'ACTIVE' AND expires_at <= NOW()
+           ORDER BY expires_at ASC
+           LIMIT $1
+           FOR UPDATE SKIP LOCKED""",
+        batch_size
+    )
+    for hold_id in stale_ids:
+        on_hold_expired(hold_id)
 ```
 
 ---
@@ -801,19 +822,18 @@ Expected actual show-ups: 118 * (1 - 0.15) = 100.3  ≈ 100 ✓
 ## 10. Conflict Resolution for Concurrent Bookings
 
 ```
-Scenario: Two guests A and B simultaneously try to book listing L, Jul 1-7.
+Scenario: Guest A (Jul 1-7) and Guest B (Jul 3-5) concurrently book overlapping nights on listing L.
 
-+---------------------------+---------------------------+
-| Guest A (t=0ms)           | Guest B (t=5ms)           |
-+---------------------------+---------------------------+
-| BEGIN TX                  | BEGIN TX                  |
-| SETNX hold:L:d1:d7 → OK  | SETNX hold:L:d1:d7 → 0   |
-|                           | → FAIL FAST: 409          |
-| SELECT FOR UPDATE         |                           |
-| (avail rows, all AVAIL)   |                           |
-| UPDATE → HELD             |                           |
-| COMMIT                    |                           |
-+---------------------------+---------------------------+
++-------------------------------+-------------------------------+
+| Guest A (t=0ms, Jul 1-7)      | Guest B (t=5ms, Jul 3-5)      |
++-------------------------------+-------------------------------+
+| Lua SET NX hold:L:Jul1..Jul6  | Lua SET NX hold:L:Jul3..Jul4  |
+| → OK (6 night keys acquired)  | → 0 (hold:L:Jul3 exists!)     |
+| BEGIN TX                      | → FAIL FAST: 409 Conflict     |
+| SELECT FOR UPDATE NOWAIT      |                               |
+| UPDATE availability → HELD    |                               |
+| COMMIT                        |                               |
++-------------------------------+-------------------------------+
 
 First-write-wins strategy (implemented):
 - Redis SETNX is the tie-breaker
@@ -1166,8 +1186,8 @@ def calculate_refund(booking: Booking, cancelled_at: datetime) -> Decimal:
     else:
         pct = Decimal('0')
 
-    # Only refund guest-paid portion (exclude host service fee if non-refundable)
-    refundable_amount = booking.subtotal + booking.cleaning_fee + booking.service_fee * pct
+    # Refund guest-paid total (subtotal + cleaning + guest service fee) scaled once by pct
+    refundable_amount = booking.subtotal + booking.cleaning_fee + booking.service_fee
     return (refundable_amount * pct).quantize(Decimal('0.01'))
 ```
 

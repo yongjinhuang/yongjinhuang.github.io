@@ -731,10 +731,12 @@ import threading
 
 
 class FairReadWriteLock:
-    """RWLock that prevents both reader and writer starvation.
+    """Phase-fair RWLock that prevents both reader and writer starvation.
 
-    Uses a turnstile: when a writer is waiting, new readers are blocked
-    behind it. This ensures bounded waiting for writers.
+    When a writer is active or waiting, newly arriving readers join the next
+    read phase instead of barging ahead. When a writer releases, it opens that
+    waiting read phase before letting the next waiting writer proceed, so
+    reader cohorts and writers alternate fairly.
     """
 
     def __init__(self):
@@ -745,26 +747,41 @@ class FairReadWriteLock:
         self._active_writers = 0
         self._waiting_writers = 0
         self._waiting_readers = 0
-        self._writer_sequence = 0  # Fairness counter
+        self._pending_phase_readers = 0
+        self._next_read_phase = 0
+        self._open_read_phase = -1
 
     def acquire_read(self) -> None:
         with self._lock:
+            if self._active_writers == 0 and self._waiting_writers == 0:
+                self._active_readers += 1
+                return
+
+            phase = self._next_read_phase
             self._waiting_readers += 1
-            while self._active_writers > 0 or self._waiting_writers > 0:
+            while self._open_read_phase < phase:
                 self._readers_ok.wait()
-            self._waiting_readers -= 1
+            self._pending_phase_readers -= 1
             self._active_readers += 1
 
     def release_read(self) -> None:
         with self._lock:
             self._active_readers -= 1
-            if self._active_readers == 0:
+            if (
+                self._active_readers == 0
+                and self._pending_phase_readers == 0
+                and self._waiting_writers > 0
+            ):
                 self._writers_ok.notify()
 
     def acquire_write(self) -> None:
         with self._lock:
             self._waiting_writers += 1
-            while self._active_readers > 0 or self._active_writers > 0:
+            while (
+                self._active_readers > 0
+                or self._active_writers > 0
+                or self._pending_phase_readers > 0
+            ):
                 self._writers_ok.wait()
             self._waiting_writers -= 1
             self._active_writers += 1
@@ -772,10 +789,15 @@ class FairReadWriteLock:
     def release_write(self) -> None:
         with self._lock:
             self._active_writers -= 1
-            if self._waiting_writers > 0:
-                self._writers_ok.notify()
-            else:
+            if self._waiting_readers > 0:
+                # Alternate to waiting readers so writers cannot starve them
+                self._pending_phase_readers = self._waiting_readers
+                self._waiting_readers = 0
+                self._open_read_phase = self._next_read_phase
+                self._next_read_phase += 1
                 self._readers_ok.notify_all()
+            elif self._waiting_writers > 0:
+                self._writers_ok.notify()
 ```
 
 ---

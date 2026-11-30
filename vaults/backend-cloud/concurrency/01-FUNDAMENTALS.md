@@ -111,7 +111,7 @@ flowchart LR
 | Communication | IPC      | Shared   | Shared    |
 |               |          | memory   | memory    |
 +---------------+----------+----------+-----------+
-* In Python, GIL prevents true parallel execution of threads
+* In standard CPython (default GIL-enabled build), the GIL prevents parallel execution of Python bytecode across threads; PEP 703 free-threaded builds (Python 3.13t / 3.14t) remove the GIL
 ** Go goroutines CAN run in parallel (M:N scheduling)
 ```
 
@@ -270,15 +270,17 @@ Examples:
 ### Why This Matters for Python
 
 ```
-CPU-Bound + Python Threading:
+CPU-Bound + Python Threading (default GIL build):
 Thread 1: [COMPUTE]--[GIL wait]--[COMPUTE]--[GIL wait]
 Thread 2: --[GIL wait]--[COMPUTE]--[GIL wait]--[COMPUTE]
 Result:   NO speedup! Threads take turns due to GIL.
+          (Note: Free-threaded Python 3.13t / 3.14t disables the GIL via PEP 703/779,
+           allowing CPU-bound threads to execute truly in parallel across cores.)
 
 CPU-Bound + Python multiprocessing:
 Process 1: [COMPUTE][COMPUTE][COMPUTE]   (own GIL)
 Process 2: [COMPUTE][COMPUTE][COMPUTE]   (own GIL)
-Result:    True parallelism! Each process has its own GIL.
+Result:    True parallelism on all CPython builds! Each process has its own interpreter.
 
 I/O-Bound + Python Threading:
 Thread 1: [req]---[waiting, GIL released]---[resp]
@@ -898,14 +900,17 @@ flowchart TD
 
 6. **How does Go's scheduler differ from Python's threading?**
    Go uses M:N scheduling (many goroutines on few OS threads) with work stealing. Python
-   uses 1:1 kernel threads with the GIL serializing CPU-bound work.
+   uses 1:1 kernel threads; standard CPython serializes CPU-bound Python bytecode under the
+   GIL, whereas free-threaded builds (`python3.13t` / `python3.14t`) remove the GIL.
 
 ---
 
 ## 12. Gotchas
 
-- **Python threads DO run in parallel for I/O.** The GIL is released during I/O operations.
-  Do not say "Python threads are useless" in an interview. They are useful for I/O-bound work.
+- **Python threads DO run in parallel for I/O (and for CPU on 3.13t/3.14t).** In default
+  GIL-enabled CPython, the GIL is released during I/O syscalls and C extensions (NumPy,
+  PyTorch), making threads effective for I/O-bound work. In free-threaded Python 3.13t/3.14t
+  (PEP 703/779), the GIL is disabled so CPU-bound Python threads also run in parallel.
 
 - **More threads does not mean more speed.** Beyond the number of cores, adding threads for
   CPU-bound work only adds context-switch overhead. For I/O-bound work, the limit is usually

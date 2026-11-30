@@ -1201,19 +1201,19 @@ Application → Connection Router
 ### Storage Auto-Scaling
 
 ```bash
-# Enable RDS storage auto-scaling
+# Enable RDS storage auto-scaling (maximum 500 GiB)
 aws rds modify-db-instance \
   --db-instance-identifier prod-postgres \
-  --max-allocated-storage 500 \  # Maximum 500 GiB
+  --max-allocated-storage 500 \
   --apply-immediately
 
-# Alert when storage reaches 80%
+# Alert when storage reaches 80% (< 20 GiB = 21,474,836,480 bytes remaining)
 aws cloudwatch put-metric-alarm \
   --alarm-name rds-storage-high \
   --namespace AWS/RDS \
   --metric-name FreeStorageSpace \
   --dimensions Name=DBInstanceIdentifier,Value=prod-postgres \
-  --threshold 21474836480 \  # 20 GiB remaining
+  --threshold 21474836480 \
   --comparison-operator LessThanThreshold \
   --evaluation-periods 2 \
   --period 300 \

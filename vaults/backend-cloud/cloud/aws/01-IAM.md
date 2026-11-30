@@ -378,18 +378,425 @@ aws iam get-credential-report --output text --query Content | base64 -d
 
 ### 9.1 Policy Evaluation Logic
 
-IAM evaluates policies in this order:
+IAM starts every request at **default implicit deny** and evaluates applicable policies in strict order:
 
 ```
-1. Explicit Deny?        --> YES --> DENY (game over)
-2. SCP allows it?        --> NO  --> DENY (implicit)
-3. Resource-based Allow?  --> YES --> ALLOW (for same-account)
-4. Permission boundary?   --> NO  --> DENY (implicit)
-5. Identity-based Allow?  --> YES --> ALLOW
-6. None of the above      --> DENY (default deny)
+1. Explicit Deny anywhere?  --> YES --> DENY (game over)
+2. Org SCP / RCP allows?    --> NO  --> DENY (implicit)
+3. Resource-based Allow?    --> YES --> ALLOW (same-account direct principal)
+                            --> NO  --> DENY (if cross-account; requires BOTH sides)
+4. Permissions boundary?    --> NO  --> DENY (implicit, if boundary is attached)
+5. Session policy?          --> NO  --> DENY (implicit, if session policy is passed)
+6. Identity-based Allow?    --> YES --> ALLOW
+7. None of the above        --> DENY (default implicit deny)
 ```
 
-**The golden rule:** An explicit `Deny` always wins, no matter what. There is no way to override it.
+**The golden rules:**
+- An explicit `Deny` in **any** policy always wins -- nothing can override it.
+- **Same-account** access is a **union** (`Resource Policy ∪ Effective Identity Policy`), whereas **cross-account** access is an **intersection** (`Resource Policy ∩ Effective Identity Policy`) requiring explicit `Allow` on both accounts.
+
+```html preview title="IAM Policy Evaluation & Cross-Account Decision Simulator"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f8fafc; --panel: #ffffff; --panel-alt: #f1f5f9;
+    --ink: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --accent: var(--docs-accent, #2563eb);
+    --good: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+      --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+      --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    }
+  }
+  :root[data-theme="dark"], .dark {
+    --bg: #0d1117; --panel: #161b22; --panel-alt: #1f2733;
+    --ink: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; line-height: 1.4;
+  }
+  .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .mode-group { display: inline-flex; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px; padding: 2px; gap: 2px; }
+  .mode-btn {
+    border: 0; background: transparent; color: var(--muted); font: inherit;
+    font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--accent); color: #ffffff; }
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .preset-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 2px; }
+  .preset-btn {
+    border: 1px solid var(--border); background: var(--panel-alt); color: var(--ink);
+    font: inherit; font-size: 11.5px; padding: 3px 8px; border-radius: 5px; cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .gates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+    gap: 7px;
+  }
+  .gate-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 8px; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+    display: flex; flex-direction: column; gap: 3px; transition: border-color 0.15s, transform 0.1s;
+  }
+  .gate-card:hover { border-color: var(--accent); }
+  .gate-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .gate-step { font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+    letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+  }
+  .pill.good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); }
+  .pill.bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+  .pill.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+  .pill.neutral { background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border); }
+  .gate-name { font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gate-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .canvas-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px 6px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .flow-active { stroke-dasharray: 6 5; animation: dashMove 0.85s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -22; } }
+  .footer-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 8px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; align-items: center;
+  }
+  .verdict-box { display: flex; align-items: center; gap: 10px; }
+  .verdict-badge {
+    font-weight: 800; font-size: 12.5px; padding: 5px 10px; border-radius: 6px;
+    letter-spacing: 0.03em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .verdict-badge.allow { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); border: 1px solid var(--good); }
+  .verdict-badge.deny { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); border: 1px solid var(--bad); }
+  .reason-txt { font-size: 12px; color: var(--ink); }
+  .reason-txt span { color: var(--muted); font-size: 11.5px; display: block; }
+  .formula-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 9px; color: var(--ink); font-variant-numeric: tabular-nums;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .formula-meta { color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="mode-group" role="tablist" aria-label="Account Topology">
+      <button type="button" class="mode-btn active" id="btnSame" onclick="setMode('same')">Same-Account (Union: R &cup; I)</button>
+      <button type="button" class="mode-btn" id="btnCross" onclick="setMode('cross')">Cross-Account (Intersection: R &cap; I)</button>
+    </div>
+    <div class="presets">
+      <span class="preset-lbl">Presets:</span>
+      <button type="button" class="preset-btn" onclick="applyPreset('std')">Standard Allow</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('bucketUnion')">Bucket Policy Only</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('crossFail')">Cross-Acct No Bucket Allow</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('boundaryCap')">Boundary Block</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('explicitDeny')">Explicit Deny</button>
+    </div>
+  </div>
+
+  <div class="gates-grid" id="gatesGrid"></div>
+
+  <div class="canvas-box">
+    <svg id="pipelineSvg" viewBox="0 0 900 212" role="img" aria-label="AWS IAM six-stage policy evaluation decision pipeline"></svg>
+  </div>
+
+  <div class="footer-bar">
+    <div class="verdict-box">
+      <div id="verdictBadge" class="verdict-badge allow">FINAL ALLOW</div>
+      <div class="reason-txt" id="reasonTxt"></div>
+    </div>
+    <div class="formula-box">
+      <span id="formulaExpr"></span>
+      <span class="formula-meta" id="metricsMeta"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = {
+    mode: 'same', // 'same' | 'cross'
+    explicitDeny: false,  // false = No Deny, true = Explicit Deny present
+    scp: true,            // true = Allow, false = Omit
+    resource: false,      // true = Allow principal, false = Omit
+    boundary: 'unset',    // 'unset' | 'allow' | 'omit'
+    session: 'unset',     // 'unset' | 'allow' | 'omit'
+    identity: true        // true = Allow, false = Omit
+  };
+
+  var gateDefs = [
+    { key: 'explicitDeny', step: 'G1', name: 'Explicit Deny', sub: 'Any policy Statement' },
+    { key: 'scp',          step: 'G2', name: 'Org SCP',       sub: 'Account guardrail ceiling' },
+    { key: 'resource',     step: 'G3', name: 'Resource Policy', sub: 'S3 bucket / KMS key policy' },
+    { key: 'boundary',     step: 'G4', name: 'Perm. Boundary', sub: 'Max role/user cap' },
+    { key: 'session',      step: 'G5', name: 'Session Policy', sub: 'STS AssumeRole --policy' },
+    { key: 'identity',     step: 'G6', name: 'Identity Policy', sub: 'Attached role/user policy' }
+  ];
+
+  window.setMode = function(m) {
+    state.mode = m;
+    document.getElementById('btnSame').classList.toggle('active', m === 'same');
+    document.getElementById('btnCross').classList.toggle('active', m === 'cross');
+    render();
+  };
+
+  window.toggleGate = function(key) {
+    if (key === 'explicitDeny') state.explicitDeny = !state.explicitDeny;
+    else if (key === 'scp') state.scp = !state.scp;
+    else if (key === 'resource') state.resource = !state.resource;
+    else if (key === 'identity') state.identity = !state.identity;
+    else if (key === 'boundary' || key === 'session') {
+      var order = ['unset', 'allow', 'omit'];
+      state[key] = order[(order.indexOf(state[key]) + 1) % 3];
+    }
+    render();
+  };
+
+  window.applyPreset = function(name) {
+    if (name === 'std') {
+      state = { mode: 'same', explicitDeny: false, scp: true, resource: false, boundary: 'unset', session: 'unset', identity: true };
+    } else if (name === 'bucketUnion') {
+      state = { mode: 'same', explicitDeny: false, scp: true, resource: true, boundary: 'unset', session: 'unset', identity: false };
+    } else if (name === 'crossFail') {
+      state = { mode: 'cross', explicitDeny: false, scp: true, resource: false, boundary: 'allow', session: 'unset', identity: true };
+    } else if (name === 'boundaryCap') {
+      state = { mode: 'same', explicitDeny: false, scp: true, resource: false, boundary: 'omit', session: 'unset', identity: true };
+    } else if (name === 'explicitDeny') {
+      state = { mode: 'same', explicitDeny: true, scp: true, resource: true, boundary: 'allow', session: 'allow', identity: true };
+    }
+    document.getElementById('btnSame').classList.toggle('active', state.mode === 'same');
+    document.getElementById('btnCross').classList.toggle('active', state.mode === 'cross');
+    render();
+  };
+
+  function evaluate() {
+    // Returns decision trace: steps visited, shortCircuit, unionJump, stopIndex, allowed, denyKind, reason
+    if (state.explicitDeny) {
+      return { stop: 0, allowed: false, denyKind: 'EXPLICIT DENY', unionJump: false,
+        reason: 'Halted at G1: An explicit "Effect": "Deny" overrides every Allow across SCP, Resource, and Identity policies.' };
+    }
+    if (!state.scp) {
+      return { stop: 1, allowed: false, denyKind: 'IMPLICIT DENY (SCP)', unionJump: false,
+        reason: 'Halted at G2: AWS Organizations SCP omitted s3:GetObject, blocking member account 111122223333.' };
+    }
+    if (state.mode === 'same' && state.resource) {
+      return { stop: 2, allowed: true, denyKind: null, unionJump: true,
+        reason: 'Short-circuit ALLOW at G3: Same-account Resource Policy directly grants principal access (Union R ∪ I).' };
+    }
+    if (state.mode === 'cross' && !state.resource) {
+      return { stop: 2, allowed: false, denyKind: 'IMPLICIT DENY (CROSS-ACCT)', unionJump: false,
+        reason: 'Halted at G3: Cross-account access requires target bucket 222233334444 Resource Policy to explicitly Allow principal.' };
+    }
+    if (state.boundary === 'omit') {
+      return { stop: 3, allowed: false, denyKind: 'IMPLICIT DENY (BOUNDARY)', unionJump: false,
+        reason: 'Halted at G4: Attached Permissions Boundary omits s3:GetObject, capping maximum identity permissions.' };
+    }
+    if (state.session === 'omit') {
+      return { stop: 4, allowed: false, denyKind: 'IMPLICIT DENY (SESSION)', unionJump: false,
+        reason: 'Halted at G5: STS inline Session Policy omits s3:GetObject, narrowing assumed-role credentials.' };
+    }
+    if (!state.identity) {
+      return { stop: 5, allowed: false, denyKind: 'DEFAULT IMPLICIT DENY', unionJump: false,
+        reason: 'Halted at G6: Neither Identity Policy nor same-account Resource Policy granted Allow; default deny applies.' };
+    }
+    return { stop: 5, allowed: true, denyKind: null, unionJump: false,
+      reason: state.mode === 'cross'
+        ? 'All 6 gates passed: Target Resource Policy AND caller Identity/Boundary/SCP intersection both grant s3:GetObject.'
+        : 'All 6 gates passed: Identity Policy grants s3:GetObject within SCP, Boundary, and Session ceilings.' };
+  }
+
+  function pillForGate(key) {
+    if (key === 'explicitDeny') {
+      return state.explicitDeny ? { txt: 'DENY HIT', cls: 'bad' } : { txt: 'NONE', cls: 'good' };
+    }
+    if (key === 'scp') {
+      return state.scp ? { txt: 'ALLOW', cls: 'good' } : { txt: 'OMIT', cls: 'bad' };
+    }
+    if (key === 'resource') {
+      if (state.resource) return { txt: 'ALLOW', cls: 'good' };
+      return state.mode === 'cross' ? { txt: 'OMIT (REQ)', cls: 'bad' } : { txt: 'OMIT', cls: 'neutral' };
+    }
+    if (key === 'boundary' || key === 'session') {
+      if (state[key] === 'unset') return { txt: 'NOT SET', cls: 'neutral' };
+      if (state[key] === 'allow') return { txt: 'ALLOW', cls: 'good' };
+      return { txt: 'OMIT', cls: 'bad' };
+    }
+    return state.identity ? { txt: 'ALLOW', cls: 'good' } : { txt: 'OMIT', cls: 'warn' };
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('gatesGrid');
+    var html = '';
+    for (var i = 0; i < gateDefs.length; i++) {
+      var g = gateDefs[i];
+      var p = pillForGate(g.key);
+      html += '<button type="button" class="gate-card" onclick="toggleGate(\'' + g.key + '\')">' +
+        '<div class="gate-top"><span class="gate-step">' + g.step + '</span><span class="pill ' + p.cls + '">' + p.txt + '</span></div>' +
+        '<div class="gate-name">' + g.name + '</div>' +
+        '<div class="gate-sub">' + g.sub + '</div>' +
+        '</button>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderSvg(ev) {
+    var svg = document.getElementById('pipelineSvg');
+    var xs = [108, 222, 336, 450, 564, 678];
+    var gw = 98, gh = 64, gy = 64;
+    var out = '';
+
+    // Defs for arrowheads
+    out += '<defs>' +
+      '<marker id="arrGood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--good)"/></marker>' +
+      '<marker id="arrBad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--bad)"/></marker>' +
+      '<marker id="arrAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker>' +
+      '<marker id="arrMut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--border)"/></marker>' +
+      '</defs>';
+
+    // Caller Request Box on far left
+    var targetAcct = state.mode === 'same' ? '111122223333' : '222233334444';
+    out += '<rect x="8" y="58" width="84" height="76" rx="7" fill="var(--panel-alt)" stroke="var(--accent)" stroke-width="1.5"/>';
+    out += '<text x="50" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">API REQUEST</text>';
+    out += '<text x="50" y="93" text-anchor="middle" font-size="9.5" font-family="monospace" fill="var(--ink)">s3:GetObject</text>';
+    out += '<text x="50" y="108" text-anchor="middle" font-size="8.8" fill="var(--muted)">Src: 1111..3333</text>';
+    out += '<text x="50" y="121" text-anchor="middle" font-size="8.8" fill="var(--muted)">Dst: ' + (state.mode === 'same' ? '1111..3333' : '2222..4444') + '</text>';
+
+    // Top Same-Account Union Bypass Arc (from G3 center x=385 to Final Allow x=838)
+    var unionActive = ev.unionJump;
+    var unionStroke = unionActive ? 'var(--good)' : 'var(--border)';
+    var unionDash = unionActive ? 'class="flow-active"' : 'stroke-dasharray="4 4"';
+    out += '<path d="M 385 64 C 385 16, 838 16, 838 56" fill="none" stroke="' + unionStroke + '" stroke-width="' + (unionActive ? 2.4 : 1.2) + '" ' + unionDash + ' marker-end="url(#' + (unionActive ? 'arrGood' : 'arrMut') + ')"/>';
+    out += '<rect x="488" y="10" width="236" height="18" rx="4" fill="var(--panel)" stroke="' + unionStroke + '" stroke-width="1"/>';
+    out += '<text x="606" y="22.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (unionActive ? 'var(--good)' : 'var(--muted)') + '">' +
+      (state.mode === 'same' ? 'SAME-ACCOUNT UNION BYPASS (R ∪ I)' : 'CROSS-ACCOUNT: BYPASS LOCKED (NEEDS R ∩ I)') + '</text>';
+
+    // Bottom Deny Bus Rail
+    var denyBusActive = !ev.allowed;
+    out += '<rect x="108" y="166" width="778" height="34" rx="6" fill="' +
+      (denyBusActive ? 'color-mix(in srgb, var(--bad) 11%, var(--panel-alt))' : 'var(--panel-alt)') +
+      '" stroke="' + (denyBusActive ? 'var(--bad)' : 'var(--border)') + '" stroke-width="' + (denyBusActive ? 1.6 : 1) + '"/>';
+    out += '<text x="497" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="' + (denyBusActive ? 'var(--bad)' : 'var(--muted)') + '">' +
+      (denyBusActive ? ('SHORT-CIRCUIT -> ' + ev.denyKind + ' (HTTP 403 AccessDenied)') : 'DENY TERMINATION RAIL (Default Implicit Deny if unpermitted)') + '</text>';
+
+    // Entry wire Caller -> G1
+    out += '<line x1="92" y1="96" x2="' + xs[0] + '" y2="96" stroke="var(--accent)" stroke-width="2.2" class="flow-active" marker-end="url(#arrAcc)"/>';
+
+    // Render 6 Gate Boxes + Horizontal & Drop Wires
+    for (var i = 0; i < 6; i++) {
+      var gx = xs[i];
+      var g = gateDefs[i];
+      var p = pillForGate(g.key);
+      var reached = i <= ev.stop && !(ev.unionJump && i > 2);
+      var passed = reached && (i < ev.stop || (i === ev.stop && ev.allowed));
+      var failedHere = (!ev.allowed && ev.stop === i);
+
+      var borderCol = 'var(--border)';
+      var fillCol = 'var(--panel-alt)';
+      if (failedHere) {
+        borderCol = 'var(--bad)';
+        fillCol = 'color-mix(in srgb, var(--bad) 12%, var(--panel))';
+      } else if (passed) {
+        borderCol = (ev.unionJump && i === 2) ? 'var(--good)' : 'var(--accent)';
+        fillCol = 'var(--panel)';
+      }
+
+      out += '<g style="cursor:pointer" onclick="toggleGate(\'' + g.key + '\')">';
+      out += '<rect x="' + gx + '" y="' + gy + '" width="' + gw + '" height="' + gh + '" rx="7" fill="' + fillCol + '" stroke="' + borderCol + '" stroke-width="' + (reached ? 1.8 : 1.1) + '" opacity="' + (reached ? 1 : 0.52) + '"/>';
+      out += '<text x="' + (gx + 8) + '" y="' + (gy + 16) + '" font-size="9.5" font-weight="700" fill="var(--muted)">' + g.step + '</text>';
+      var statusCol = p.cls === 'good' ? 'var(--good)' : (p.cls === 'bad' ? 'var(--bad)' : (p.cls === 'warn' ? 'var(--warn)' : 'var(--muted)'));
+      out += '<text x="' + (gx + gw - 7) + '" y="' + (gy + 16) + '" text-anchor="end" font-size="9" font-weight="700" fill="' + statusCol + '">' + p.txt + '</text>';
+      out += '<text x="' + (gx + gw / 2) + '" y="' + (gy + 37) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + g.name + '</text>';
+      var ruleHint = i === 0 ? 'Deny -> Stop' : (i === 2 ? (state.mode === 'same' ? 'Union Grant' : 'Must Allow') : 'Ceiling Check');
+      if (i === 5) ruleHint = 'Principal Grant';
+      out += '<text x="' + (gx + gw / 2) + '" y="' + (gy + 52) + '" text-anchor="middle" font-size="9" fill="var(--muted)">' + ruleHint + '</text>';
+      out += '</g>';
+
+      // Wire to next gate (or to Final Allow box for i===5)
+      if (i < 5) {
+        var wireActive = passed && !(ev.unionJump && i === 2);
+        out += '<line x1="' + (gx + gw) + '" y1="96" x2="' + xs[i + 1] + '" y2="96" stroke="' +
+          (wireActive ? 'var(--accent)' : 'var(--border)') + '" stroke-width="' + (wireActive ? 2.2 : 1.2) + '" ' +
+          (wireActive ? 'class="flow-active" marker-end="url(#arrAcc)"' : 'marker-end="url(#arrMut)"') + '/>';
+      } else {
+        var finalAllowWire = ev.allowed && !ev.unionJump;
+        out += '<line x1="' + (gx + gw) + '" y1="96" x2="792" y2="96" stroke="' +
+          (finalAllowWire ? 'var(--good)' : 'var(--border)') + '" stroke-width="' + (finalAllowWire ? 2.4 : 1.2) + '" ' +
+          (finalAllowWire ? 'class="flow-active" marker-end="url(#arrGood)"' : 'marker-end="url(#arrMut)"') + '/>';
+      }
+
+      // Drop wire to Deny Rail
+      var dropActive = failedHere;
+      out += '<line x1="' + (gx + gw / 2) + '" y1="' + (gy + gh) + '" x2="' + (gx + gw / 2) + '" y2="166" stroke="' +
+        (dropActive ? 'var(--bad)' : 'var(--border)') + '" stroke-width="' + (dropActive ? 2.3 : 1) + '" ' +
+        (dropActive ? 'class="flow-active" marker-end="url(#arrBad)"' : 'stroke-dasharray="2 3"') + '/>';
+    }
+
+    // Final ALLOW Sink Box on right (x=792..888)
+    var allowGlow = ev.allowed;
+    out += '<rect x="792" y="58" width="96" height="76" rx="7" fill="' +
+      (allowGlow ? 'color-mix(in srgb, var(--good) 14%, var(--panel))' : 'var(--panel-alt)') +
+      '" stroke="' + (allowGlow ? 'var(--good)' : 'var(--border)') + '" stroke-width="' + (allowGlow ? 2 : 1.2) + '" opacity="' + (allowGlow ? 1 : 0.55) + '"/>';
+    out += '<text x="840" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="' + (allowGlow ? 'var(--good)' : 'var(--muted)') + '">DECISION</text>';
+    out += '<text x="840" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="' + (allowGlow ? 'var(--good)' : 'var(--muted)') + '">ALLOW</text>';
+    out += '<text x="840" y="120" text-anchor="middle" font-size="9" fill="var(--muted)">HTTP 200 OK</text>';
+
+    svg.innerHTML = out;
+  }
+
+  function renderFooter(ev) {
+    var badge = document.getElementById('verdictBadge');
+    badge.className = 'verdict-badge ' + (ev.allowed ? 'allow' : 'deny');
+    badge.textContent = ev.allowed ? 'FINAL ALLOW' : ev.denyKind;
+
+    var r = document.getElementById('reasonTxt');
+    r.innerHTML = '<strong>' + (ev.allowed ? 'Access Granted' : 'Access Denied') + '</strong><span>' + ev.reason + '</span>';
+
+    var bVal = state.boundary === 'omit' ? '0' : '1';
+    var sVal = state.session === 'omit' ? '0' : '1';
+    var effId = (state.identity && state.boundary !== 'omit' && state.session !== 'omit') ? '1' : '0';
+    var expr = state.mode === 'same'
+      ? '!Deny(' + (state.explicitDeny ? '0' : '1') + ') & SCP(' + (state.scp ? '1' : '0') + ') & [Res(' + (state.resource ? '1' : '0') + ') | EffId(' + effId + ')]'
+      : '!Deny(' + (state.explicitDeny ? '0' : '1') + ') & SCP(' + (state.scp ? '1' : '0') + ') & Res(' + (state.resource ? '1' : '0') + ') & Bnd(' + bVal + ') & Ses(' + sVal + ') & Id(' + (state.identity ? '1' : '0') + ')';
+    document.getElementById('formulaExpr').textContent = expr + ' = ' + (ev.allowed ? '1' : '0');
+    document.getElementById('metricsMeta').textContent = 'Gates evaluated: ' + (ev.stop + 1) + ' / 6';
+  }
+
+  function render() {
+    var ev = evaluate();
+    renderCards();
+    renderSvg(ev);
+    renderFooter(ev);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
 
 ### 9.2 Permission Boundaries
 
@@ -399,14 +806,29 @@ Use boundaries to let developers create their own roles without accidentally gra
 
 ### 9.3 Wildcard Pitfalls
 
+**Dangerous -- grants all actions on all resources:**
+
 ```json
-// DANGEROUS: grants all actions on all resources
-{ "Effect": "Allow", "Action": "*", "Resource": "*" }
+{
+  "Effect": "Allow",
+  "Action": "*",
+  "Resource": "*"
+}
+```
 
-// STILL DANGEROUS: grants all S3 actions on all buckets
-{ "Effect": "Allow", "Action": "s3:*", "Resource": "*" }
+**Still dangerous -- grants all S3 actions (including `s3:DeleteBucket`) on all buckets:**
 
-// BETTER: scoped to specific bucket and specific actions
+```json
+{
+  "Effect": "Allow",
+  "Action": "s3:*",
+  "Resource": "*"
+}
+```
+
+**Scoped -- restricted to specific actions on a single bucket's objects:**
+
+```json
 {
   "Effect": "Allow",
   "Action": ["s3:GetObject", "s3:PutObject"],

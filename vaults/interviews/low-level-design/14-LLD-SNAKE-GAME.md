@@ -216,6 +216,8 @@ class Snake:
     def __init__(self, start: Position, length: int = 3,
                  direction: Direction = Direction.RIGHT):
         self._direction = direction
+        self._last_tick_direction = direction
+        self._self_collision = False
         self._body: deque[Position] = deque()
         self._body_set: set[Position] = set()
 
@@ -242,12 +244,17 @@ class Snake:
         return self._direction
 
     @property
+    def last_tick_direction(self) -> Direction:
+        return self._last_tick_direction
+
+    @property
     def length(self) -> int:
         return len(self._body)
 
     def change_direction(self, new_direction: Direction) -> bool:
-        """Change direction. Returns False if the turn is a 180-degree reversal."""
-        if new_direction == self._direction.opposite:
+        """Change direction. Validates against last_tick_direction so rapid
+        two-key inputs within one tick cannot cause a 180-degree reversal."""
+        if new_direction == self._last_tick_direction.opposite:
             return False
         self._direction = new_direction
         return True
@@ -256,22 +263,22 @@ class Snake:
         return self.head.move(self._direction)
 
     def move(self, grew: bool = False) -> None:
-        """Move one step. If grew is True, do not remove the tail."""
+        """Move one step. When not growing, vacate the tail BEFORE checking
+        new_head so moving into the cell just vacated by the tail is valid."""
         new_head = self.next_head_position()
-        self._body.appendleft(new_head)
-        self._body_set.add(new_head)
 
         if not grew:
             removed_tail = self._body.pop()
             self._body_set.discard(removed_tail)
 
-    def collides_with_self(self) -> bool:
-        """Check if the head occupies the same cell as any body segment.
+        self._self_collision = new_head in self._body_set
+        self._body.appendleft(new_head)
+        self._body_set.add(new_head)
+        self._last_tick_direction = self._direction
 
-        Note: call this AFTER move(). The head is already in the set,
-        so self-collision is detected by checking the set size.
-        """
-        return len(self._body_set) < len(self._body)
+    def collides_with_self(self) -> bool:
+        """Check if the head occupies the same cell as any remaining body segment."""
+        return self._self_collision
 
     def occupies(self, pos: Position) -> bool:
         return pos in self._body_set
@@ -279,6 +286,8 @@ class Snake:
     def reset(self, start: Position, length: int = 3,
               direction: Direction = Direction.RIGHT) -> None:
         self._direction = direction
+        self._last_tick_direction = direction
+        self._self_collision = False
         self._body.clear()
         self._body_set.clear()
         for i in range(length):
@@ -719,12 +728,14 @@ eating the food).
 ## 10. Gotchas
 
 - **180-degree turn kills instantly.** If the snake is moving RIGHT and the player presses
-  LEFT, the head reverses into the body. The `change_direction` method blocks opposite
-  directions. This is the most common bug in naive implementations.
+  UP then LEFT within a single tick, validating against the pending `direction` instead of
+  `last_tick_direction` would allow a 180-degree reversal into the neck. Always validate
+  `change_direction` against `last_tick_direction`.
 
-- **Self-collision detection timing.** Check self-collision _after_ moving the snake, not
-  before. The body set may temporarily have duplicate entries during `move()`. The
-  `collides_with_self` method checks `len(set) < len(deque)`.
+- **Self-collision detection timing.** When `not grew`, always pop and discard the vacated
+  tail _before_ checking `new_head` against `_body_set` and adding `new_head`. Otherwise,
+  moving onto the cell just vacated by the tail falsely triggers a collision and corrupts
+  `_body_set` when `discard(removed_tail)` deletes the new head.
 
 - **Food on snake body.** The spawner must exclude all cells occupied by the snake. Without
   this, food can appear under the snake and be "eaten" without the player seeing it.

@@ -157,8 +157,8 @@ class Solution:
         return list(groups.values())
 ```
 
-**Time**: O(n _ k log k) for sorted-key approach, O(n _ k) for count-tuple approach - where n is the number of strings and k is the max string length
-**Space**: O(n \* k) - storing all strings in the hash map
+**Time**: `O(n * k log k)` for sorted-key approach, `O(n * k)` for count-tuple approach - where `n` is the number of strings and `k` is the max string length
+**Space**: `O(n * k)` - storing all strings in the hash map
 **Edge Cases**:
 
 - Empty string `""` (valid anagram group by itself)

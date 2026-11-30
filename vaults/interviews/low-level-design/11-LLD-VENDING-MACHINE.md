@@ -166,13 +166,21 @@ import threading
 
 
 class Denomination(Enum):
-    NICKEL = 5
-    DIME = 10
-    QUARTER = 25
-    HALF_DOLLAR = 50
-    DOLLAR_COIN = 100
-    BILL_1 = 100
-    BILL_5 = 500
+    NICKEL = (5, True)
+    DIME = (10, True)
+    QUARTER = (25, True)
+    HALF_DOLLAR = (50, True)
+    DOLLAR_COIN = (100, True)
+    BILL_1 = (100, False)
+    BILL_5 = (500, False)
+
+    @property
+    def cents(self) -> int:
+        return self.value[0]
+
+    @property
+    def is_coin(self) -> bool:
+        return self.value[1]
 
 
 class VendingState(Enum):
@@ -246,10 +254,11 @@ class Slot:
 
 ```python
 class ChangeCalculator:
-    """Calculates change using a greedy algorithm.
+    """Calculates change from a finite coin pool.
 
-    Maintains a pool of available coins. When making change, it returns
-    the fewest coins possible by trying the largest denominations first.
+    Tries a fast greedy pass first, then falls back to bounded backtracking
+    when finite coin counts cause greedy to get stuck (e.g., making 30c
+    from {25c: 1, 10c: 3, 5c: 0}).
     """
 
     # Only coins can be returned as change (not bills)
@@ -266,35 +275,73 @@ class ChangeCalculator:
         if value in self._coin_pool:
             self._coin_pool[value] += count
 
-    def make_change(self, amount_cents: int) -> list[int] | None:
-        """Return a list of coin values summing to amount_cents, or None if impossible.
+    def make_change(
+        self, amount_cents: int, extra_coins: list[int] | None = None
+    ) -> list[int] | None:
+        """Return coin values summing to amount_cents, or None if impossible.
 
-        Uses greedy: try largest coins first. This works correctly for
-        standard US denominations (5, 10, 25, 50, 100).
+        extra_coins holds escrowed customer coins from the active transaction;
+        they are committed to the pool only if the transaction succeeds.
         """
-        if amount_cents == 0:
-            return []
-
         if amount_cents < 0:
             return None
 
-        change: list[int] = []
+        base_pool = dict(self._coin_pool)
+        for coin_val in extra_coins or []:
+            if coin_val in base_pool:
+                base_pool[coin_val] += 1
+
+        if amount_cents == 0:
+            self._coin_pool = base_pool
+            return []
+
+        # Fast path: greedy largest-first
+        greedy_change: list[int] = []
         remaining = amount_cents
-        # Work on a copy so we can roll back on failure
-        pool_copy = dict(self._coin_pool)
-
+        greedy_pool = dict(base_pool)
         for coin_value in self.COIN_VALUES:
-            while remaining >= coin_value and pool_copy[coin_value] > 0:
-                change.append(coin_value)
+            while remaining >= coin_value and greedy_pool[coin_value] > 0:
+                greedy_change.append(coin_value)
                 remaining -= coin_value
-                pool_copy[coin_value] -= 1
+                greedy_pool[coin_value] -= 1
 
-        if remaining != 0:
-            return None  # Cannot make exact change
+        if remaining == 0:
+            self._coin_pool = greedy_pool
+            return greedy_change
 
-        # Commit: update the real pool
-        self._coin_pool = pool_copy
-        return change
+        # Bounded backtracking fallback for finite coin inventory
+        fallback = self._backtrack_change(0, amount_cents, base_pool)
+        if fallback is None:
+            return None
+
+        for coin_value in fallback:
+            base_pool[coin_value] -= 1
+        self._coin_pool = base_pool
+        return fallback
+
+    def _backtrack_change(
+        self, idx: int, remaining: int, pool: dict[int, int]
+    ) -> list[int] | None:
+        if remaining == 0:
+            return []
+        if idx >= len(self.COIN_VALUES):
+            return None
+
+        max_remaining_val = sum(
+            c * pool[c] for c in self.COIN_VALUES[idx:]
+        )
+        if max_remaining_val < remaining:
+            return None
+
+        coin = self.COIN_VALUES[idx]
+        max_take = min(remaining // coin, pool[coin])
+        for count in range(max_take, -1, -1):
+            sub = self._backtrack_change(
+                idx + 1, remaining - count * coin, pool
+            )
+            if sub is not None:
+                return [coin] * count + sub
+        return None
 
     def load_coins(self, value: int, count: int) -> None:
         """Admin loads coins into the machine for making change."""
@@ -324,7 +371,7 @@ class StateHandler(ABC):
 
 class IdleStateHandler(StateHandler):
     def insert_money(self, machine: "VendingMachine", denomination: Denomination) -> str:
-        machine.add_to_balance(denomination.value)
+        machine.insert_into_escrow(denomination)
         machine.set_state(VendingState.HAS_MONEY)
         return f"Inserted {denomination.name}. Balance: ${machine.balance_cents / 100:.2f}"
 
@@ -337,7 +384,7 @@ class IdleStateHandler(StateHandler):
 
 class HasMoneyStateHandler(StateHandler):
     def insert_money(self, machine: "VendingMachine", denomination: Denomination) -> str:
-        machine.add_to_balance(denomination.value)
+        machine.insert_into_escrow(denomination)
         return f"Inserted {denomination.name}. Balance: ${machine.balance_cents / 100:.2f}"
 
     def select_product(self, machine: "VendingMachine", slot_code: str) -> str:
@@ -353,17 +400,20 @@ class HasMoneyStateHandler(StateHandler):
             return (f"Insufficient funds. {slot.product.name} costs "
                     f"${slot.price_cents / 100:.2f}. Insert ${deficit / 100:.2f} more.")
 
-        # Attempt to make change before dispensing
+        # Attempt to make change (including escrowed customer coins) before dispensing
         change_amount = machine.balance_cents - slot.price_cents
-        change_coins = machine.change_calculator.make_change(change_amount)
-        if change_coins is None and change_amount > 0:
+        escrow_coins = [d.cents for d in machine.escrow if d.is_coin]
+        change_coins = machine.change_calculator.make_change(
+            change_amount, extra_coins=escrow_coins
+        )
+        if change_coins is None:
             return f"Machine cannot make change for ${change_amount / 100:.2f}. Try exact amount."
 
-        # Dispense
+        # Dispense and settle escrow
         machine.set_state(VendingState.DISPENSING)
         product = slot.dispense()
         machine.add_revenue(slot.price_cents)
-        machine.reset_balance()
+        machine.clear_escrow()
         machine.set_state(VendingState.IDLE)
 
         if change_coins:
@@ -373,10 +423,10 @@ class HasMoneyStateHandler(StateHandler):
         return f"Dispensed: {product.name}. No change due."
 
     def refund(self, machine: "VendingMachine") -> str:
-        amount = machine.balance_cents
-        machine.reset_balance()
+        amount, returned_items = machine.release_escrow()
         machine.set_state(VendingState.IDLE)
-        return f"Refunded: ${amount / 100:.2f}"
+        names = ", ".join(d.name for d in returned_items)
+        return f"Refunded: ${amount / 100:.2f} ({names})"
 
 
 class DispensingStateHandler(StateHandler):
@@ -416,6 +466,7 @@ class VendingMachine:
         self._slots: dict[str, Slot] = {s.code: s for s in slots}
         self._state = VendingState.IDLE
         self._balance_cents = 0
+        self._escrow: list[Denomination] = []
         self._total_revenue_cents = 0
         self._change_calculator = ChangeCalculator()
         self._lock = threading.Lock()
@@ -423,6 +474,10 @@ class VendingMachine:
     @property
     def balance_cents(self) -> int:
         return self._balance_cents
+
+    @property
+    def escrow(self) -> list[Denomination]:
+        return list(self._escrow)
 
     @property
     def state(self) -> VendingState:
@@ -435,11 +490,19 @@ class VendingMachine:
     def set_state(self, state: VendingState) -> None:
         self._state = state
 
-    def add_to_balance(self, cents: int) -> None:
-        self._balance_cents += cents
+    def insert_into_escrow(self, denomination: Denomination) -> None:
+        self._escrow = [*self._escrow, denomination]
+        self._balance_cents += denomination.cents
 
-    def reset_balance(self) -> None:
+    def clear_escrow(self) -> None:
+        self._escrow = []
         self._balance_cents = 0
+
+    def release_escrow(self) -> tuple[int, list[Denomination]]:
+        amount = self._balance_cents
+        items = list(self._escrow)
+        self.clear_escrow()
+        return amount, items
 
     def add_revenue(self, cents: int) -> None:
         self._total_revenue_cents += cents
@@ -475,28 +538,20 @@ class VendingMachine:
 
 ## 5. Payment and Change Calculation
 
-The greedy algorithm for change works correctly with standard US denominations because each
-denomination is at least double the previous one. Here is how it processes a request:
+With unlimited coins, a greedy algorithm is optimal for canonical US denominations `{5, 10, 25, 50, 100}`. However, a real vending machine has a **finite coin inventory**, where pure greedy can fail: for example, making `30c` from `{25: 1, 10: 3, 5: 0}` causes greedy to take `25c` and fail on the remaining `5c`, whereas `3 x 10c` succeeds. `ChangeCalculator` therefore tries greedy as a fast path and falls back to **bounded backtracking** over the finite coin pool, while customer coins sit in **escrow** until purchase succeeds:
 
 ```
-Example: Make change for $1.35 (135 cents)
-
+Example 1 (Greedy fast path): Make change for $1.35 (135 cents)
 Available coins: {100: 5, 50: 3, 25: 10, 10: 10, 5: 10}
+  -> Greedy picks [100, 25, 10] ($1.00 + $0.25 + $0.10)
 
-Step 1: Try 100c coins -> use 1 coin (remaining: 35c)
-Step 2: Try 50c coins  -> skip (50 > 35)
-Step 3: Try 25c coins  -> use 1 coin (remaining: 10c)
-Step 4: Try 10c coins  -> use 1 coin (remaining: 0c)
-Step 5: Done. Change = [100, 25, 10] -> $1.00 + $0.25 + $0.10
+Example 2 (Bounded backtracking fallback): Make change for $0.30 (30 cents)
+Available coins: {100: 0, 50: 0, 25: 1, 10: 3, 5: 0}
+  -> Greedy picks 25c, needs 5c (none left) -> backtracks to 0 x 25c -> [10, 10, 10]
 
-If the machine cannot make exact change, it returns None and the
-purchase is blocked until the user adjusts their payment.
+If exact change is impossible, escrowed coins remain untouched so the
+customer can either cancel for a full refund or pick another item.
 ```
-
-**Why greedy works here:** For the US coin system {5, 10, 25, 50, 100}, the greedy approach
-always produces the optimal (fewest coins) solution. This is because each coin value is at
-least twice the next smaller one. For arbitrary denomination systems (e.g., {1, 3, 4}), greedy
-can fail and you would need dynamic programming.
 
 ---
 
@@ -665,12 +720,14 @@ refund the balance.
   condition on `_balance_cents`. The lock in `VendingMachine` serializes all operations.
 
 - **Bill vs coin denomination overlap.** A $1 bill and a $1 coin have the same value (100
-  cents) but are different physical objects. The enum distinguishes them, which matters for
-  change-making (you cannot return a bill as change).
+  cents) but are different physical objects. Storing `(cents, is_coin)` tuples in `Denomination`
+  prevents Python's `Enum` from aliasing `BILL_1` to `DOLLAR_COIN`, and ensures only escrowed
+  coins (never bills) enter the change pool on purchase.
 
-- **Greedy change failure.** If the denomination system is non-standard, greedy may not work.
-  Mention to the interviewer that for US coins, greedy is optimal, but for arbitrary systems
-  you would use dynamic programming.
+- **Greedy change failure under finite coin supply.** Even for canonical US coins, greedy fails
+  when coin counts are bounded (e.g., making `30c` from one `25c` and three `10c` coins with
+  zero `5c` coins). Combining a greedy fast path with bounded backtracking handles finite
+  inventories cleanly.
 
 - **State pattern vs if-else.** The interviewer may ask why you used the State pattern instead
   of a simple if-else chain. The answer: with 4 states and 3 operations, you have 12 cases.

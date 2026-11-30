@@ -304,8 +304,10 @@ from collections import Counter, deque
 def least_interval(tasks: list[str], n: int) -> int:
     """
     Minimum intervals to finish all tasks with cooldown n.
+    Fast-forwards idle CPU cycles when the heap is empty so runtime
+    depends only on T = len(tasks), not on cooldown n.
 
-    Time:  O(T * n) where T = total tasks (each task processed once)
+    Time:  O(T log 26) = O(T) where T = len(tasks)
     Space: O(26) = O(1) -- at most 26 distinct tasks
     """
     count = Counter(tasks)
@@ -317,28 +319,30 @@ def least_interval(tasks: list[str], n: int) -> int:
     cooldown = deque()  # (available_time, remaining_count)
 
     while heap or cooldown:
-        time += 1
-
-        if heap:
+        if not heap:
+            # Fast-forward idle cycles directly to next ready task
+            time = cooldown[0][0]
+        else:
+            time += 1
             remaining = 1 + heapq.heappop(heap)  # +1 because negated, -1 for execution
             if remaining != 0:
                 cooldown.append((time + n, remaining))
 
-        if cooldown and cooldown[0][0] == time:
+        while cooldown and cooldown[0][0] <= time:
             _, cnt = cooldown.popleft()
             heapq.heappush(heap, cnt)
 
     return time
 ```
 
-**Math approach (O(n) time):**
+**Math approach (`O(T)` time):**
 
 ```python
 def least_interval_math(tasks: list[str], n: int) -> int:
     """
     Formula-based approach.
 
-    Time:  O(n) where n = len(tasks)
+    Time:  O(T) where T = len(tasks)
     Space: O(1)
     """
     count = Counter(tasks)

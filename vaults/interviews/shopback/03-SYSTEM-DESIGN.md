@@ -80,14 +80,14 @@ Covers auth fundamentals. Consider:
 
 Given ShopBack's business, prepare these system designs:
 
-| Priority | Topic                       | Why Likely                    | Guide                                                              |
-| -------- | --------------------------- | ----------------------------- | ------------------------------------------------------------------ |
-| **P0**   | Cashback Tracking System    | Core business                 | [04-CASHBACK-TRACKING-SYSTEM.md](04-CASHBACK-TRACKING-SYSTEM.md)   |
-| **P0**   | Deals/Promotion Platform    | Major revenue driver          | [05-DEALS-PROMOTION-SYSTEM.md](05-DEALS-PROMOTION-SYSTEM.md)       |
-| **P1**   | Multi-Tenant Architecture   | Active engineering initiative | [06-MULTI-TENANT-ARCHITECTURE.md](06-MULTI-TENANT-ARCHITECTURE.md) |
-| **P1**   | Notification System         | User engagement               | See system-design/05-NOTIFICATION-SYSTEM.md                        |
-| **P2**   | Event-Driven Architecture   | Core infra pattern            | Below                                                              |
-| **P2**   | API Gateway & Rate Limiting | Cross-cutting concern         | See system-design/02-RATE-LIMITER.md                               |
+| Priority | Topic                       | Why Likely                    | Guide                                                                        |
+| -------- | --------------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
+| **P0**   | Cashback Tracking System    | Core business                 | [04-CASHBACK-TRACKING-SYSTEM.md](04-CASHBACK-TRACKING-SYSTEM.md)             |
+| **P0**   | Deals/Promotion Platform    | Major revenue driver          | [05-DEALS-PROMOTION-SYSTEM.md](05-DEALS-PROMOTION-SYSTEM.md)                 |
+| **P1**   | Multi-Tenant Architecture   | Active engineering initiative | [06-MULTI-TENANT-ARCHITECTURE.md](06-MULTI-TENANT-ARCHITECTURE.md)           |
+| **P1**   | Notification System         | User engagement               | See [05-NOTIFICATION-SYSTEM.md](../system-design/05-NOTIFICATION-SYSTEM.md)  |
+| **P2**   | Event-Driven Architecture   | Core infra pattern            | Below                                                                        |
+| **P2**   | API Gateway & Rate Limiting | Cross-cutting concern         | See [02-RATE-LIMITER.md](../system-design/02-RATE-LIMITER.md)                |
 
 ---
 

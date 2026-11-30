@@ -4,19 +4,19 @@
 
 This guide is part of a 10-topic behavioral interview series:
 
-| #                                  | Topic                            | Focus Areas                                                      |
-| ---------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
-| [00](./00-FRAMEWORK.md)            | **Framework (this file)**        | STAR method, scoring, preparation strategy                       |
-| [01](./01-LEADERSHIP-OWNERSHIP.md) | Leadership & Ownership           | Initiative, accountability, influence                            |
-| [02](./02-CONFLICT-RESOLUTION.md)  | Conflict Resolution              | Disagreements, difficult personalities, cross-team friction      |
-| [03](./03-TECHNICAL-DECISIONS.md)  | Technical Decisions              | Trade-offs, architecture choices, stakeholder management         |
-| [04](./04-FAILURE-LEARNING.md)     | Failure & Learning               | Mistakes, incidents, process improvement                         |
-| 05                                 | Teamwork & Collaboration         | Cross-functional work, mentoring, team dynamics                  |
-| 06                                 | Communication                    | Explaining technical concepts, written communication, presenting |
-| 07                                 | Adaptability & Ambiguity         | Changing requirements, pivots, working with uncertainty          |
-| 08                                 | Customer Focus                   | User empathy, prioritization, delivering value                   |
-| 09                                 | Time Management & Prioritization | Competing deadlines, saying no, resource allocation              |
-| 10                                 | Growth & Self-Awareness          | Career development, feedback, strengths and weaknesses           |
+| #                                      | Topic                       | Focus Areas                                                   |
+| -------------------------------------- | --------------------------- | ------------------------------------------------------------- |
+| [00](./00-FRAMEWORK.md)                | **Framework (this file)**   | STAR method, scoring, preparation strategy                    |
+| [01](./01-LEADERSHIP-OWNERSHIP.md)     | Leadership & Ownership      | Initiative, accountability, influence                         |
+| [02](./02-CONFLICT-RESOLUTION.md)      | Conflict Resolution         | Disagreements, difficult personalities, cross-team friction   |
+| [03](./03-TECHNICAL-DECISIONS.md)      | Technical Decisions         | Trade-offs, architecture choices, stakeholder management      |
+| [04](./04-FAILURE-LEARNING.md)         | Failure & Learning          | Mistakes, incidents, process improvement                      |
+| [05](./05-TEAMWORK-COLLABORATION.md)   | Teamwork & Collaboration    | Cross-functional work, mentoring, team dynamics               |
+| [06](./06-PRIORITIZATION-DEADLINES.md) | Prioritization & Deadlines  | Competing priorities, scope negotiation, saying no            |
+| [07](./07-AMBIGUITY-PROBLEM-SOLVING.md)| Ambiguity & Problem Solving | Unclear requirements, spikes/prototypes, problem decomposition|
+| [08](./08-GROWTH-CAREER.md)            | Growth & Career             | Career trajectory, critical feedback, strengths & weaknesses  |
+| [09](./09-CULTURE-FIT.md)              | Culture Fit                 | Values alignment, motivation, work style & team compatibility |
+| [10](./10-STORY-BANK.md)               | Story Bank                  | Pre-filled STAR examples, reusable templates, coverage matrix |
 
 ---
 
@@ -157,16 +157,16 @@ Use CAR when:
 ```mermaid
 flowchart LR
     Root["Behavioral Questions"]
-    C1["Leadership &amp; Ownership<br/>- Taking initiative<br/>- Driving projects<br/>- Influencing without authority"]
-    C2["Conflict Resolution<br/>- Disagreements with peers<br/>- Pushback from managers<br/>- Cross-team friction"]
-    C3["Technical Decisions<br/>- Trade-off analysis<br/>- Architecture choices<br/>- Stakeholder communication"]
-    C4["Failure &amp; Learning<br/>- Mistakes and incidents<br/>- Missed deadlines<br/>- Process improvement"]
-    C5["Teamwork &amp; Collaboration<br/>- Cross-functional work<br/>- Mentoring &amp; Team dynamics"]
-    C6["Communication<br/>- Explaining complexity<br/>- Written comms &amp; Exec presentations"]
-    C7["Adaptability &amp; Ambiguity<br/>- Changing requirements<br/>- Working with unknowns &amp; Pivoting"]
-    C8["Customer Focus<br/>- User empathy<br/>- Prioritization &amp; Delivering value"]
-    C9["Time Management<br/>- Competing priorities<br/>- Saying no &amp; Resource allocation"]
-    C10["Growth &amp; Self-Awareness<br/>- Career development<br/>- Receiving feedback &amp; Strengths/weaknesses"]
+    C1["01 Leadership &amp; Ownership<br/>- Taking initiative<br/>- Driving projects<br/>- Influencing without authority"]
+    C2["02 Conflict Resolution<br/>- Disagreements with peers<br/>- Pushback from managers<br/>- Cross-team friction"]
+    C3["03 Technical Decisions<br/>- Trade-off analysis<br/>- Architecture choices<br/>- Stakeholder communication"]
+    C4["04 Failure &amp; Learning<br/>- Mistakes and incidents<br/>- Missed deadlines<br/>- Process improvement"]
+    C5["05 Teamwork &amp; Collaboration<br/>- Cross-functional work<br/>- Mentoring &amp; Team dynamics"]
+    C6["06 Prioritization &amp; Deadlines<br/>- Competing priorities<br/>- Scope negotiation &amp; Saying no"]
+    C7["07 Ambiguity &amp; Problem Solving<br/>- Unclear requirements<br/>- Spikes/prototypes &amp; Decomposition"]
+    C8["08 Growth &amp; Career<br/>- Career trajectory<br/>- Critical feedback &amp; Self-awareness"]
+    C9["09 Culture Fit<br/>- Values alignment<br/>- Motivation &amp; Work style"]
+    C10["10 Story Bank<br/>- Multi-signal STAR stories<br/>- Coverage matrix &amp; Templates"]
 
     Root --> C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8 & C9 & C10
 ```

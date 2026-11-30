@@ -229,18 +229,21 @@ aws elbv2 modify-target-group-attributes \
 ### Cross-Zone Load Balancing
 
 ```
-Without cross-zone (NLB default):          With cross-zone (ALB default):
+DNS resolves equally (50% / 50%) to 1 LB node per AZ across 10 total targets:
 
-AZ-1 (2 targets): 50% traffic each        AZ-1: 25% each target
-  ├── Target A: 50%                          ├── Target A: 25%
-  └── Target B: 50%                          └── Target B: 25%
+Without cross-zone LB (NLB default):         With cross-zone LB (ALB default):
 
-AZ-2 (2 targets): 50% traffic each        AZ-2: 25% each target
-  ├── Target C: 50%                          ├── Target C: 25%
-  └── Target D: 50%                          └── Target D: 25%
+AZ-1 LB node (50% traffic -> 2 targets):     All LB nodes distribute across all 10 targets:
+  ├── Target 1: 25.0%  (4x overloaded!)        AZ-1 (2 targets): 10% each (20% total)
+  └── Target 2: 25.0%  (4x overloaded!)          ├── Target 1: 10%
+                                                 └── Target 2: 10%
+AZ-2 LB node (50% traffic -> 8 targets):       AZ-2 (8 targets): 10% each (80% total)
+  ├── Target 3:  6.25%                           ├── Target 3: 10%
+  ├── Target 4:  6.25%                           ├── Target 4: 10%
+  └── Targets 5-10: 6.25% each                   └── Targets 5-10: 10% each
 
-Problem: AZ imbalance when uneven
-targets across zones → use cross-zone
+Takeaway: Uneven target counts across AZs (autoscaling, spot eviction, maintenance)
+skew per-instance load (25% vs 6.25%) unless cross-zone load balancing is enabled.
 ```
 
 ### Sticky Sessions
