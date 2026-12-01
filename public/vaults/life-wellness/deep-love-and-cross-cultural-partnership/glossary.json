@@ -6,7 +6,10 @@
     {
       "id": "jaded",
       "term": "jaded",
-      "forms": ["jaded", "Jaded"],
+      "forms": [
+        "jaded",
+        "Jaded"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -22,7 +25,9 @@
     {
       "id": "fleeting",
       "term": "fleeting",
-      "forms": ["fleeting"],
+      "forms": [
+        "fleeting"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "literary",
@@ -38,7 +43,11 @@
     {
       "id": "attunement",
       "term": "attunement",
-      "forms": ["attunement", "Micro-Attunement", "attuned"],
+      "forms": [
+        "attunement",
+        "Micro-Attunement",
+        "attuned"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -54,7 +63,10 @@
     {
       "id": "hold-space",
       "term": "hold space (for sb)",
-      "forms": ["hold space", "holding space"],
+      "forms": [
+        "hold space",
+        "holding space"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "psychology",
@@ -70,7 +82,10 @@
     {
       "id": "diligently",
       "term": "diligently",
-      "forms": ["diligently", "diligent"],
+      "forms": [
+        "diligently",
+        "diligent"
+      ],
       "pos": "adv.",
       "cefr": "C1",
       "register": "formal",
@@ -86,7 +101,11 @@
     {
       "id": "cherish",
       "term": "cherish",
-      "forms": ["cherished", "cherish", "cherishing"],
+      "forms": [
+        "cherished",
+        "cherish",
+        "cherishing"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "literary",
@@ -102,7 +121,9 @@
     {
       "id": "monosyllabic",
       "term": "monosyllabic",
-      "forms": ["monosyllabic"],
+      "forms": [
+        "monosyllabic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -118,7 +139,10 @@
     {
       "id": "shortchanged",
       "term": "shortchange",
-      "forms": ["shortchanged", "shortchange"],
+      "forms": [
+        "shortchanged",
+        "shortchange"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "figurative",
@@ -134,7 +158,12 @@
     {
       "id": "belittle",
       "term": "belittle",
-      "forms": ["belittling", "belittle", "belittles", "belittled"],
+      "forms": [
+        "belittling",
+        "belittle",
+        "belittles",
+        "belittled"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "interpersonal",
@@ -150,7 +179,10 @@
     {
       "id": "slip-through-the-cracks",
       "term": "slip through the cracks",
-      "forms": ["slip through the cracks", "slipped through the cracks"],
+      "forms": [
+        "slip through the cracks",
+        "slipped through the cracks"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -164,9 +196,121 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "baggage",
+      "term": "baggage (emotional baggage)",
+      "forms": [
+        "Baggage",
+        "baggage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Attachment & Emotional Attunement",
+      "ukIpa": "/ˈbæɡ.ɪdʒ/",
+      "usIpa": "/ˈbæɡ.ɪdʒ/",
+      "enDef": "unresolved distrust, bitterness, or defensive rules carried over from painful past relationships",
+      "zhDef": "情感历史包袱；前任创伤留下的防御心结",
+      "example": "Entering serious love at thirty-two without cynical emotional baggage is a genuine superpower.",
+      "docQuote": "Naive Twenties Impulse | Jaded Veteran Baggage | Grounded Beginner at 32",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "enmeshment",
+      "term": "enmeshment",
+      "forms": [
+        "Enmeshment",
+        "enmeshment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Attachment & Emotional Attunement",
+      "ukIpa": "/ɪnˈmeʃ.mənt/",
+      "usIpa": "/ɪnˈmeʃ.mənt/",
+      "enDef": "an unhealthy fusion where partners dissolve all personal hobbies, friendships, and individuality inside the couple bubble",
+      "zhDef": "过度共生纠缠（恋爱后彻底丢掉自我爱好与朋友、黏连失去独立人格边界的状态）",
+      "example": "Healthy love practices differentiated intimacy rather than suffocating enmeshment.",
+      "docQuote": "Two whole adults stay deeply connected without collapsing into dependent enmeshment—each nurturing personal vitality, friendships, health, and purpose.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "homesick",
+      "term": "homesick (homesickness)",
+      "forms": [
+        "homesick",
+        "homesickness"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "B2",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/ˈhəʊm.sɪk/",
+      "usIpa": "/ˈhoʊm.sɪk/",
+      "enDef": "feeling a tender ache of longing for one's homeland, family table, and native language while living far away",
+      "zhDef": "想家的；思乡难过的（跨国伴侣搬来同住想家时，应第一时间温柔拥抱共情而非讲道理）",
+      "example": "When your partner feels homesick on a quiet Sunday evening, hold her warmly and ask which family dish she misses most.",
+      "docQuote": "She feels homesick or misses family food | Come here. Missing home hits really hard on quiet evenings.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "beaming",
+      "term": "beaming",
+      "forms": [
+        "beaming"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Attachment & Emotional Attunement",
+      "ukIpa": "/ˈbiː.mɪŋ/",
+      "usIpa": "/ˈbiː.mɪŋ/",
+      "enDef": "smiling radiantly from ear to ear with pride and happiness",
+      "zhDef": "眉开眼笑的；喜气洋洋发光的",
+      "example": "When your partner calls beaming with good news, put your monitor aside and celebrate wholeheartedly.",
+      "docQuote": "Suppose she calls beaming: \"Guess what! My director picked me to lead the regional client presentation next month!\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "name-calling",
+      "term": "name-calling",
+      "forms": [
+        "name-calling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "domain": "Gottman Conflict & Repair",
+      "ukIpa": "/ˈneɪm ˌkɔː.lɪŋ/",
+      "usIpa": "/ˈneɪm ˌkɑː.lɪŋ/",
+      "enDef": "using insulting labels or derogatory words against a partner during an argument—a strict red line in healthy love",
+      "zhDef": "辱骂贴标签；人身攻击字眼",
+      "example": "Healthy couples get frustrated yet maintain a strict zero-tolerance boundary against mocking or name-calling.",
+      "docQuote": "Mocking, belittling, name-calling, or using private vulnerabilities as weapons during anger",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "guilt-trip",
+      "term": "guilt-trip (guilt-tripping)",
+      "forms": [
+        "guilt-tripping",
+        "guilt-trip"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Relational Idioms & Expressions",
+      "ukIpa": "/ˈɡɪlt trɪp/",
+      "usIpa": "/ˈɡɪlt trɪp/",
+      "enDef": "manipulating someone into compliance by making them feel ashamed, selfish, or indebted",
+      "zhDef": "道德绑架；用内疚感操控伴侣",
+      "example": "Each partner shields the marriage calmly rather than caving to extended-family guilt-tripping.",
+      "docQuote": "Punishing normal friendships, career focus, or family ties with guilt-tripping or silent treatment",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "perpetual",
       "term": "perpetual",
-      "forms": ["perpetual", "Perpetual"],
+      "forms": [
+        "perpetual",
+        "Perpetual"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "formal",
@@ -182,7 +326,10 @@
     {
       "id": "gridlock",
       "term": "gridlock",
-      "forms": ["gridlock", "Gridlock"],
+      "forms": [
+        "gridlock",
+        "Gridlock"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "figurative",
@@ -198,7 +345,11 @@
     {
       "id": "bid-for-connection",
       "term": "bid for connection",
-      "forms": ["Bid for Connection", "bids for connection", "bid for closeness"],
+      "forms": [
+        "Bid for Connection",
+        "bids for connection",
+        "bid for closeness"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "psychology",
@@ -214,7 +365,12 @@
     {
       "id": "turn-toward",
       "term": "turn toward (sb/sth)",
-      "forms": ["turned toward", "Turn Toward", "Turning Toward", "turning toward"],
+      "forms": [
+        "turned toward",
+        "Turn Toward",
+        "Turning Toward",
+        "turning toward"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "psychology",
@@ -230,7 +386,10 @@
     {
       "id": "terse",
       "term": "terse",
-      "forms": ["terse", "tersely"],
+      "forms": [
+        "terse",
+        "tersely"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -246,7 +405,10 @@
     {
       "id": "contempt",
       "term": "contempt",
-      "forms": ["Contempt", "contempt"],
+      "forms": [
+        "Contempt",
+        "contempt"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "psychology",
@@ -262,7 +424,11 @@
     {
       "id": "emotional-flooding",
       "term": "emotional flooding",
-      "forms": ["emotional flooding", "flooding", "flooded"],
+      "forms": [
+        "emotional flooding",
+        "flooding",
+        "flooded"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -278,7 +444,10 @@
     {
       "id": "devils-advocate",
       "term": "play devil's advocate",
-      "forms": ["Devil's Advocacy", "devil's advocate"],
+      "forms": [
+        "Devil's Advocacy",
+        "devil's advocate"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -294,7 +463,10 @@
     {
       "id": "tunnel-vision",
       "term": "tunnel-visioned",
-      "forms": ["tunnel-visioned", "tunnel vision"],
+      "forms": [
+        "tunnel-visioned",
+        "tunnel vision"
+      ],
       "pos": "adj. / noun [U]",
       "cefr": "C1",
       "register": "figurative",
@@ -310,7 +482,9 @@
     {
       "id": "sanctuary",
       "term": "sanctuary",
-      "forms": ["sanctuary"],
+      "forms": [
+        "sanctuary"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "literary",
@@ -324,9 +498,104 @@
       "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
     },
     {
+      "id": "leave-sb-on-read",
+      "term": "leave sb on read",
+      "forms": [
+        "on read"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "digital slang",
+      "domain": "Relational Idioms & Expressions",
+      "ukIpa": "/ˌliːv ɒn ˈred/",
+      "usIpa": "/ˌliːv ɑːn ˈred/",
+      "enDef": "to open and read a heartfelt message without sending any reply or warm acknowledgment for hours",
+      "zhDef": "已读不回（把伴侣用心的分享晾7小时不回会隐形侵蚀亲密账户）",
+      "example": "Even during a busy sprint, send a ten-second warm voice note instead of leaving a heartfelt message on read.",
+      "docQuote": "leaving a heartfelt message on read for 7 hours without acknowledgment",
+      "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
+    },
+    {
+      "id": "eye-rolling",
+      "term": "eye-rolling (eye-roll)",
+      "forms": [
+        "eye-rolling",
+        "eye-roll"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "B2",
+      "domain": "Gottman Conflict & Repair",
+      "ukIpa": "/ˈaɪ ˌrəʊ.lɪŋ/",
+      "usIpa": "/ˈaɪ ˌroʊ.lɪŋ/",
+      "enDef": "rotating one's eyes upward in dismissal or disgust—coded in Gottman's Love Lab as physical contempt and the #1 predictor of breakup",
+      "zhDef": "翻白眼嫌弃（戈特曼爱情实验室头号分手预测指标“轻蔑”的典型微表情，恋爱婚姻零容忍）",
+      "example": "Ban sarcasm and eye-rolling permanently from your partnership, even on exhausted nights.",
+      "docQuote": "Ban sarcasm, eye-rolling, and intellectual superiority permanently, even when exhausted.",
+      "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
+    },
+    {
+      "id": "stonewalling",
+      "term": "stonewalling",
+      "forms": [
+        "Stonewalling",
+        "stonewallers"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Gottman Conflict & Repair",
+      "ukIpa": "/ˈstəʊnˌwɔː.lɪŋ/",
+      "usIpa": "/ˈstoʊnˌwɔː.lɪŋ/",
+      "enDef": "shutting down behind an icy, unresponsive wall of silence mid-conflict; replace with a reassuring 25-minute soothing break",
+      "zhDef": "筑墙冷战（吵架心率超100时冷脸沉默失联，应用“带明确回归时间的25分钟温和暂停”替代）",
+      "example": "Replace cold stonewalling with a loving twenty-five-minute walk and an exact return timestamp.",
+      "docQuote": "Horseman 4: Stonewalling | Cold shutdown and blank silence (Heart rate over 100 bpm)",
+      "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
+    },
+    {
+      "id": "shunt",
+      "term": "shunt",
+      "forms": [
+        "shunts",
+        "shunt"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "physiology",
+      "domain": "Gottman Conflict & Repair",
+      "ukIpa": "/ʃʌnt/",
+      "usIpa": "/ʃʌnt/",
+      "enDef": "to divert blood flow away from calm cortical thinking and digestion into fight-or-flight limb muscles during stress arousal",
+      "zhDef": "（血液）应激分流转移（心率破百时血液流向四肢肌肉、前额叶共情思考能力断崖下降）",
+      "example": "During physiological flooding, adrenaline shunts blood away from higher reasoning circuits.",
+      "docQuote": "Adrenaline and cortisol surge into the bloodstream; blood shunts away from gut and higher cortical circuits toward large skeletal muscles.",
+      "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
+    },
+    {
+      "id": "savor",
+      "term": "savor (UK: savour)",
+      "forms": [
+        "savoring",
+        "savor"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Shared Future & Family Alignment",
+      "ukIpa": "/ˈseɪ.vər/",
+      "usIpa": "/ˈseɪ.vɚ/",
+      "enDef": "to appreciate and enjoy a warm moment, flavor, or season of youth slowly and fully",
+      "zhDef": "细细品味珍惜；尽情享受当下美好时光",
+      "example": "Automate long-term savings first, then create a guilt-free joy fund for savoring youth together.",
+      "docQuote": "Partner A equates a large cash buffer with never feeling powerless during crisis; Partner B equates shared experiences with savoring youth while healthy",
+      "sourceModule": "01-GOTTMAN-SCIENCE-BIDS-HORSEMEN-AND-REPAIR"
+    },
+    {
       "id": "reverence",
       "term": "reverence",
-      "forms": ["Reverence", "reverence"],
+      "forms": [
+        "Reverence",
+        "reverence"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -342,7 +611,9 @@
     {
       "id": "ironclad",
       "term": "ironclad",
-      "forms": ["ironclad"],
+      "forms": [
+        "ironclad"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "figurative",
@@ -358,7 +629,10 @@
     {
       "id": "zero-sum",
       "term": "zero-sum",
-      "forms": ["Zero-Sum", "zero-sum"],
+      "forms": [
+        "Zero-Sum",
+        "zero-sum"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "formal",
@@ -374,7 +648,10 @@
     {
       "id": "abstain-from",
       "term": "abstain from sth",
-      "forms": ["abstaining from", "abstain from"],
+      "forms": [
+        "abstaining from",
+        "abstain from"
+      ],
       "pos": "phrasal verb",
       "cefr": "C2",
       "register": "formal",
@@ -390,7 +667,9 @@
     {
       "id": "tapestry",
       "term": "tapestry",
-      "forms": ["tapestry"],
+      "forms": [
+        "tapestry"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "literary",
@@ -406,7 +685,9 @@
     {
       "id": "star-crossed-lovers",
       "term": "star-crossed lovers",
-      "forms": ["star-crossed lovers"],
+      "forms": [
+        "star-crossed lovers"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "literary",
@@ -422,7 +703,10 @@
     {
       "id": "spritz",
       "term": "spritz",
-      "forms": ["spritzed", "spritz"],
+      "forms": [
+        "spritzed",
+        "spritz"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "informal",
@@ -438,7 +722,10 @@
     {
       "id": "tearfulness",
       "term": "tearfulness",
-      "forms": ["tearfulness", "tearful"],
+      "forms": [
+        "tearfulness",
+        "tearful"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -454,7 +741,11 @@
     {
       "id": "baffling",
       "term": "baffling",
-      "forms": ["baffling", "baffle", "baffled"],
+      "forms": [
+        "baffling",
+        "baffle",
+        "baffled"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "interpersonal",
@@ -470,7 +761,11 @@
     {
       "id": "code-switching",
       "term": "code-switching",
-      "forms": ["Code-switching", "code-switching", "code-switch"],
+      "forms": [
+        "Code-switching",
+        "code-switching",
+        "code-switch"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -484,9 +779,121 @@
       "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
     },
     {
+      "id": "endearment",
+      "term": "endearment (term of endearment)",
+      "forms": [
+        "endearments"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/ɪnˈdɪə.mənt/",
+      "usIpa": "/ɪnˈdɪr.mənt/",
+      "enDef": "an affectionate nickname or loving phrase (such as hbiba, mon coeur, or baobei) spoken between partners",
+      "zhDef": "爱称；亲昵称呼语",
+      "example": "Weaving Darija, French, and Mandarin endearments into daily talk creates a warm private language.",
+      "docQuote": "Spoken endearments, animated storytelling, visible celebration and hospitality",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
+      "id": "halal",
+      "term": "Halal",
+      "forms": [
+        "Halal"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "cultural",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/həˈlɑːl/",
+      "usIpa": "/həˈlɑːl/",
+      "enDef": "prepared in accordance with Islamic dietary law—strictly free of pork, lard, blood, and alcohol-based cooking wine",
+      "zhDef": "清真的（不含猪肉、猪油及料酒酒精的清真饮食规范，主动替伴侣核实菜品是极深的安全感）",
+      "example": "Proactively checking whether restaurant stir-fries use lard or cooking wine honors your partner's Halal comfort.",
+      "docQuote": "Asking clearly on her behalf (\"请问这道菜有用猪油或者料酒吗？女朋友是清真饮食\") communicates unmistakable care and protection.",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
+      "id": "iftar-ftour",
+      "term": "Iftar / Ftour",
+      "forms": [
+        "Ftour",
+        "Iftar",
+        "ftourek"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "cultural",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/ɪfˈtɑːr/",
+      "usIpa": "/ɪfˈtɑːr/",
+      "enDef": "the warm sunset meal breaking the daily Ramadan fast, celebrated in Morocco with dates, Harira soup, pastries, and mint tea",
+      "zhDef": "斋月日落开斋餐（摩洛哥称 Ftour，日落时发送一句 Saha ftourek 祝福极显贴心）",
+      "example": "Sending a warm sunset note as she sits down to Ftour bridges seven timezones effortlessly.",
+      "docQuote": "Send a warm \"Ramadan Mubarak\" as the month begins and \"Saha ftourek!\" (\"Enjoy your breaking of the fast!\") at sunset.",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
+      "id": "promenade",
+      "term": "promenade (seaside promenade)",
+      "forms": [
+        "promenades"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/ˌprɒm.əˈnɑːd/",
+      "usIpa": "/ˌprɑː.məˈneɪd/",
+      "enDef": "a wide paved pedestrian walkway along an oceanfront or riverfront built for leisurely sunset strolls",
+      "zhDef": "海滨步道；滨江漫步长廊（如拉巴特大西洋海滨Corniche与上海外滩/徐汇滨江步道）",
+      "example": "Screen-share a virtual walk along childhood streets and Atlantic seaside promenades on weekend video dates.",
+      "docQuote": "walk each other virtually past your elementary schools, favorite childhood bakeries, seaside promenades in Rabat/Casablanca",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
+      "id": "patisserie",
+      "term": "patisserie",
+      "forms": [
+        "patisserie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/pəˈtɪs.ər.i/",
+      "usIpa": "/pəˈtiː.sɚ.i/",
+      "enDef": "a French- or Moroccan-style bakery specializing in fine pastries, tarts, and almond confections",
+      "zhDef": "法式精致糕点店（在摩洛哥可通过本地配送软件给伴侣订一份鲜花或甜点制造惊喜）",
+      "example": "Ordering fresh flowers or almond pastries from a local Rabat patisserie brightens an exam week from afar.",
+      "docQuote": "Local florist/patisserie delivery via local apps on big weeks",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
+      "id": "couscous",
+      "term": "couscous",
+      "forms": [
+        "Couscous",
+        "couscous"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Cross-Cultural & Long-Distance Love",
+      "ukIpa": "/ˈkʊs.kʊs/",
+      "usIpa": "/ˈkuːs.kuːs/",
+      "enDef": "steamed fine semolina granules served piled beneath tender braised meat and seven vegetables at Moroccan Friday family lunches",
+      "zhDef": "摩洛哥库斯库斯蒸粗麦粉（摩洛哥家庭周五团聚午餐的国菜象征，围坐大盘用勺取正前方三角区）",
+      "example": "Sharing Friday family couscous in Rabat is one of the warmest hospitality traditions on Earth.",
+      "docQuote": "if eating traditional tagine or Friday Couscous from a communal platter, eat with your right hand (or spoon for couscous) from the triangle directly in front of you",
+      "sourceModule": "02-CHINA-MOROCCO-CROSS-CULTURAL-AND-LDR-LOVE"
+    },
+    {
       "id": "ambush",
       "term": "ambush",
-      "forms": ["ambush", "ambushed"],
+      "forms": [
+        "ambush",
+        "ambushed"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "figurative",
@@ -502,7 +909,10 @@
     {
       "id": "sidelined",
       "term": "sideline",
-      "forms": ["sidelined", "sideline"],
+      "forms": [
+        "sidelined",
+        "sideline"
+      ],
       "pos": "verb [T] / adj.",
       "cefr": "C1",
       "register": "figurative",
@@ -518,7 +928,9 @@
     {
       "id": "coin-flip",
       "term": "coin flip",
-      "forms": ["coin flip"],
+      "forms": [
+        "coin flip"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "idiom",
@@ -534,7 +946,10 @@
     {
       "id": "stipend",
       "term": "stipend",
-      "forms": ["stipends", "stipend"],
+      "forms": [
+        "stipends",
+        "stipend"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "formal",
@@ -550,7 +965,9 @@
     {
       "id": "scrutiny",
       "term": "scrutiny",
-      "forms": ["scrutiny"],
+      "forms": [
+        "scrutiny"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -566,7 +983,9 @@
     {
       "id": "betrothal",
       "term": "betrothal",
-      "forms": ["betrothal"],
+      "forms": [
+        "betrothal"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "formal",
@@ -582,7 +1001,11 @@
     {
       "id": "weigh-in",
       "term": "weigh in (on sth)",
-      "forms": ["weigh in", "weighing in", "weighed in"],
+      "forms": [
+        "weigh in",
+        "weighing in",
+        "weighed in"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "idiom",
@@ -598,7 +1021,10 @@
     {
       "id": "throw-sb-under-the-bus",
       "term": "throw sb under the bus",
-      "forms": ["throw your partner under the bus", "throw under the bus"],
+      "forms": [
+        "throw your partner under the bus",
+        "throw under the bus"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -614,7 +1040,11 @@
     {
       "id": "appease",
       "term": "appease",
-      "forms": ["appease", "appeasing", "appeased"],
+      "forms": [
+        "appease",
+        "appeasing",
+        "appeased"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "formal",
@@ -630,7 +1060,12 @@
     {
       "id": "cave-to",
       "term": "cave (in) to sth",
-      "forms": ["caves to", "cave to", "caving to", "caved to"],
+      "forms": [
+        "caves to",
+        "cave to",
+        "caving to",
+        "caved to"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "idiom",
@@ -641,6 +1076,61 @@
       "zhDef": "向（压力、道德绑架）屈服；顶不住压力而妥协让步",
       "example": "When both partners hold warm boundaries and refuse to cave to guilt-tripping, family respect actually grows.",
       "docQuote": "Either partner routinely caves to parental guilt-tripping at the expense of their partner's peace",
+      "sourceModule": "03-SHARED-FUTURE-CONVERSATIONS-AND-COMMITMENT"
+    },
+    {
+      "id": "mundane",
+      "term": "mundane",
+      "forms": [
+        "mundane"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Shared Future & Family Alignment",
+      "ukIpa": "/mʌnˈdeɪn/",
+      "usIpa": "/mʌnˈdeɪn/",
+      "enDef": "ordinary, everyday, unglamorous—like Tuesday grocery runs, laundry, and rainy errands where real compatibility lives",
+      "zhDef": "日常平淡琐碎的（在同一个屋檐下度过4-8周普通周二的柴米油盐，比豪华度假更能检验长期默契）",
+      "example": "Test mundane weekday compatibility under one roof for a month before making permanent cross-border leaps.",
+      "docQuote": "Only ever interacted on short high-adrenaline holiday trips with zero mundane routine",
+      "sourceModule": "03-SHARED-FUTURE-CONVERSATIONS-AND-COMMITMENT"
+    },
+    {
+      "id": "triangulate",
+      "term": "triangulate (family triangulation)",
+      "forms": [
+        "Triangulating",
+        "triangulating"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Shared Future & Family Alignment",
+      "ukIpa": "/traɪˈæŋ.ɡjə.leɪt/",
+      "usIpa": "/traɪˈæŋ.ɡjə.leɪt/",
+      "enDef": "pitting your partner and your parents against each other by blaming one side when talking to the other instead of standing united",
+      "zhDef": "在伴侣与父母两边传话甩锅挑起对立（成熟伴侣各自出面温和挡住原生家庭压力，绝不把伴侣推出来当挡箭牌）",
+      "example": "Never triangulate between your parents and your partner; absorb family questions yourself as one united team.",
+      "docQuote": "Family Situation | Weak / Triangulating Response (Creates Resentment) | United-Team Adult Response",
+      "sourceModule": "03-SHARED-FUTURE-CONVERSATIONS-AND-COMMITMENT"
+    },
+    {
+      "id": "harbor",
+      "term": "safest harbor",
+      "forms": [
+        "safest harbor",
+        "harbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Shared Future & Family Alignment",
+      "ukIpa": "/ˈseɪ.fɪst ˈhɑː.bər/",
+      "usIpa": "/ˈseɪ.fəst ˈhɑːr.bɚ/",
+      "enDef": "a sheltered refuge where partners protect and comfort each other unconditionally during layoffs, illness, or external storms",
+      "zhDef": "最安心的避风港",
+      "example": "Discuss ahead of time how you will show up as each other's safest harbor during career or health storms.",
+      "docQuote": "If one of us faces a layoff, visa delay, burnout, or illness, how do we step up as each other's safest harbor?",
       "sourceModule": "03-SHARED-FUTURE-CONVERSATIONS-AND-COMMITMENT"
     }
   ]

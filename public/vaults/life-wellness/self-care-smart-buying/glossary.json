@@ -170,6 +170,96 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "erratic",
+      "term": "erratic",
+      "forms": [
+        "erratic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/ɪˈræt.ɪk/",
+      "usIpa": "/ɪˈræt̬.ɪk/",
+      "enDef": "irregular, unpredictable, and shifting wildly in timing from day to day",
+      "zhDef": "作息紊乱无规律的；忽早忽晚不稳定的",
+      "example": "Youthful resilience temporarily hides the metabolic damage of erratic sleep schedules.",
+      "docQuote": "Throughout your twenties, biological resilience masks poor ergonomics, erratic sleep, harsh face washes, skipped dental cleanings",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "calcify",
+      "term": "calcify",
+      "forms": [
+        "calcifies",
+        "calcified",
+        "Calcified"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ˈkæl.sɪ.faɪ/",
+      "usIpa": "/ˈkæl.sə.faɪ/",
+      "enDef": "to harden into stone-like mineral deposits through the precipitation of calcium salts",
+      "zhDef": "钙化硬结（软牙菌斑在唾液钙磷离子作用下48小时内硬化成刷不掉的牙结石）",
+      "example": "Unflossed plaque along the gumline calcifies into stubborn tartar within two days.",
+      "docQuote": "uncleaned subgingival plaque calcifies into irreversible bone-resorbing tartar",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "alveolar-bone",
+      "term": "alveolar bone",
+      "forms": [
+        "alveolar bone"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dentistry",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ælˈviː.ə.lə bəʊn/",
+      "usIpa": "/ælˈviː.ə.lɚ boʊn/",
+      "enDef": "the specialized ridge of jawbone containing the tooth sockets that anchors teeth firmly in place",
+      "zhDef": "牙槽骨（包裹固定牙根的颌骨组织，慢性牙周炎一旦吸收便不可自然再生）",
+      "example": "Biannual ultrasonic scaling protects alveolar bone from silent periodontal erosion.",
+      "docQuote": "Painless chronic periodontitis silently erodes alveolar bone until teeth loosen at 40",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "herniation",
+      "term": "herniation (disc herniation)",
+      "forms": [
+        "herniation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/ˌhɜː.niˈeɪ.ʃən/",
+      "usIpa": "/ˌhɝː.niˈeɪ.ʃən/",
+      "enDef": "rupture or protrusion of the soft inner core of a spinal disc outward against nearby nerve roots",
+      "zhDef": "椎间盘突出（久坐与核心薄弱者在弯腰提重物时易突发急性腰突）",
+      "example": "Years of slumped coding weaken lumbar discs and raise the risk of acute lumbar herniation.",
+      "docQuote": "Acute lumbar herniation when bending over; chronic neck tension headaches",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ruthlessly",
+      "term": "ruthlessly",
+      "forms": [
+        "ruthlessly"
+      ],
+      "pos": "adv.",
+      "cefr": "C1",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/ˈruːθ.ləs.li/",
+      "usIpa": "/ˈruːθ.ləs.li/",
+      "enDef": "decisively and without hesitation or sentimental attachment when cutting waste",
+      "zhDef": "毫不留情地；果断砍掉冗余地",
+      "example": "Spend generously on mattresses and chairs while cutting ruthlessly on flashy brand-logo markups.",
+      "docQuote": "Cut ruthlessly on brand-logo markups and low-frequency status goods.",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "stratum-corneum",
       "term": "stratum corneum",
       "forms": [
@@ -355,6 +445,230 @@
       "zhDef": "（老式梭织机织出的自锁布边）赤耳丹宁，锁边牛仔布（质感挺括、久穿不松垮的深色原牛面料）",
       "example": "A pair of dark un-distressed rinse selvedge denim jeans pairs effortlessly with an Oxford shirt or unstructured blazer.",
       "docQuote": "Cotton twill chinos (2% elastane), technical 4-way stretch elastomultiester (e.g., Lululemon ABC / Commission Warpstreme style), tropical wool trousers, dark un-distressed raw/rinse selvedge denim",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "retinol",
+      "term": "retinol",
+      "forms": [
+        "Retinol",
+        "retinol"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "dermatology",
+      "domain": "Clinical Skincare & Dermatology",
+      "ukIpa": "/ˈret.ɪ.nɒl/",
+      "usIpa": "/ˈret̬.ən.ɑːl/",
+      "enDef": "a topical vitamin A derivative clinically proven to accelerate epidermal turnover, regulate oil, and stimulate dermal collagen",
+      "zhDef": "视黄醇；A醇（抗光老化促胶原的金标准成分，仅限晚间干脸建立耐受使用）",
+      "example": "Start low-strength retinol every third night over moisturizer and always wear sunscreen the next morning.",
+      "docQuote": "Pea-Sized Retinol (0.1%-0.3%) on completely dry skin",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "salicylic-acid",
+      "term": "salicylic acid (BHA)",
+      "forms": [
+        "Salicylic Acid",
+        "BHA"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "dermatology",
+      "domain": "Clinical Skincare & Dermatology",
+      "ukIpa": "/ˌsæl.ɪˈsɪl.ɪk ˈæs.ɪd/",
+      "usIpa": "/ˌsæl.əˈsɪl.ɪk ˈæs.ɪd/",
+      "enDef": "an oil-soluble beta-hydroxy acid that penetrates sebum-clogged pores to dissolve blackheads and calm inflammation",
+      "zhDef": "水杨酸（脂溶性酸，能深入油脂毛孔疏通黑头与闭口粉刺）",
+      "example": "Dabbing two percent salicylic acid onto an oily T-zone twice a week clears blackheads without tearing pore strips.",
+      "docQuote": "Lipophilic beta-hydroxy acid; penetrates sebum-filled pores to dissolve keratin/oil plugs and reduce inflammation",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "niacinamide",
+      "term": "niacinamide",
+      "forms": [
+        "Niacinamide",
+        "niacinamide"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dermatology",
+      "domain": "Clinical Skincare & Dermatology",
+      "ukIpa": "/ˌnaɪ.əˈsɪn.ə.maɪd/",
+      "usIpa": "/ˌnaɪ.əˈsɪn.ə.maɪd/",
+      "enDef": "vitamin B3 amide used at 2% to 5% in skincare to strengthen barrier lipids, calm redness, and curb excess oil",
+      "zhDef": "烟酰胺（维生素B3衍生物，兼具控油、强韧皮肤屏障与提亮肤色功效）",
+      "example": "A lightweight lotion with four percent niacinamide balances T-zone shine in humid summers.",
+      "docQuote": "Niacinamide (烟酰胺 2–5%, regulates sebum and strengthens barrier)",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "contraindication",
+      "term": "contraindication (contraindicated)",
+      "forms": [
+        "Contraindications",
+        "contraindicated"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Skincare & Dermatology",
+      "ukIpa": "/ˌkɒn.trə.ɪn.dɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌkɑːn.trə.ɪn.dəˈkeɪ.ʃən/",
+      "enDef": "a medical condition or circumstance (such as pregnancy or broken skin) under which a drug or active ingredient must not be used",
+      "zhDef": "禁忌证；禁用情形（如孕期绝对禁用视黄醇/维A酸类产品）",
+      "example": "Pregnancy is an absolute contraindication for topical and oral retinoids.",
+      "docQuote": "never combine on same night with AHA/BHA; contraindicated in pregnancy",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "caries",
+      "term": "caries (dental caries)",
+      "forms": [
+        "Caries",
+        "caries"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dentistry",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ˈkeə.riːz/",
+      "usIpa": "/ˈker.iːz/",
+      "enDef": "bacterial acid decay and demineralization of tooth enamel and dentin; cavities",
+      "zhDef": "龋齿；蛀牙（成年人最易在牙缝邻面隐蔽发生，需靠牙线预防与咬翼片早查）",
+      "example": "Bitewing X-rays detect early interproximal caries long before a tooth starts aching.",
+      "docQuote": "Every 6-12 months ultrasonic scaling and Bitewing X-ray caries check",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "pulpitis",
+      "term": "pulpitis",
+      "forms": [
+        "Pulpitis",
+        "pulpitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dentistry",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/pʌlˈpaɪ.tɪs/",
+      "usIpa": "/pʌlˈpaɪ.t̬əs/",
+      "enDef": "painful bacterial inflammation of the inner dental nerve pulp caused by deep untreated decay, typically requiring root canal therapy",
+      "zhDef": "牙髓炎（深龋穿髓引发夜间自发剧痛，往往需做显微根管治疗加全瓷冠）",
+      "example": "Catching a shallow cavity early for 400 yuan prevents agonizing midnight pulpitis and a 6,000-yuan root canal.",
+      "docQuote": "2. Pulpitis: Bacterial invasion of pulp nerve | Spontaneous throbbing night pain",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "gingival-sulcus",
+      "term": "gingival sulcus (gum sulcus)",
+      "forms": [
+        "gingival sulcus",
+        "gum sulcus",
+        "gingival crevice"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "dentistry",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ˈdʒɪn.dʒɪ.vəl ˈsʌl.kəs/",
+      "usIpa": "/ˈdʒɪn.dʒə.vəl ˈsʌl.kəs/",
+      "enDef": "the shallow V-shaped moat one to two millimeters deep where the gum margin meets the neck of the tooth",
+      "zhDef": "龈沟（牙龈边缘与牙颈交界的1-2毫米浅沟，巴氏刷牙法与C字牙线清洁的核心死角）",
+      "example": "Angle sonic bristles at forty-five degrees so they sweep plaque gently out of the gingival sulcus.",
+      "docQuote": "Angle bristles at 45 degrees toward the gumline so bristle tips sit right at the gingival sulcus.",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "impacted-wisdom-tooth",
+      "term": "impacted (wisdom tooth)",
+      "forms": [
+        "Impacted",
+        "impacted"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "dentistry",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ɪmˈpæk.tɪd/",
+      "usIpa": "/ɪmˈpæk.tɪd/",
+      "enDef": "wedged sideways or trapped partially beneath gum and jawbone so the tooth cannot erupt upright, threatening the adjacent molar",
+      "zhDef": "阻生的（如水平或近中倾斜阻生智齿，极易顶坏前邻第二磨牙）",
+      "example": "Extract horizontally impacted wisdom teeth before thirty-five while bone healing is still rapid.",
+      "docQuote": "Impacted Wisdom Teeth (阻生智齿): Take a panoramic X-ray (曲面断层片).",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "seborrheic-dermatitis",
+      "term": "seborrheic dermatitis",
+      "forms": [
+        "seborrheic dermatitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dermatology",
+      "domain": "Clinical Skincare & Dermatology",
+      "ukIpa": "/ˌseb.əˈriː.ɪk ˌdɜː.məˈtaɪ.tɪs/",
+      "usIpa": "/ˌseb.əˈriː.ɪk ˌdɝː.məˈtaɪ.t̬əs/",
+      "enDef": "itchy, oily scalp flaking and redness driven by Malassezia yeast overgrowth rather than dryness, treated with ketoconazole",
+      "zhDef": "脂溢性皮炎（头皮油腻发痒伴大块头屑的常见真菌性炎症，可用2%酮康唑洗剂控制）",
+      "example": "Leaving two percent ketoconazole shampoo on the scalp for five minutes clears seborrheic dermatitis.",
+      "docQuote": "Flaking accompanied by scalp itching or redness is usually Malassezia yeast overgrowth (seborrheic dermatitis 脂溢性皮炎), not \"dry scalp\".",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "tweezers",
+      "term": "tweezers",
+      "forms": [
+        "tweezers"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ˈtwiː.zəz/",
+      "usIpa": "/ˈtwiː.zɚz/",
+      "enDef": "small spring metal pincers used to pluck stray eyebrow hairs",
+      "zhDef": "镊子；眉夹（可修眉心杂毛，但严禁用镊子生拔鼻毛以防面部危险三角区感染）",
+      "example": "Use a rotary electric trimmer inside nostrils and save tweezers strictly for stray hairs between your eyebrows.",
+      "docQuote": "never pluck nose hairs with tweezers—folliculitis inside the nasal vestibule connects via valveless veins to the cavernous sinus",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "cuticle",
+      "term": "cuticle (hangnail)",
+      "forms": [
+        "Cuticles",
+        "cuticles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Preventive Dentistry & Grooming",
+      "ukIpa": "/ˈkjuː.tɪ.kəl/",
+      "usIpa": "/ˈkjuː.t̬ɪ.kəl/",
+      "enDef": "the thin rim of skin framing the base and sides of a fingernail that splits into hangnails when dry",
+      "zhDef": "指甲边缘角质皮（干燥摩擦易起倒刺，应用指甲刀贴根平剪并涂护手霜）",
+      "example": "Apply urea hand cream in winter so dry cuticles stop splitting into painful hangnails.",
+      "docQuote": "Apply urea/glycerin hand cream if cuticles split (倒刺 comes from friction and dryness, NOT vitamin deficiency",
+      "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
+    },
+    {
+      "id": "hopsack",
+      "term": "hopsack",
+      "forms": [
+        "hopsack"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "menswear",
+      "domain": "Smart-Casual Fabrics & Tailoring",
+      "ukIpa": "/ˈhɒp.sæk/",
+      "usIpa": "/ˈhɑːp.sæk/",
+      "enDef": "an open, airy basket-weave wool fabric prized for unstructured smart-casual blazers because it resists wrinkles and breathes well",
+      "zhDef": "啤酒花麻袋纹松织羊毛呢（透气抗皱、哑光有颗粒感，最适合做不呆板的休闲单西）",
+      "example": "An unstructured navy hopsack blazer dresses up a white tee or chinos without looking like a wedding suit.",
+      "docQuote": "Unstructured navy/charcoal hopsack blazer, water-repellent field/Harrington jacket",
       "sourceModule": "01-SKIN-DENTAL-GROOMING-AND-WARDROBE"
     },
     {
@@ -544,6 +858,79 @@
       "sourceModule": "02-HIGH-ROI-HOME-APPLIANCES-AND-TECH"
     },
     {
+      "id": "retrofitting",
+      "term": "retrofit",
+      "forms": [
+        "Retrofitting",
+        "retrofit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/ˈret.rəʊ.fɪt/",
+      "usIpa": "/ˈret.roʊ.fɪt/",
+      "enDef": "to add upgraded plumbing, valves, or hardware into an already finished cabinet or room",
+      "zhDef": "后期加装改造（如在已有橱柜下加装三通角阀接入洗碗机或扫拖机器人自动上下水）",
+      "example": "Retrofitting a dual-outlet angle valve under the kitchen sink lets you add a dishwasher in twenty minutes.",
+      "docQuote": "Retrofitting a 3-way water tee (三通角阀) takes 15 minutes if planned upfront, whereas discovering a missing drain forces years of manual tank dumping.",
+      "sourceModule": "02-HIGH-ROI-HOME-APPLIANCES-AND-TECH"
+    },
+    {
+      "id": "rinse-aid",
+      "term": "rinse aid",
+      "forms": [
+        "rinse aid",
+        "Rinse Aid"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/ˈrɪns eɪd/",
+      "usIpa": "/ˈrɪns eɪd/",
+      "enDef": "a non-ionic surfactant liquid dispensed during a dishwasher's final hot rinse so water sheets off glassware cleanly without spots",
+      "zhDef": "洗碗机漂洗剂/亮碟剂（降低水表面张力加速烘干、防玻璃杯留水渍的耗材）",
+      "example": "Refill dishwasher rinse aid and softening salt monthly so wine glasses dry crystal-clear.",
+      "docQuote": "Separate Dish Powder + Rinse Aid + Softening Salt (洗碗粉 + 漂洗剂 + 软水盐)",
+      "sourceModule": "02-HIGH-ROI-HOME-APPLIANCES-AND-TECH"
+    },
+    {
+      "id": "lint",
+      "term": "lint",
+      "forms": [
+        "lint",
+        "Lint"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/lɪnt/",
+      "usIpa": "/lɪnt/",
+      "enDef": "fine loose cotton/wool fluff, dust, and hair shed from clothing during tumbling that must be trapped by multi-layer dryer filters",
+      "zhDef": "衣物绒毛絮（独立热泵烘干机靠多层绒毛滤网彻底收集棉絮与宠毛，切忌买无滤网冷凝一体机）",
+      "example": "Wipe the inner-door lint screen clean after every heat-pump dryer cycle so airflow stays strong.",
+      "docQuote": "Multi-layer fine lint cage (四重/五重绒毛收集器)",
+      "sourceModule": "02-HIGH-ROI-HOME-APPLIANCES-AND-TECH"
+    },
+    {
+      "id": "reverse-osmosis",
+      "term": "reverse osmosis (RO)",
+      "forms": [
+        "Reverse Osmosis",
+        "RO"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Appliances, Sleep & Ergonomics",
+      "ukIpa": "/rɪˌvɜːs ɒzˈməʊ.sɪs/",
+      "usIpa": "/rɪˌvɝːs ɑːzˈmoʊ.sɪs/",
+      "enDef": "high-precision water filtration forcing tap water across a 0.0001-micron semipermeable membrane that blocks heavy metals, scale ions, and bacteria",
+      "zhDef": "反渗透（RO净水核心技术，过滤精度0.0001微米，彻底去除水垢钙镁离子与重金属）",
+      "example": "An 800G tankless reverse osmosis purifier eliminates kettle limescale permanently.",
+      "docQuote": "Reverse Osmosis (0.0001 μm pore diameter) strips virtually everything except H2O molecules.",
+      "sourceModule": "02-HIGH-ROI-HOME-APPLIANCES-AND-TECH"
+    },
+    {
       "id": "solvency",
       "term": "solvency",
       "forms": [
@@ -713,6 +1100,97 @@
       "zhDef": "（保险合同的）依法解除，撤销商保合同（如因曾外借医保卡替父母买高血压/糖尿病药留下慢病记录而未告知，理赔时触发拒赔并解约）",
       "example": "Lending your social medical insurance card to a relative for hypertension medicine can trigger policy rescission when you file a claim years later.",
       "docQuote": "Buying a box of blood-pressure, statin, or diabetes medication for your parents using your social medical insurance card writes a permanent outpatient chronic-disease pharmacy record under your legal ID, which triggers automatic claim investigation and rescission years later!",
+      "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
+    },
+    {
+      "id": "meticulous",
+      "term": "meticulous",
+      "forms": [
+        "meticulous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/məˈtɪk.jə.ləs/",
+      "usIpa": "/məˈtɪk.jə.ləs/",
+      "enDef": "showing thorough, careful attention to every small detail",
+      "zhDef": "细致入微的；一丝不苟的",
+      "example": "Once you find a meticulous biweekly cleaner, lock in a recurring schedule with color-coded cloths.",
+      "docQuote": "Once you find a meticulous, punctual cleaner on a reputable platform, lock in a fixed-person biweekly subscription",
+      "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
+    },
+    {
+      "id": "colonoscopy",
+      "term": "colonoscopy",
+      "forms": [
+        "Colonoscopy",
+        "colonoscopy",
+        "gastro-colonoscopy"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/ˌkəʊ.ləˈnɒs.kə.pi/",
+      "usIpa": "/ˌkoʊ.ləˈnɑː.skə.pi/",
+      "enDef": "a painless sedated endoscopic inspection of the large intestine that detects and snips precancerous polyps on the spot",
+      "zhDef": "结肠镜检查（无痛胃肠镜联查可直接切除腺瘤性息肉，阻断未来5-10年肠癌风险）",
+      "example": "Scheduling one baseline painless gastroscopy and colonoscopy around thirty-five prevents gastrointestinal cancer.",
+      "docQuote": "Painless Gastroscopy & Colonoscopy (无痛胃肠镜)",
+      "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
+    },
+    {
+      "id": "breadwinner",
+      "term": "breadwinner",
+      "forms": [
+        "Breadwinner",
+        "breadwinners"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/ˈbredˌwɪn.ər/",
+      "usIpa": "/ˈbredˌwɪn.ɚ/",
+      "enDef": "the primary income earner whose salary supports the household's mortgage and living expenses, and who must be insured first",
+      "zhDef": "家庭经济支柱；顶梁柱（配置定期寿险与重疾险时应绝对优先保障家庭主要收入来源者）",
+      "example": "Always insure the household breadwinners with term life and critical illness coverage before buying children's savings plans.",
+      "docQuote": "You—the 32-year-old primary income earner—are your family's largest financial asset. Always insure the breadwinners first.",
+      "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
+    },
+    {
+      "id": "beneficiary",
+      "term": "beneficiary",
+      "forms": [
+        "beneficiaries",
+        "beneficiary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/ˌben.ɪˈfɪʃ.ər.i/",
+      "usIpa": "/ˌben.əˈfɪʃ.i.er.i/",
+      "enDef": "the specific family member explicitly named on a life or accident insurance policy to receive payout funds directly without probate delays",
+      "zhDef": "指定保险受益人（投保寿险与意外险时务必明确填写指定受益人，避免走繁琐的法定继承公证）",
+      "example": "Name explicit beneficiaries on your term life policy rather than leaving it on default statutory inheritance.",
+      "docQuote": "verify beneficiary designations (指定受益人 rather than slow statutory inheritance 法定继承) on Term Life and Accident policies.",
+      "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
+    },
+    {
+      "id": "hubris",
+      "term": "hubris",
+      "forms": [
+        "hubris"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "domain": "Medical Screening, Insurance & Finance",
+      "ukIpa": "/ˈhjuː.brɪs/",
+      "usIpa": "/ˈhjuː.brɪs/",
+      "enDef": "excessive overconfidence in one's ability to outsmart markets or beat statistical odds",
+      "zhDef": "盲目傲慢自负（如高估自己择时炒股或加杠杆战胜市场的能力）",
+      "example": "Broad low-fee index ETFs protect smart engineers from costly stock-picking hubris.",
+      "docQuote": "resist three classic programmer traps: stock-picking hubris, leveraged options/crypto gambling, and holding >25% of net worth in your current employer's vested stock",
       "sourceModule": "03-SERVICES-INSURANCE-AND-PERSONAL-FINANCE"
     }
   ]

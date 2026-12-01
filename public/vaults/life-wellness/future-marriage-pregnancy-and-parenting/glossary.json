@@ -6,7 +6,11 @@
     {
       "id": "apostille",
       "term": "Apostille",
-      "forms": ["Apostille", "Apostilles", "Apostilled"],
+      "forms": [
+        "Apostille",
+        "Apostilles",
+        "Apostilled"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "legal",
@@ -22,7 +26,10 @@
     {
       "id": "epidural",
       "term": "epidural",
-      "forms": ["epidural", "epidurals"],
+      "forms": [
+        "epidural",
+        "epidurals"
+      ],
       "pos": "noun [C] / adj.",
       "cefr": "C1",
       "register": "medical",
@@ -38,7 +45,10 @@
     {
       "id": "transition-stacking",
       "term": "transition stacking",
-      "forms": ["Transition Stacking", "transition stacking"],
+      "forms": [
+        "Transition Stacking",
+        "transition stacking"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "psychology",
@@ -54,7 +64,9 @@
     {
       "id": "fecundability",
       "term": "fecundability",
-      "forms": ["fecundability"],
+      "forms": [
+        "fecundability"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -70,7 +82,9 @@
     {
       "id": "aneuploidy",
       "term": "aneuploidy",
-      "forms": ["aneuploidy"],
+      "forms": [
+        "aneuploidy"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -86,7 +100,9 @@
     {
       "id": "de-novo",
       "term": "de novo",
-      "forms": ["de novo"],
+      "forms": [
+        "de novo"
+      ],
       "pos": "adj. / adv.",
       "cefr": "C2",
       "register": "scientific",
@@ -102,7 +118,10 @@
     {
       "id": "maternal-gatekeeping",
       "term": "maternal gatekeeping",
-      "forms": ["Maternal Gatekeeping", "maternal gatekeeping"],
+      "forms": [
+        "Maternal Gatekeeping",
+        "maternal gatekeeping"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -118,7 +137,11 @@
     {
       "id": "swaddle",
       "term": "swaddle",
-      "forms": ["swaddling", "swaddle", "Swaddle"],
+      "forms": [
+        "swaddling",
+        "swaddle",
+        "Swaddle"
+      ],
       "pos": "verb [T] / noun [C]",
       "cefr": "C1",
       "register": "everyday",
@@ -134,7 +157,9 @@
     {
       "id": "prolactin",
       "term": "prolactin",
-      "forms": ["prolactin"],
+      "forms": [
+        "prolactin"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -150,7 +175,9 @@
     {
       "id": "martyrdom",
       "term": "martyrdom",
-      "forms": ["martyrdom"],
+      "forms": [
+        "martyrdom"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -164,9 +191,162 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "morning-sickness",
+      "term": "morning sickness",
+      "forms": [
+        "morning sickness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "domain": "Obstetrics & Pregnancy",
+      "ukIpa": "/ˈmɔː.nɪŋ ˌsɪk.nəs/",
+      "usIpa": "/ˈmɔːr.nɪŋ ˌsɪk.nəs/",
+      "enDef": "nausea and vomiting triggered by surging HCG hormones during the first trimester of pregnancy, occurring at any hour of day or night",
+      "zhDef": "孕吐；早孕恶心呕吐反应（孕早期HCG翻倍所致，丈夫应主动包揽全部厨房油烟与洗碗家务）",
+      "example": "Taking over kitchen cooking and keeping dry crackers bedside eases first-trimester morning sickness.",
+      "docQuote": "Googles morning sickness only after his wife is already vomiting at Week 7, freezes when relatives pressure her against an epidural",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trimester",
+      "term": "trimester (fourth trimester)",
+      "forms": [
+        "trimester",
+        "trimesters",
+        "Trimester"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "obstetrics",
+      "domain": "Obstetrics & Pregnancy",
+      "ukIpa": "/traɪˈmes.tər/",
+      "usIpa": "/traɪˈmes.tɚ/",
+      "enDef": "each three-month stage of pregnancy (1st, 2nd, 3rd), plus the crucial 12-week 'fourth trimester' of maternal and newborn recovery after birth",
+      "zhDef": "孕期三个月阶段（孕早/中/晚期；产后0-12周常被称为需重点守护的“第四孕期”）",
+      "example": "Protecting five continuous hours of sleep for your wife every night transforms the fourth trimester.",
+      "docQuote": "navigate all three trimesters as an active obstetric partner, advocate for evidence-based pain relief during delivery, and guard her physical and psychological recovery across the Fourth Trimester",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fumble",
+      "term": "fumble",
+      "forms": [
+        "fumbles",
+        "fumble"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "domain": "Co-Parenting Dynamics",
+      "ukIpa": "/ˈfʌm.bəl/",
+      "usIpa": "/ˈfʌm.bəl/",
+      "enDef": "to handle something clumsily or awkwardly with inexperienced hands on the first few tries",
+      "zhDef": "手忙脚乱地摸索；笨手笨脚没弄好（新手爸爸换尿布前三次笨拙很正常，切勿因此退缩当甩手掌柜）",
+      "example": "Every new father fumbles his first three diapers; staying in the game builds lifelong competence.",
+      "docQuote": "When a new father fumbles a diaper or soothing attempt on Day 3 and retreats behind \"You're naturally better at this than me,\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "gestation",
+      "term": "gestation",
+      "forms": [
+        "gestation",
+        "gestational",
+        "Gestational"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "obstetrics",
+      "domain": "Obstetrics & Pregnancy",
+      "ukIpa": "/dʒesˈteɪ.ʃən/",
+      "usIpa": "/dʒesˈteɪ.ʃən/",
+      "enDef": "the forty-week biological process of carrying and nourishing a developing fetus inside the uterus",
+      "zhDef": "妊娠；怀胎孕育期",
+      "example": "Because gestation places 100% of physical load on her body, true partnership requires asymmetric husband support.",
+      "docQuote": "because biology places 100% of gestation, labor, blood loss, hormone crashes, and pelvic tissue healing onto her body.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "libido",
+      "term": "libido",
+      "forms": [
+        "libido"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Postpartum Endocrinology",
+      "ukIpa": "/lɪˈbiː.dəʊ/",
+      "usIpa": "/lɪˈbiː.doʊ/",
+      "enDef": "sexual desire and drive, which naturally dips during breastfeeding due to elevated prolactin and low estrogen",
+      "zhDef": "性欲（哺乳期泌乳素升高抑制雌激素会导致生理性性欲下降与干涩，切勿当成个人冷落）",
+      "example": "Understanding how prolactin lowers postpartum libido helps couples rebuild gentle affection without pressure.",
+      "docQuote": "Treats the 6-week medical clearance like an automatic switch; takes low libido during breastfeeding as personal rejection",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "doula",
+      "term": "doula",
+      "forms": [
+        "Doula",
+        "doula"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "obstetrics",
+      "domain": "Obstetrics & Labor Care",
+      "ukIpa": "/ˈduː.lə/",
+      "usIpa": "/ˈduː.lə/",
+      "enDef": "a trained non-medical birth or postpartum companion who provides continuous emotional comfort, breathing support, and evidence-based newborn care",
+      "zhDef": "导乐师；科学产后陪护师",
+      "example": "Hiring a science-minded postpartum doula or nurse at home beats overpriced postpartum hotel upsells.",
+      "docQuote": "Evidence-based newborn nurse/doula, meal prep service, and pelvic floor physical therapy sessions",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dossier",
+      "term": "dossier",
+      "forms": [
+        "dossier",
+        "dossiers",
+        "Dossiers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Cross-National Marriage & Civil Law",
+      "ukIpa": "/ˈdɒs.i.eɪ/",
+      "usIpa": "/ˈdɑː.si.eɪ/",
+      "enDef": "a complete, systematically assembled folder of notarized civil, legal, and identity documents submitted to a court or registry",
+      "zhDef": "全套公证申请卷宗/材料包（涉外婚姻登记或摩洛哥家庭法院审批所需的完整文件袋）",
+      "example": "Prepare your Apostilled civil dossier sixty to ninety days before flying so no certificate expires.",
+      "docQuote": "Execute Hague Apostille civil dossier; secure spouse residence permit; launch Three-Bucket joint accounts",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tantrum-meltdown",
+      "term": "tantrum / meltdown",
+      "forms": [
+        "tantrums",
+        "meltdowns",
+        "Meltdown",
+        "melts down"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Attachment & Emotion Coaching",
+      "ukIpa": "/ˈtæn.trəm/",
+      "usIpa": "/ˈtæn.trəm/",
+      "enDef": "an acute emotional storm in a young child whose limbic alarm has overwhelmed their still-immature prefrontal cortex",
+      "zhDef": "幼儿情绪崩溃哭闹（1-6岁前额叶尚未髓鞘化成熟，应先蹲下共情安抚降火，再温和坚定守住行为边界）",
+      "example": "Kneel below eye level and calm your own voice first during a toddler meltdown.",
+      "docQuote": "Neuroscience-backed scripts for soothing toddler meltdowns and integrating emotional + logical brain circuits",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "consular-legalization",
       "term": "consular legalization",
-      "forms": ["consular legalization"],
+      "forms": [
+        "consular legalization"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -182,7 +362,11 @@
     {
       "id": "transcribe",
       "term": "transcribe",
-      "forms": ["transcribe", "transcribing", "Transcription"],
+      "forms": [
+        "transcribe",
+        "transcribing",
+        "Transcription"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "legal",
@@ -198,7 +382,10 @@
     {
       "id": "secular",
       "term": "secular",
-      "forms": ["secular", "Secular"],
+      "forms": [
+        "secular",
+        "Secular"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "formal",
@@ -214,7 +401,9 @@
     {
       "id": "blindsided",
       "term": "blindsided",
-      "forms": ["blindsided"],
+      "forms": [
+        "blindsided"
+      ],
       "pos": "adj. / verb",
       "cefr": "C1",
       "register": "interpersonal",
@@ -230,7 +419,9 @@
     {
       "id": "lineal",
       "term": "lineal",
-      "forms": ["lineal"],
+      "forms": [
+        "lineal"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "legal",
@@ -246,7 +437,10 @@
     {
       "id": "collateral-kinship",
       "term": "collateral blood kinship",
-      "forms": ["collateral blood kinship", "collateral"],
+      "forms": [
+        "collateral blood kinship",
+        "collateral"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -262,7 +456,10 @@
     {
       "id": "transliteration",
       "term": "transliteration",
-      "forms": ["Transliteration", "transliteration"],
+      "forms": [
+        "Transliteration",
+        "transliteration"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "formal",
@@ -278,7 +475,10 @@
     {
       "id": "homologation",
       "term": "homologation",
-      "forms": ["Homologation", "homologation"],
+      "forms": [
+        "Homologation",
+        "homologation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -294,7 +494,10 @@
     {
       "id": "commingle",
       "term": "commingle",
-      "forms": ["commingled", "commingle"],
+      "forms": [
+        "commingled",
+        "commingle"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "legal",
@@ -310,7 +513,9 @@
     {
       "id": "repatriation",
       "term": "repatriation",
-      "forms": ["repatriation"],
+      "forms": [
+        "repatriation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -324,9 +529,51 @@
       "sourceModule": "01-CROSS-NATIONAL-MARRIAGE-AND-LEGAL-LOGISTICS"
     },
     {
+      "id": "celibacy-certificate",
+      "term": "Certificate of Celibacy (single-status certificate)",
+      "forms": [
+        "Certificate of Celibacy",
+        "Single-Status Certificate",
+        "single-status"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Cross-National Marriage & Civil Law",
+      "ukIpa": "/səˌtɪf.ɪ.kət əv ˈsel.ɪ.bə.si/",
+      "usIpa": "/sɚˌtɪf.ɪ.kət əv ˈsel.ə.bə.si/",
+      "enDef": "an official government or notarized civil record proving a citizen is currently unmarried and legally free to marry abroad",
+      "zhDef": "单身证明；无婚姻障碍证明（跨国登记核心文件，通常自签发日起仅3至6个月内有效）",
+      "example": "Request the Moroccan Certificate of Celibacy within ninety days of your China marriage appointment.",
+      "docQuote": "Certificate of Celibacy / Single Status & Capacity to Marry (Certificat de Célibat / Capacité Matrimoniale, 单身/无婚姻障碍证明)",
+      "sourceModule": "01-CROSS-NATIONAL-MARRIAGE-AND-LEGAL-LOGISTICS"
+    },
+    {
+      "id": "sworn-translator",
+      "term": "sworn translation (certified translation)",
+      "forms": [
+        "Sworn Arabic Translations",
+        "Sworn Arabic Translator",
+        "sworn Arabic translations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Document Translation & Filing",
+      "ukIpa": "/ˌswɔːn trænzˈleɪ.ʃən/",
+      "usIpa": "/ˌswɔːrn trænzˈleɪ.ʃən/",
+      "enDef": "an official court-accredited translation stamped by a licensed legal translator (Traducteur Assermenté in Morocco or PRC Translation Special Seal agency in China)",
+      "zhDef": "宣誓认证翻译（摩洛哥法院须法院注册宣誓译员盖章，中国民政局须境内有翻译专用章及营业执照的翻译机构盖章）",
+      "example": "Moroccan family courts require sworn Arabic translations, whereas Chinese registries require a Mainland agency seal.",
+      "docQuote": "Approx. MAD 1,500 – 4,000 across Adoul fees, sworn Arabic translations, and court stamps",
+      "sourceModule": "01-CROSS-NATIONAL-MARRIAGE-AND-LEGAL-LOGISTICS"
+    },
+    {
       "id": "spermatogenesis",
       "term": "spermatogenesis",
-      "forms": ["spermatogenesis"],
+      "forms": [
+        "spermatogenesis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -342,7 +589,9 @@
     {
       "id": "exogenous",
       "term": "exogenous",
-      "forms": ["exogenous"],
+      "forms": [
+        "exogenous"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "medical",
@@ -358,7 +607,9 @@
     {
       "id": "periodontitis",
       "term": "periodontitis",
-      "forms": ["periodontitis"],
+      "forms": [
+        "periodontitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -374,7 +625,10 @@
     {
       "id": "thalassemia",
       "term": "thalassemia",
-      "forms": ["Thalassemia", "thalassemia"],
+      "forms": [
+        "Thalassemia",
+        "thalassemia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -390,7 +644,9 @@
     {
       "id": "sporadic",
       "term": "sporadic",
-      "forms": ["sporadic"],
+      "forms": [
+        "sporadic"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "medical",
@@ -406,7 +662,9 @@
     {
       "id": "nuchal-translucency",
       "term": "nuchal translucency",
-      "forms": ["nuchal translucency"],
+      "forms": [
+        "nuchal translucency"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -422,7 +680,10 @@
     {
       "id": "quickening",
       "term": "quickening",
-      "forms": ["Quickening", "quickening"],
+      "forms": [
+        "Quickening",
+        "quickening"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -438,7 +699,10 @@
     {
       "id": "preeclampsia",
       "term": "preeclampsia",
-      "forms": ["Preeclampsia", "preeclampsia"],
+      "forms": [
+        "Preeclampsia",
+        "preeclampsia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -454,7 +718,11 @@
     {
       "id": "efface",
       "term": "efface",
-      "forms": ["effacing", "efface", "effacement"],
+      "forms": [
+        "effacing",
+        "efface",
+        "effacement"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "medical",
@@ -470,7 +738,9 @@
     {
       "id": "colostrum",
       "term": "colostrum",
-      "forms": ["colostrum"],
+      "forms": [
+        "colostrum"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -484,9 +754,165 @@
       "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
     },
     {
+      "id": "placenta",
+      "term": "placenta",
+      "forms": [
+        "placenta",
+        "placental"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "obstetrics",
+      "domain": "Reproductive Biology",
+      "ukIpa": "/pləˈsen.tə/",
+      "usIpa": "/pləˈsen.tə/",
+      "enDef": "the temporary vascular organ attached to the uterine wall during pregnancy that supplies oxygen and nutrients to the baby via the umbilical cord",
+      "zhDef": "胎盘（父亲精子表观遗传质量直接影响胎盘发育；分娩排出后48小时内母体激素断崖下降百倍）",
+      "example": "Paternal sperm DNA health plays a major role in building a healthy placenta.",
+      "docQuote": "50% of the embryo's nuclear genome—and a dominant share of the epigenetic signaling that builds the placenta—comes directly from the father's sperm.",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "miscarriage",
+      "term": "miscarriage",
+      "forms": [
+        "miscarriage",
+        "miscarriages"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "obstetrics",
+      "domain": "Obstetrics & Pregnancy",
+      "ukIpa": "/ˈmɪsˌkær.ɪdʒ/",
+      "usIpa": "/ˈmɪsˌker.ɪdʒ/",
+      "enDef": "spontaneous loss of an early pregnancy before twenty weeks, caused in 60%–70% of cases by random embryonic chromosomal division errors",
+      "zhDef": "自然流产/胎停（约15%-20%临床妊娠会发生早期自然流产，多源于随机染色体拷贝错误，绝非孕妇走路或饮食之过）",
+      "example": "Knowing most early miscarriages stem from random cell-division errors lets a husband shield his wife from unfair self-blame.",
+      "docQuote": "Over 60% to 70% of early miscarriages result from random, sporadic chromosomal copy errors during cell division—meaning nothing she ate, lifted, felt, or did caused it.",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "folic-acid",
+      "term": "folic acid (folate)",
+      "forms": [
+        "folic acid",
+        "Folic Acid",
+        "folate",
+        "Folate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Pre-Conception Medicine",
+      "ukIpa": "/ˌfəʊ.lɪk ˈæs.ɪd/",
+      "usIpa": "/ˌfoʊ.lɪk ˈæs.ɪd/",
+      "enDef": "vitamin B9 taken daily for at least 90 days before conception through Week 12 of pregnancy to prevent fetal neural-tube defects",
+      "zhDef": "叶酸（备孕前至少3个月起每日补充400-800微克，预防胚胎第28天闭合的神经管缺陷）",
+      "example": "Start daily folic acid three full months before trying to conceive because the neural tube closes by Day 28.",
+      "docQuote": "Folic Acid Supplementation | Both (Critical for Her) | Embryonic neural tube closes by Day 28 post-conception",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "rubella",
+      "term": "rubella (German measles)",
+      "forms": [
+        "Rubella",
+        "rubella"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Pre-Conception Medicine",
+      "ukIpa": "/ruːˈbel.ə/",
+      "usIpa": "/ruːˈbel.ə/",
+      "enDef": "a viral infection mild in adults that causes severe fetal heart and hearing defects if contracted in early pregnancy, preventable via pre-pregnancy MMR vaccination",
+      "zhDef": "风疹（备孕前必查风疹抗体 IgG；若阴性须提前接种麻腮风疫苗并避孕满28天）",
+      "example": "Check rubella IgG immunity six months before trying because live MMR vaccine cannot be given during pregnancy.",
+      "docQuote": "Rubella infection in early pregnancy causes devastating Congenital Rubella Syndrome; live MMR/Varicella vaccines cannot be given while pregnant",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "ovulation",
+      "term": "ovulation",
+      "forms": [
+        "ovulation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "reproductive biology",
+      "domain": "Reproductive Biology",
+      "ukIpa": "/ˌɒv.jəˈleɪ.ʃən/",
+      "usIpa": "/ˌɑː.vjəˈleɪ.ʃən/",
+      "enDef": "the monthly release of a mature egg from the ovary, occurring 24 to 36 hours after a luteinizing hormone (LH) surge",
+      "zhDef": "排卵（排卵前2天至排卵当日为最佳受孕窗口）",
+      "example": "Conception odds peak during the two days right before ovulation plus ovulation day itself.",
+      "docQuote": "After ovulation, the egg survives only 12 to 24 hours, whereas healthy sperm survive 3 to 5 days inside fertile estrogenic cervical mucus.",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "cesarean-c-section",
+      "term": "C-section (Cesarean delivery)",
+      "forms": [
+        "C-section",
+        "C-Section",
+        "Cesarean"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "obstetrics",
+      "domain": "Obstetrics & Labor Care",
+      "ukIpa": "/ˈsiː ˌsek.ʃən/",
+      "usIpa": "/ˈsiː ˌsek.ʃən/",
+      "enDef": "surgical delivery of a baby through incisions in the mother's abdomen and uterus when medically indicated for maternal or fetal safety",
+      "zhDef": "剖宫产手术（若顺转剖发生，丈夫穿前开扣衬衫可在母亲缝合时第一时间给新生儿做袋鼠式肌肤接触）",
+      "example": "Wear a front-button shirt to the hospital so you can hold your newborn skin-to-skin after an unplanned C-section.",
+      "docQuote": "if unplanned C-section occurs, sit right beside her head holding her hand and wear a front-button shirt so you can hold the baby skin-to-skin",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "mastitis",
+      "term": "mastitis",
+      "forms": [
+        "mastitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "obstetrics",
+      "domain": "Newborn Nutrition",
+      "ukIpa": "/mæsˈtaɪ.tɪs/",
+      "usIpa": "/mæsˈtaɪ.t̬əs/",
+      "enDef": "painful inflammation or infection of breast tissue caused by engorged, blocked milk ducts—frequently worsened by greasy Day-1 postpartum soups",
+      "zhDef": "乳腺炎；堵奶发烧（产后前四天切忌猛灌浓油猪蹄汤，以免造成乳腺管堵塞发炎）",
+      "example": "Skip heavy pig-trotter fat soups in the first week after birth to prevent blocked ducts and mastitis.",
+      "docQuote": "Forcing bowls of greasy pig-trotter fat soup on Days 1–4 -> triggers painful blocked milk ducts & mastitis",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
+      "id": "jaundice",
+      "term": "jaundice (neonatal jaundice)",
+      "forms": [
+        "Jaundice",
+        "jaundice"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "pediatrics",
+      "domain": "Newborn Care",
+      "ukIpa": "/ˈdʒɔːn.dɪs/",
+      "usIpa": "/ˈdʒɑːn.dɪs/",
+      "enDef": "yellowing of a newborn's skin and sclera from elevated bilirubin as fetal red blood cells break down in the first two weeks",
+      "zhDef": "新生儿黄疸（需密切监测经皮胆红素及每日6片以上重尿布，若嗜睡拒奶或黄染至手足心须立即就医）",
+      "example": "Adequate feeding and hospital bilirubin checks keep newborn jaundice safely monitored.",
+      "docQuote": "Dehydration / Jaundice Check: By Day 5 onward, expect >= 6 heavy wet diapers per 24 hours; watch for lethargy, refusal to wake for feeds",
+      "sourceModule": "02-SCIENTIFIC-PRECONCEPTION-PREGNANCY-AND-POSTPARTUM"
+    },
+    {
       "id": "authoritative",
       "term": "authoritative",
-      "forms": ["Authoritative", "authoritative"],
+      "forms": [
+        "Authoritative",
+        "authoritative"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "psychology",
@@ -502,7 +928,10 @@
     {
       "id": "permissive",
       "term": "permissive",
-      "forms": ["Permissive", "permissive"],
+      "forms": [
+        "Permissive",
+        "permissive"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "psychology",
@@ -518,7 +947,11 @@
     {
       "id": "myelinate",
       "term": "myelinate",
-      "forms": ["myelinating", "myelinate", "myelin"],
+      "forms": [
+        "myelinating",
+        "myelinate",
+        "myelin"
+      ],
       "pos": "verb [I/T]",
       "cefr": "C2",
       "register": "neuroscience",
@@ -534,7 +967,9 @@
     {
       "id": "corporal-punishment",
       "term": "corporal punishment",
-      "forms": ["corporal punishment"],
+      "forms": [
+        "corporal punishment"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -550,7 +985,10 @@
     {
       "id": "co-regulation",
       "term": "co-regulation",
-      "forms": ["Co-Regulation", "co-regulation"],
+      "forms": [
+        "Co-Regulation",
+        "co-regulation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -566,7 +1004,10 @@
     {
       "id": "rough-and-tumble",
       "term": "rough-and-tumble",
-      "forms": ["Rough-and-Tumble", "rough-and-tumble"],
+      "forms": [
+        "Rough-and-Tumble",
+        "rough-and-tumble"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "everyday",
@@ -582,7 +1023,10 @@
     {
       "id": "object-permanence",
       "term": "object permanence",
-      "forms": ["Object permanence", "object permanence"],
+      "forms": [
+        "Object permanence",
+        "object permanence"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -598,7 +1042,9 @@
     {
       "id": "satiety",
       "term": "satiety",
-      "forms": ["satiety"],
+      "forms": [
+        "satiety"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -614,7 +1060,10 @@
     {
       "id": "code-mixing",
       "term": "code-mixing",
-      "forms": ["Code-Mixing", "code-mixing"],
+      "forms": [
+        "Code-Mixing",
+        "code-mixing"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "linguistics",
@@ -630,7 +1079,11 @@
     {
       "id": "recast",
       "term": "recast",
-      "forms": ["Recasting", "recast", "recasting"],
+      "forms": [
+        "Recasting",
+        "recast",
+        "recasting"
+      ],
       "pos": "verb [T] / noun [U]",
       "cefr": "C2",
       "register": "linguistics",
@@ -641,6 +1094,60 @@
       "zhDef": "温和重述法（当孩子用主流语言回答时，父母不批评打断，而是自然地用母语复述并延展对话）",
       "example": "When your five-year-old replies in English, recast their excitement warmly into Mandarin to keep the conversation flowing.",
       "docQuote": "Instead, light up and recast naturally in Mandarin before continuing: \"哇，好高的一台大起重机呀！你猜它能吊起几辆小汽车？\"",
+      "sourceModule": "03-SECURE-ATTACHMENT-AND-TRILINGUAL-PARENTING"
+    },
+    {
+      "id": "entitlement",
+      "term": "entitlement",
+      "forms": [
+        "entitlement",
+        "entitled"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Positive Discipline",
+      "ukIpa": "/ɪnˈtaɪ.təl.mənt/",
+      "usIpa": "/ɪnˈtaɪ.t̬əl.mənt/",
+      "enDef": "an unhealthy attitude that others owe one special treatment without effort, gratitude, or shared household responsibility",
+      "zhDef": "理所当然的娇纵心态；巨婴特权感（溺爱放任不立规矩易养出自私脆弱感，而3岁起参与家务培养自豪责任感）",
+      "example": "Age-appropriate chores from age three build capability and teamwork rather than entitlement.",
+      "docQuote": "Poor frustration tolerance, entitlement, impulsive emotional dysregulation when peers or life say no",
+      "sourceModule": "03-SECURE-ATTACHMENT-AND-TRILINGUAL-PARENTING"
+    },
+    {
+      "id": "myopia",
+      "term": "myopia (nearsightedness)",
+      "forms": [
+        "myopia",
+        "Anti-Myopia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "ophthalmology",
+      "domain": "Child Brain Development",
+      "ukIpa": "/maɪˈəʊ.pi.ə/",
+      "usIpa": "/maɪˈoʊ.pi.ə/",
+      "enDef": "eyeball elongation causing distant objects to appear blurry; cut by 30%–50% in children via two hours of daily outdoor natural daylight",
+      "zhDef": "近视（每天2小时以上户外自然光照刺激视网膜多巴胺，是预防儿童近视最硬核有效的方法）",
+      "example": "Two hours of outdoor daylight play each day protects children from early myopia far better than desk lamps alone.",
+      "docQuote": "at least 120 minutes/day outdoors in natural daylight stimulates retinal dopamine and cuts childhood myopia onset by 30% to 50%",
+      "sourceModule": "03-SECURE-ATTACHMENT-AND-TRILINGUAL-PARENTING"
+    },
+    {
+      "id": "stagger-reading",
+      "term": "stagger (instruction)",
+      "forms": [
+        "staggered"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Trilingual Language Acquisition",
+      "ukIpa": "/ˈstæɡ.ər/",
+      "usIpa": "/ˈstæɡ.ɚ/",
+      "enDef": "to space out overlapping learning tasks sequentially across ages rather than introducing competing alphabet phonics systems simultaneously",
+      "zhDef": "错峰编排推进（三语儿童口语同步输入，而拼音与英法自然拼读宜错峰在4-8岁分阶段引入防混淆）",
+      "example": "Oral trilingualism runs in parallel from birth, whereas formal phonics systems should be staggered.",
+      "docQuote": "Oral trilingualism happens naturally in parallel, whereas formal reading instruction should be staggered so Latin-letter Pinyin (q, x, zh, c) never collides simultaneously with English phonics",
       "sourceModule": "03-SECURE-ATTACHMENT-AND-TRILINGUAL-PARENTING"
     }
   ]

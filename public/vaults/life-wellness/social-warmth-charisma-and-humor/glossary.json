@@ -6,7 +6,10 @@
     {
       "id": "benevolent",
       "term": "benevolent",
-      "forms": ["benevolent", "benevolence"],
+      "forms": [
+        "benevolent",
+        "benevolence"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -22,7 +25,9 @@
     {
       "id": "composure",
       "term": "composure",
-      "forms": ["composure"],
+      "forms": [
+        "composure"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -38,7 +43,10 @@
     {
       "id": "duchenne-smile",
       "term": "Duchenne smile",
-      "forms": ["Duchenne smile", "Duchenne crinkle"],
+      "forms": [
+        "Duchenne smile",
+        "Duchenne crinkle"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "psychology",
@@ -54,7 +62,10 @@
     {
       "id": "aloof",
       "term": "aloof",
-      "forms": ["aloof", "aloofness"],
+      "forms": [
+        "aloof",
+        "aloofness"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -70,7 +81,12 @@
     {
       "id": "stew-in-resentment",
       "term": "stew in sth",
-      "forms": ["stews in silent resentment", "stew in", "stews in", "stewing in"],
+      "forms": [
+        "stews in silent resentment",
+        "stew in",
+        "stews in",
+        "stewing in"
+      ],
       "pos": "phrasal verb",
       "cefr": "C2",
       "register": "figurative",
@@ -86,7 +102,10 @@
     {
       "id": "prosody",
       "term": "prosody",
-      "forms": ["prosody", "Vocal Prosody"],
+      "forms": [
+        "prosody",
+        "Vocal Prosody"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -102,7 +121,10 @@
     {
       "id": "put-sb-on-the-spot",
       "term": "put sb on the spot",
-      "forms": ["putting anyone on the spot", "put on the spot"],
+      "forms": [
+        "putting anyone on the spot",
+        "put on the spot"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -118,7 +140,10 @@
     {
       "id": "effusion",
       "term": "effusion",
-      "forms": ["effusion", "effusive"],
+      "forms": [
+        "effusion",
+        "effusive"
+      ],
       "pos": "noun [U/C]",
       "cefr": "C2",
       "register": "formal",
@@ -134,7 +159,11 @@
     {
       "id": "talk-shop",
       "term": "talk shop",
-      "forms": ["talking shop", "talk shop", "shop talk"],
+      "forms": [
+        "talking shop",
+        "talk shop",
+        "shop talk"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -150,7 +179,10 @@
     {
       "id": "foible",
       "term": "foible",
-      "forms": ["foibles", "foible"],
+      "forms": [
+        "foibles",
+        "foible"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "literary",
@@ -164,9 +196,118 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "slickness",
+      "term": "slickness (slick)",
+      "forms": [
+        "Slickness",
+        "slick"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C1",
+      "domain": "Social Traps & Idioms",
+      "ukIpa": "/ˈslɪk.nəs/",
+      "usIpa": "/ˈslɪk.nəs/",
+      "enDef": "superficial, overly polished smoothness in speech that feels insincere or calculating",
+      "zhDef": "油滑世故；圆滑做作的表面功夫",
+      "example": "Real social magnetism comes from unhurried warmth and listening, never performative slickness.",
+      "docQuote": "2. The Slickness Myth: Equating social skill with performative flattery, fake enthusiasm, or transactional networking",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pedantry",
+      "term": "pedantry",
+      "forms": [
+        "pedantry"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "domain": "Social Traps & Idioms",
+      "ukIpa": "/ˈped.ən.tri/",
+      "usIpa": "/ˈped.ən.tri/",
+      "enDef": "an annoying habit of correcting minor, inconsequential details in casual conversation just to show off precision",
+      "zhDef": "掉书袋较真；好为人师地纠正鸡毛蒜皮细节（扫兴抬杠的典型工程师通病）",
+      "example": "Protect a friend's excited travel story instead of interrupting with historical pedantry.",
+      "docQuote": "Guarded face, pedantry, status flexing",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "at-arms-length",
+      "term": "keep sb at arm's length",
+      "forms": [
+        "at emotional arm's length",
+        "at arm's length"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "domain": "Social Traps & Idioms",
+      "ukIpa": "/ət ˌɑːmz ˈleŋθ/",
+      "usIpa": "/ət ˌɑːrmz ˈleŋθ/",
+      "enDef": "to hold people at a guarded, polite distance without allowing genuine emotional closeness",
+      "zhDef": "保持疏离戒备距离；敬而远之",
+      "example": "Leading with cold competence wins respect on paper while keeping people at emotional arm's length.",
+      "docQuote": "Cold + Competent: Defensive Envy | Respected on paper, kept at emotional arm's length",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "porous",
+      "term": "porous (boundaries)",
+      "forms": [
+        "Porous",
+        "porous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Warmth, Presence & Nonverbals",
+      "ukIpa": "/ˈpɔː.rəs/",
+      "usIpa": "/ˈpɔːr.əs/",
+      "enDef": "weak and easily crossed, allowing unreasonable demands in because one fears saying no",
+      "zhDef": "（边界）松散漏风的；有求必应守不住底线的",
+      "example": "Porous people-pleasing boundaries say yes in the moment and leak silent resentment all week.",
+      "docQuote": "Porous; says yes then stews in silent resentment",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "furrow",
+      "term": "furrow (brow furrow)",
+      "forms": [
+        "furrow"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "C1",
+      "domain": "Warmth, Presence & Nonverbals",
+      "ukIpa": "/ˈfʌr.əʊ/",
+      "usIpa": "/ˈfɝː.oʊ/",
+      "enDef": "a tense vertical crease between the eyebrows caused by hours of screen concentration that looks like anger at dinner",
+      "zhDef": "紧锁的眉心皱纹（写代码盯屏幕留下的“苦大仇深Debug脸”，进门社交前先舒展眉心）",
+      "example": "Relaxing your brow furrow before walking into a cafe immediately softens how approachable you look.",
+      "docQuote": "Without realizing it, they carry that exact brow furrow and flat vocal monotone into elevators, coffee lines, and dinner tables",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "earnest",
+      "term": "earnest",
+      "forms": [
+        "earnest"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Warmth, Presence & Nonverbals",
+      "ukIpa": "/ˈɜː.nɪst/",
+      "usIpa": "/ˈɝː.nɪst/",
+      "enDef": "sincere, wholehearted, and unafraid to show genuine care or enthusiasm without hiding behind irony",
+      "zhDef": "真诚热忱的；赤诚不装酷的",
+      "example": "At thirty-two, earnest enthusiasm for craft and friends is far more magnetic than ironic detachment.",
+      "docQuote": "Using dry sarcasm or acting perpetually unimpressed to protect yourself from looking earnest.",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "conversational-narcissism",
       "term": "conversational narcissism",
-      "forms": ["Conversational Narcissism", "conversational narcissism"],
+      "forms": [
+        "Conversational Narcissism",
+        "conversational narcissism"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -182,7 +323,10 @@
     {
       "id": "run-on-fumes",
       "term": "run on fumes",
-      "forms": ["running on fumes", "run on fumes"],
+      "forms": [
+        "running on fumes",
+        "run on fumes"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -198,7 +342,10 @@
     {
       "id": "sounding-board",
       "term": "sounding board",
-      "forms": ["sounding board", "sounding boards"],
+      "forms": [
+        "sounding board",
+        "sounding boards"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "figurative",
@@ -214,7 +361,10 @@
     {
       "id": "in-sbs-corner",
       "term": "in sb's corner",
-      "forms": ["in your corner", "in their corner"],
+      "forms": [
+        "in your corner",
+        "in their corner"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -230,7 +380,9 @@
     {
       "id": "whiplash",
       "term": "whiplash",
-      "forms": ["whiplash"],
+      "forms": [
+        "whiplash"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "figurative",
@@ -246,7 +398,10 @@
     {
       "id": "move-the-goalposts",
       "term": "move the goalposts",
-      "forms": ["moving goalposts", "move the goalposts"],
+      "forms": [
+        "moving goalposts",
+        "move the goalposts"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -262,7 +417,10 @@
     {
       "id": "run-out-of-steam",
       "term": "run out of steam",
-      "forms": ["run out of steam", "running out of steam"],
+      "forms": [
+        "run out of steam",
+        "running out of steam"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "idiom",
@@ -278,7 +436,11 @@
     {
       "id": "glaze-over",
       "term": "glaze over",
-      "forms": ["Glazing over", "glazing over", "glaze over"],
+      "forms": [
+        "Glazing over",
+        "glazing over",
+        "glaze over"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "idiom",
@@ -294,7 +456,9 @@
     {
       "id": "breezy",
       "term": "breezy",
-      "forms": ["breezy"],
+      "forms": [
+        "breezy"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "interpersonal",
@@ -310,7 +474,9 @@
     {
       "id": "backchanneling",
       "term": "backchanneling",
-      "forms": ["backchanneling"],
+      "forms": [
+        "backchanneling"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -324,9 +490,139 @@
       "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
     },
     {
+      "id": "interrogation",
+      "term": "interrogation",
+      "forms": [
+        "Interrogation",
+        "interrogation",
+        "interrogate"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/ɪnˌter.əˈɡeɪ.ʃən/",
+      "usIpa": "/ɪnˌter.əˈɡeɪ.ʃən/",
+      "enDef": "firing rapid, closed biographical questions back-to-back like a police or customs interview",
+      "zhDef": "查户口式盘问（连续抛封闭式事实问题让天越聊越干）",
+      "example": "Weaving brief warm observations between open feeling questions prevents conversation from feeling like an interrogation.",
+      "docQuote": "1. Interview-Mode Interrogation (查户口式提问): Firing a sequence of closed factual questions",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "parrot",
+      "term": "parrot",
+      "forms": [
+        "Parroting",
+        "parroting"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/ˈpær.ət/",
+      "usIpa": "/ˈper.ət/",
+      "enDef": "to repeat someone's exact words mechanically without grasping or reflecting the deeper emotion underneath",
+      "zhDef": "鹦鹉学舌式机械复读（真倾听是用自己的话提炼对方纠结的核心，而非生硬照搬原话）",
+      "example": "Loop-listening distills the underlying emotional tension in fresh words rather than parroting phrases.",
+      "docQuote": "Why Distilling Beats Parroting: Never repeat someone's exact words like a chatbot",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "tug-of-war",
+      "term": "tug-of-war",
+      "forms": [
+        "tug-of-war"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/ˌtʌɡ əv ˈwɔːr/",
+      "usIpa": "/ˌtʌɡ əv ˈwɔːr/",
+      "enDef": "an exhausting internal or interpersonal pull between two competing priorities or values",
+      "zhDef": "内心拉锯战；两难撕扯",
+      "example": "Naming the inner tug-of-war behind a friend's career dilemma makes them feel deeply understood.",
+      "docQuote": "you're weighing whether the extra upside is worth trading away peace of mind and bandwidth for your parents. Does that capture the tug-of-war?",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "bluff",
+      "term": "bluff",
+      "forms": [
+        "bluffing",
+        "bluff"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/blʌf/",
+      "usIpa": "/blʌf/",
+      "enDef": "to pretend awkwardly that you remember someone's name when your mind has actually blanked",
+      "zhDef": "硬撑装记得；打马虎眼掩饰（忘了名字大方坦诚记得上次聊过的话题，比尴尬硬装自然十倍）",
+      "example": "If you blank on an acquaintance's name, drop the fake bluffing and ask warmly while recalling where you met.",
+      "docQuote": "If You Blank on Someone's Name Later: Drop the fake bluffing immediately.",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "nosy",
+      "term": "nosy",
+      "forms": [
+        "nosy"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Social Traps & Idioms",
+      "ukIpa": "/ˈnəʊ.zi/",
+      "usIpa": "/ˈnoʊ.zi/",
+      "enDef": "overly prying and curious about other people's private income, romance, or personal affairs",
+      "zhDef": "爱打听隐私的；八卦多管闲事的",
+      "example": "Deflect nosy holiday questions about salary with an easy smile and a quick topic pivot.",
+      "docQuote": "Relatives or nosy acquaintances probing salary, marriage timeline, or net worth",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "bulldoze",
+      "term": "bulldoze (ahead)",
+      "forms": [
+        "bulldozing"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/ˈbʊl.dəʊz/",
+      "usIpa": "/ˈbʊl.doʊz/",
+      "enDef": "to talk straight over someone else loudly when two voices collide instead of yielding or circling back",
+      "zhDef": "强行抢话碾压过去（多人聊天撞话时主动礼让并在稍后把话筒递回给被打断者极显修养）",
+      "example": "Instead of bulldozing ahead when two people speak at once, yield warmly and circle back.",
+      "docQuote": "Both stopping awkwardly three times, or bulldozing ahead",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
+      "id": "circle-back",
+      "term": "circle back (to sb/sth)",
+      "forms": [
+        "circle back",
+        "Circling Back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "domain": "Deep Listening & Conversation",
+      "ukIpa": "/ˌsɜː.kəl ˈbæk/",
+      "usIpa": "/ˌsɝː.kəl ˈbæk/",
+      "enDef": "to return intentionally to a quieter person whose thought was interrupted earlier in a group conversation",
+      "zhDef": "把话题兜回来递给刚才被打断的人（聚餐与会议里最让内向者感到被尊重的高情商习惯）",
+      "example": "Make a habit of circling back to quieter teammates whose comments got cut off in meetings.",
+      "docQuote": "and crucially, circle back afterward when someone else gets cut off in a group",
+      "sourceModule": "01-DEEP-LISTENING-AND-CONVERSATION-FLOW"
+    },
+    {
       "id": "hold-court",
       "term": "hold court",
-      "forms": ["holding court", "hold court"],
+      "forms": [
+        "holding court",
+        "hold court"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "idiom",
@@ -342,7 +638,10 @@
     {
       "id": "pratfall-effect",
       "term": "Pratfall Effect",
-      "forms": ["Pratfall Effect", "pratfall effect"],
+      "forms": [
+        "Pratfall Effect",
+        "pratfall effect"
+      ],
       "pos": "noun [S]",
       "cefr": "C2",
       "register": "psychology",
@@ -358,7 +657,11 @@
     {
       "id": "self-deprecation",
       "term": "self-deprecation",
-      "forms": ["Self-Deprecation", "self-deprecation", "self-deprecating"],
+      "forms": [
+        "Self-Deprecation",
+        "self-deprecation",
+        "self-deprecating"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "interpersonal",
@@ -374,7 +677,10 @@
     {
       "id": "disarming",
       "term": "disarming",
-      "forms": ["disarming", "disarm"],
+      "forms": [
+        "disarming",
+        "disarm"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -390,7 +696,10 @@
     {
       "id": "punch-down",
       "term": "punch down",
-      "forms": ["punch down", "punching down"],
+      "forms": [
+        "punch down",
+        "punching down"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "idiom",
@@ -406,7 +715,10 @@
     {
       "id": "deadpan",
       "term": "deadpan",
-      "forms": ["Deadpan", "deadpan"],
+      "forms": [
+        "Deadpan",
+        "deadpan"
+      ],
       "pos": "adj. / adv.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -422,7 +734,10 @@
     {
       "id": "banter",
       "term": "banter",
-      "forms": ["banter", "Banter"],
+      "forms": [
+        "banter",
+        "Banter"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -438,7 +753,10 @@
     {
       "id": "vignette",
       "term": "vignette",
-      "forms": ["vignettes", "vignette"],
+      "forms": [
+        "vignettes",
+        "vignette"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "literary",
@@ -454,7 +772,9 @@
     {
       "id": "mortified",
       "term": "mortified",
-      "forms": ["mortified"],
+      "forms": [
+        "mortified"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -470,7 +790,9 @@
     {
       "id": "cavalier",
       "term": "cavalier",
-      "forms": ["cavalier"],
+      "forms": [
+        "cavalier"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -484,9 +806,101 @@
       "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
     },
     {
+      "id": "quirk",
+      "term": "quirk",
+      "forms": [
+        "quirk",
+        "quirks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Humor, Wit & Storytelling",
+      "ukIpa": "/kwɜːk/",
+      "usIpa": "/kwɝːk/",
+      "enDef": "an endearing, harmless personal habit or idiosyncrasy",
+      "zhDef": "可爱的小怪癖；个人小习惯（拿自己无伤大雅的强迫症小习惯适度自嘲极易拉近距离）",
+      "example": "Laughing lightly at your own harmless spreadsheet quirks puts an entire dinner table at ease.",
+      "docQuote": "Punch up at institutions, absurd situations, or your own harmless quirks; never punch down",
+      "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
+    },
+    {
+      "id": "blunder",
+      "term": "blunder",
+      "forms": [
+        "blunder"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Humor, Wit & Storytelling",
+      "ukIpa": "/ˈblʌn.dər/",
+      "usIpa": "/ˈblʌn.dɚ/",
+      "enDef": "a clumsy, harmless everyday mistake or kitchen mishap",
+      "zhDef": "无伤大雅的出糗小失误（得体自嘲小失误反而触发出丑效应，让人倍感亲切真实）",
+      "example": "Laughing warmly at a small cooking blunder melts stiff dinner-party tension in seconds.",
+      "docQuote": "when an already competent person makes a small human blunder—or laughs good-naturedly at their own imperfection—their likability spikes sharply.",
+      "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
+    },
+    {
+      "id": "roast",
+      "term": "roast (roasting)",
+      "forms": [
+        "Roasting",
+        "roast"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Humor, Wit & Storytelling",
+      "ukIpa": "/rəʊst/",
+      "usIpa": "/roʊst/",
+      "enDef": "mocking or poking fun at someone's flaws for laughs—risky and often hurtful across cultures",
+      "zhDef": "毒舌吐槽损人（拿别人短板抖机灵极易伤及信任，幽默应永远自嘲或共鸣日常荒诞）",
+      "example": "Choose shared observational wit over aggressive roasting at dinner tables.",
+      "docQuote": "Aggressive Sarcasm / Roasting (损人抖机灵) | Another person's appearance, accent, mistake, or insecurity",
+      "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
+    },
+    {
+      "id": "affidavit",
+      "term": "affidavit",
+      "forms": [
+        "affidavit"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal / figurative",
+      "domain": "Humor, Wit & Storytelling",
+      "ukIpa": "/ˌæf.ɪˈdeɪ.vɪt/",
+      "usIpa": "/ˌæf.əˈdeɪ.vɪt/",
+      "enDef": "a sworn written legal statement of exhaustive chronological facts; used figuratively for overly dry, pedantic storytelling",
+      "zhDef": "宣誓事实陈述书（比喻讲故事切忌像记流水账证词一样纠结几月几号等无关细节）",
+      "example": "A great 90-second dinner story is a vivid cinema clip, not a courtroom affidavit.",
+      "docQuote": "know that a dinner story is not an affidavit; it is a 90-second cinema clip built around one moment of human change or surprise.",
+      "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
+    },
+    {
+      "id": "quip",
+      "term": "quip",
+      "forms": [
+        "quips",
+        "quip"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "C2",
+      "domain": "Humor, Wit & Storytelling",
+      "ukIpa": "/kwɪp/",
+      "usIpa": "/kwɪp/",
+      "enDef": "a clever, quick-witted one-line joke or remark",
+      "zhDef": "俏皮话；机智打趣（线上故障抢修或朋友倾诉脆弱时应收起俏皮话，保持真诚沉稳）",
+      "example": "Skip clever Slack quips during an active production outage and save levity for the post-mortem.",
+      "docQuote": "While systems are burning and teammates are stressed, quips in the incident channel read as cavalier.",
+      "sourceModule": "02-HUMOR-STORYTELLING-AND-PLAYFUL-WIT"
+    },
+    {
       "id": "palatial",
       "term": "palatial",
-      "forms": ["palatial"],
+      "forms": [
+        "palatial"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "literary",
@@ -502,7 +916,9 @@
     {
       "id": "poise",
       "term": "poise",
-      "forms": ["poise"],
+      "forms": [
+        "poise"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -518,7 +934,9 @@
     {
       "id": "ephemeral",
       "term": "ephemeral",
-      "forms": ["ephemeral"],
+      "forms": [
+        "ephemeral"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "literary",
@@ -534,7 +952,11 @@
     {
       "id": "commiserate",
       "term": "commiserate",
-      "forms": ["commiserate", "commiserating", "commiserated"],
+      "forms": [
+        "commiserate",
+        "commiserating",
+        "commiserated"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "formal",
@@ -550,7 +972,9 @@
     {
       "id": "one-upmanship",
       "term": "one-upmanship",
-      "forms": ["one-upmanship"],
+      "forms": [
+        "one-upmanship"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "interpersonal",
@@ -566,7 +990,9 @@
     {
       "id": "backhanded",
       "term": "backhanded",
-      "forms": ["backhanded"],
+      "forms": [
+        "backhanded"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "interpersonal",
@@ -582,7 +1008,9 @@
     {
       "id": "discretion",
       "term": "discretion",
-      "forms": ["discretion"],
+      "forms": [
+        "discretion"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -598,7 +1026,12 @@
     {
       "id": "flake",
       "term": "flake",
-      "forms": ["flakes", "flake", "flaking", "flaked"],
+      "forms": [
+        "flakes",
+        "flake",
+        "flaking",
+        "flaked"
+      ],
       "pos": "verb [I]",
       "cefr": "C1",
       "register": "informal",
@@ -614,7 +1047,11 @@
     {
       "id": "reminisce",
       "term": "reminisce",
-      "forms": ["reminisce", "reminiscing", "reminisced"],
+      "forms": [
+        "reminisce",
+        "reminiscing",
+        "reminisced"
+      ],
       "pos": "verb [I]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -630,7 +1067,12 @@
     {
       "id": "fester",
       "term": "fester",
-      "forms": ["fester", "festers", "festering", "festered"],
+      "forms": [
+        "fester",
+        "festers",
+        "festering",
+        "festered"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "figurative",
@@ -641,6 +1083,78 @@
       "zhDef": "（因未及时沟通修复，隔阂、尴尬或怨气）溃烂恶化，发酵成心结",
       "example": "A two-sentence apology today prevents a minor misunderstanding from festering into years of distance.",
       "docQuote": "Avoid the classic engineer failure mode of letting awkwardness fester into a 2-year silent drift because you felt embarrassed about replying three weeks late or speaking sharply when stressed.",
+      "sourceModule": "03-HOSTING-GRATITUDE-AND-ADULT-FRIENDSHIPS"
+    },
+    {
+      "id": "sourdough",
+      "term": "sourdough",
+      "forms": [
+        "sourdough"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Hosting & Adult Friendships",
+      "ukIpa": "/ˈsaʊə.dəʊ/",
+      "usIpa": "/ˈsaʊr.doʊ/",
+      "enDef": "crusty artisan bread leavened slowly with naturally fermented wild yeast and lactobacilli",
+      "zhDef": "酸种欧包；天然酵种面包",
+      "example": "Introduce two guests by naming tactile passions like baking Sunday sourdough or hiking.",
+      "docQuote": "Sam led our distributed storage migration and also bakes wild-yeast sourdough every Sunday.",
+      "sourceModule": "03-HOSTING-GRATITUDE-AND-ADULT-FRIENDSHIPS"
+    },
+    {
+      "id": "housewarming",
+      "term": "housewarming",
+      "forms": [
+        "housewarming"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Hosting & Adult Friendships",
+      "ukIpa": "/ˈhaʊsˌwɔː.mɪŋ/",
+      "usIpa": "/ˈhaʊsˌwɔːr.mɪŋ/",
+      "enDef": "a small gathering hosted to celebrate moving into a new apartment or home",
+      "zhDef": "乔迁聚会；温居礼（带一份四行手写卡片配咖啡豆或时令水果极显用心）",
+      "example": "Slipping a handwritten four-line card alongside a housewarming gift makes a lasting impression.",
+      "docQuote": "a physical four-sentence card—slipped onto a departing colleague's desk, brought with a housewarming gift, or mailed after a wedding",
+      "sourceModule": "03-HOSTING-GRATITUDE-AND-ADULT-FRIENDSHIPS"
+    },
+    {
+      "id": "fossilize",
+      "term": "fossilize",
+      "forms": [
+        "fossilize"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Hosting & Adult Friendships",
+      "ukIpa": "/ˈfɒs.əl.aɪz/",
+      "usIpa": "/ˈfɑː.səl.aɪz/",
+      "enDef": "to become frozen in old nostalgia without creating any new shared memories in the present",
+      "zhDef": "僵化停留在过去回忆里（老友若只聊十年前往事而不一起创造新体验，关系终会慢慢褪色）",
+      "example": "One shared weekend hike a year keeps college friendships alive so they never fossilize.",
+      "docQuote": "Friendships that only reminisce about 2018 eventually fossilize.",
+      "sourceModule": "03-HOSTING-GRATITUDE-AND-ADULT-FRIENDSHIPS"
+    },
+    {
+      "id": "repot",
+      "term": "repot (a friendship)",
+      "forms": [
+        "Repotting",
+        "repot"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Hosting & Adult Friendships",
+      "ukIpa": "/ˌriːˈpɒt/",
+      "usIpa": "/ˌriːˈpɑːt/",
+      "enDef": "to move an acquaintance out of your single original context (like the climbing gym or office) into a second casual setting like noodles or coffee",
+      "zhDef": "“换盆”转场深化关系（把攀岩搭子或同事约去隔壁吃碗面聊生活，是从熟人变成真朋友的关键一步）",
+      "example": "Repot a climbing-gym acquaintance into a real friendship by grabbing beef noodles after a session.",
+      "docQuote": "A \"climbing gym buddy\" or \"work friend\" remains a single-context acquaintance until you repot the relationship into a second setting.",
       "sourceModule": "03-HOSTING-GRATITUDE-AND-ADULT-FRIENDSHIPS"
     }
   ]

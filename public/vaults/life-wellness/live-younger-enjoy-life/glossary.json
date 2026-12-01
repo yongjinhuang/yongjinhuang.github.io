@@ -6,7 +6,9 @@
     {
       "id": "eerie",
       "term": "eerie",
-      "forms": ["eerie"],
+      "forms": [
+        "eerie"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "literary",
@@ -22,7 +24,10 @@
     {
       "id": "hippocampal",
       "term": "hippocampal",
-      "forms": ["hippocampal", "hippocampus"],
+      "forms": [
+        "hippocampal",
+        "hippocampus"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "neuroscience",
@@ -38,7 +43,10 @@
     {
       "id": "predictive-coding",
       "term": "predictive coding",
-      "forms": ["Predictive Coding", "predictive coding"],
+      "forms": [
+        "Predictive Coding",
+        "predictive coding"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "neuroscience",
@@ -54,7 +62,9 @@
     {
       "id": "long-term-potentiation",
       "term": "long-term potentiation",
-      "forms": ["long-term potentiation"],
+      "forms": [
+        "long-term potentiation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "neuroscience",
@@ -70,7 +80,9 @@
     {
       "id": "synaptic-plasticity",
       "term": "synaptic plasticity",
-      "forms": ["synaptic plasticity"],
+      "forms": [
+        "synaptic plasticity"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "neuroscience",
@@ -86,7 +98,10 @@
     {
       "id": "ruminate",
       "term": "ruminate",
-      "forms": ["ruminating", "ruminate"],
+      "forms": [
+        "ruminating",
+        "ruminate"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "psychology",
@@ -102,7 +117,10 @@
     {
       "id": "prospective",
       "term": "prospective",
-      "forms": ["prospective", "Prospective"],
+      "forms": [
+        "prospective",
+        "Prospective"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "psychology",
@@ -118,7 +136,10 @@
     {
       "id": "retrospective",
       "term": "retrospective",
-      "forms": ["retrospective", "Retrospective"],
+      "forms": [
+        "retrospective",
+        "Retrospective"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "psychology",
@@ -134,7 +155,10 @@
     {
       "id": "phasic",
       "term": "phasic",
-      "forms": ["phasic", "Phasic"],
+      "forms": [
+        "phasic",
+        "Phasic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "neuroscience",
@@ -150,7 +174,9 @@
     {
       "id": "doomscrolling",
       "term": "doomscrolling",
-      "forms": ["doomscrolling"],
+      "forms": [
+        "doomscrolling"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "contemporary",
@@ -164,9 +190,285 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "epoch",
+      "term": "epoch",
+      "forms": [
+        "epoch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "domain": "Subjective Time Perception",
+      "ukIpa": "/ˈiː.pɒk/",
+      "usIpa": "/ˈep.ək/",
+      "enDef": "a vast, distinctive era of history or lived experience filled with landmark changes",
+      "zhDef": "纪元；漫长而鲜明的时代阶段",
+      "example": "Your college years felt like an entire epoch because every semester introduced novel places, skills, and friendships.",
+      "docQuote": "Ages 15 to 22 felt like an entire geological epoch, while ages 25 to 32 vanished in what felt like eighteen months.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "episodic-memory",
+      "term": "episodic (memory)",
+      "forms": [
+        "episodic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "neuroscience",
+      "domain": "Memory Consolidation",
+      "ukIpa": "/ˌep.ɪˈsɒd.ɪk/",
+      "usIpa": "/ˌep.əˈsɑː.dɪk/",
+      "enDef": "relating to autobiographical memory of specific lived scenes, places, sensory textures, and moments in time",
+      "zhDef": "情景记忆的（记录具体某天某地场景与感官细节的自传体记忆，决定主观时间的长短）",
+      "example": "Repetitive office-to-sofa weeks write almost zero new episodic memories, making an entire year blur together.",
+      "docQuote": "subjective retrospective duration is not measured by an internal quartz oscillator — it is estimated by the byte-size of new episodic memories laid down during an interval.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cynical",
+      "term": "cynical (cynicism)",
+      "forms": [
+        "cynical",
+        "cynicism",
+        "Cynicism",
+        "Cynical"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "C1",
+      "domain": "Anti-Cynicism & Social Warmth",
+      "ukIpa": "/ˈsɪn.ɪ.kəl/",
+      "usIpa": "/ˈsɪn.ɪ.kəl/",
+      "enDef": "habitually jaded, dismissive, and quick to sneer at enthusiasm, new culture, or sincere effort",
+      "zhDef": "世故冷嘲的；犬儒扫兴的（动辄觉得一切没意思或斥为智商税的心理老化状态）",
+      "example": "Trading cynical dismissal for playful curiosity immediately restores youthful warmth in your thirties.",
+      "docQuote": "even a tiny rise in reflexive cynicism divides your youthfulness in half.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "preachy",
+      "term": "preachy",
+      "forms": [
+        "preachy",
+        "Preachy",
+        "preachiness",
+        "Preachiness"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Anti-Cynicism & Social Warmth",
+      "ukIpa": "/ˈpriː.tʃi/",
+      "usIpa": "/ˈpriː.tʃi/",
+      "enDef": "inclined to lecture others with tedious, self-important moral or career advice nobody asked for",
+      "zhDef": "好为人师说教的；爹味十足的",
+      "example": "Listen and laugh with younger teammates instead of slipping into a preachy lecture tone at dinner.",
+      "docQuote": "killing preachy 爹味, Kahneman Peak-End date design, and a 50-item menu for your 30s",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tonic-dopamine",
+      "term": "tonic (dopamine)",
+      "forms": [
+        "tonic",
+        "Tonic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "neuroscience",
+      "domain": "Dopamine Dynamics",
+      "ukIpa": "/ˈtɒn.ɪk/",
+      "usIpa": "/ˈtɑː.nɪk/",
+      "enDef": "maintaining a steady, healthy background baseline of motivation and vitality rather than rollercoaster spikes and crashes",
+      "zhDef": "基础稳态分泌的（平稳支撑日常干劲与愉悦感的多巴胺基底水平，区别于刷短视频的脉冲式透支）",
+      "example": "Deep sleep and tactile hobbies replenish steady tonic dopamine rather than draining it.",
+      "docQuote": "Steady tonic baseline support paired with endocannabinoids, serotonin, and oxytocin",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monotonous",
+      "term": "monotonous",
+      "forms": [
+        "Monotonous",
+        "monotonous"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Subjective Time Perception",
+      "ukIpa": "/məˈnɒt.ən.əs/",
+      "usIpa": "/məˈnɑː.tən.əs/",
+      "enDef": "dull, repetitive, and lacking variety or sensory change",
+      "zhDef": "单调乏味的；千篇一律的",
+      "example": "A monotonous three-hour status meeting crawls painfully in the moment yet leaves zero trace in memory a month later.",
+      "docQuote": "Monotonous Grind: Agonizingly Slow (clock-watching every 8 minutes)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dissociative",
+      "term": "dissociative",
+      "forms": [
+        "Dissociative",
+        "dissociative"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Digital Hygiene",
+      "ukIpa": "/dɪˈsəʊ.ʃi.ə.tɪv/",
+      "usIpa": "/dɪˈsoʊ.ʃi.eɪ.t̬ɪv/",
+      "enDef": "producing a numb, detached trance in which hours slip past while you feel disconnected from your body and surroundings",
+      "zhDef": "抽离麻木的；神游断片式的（如深夜无意识刷两小时短视频后的恍惚状态）",
+      "example": "Late-night short-video feeds induce a dissociative trance that steals sleep without resting your mind.",
+      "docQuote": "Algorithmic Numbing: Fast / Dissociative (2 hours evaporate without noticing)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amnesia",
+      "term": "amnesia",
+      "forms": [
+        "amnesia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Memory Consolidation",
+      "ukIpa": "/æmˈniː.zi.ə/",
+      "usIpa": "/æmˈniː.ʒə/",
+      "enDef": "loss or blankness of memory for recent events because rapid context-switching prevented neural consolidation",
+      "zhDef": "健忘；失忆空白（短视频每15秒切换导致前一条记忆尚未固化即被覆盖）",
+      "example": "Scrolling fifty unrelated clips back-to-back creates instant six-minute amnesia.",
+      "docQuote": "Clip N+1 overwrites the fragile synaptic trace of Clip N before consolidation (6-minute amnesia)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "gullible",
+      "term": "gullible",
+      "forms": [
+        "gullible"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Anti-Cynicism & Social Warmth",
+      "ukIpa": "/ˈɡʌl.ə.bəl/",
+      "usIpa": "/ˈɡʌl.ə.bəl/",
+      "enDef": "easily tricked or overly quick to believe exaggerated sales pitches",
+      "zhDef": "轻信盲从的；容易被忽悠交智商税的",
+      "example": "Being open to new creative spaces does not make you gullible; it keeps your senses awake.",
+      "docQuote": "Pure consumerism IQ tax (智商税) for gullible young people.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "jut",
+      "term": "jut (forward-jutting)",
+      "forms": [
+        "Forward-jutting",
+        "jutting"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "domain": "Posture & Kinetic Presence",
+      "ukIpa": "/dʒʌt/",
+      "usIpa": "/dʒʌt/",
+      "enDef": "to stick or poke outward ahead of the body's natural vertical alignment, as with screen-induced forward head posture",
+      "zhDef": "向前探出；前伸（如久盯屏幕形成的乌龟探颈体态）",
+      "example": "Correcting a forward-jutting chin instantly makes a thirty-two-year-old engineer look five years younger.",
+      "docQuote": "Forward-jutting tech neck (探颈), shuffling heavy steps, sighing when standing up",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "slouch",
+      "term": "slouch",
+      "forms": [
+        "Slouched",
+        "slouched",
+        "slouch"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "domain": "Posture & Kinetic Presence",
+      "ukIpa": "/slaʊtʃ/",
+      "usIpa": "/slaʊtʃ/",
+      "enDef": "to sit or stand with rounded, drooping shoulders and a collapsed spine",
+      "zhDef": "弯腰驼背地瘫坐；塌腰含胸",
+      "example": "Sitting tall with open collarbones projects calm vitality compared with a slouched posture.",
+      "docQuote": "Slouched belly-out spread in chairs, loud throat-clearing, lecturing finger-pointing",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "utilitarian",
+      "term": "utilitarian",
+      "forms": [
+        "Utilitarian",
+        "utilitarian"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Attention & Presence",
+      "ukIpa": "/juːˌtɪl.ɪˈteə.ri.ən/",
+      "usIpa": "/juːˌtɪl.əˈter.i.ən/",
+      "enDef": "judging every activity strictly by practical career ROI or productivity rather than intrinsic beauty or joy",
+      "zhDef": "唯功利主义的；纯看实用产出的",
+      "example": "Protect a few hours every week for play that serves zero utilitarian career KPI.",
+      "docQuote": "Pillar 3: Playfulness Over Utilitarian ROI (容许无功利的好玩)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bleak",
+      "term": "bleak",
+      "forms": [
+        "bleak"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Everyday Sensory Aesthetics",
+      "ukIpa": "/bliːk/",
+      "usIpa": "/bliːk/",
+      "enDef": "cold, cheerless, and stripped of warmth or beauty",
+      "zhDef": "冷清荒凉的；惨白压抑毫无生活气息的",
+      "example": "Replacing harsh 6500K ceiling tubes with warm 2700K floor lamps rescues a rented room from feeling bleak.",
+      "docQuote": "Eating lukewarm food out of disposable polypropylene tubs under 6500K LEDs teaches your brain that daily existence is bleak and purely functional",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "atrophy",
+      "term": "atrophy",
+      "forms": [
+        "Atrophy",
+        "atrophy"
+      ],
+      "pos": "noun [U] / verb",
+      "cefr": "C2",
+      "domain": "Anti-Cynicism & Social Warmth",
+      "ukIpa": "/ˈæt.rə.fi/",
+      "usIpa": "/ˈæt.rə.fi/",
+      "enDef": "gradual wasting away or shrinking of a capacity, muscle, or friendship circle through neglect",
+      "zhDef": "萎缩；退化凋零（如成年后因缺乏非功利相聚而导致的社交关系萎缩）",
+      "example": "Low-pressure Sunday coffee rituals prevent adult friendships from suffering quiet social atrophy.",
+      "docQuote": "Social Atrophy Into Pure Utility (只剩工作群，没有无用社交)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "prodigy",
+      "term": "prodigy",
+      "forms": [
+        "prodigies",
+        "prodigy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Attention & Presence",
+      "ukIpa": "/ˈprɒd.ɪ.dʒi/",
+      "usIpa": "/ˈprɑː.də.dʒi/",
+      "enDef": "an exceptionally gifted young person who masters a complex art or sport at an early age",
+      "zhDef": "神童；少年天才",
+      "example": "Stop comparing your first month of DJing or dance against nineteen-year-old prodigies online.",
+      "docQuote": "Comparing your Day 1 in dance, DJing, photography, or French against 19-year-old prodigies on social media",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "backbeat",
       "term": "backbeat",
-      "forms": ["backbeat"],
+      "forms": [
+        "backbeat"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "music",
@@ -182,7 +484,10 @@
     {
       "id": "cypher",
       "term": "cypher",
-      "forms": ["cyphers", "cypher"],
+      "forms": [
+        "cyphers",
+        "cypher"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "music",
@@ -198,7 +503,9 @@
     {
       "id": "liner-notes",
       "term": "liner notes",
-      "forms": ["liner notes"],
+      "forms": [
+        "liner notes"
+      ],
       "pos": "noun [pl]",
       "cefr": "C1",
       "register": "music",
@@ -214,7 +521,11 @@
     {
       "id": "bass-swapping",
       "term": "bass-swapping",
-      "forms": ["Bass-Swapping", "bass-swapping", "Bass Swap"],
+      "forms": [
+        "Bass-Swapping",
+        "bass-swapping",
+        "Bass Swap"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "music",
@@ -230,7 +541,9 @@
     {
       "id": "acapella",
       "term": "acapella",
-      "forms": ["acapella"],
+      "forms": [
+        "acapella"
+      ],
       "pos": "noun [C] / adj.",
       "cefr": "C1",
       "register": "music",
@@ -246,7 +559,9 @@
     {
       "id": "quantize",
       "term": "quantize",
-      "forms": ["quantize"],
+      "forms": [
+        "quantize"
+      ],
       "pos": "verb [T] / noun [U]",
       "cefr": "C2",
       "register": "music",
@@ -262,7 +577,9 @@
     {
       "id": "proprioception",
       "term": "proprioception",
-      "forms": ["proprioception"],
+      "forms": [
+        "proprioception"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -278,7 +595,10 @@
     {
       "id": "bouldering",
       "term": "bouldering",
-      "forms": ["Bouldering", "bouldering"],
+      "forms": [
+        "Bouldering",
+        "bouldering"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "sports",
@@ -294,7 +614,10 @@
     {
       "id": "crimp",
       "term": "crimp",
-      "forms": ["crimps", "crimp"],
+      "forms": [
+        "crimps",
+        "crimp"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "sports",
@@ -310,7 +633,9 @@
     {
       "id": "kiln-fire",
       "term": "kiln-fire",
-      "forms": ["kiln-fire"],
+      "forms": [
+        "kiln-fire"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "craft",
@@ -324,9 +649,83 @@
       "sourceModule": "01-MICRO-ADVENTURES-MUSIC-AND-PLAYFUL-HOBBIES"
     },
     {
+      "id": "improvise",
+      "term": "improvise",
+      "forms": [
+        "improvise"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "domain": "Jazz & Live Music",
+      "ukIpa": "/ˈɪm.prə.vaɪz/",
+      "usIpa": "/ˈɪm.prə.vaɪz/",
+      "enDef": "to create and perform melodies spontaneously in the moment over a live rhythm section",
+      "zhDef": "即兴演奏；临场即兴创作",
+      "example": "Sitting three meters from a jazz saxophonist as they improvise live wakes up your ears after a week of code.",
+      "docQuote": "Watching a live drummer pocket a swung 16th-note groove and horn soloists improvise 3 meters in front of you",
+      "sourceModule": "01-MICRO-ADVENTURES-MUSIC-AND-PLAYFUL-HOBBIES"
+    },
+    {
+      "id": "mashup",
+      "term": "mashup",
+      "forms": [
+        "mashups",
+        "mashup"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "music",
+      "domain": "DJing & Audio Mixing",
+      "ukIpa": "/ˈmæʃ.ʌp/",
+      "usIpa": "/ˈmæʃ.ʌp/",
+      "enDef": "a creative DJ blend layering the isolated vocal track of one song seamlessly over the instrumental beat of another",
+      "zhDef": "混搭重编曲（如将一首说唱清唱人声实时叠在另一首爵士伴奏上的 DJ 玩法）",
+      "example": "Real-time stem separation makes bedroom acapella-over-jazz mashups effortless on a beginner controller.",
+      "docQuote": "and stem-separation mashups (putting a Kendrick acapella live over a Nujabes instrumental!).",
+      "sourceModule": "01-MICRO-ADVENTURES-MUSIC-AND-PLAYFUL-HOBBIES"
+    },
+    {
+      "id": "endorphin",
+      "term": "endorphins",
+      "forms": [
+        "endorphins"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "physiology",
+      "domain": "Kinetic Movement & Dance",
+      "ukIpa": "/enˈdɔː.fɪnz/",
+      "usIpa": "/enˈdɔːr.fɪnz/",
+      "enDef": "endogenous opioid peptides released during rhythmic exercise, dance, and laughter that relieve pain and elevate mood",
+      "zhDef": "内啡肽（运动、律动舞蹈或欢笑后大脑自然分泌的愉悦镇痛物质）",
+      "example": "Forty-five minutes of beginner hip-hop bounce floods a tired brain with warm endorphins.",
+      "docQuote": "10 classes unlock rhythm in your shoulders and neck for life, burn 500 kcal without boring treadmills, and flood your brain with endorphins.",
+      "sourceModule": "01-MICRO-ADVENTURES-MUSIC-AND-PLAYFUL-HOBBIES"
+    },
+    {
+      "id": "potters-wheel",
+      "term": "potter's wheel",
+      "forms": [
+        "potter's wheel"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Tactile Crafts & Ceramics",
+      "ukIpa": "/ˈpɒt.əz wiːl/",
+      "usIpa": "/ˈpɑː.t̬ɚz wiːl/",
+      "enDef": "a spinning horizontal turntable on which wet clay is centered and shaped by hand into bowls or mugs",
+      "zhDef": "陶艺拉坯转盘（双手居中湿泥拉制杯碗的手工陶艺转台）",
+      "example": "Centering wet clay on a spinning potter's wheel forces complete present-moment tactile focus.",
+      "docQuote": "Spend 2 hours on a spinning potter's wheel shaping two handmade tea/coffee cups",
+      "sourceModule": "01-MICRO-ADVENTURES-MUSIC-AND-PLAYFUL-HOBBIES"
+    },
+    {
       "id": "snobbery",
       "term": "snobbery",
-      "forms": ["Snobbery", "snobbery"],
+      "forms": [
+        "Snobbery",
+        "snobbery"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -342,7 +741,10 @@
     {
       "id": "anaerobic",
       "term": "anaerobic",
-      "forms": ["Anaerobic", "anaerobic"],
+      "forms": [
+        "Anaerobic",
+        "anaerobic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "craft",
@@ -358,7 +760,9 @@
     {
       "id": "ristretto",
       "term": "ristretto",
-      "forms": ["ristretto"],
+      "forms": [
+        "ristretto"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "craft",
@@ -374,7 +778,9 @@
     {
       "id": "microfoam",
       "term": "microfoam",
-      "forms": ["microfoam"],
+      "forms": [
+        "microfoam"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "craft",
@@ -390,7 +796,9 @@
     {
       "id": "burr-grinder",
       "term": "burr grinder",
-      "forms": ["burr grinder"],
+      "forms": [
+        "burr grinder"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "craft",
@@ -406,7 +814,9 @@
     {
       "id": "speakeasy",
       "term": "speakeasy",
-      "forms": ["speakeasy"],
+      "forms": [
+        "speakeasy"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "cultural",
@@ -422,7 +832,9 @@
     {
       "id": "aperitif",
       "term": "aperitif",
-      "forms": ["aperitif"],
+      "forms": [
+        "aperitif"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "culinary",
@@ -438,7 +850,9 @@
     {
       "id": "tinny",
       "term": "tinny",
-      "forms": ["tinny"],
+      "forms": [
+        "tinny"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "everyday",
@@ -454,7 +868,9 @@
     {
       "id": "percale",
       "term": "percale",
-      "forms": ["percale"],
+      "forms": [
+        "percale"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "craft",
@@ -470,7 +886,10 @@
     {
       "id": "cloying",
       "term": "cloying",
-      "forms": ["Cloying", "cloying"],
+      "forms": [
+        "Cloying",
+        "cloying"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "sensory",
@@ -484,9 +903,121 @@
       "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
     },
     {
+      "id": "gooseneck-kettle",
+      "term": "gooseneck kettle",
+      "forms": [
+        "gooseneck kettle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "coffee craft",
+      "domain": "Specialty Coffee Chemistry",
+      "ukIpa": "/ˈɡuːs.nek ˌket.əl/",
+      "usIpa": "/ˈɡuːs.nek ˌket̬.əl/",
+      "enDef": "a pour-over kettle with a slender curved S-shaped spout allowing steady, laminar flow control over coffee grounds",
+      "zhDef": "细嘴手冲壶；鹤嘴壶（精准控制水流流速与绕圈落点的手冲咖啡壶）",
+      "example": "A narrow gooseneck kettle lets you pour gentle concentric circles without agitating the coffee bed.",
+      "docQuote": "manual stainless burr grinder (手摇磨豆机, e.g., Timemore Chestnut C3 泰摩栗子C3, ¥260 — freshly ground whole beans smell 10x better than pre-ground powder!) + gooseneck kettle",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
+      "id": "quinine",
+      "term": "quinine",
+      "forms": [
+        "quinine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "domain": "Cocktail & Bar Culture",
+      "ukIpa": "/ˈkwɪn.iːn/",
+      "usIpa": "/ˈkwaɪ.naɪn/",
+      "enDef": "the crisp, delicately bitter cinchona-bark compound that gives tonic water its signature dry snap in a Gin and Tonic",
+      "zhDef": "奎宁（金鸡纳树皮提取物，赋予汤力水清冽微苦气泡灵魂的风味成分）",
+      "example": "Crisp quinine bitterness balances floral juniper botanicals in a summer Gin and Tonic.",
+      "docQuote": "Botanical juniper, cucumber/yuzu peel, crisp quinine bubbles",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
+      "id": "vermouth",
+      "term": "vermouth",
+      "forms": [
+        "Vermouth",
+        "vermouth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "bartending",
+      "domain": "Cocktail & Bar Culture",
+      "ukIpa": "/vəˈmuːθ/",
+      "usIpa": "/vɚˈmuːθ/",
+      "enDef": "an aromatized wine fortified with herbs, roots, and spices, essential in classic Negronis and Martinis",
+      "zhDef": "味美思酒（以草本香料浸渍加强的芳香葡萄酒，内格罗尼与马天尼的核心基酒之一）",
+      "example": "Equal parts gin, Campari, and sweet red vermouth over a large clear ice cube build a classic Negroni.",
+      "docQuote": "Equal parts Gin + Campari + Sweet Vermouth over one giant clear ice cube + orange peel",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
+      "id": "bitters",
+      "term": "bitters",
+      "forms": [
+        "bitters"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C2",
+      "register": "bartending",
+      "domain": "Cocktail & Bar Culture",
+      "ukIpa": "/ˈbɪt.əz/",
+      "usIpa": "/ˈbɪt̬.ɚz/",
+      "enDef": "concentrated botanical extracts of bark, roots, and citrus peel added by the dash as aromatic seasoning in an Old Fashioned",
+      "zhDef": "苦精（如安高天娜苦精，鸡尾酒里的浓缩草本“调味盐”，几滴即可点亮古典鸡尾酒层次）",
+      "example": "Two dashes of Angostura bitters tie bourbon, sugar, and orange zest together in an Old Fashioned.",
+      "docQuote": "Aged Bourbon/Rye whiskey + Angostura bitters + touch of sugar + expressed orange zest",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
+      "id": "mocktail",
+      "term": "mocktail",
+      "forms": [
+        "Mocktails",
+        "mocktails",
+        "Mocktail",
+        "mocktail"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Cocktail & Bar Culture",
+      "ukIpa": "/ˈmɒk.teɪl/",
+      "usIpa": "/ˈmɑːk.teɪl/",
+      "enDef": "a zero-alcohol craft mixed drink built with fresh citrus, herbs, botanicals, and soda for full bar atmosphere without ethanol",
+      "zhDef": "无酒精特调鸡尾酒（开车、健身日或与不饮酒伴侣约会时体面好喝的零度调饮）",
+      "example": "Ask the bartender for a less-sweet citrus-herbal mocktail whenever you are driving or protecting sleep.",
+      "docQuote": "Zero-Intimidation Bar Literacy: 6 Classic Cocktails & Craft Mocktails",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
+      "id": "sateen",
+      "term": "sateen",
+      "forms": [
+        "sateen"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "textiles",
+      "domain": "Home Textiles & Comfort",
+      "ukIpa": "/sæˈtiːn/",
+      "usIpa": "/sæˈtiːn/",
+      "enDef": "long-staple cotton woven with a smooth, silky, softly lustrous surface drape warmer than crisp matte percale",
+      "zhDef": "贡缎长绒棉（丝滑柔顺、略带温润光泽的高支床品织法，区别于清爽挺括的平纹密织）",
+      "example": "Eighty-count Xinjiang long-staple cotton sateen sheets make getting into bed at 11 PM feel like a boutique hotel.",
+      "docQuote": "put solid Oatmeal, Dove Grey, Sage Green, or Crisp Hotel White 80–100支 sateen/percale cotton on your bed.",
+      "sourceModule": "02-TASTE-COFFEE-DRINKS-AND-COZY-HOME-VIBE"
+    },
+    {
       "id": "unsolicited",
       "term": "unsolicited",
-      "forms": ["unsolicited"],
+      "forms": [
+        "unsolicited"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "interpersonal",
@@ -502,7 +1033,10 @@
     {
       "id": "scapular-retraction",
       "term": "scapular retraction",
-      "forms": ["Scapular Retraction", "scapular retraction"],
+      "forms": [
+        "Scapular Retraction",
+        "scapular retraction"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "anatomical",
@@ -518,7 +1052,10 @@
     {
       "id": "peak-end-rule",
       "term": "Peak-End Rule",
-      "forms": ["Peak-End Rule", "Peak-End"],
+      "forms": [
+        "Peak-End Rule",
+        "Peak-End"
+      ],
       "pos": "noun [S]",
       "cefr": "C2",
       "register": "psychology",
@@ -534,7 +1071,9 @@
     {
       "id": "bistro",
       "term": "bistro",
-      "forms": ["bistro"],
+      "forms": [
+        "bistro"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "culinary",
@@ -550,7 +1089,10 @@
     {
       "id": "beatmatch",
       "term": "beatmatch",
-      "forms": ["Beatmatch", "beatmatch"],
+      "forms": [
+        "Beatmatch",
+        "beatmatch"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "music",
@@ -566,7 +1108,9 @@
     {
       "id": "trade-fours",
       "term": "trade fours",
-      "forms": ["trade fours"],
+      "forms": [
+        "trade fours"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "music",
@@ -582,7 +1126,9 @@
     {
       "id": "telemetry",
       "term": "telemetry",
-      "forms": ["telemetry"],
+      "forms": [
+        "telemetry"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -598,7 +1144,9 @@
     {
       "id": "bilateral-breathing",
       "term": "bilateral breathing",
-      "forms": ["bilateral breathing"],
+      "forms": [
+        "bilateral breathing"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "sports",
@@ -614,7 +1162,9 @@
     {
       "id": "souk",
       "term": "souk",
-      "forms": ["souk"],
+      "forms": [
+        "souk"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "cultural",
@@ -630,7 +1180,9 @@
     {
       "id": "candid",
       "term": "candid",
-      "forms": ["candid"],
+      "forms": [
+        "candid"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "photography",
@@ -641,6 +1193,42 @@
       "zhDef": "自然抓拍的；不摆拍而捕捉真实情绪瞬间的",
       "example": "A single candid portrait of your partner laughing in evening sunlight holds ten times more life than a stiff tourist pose.",
       "docQuote": "Take an unposed candid portrait series of each other during golden hour on every trip.",
+      "sourceModule": "03-THE-30S-EXPERIENCE-MENU-AND-YOUTHFUL-HABITS"
+    },
+    {
+      "id": "carriage",
+      "term": "carriage (physical carriage)",
+      "forms": [
+        "Carriage",
+        "carriage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Posture & Kinetic Presence",
+      "ukIpa": "/ˈkær.ɪdʒ/",
+      "usIpa": "/ˈker.ɪdʒ/",
+      "enDef": "the way a person holds and moves their head, shoulders, and spine when standing or walking",
+      "zhDef": "体态仪态；身姿气度",
+      "example": "Upright physical carriage and a light stride project effortless vitality before you say a single word.",
+      "docQuote": "3. Physical Carriage: Rounded forward \"tech neck\", shuffling heels, heavy sighs when standing up",
+      "sourceModule": "03-THE-30S-EXPERIENCE-MENU-AND-YOUTHFUL-HABITS"
+    },
+    {
+      "id": "griddle",
+      "term": "griddle",
+      "forms": [
+        "griddle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Everyday Sensory Aesthetics",
+      "ukIpa": "/ˈɡrɪd.əl/",
+      "usIpa": "/ˈɡrɪd.əl/",
+      "enDef": "a broad, heavy flat iron cooking plate used by street vendors to sear pancakes, flatbreads, and eggs",
+      "zhDef": "铁板煎锅；平底烙盘（早市摊头现烙煎饼/摩洛哥千层饼的热铁板）",
+      "example": "Nothing beats tearing into warm flatbread straight off a morning market griddle.",
+      "docQuote": "Visit a wet market or spice souk in a new city at 7:30 AM and taste street breakfast hot off the griddle.",
       "sourceModule": "03-THE-30S-EXPERIENCE-MENU-AND-YOUTHFUL-HABITS"
     }
   ]

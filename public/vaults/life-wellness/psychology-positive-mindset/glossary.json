@@ -6,7 +6,11 @@
     {
       "id": "rumination",
       "term": "rumination",
-      "forms": ["rumination", "ruminate", "ruminating"],
+      "forms": [
+        "rumination",
+        "ruminate",
+        "ruminating"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -22,7 +26,10 @@
     {
       "id": "emotional-granularity",
       "term": "emotional granularity",
-      "forms": ["Emotional Granularity", "emotional granularity"],
+      "forms": [
+        "Emotional Granularity",
+        "emotional granularity"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -38,7 +45,11 @@
     {
       "id": "masquerade-as",
       "term": "masquerade as sth",
-      "forms": ["masquerading as", "masquerade as", "masquerades as"],
+      "forms": [
+        "masquerading as",
+        "masquerade as",
+        "masquerades as"
+      ],
       "pos": "phrasal verb",
       "cefr": "C2",
       "register": "figurative",
@@ -54,7 +65,10 @@
     {
       "id": "anhedonia",
       "term": "anhedonia",
-      "forms": ["Anhedonia", "anhedonia"],
+      "forms": [
+        "Anhedonia",
+        "anhedonia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -70,7 +84,12 @@
     {
       "id": "antifragile",
       "term": "antifragile",
-      "forms": ["Antifragile", "antifragile", "Antifragility", "antifragility"],
+      "forms": [
+        "Antifragile",
+        "antifragile",
+        "Antifragility",
+        "antifragility"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -86,7 +105,10 @@
     {
       "id": "white-knuckling",
       "term": "white-knuckle",
-      "forms": ["white-knuckling", "white-knuckle"],
+      "forms": [
+        "white-knuckling",
+        "white-knuckle"
+      ],
       "pos": "verb [I/T]",
       "cefr": "C2",
       "register": "idiom",
@@ -102,7 +124,10 @@
     {
       "id": "unflinching",
       "term": "unflinching",
-      "forms": ["Unflinching", "unflinching"],
+      "forms": [
+        "Unflinching",
+        "unflinching"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -118,7 +143,10 @@
     {
       "id": "interoceptive",
       "term": "interoceptive",
-      "forms": ["interoceptive", "interoception"],
+      "forms": [
+        "interoceptive",
+        "interoception"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "psychology",
@@ -132,9 +160,82 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "psychosomatic",
+      "term": "psychosomatic",
+      "forms": [
+        "psychosomatic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "medicine / psychology",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/ˌsaɪ.kəʊ.səˈmæt.ɪk/",
+      "usIpa": "/ˌsaɪ.koʊ.səˈmæt̬.ɪk/",
+      "enDef": "involving real physical bodily symptoms (such as stomach cramps, chest tightness, or tension headaches) triggered or worsened by chronic suppressed stress",
+      "zhDef": "心身性的；由心理压力引发躯体症状的（长期压抑情绪易转化为真实的肠胃痉挛或失眠头痛）",
+      "example": "Suppressing chronic anxiety instead of regulating it frequently surfaces as psychosomatic tension.",
+      "docQuote": "treating them as useless noise to suppress leads to burnout and psychosomatic illness.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grit",
+      "term": "grit",
+      "forms": [
+        "grit"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Career & 30s Resilience",
+      "ukIpa": "/ɡrɪt/",
+      "usIpa": "/ɡrɪt/",
+      "enDef": "dogged perseverance and mental toughness through prolonged difficulty",
+      "zhDef": "坚毅咬牙硬撑的韧劲（仅有硬扛的 grit 而无系统性恢复与迭代，终会走向突然崩溃）",
+      "example": "Antifragility upgrades your skills after a shock rather than relying on raw grit alone.",
+      "docQuote": "Absorbs the blow via grit (\"white-knuckling\") and eventually returns to old baseline",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stagnation",
+      "term": "stagnation",
+      "forms": [
+        "Stagnation",
+        "stagnation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Career & 30s Resilience",
+      "ukIpa": "/stæɡˈneɪ.ʃən/",
+      "usIpa": "/stæɡˈneɪ.ʃən/",
+      "enDef": "a state of standing still without learning, growth, or forward momentum",
+      "zhDef": "停滞不前；僵化萎缩",
+      "example": "Cynical pessimism protects pride in the short run while guaranteeing career stagnation.",
+      "docQuote": "Long-Term Outcome | Stagnation, bitterness, shrinking life radius",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "workaholism",
+      "term": "workaholism",
+      "forms": [
+        "Workaholism",
+        "workaholism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Idioms & Behavioral Patterns",
+      "ukIpa": "/ˌwɜː.kəˈhɒl.ɪ.zəm/",
+      "usIpa": "/ˌwɝː.kəˈhɑː.lɪ.zəm/",
+      "enDef": "compulsive overworking used as emotional anesthesia to avoid facing loneliness, grief, or personal emptiness",
+      "zhDef": "工作狂成瘾（拿每天14小时写代码麻痹孤独感，是社会唯一鼓掌但身体终会强行重启的成瘾）",
+      "example": "Workaholism is the only addiction modern corporate culture applauds until your health forces a hard reboot.",
+      "docQuote": "Workaholism is the only addiction society applauds until your body forces a hard reboot.",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "entrenched",
       "term": "entrenched",
-      "forms": ["entrenched"],
+      "forms": [
+        "entrenched"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "formal",
@@ -150,7 +251,9 @@
     {
       "id": "diffuse",
       "term": "diffuse",
-      "forms": ["diffuse"],
+      "forms": [
+        "diffuse"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -166,7 +269,10 @@
     {
       "id": "homeostasis",
       "term": "homeostasis",
-      "forms": ["homeostasis", "homeostatic"],
+      "forms": [
+        "homeostasis",
+        "homeostatic"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -182,7 +288,10 @@
     {
       "id": "doomscrolling",
       "term": "doomscrolling",
-      "forms": ["doomscrolling", "Doomscrolling"],
+      "forms": [
+        "doomscrolling",
+        "Doomscrolling"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "informal",
@@ -198,7 +307,10 @@
     {
       "id": "post-prandial",
       "term": "post-prandial",
-      "forms": ["post-prandial", "postprandial"],
+      "forms": [
+        "post-prandial",
+        "postprandial"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -214,7 +326,9 @@
     {
       "id": "revenge-bedtime-procrastination",
       "term": "revenge bedtime procrastination",
-      "forms": ["revenge bedtime procrastination"],
+      "forms": [
+        "revenge bedtime procrastination"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "psychology",
@@ -230,7 +344,9 @@
     {
       "id": "hypersomnia",
       "term": "hypersomnia",
-      "forms": ["hypersomnia"],
+      "forms": [
+        "hypersomnia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -246,7 +362,10 @@
     {
       "id": "tough-it-out",
       "term": "tough it out",
-      "forms": ["tough it out", "toughing it out"],
+      "forms": [
+        "tough it out",
+        "toughing it out"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -260,9 +379,100 @@
       "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
     },
     {
+      "id": "savanna",
+      "term": "savanna",
+      "forms": [
+        "savanna"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/səˈvæn.ə/",
+      "usIpa": "/səˈvæn.ə/",
+      "enDef": "open tropical grassland where early humans evolved fast predator-alarm reflexes ill-suited to modern Slack notifications",
+      "zhDef": "非洲热带稀树草原（人类杏仁核是为草原躲猛兽演化的，却常把一条冷淡的微信/Slack消息误判为生死威胁）",
+      "example": "Your amygdala evolved for survival on the savanna, not twenty-four-hour corporate group chats.",
+      "docQuote": "Designed to keep a mammal alive on the savanna. It optimizes for zero false negatives",
+      "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
+    },
+    {
+      "id": "goldilocks-window",
+      "term": "Goldilocks window",
+      "forms": [
+        "Goldilocks"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/ˈɡəʊl.di.lɒks/",
+      "usIpa": "/ˈɡoʊl.di.lɑːks/",
+      "enDef": "an optimal middle range—neither too low nor too high—where prefrontal focus and performance peak",
+      "zhDef": "恰到好处的黄金适度区间（唤醒度太低犯困，太高前额叶宕机，唯有适中区间才能进入心流）",
+      "example": "Prefrontal reasoning requires a narrow Goldilocks window of catecholamine arousal.",
+      "docQuote": "The PFC requires an exact neurochemical \"Goldilocks\" window of norepinephrine and dopamine",
+      "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
+    },
+    {
+      "id": "prune",
+      "term": "prune (synaptic spines)",
+      "forms": [
+        "prunes",
+        "prune"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/pruːn/",
+      "usIpa": "/pruːn/",
+      "enDef": "to trim away branches; in neurobiology, chronic cortisol literally shrinks and strips away prefrontal synaptic connections",
+      "zhDef": "修剪裁撤；（神经科学）长期高皮质醇物理性修剪萎缩前额叶突触棘，导致记忆力与决断力下降",
+      "example": "Months of unrecovered stress prune prefrontal synapses while enlarging amygdala threat circuits.",
+      "docQuote": "Sustained high cortisol literally prunes synaptic spines in the dorsolateral PFC and hippocampus.",
+      "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
+    },
+    {
+      "id": "forage",
+      "term": "forage",
+      "forms": [
+        "foraging",
+        "forage"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/ˈfɒr.ɪdʒ/",
+      "usIpa": "/ˈfɔːr.ɪdʒ/",
+      "enDef": "to search actively across terrain through physical effort to find food or resources",
+      "zhDef": "外出觅食探索（多巴胺本是为奖励“先付出体力探索”而演化，躺床零成本刷200条短视频会打崩多巴胺基线）",
+      "example": "Human dopamine evolved for effortful foraging, which is why zero-effort feeds leave you depleted.",
+      "docQuote": "Evolution wired dopamine to reward effortful foraging; receiving 200 novelty spikes while lying motionless in the dark causes steep tonic depletion afterward.",
+      "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
+    },
+    {
+      "id": "leaden",
+      "term": "leaden",
+      "forms": [
+        "leaden"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Neurobiology & Stress",
+      "ukIpa": "/ˈled.ən/",
+      "usIpa": "/ˈled.ən/",
+      "enDef": "feeling heavy, slow, and weighted down as if made of lead",
+      "zhDef": "沉重如灌铅的（重度抑郁谱系的典型躯体信号之一）",
+      "example": "Pervasive emptiness paired with heavy leaden limbs signals a need for clinical care rather than willpower lectures.",
+      "docQuote": "Pervasive anhedonia (inability to feel pleasure anywhere), emptiness, hopelessness, heavy leaden limbs",
+      "sourceModule": "01-HOW-EMOTIONS-STRESS-AND-ANXIETY-WORK"
+    },
+    {
       "id": "amygdala-hijack",
       "term": "amygdala hijack",
-      "forms": ["amygdala hijack", "Amygdala hijack"],
+      "forms": [
+        "amygdala hijack",
+        "Amygdala hijack"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "psychology",
@@ -278,7 +488,11 @@
     {
       "id": "physiological-sigh",
       "term": "physiological sigh",
-      "forms": ["Physiological Sigh", "physiological sigh", "physiological sighing"],
+      "forms": [
+        "Physiological Sigh",
+        "physiological sigh",
+        "physiological sighing"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "psychology",
@@ -294,7 +508,11 @@
     {
       "id": "catastrophize",
       "term": "catastrophize",
-      "forms": ["Catastrophizing", "catastrophizing", "catastrophize"],
+      "forms": [
+        "Catastrophizing",
+        "catastrophizing",
+        "catastrophize"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "psychology",
@@ -310,7 +528,11 @@
     {
       "id": "cognitive-distortion",
       "term": "cognitive distortion",
-      "forms": ["Cognitive Distortions", "cognitive distortions", "cognitive distortion"],
+      "forms": [
+        "Cognitive Distortions",
+        "cognitive distortions",
+        "cognitive distortion"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "psychology",
@@ -326,7 +548,9 @@
     {
       "id": "survivorship-bias",
       "term": "survivorship bias",
-      "forms": ["survivorship bias"],
+      "forms": [
+        "survivorship bias"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",
@@ -342,7 +566,11 @@
     {
       "id": "cognitive-defusion",
       "term": "cognitive defusion",
-      "forms": ["Cognitive Defusion", "cognitive defusion", "defusion"],
+      "forms": [
+        "Cognitive Defusion",
+        "cognitive defusion",
+        "defusion"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -358,7 +586,10 @@
     {
       "id": "wryly",
       "term": "wryly",
-      "forms": ["wryly", "wry"],
+      "forms": [
+        "wryly",
+        "wry"
+      ],
       "pos": "adv.",
       "cefr": "C2",
       "register": "literary",
@@ -374,7 +605,12 @@
     {
       "id": "go-sideways",
       "term": "go sideways",
-      "forms": ["goes completely sideways", "go sideways", "goes sideways", "went sideways"],
+      "forms": [
+        "goes completely sideways",
+        "go sideways",
+        "goes sideways",
+        "went sideways"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "idiom",
@@ -388,9 +624,118 @@
       "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
     },
     {
+      "id": "socratic",
+      "term": "Socratic (questioning)",
+      "forms": [
+        "Socratic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "CBT, ACT & Stoic Models",
+      "ukIpa": "/səˈkræt.ɪk/",
+      "usIpa": "/səˈkræt̬.ɪk/",
+      "enDef": "testing automatic anxious beliefs through calm, evidence-probing questions rather than blind acceptance",
+      "zhDef": "苏格拉底式追问的（CBT认知疗法核心：用客观证据反问拆穿大脑灾难化脑补）",
+      "example": "Lower your heart rate with breathwork first before running Socratic CBT questions on paper.",
+      "docQuote": "Attempting Socratic logic puzzles during an amygdala hijack is like trying to SSH into a server whose network interface is down.",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
+      "id": "extrapolate",
+      "term": "extrapolate",
+      "forms": [
+        "Extrapolating",
+        "extrapolating",
+        "extrapolate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "CBT, ACT & Stoic Models",
+      "ukIpa": "/ɪkˈstræp.ə.leɪt/",
+      "usIpa": "/ɪkˈstræp.ə.leɪt/",
+      "enDef": "to project one or two painful setbacks outward into an exaggerated permanent rule about your entire future",
+      "zhDef": "过度外推放大（拿一两次受挫推导出“我这辈子完了”的以偏概全思维漏洞）",
+      "example": "Catch your mind whenever it extrapolates one rough interview into permanent unemployability.",
+      "docQuote": "Extrapolating N = 1 or N = 2 painful events into an infinite while(true) rule (\"always\", \"never\")",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
+      "id": "rubric",
+      "term": "rubric",
+      "forms": [
+        "rubric"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "CBT, ACT & Stoic Models",
+      "ukIpa": "/ˈruː.brɪk/",
+      "usIpa": "/ˈruː.brɪk/",
+      "enDef": "a set of explicit grading criteria or standards used to evaluate performance",
+      "zhDef": "评分量表；评判标准（完美主义者常对自己套用严苛到绝不会套在朋友身上的双标评分尺）",
+      "example": "Never judge yourself by a harsh grading rubric you would never apply to a friend.",
+      "docQuote": "Would I apply this absurdly harsh grading rubric to a junior teammate or close friend?",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
+      "id": "obsolete",
+      "term": "obsolete",
+      "forms": [
+        "obsolete"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Career & 30s Resilience",
+      "ukIpa": "/ˌɒb.səˈliːt/",
+      "usIpa": "/ˌɑːb.səˈliːt/",
+      "enDef": "outdated and no longer useful because technology or requirements moved forward",
+      "zhDef": "过时被淘汰的（32岁绝非生理淘汰，而是要从纯写增删改查升级为AI赋能端到端系统负责人）",
+      "example": "Six months of deliberate AI-systems practice cures the fear of becoming technically obsolete.",
+      "docQuote": "I am not obsolete; I have simply been coasting on legacy work for a year.",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
+      "id": "rowdy",
+      "term": "rowdy",
+      "forms": [
+        "rowdy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "CBT, ACT & Stoic Models",
+      "ukIpa": "/ˈraʊ.di/",
+      "usIpa": "/ˈraʊ.di/",
+      "enDef": "noisy, unruly, and disruptive—like anxious passenger thoughts shouting from the back of your mental bus",
+      "zhDef": "吵闹喧哗的（ACT巴士隐喻：焦虑念头只是后排吵闹的乘客，别停下车跟他们扭打，握稳方向盘继续往前开）",
+      "example": "Let rowdy anxious thoughts chatter in the back of the bus while keeping your hands on the wheel.",
+      "docQuote": "Anxious, critical thoughts are rowdy passengers in the back shouting scary predictions.",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
+      "id": "self-gaslighting",
+      "term": "self-gaslighting",
+      "forms": [
+        "Self-Gaslighting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "psychology",
+      "domain": "CBT, ACT & Stoic Models",
+      "ukIpa": "/ˌself ˈɡæs.laɪ.tɪŋ/",
+      "usIpa": "/ˌself ˈɡæs.laɪ.t̬ɪŋ/",
+      "enDef": "misusing cognitive reframing to talk yourself out of valid grief or excuse a genuinely abusive workplace",
+      "zhDef": "自我精神煤气灯操控（误用CBT强行说服自己忍受真正有毒的职场，而非采取行动设边界或换环境）",
+      "example": "CBT is for debugging false distortions, never for self-gaslighting inside an objectively toxic environment.",
+      "docQuote": "Self-Gaslighting: Trying to \"debate away\" valid grief or an objectively toxic workplace instead of taking real action",
+      "sourceModule": "02-CBT-ACT-AND-STOIC-MENTAL-MODELS"
+    },
+    {
       "id": "fear-mongering",
       "term": "fear-mongering",
-      "forms": ["fear-mongering", "fearmongering"],
+      "forms": [
+        "fear-mongering",
+        "fearmongering"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -406,7 +751,10 @@
     {
       "id": "chimera",
       "term": "chimera",
-      "forms": ["Chimera", "chimera"],
+      "forms": [
+        "Chimera",
+        "chimera"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "literary",
@@ -422,7 +770,11 @@
     {
       "id": "cherry-pick",
       "term": "cherry-pick",
-      "forms": ["cherry-pick", "cherry-picking", "cherry-picked"],
+      "forms": [
+        "cherry-pick",
+        "cherry-picking",
+        "cherry-picked"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "idiom",
@@ -438,7 +790,9 @@
     {
       "id": "enmeshed",
       "term": "enmeshed",
-      "forms": ["enmeshed"],
+      "forms": [
+        "enmeshed"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "psychology",
@@ -454,7 +808,11 @@
     {
       "id": "lowball",
       "term": "lowball",
-      "forms": ["lowball", "lowballing", "lowballed"],
+      "forms": [
+        "lowball",
+        "lowballing",
+        "lowballed"
+      ],
       "pos": "adj. / verb [T]",
       "cefr": "C1",
       "register": "informal",
@@ -470,7 +828,11 @@
     {
       "id": "agonize-over",
       "term": "agonize over sth",
-      "forms": ["agonize over", "agonizing over", "agonized over"],
+      "forms": [
+        "agonize over",
+        "agonizing over",
+        "agonized over"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "interpersonal",
@@ -486,7 +848,11 @@
     {
       "id": "sunk-cost",
       "term": "sunk cost",
-      "forms": ["sunk cost", "Sunk Cost", "sunk costs"],
+      "forms": [
+        "sunk cost",
+        "Sunk Cost",
+        "sunk costs"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "formal",
@@ -502,7 +868,10 @@
     {
       "id": "impostor-syndrome",
       "term": "impostor syndrome",
-      "forms": ["impostor syndrome", "imposter syndrome"],
+      "forms": [
+        "impostor syndrome",
+        "imposter syndrome"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "psychology",
@@ -516,9 +885,47 @@
       "sourceModule": "03-NAVIGATING-30S-PRESSURE-WORK-AND-LIFE"
     },
     {
+      "id": "washed-up",
+      "term": "washed up",
+      "forms": [
+        "washed up"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Career & 30s Resilience",
+      "ukIpa": "/ˌwɒʃt ˈʌp/",
+      "usIpa": "/ˌwɑːʃt ˈʌp/",
+      "enDef": "past one's prime and no longer capable of high-level achievement—a classic 32-year-old cognitive distortion",
+      "zhDef": "江郎才尽过气的；废了没戏了的（遭遇裁员或晋升受阻时最典型的灾难化自我贴标签）",
+      "example": "Catch the distorted label 'I am washed up at 32' and replace it with concrete retooling steps.",
+      "docQuote": "Self-Talk Narrative | \"I am 32 and washed up; the market is hopeless.\"",
+      "sourceModule": "03-NAVIGATING-30S-PRESSURE-WORK-AND-LIFE"
+    },
+    {
+      "id": "grandiose",
+      "term": "grandiose",
+      "forms": [
+        "grandiose"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Career & 30s Resilience",
+      "ukIpa": "/ˈɡræn.di.əʊs/",
+      "usIpa": "/ˈɡræn.di.oʊs/",
+      "enDef": "unrealistically ambitious and sweeping on paper, guaranteeing collapse by Wednesday when real work gets busy",
+      "zhDef": "宏大浮夸不切实际的（周日晚立下每天学3小时练6次的宏大flag，不如每天雷打不动兑现15分钟底线承诺更能攒自信）",
+      "example": "Shrink grandiose Sunday resolutions down to a non-zero fifteen-minute daily floor you never break.",
+      "docQuote": "After fifty broken grandiose plans, when a crisis hits and you say \"I'll figure this out,\" your own nervous system doesn't believe you",
+      "sourceModule": "03-NAVIGATING-30S-PRESSURE-WORK-AND-LIFE"
+    },
+    {
       "id": "hyper-vigilant",
       "term": "hyper-vigilant",
-      "forms": ["hyper-vigilant", "hypervigilant"],
+      "forms": [
+        "hyper-vigilant",
+        "hypervigilant"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "psychology",
@@ -534,7 +941,11 @@
     {
       "id": "stonewalling",
       "term": "stonewalling",
-      "forms": ["stonewalling", "stonewall", "stonewalls"],
+      "forms": [
+        "stonewalling",
+        "stonewall",
+        "stonewalls"
+      ],
       "pos": "noun [U] / verb [I/T]",
       "cefr": "C2",
       "register": "psychology",
@@ -550,7 +961,9 @@
     {
       "id": "saccharine",
       "term": "saccharine",
-      "forms": ["saccharine"],
+      "forms": [
+        "saccharine"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "literary",
@@ -566,7 +979,10 @@
     {
       "id": "indictment",
       "term": "indictment",
-      "forms": ["indictment", "indictments"],
+      "forms": [
+        "indictment",
+        "indictments"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "formal",
@@ -582,7 +998,10 @@
     {
       "id": "ultimatum",
       "term": "ultimatum",
-      "forms": ["ultimatum", "ultimatums"],
+      "forms": [
+        "ultimatum",
+        "ultimatums"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "interpersonal",
@@ -598,7 +1017,9 @@
     {
       "id": "unsolicited",
       "term": "unsolicited",
-      "forms": ["unsolicited"],
+      "forms": [
+        "unsolicited"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "formal",
@@ -614,7 +1035,12 @@
     {
       "id": "berate",
       "term": "berate",
-      "forms": ["berating", "berate", "berates", "berated"],
+      "forms": [
+        "berating",
+        "berate",
+        "berates",
+        "berated"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "formal",
@@ -630,7 +1056,10 @@
     {
       "id": "hedonic-adaptation",
       "term": "hedonic adaptation",
-      "forms": ["Hedonic adaptation", "hedonic adaptation"],
+      "forms": [
+        "Hedonic adaptation",
+        "hedonic adaptation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -641,6 +1070,60 @@
       "zhDef": "享乐适应（又称“享乐跑步机”：升职加薪或买房带来的兴奋感很快消退、心理阈值不断拔高的现象）",
       "example": "Because of hedonic adaptation, active daily savoring brings more lasting joy than chasing the next luxury upgrade.",
       "docQuote": "Hedonic adaptation guarantees the goalpost will move the day you arrive.",
+      "sourceModule": "04-RELATIONSHIPS-BOUNDARIES-AND-MEANING"
+    },
+    {
+      "id": "hyperbolic",
+      "term": "hyperbolic",
+      "forms": [
+        "hyperbolic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Attachment & Boundaries",
+      "ukIpa": "/ˌhaɪ.pəˈbɒl.ɪk/",
+      "usIpa": "/ˌhaɪ.pɚˈbɑː.lɪk/",
+      "enDef": "wildly exaggerated using absolute words like 'always' or 'never' that trigger immediate partner defensiveness",
+      "zhDef": "夸张绝对化的（吵架时脱口而出“你从来不听/永远只顾工作”，瞬间激起对方防御反击）",
+      "example": "Replace hyperbolic words like 'always' and 'never' with camera-verifiable observations in NVC.",
+      "docQuote": "global character labels (\"You're selfish\"), hyperbolic quantifiers (\"You NEVER listen / ALWAYS put work first\")",
+      "sourceModule": "04-RELATIONSHIPS-BOUNDARIES-AND-MEANING"
+    },
+    {
+      "id": "filial-piety",
+      "term": "filial piety",
+      "forms": [
+        "Filial Piety",
+        "filial"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Attachment & Boundaries",
+      "ukIpa": "/ˌfɪl.i.əl ˈpaɪ.ə.ti/",
+      "usIpa": "/ˌfɪl.i.əl ˈpaɪ.ə.t̬i/",
+      "enDef": "warm respect, care, and devotion toward aging parents—which never requires surrendering your adult marriage or career autonomy",
+      "zhDef": "孝道；孝心（真孝顺是敬爱与养老托底，绝不等于把2027年的人生方向盘交给父母焦虑代驾的愚顺）",
+      "example": "Mature filial piety combines warm care for aging parents with calm autonomy over your own life choices.",
+      "docQuote": "1. Filial Piety (孝) != Total Obedience (顺):",
+      "sourceModule": "04-RELATIONSHIPS-BOUNDARIES-AND-MEANING"
+    },
+    {
+      "id": "covert-contract",
+      "term": "covert contract",
+      "forms": [
+        "Covert Contracts",
+        "covert contracts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Attachment & Boundaries",
+      "ukIpa": "/ˈkəʊ.vɜːt ˈkɒn.trækt/",
+      "usIpa": "/ˈkoʊ.vɝːt ˈkɑːn.trækt/",
+      "enDef": "an unspoken bargain inside your own head where you do favors expecting secret reciprocation, then explode when others fail to read your mind",
+      "zhDef": "隐形心理契约（嘴上不说需求却默默付出期待对方读心回报，落空后委屈爆发的内耗模式）",
+      "example": "Replace silent covert contracts with clear, warm NVC requests.",
+      "docQuote": "1. Keeping Covert Contracts: Secretly doing favors expecting unspoken reciprocation, then exploding when the other person fails to read your mind.",
       "sourceModule": "04-RELATIONSHIPS-BOUNDARIES-AND-MEANING"
     }
   ]

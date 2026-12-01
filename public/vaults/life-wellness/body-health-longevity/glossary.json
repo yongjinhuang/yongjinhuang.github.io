@@ -6,7 +6,9 @@
     {
       "id": "sarcopenia",
       "term": "sarcopenia",
-      "forms": ["sarcopenia"],
+      "forms": [
+        "sarcopenia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -22,7 +24,11 @@
     {
       "id": "visceral",
       "term": "visceral",
-      "forms": ["visceral", "visceral fat", "visceral adipose tissue"],
+      "forms": [
+        "visceral",
+        "visceral fat",
+        "visceral adipose tissue"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "medical",
@@ -38,7 +44,10 @@
     {
       "id": "endothelium",
       "term": "endothelium",
-      "forms": ["endothelium", "endothelial"],
+      "forms": [
+        "endothelium",
+        "endothelial"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -54,7 +63,10 @@
     {
       "id": "epistemology",
       "term": "epistemology",
-      "forms": ["epistemology", "epistemological"],
+      "forms": [
+        "epistemology",
+        "epistemological"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "formal",
@@ -70,7 +82,10 @@
     {
       "id": "self-limiting",
       "term": "self-limiting",
-      "forms": ["self-limiting", "Self-Limiting"],
+      "forms": [
+        "self-limiting",
+        "Self-Limiting"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -86,7 +101,10 @@
     {
       "id": "xenobiotic",
       "term": "xenobiotic",
-      "forms": ["xenobiotic", "xenobiotics"],
+      "forms": [
+        "xenobiotic",
+        "xenobiotics"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -102,7 +120,10 @@
     {
       "id": "postprandial",
       "term": "postprandial",
-      "forms": ["postprandial", "Postprandial"],
+      "forms": [
+        "postprandial",
+        "Postprandial"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -118,7 +139,9 @@
     {
       "id": "epigastric",
       "term": "epigastric",
-      "forms": ["epigastric"],
+      "forms": [
+        "epigastric"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -132,9 +155,107 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "sedentary",
+      "term": "sedentary",
+      "forms": [
+        "sedentary",
+        "Sedentary"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈsed.ən.tər.i/",
+      "usIpa": "/ˈsed.ən.ter.i/",
+      "enDef": "spending most of the day sitting motionless with very little physical movement",
+      "zhDef": "久坐不动的；缺乏体力活动的",
+      "example": "A sedentary desk routine shrinks cardiorespiratory capacity by roughly ten percent per decade.",
+      "docQuote": "Declines ~10% per decade when sedentary; strongest single predictor of all-cause mortality",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stenosis",
+      "term": "stenosis (coronary stenosis)",
+      "forms": [
+        "stenosis"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Cardiovascular & Vascular Health",
+      "ukIpa": "/stəˈnəʊ.sɪs/",
+      "usIpa": "/stəˈnoʊ.sɪs/",
+      "enDef": "pathological narrowing of an artery or spinal canal caused by plaque buildup or bone overgrowth",
+      "zhDef": "血管/椎管狭窄（如冠状动脉狭窄达70%才装支架属事后抢救，32岁起控好ApoB与血压才是源头预防）",
+      "example": "Medicine 3.0 lowers ApoB decades before coronary stenosis ever requires a stent.",
+      "docQuote": "waits until a biomarker crosses a diagnostic disease threshold (e.g., Fasting Glucose >= 7.0 mmol/L for Type 2 Diabetes, or 70% coronary stenosis for stenting)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "purine",
+      "term": "purine",
+      "forms": [
+        "purines",
+        "Purine",
+        "purine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "biochemistry",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈpjʊə.riːn/",
+      "usIpa": "/ˈpjʊr.iːn/",
+      "enDef": "water-soluble nitrogenous compounds inside cell nuclei that leach heavily into slow-simmered meat broths and metabolize into uric acid",
+      "zhDef": "嘌呤（易溶于水，久炖老火肉汤与火锅浓汤富含嘌呤极易升高尿酸，吃焯过水的瘦肉反而低嘌呤）",
+      "example": "Skip milky bone broth because water-soluble purines spike serum uric acid without adding calcium.",
+      "docQuote": "Milky color comes from emulsified animal fat and purines, not calcium.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "esophagus",
+      "term": "esophageal (esophagus)",
+      "forms": [
+        "Esophageal",
+        "esophageal",
+        "Esophagitis"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "C2",
+      "register": "anatomy",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/iːˌsɒf.əˈdʒiː.əl/",
+      "usIpa": "/ɪˌsɑː.fəˈdʒiː.əl/",
+      "enDef": "relating to the muscular swallowing tube connecting the throat to the stomach, whose delicate lining burns silently above 65°C",
+      "zhDef": "食管的；食道的（长期“趁热喝”超65°C烫茶烫汤会反复烫伤食管黏膜，属2A类致癌诱因）",
+      "example": "Let hot soup and tea cool below 55°C to protect delicate esophageal mucosa.",
+      "docQuote": "Esophageal mucosa burns silently above 60°C. Chronic consumption of beverages > 65°C causes repeated mucosal thermal injury",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "opioid",
+      "term": "opioid",
+      "forms": [
+        "opioids",
+        "non-opioid"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "pharmacology",
+      "domain": "Evidence-Based Medicine",
+      "ukIpa": "/ˈəʊ.pi.ɔɪd/",
+      "usIpa": "/ˈoʊ.pi.ɔɪd/",
+      "enDef": "a narcotic central painkiller (such as morphine or oxycodone) carrying addiction risk—completely distinct from non-addictive OTC ibuprofen or acetaminophen",
+      "zhDef": "阿片类成瘾镇痛药（如吗啡；切勿把布洛芬/对乙酰氨基酚等非阿片退烧止痛药误当成会上瘾的止痛药硬扛剧痛）",
+      "example": "Standard ibuprofen is a non-opioid anti-inflammatory with zero addiction risk when taken occasionally for acute pain.",
+      "docQuote": "Confuses non-opioid NSAIDs/analgesics (布洛芬 / 对乙酰氨基酚) with narcotic opioids (吗啡 / 羟考酮).",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "somnolence",
       "term": "somnolence",
-      "forms": ["somnolence", "Somnolence"],
+      "forms": [
+        "somnolence",
+        "Somnolence"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -150,7 +271,9 @@
     {
       "id": "hyperinsulinemia",
       "term": "hyperinsulinemia",
-      "forms": ["hyperinsulinemia"],
+      "forms": [
+        "hyperinsulinemia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -166,7 +289,11 @@
     {
       "id": "de-novo-lipogenesis",
       "term": "de novo lipogenesis",
-      "forms": ["de novo lipogenesis", "De Novo Lipogenesis", "lipogenesis"],
+      "forms": [
+        "de novo lipogenesis",
+        "De Novo Lipogenesis",
+        "lipogenesis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -182,7 +309,10 @@
     {
       "id": "steatohepatitis",
       "term": "steatohepatitis",
-      "forms": ["steatohepatitis", "Steatohepatitis"],
+      "forms": [
+        "steatohepatitis",
+        "Steatohepatitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -198,7 +328,9 @@
     {
       "id": "atherogenic",
       "term": "atherogenic",
-      "forms": ["atherogenic"],
+      "forms": [
+        "atherogenic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -214,7 +346,10 @@
     {
       "id": "hyperuricemia",
       "term": "hyperuricemia",
-      "forms": ["hyperuricemia", "Hyperuricemia"],
+      "forms": [
+        "hyperuricemia",
+        "Hyperuricemia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -230,7 +365,9 @@
     {
       "id": "nephrotoxic",
       "term": "nephrotoxic",
-      "forms": ["nephrotoxic"],
+      "forms": [
+        "nephrotoxic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -246,7 +383,10 @@
     {
       "id": "gluconeogenesis",
       "term": "gluconeogenesis",
-      "forms": ["gluconeogenesis", "Gluconeogenesis"],
+      "forms": [
+        "gluconeogenesis",
+        "Gluconeogenesis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -260,9 +400,91 @@
       "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
     },
     {
+      "id": "fructose",
+      "term": "fructose",
+      "forms": [
+        "fructose",
+        "Fructose"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "biochemistry",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈfrʌk.təʊs/",
+      "usIpa": "/ˈfrʌk.toʊs/",
+      "enDef": "fruit/syrup simple sugar processed almost 100% by the liver; liquid fructose in milk tea and juice directly drives fatty liver and uric acid spikes",
+      "zhDef": "果糖（奶茶果茶里的液态果葡糖浆直奔肝脏转化为内脏脂肪并同步推高血尿酸，是不喝酒程序员脂肪肝头号元凶）",
+      "example": "Cutting liquid fructose drinks reverses early fatty liver faster than cutting dietary meat.",
+      "docQuote": "When a bolus of liquid fructose hits the portal vein faster than the intestine can buffer it, the liver converts the excess directly into palmitate and triglycerides",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "cirrhosis",
+      "term": "cirrhosis",
+      "forms": [
+        "Cirrhosis",
+        "cirrhosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/səˈrəʊ.sɪs/",
+      "usIpa": "/səˈroʊ.sɪs/",
+      "enDef": "late-stage irreversible scarring of liver tissue after decades of unaddressed steatohepatitis, alcohol damage, or viral hepatitis",
+      "zhDef": "肝硬化（单纯性脂肪肝与脂肪性肝炎阶段100%可逆，切勿拖延演变为不可逆肝纤维化与肝硬化）",
+      "example": "Reversing fatty liver in your thirties prevents decades-long progression toward fibrosis and cirrhosis.",
+      "docQuote": "Simple Steatosis (单纯性脂肪肝) -> MASH / Steatohepatitis -> Hepatic Fibrosis -> Cirrhosis / HCC (肝硬化). The first two stages are 100% reversible.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "gout",
+      "term": "gout",
+      "forms": [
+        "Gout",
+        "gout",
+        "gouty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ɡaʊt/",
+      "usIpa": "/ɡaʊt/",
+      "enDef": "excruciating acute joint inflammation (classically at the base of the big toe) caused by needle-like urate crystals precipitating when uric acid exceeds 420 μmol/L",
+      "zhDef": "痛风（血尿酸超420微摩尔/升后析出尿酸盐针状结晶引发的剧烈关节炎）",
+      "example": "Daily water hydration and ditching sugary drinks + beer slash your risk of hyperuricemia and gout.",
+      "docQuote": "precipitating needle-shaped crystals that trigger excruciating acute gouty arthritis (痛风) as well as silent urate kidney stones",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "acid-reflux-gerd",
+      "term": "acid reflux (GERD)",
+      "forms": [
+        "Acid Reflux",
+        "acid reflux",
+        "GERD",
+        "reflux"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈæs.ɪd ˈriː.flʌks/",
+      "usIpa": "/ˈæs.ɪd ˈriː.flʌks/",
+      "enDef": "upward wash of stomach acid past the lower esophageal sphincter when lying flat too soon after heavy late-night meals",
+      "zhDef": "胃酸反流；胃食管反流（吃完夜宵不足3小时平躺极易诱发烧心、晨起干咳咽异物感）",
+      "example": "Finishing dinner at least three hours before lying flat prevents nighttime acid reflux.",
+      "docQuote": "Silent Acid Reflux (胃食管反流 GERD / LPR): Eating heavy, greasy late-night takeout at 22:30 and lying flat at 23:30",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
       "id": "circadian",
       "term": "circadian",
-      "forms": ["circadian", "Circadian"],
+      "forms": [
+        "circadian",
+        "Circadian"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "scientific",
@@ -278,7 +500,9 @@
     {
       "id": "ultradian",
       "term": "ultradian",
-      "forms": ["ultradian"],
+      "forms": [
+        "ultradian"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -294,7 +518,10 @@
     {
       "id": "glymphatic",
       "term": "glymphatic",
-      "forms": ["glymphatic", "glymphatic system"],
+      "forms": [
+        "glymphatic",
+        "glymphatic system"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -310,7 +537,9 @@
     {
       "id": "lordosis",
       "term": "lordosis",
-      "forms": ["lordosis"],
+      "forms": [
+        "lordosis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -326,7 +555,10 @@
     {
       "id": "avascular",
       "term": "avascular",
-      "forms": ["avascular", "Avascular"],
+      "forms": [
+        "avascular",
+        "Avascular"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -342,7 +574,12 @@
     {
       "id": "meibomian-gland",
       "term": "meibomian gland",
-      "forms": ["meibomian gland", "meibomian glands", "Meibomian Gland", "Meibomian Glands"],
+      "forms": [
+        "meibomian gland",
+        "meibomian glands",
+        "Meibomian Gland",
+        "Meibomian Glands"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -358,7 +595,9 @@
     {
       "id": "periodontitis",
       "term": "periodontitis",
-      "forms": ["periodontitis"],
+      "forms": [
+        "periodontitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -374,7 +613,12 @@
     {
       "id": "sleep-apnea",
       "term": "obstructive sleep apnea",
-      "forms": ["obstructive sleep apnea", "Obstructive Sleep Apnea", "sleep apnea", "Sleep Apnea"],
+      "forms": [
+        "obstructive sleep apnea",
+        "Obstructive Sleep Apnea",
+        "sleep apnea",
+        "Sleep Apnea"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "medical",
@@ -388,9 +632,124 @@
       "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
     },
     {
+      "id": "tinnitus",
+      "term": "tinnitus",
+      "forms": [
+        "tinnitus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˈtɪn.ɪ.təs/",
+      "usIpa": "/ˈtɪn.ɪ.t̬əs/",
+      "enDef": "persistent ringing, buzzing, or high-pitched whining in the ears caused by non-regenerative inner-ear hair cell overload or stress",
+      "zhDef": "耳鸣（地铁飞机上用主动降噪耳机将音量压在60%以下，保护不可再生的耳蜗毛细胞免遭永久性神经性耳鸣）",
+      "example": "Using active noise-cancelling earbuds on loud subways protects cochlear hair cells against permanent tinnitus.",
+      "docQuote": "Inner-ear stereocilia hair cells never regenerate; cumulative overload causes permanent high-frequency hearing loss and incurable 24/7 ringing tinnitus",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "adenosine",
+      "term": "adenosine",
+      "forms": [
+        "Adenosine",
+        "adenosine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "neurobiology",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/əˈden.ə.siːn/",
+      "usIpa": "/əˈden.ə.siːn/",
+      "enDef": "the neurochemical byproduct of daytime brain energy use that builds homeostatic sleepiness; temporarily blocked (not cleared) by caffeine",
+      "zhDef": "腺苷（清醒越久在大脑累积越多的“困意分子”；咖啡因只是临时占坑阻断其受体，睡深睡眠才能真正清除）",
+      "example": "Delay your first coffee sixty minutes after waking so residual morning adenosine clears naturally.",
+      "docQuote": "From the moment you wake up, neuronal ATP consumption accumulates extracellular adenosine (腺苷) in the basal forebrain.",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "supine",
+      "term": "supine",
+      "forms": [
+        "Supine",
+        "supine"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "anatomy",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/ˈsuː.paɪn/",
+      "usIpa": "/suːˈpaɪn/",
+      "enDef": "lying flat on your back facing upward (unloads lumbar disc pressure to 20%, though side-sleeping is better if you snore)",
+      "zhDef": "仰卧平躺的（急性腰突发作时唯一真正卸除腰椎轴向负荷的姿势；打呼噜者则宜改侧卧）",
+      "example": "Lying supine unloads L4–L5 intervertebral disc pressure to a fraction of slouched sitting.",
+      "docQuote": "Lying Supine (Flat on Back) | 20%--25% | Gravity removed from axial column",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "sciatica",
+      "term": "sciatica",
+      "forms": [
+        "sciatica"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/saɪˈæt.ɪ.kə/",
+      "usIpa": "/saɪˈæt̬.ɪ.kə/",
+      "enDef": "sharp shooting pain, tingling, or numbness radiating from a compressed lower-back nerve root down through the buttock and leg",
+      "zhDef": "坐骨神经痛（多由L4-L5或L5-S1腰椎间盘向后突出压迫神经根引发的下肢放射痛）",
+      "example": "Bending forward with a slouched spine to lift a heavy box is a classic trigger for disc tear and sciatica.",
+      "docQuote": "Seated Slouched + Leaning to Pick Up Heavy Object | ~275% | Classic mechanical trigger for acute annulus tear / sciatica",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "floaters",
+      "term": "floaters (eye floaters)",
+      "forms": [
+        "floaters"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "ophthalmology",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˈfləʊ.təz/",
+      "usIpa": "/ˈfloʊ.t̬ɚz/",
+      "enDef": "tiny cobweb-like shadows drifting across vision; a sudden shower of new floaters with light flashes requires same-day retinal inspection",
+      "zhDef": "飞蚊症黑影（高度近视者若突然出现成片新飞蚊伴闪电感或视野黑幕遮挡，须当天急诊排查视网膜裂孔/脱离）",
+      "example": "High-myopia engineers who notice a sudden shower of dark floaters and flashes must visit an eye ER the same day.",
+      "docQuote": "If you ever see a sudden shower of dark floaters, lightning flashes (闪光感), or a dark curtain blocking peripheral vision, go to an ophthalmic ER the same day",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "alopecia",
+      "term": "androgenetic alopecia",
+      "forms": [
+        "Androgenetic Alopecia",
+        "alopecia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dermatology",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˌæn.drə.dʒəˌnet.ɪk ˌæl.əˈpiː.ʃə/",
+      "usIpa": "/ˌæn.drə.dʒəˌnet̬.ɪk ˌæl.əˈpiː.ʃə/",
+      "enDef": "male-pattern hairline or crown thinning driven by DHT shrinking genetically sensitive follicles, treatable early with minoxidil and finasteride",
+      "zhDef": "雄激素性脱发；脂溢性脱发（毛囊受双氢睾酮DHT作用渐进微小化，唯一循证一线方案为外用5%米诺地尔与处方1mg非那雄胺）",
+      "example": "Ginger shampoo does nothing for androgenetic alopecia; consult a hospital hair clinic early while follicles are active.",
+      "docQuote": "Early Intervention for Androgenetic Alopecia (雄激素性脱发 / 发际线后移)",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
       "id": "myokine",
       "term": "myokine",
-      "forms": ["myokine", "myokines", "Myokine"],
+      "forms": [
+        "myokine",
+        "myokines",
+        "Myokine"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "scientific",
@@ -406,7 +765,10 @@
     {
       "id": "progressive-overload",
       "term": "progressive overload",
-      "forms": ["progressive overload", "Progressive Overload"],
+      "forms": [
+        "progressive overload",
+        "Progressive Overload"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -422,7 +784,10 @@
     {
       "id": "retrogradation",
       "term": "retrogradation",
-      "forms": ["retrogradation", "starch retrogradation"],
+      "forms": [
+        "retrogradation",
+        "starch retrogradation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -438,7 +803,10 @@
     {
       "id": "gastric-emptying",
       "term": "gastric emptying",
-      "forms": ["gastric emptying", "Gastric Emptying"],
+      "forms": [
+        "gastric emptying",
+        "Gastric Emptying"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -454,7 +822,9 @@
     {
       "id": "ergogenic",
       "term": "ergogenic",
-      "forms": ["ergogenic"],
+      "forms": [
+        "ergogenic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -470,7 +840,10 @@
     {
       "id": "telogen-effluvium",
       "term": "telogen effluvium",
-      "forms": ["telogen effluvium", "Telogen Effluvium"],
+      "forms": [
+        "telogen effluvium",
+        "Telogen Effluvium"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -486,7 +859,12 @@
     {
       "id": "deload",
       "term": "deload",
-      "forms": ["deload", "deloads", "Deload", "Deload Week"],
+      "forms": [
+        "deload",
+        "deloads",
+        "Deload",
+        "Deload Week"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -500,9 +878,49 @@
       "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
     },
     {
+      "id": "gallstones",
+      "term": "gallstones",
+      "forms": [
+        "Gallstone",
+        "gallstones"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈɡɔːl.stəʊnz/",
+      "usIpa": "/ˈɡɑːl.stoʊnz/",
+      "enDef": "hardened cholesterol stones precipitated inside a stagnant gallbladder when someone chronically skips breakfast or crash-diets with zero fat",
+      "zhDef": "胆结石（长期不吃早饭或极端零脂节食导致胆汁淤积浓缩，是青年胆囊结石头号诱因）",
+      "example": "Eating eggs or milk at breakfast contracts the gallbladder regularly and helps prevent gallstones.",
+      "docQuote": "Skipping breakfast or eating near-zero fat for weeks leaves bile stagnant and supersaturated with cholesterol crystals — precipitating gallstones",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "laxative",
+      "term": "laxative (stimulant laxative)",
+      "forms": [
+        "laxatives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "pharmacology",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈlæk.sə.tɪv/",
+      "usIpa": "/ˈlæk.sə.t̬ɪv/",
+      "enDef": "a bowel-loosening agent; avoid harsh anthraquinone stimulant laxatives (senna, detox plums) that blacken the colon, and use gentle osmotic PEG 4000 or lactulose if needed",
+      "zhDef": "泻药（警惕酵素梅/清肠茶暗加番泻叶等蒽醌类刺激性泻药导致结肠黑变病；偶发便秘应选乳果糖或聚乙二醇4000）",
+      "example": "Throw away 'detox enzyme plums' spiked with anthraquinone stimulant laxatives.",
+      "docQuote": "Almost all \"natural detox plums/jellies/teas\" secretly spike anthraquinone stimulant laxatives (番泻叶 / 大黄 / 芦荟苷 / 决明子)",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
       "id": "ground-glass-nodule",
       "term": "ground-glass nodule",
-      "forms": ["ground-glass nodule", "ground-glass nodules"],
+      "forms": [
+        "ground-glass nodule",
+        "ground-glass nodules"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -518,7 +936,10 @@
     {
       "id": "occult-blood",
       "term": "occult blood",
-      "forms": ["occult blood", "Occult Blood"],
+      "forms": [
+        "occult blood",
+        "Occult Blood"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -534,7 +955,10 @@
     {
       "id": "triage",
       "term": "triage",
-      "forms": ["triage", "Triage"],
+      "forms": [
+        "triage",
+        "Triage"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "medical",
@@ -550,7 +974,9 @@
     {
       "id": "thrombolysis",
       "term": "thrombolysis",
-      "forms": ["thrombolysis"],
+      "forms": [
+        "thrombolysis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -566,7 +992,10 @@
     {
       "id": "cauda-equina-syndrome",
       "term": "cauda equina syndrome",
-      "forms": ["cauda equina syndrome", "Cauda Equina Syndrome"],
+      "forms": [
+        "cauda equina syndrome",
+        "Cauda Equina Syndrome"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -582,7 +1011,10 @@
     {
       "id": "anaphylaxis",
       "term": "anaphylaxis",
-      "forms": ["anaphylaxis", "Anaphylaxis"],
+      "forms": [
+        "anaphylaxis",
+        "Anaphylaxis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -598,7 +1030,10 @@
     {
       "id": "antipyretic",
       "term": "antipyretic",
-      "forms": ["antipyretic", "antipyretics"],
+      "forms": [
+        "antipyretic",
+        "antipyretics"
+      ],
       "pos": "noun [C] / adjective",
       "cefr": "C2",
       "register": "medical",
@@ -609,6 +1044,80 @@
       "zhDef": "退烧药；解热镇痛药；退热的（通过作用于下丘脑体温调节中枢降低发热体温的药物，如对乙酰氨基酚与布洛芬）",
       "example": "Single-ingredient acetaminophen is a gentle antipyretic for patients who have a history of gastric ulcers.",
       "docQuote": "Acetaminophen (对乙酰氨基酚片, 500 mg): Gentle stomach-safe antipyretic/analgesic",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "shingles",
+      "term": "shingles (herpes zoster)",
+      "forms": [
+        "Shingles",
+        "shingles"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˈʃɪŋ.ɡəlz/",
+      "usIpa": "/ˈʃɪŋ.ɡəlz/",
+      "enDef": "painful blistering nerve rash caused by reactivation of dormant chickenpox virus after age 50; 90%+ preventable for your parents via recombinant Shingrix vaccine",
+      "zhDef": "带状疱疹；缠腰龙（50岁以上父母高发且后遗神经痛极其折磨，送父母两针重组带状疱疹疫苗是最高ROI健康礼）",
+      "example": "Booking two doses of recombinant shingles vaccine for parents over fifty spares them years of nerve pain.",
+      "docQuote": "1 in 3 older adults develops shingles (缠腰龙), whose nerve pain (带状疱疹后遗神经痛) can cause excruciating insomnia for years",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "appendicitis",
+      "term": "appendicitis",
+      "forms": [
+        "appendicitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/əˌpen.dɪˈsaɪ.tɪs/",
+      "usIpa": "/əˌpen.dəˈsaɪ.t̬əs/",
+      "enDef": "acute surgical inflammation of the appendix, classically starting as dull pain near the navel that migrates to the lower right abdomen",
+      "zhDef": "急性阑尾炎（典型表现为肚脐周围隐痛在6-12小时内转移并固定于右下腹，切勿乱吃止痛药掩盖病情，须立即就医）",
+      "example": "Abdominal pain that starts around the belly button and shifts to the lower right side signals possible appendicitis.",
+      "docQuote": "Dull pain around the navel that migrates to the right lower quadrant over 6 to 12 hours (转移性右下腹痛 — acute appendicitis 急性阑尾炎).",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "sprain",
+      "term": "sprain (acute ankle sprain)",
+      "forms": [
+        "Sprains",
+        "sprain"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "B2",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/spreɪn/",
+      "usIpa": "/spreɪn/",
+      "enDef": "stretching or tearing of joint ligaments when twisting an ankle; elevate and ice gently in the first 48 hours—never rub hot safflower oil",
+      "zhDef": "急性关节韧带扭伤（崴脚后48小时内微血管仍在渗血，应抬高冷敷弹性包扎，严禁热敷或大力揉搓红花油）",
+      "example": "Never massage heating safflower oil onto an acute ankle sprain during the first forty-eight hours.",
+      "docQuote": "4. Acute Ankle or Joint Sprains (急性扭伤 48小时内严禁热敷或揉红花油)",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "deep-vein-thrombosis",
+      "term": "Deep Vein Thrombosis (DVT)",
+      "forms": [
+        "Deep Vein Thrombosis",
+        "DVT"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌdiːp veɪn θrɒmˈbəʊ.sɪs/",
+      "usIpa": "/ˌdiːp veɪn θrɑːmˈboʊ.sɪs/",
+      "enDef": "a blood clot forming in a deep calf vein during immobile 8+ hour flights or coding marathons that can break loose into the lungs",
+      "zhDef": "下肢深静脉血栓（俗称经济舱综合征，长途飞行超6小时穿医用渐进压力袜、每小时喝水做勾脚尖踝泵运动可有效预防）",
+      "example": "Wear compression socks and walk the aisle every ninety minutes on intercontinental flights to prevent DVT.",
+      "docQuote": "Flights > 6 hours triple the risk of calf Deep Vein Thrombosis (下肢深静脉血栓).",
       "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
     }
   ]

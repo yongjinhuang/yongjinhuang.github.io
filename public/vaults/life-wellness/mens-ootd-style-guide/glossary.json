@@ -6,7 +6,11 @@
     {
       "id": "silhouette",
       "term": "silhouette",
-      "forms": ["silhouette", "silhouettes", "Silhouette"],
+      "forms": [
+        "silhouette",
+        "silhouettes",
+        "Silhouette"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "neutral",
@@ -22,7 +26,10 @@
     {
       "id": "drape",
       "term": "drape",
-      "forms": ["drape", "drapes"],
+      "forms": [
+        "drape",
+        "drapes"
+      ],
       "pos": "noun [U] / verb [I]",
       "cefr": "C1",
       "register": "technical",
@@ -38,7 +45,9 @@
     {
       "id": "undertone",
       "term": "undertone",
-      "forms": ["undertone"],
+      "forms": [
+        "undertone"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -54,7 +63,11 @@
     {
       "id": "tapered",
       "term": "tapered",
-      "forms": ["tapered", "slim-tapered", "Wide-Tapered"],
+      "forms": [
+        "tapered",
+        "slim-tapered",
+        "Wide-Tapered"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -70,7 +83,9 @@
     {
       "id": "translucent",
       "term": "translucent",
-      "forms": ["translucent"],
+      "forms": [
+        "translucent"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "neutral",
@@ -86,7 +101,10 @@
     {
       "id": "combed-cotton",
       "term": "combed cotton",
-      "forms": ["combed", "combed cotton"],
+      "forms": [
+        "combed",
+        "combed cotton"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -102,7 +120,9 @@
     {
       "id": "french-terry",
       "term": "French terry",
-      "forms": ["French terry"],
+      "forms": [
+        "French terry"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -118,7 +138,10 @@
     {
       "id": "selvedge",
       "term": "selvedge",
-      "forms": ["selvedge", "selvedge denim"],
+      "forms": [
+        "selvedge",
+        "selvedge denim"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -134,7 +157,10 @@
     {
       "id": "ecru",
       "term": "ecru",
-      "forms": ["ecru", "Ecru"],
+      "forms": [
+        "ecru",
+        "Ecru"
+      ],
       "pos": "noun / adjective",
       "cefr": "C2",
       "register": "technical",
@@ -150,7 +176,10 @@
     {
       "id": "midsole",
       "term": "midsole",
-      "forms": ["midsoles", "midsole"],
+      "forms": [
+        "midsoles",
+        "midsole"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -164,9 +193,161 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "boxy",
+      "term": "boxy",
+      "forms": [
+        "boxy",
+        "Boxy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "fashion",
+      "domain": "Garment Proportions & Tailoring",
+      "ukIpa": "/ˈbɒk.si/",
+      "usIpa": "/ˈbɑːk.si/",
+      "enDef": "cut with a wide, straight, rectangular chest silhouette and a slightly cropped length that stands cleanly away from the torso",
+      "zhDef": "宽松方正廓形的；微宽短款箱型剪裁的",
+      "example": "A heavyweight boxy white tee frames your shoulders cleanly without clinging to your waist.",
+      "docQuote": "Boxy/relaxed in the chest and shoulders (微落肩宽松胸围), while the hem ends right around the top-to-middle of your fly zipper",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hem",
+      "term": "hem",
+      "forms": [
+        "hem",
+        "ribbed-hemmed"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Garment Proportions & Tailoring",
+      "ukIpa": "/hem/",
+      "usIpa": "/hem/",
+      "enDef": "the finished bottom edge of a shirt, jacket, coat, or trouser leg where the fabric is folded and stitched",
+      "zhDef": "衣摆；裤脚底边",
+      "example": "Check that an untucked shirt hem stops near mid-fly rather than covering your entire seat.",
+      "docQuote": "while the hem ends right around the top-to-middle of your fly zipper",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mid-to-high-rise",
+      "term": "rise (mid-to-high rise)",
+      "forms": [
+        "Mid-to-high rise",
+        "mid-high rise"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "tailoring",
+      "domain": "Trouser Cuts",
+      "ukIpa": "/ˌmɪd tə ˈhaɪ raɪz/",
+      "usIpa": "/ˌmɪd tə ˈhaɪ raɪz/",
+      "enDef": "trousers cut with a longer crotch-to-waistband distance so the waistband sits naturally near the navel rather than sliding down on the hips",
+      "zhDef": "中高腰裤型（裤裆至腰头距离充足、视觉拉长下半身比例的剪裁）",
+      "example": "Mid-to-high rise pleated trousers add five visual centimeters to your legs when paired with a tucked knit.",
+      "docQuote": "Mid-to-high rise (中高腰) + Relaxed Straight or Wide-Tapered (直筒微阔 / 弯刀裤 / 单褶休闲西裤)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bacon-neck",
+      "term": "bacon neck",
+      "forms": [
+        "bacon neck"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "slang",
+      "domain": "Knitwear & Sweatshirts",
+      "ukIpa": "/ˈbeɪ.kən nek/",
+      "usIpa": "/ˈbeɪ.kən nek/",
+      "enDef": "a stretched-out, wavy, rippled T-shirt collar caused by thin ribbing losing elasticity in the wash",
+      "zhDef": "荷叶边松垮领口（薄款T恤洗几次后领口变形起波浪的邋遢状态）",
+      "example": "Double-stitched 280 GSM cotton collars never stretch into sloppy bacon neck.",
+      "docQuote": "< 180 GSM, wide floppy collar that turns into \"bacon neck\" after 3 washes",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ribbed",
+      "term": "ribbed",
+      "forms": [
+        "ribbed",
+        "Ribbed"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "textiles",
+      "domain": "Textile Physics",
+      "ukIpa": "/rɪbd/",
+      "usIpa": "/rɪbd/",
+      "enDef": "knitted with raised vertical ridges that give collars, cuffs, hems, and crew socks snug elasticity and texture",
+      "zhDef": "罗纹针织的（领口、袖口或中筒棉袜带有竖向弹性纹理的织法）",
+      "example": "Off-white ribbed mid-calf crew socks bridge wide trousers and retro sneakers seamlessly.",
+      "docQuote": "Stock 10 pairs of ribbed mid-calf off-white/black cotton crew socks (中筒罗纹棉袜)!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "spandex",
+      "term": "spandex (elastane)",
+      "forms": [
+        "spandex"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "textiles",
+      "domain": "Textile Physics",
+      "ukIpa": "/ˈspæn.deks/",
+      "usIpa": "/ˈspæn.deks/",
+      "enDef": "a synthetic elastic polyurethane fiber blended into cheap skinny jeans that makes denim cling tightly instead of draping cleanly",
+      "zhDef": "氨纶弹力纤维（高弹紧身牛仔裤中导致贴腿显腿弯的化纤成分）",
+      "example": "Pure 100% cotton denim holds a crisp straight column far better than stretchy spandex jeans.",
+      "docQuote": "Thin stretchy spandex skinny jeans (含高弹氨纶紧身牛)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "twill",
+      "term": "twill",
+      "forms": [
+        "twill",
+        "Twill"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "textiles",
+      "domain": "Textile Physics",
+      "ukIpa": "/twɪl/",
+      "usIpa": "/twɪl/",
+      "enDef": "a durable, structured weave recognizable by fine diagonal parallel ridges, used in chinos, denim, and work jackets",
+      "zhDef": "斜纹布；卡其斜纹面料",
+      "example": "Heavyweight cotton twill trousers resist wrinkling on long flights while draping like dress slacks.",
+      "docQuote": "Matte wool-blend (含羊毛混纺), heavyweight cotton twill (斜纹卡其), or linen-cotton with single pleats",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "crew-socks",
+      "term": "crew socks",
+      "forms": [
+        "crew socks",
+        "Crew Socks"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "domain": "Garment Proportions & Tailoring",
+      "ukIpa": "/ˈkruː sɒks/",
+      "usIpa": "/ˈkruː sɑːks/",
+      "enDef": "classic mid-calf socks rising six to eight inches above the shoe collar",
+      "zhDef": "中筒袜（高度至小腿中下段、避免坐下露脚踝的百搭袜型）",
+      "example": "Swap invisible no-show ankle socks for ribbed cotton crew socks whenever wearing wide trousers or shorts.",
+      "docQuote": "Stock 10 pairs of ribbed mid-calf off-white/black cotton crew socks (中筒罗纹棉袜)!",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "archetype",
       "term": "archetype",
-      "forms": ["archetypes", "Archetype", "archetype"],
+      "forms": [
+        "archetypes",
+        "Archetype",
+        "archetype"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "formal",
@@ -182,7 +363,10 @@
     {
       "id": "flannel",
       "term": "flannel",
-      "forms": ["flannel", "Flannel"],
+      "forms": [
+        "flannel",
+        "Flannel"
+      ],
       "pos": "noun [C/U]",
       "cefr": "B2",
       "register": "neutral",
@@ -198,7 +382,10 @@
     {
       "id": "suede",
       "term": "suede",
-      "forms": ["suede", "Suede"],
+      "forms": [
+        "suede",
+        "Suede"
+      ],
       "pos": "noun [U]",
       "cefr": "B2",
       "register": "neutral",
@@ -214,7 +401,10 @@
     {
       "id": "heather-grey",
       "term": "heather grey",
-      "forms": ["Heather Grey", "heather grey"],
+      "forms": [
+        "Heather Grey",
+        "heather grey"
+      ],
       "pos": "noun / adjective",
       "cefr": "C1",
       "register": "technical",
@@ -230,7 +420,10 @@
     {
       "id": "double-breasted",
       "term": "double-breasted",
-      "forms": ["Double-Breasted", "double-breasted"],
+      "forms": [
+        "Double-Breasted",
+        "double-breasted"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "formal",
@@ -246,7 +439,10 @@
     {
       "id": "corduroy",
       "term": "corduroy",
-      "forms": ["Corduroy", "corduroy"],
+      "forms": [
+        "Corduroy",
+        "corduroy"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "neutral",
@@ -262,7 +458,11 @@
     {
       "id": "fatigue-pants",
       "term": "fatigue pants",
-      "forms": ["Fatigue Pants", "fatigue pants", "Fatigue"],
+      "forms": [
+        "Fatigue Pants",
+        "fatigue pants",
+        "Fatigue"
+      ],
       "pos": "noun [plural]",
       "cefr": "C2",
       "register": "technical",
@@ -278,7 +478,10 @@
     {
       "id": "ripstop",
       "term": "ripstop",
-      "forms": ["ripstop", "Ripstop"],
+      "forms": [
+        "ripstop",
+        "Ripstop"
+      ],
       "pos": "noun / adjective",
       "cefr": "C2",
       "register": "technical",
@@ -294,7 +497,9 @@
     {
       "id": "collarbone",
       "term": "collarbone",
-      "forms": ["collarbone"],
+      "forms": [
+        "collarbone"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "neutral",
@@ -310,7 +515,10 @@
     {
       "id": "signet",
       "term": "signet ring",
-      "forms": ["signet", "signet ring"],
+      "forms": [
+        "signet",
+        "signet ring"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "neutral",
@@ -324,9 +532,155 @@
       "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
     },
     {
+      "id": "swagger",
+      "term": "swagger",
+      "forms": [
+        "swagger"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Style Taxonomy",
+      "ukIpa": "/ˈswæɡ.ər/",
+      "usIpa": "/ˈswæɡ.ɚ/",
+      "enDef": "relaxed, rhythmic self-assurance in how someone carries themselves and wears clothes without trying too hard",
+      "zhDef": "松弛自信的气场；街头律动范儿",
+      "example": "Grown-man streetwear pairs hip-hop silhouette swagger with quiet, tactile fabrics.",
+      "docQuote": "they blend hip-hop silhouette swagger (relaxed drape, great sneakers, caps, subtle silver/gold hardware) with grown-man tailoring",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "impeccable",
+      "term": "impeccable",
+      "forms": [
+        "impeccable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Garment Proportions & Tailoring",
+      "ukIpa": "/ɪmˈpek.ə.bəl/",
+      "usIpa": "/ɪmˈpek.ə.bəl/",
+      "enDef": "flawless, crisp, and exact down to the smallest detail of fit and cleanliness",
+      "zhDef": "无可挑剔的；考究利落的",
+      "example": "Plain basics look luxurious when the shoulder seam, sleeve roll, and trouser break are impeccable.",
+      "docQuote": "Relies on impeccable boxy proportions, sun-faded denim/canvas workwear, crisp white necklines, and structured caps.",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "cross-pollinate",
+      "term": "cross-pollinate",
+      "forms": [
+        "cross-pollinate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Style Taxonomy",
+      "ukIpa": "/ˌkrɒsˈpɒl.ə.neɪt/",
+      "usIpa": "/ˌkrɑːsˈpɑː.lə.neɪt/",
+      "enDef": "to blend elements from two distinct worlds or aesthetics so each enriches and balances the other",
+      "zhDef": "跨界混搭融合；相互碰撞赋能",
+      "example": "Aimé Leon Dore outfits cross-pollinate nineties Queens hip-hop hoodies with tailored wool overcoats.",
+      "docQuote": "Never go 100% formal OR 100% gym-casual—always cross-pollinate 50% Street/Hip-Hop with 50% Tailored Menswear:",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "oxford-shirt",
+      "term": "Oxford shirt (OCBD)",
+      "forms": [
+        "Oxford Shirt",
+        "Oxford shirt"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "menswear",
+      "domain": "Shirting Textiles",
+      "ukIpa": "/ˈɒks.fəd ʃɜːt/",
+      "usIpa": "/ˈɑːks.fɚd ʃɝːt/",
+      "enDef": "a casual basket-weave cotton button-down shirt thicker and softer than formal dress poplin, prized for rolling its sleeves or layering open",
+      "zhDef": "牛津纺扣领衬衫（颗粒感强、耐穿不娇气的休闲叠穿主力衬衫）",
+      "example": "Wear an oversized blue-and-white striped Oxford shirt unbuttoned over a heavyweight white tee in spring.",
+      "docQuote": "Oversized Blue/White Striped Oxford Button-Down Shirt (宽松牛津纺条纹衬衫) worn unbuttoned like a light jacket",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "gorpcore",
+      "term": "Gorpcore",
+      "forms": [
+        "Gorpcore",
+        "Gorp-Street"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "fashion",
+      "domain": "Technical & Outdoor Textiles",
+      "ukIpa": "/ˈɡɔːp.kɔːr/",
+      "usIpa": "/ˈɡɔːrp.kɔːr/",
+      "enDef": "urban streetwear styling built around technical alpine rain shells, ripstop cargo pants, fleece layers, and waterproof trail shoes",
+      "zhDef": "机能山系穿搭（将硬壳冲锋衣、越野鞋等专业户外装备融入城市街头的风格）",
+      "example": "Subtle matte-black Gorpcore keeps you bone-dry during Shanghai typhoon commutes without looking like a hiker.",
+      "docQuote": "Rainy Shanghai Commute (Gorpcore × Hip-Hop): Matte Black/Slate 3-Layer Gore-Tex Shell Jacket",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "iced-out",
+      "term": "iced-out",
+      "forms": [
+        "iced-out"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "slang",
+      "domain": "Men's Jewelry",
+      "ukIpa": "/ˌaɪst ˈaʊt/",
+      "usIpa": "/ˌaɪst ˈaʊt/",
+      "enDef": "encrusted heavily with flashy diamonds or glittering faux stones",
+      "zhDef": "满钻浮夸镶嵌的（嘻哈俚语，指缀满碎钻或锆石的大吊坠/手表）",
+      "example": "A brushed sterling silver chain whispers far more taste at thirty-two than a flashy iced-out pendant.",
+      "docQuote": "Skip giant iced-out cubic-zirconia pendants; wear real 925 Sterling Silver (925纯银) or brushed stainless/titanium",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "understated",
+      "term": "understated",
+      "forms": [
+        "understated"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Style Taxonomy",
+      "ukIpa": "/ˌʌn.dəˈsteɪ.tɪd/",
+      "usIpa": "/ˌʌn.dɚˈsteɪ.t̬ɪd/",
+      "enDef": "attractively subtle, restrained, and quiet in luxury rather than loud or ostentatious",
+      "zhDef": "低调内敛的；克制有质感的",
+      "example": "One understated silver signet ring adds tactile character without shouting for attention.",
+      "docQuote": "At most 1–2 understated brushed silver signet/band rings (素圈/印章银戒 on index or ring finger).",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
+      "id": "beanie",
+      "term": "beanie (watch cap)",
+      "forms": [
+        "Beanie",
+        "beanie",
+        "Watch Cap"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Neckline & Accessory Proportion",
+      "ukIpa": "/ˈbiː.ni/",
+      "usIpa": "/ˈbiː.ni/",
+      "enDef": "a close-fitting brimless knitted wool or cotton winter cap, often worn cuffed just above the ears",
+      "zhDef": "针织冷帽；瓜皮毛线帽",
+      "example": "A charcoal ribbed wool beanie balances a long raglan overcoat on cold winter mornings.",
+      "docQuote": "or a cuffed knit Watch Cap / Beanie (瓜皮冷帽) sitting slightly above the ears.",
+      "sourceModule": "01-GROWN-MAN-HIPHOP-AND-STREETWEAR-OOTD"
+    },
+    {
       "id": "monochromatic",
       "term": "monochromatic",
-      "forms": ["monochromatic"],
+      "forms": [
+        "monochromatic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "formal",
@@ -342,7 +696,10 @@
     {
       "id": "merino",
       "term": "Merino wool",
-      "forms": ["Merino", "Merino wool"],
+      "forms": [
+        "Merino",
+        "Merino wool"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -358,7 +715,10 @@
     {
       "id": "blouson",
       "term": "blouson",
-      "forms": ["Blouson", "blouson"],
+      "forms": [
+        "Blouson",
+        "blouson"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -374,7 +734,9 @@
     {
       "id": "pique",
       "term": "pique",
-      "forms": ["pique"],
+      "forms": [
+        "pique"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -390,7 +752,10 @@
     {
       "id": "moleskin",
       "term": "moleskin",
-      "forms": ["Moleskin", "moleskin"],
+      "forms": [
+        "Moleskin",
+        "moleskin"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -406,7 +771,10 @@
     {
       "id": "chambray",
       "term": "chambray",
-      "forms": ["Chambray", "chambray"],
+      "forms": [
+        "Chambray",
+        "chambray"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -422,7 +790,11 @@
     {
       "id": "wale",
       "term": "wale",
-      "forms": ["Wale", "14-Wale", "wale"],
+      "forms": [
+        "Wale",
+        "14-Wale",
+        "wale"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -438,7 +810,10 @@
     {
       "id": "drawstring",
       "term": "drawstring",
-      "forms": ["drawstring", "Drawstring"],
+      "forms": [
+        "drawstring",
+        "Drawstring"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "neutral",
@@ -454,7 +829,10 @@
     {
       "id": "unlined",
       "term": "unlined",
-      "forms": ["unlined", "Unlined"],
+      "forms": [
+        "unlined",
+        "Unlined"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -470,7 +848,9 @@
     {
       "id": "sheen",
       "term": "sheen",
-      "forms": ["sheen"],
+      "forms": [
+        "sheen"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "neutral",
@@ -484,9 +864,167 @@
       "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
     },
     {
+      "id": "pleat",
+      "term": "pleat (pleated)",
+      "forms": [
+        "pleats",
+        "Pleated",
+        "pleated",
+        "Single-Pleat"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "tailoring",
+      "domain": "Trouser Cuts",
+      "ukIpa": "/pliːt/",
+      "usIpa": "/pliːt/",
+      "enDef": "a tailored vertical fold sewn just below the front waistband of trousers to give comfortable thigh room and fluid drape",
+      "zhDef": "裤腰褶（如单褶休闲西裤，提供大腿活动余量与垂顺线条）",
+      "example": "Single-pleat wool trousers look sharp whether you are standing at a whiteboard or sitting at dinner.",
+      "docQuote": "Structured Knit or Minimalist Shirt + Wide Pleated Fluid Trousers (垂感单褶西裤) + Minimalist Leather Footwear.",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "chore-coat",
+      "term": "chore coat (chore jacket)",
+      "forms": [
+        "Chore Coat",
+        "Chore Jacket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "fashion",
+      "domain": "Heritage Workwear Textiles",
+      "ukIpa": "/ˈtʃɔː kəʊt/",
+      "usIpa": "/ˈtʃɔːr koʊt/",
+      "enDef": "an unlined, relaxed French workwear button jacket in moleskin, canvas, or linen with three or four roomy patch pockets",
+      "zhDef": "法式工装夹克（无内衬、带三四个贴袋的挺括休闲外套，比西装松弛且极能装随身物）",
+      "example": "An olive cotton-linen chore coat replaces a stiff blazer while holding your phone, passport, and pocket camera.",
+      "docQuote": "Olive Waxed Jacket (Barbour Bedale/Beaufort style) or French Moleskin Chore Coat (法式工装夹克) — 4 pockets hold your Osmo Pocket 3, phone, and passport with zero bag needed!",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "harrington-jacket",
+      "term": "Harrington jacket",
+      "forms": [
+        "Harrington Jacket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "menswear",
+      "domain": "Outerwear Silhouettes",
+      "ukIpa": "/ˈhær.ɪŋ.tən ˌdʒæk.ɪt/",
+      "usIpa": "/ˈher.ɪŋ.tən ˌdʒæk.ɪt/",
+      "enDef": "a lightweight waist-length British zip-front blouson jacket with slanted flap pockets and a button-tab stand collar",
+      "zhDef": "哈灵顿短夹克（英伦经典短款立翻领拉链夹克，利落显腿长）",
+      "example": "A dark navy Harrington jacket over a tucked white tee transitions seamlessly from office to weekend cafe.",
+      "docQuote": "Cropped Matte Zip Blouson / Harrington Jacket (短款翻领拉链夹克) in Taupe/Dark Navy",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "taupe",
+      "term": "taupe",
+      "forms": [
+        "Taupe",
+        "taupe"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C2",
+      "register": "color",
+      "domain": "Menswear Color Palette",
+      "ukIpa": "/təʊp/",
+      "usIpa": "/toʊp/",
+      "enDef": "a sophisticated muted warm grey-brown neutral color popular in minimalist tailoring",
+      "zhDef": "灰褐色；暖调高级灰咖色",
+      "example": "A matte taupe blouson pairs effortlessly with both ecru denim and charcoal wool trousers.",
+      "docQuote": "Cropped Matte Zip Blouson / Harrington Jacket (短款翻领拉链夹克) in Taupe/Dark Navy",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "derby-shoes",
+      "term": "Derby shoes (Derbies)",
+      "forms": [
+        "Derby Shoes",
+        "Derbies"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "footwear",
+      "domain": "Shoemaking & Tailoring",
+      "ukIpa": "/ˈdɑː.bi ʃuːz/",
+      "usIpa": "/ˈdɝː.bi ʃuːz/",
+      "enDef": "versatile lace-up leather shoes constructed with open eyelet quarters sewn on top of the vamp, slightly more relaxed than formal Oxfords",
+      "zhDef": "德比皮鞋（外耳式系带皮鞋，兼容阔腿西裤与直筒牛仔裤的半正式经典鞋款）",
+      "example": "Chunky black leather Derby shoes ground wide pleated trousers without looking like wedding formalwear.",
+      "docQuote": "Cream/Ecru Wide-Straight Denim or Cotton Twill Trousers + Black Minimalist Leather Sneakers or Chunky Derby Shoes.",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "waxed-cotton",
+      "term": "waxed cotton (waxed jacket)",
+      "forms": [
+        "waxed cotton",
+        "Waxed Jacket"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "textiles",
+      "domain": "Heritage Workwear Textiles",
+      "ukIpa": "/ˌwækst ˈkɒt.ən/",
+      "usIpa": "/ˌwækst ˈkɑː.tən/",
+      "enDef": "tightly woven cotton impregnated with paraffin or beeswax so rain beads off while developing rich patina creases over years",
+      "zhDef": "涂蜡防水棉布（如 Barbour 油蜡夹克面料，防雨耐穿且越旧越有复古光泽）",
+      "example": "An olive Barbour-style waxed jacket shrugs off autumn drizzle and looks better every decade.",
+      "docQuote": "just swapping hoodies for textured collars (corduroy, waxed cotton, suede, chambray, waffle thermal) so you look grounded, reliable, and masculine.",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "penny-loafer",
+      "term": "penny loafer",
+      "forms": [
+        "Penny Loafers",
+        "Penny Loafer",
+        "Loafers",
+        "loafers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "footwear",
+      "domain": "Shoemaking & Tailoring",
+      "ukIpa": "/ˈpen.i ˌləʊ.fər/",
+      "usIpa": "/ˈpen.i ˌloʊ.fɚ/",
+      "enDef": "a classic laceless slip-on leather or suede shoe featuring a slotted horizontal strap across the instep",
+      "zhDef": "便士乐福鞋（一脚蹬无鞋带皮鞋/反绒皮鞋，兼顾体面松弛感与脱穿便利）",
+      "example": "Unlined brown suede penny loafers elevate rolled linen shirts and slip off cleanly when visiting homes.",
+      "docQuote": "Unlined Brown/Sand Suede Penny Loafers (反绒皮乐福鞋 — easy to slip off cleanly when stepping onto Moroccan Salon carpets!)",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
+      "id": "chelsea-boots",
+      "term": "Chelsea boots",
+      "forms": [
+        "Chelsea Boots",
+        "Chelsea"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "register": "footwear",
+      "domain": "Shoemaking & Tailoring",
+      "ukIpa": "/ˈtʃel.si buːts/",
+      "usIpa": "/ˈtʃel.si buːts/",
+      "enDef": "sleek ankle-high leather or suede boots with elastic side panels and pull tabs instead of laces",
+      "zhDef": "切尔西短靴（侧面松紧带无鞋带踝靴，秋冬大衣与约会利落鞋款）",
+      "example": "Black leather Chelsea boots under washed black straight jeans sharpen any winter overcoat.",
+      "docQuote": "Washed Black Straight Jeans or Charcoal Wool Trousers + Black Leather Chelsea Boots / Chunky Loafers",
+      "sourceModule": "02-FOUR-VERSATILE-STYLES-BEYOND-STREETWEAR"
+    },
+    {
       "id": "capsule",
       "term": "capsule wardrobe",
-      "forms": ["capsule", "modular capsule"],
+      "forms": [
+        "capsule",
+        "modular capsule"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "neutral",
@@ -502,7 +1040,10 @@
     {
       "id": "unstructured",
       "term": "unstructured",
-      "forms": ["unstructured", "Unstructured"],
+      "forms": [
+        "unstructured",
+        "Unstructured"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -518,7 +1059,11 @@
     {
       "id": "camp-collar",
       "term": "camp collar",
-      "forms": ["Camp-Collar", "camp-collar", "Camp Collar"],
+      "forms": [
+        "Camp-Collar",
+        "camp-collar",
+        "Camp Collar"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -534,7 +1079,10 @@
     {
       "id": "henley",
       "term": "Henley",
-      "forms": ["Henley", "Waffle Henley"],
+      "forms": [
+        "Henley",
+        "Waffle Henley"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "neutral",
@@ -550,7 +1098,10 @@
     {
       "id": "raglan",
       "term": "raglan",
-      "forms": ["Raglan", "raglan"],
+      "forms": [
+        "Raglan",
+        "raglan"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "technical",
@@ -566,7 +1117,9 @@
     {
       "id": "balmacaan",
       "term": "Balmacaan",
-      "forms": ["Balmacaan"],
+      "forms": [
+        "Balmacaan"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -582,7 +1135,10 @@
     {
       "id": "mock-neck",
       "term": "mock-neck",
-      "forms": ["Mock-Neck", "mock-neck"],
+      "forms": [
+        "Mock-Neck",
+        "mock-neck"
+      ],
       "pos": "noun / adjective",
       "cefr": "C1",
       "register": "neutral",
@@ -598,7 +1154,10 @@
     {
       "id": "quilted",
       "term": "quilted",
-      "forms": ["Quilted", "quilted"],
+      "forms": [
+        "Quilted",
+        "quilted"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -614,7 +1173,10 @@
     {
       "id": "shoe-tree",
       "term": "shoe tree",
-      "forms": ["shoe trees", "cedar shoe trees"],
+      "forms": [
+        "shoe trees",
+        "cedar shoe trees"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "neutral",
@@ -630,7 +1192,9 @@
     {
       "id": "goodyear-welted",
       "term": "Goodyear welted",
-      "forms": ["Goodyear welted"],
+      "forms": [
+        "Goodyear welted"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "technical",
@@ -641,6 +1205,137 @@
       "zhDef": "固特异沿条工艺的（传统高级手工皮鞋工艺，内嵌软木层越穿越贴合脚型，防水耐穿且鞋底磨平后可反复换底穿十年以上）",
       "example": "Investing in a pair of Goodyear welted suede penny loafers gives you footwear that molds to your foot and can be resoled for a decade.",
       "docQuote": "Paraboot Michael, G.H. Bass Weejuns Larson, Berwick 1707 Suede Loafer (Goodyear welted)",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "cropped",
+      "term": "cropped",
+      "forms": [
+        "cropped",
+        "Cropped"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "fashion",
+      "domain": "Garment Proportions & Tailoring",
+      "ukIpa": "/krɒpt/",
+      "usIpa": "/krɑːpt/",
+      "enDef": "tailored shorter in body length to end neatly around the waist or upper hip bone, lengthening the visual leg line",
+      "zhDef": "短款利落剪裁的（衣长收在胯骨或门襟上方以拉长腿部比例）",
+      "example": "Pairing a cropped canvas work jacket with straight-leg trousers creates an effortless one-to-two proportion.",
+      "docQuote": "Cropped (65–70 cm hip-length) down puffers/leather jackets maximize leg length.",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "trucker-jacket",
+      "term": "trucker jacket",
+      "forms": [
+        "trucker jackets",
+        "Trucker Jacket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "fashion",
+      "domain": "Outerwear Silhouettes",
+      "ukIpa": "/ˈtrʌk.ə ˌdʒæk.ɪt/",
+      "usIpa": "/ˈtrʌk.ɚ ˌdʒæk.ɪt/",
+      "enDef": "a classic waist-length button-front denim or suede jacket featuring twin chest flap pockets and vertical front seams",
+      "zhDef": "卡车司机短夹克（源自 Levi's Type III 版型的经典翻领胸袋牛仔/麂皮短夹克）",
+      "example": "A tobacco-brown suede trucker jacket over a crisp white tee works effortlessly for autumn dinner dates.",
+      "docQuote": "Tobacco Brown Cropped Suede Trucker Jacket + Crisp White Tee + Washed Black Straight Jeans + Black Chelsea/Derby Shoes.",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "peacoat",
+      "term": "peacoat",
+      "forms": [
+        "Peacoat"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "menswear",
+      "domain": "Classic Outerwear",
+      "ukIpa": "/ˈpiː.kəʊt/",
+      "usIpa": "/ˈpiː.koʊt/",
+      "enDef": "a heavy navy melton-wool hip-length double-breasted coat with broad lapels, originally worn by sailors",
+      "zhDef": "海军双排扣短大衣（厚重羊毛呢宽翻领外套，叠穿连帽卫衣极具美式街头质感）",
+      "example": "Layering a heather grey hoodie underneath a navy wool peacoat softens its crisp naval lapels.",
+      "docQuote": "500 GSM Heather Grey Hoodie + Navy Peacoat or Olive M-65 Fishtail Parka + Medium-Blue Straight Jeans",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "fishtail-parka",
+      "term": "fishtail parka",
+      "forms": [
+        "Fishtail Parka"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "menswear",
+      "domain": "Military Heritage & City Boy",
+      "ukIpa": "/ˈfɪʃ.teɪl ˌpɑː.kə/",
+      "usIpa": "/ˈfɪʃ.teɪl ˌpɑːr.kə/",
+      "enDef": "an oversized olive military shell coat (such as the US Army M-65) with a split V-notched back hem",
+      "zhDef": "鱼尾派克大衣（经典 M-65 军装宽松长风衣，后摆呈开叉鱼尾形）",
+      "example": "An olive M-65 fishtail parka drapes effortlessly over thick autumn hoodies and wide denim.",
+      "docQuote": "500 GSM Heather Grey Hoodie + Navy Peacoat or Olive M-65 Fishtail Parka + Medium-Blue Straight Jeans",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "lug-sole",
+      "term": "lug (lug sole)",
+      "forms": [
+        "Lug Shoes",
+        "Classic Lug",
+        "Lug"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "footwear",
+      "domain": "Footwear Anatomy",
+      "ukIpa": "/lʌɡ/",
+      "usIpa": "/lʌɡ/",
+      "enDef": "a thick, deeply grooved rubber outsole with chunky traction cleats that adds visual weight and wet-pavement grip",
+      "zhDef": "大齿防滑厚橡胶底（如 Timberland 三孔船鞋标志性的粗犷齿纹厚底）",
+      "example": "Burgundy handsewn lug shoes anchor wide-leg denim better than paper-thin dress soles.",
+      "docQuote": "Timberland Authentic 3-Eye Classic Lug",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "cardigan",
+      "term": "cardigan",
+      "forms": [
+        "Cardigan",
+        "cardigan",
+        "cardigans"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Casual Knitwear",
+      "ukIpa": "/ˈkɑː.dɪ.ɡən/",
+      "usIpa": "/ˈkɑːr.dɪ.ɡən/",
+      "enDef": "a front-buttoned or zip-front knitted sweater worn open or fastened with the bottom button left undone",
+      "zhDef": "针织开衫（最底下一颗扣子不扣可自然形成松弛倒V下摆）",
+      "example": "Leave the bottom button of a thick ribbed charcoal cardigan undone so it drapes cleanly when you sit.",
+      "docQuote": "Thick Ribbed Charcoal/Espresso Cardigan (重磅粗针开衫, bottom button undone!) + White Tee + Wide Grey Wool-Blend Trousers",
+      "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
+    },
+    {
+      "id": "puffer-jacket",
+      "term": "puffer (down puffer)",
+      "forms": [
+        "Puffer",
+        "puffers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Classic Outerwear",
+      "ukIpa": "/ˈpʌf.ər/",
+      "usIpa": "/ˈpʌf.ɚ/",
+      "enDef": "a quilted winter jacket insulated with high-fill goose or duck down chambers",
+      "zhDef": "羽绒面包服；绗缝蓬松羽绒服",
+      "example": "Choose a matte cropped 700-fill down puffer rather than a shiny mid-thigh nylon coat.",
+      "docQuote": "Matte Black/Olive 700+ Fill Cropped Boxy Down Puffer (短款哑光羽绒服 — hem at hip bone, NEVER shiny trash-bag nylon!)",
       "sourceModule": "03-20-SEASONAL-OOTD-FORMULAS-SHOES-AND-BRANDS"
     }
   ]

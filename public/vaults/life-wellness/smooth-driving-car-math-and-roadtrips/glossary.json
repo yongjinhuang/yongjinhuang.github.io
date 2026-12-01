@@ -6,7 +6,10 @@
     {
       "id": "jerk",
       "term": "jerk",
-      "forms": ["jerk", "Jerk"],
+      "forms": [
+        "jerk",
+        "Jerk"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -22,7 +25,9 @@
     {
       "id": "vestibular",
       "term": "vestibular",
-      "forms": ["vestibular"],
+      "forms": [
+        "vestibular"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -38,7 +43,10 @@
     {
       "id": "otolith",
       "term": "otolith",
-      "forms": ["otoliths", "otolith"],
+      "forms": [
+        "otoliths",
+        "otolith"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -54,7 +62,9 @@
     {
       "id": "sigmoid",
       "term": "sigmoid",
-      "forms": ["sigmoid"],
+      "forms": [
+        "sigmoid"
+      ],
       "pos": "adjective / noun",
       "cefr": "C2",
       "register": "technical",
@@ -70,7 +80,10 @@
     {
       "id": "headway",
       "term": "headway",
-      "forms": ["headway", "Headway"],
+      "forms": [
+        "headway",
+        "Headway"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -86,7 +99,11 @@
     {
       "id": "depreciating",
       "term": "depreciating",
-      "forms": ["depreciating", "depreciation", "Depreciation"],
+      "forms": [
+        "depreciating",
+        "depreciation",
+        "Depreciation"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "formal",
@@ -102,7 +119,10 @@
     {
       "id": "subrogation",
       "term": "subrogation",
-      "forms": ["subrogation", "Subrogation"],
+      "forms": [
+        "subrogation",
+        "Subrogation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -118,7 +138,9 @@
     {
       "id": "acetabulum",
       "term": "acetabulum",
-      "forms": ["acetabulum"],
+      "forms": [
+        "acetabulum"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -134,7 +156,11 @@
     {
       "id": "flank",
       "term": "flank",
-      "forms": ["flanks", "flank", "flanked"],
+      "forms": [
+        "flanks",
+        "flank",
+        "flanked"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "formal",
@@ -150,7 +176,10 @@
     {
       "id": "decompress",
       "term": "decompress",
-      "forms": ["decompresses", "decompress"],
+      "forms": [
+        "decompresses",
+        "decompress"
+      ],
       "pos": "verb [I/T]",
       "cefr": "C1",
       "register": "technical",
@@ -164,9 +193,105 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "throttle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "automotive",
+      "domain": "Control Theory & Pedal Modulation",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "the accelerator pedal or power-delivery valve controlling engine or electric-motor output",
+      "zhDef": "油门；电门踏板（控制动力输出的加速机构）",
+      "example": "Squeeze the throttle progressively as you straighten the steering wheel rather than stabbing it mid-corner.",
+      "docQuote": "stabbing the throttle, regenerating aggressively on EVs, and holding constant brake pressure until the car lurches to a halt",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "lurch",
+      "term": "lurch",
+      "forms": [
+        "lurches",
+        "Lurch",
+        "lurch"
+      ],
+      "pos": "verb [I] / noun",
+      "cefr": "C1",
+      "domain": "Vehicle Dynamics & Physics",
+      "ukIpa": "/lɜːtʃ/",
+      "usIpa": "/lɝːtʃ/",
+      "enDef": "to make an abrupt, unsteady forward or sideways jolt that throws passengers off balance",
+      "zhDef": "猛地前冲顿挫；颠簸摇晃（急刹点头或猛踩电门引发的突兀晃动）",
+      "example": "Feathering off brake pressure in the final half-second keeps the car from lurching to a stop.",
+      "docQuote": "holding constant brake pressure until the car lurches to a halt (点头).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "feather",
+      "term": "feather (a pedal)",
+      "forms": [
+        "feathering",
+        "Feather",
+        "micro-feathering"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "driving craft",
+      "domain": "Chauffeur Craft",
+      "ukIpa": "/ˈfeð.ər/",
+      "usIpa": "/ˈfeð.ɚ/",
+      "enDef": "to modulate brake or throttle pressure with delicate, millimeter-level lightness so speed transitions feel seamless",
+      "zhDef": "轻柔细腻地微控踏板（如羽毛轻触般渐进收放刹车或电门）",
+      "example": "Chauffeurs feather the brake pedal right before zero speed so passengers never feel the stop.",
+      "docQuote": "Feather the Last Meter of Braking: Release 70–85% of brake pedal pressure in the final 0.5 seconds before v = 0",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sightline",
+      "term": "sightline",
+      "forms": [
+        "sightlines",
+        "sightline",
+        "Sightline"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Driver Optics & Vision",
+      "ukIpa": "/ˈsaɪt.laɪn/",
+      "usIpa": "/ˈsaɪt.laɪn/",
+      "enDef": "an unobstructed line of visual preview ahead of your vehicle through traffic, curves, and intersections",
+      "zhDef": "视线通廊；前方视野（跟在大货车或高大 SUV 后方会严重遮挡前方视线）",
+      "example": "Increase your following gap behind tall SUVs so you regain a clear sightline down the highway.",
+      "docQuote": "Rain / Night / Following SUVs blocking sightlines",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tort-liability",
+      "term": "tort liability",
+      "forms": [
+        "Tort Liability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Auto Insurance Law",
+      "ukIpa": "/ˈtɔːt laɪ.əˌbɪl.ə.ti/",
+      "usIpa": "/ˈtɔːrt laɪ.əˌbɪl.ə.t̬i/",
+      "enDef": "civil legal responsibility to compensate another party for injury or property damage caused in a traffic collision",
+      "zhDef": "民事侵权赔偿责任（交通事故中按过错比例承担的人伤与车损赔偿义务）",
+      "example": "Three million yuan in third-party coverage shields your savings from catastrophic traffic tort liability.",
+      "docQuote": "Traffic Accident Tort Liability & Insurance Subrogation (代位求偿)",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "contact-patch",
       "term": "contact patch",
-      "forms": ["contact patch"],
+      "forms": [
+        "contact patch"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -182,7 +307,10 @@
     {
       "id": "apex",
       "term": "apex",
-      "forms": ["apex", "Apex"],
+      "forms": [
+        "apex",
+        "Apex"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -198,7 +326,10 @@
     {
       "id": "unwind",
       "term": "unwind",
-      "forms": ["unwind", "Unwind"],
+      "forms": [
+        "unwind",
+        "Unwind"
+      ],
       "pos": "verb [T/I]",
       "cefr": "C1",
       "register": "technical",
@@ -214,7 +345,9 @@
     {
       "id": "oscillation",
       "term": "oscillation",
-      "forms": ["oscillation"],
+      "forms": [
+        "oscillation"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "technical",
@@ -230,7 +363,10 @@
     {
       "id": "regenerative-braking",
       "term": "regenerative braking",
-      "forms": ["regenerative braking", "regen"],
+      "forms": [
+        "regenerative braking",
+        "regen"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -246,7 +382,9 @@
     {
       "id": "flexion",
       "term": "flexion",
-      "forms": ["flexion"],
+      "forms": [
+        "flexion"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -262,7 +400,9 @@
     {
       "id": "imperceptible",
       "term": "imperceptible",
-      "forms": ["imperceptible"],
+      "forms": [
+        "imperceptible"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "formal",
@@ -278,7 +418,10 @@
     {
       "id": "off-tracking",
       "term": "off-tracking",
-      "forms": ["off-tracking", "Off-Tracking"],
+      "forms": [
+        "off-tracking",
+        "Off-Tracking"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -294,7 +437,9 @@
     {
       "id": "axle",
       "term": "axle",
-      "forms": ["axle"],
+      "forms": [
+        "axle"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "technical",
@@ -310,7 +455,10 @@
     {
       "id": "full-lock",
       "term": "full lock",
-      "forms": ["full lock", "full steering lock"],
+      "forms": [
+        "full lock",
+        "full steering lock"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -324,9 +472,119 @@
       "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
     },
     {
+      "id": "chauffeur",
+      "term": "chauffeur",
+      "forms": [
+        "Chauffeur",
+        "chauffeur"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Chauffeur Craft",
+      "ukIpa": "/ˈʃəʊ.fər/",
+      "usIpa": "/ʃoʊˈfɝː/",
+      "enDef": "a professional executive driver trained to prioritize passenger serenity, smooth acceleration, and zero-jerk braking",
+      "zhDef": "专职礼宾司机；国宾级平顺驾驶者",
+      "example": "Driving with a chauffeur mindset means your partner can read on her phone in the passenger seat without motion sickness.",
+      "docQuote": "Turn bumpy, nauseating urban driving into state-guest chauffeur smoothness (国宾级平顺) using tire friction-circle physics",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
+      "id": "bleed-off",
+      "term": "bleed off",
+      "forms": [
+        "Bleed Off",
+        "Bleed"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "driving craft",
+      "domain": "Control Theory & Pedal Modulation",
+      "ukIpa": "/ˌbliːd ˈɒf/",
+      "usIpa": "/ˌbliːd ˈɑːf/",
+      "enDef": "to release accumulated brake pressure or excess speed gradually and smoothly rather than dumping it all at once",
+      "zhDef": "渐进泄压/缓释（随方向盘打角或临近刹停时柔和松开刹车压力）",
+      "example": "Bleed off brake pressure progressively as you turn into the corner so tire grip transitions smoothly.",
+      "docQuote": "Bleed Off Brake Smoothly as Steering Angle Rises",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
+      "id": "slacken",
+      "term": "slacken",
+      "forms": [
+        "slacken"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "domain": "Control Theory & Pedal Modulation",
+      "ukIpa": "/ˈslæk.ən/",
+      "usIpa": "/ˈslæk.ən/",
+      "enDef": "to become looser and less taut after being pulled tight",
+      "zhDef": "放松；松弛下来",
+      "example": "Imagine a taut string between the wheel and your foot that only slackens as you straighten out of the turn.",
+      "docQuote": "Only as you unwind the steering wheel back toward 0° does the string slacken, allowing progressive throttle application.",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
+      "id": "brake-rotor",
+      "term": "brake rotor (brake disc)",
+      "forms": [
+        "brake rotors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "automotive",
+      "domain": "Suspension & Chassis Dynamics",
+      "ukIpa": "/ˈbreɪk ˌrəʊ.tər/",
+      "usIpa": "/ˈbreɪk ˌroʊ.t̬ɚ/",
+      "enDef": "the rotating metal disc attached to each wheel hub that brake pads clamp onto to slow the vehicle",
+      "zhDef": "刹车盘；制动盘",
+      "example": "Clamping the brake rotors hard right down to zero speed makes compressed front springs snap upward.",
+      "docQuote": "static friction abruptly locks the brake rotors while the compressed front springs rebound upward in 0.2 seconds.",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
+      "id": "b-pillar",
+      "term": "B-pillar",
+      "forms": [
+        "B-pillar"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "automotive",
+      "domain": "Vehicle Spatial Geometry",
+      "ukIpa": "/ˈbiː ˌpɪl.ər/",
+      "usIpa": "/ˈbiː ˌpɪl.ɚ/",
+      "enDef": "the vertical roof-support post between a car's front and rear side doors, used as a key visual pivot landmark when turning out of tight parking bays",
+      "zhDef": "B柱（前后车门之间的车顶立柱，窄地库出库防刮擦的核心过柱参照点）",
+      "example": "Wait until your B-pillar clears the garage concrete column before cranking the steering wheel.",
+      "docQuote": "Wait until your B-pillar (shoulder) clears the concrete column or alleyway wall before cranking full lock forward!",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
+      "id": "curb",
+      "term": "curb (UK: kerb)",
+      "forms": [
+        "curb",
+        "Curb"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Parking Maneuvers",
+      "ukIpa": "/kɜːb/",
+      "usIpa": "/kɝːb/",
+      "enDef": "the raised stone or concrete edging along the side of a street or sidewalk",
+      "zhDef": "路缘石；马路牙子（侧方位停车时防蹭伤轮毂的边界）",
+      "example": "Dip your right wing mirror slightly when parallel parking so alloy rims never scrape the stone curb.",
+      "docQuote": "Pull parallel 50–60 cm alongside the front parked car until rear bumpers align -> crank full lock toward curb",
+      "sourceModule": "01-SMOOTH-DRIVING-PHYSICS-AND-PARKING-GEOMETRY"
+    },
+    {
       "id": "delaminate",
       "term": "delaminate",
-      "forms": ["delaminate"],
+      "forms": [
+        "delaminate"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "technical",
@@ -342,7 +600,9 @@
     {
       "id": "phalanx",
       "term": "phalanx",
-      "forms": ["phalanx"],
+      "forms": [
+        "phalanx"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "formal",
@@ -358,7 +618,10 @@
     {
       "id": "underride",
       "term": "underride",
-      "forms": ["underride", "Underride"],
+      "forms": [
+        "underride",
+        "Underride"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -374,7 +637,11 @@
     {
       "id": "hydroplaning",
       "term": "hydroplaning",
-      "forms": ["hydroplaning", "Hydroplaning", "hydroplane"],
+      "forms": [
+        "hydroplaning",
+        "Hydroplaning",
+        "hydroplane"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -390,7 +657,10 @@
     {
       "id": "advection-fog",
       "term": "advection fog",
-      "forms": ["Advection Fog", "advection fog"],
+      "forms": [
+        "Advection Fog",
+        "advection fog"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -406,7 +676,10 @@
     {
       "id": "gore",
       "term": "gore",
-      "forms": ["gore", "gore zebra"],
+      "forms": [
+        "gore",
+        "gore zebra"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -422,7 +695,10 @@
     {
       "id": "polarized",
       "term": "polarized",
-      "forms": ["polarized", "polarized sunglasses"],
+      "forms": [
+        "polarized",
+        "polarized sunglasses"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -438,7 +714,9 @@
     {
       "id": "perpendicular",
       "term": "perpendicular",
-      "forms": ["perpendicular"],
+      "forms": [
+        "perpendicular"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -454,7 +732,9 @@
     {
       "id": "phantom-braking",
       "term": "phantom braking",
-      "forms": ["phantom braking"],
+      "forms": [
+        "phantom braking"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -470,7 +750,10 @@
     {
       "id": "corrugated",
       "term": "corrugated",
-      "forms": ["corrugated", "corrugated steel guardrail"],
+      "forms": [
+        "corrugated",
+        "corrugated steel guardrail"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "technical",
@@ -484,9 +767,173 @@
       "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
     },
     {
+      "id": "stagger",
+      "term": "stagger",
+      "forms": [
+        "Stagger",
+        "stagger"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Defensive Traffic Positioning",
+      "ukIpa": "/ˈstæɡ.ər/",
+      "usIpa": "/ˈstæɡ.ɚ/",
+      "enDef": "to offset your vehicle forward or backward relative to cars in adjacent lanes so you always preserve an open lateral escape gap",
+      "zhDef": "错位行驶；交错排布（绝不与旁车道车辆并排行驶以留出避险变道空间）",
+      "example": "Stagger your lane position on multi-lane expressways so you are never boxed in beside another car's blind spot.",
+      "docQuote": "Stagger your longitudinal position (错位行驶)—never drive boxed inside a 3-lane phalanx.",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "hazard-lights",
+      "term": "hazard lights (hazards)",
+      "forms": [
+        "hazard lights",
+        "hazards",
+        "Hazards"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "domain": "Defensive Traffic Positioning",
+      "ukIpa": "/ˈhæz.əd laɪts/",
+      "usIpa": "/ˈhæz.ɚd laɪts/",
+      "enDef": "all four amber turn indicators flashing simultaneously to warn trailing drivers of a sudden highway jam or roadside breakdown",
+      "zhDef": "双闪危险报警闪光灯（高速遇前方急刹团堵时提前点亮防后车追尾）",
+      "example": "Tap your hazard lights immediately when highway traffic ahead drops suddenly from 120 to 40 km/h.",
+      "docQuote": "Whenever approaching a sudden highway slowdown (120 -> 40 km/h), immediately tap hazard lights (双闪) for 3–5 blinks while braking progressively",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "tailgate",
+      "term": "tailgate",
+      "forms": [
+        "Tailgate",
+        "tailgate"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "driving",
+      "domain": "Defensive Traffic Positioning",
+      "ukIpa": "/ˈteɪl.ɡeɪt/",
+      "usIpa": "/ˈteɪl.ɡeɪt/",
+      "enDef": "to drive dangerously close behind the bumper of the vehicle ahead, leaving insufficient reaction distance to stop",
+      "zhDef": "恶意紧贴跟车；追尾式近距离跟行",
+      "example": "Never tailgate a semi-trailer; you lose all forward visibility and risk fatal rear underride.",
+      "docQuote": "NEVER Tailgate Behind: Rear Underride ('断头台') Risk + Zero Forward Sightline",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "tire-blowout",
+      "term": "tire blowout",
+      "forms": [
+        "Tire Blowout",
+        "blowout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Heavy-Truck Tire Safety",
+      "ukIpa": "/ˈtaɪə ˌbləʊ.aʊt/",
+      "usIpa": "/ˈtaɪr ˌbloʊ.aʊt/",
+      "enDef": "a sudden explosive rupture of a pressurized tire at highway speed",
+      "zhDef": "爆胎（重型货车高压轮胎爆裂冲击波极大，严禁长时间并排行驶）",
+      "example": "Pass heavy trucks briskly rather than lingering beside twelve-bar tires that could suffer a tire blowout.",
+      "docQuote": "NEVER Linger Alongside: 12-Bar Tire Blowout Shockwave + Inner-Wheel Sweep ('死亡弯月')",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "tread",
+      "term": "tread (tire tread)",
+      "forms": [
+        "tread"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "automotive",
+      "domain": "Tire Safety & Inspection",
+      "ukIpa": "/tred/",
+      "usIpa": "/tred/",
+      "enDef": "the grooved rubber pattern around a tire's circumference engineered to channel rainwater out from beneath the contact patch",
+      "zhDef": "轮胎花纹沟深（低于 3mm 时雨天高速排水能力骤降、极易水滑失控）",
+      "example": "Replace tires once tread depth wears below three millimeters rather than gambling in summer rainstorms.",
+      "docQuote": "When standing water depth exceeds tire tread grooves (< 3.0 mm worn tread is dangerous; replace tires before 3.0 mm",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "rut",
+      "term": "rut (wheel rut)",
+      "forms": [
+        "ruts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Wet-Weather Vehicle Dynamics",
+      "ukIpa": "/rʌt/",
+      "usIpa": "/rʌt/",
+      "enDef": "sunken lengthwise grooves pressed into highway asphalt by heavy trucks where rainwater pools deeply",
+      "zhDef": "车辙凹槽（高速右道常被重卡压出纵向凹槽，雨天积水极易诱发水滑）",
+      "example": "Avoid deep truck-lane ruts during heavy rain because standing water pools twice as deep inside them.",
+      "docQuote": "and in deeper highway ruts (车辙积水), partial hydroplaning starts at 80–85 km/h!",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "swerve",
+      "term": "swerve",
+      "forms": [
+        "swerve",
+        "swerves"
+      ],
+      "pos": "verb [I] / noun",
+      "cefr": "C1",
+      "domain": "Highway Crash Physics",
+      "ukIpa": "/swɜːv/",
+      "usIpa": "/swɝːv/",
+      "enDef": "to jerk the steering wheel abruptly sideways at speed to dodge an obstacle or catch a missed highway exit, risking a rollover or spin",
+      "zhDef": "猛打方向急变道（高速错过出口猛拐是极其致命的翻车/追尾诱因）",
+      "example": "If you miss a highway ramp, never brake hard or swerve across the painted gore; drive to the next exit.",
+      "docQuote": "NEVER brake or swerve across solid ramp lines. Keep driving 10–15 km to the next exit and loop back",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "fender-bender",
+      "term": "fender-bender",
+      "forms": [
+        "fender-benders"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Highway Crash Physics",
+      "ukIpa": "/ˈfen.də ˌben.dər/",
+      "usIpa": "/ˈfen.dɚ ˌben.dɚ/",
+      "enDef": "a minor low-energy bumper scrape or dent in which the vehicle remains drivable and nobody is injured",
+      "zhDef": "轻微刮擦追尾小事故（在高速上切勿停在行车道争执，须立即挪至应急车道并撤离护栏外）",
+      "example": "Never stand in an active expressway lane arguing over a minor fender-bender; pull onto the shoulder immediately.",
+      "docQuote": "Secondary rear-end collisions (二次事故) kill far more people on Chinese expressways than initial fender-benders.",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
+      "id": "viaduct",
+      "term": "viaduct",
+      "forms": [
+        "viaducts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Highway Infrastructure",
+      "ukIpa": "/ˈvaɪ.ə.dʌkt/",
+      "usIpa": "/ˈvaɪ.ə.dʌkt/",
+      "enDef": "an elevated multi-span highway bridge carrying express traffic above urban streets or valleys",
+      "zhDef": "高架桥；多层立交高架（报警时读护栏百米桩牌比手机定位更精准区分上下层）",
+      "example": "Read the green guardrail kilometer marker aloud to rescue dispatchers because phone GPS confuses stacked viaducts.",
+      "docQuote": "Read the green milestone marker (百米桩/公里牌, e.g., G60 沪昆高速往杭州方向 K142+300m) on the guardrail—far faster and more accurate than phone GPS on stacked viaducts.",
+      "sourceModule": "02-DEFENSIVE-DRIVING-HIGHWAYS-WEATHER-AND-NOA"
+    },
+    {
       "id": "breakeven",
       "term": "breakeven",
-      "forms": ["breakeven"],
+      "forms": [
+        "breakeven"
+      ],
       "pos": "noun / adjective",
       "cefr": "C1",
       "register": "technical",
@@ -502,7 +949,9 @@
     {
       "id": "outlay",
       "term": "outlay",
-      "forms": ["outlay"],
+      "forms": [
+        "outlay"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "formal",
@@ -518,7 +967,9 @@
     {
       "id": "undercarriage",
       "term": "undercarriage",
-      "forms": ["undercarriage"],
+      "forms": [
+        "undercarriage"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -534,7 +985,10 @@
     {
       "id": "downtime",
       "term": "downtime",
-      "forms": ["downtime", "downtime fees"],
+      "forms": [
+        "downtime",
+        "downtime fees"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -550,7 +1004,10 @@
     {
       "id": "sidewall",
       "term": "sidewall",
-      "forms": ["sidewalls", "sidewall"],
+      "forms": [
+        "sidewalls",
+        "sidewall"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -566,7 +1023,9 @@
     {
       "id": "odometer",
       "term": "odometer",
-      "forms": ["odometer"],
+      "forms": [
+        "odometer"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -582,7 +1041,9 @@
     {
       "id": "embossed",
       "term": "embossed",
-      "forms": ["embossed"],
+      "forms": [
+        "embossed"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "neutral",
@@ -598,7 +1059,10 @@
     {
       "id": "hairpin",
       "term": "hairpin",
-      "forms": ["hairpins", "hairpin"],
+      "forms": [
+        "hairpins",
+        "hairpin"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "neutral",
@@ -614,7 +1078,10 @@
     {
       "id": "switchback",
       "term": "switchback",
-      "forms": ["switchbacks", "switchback"],
+      "forms": [
+        "switchbacks",
+        "switchback"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "neutral",
@@ -630,7 +1097,10 @@
     {
       "id": "roundabout",
       "term": "roundabout",
-      "forms": ["roundabouts", "roundabout"],
+      "forms": [
+        "roundabouts",
+        "roundabout"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "neutral",
@@ -641,6 +1111,100 @@
       "zhDef": "环岛；环形交叉路口（在摩洛哥自驾经过无让行倒三角标志的老式城市环岛时，需警惕右侧驶入车辆可能享有优先通行权）",
       "example": "Always check whether a Moroccan roundabout displays a yield triangle, because older urban circles may grant priority to traffic entering from the right.",
       "docQuote": "Unlike Europe where cars inside the roundabout always have right-of-way, older urban Moroccan roundabouts without yield triangles may give entering traffic on the right priority!",
+      "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
+    },
+    {
+      "id": "rider",
+      "term": "rider (insurance rider)",
+      "forms": [
+        "Rider",
+        "rider"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "insurance",
+      "domain": "Auto Insurance Law",
+      "ukIpa": "/ˈraɪ.dər/",
+      "usIpa": "/ˈraɪ.dɚ/",
+      "enDef": "an optional add-on clause attached to a base insurance policy that expands coverage for specific high-cost risks",
+      "zhDef": "保险附加险条款（如仅需几十元的“附加医保外医疗费用责任险”，必勾保命项）",
+      "example": "Always add the non-catalog medical drug rider alongside three million yuan third-party auto liability.",
+      "docQuote": "never buy less than RMB 3,000,000 Third-Party Liability (三者险 300万) + Non-Medical-Catalog Drug Rider (附加医保外医疗费用责任险)",
+      "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
+    },
+    {
+      "id": "sketchy",
+      "term": "sketchy",
+      "forms": [
+        "Sketchy",
+        "sketchy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Vehicle Inspection & Rentals",
+      "ukIpa": "/ˈsketʃ.i/",
+      "usIpa": "/ˈsketʃ.i/",
+      "enDef": "unreliable, dishonest, or suspiciously cheap in a way that signals hidden traps or scams",
+      "zhDef": "套路深不靠谱的；野鸡可疑的",
+      "example": "Rent directly from corporate airport branches rather than sketchy third-party sub-dealers advertising 39-yuan cars.",
+      "docQuote": "Domestic China (神州租车 / 一嗨租车 — Skip Sketchy Third-Party Sub-Dealers!)",
+      "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
+    },
+    {
+      "id": "waive",
+      "term": "waive (waiver)",
+      "forms": [
+        "Waives",
+        "waives",
+        "waiver",
+        "waivers"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Car Rental Insurance",
+      "ukIpa": "/weɪv/",
+      "usIpa": "/weɪv/",
+      "enDef": "to contractually give up the right to charge a customer for damage deductibles or repair downtime fees",
+      "zhDef": "免除赔付责任；不计免赔豁免（租车必买含免停运损失费的全险豁免包）",
+      "example": "Full rental protection waives both scratch deductibles and daily fleet downtime charges.",
+      "docQuote": "Waives vehicle damage deductible (<= RMB 5,000 or full waiver) and crucially waives downtime fees (免停运损失费).",
+      "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
+    },
+    {
+      "id": "bulge",
+      "term": "bulge (tire bulge)",
+      "forms": [
+        "bulges"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Tire Safety & Inspection",
+      "ukIpa": "/bʌldʒ/",
+      "usIpa": "/bʌldʒ/",
+      "enDef": "an outward blister-like swelling on a tire sidewall caused by broken internal cord plies after hitting a pothole, carrying imminent blowout risk",
+      "zhDef": "轮胎鼓包（帘线层断裂所致，上高速极易爆胎，提车验车必须重点拍清四轮侧壁）",
+      "example": "Refuse any rental vehicle with sidewall tire bulges before leaving the pickup garage.",
+      "docQuote": "(a) four alloy rims & tire sidewalls (轮毂刮擦 + 轮胎鼓包—tire bulges are fatal and often excluded from basic waivers!)",
+      "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
+    },
+    {
+      "id": "clutch-stall",
+      "term": "clutch stall",
+      "forms": [
+        "clutch stalls"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "automotive",
+      "domain": "Vehicle Inspection & Rentals",
+      "ukIpa": "/ˈklʌtʃ stɔːl/",
+      "usIpa": "/ˈklʌtʃ stɔːl/",
+      "enDef": "choking and killing a manual-transmission engine by releasing the clutch pedal too fast on an uphill start",
+      "zhDef": "手动挡半联动坡起熄火（欧洲/摩洛哥租车默认多为手动挡，预订时务必筛选自动挡 Automatic）",
+      "example": "Filter explicitly for automatic transmission in Morocco so steep medina hills never cause stressful clutch stalls.",
+      "docQuote": "filter explicitly for Automatic when booking if you don't want hill-start clutch stalls in Tangier or Chefchaouen",
       "sourceModule": "03-SHANGHAI-CAR-TCO-RENTALS-AND-ROADTRIPS"
     }
   ]

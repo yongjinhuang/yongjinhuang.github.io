@@ -6,7 +6,10 @@
     {
       "id": "illiquid",
       "term": "illiquid",
-      "forms": ["illiquid", "Illiquid"],
+      "forms": [
+        "illiquid",
+        "Illiquid"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "finance",
@@ -22,7 +25,11 @@
     {
       "id": "drawdown",
       "term": "drawdown",
-      "forms": ["drawdown", "low-drawdown", "Drawdown"],
+      "forms": [
+        "drawdown",
+        "low-drawdown",
+        "Drawdown"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "finance",
@@ -38,7 +45,9 @@
     {
       "id": "stochastic",
       "term": "stochastic",
-      "forms": ["stochastic"],
+      "forms": [
+        "stochastic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "technical",
@@ -54,7 +63,10 @@
     {
       "id": "mean-reverting",
       "term": "mean-reverting",
-      "forms": ["Mean-reverting", "mean-reverting"],
+      "forms": [
+        "Mean-reverting",
+        "mean-reverting"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "finance",
@@ -70,7 +82,9 @@
     {
       "id": "capitulate",
       "term": "capitulate",
-      "forms": ["capitulate"],
+      "forms": [
+        "capitulate"
+      ],
       "pos": "verb [I]",
       "cefr": "C2",
       "register": "finance",
@@ -86,7 +100,9 @@
     {
       "id": "volatility-drag",
       "term": "volatility drag",
-      "forms": ["volatility drag"],
+      "forms": [
+        "volatility drag"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -102,7 +118,10 @@
     {
       "id": "lifestyle-creep",
       "term": "lifestyle creep",
-      "forms": ["Lifestyle Creep", "lifestyle creep"],
+      "forms": [
+        "Lifestyle Creep",
+        "lifestyle creep"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "finance",
@@ -118,7 +137,9 @@
     {
       "id": "safe-withdrawal-rate",
       "term": "safe withdrawal rate",
-      "forms": ["safe withdrawal rate"],
+      "forms": [
+        "safe withdrawal rate"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -134,7 +155,11 @@
     {
       "id": "vest",
       "term": "vest",
-      "forms": ["vested", "vesting", "Vested"],
+      "forms": [
+        "vested",
+        "vesting",
+        "Vested"
+      ],
       "pos": "verb [I/T]",
       "cefr": "C2",
       "register": "finance",
@@ -150,7 +175,9 @@
     {
       "id": "in-perpetuity",
       "term": "in perpetuity",
-      "forms": ["in perpetuity"],
+      "forms": [
+        "in perpetuity"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "formal",
@@ -164,9 +191,124 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "candlestick-chart",
+      "term": "candlestick chart",
+      "forms": [
+        "candlestick charts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Behavioral Finance",
+      "ukIpa": "/ˈkæn.dəl.stɪk tʃɑːt/",
+      "usIpa": "/ˈkæn.dəl.stɪk tʃɑːrt/",
+      "enDef": "a trading chart plotting intraday open, high, low, and close price bars that lures retail traders into sleep-destroying speculation",
+      "zhDef": "K线图；蜡烛图（盯短线K线博弈与长期全球宽基复利背道而驰）",
+      "example": "Building real wealth comes from automated broad-index saving, not staring at candlestick charts at 2 AM.",
+      "docQuote": "Personal wealth engineering is not about staring at candlestick charts at 02:00 AM or beating Wall Street quant desks from your bedroom.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "margin",
+      "term": "margin (margin borrowing)",
+      "forms": [
+        "margin",
+        "Margin",
+        "margin-called"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Anti-Ruin Rules",
+      "ukIpa": "/ˈmɑː.dʒɪn/",
+      "usIpa": "/ˈmɑːr.dʒɪn/",
+      "enDef": "broker-borrowed debt pledged against your portfolio that triggers forced bottom-of-the-crash liquidation during sharp market drops",
+      "zhDef": "保证金杠杆融资；两融（带强制平仓爆仓线的借钱炒股机制，家庭理财第一禁区）",
+      "example": "Using a cash-only brokerage account guarantees you can never be wiped out on margin in a flash crash.",
+      "docQuote": "blowing up offshore margin or crypto perpetual contracts (美股期权/币圈高倍合约归零)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "perpetual-contract",
+      "term": "perpetual contract (perps)",
+      "forms": [
+        "perpetual contracts",
+        "Perpetuals",
+        "perpetual swaps",
+        "perps"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Anti-Ruin Rules",
+      "ukIpa": "/pəˈpetʃ.u.əl ˈkɒn.trækt/",
+      "usIpa": "/pɚˈpetʃ.u.əl ˈkɑːn.trækt/",
+      "enDef": "a non-expiring leveraged crypto derivative swap notorious for wiping out retail accounts on brief overnight price wicks",
+      "zhDef": "永续合约（币圈高倍杠杆衍生品，一次插针即可令数年积蓄瞬间爆仓归零）",
+      "example": "Never touch leveraged crypto perpetual contracts with household savings.",
+      "docQuote": "2. Crypto Perpetuals, 0DTE Options & Margin (高倍合约/末日期权/融资融券)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trough",
+      "term": "trough",
+      "forms": [
+        "trough"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Valuation & Market Cycles",
+      "ukIpa": "/trɒf/",
+      "usIpa": "/trɔːf/",
+      "enDef": "the lowest bottom point of a market crash or economic downturn before recovery begins",
+      "zhDef": "周期谷底；暴跌低点（散户最常见的亏损模式是山顶追涨、谷底割肉）",
+      "example": "Having twelve months of liquid RMB runway ensures you never capitulate at the bear-market trough.",
+      "docQuote": "behavioral \"buy at peak, capitulate at -50% trough\" (基民不赚钱效应)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "frugal",
+      "term": "frugal",
+      "forms": [
+        "Frugal",
+        "frugal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Savings & Cashflow Hygiene",
+      "ukIpa": "/ˈfruː.ɡəl/",
+      "usIpa": "/ˈfruː.ɡəl/",
+      "enDef": "sensibly economical and careful to avoid status waste with money",
+      "zhDef": "节俭克制的；理性不铺张的",
+      "example": "Even a frugal saver loses purchasing power over decades if 100% of savings sit in 1.8% bank deposits.",
+      "docQuote": "Engineer B: Frugal Single-Currency Cash Saver | 46% (RMB 300,000/yr) | 100% onshore bank CDs",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "house-poor",
+      "term": "house-poor",
+      "forms": [
+        "house-poor"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Housing & Macro Cycles",
+      "ukIpa": "/ˈhaʊs pɔːr/",
+      "usIpa": "/ˈhaʊs pʊr/",
+      "enDef": "owning a high-priced property on paper while having almost zero liquid cash left after draining savings and paying a heavy monthly mortgage",
+      "zhDef": "有房无现金的；房奴式流动性枯竭的（账面千万房产但连失业半年或请假的底气都没有）",
+      "example": "Keeping at least half of household net worth liquid prevents stressful house-poor paralysis.",
+      "docQuote": "Prevents \"asset-rich, cash-starved\" house-poor paralysis (纸面千万房产却不敢请假一周)",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "duration-mismatch",
       "term": "duration mismatch",
-      "forms": ["duration mismatch"],
+      "forms": [
+        "duration mismatch"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "finance",
@@ -182,7 +324,9 @@
     {
       "id": "dry-powder",
       "term": "dry powder",
-      "forms": ["dry powder"],
+      "forms": [
+        "dry powder"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -198,7 +342,9 @@
     {
       "id": "mark-to-market",
       "term": "mark-to-market",
-      "forms": ["mark-to-market"],
+      "forms": [
+        "mark-to-market"
+      ],
       "pos": "adj. / noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -214,7 +360,10 @@
     {
       "id": "reverse-repo",
       "term": "reverse repo",
-      "forms": ["reverse repo", "Reverse Repo"],
+      "forms": [
+        "reverse repo",
+        "Reverse Repo"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "finance",
@@ -230,7 +379,10 @@
     {
       "id": "convertible-bond",
       "term": "convertible bond",
-      "forms": ["convertible bonds", "convertible bond"],
+      "forms": [
+        "convertible bonds",
+        "convertible bond"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -246,7 +398,10 @@
     {
       "id": "tranche",
       "term": "tranche",
-      "forms": ["tranches", "tranche"],
+      "forms": [
+        "tranches",
+        "tranche"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -262,7 +417,9 @@
     {
       "id": "withholding",
       "term": "withholding",
-      "forms": ["withholding"],
+      "forms": [
+        "withholding"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -278,7 +435,9 @@
     {
       "id": "cost-basis",
       "term": "cost basis",
-      "forms": ["cost basis"],
+      "forms": [
+        "cost basis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -294,7 +453,10 @@
     {
       "id": "diworsification",
       "term": "diworsification",
-      "forms": ["Diworsification", "diworsification"],
+      "forms": [
+        "Diworsification",
+        "diworsification"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -310,7 +472,10 @@
     {
       "id": "loss-aversion",
       "term": "loss aversion",
-      "forms": ["Loss aversion", "loss aversion"],
+      "forms": [
+        "Loss aversion",
+        "loss aversion"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "psychology",
@@ -324,9 +489,123 @@
       "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
     },
     {
+      "id": "ballast",
+      "term": "ballast",
+      "forms": [
+        "Ballast",
+        "ballast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Four-Bucket Asset Allocation",
+      "ukIpa": "/ˈbæl.əst/",
+      "usIpa": "/ˈbæl.əst/",
+      "enDef": "a heavy stabilizing weight in the bottom of a ship; in investing, short-duration pure bonds that steady a portfolio during stock storms",
+      "zhDef": "压舱石（组合中的短久期纯债与国库券，在股市暴跌时稳住回撤并提供抄底弹药）",
+      "example": "Short-duration treasury bills serve as calm emotional ballast alongside global equities.",
+      "docQuote": "Bucket 2: Short-Duration Bond Buffer | 1 to 3 Year Planned Outlays + Stability Ballast",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
+      "id": "junk-bond",
+      "term": "junk bond (high-yield credit)",
+      "forms": [
+        "junk bonds"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Cash & Fixed Income",
+      "ukIpa": "/ˈdʒʌŋk bɒnd/",
+      "usIpa": "/ˈdʒʌŋk bɑːnd/",
+      "enDef": "sub-investment-grade corporate or distressed municipal debt offering slightly higher interest in exchange for severe default risk",
+      "zhDef": "垃圾债；高收益信用下沉债（如暴雷地产债/弱城投债，稳钱仓位严禁触碰）",
+      "example": "Never reach for extra yield in your bond bucket by buying risky corporate junk bonds.",
+      "docQuote": "Strictly Forbidden Here: High-yield corporate junk bonds (信用下沉城投/地产债), 30-year long-bond speculation, private credit",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
+      "id": "windfall",
+      "term": "windfall",
+      "forms": [
+        "Windfall",
+        "windfall"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Portfolio Execution",
+      "ukIpa": "/ˈwɪnd.fɔːl/",
+      "usIpa": "/ˈwɪnd.fɔːl/",
+      "enDef": "a large one-time cash inflow such as an annual bonus, severance payout, or property sale proceeds",
+      "zhDef": "大额一次性进账（如年终奖、N+1赔偿金或卖房回款，建议分6批稳步建仓宽基）",
+      "example": "Deploy a large bonus windfall across six monthly tranches rather than betting it all on a single Tuesday.",
+      "docQuote": "Lump-Sum Windfall Deployment Protocol (大额年终奖/N+1赔偿金/售房款建仓SOP)",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
+      "id": "estate-tax",
+      "term": "estate tax",
+      "forms": [
+        "estate tax",
+        "estate-tax",
+        "Estate-Tax"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "tax law",
+      "domain": "Cross-Border Tax & ETFs",
+      "ukIpa": "/ɪˈsteɪt tæks/",
+      "usIpa": "/əˈsteɪt tæks/",
+      "enDef": "federal tax levied on a deceased investor's assets before transfer to heirs (reaching 18%–40% above USD 60,000 for non-US residents holding US stocks/ETFs)",
+      "zhDef": "遗产税（非美税务居民直接持有美股/美股ETF超6万美元部分面临18%-40%美国联邦遗产税，可改持爱尔兰UCITS ETF规避）",
+      "example": "Holding Irish-domiciled UCITS ETFs like VWRA eliminates US non-resident estate tax exposure.",
+      "docQuote": "Dodge the USD 60,000 US Estate-Tax Cliff via Irish UCITS (非美居民NRA遗产税防雷)",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
+      "id": "domiciled",
+      "term": "domiciled",
+      "forms": [
+        "Irish-domiciled",
+        "domiciled"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Cross-Border Tax & ETFs",
+      "ukIpa": "/ˈdɒm.ɪ.saɪld/",
+      "usIpa": "/ˈdɑː.mə.saɪld/",
+      "enDef": "legally registered and headquartered in a specific tax jurisdiction (such as Ireland for UCITS global ETFs)",
+      "zhDef": "基金注册地在……的（如注册在爱尔兰、在伦交所美元计价交易的 UCITS ETF）",
+      "example": "Irish-domiciled accumulating ETFs enjoy a favorable 15% US dividend tax treaty and zero US estate tax.",
+      "docQuote": "Once your offshore portfolio exceeds USD 60,000, hold Irish-domiciled UCITS Accumulating ETFs traded in USD on the London Stock Exchange",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
+      "id": "dollar-cost-averaging",
+      "term": "DCA (dollar-cost averaging)",
+      "forms": [
+        "DCA"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Portfolio Execution",
+      "ukIpa": "/ˌdiː.siːˈeɪ/",
+      "usIpa": "/ˌdiː.siːˈeɪ/",
+      "enDef": "investing a fixed sum automatically on payday every month regardless of market headlines, buying more shares when prices are cheap",
+      "zhDef": "定期定额投资；定投（发薪日无脑自动买入宽基，熊市自动多攒低价份额）",
+      "example": "Automated payday DCA removes emotion and macro guessing from your long-term equity core.",
+      "docQuote": "Monthly Payday DCA on the [10th] of every month, rain or shine.",
+      "sourceModule": "01-FOUR-BUCKET-PORTFOLIO-AND-GLOBAL-INDEX-ETFS"
+    },
+    {
       "id": "infallible",
       "term": "infallible",
-      "forms": ["infallible"],
+      "forms": [
+        "infallible"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -342,7 +621,11 @@
     {
       "id": "rental-yield",
       "term": "rental yield",
-      "forms": ["rental yields", "rental yield", "Rental Yield"],
+      "forms": [
+        "rental yields",
+        "rental yield",
+        "Rental Yield"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "finance",
@@ -358,7 +641,10 @@
     {
       "id": "unrecoverable-cost",
       "term": "unrecoverable cost",
-      "forms": ["Unrecoverable Cost", "unrecoverable cost"],
+      "forms": [
+        "Unrecoverable Cost",
+        "unrecoverable cost"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "finance",
@@ -374,7 +660,11 @@
     {
       "id": "opportunity-cost",
       "term": "opportunity cost",
-      "forms": ["Opportunity cost", "opportunity cost", "Opportunity Cost"],
+      "forms": [
+        "Opportunity cost",
+        "opportunity cost",
+        "Opportunity Cost"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "finance",
@@ -390,7 +680,11 @@
     {
       "id": "amortize",
       "term": "amortize",
-      "forms": ["amortized", "Amortized", "amortize"],
+      "forms": [
+        "amortized",
+        "Amortized",
+        "amortize"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "finance",
@@ -406,7 +700,10 @@
     {
       "id": "deed-tax",
       "term": "deed tax",
-      "forms": ["Deed Tax", "deed tax"],
+      "forms": [
+        "Deed Tax",
+        "deed tax"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -422,7 +719,10 @@
     {
       "id": "haircut",
       "term": "haircut",
-      "forms": ["Haircut", "haircut"],
+      "forms": [
+        "Haircut",
+        "haircut"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -438,7 +738,9 @@
     {
       "id": "earnest-deposit",
       "term": "earnest deposit",
-      "forms": ["earnest deposit"],
+      "forms": [
+        "earnest deposit"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "legal",
@@ -454,7 +756,10 @@
     {
       "id": "escrow",
       "term": "escrow",
-      "forms": ["Escrow", "escrow"],
+      "forms": [
+        "Escrow",
+        "escrow"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "legal",
@@ -470,7 +775,10 @@
     {
       "id": "tenor",
       "term": "tenor",
-      "forms": ["Tenor", "tenor"],
+      "forms": [
+        "Tenor",
+        "tenor"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -484,9 +792,119 @@
       "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
     },
     {
+      "id": "fallacy",
+      "term": "fallacy",
+      "forms": [
+        "fallacy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Rent vs. Buy Modeling",
+      "ukIpa": "/ˈfæl.ə.si/",
+      "usIpa": "/ˈfæl.ə.si/",
+      "enDef": "a mistaken belief rooted in flawed financial logic, such as comparing raw rent directly against total mortgage principal plus interest",
+      "zhDef": "思维谬误；算账误区",
+      "example": "Comparing monthly rent directly against total monthly mortgage payment is a classic retail fallacy.",
+      "docQuote": "The most common retail fallacy compares Monthly Rent (纯消耗) directly against Monthly Mortgage Payment",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
+      "id": "fire-sale",
+      "term": "fire-sale",
+      "forms": [
+        "fire-sale"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Liquidity & Valuation",
+      "ukIpa": "/ˈfaɪə seɪl/",
+      "usIpa": "/ˈfaɪr seɪl/",
+      "enDef": "selling an illiquid asset hurriedly under time pressure at a steep discount below fair market value",
+      "zhDef": "急售跳楼甩卖价（因出国或急用钱在60天内被迫大幅折价抛售二手房）",
+      "example": "Needing cash from an apartment within two months often forces a ten percent fire-sale discount.",
+      "docQuote": "Needing cash within 60 days forces an 8%–12% fire-sale discount (RMB 600,000+ instant haircut).",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
+      "id": "dogmatic",
+      "term": "dogmatic",
+      "forms": [
+        "dogmatic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Rent vs. Buy Modeling",
+      "ukIpa": "/dɒɡˈmæt.ɪk/",
+      "usIpa": "/dɔːɡˈmæt̬.ɪk/",
+      "enDef": "rigidly clinging to an extreme rule regardless of changing family needs or empirical numbers",
+      "zhDef": "教条死板的；极端一刀切的",
+      "example": "Avoid being dogmatic about either renting forever or buying at any price; run the five readiness gates.",
+      "docQuote": "We are never dogmatic \"forever-rent extremists.\" Buying a primary home in Shanghai or another core city is 100% rational if and only if ALL FIVE gates below turn green",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
+      "id": "off-plan",
+      "term": "off-plan (pre-sale unit)",
+      "forms": [
+        "Off-Plan",
+        "off-plan"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "real estate",
+      "domain": "Real Estate Due Diligence",
+      "ukIpa": "/ˌɒf ˈplæn/",
+      "usIpa": "/ˌɔːf ˈplæn/",
+      "enDef": "sold from blueprints years before physical construction is completed, exposing buyers to developer insolvency and delivery risk",
+      "zhDef": "期房预售的（未建成即先交首付背房贷，务必避开高负债房企期房，优先选实景现房或次新二手房）",
+      "example": "Buy move-in-ready existing homes you can inspect at night rather than risky off-plan developer units.",
+      "docQuote": "2. Pre-Sale Off-Plan Units From Leveraged Developers (高负债房企期房)",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
+      "id": "seizure",
+      "term": "seizure (court seizure)",
+      "forms": [
+        "seizures"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Real Estate Due Diligence",
+      "ukIpa": "/ˈsiː.ʒər/",
+      "usIpa": "/ˈsiː.ʒɚ/",
+      "enDef": "judicial freezing or impoundment of a property title due to the seller's unpaid debts or lawsuits",
+      "zhDef": "司法查封（付买房定金前必须拉取当日产调单确认零司法查封且走官方资金监管）",
+      "example": "Always pull a same-day official title registry report to confirm zero court seizures before paying a deposit.",
+      "docQuote": "Pull Same-Day Official Title Search (拉取当日不动产登记簿产调单): Confirm 0 court seizures (无司法查封)",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "eviction"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Housing & Macro Cycles",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "forcing a tenant to vacate a rented apartment prematurely",
+      "zhDef": "中途清退驱离（选机构保租房或签带违约赔偿对等条款的长租合同可消除突然搬家焦虑）",
+      "example": "Institutional talent apartments eliminate sudden mid-lease eviction when an individual landlord decides to sell.",
+      "docQuote": "Rent either in well-managed state/brand 保障性租赁住房 communities (zero sudden \"landlord selling house\" eviction",
+      "sourceModule": "02-RENT-VS-BUY-HOUSING-MATH-IN-2027-CHINA"
+    },
+    {
       "id": "provident-fund",
       "term": "Provident Fund",
-      "forms": ["Provident Fund", "provident-fund"],
+      "forms": [
+        "Provident Fund",
+        "provident-fund"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "finance",
@@ -502,7 +920,10 @@
     {
       "id": "marginal-bracket",
       "term": "marginal bracket",
-      "forms": ["marginal bracket", "Marginal Tax Bracket"],
+      "forms": [
+        "marginal bracket",
+        "Marginal Tax Bracket"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "finance",
@@ -518,7 +939,10 @@
     {
       "id": "arbitrage",
       "term": "arbitrage",
-      "forms": ["Arbitrage", "arbitrage"],
+      "forms": [
+        "Arbitrage",
+        "arbitrage"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -534,7 +958,10 @@
     {
       "id": "severance",
       "term": "severance",
-      "forms": ["Severance", "severance"],
+      "forms": [
+        "Severance",
+        "severance"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "legal",
@@ -550,7 +977,9 @@
     {
       "id": "reconciliation",
       "term": "reconciliation",
-      "forms": ["reconciliation"],
+      "forms": [
+        "reconciliation"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "finance",
@@ -566,7 +995,9 @@
     {
       "id": "tax-deferred",
       "term": "tax-deferred",
-      "forms": ["tax-deferred"],
+      "forms": [
+        "tax-deferred"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "finance",
@@ -582,7 +1013,9 @@
     {
       "id": "sabbatical",
       "term": "sabbatical",
-      "forms": ["sabbatical"],
+      "forms": [
+        "sabbatical"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "professional",
@@ -598,7 +1031,10 @@
     {
       "id": "opaque",
       "term": "opaque",
-      "forms": ["Opaque", "opaque"],
+      "forms": [
+        "Opaque",
+        "opaque"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "finance",
@@ -614,7 +1050,10 @@
     {
       "id": "brick-and-mortar",
       "term": "brick-and-mortar",
-      "forms": ["Brick-and-Mortar", "brick-and-mortar"],
+      "forms": [
+        "Brick-and-Mortar",
+        "brick-and-mortar"
+      ],
       "pos": "adj.",
       "cefr": "C1",
       "register": "finance",
@@ -630,7 +1069,9 @@
     {
       "id": "out-of-the-money",
       "term": "out-of-the-money",
-      "forms": ["out-of-the-money"],
+      "forms": [
+        "out-of-the-money"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "finance",
@@ -641,6 +1082,64 @@
       "zhDef": "虚值期权的（指行权价远离当前市价的尾部期权；许多伪稳健私募靠卖深度虚值期权赚取微薄月息，遇黑天鹅即爆仓归零）",
       "example": "Many supposedly market-neutral private funds secretly sell deep out-of-the-money options that implode during a single market crash.",
       "docQuote": "In reality, either it sells deep out-of-the-money tail volatility that blows up -90% in one black-swan night, or funds sit in an unregulated offshore sub-account controlled by one founder's private key.",
+      "sourceModule": "03-SHANGHAI-TAX-HOUSING-FUND-AND-ANTI-RUIN-RULES"
+    },
+    {
+      "id": "franchise",
+      "term": "franchise",
+      "forms": [
+        "Franchises",
+        "franchise",
+        "franchises",
+        "Franchise"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Anti-Ruin Rules",
+      "ukIpa": "/ˈfræn.tʃaɪz/",
+      "usIpa": "/ˈfræn.tʃaɪz/",
+      "enDef": "a branded retail chain store (such as a milk-tea or coffee shop) where individual joiners pay heavy upfront equipment and supply fees",
+      "zhDef": "商业连锁加盟店（外行程序员拿N+1赔偿金去开奶茶/咖啡加盟店是中产头号返贫陷阱）",
+      "example": "Never sink layoff severance into a passive milk-tea or coffee franchise you know nothing about operating.",
+      "docQuote": "Law 4: Zero Passive Brick-and-Mortar Franchises (绝不投外行实体加盟店)",
+      "sourceModule": "03-SHANGHAI-TAX-HOUSING-FUND-AND-ANTI-RUIN-RULES"
+    },
+    {
+      "id": "surrender",
+      "term": "surrender (an insurance policy)",
+      "forms": [
+        "surrendering",
+        "surrender"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C2",
+      "register": "insurance",
+      "domain": "Anti-Ruin Rules",
+      "ukIpa": "/səˈren.dər/",
+      "usIpa": "/səˈren.dɚ/",
+      "enDef": "to cancel a long-term savings insurance policy before maturity in exchange for its cash value, often incurring 35%–70% early principal loss",
+      "zhDef": "退保（储蓄分红险前五年现金价值极低，中途急用钱退保往往亏损本金35%-70%）",
+      "example": "Surrendering an offshore savings policy in year four wipes out half your principal in upfront commissions.",
+      "docQuote": "and surrendering in Year 3–5 to fund a relocation or emergency destroys 35% to 70% of your principal to pay upfront agent commissions!",
+      "sourceModule": "03-SHANGHAI-TAX-HOUSING-FUND-AND-ANTI-RUIN-RULES"
+    },
+    {
+      "id": "black-swan",
+      "term": "black swan",
+      "forms": [
+        "black-swan"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Management",
+      "ukIpa": "/ˌblæk ˈswɒn/",
+      "usIpa": "/ˌblæk ˈswɑːn/",
+      "enDef": "a rare, extreme, unpredictable market shock that wipes out leveraged strategies built on normal-day assumptions",
+      "zhDef": "黑天鹅极端风险事件（平时看似稳赚1.8%月收益的卖尾部期权私募往往在一夜黑天鹅中归零）",
+      "example": "Strategies selling hidden tail risk look smooth for three years until a single black-swan night wipes them out.",
+      "docQuote": "either it sells deep out-of-the-money tail volatility that blows up -90% in one black-swan night",
       "sourceModule": "03-SHANGHAI-TAX-HOUSING-FUND-AND-ANTI-RUIN-RULES"
     }
   ]

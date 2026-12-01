@@ -160,6 +160,121 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "pinch",
+      "term": "pinch (a pinch of salt)",
+      "forms": [
+        "pinch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Pantry Chemistry & Sauce Emulsions",
+      "ukIpa": "/pɪntʃ/",
+      "usIpa": "/pɪntʃ/",
+      "enDef": "a tiny amount of salt, pepper, or sugar picked up between the tips of your thumb and index finger (roughly 1 gram)",
+      "zhDef": "一撮；少许（拇指与食指捏起约1克干粉调料的量）",
+      "example": "A tiny pinch of sugar rounds out soy sauce salinity without making a stir-fry taste sweet.",
+      "docQuote": "Traditional Chinese recipes fail analytically minded beginners because they rely on non-deterministic heuristics—phrases like 盐少许 (a pinch of salt)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "scorch",
+      "term": "scorch",
+      "forms": [
+        "scorched",
+        "scorching",
+        "Scorched",
+        "scorches"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/skɔːtʃ/",
+      "usIpa": "/skɔːrtʃ/",
+      "enDef": "to burn or char the surface of aromatics, sugar, or chili paste over excessive heat so it turns dark and bitter",
+      "zhDef": "烧焦糊锅；炒糊发苦（如蒜末或豆瓣酱油温过高变黑发苦）",
+      "example": "Add minced garlic last so high wok heat does not scorch its natural sugars bitter.",
+      "docQuote": "causing wild variance: rubbery dry pork one night, watery grey vegetables the next, and scorched bitter garlic the third.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "induction-hob",
+      "term": "induction hob (induction stove)",
+      "forms": [
+        "induction hob",
+        "induction stove",
+        "induction"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/ɪnˈdʌk.ʃən hɒb/",
+      "usIpa": "/ɪnˈdʌk.ʃən hɑːb/",
+      "enDef": "a flat glass electric stove that heats ferromagnetic carbon-steel or cast-iron pans directly via oscillating magnetic eddy currents",
+      "zhDef": "电磁炉灶（无明火出租屋常见灶具，需配14-16厘米平底熟铁锅并控制单锅食材量）",
+      "example": "Limit stir-fry batches to 300 grams on a residential induction hob so pan temperature stays high.",
+      "docQuote": "A typical residential gas burner delivers 3.5–4.5 kW (12,000–15,000 BTU/hr), and a standard induction hob delivers 2.0–2.2 kW.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "acrid",
+      "term": "acrid",
+      "forms": [
+        "acrid",
+        "Acrid"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/ˈæk.rɪd/",
+      "usIpa": "/ˈæk.rɪd/",
+      "enDef": "harshly bitter, burnt, and stinging to the nose and throat, as when sugar or oil overheats past its smoke point",
+      "zhDef": "辛辣刺鼻焦苦的（糖色炒过185°C焦糊或油温过高冒黑烟时的苦涩气味）",
+      "example": "Pull caramelized rock sugar off the heat at jujube-red before it turns acrid and black.",
+      "docQuote": "Sucrose caramelization peak (枣红色); turns acrid and bitter above 185°C",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "condiment",
+      "term": "condiment",
+      "forms": [
+        "Condiment",
+        "condiments"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Pantry Chemistry & Sauce Emulsions",
+      "ukIpa": "/ˈkɒn.dɪ.mənt/",
+      "usIpa": "/ˈkɑːn.də.mənt/",
+      "enDef": "a savory sauce, paste, vinegar, or seasoning bottle kept in the pantry to flavor dishes",
+      "zhDef": "调味品；酱料调料",
+      "example": "Count the hidden sodium inside soy sauce and oyster sauce condiments before adding extra table salt.",
+      "docQuote": "Convert common Chinese condiments into Salt Equivalents before adding table salt:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "braise",
+      "term": "braise (red braise)",
+      "forms": [
+        "braises",
+        "Braise",
+        "braising",
+        "braised",
+        "Red-Braised"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/breɪz/",
+      "usIpa": "/breɪz/",
+      "enDef": "to brown meat first in fat/caramel and then simmer it slowly covered in flavorful liquid until tough collagen melts into gelatin",
+      "zhDef": "红烧；焖炖（先煎炒上色再加开水小火慢炖软烂、最后大火收汁的技法）",
+      "example": "Always add boiling water rather than cold tap water when starting a pork-rib braise.",
+      "docQuote": "3. Red Braise (红烧 / 焖烧): 红烧排骨, 红烧肉, 可乐鸡翅",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "seasoning",
       "term": "seasoning",
       "forms": [
@@ -317,6 +432,123 @@
       "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
     },
     {
+      "id": "coagulate",
+      "term": "coagulate",
+      "forms": [
+        "coagulate",
+        "coagulates",
+        "coagulated"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "food science",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/kəʊˈæɡ.jə.leɪt/",
+      "usIpa": "/koʊˈæɡ.jə.leɪt/",
+      "enDef": "to transform from liquid protein into a soft, set solid gel under gentle heat",
+      "zhDef": "受热凝固定型（如蛋液在65°C凝固嫩滑，下肉片静置8秒使底面蛋白凝固自然脱锅）",
+      "example": "Wait eight seconds before stirring sliced meat so the bottom boundary coagulates and releases cleanly.",
+      "docQuote": "Count 8 to 10 seconds so the starch/protein boundary coagulates and naturally releases from the metal",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
+      "id": "marinade",
+      "term": "marinade (marinate)",
+      "forms": [
+        "marinade",
+        "marinating",
+        "marinate",
+        "marinated"
+      ],
+      "pos": "noun [C/U] / verb",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Knife Geometry & Meat Velveting",
+      "ukIpa": "/ˌmær.ɪˈneɪd/",
+      "usIpa": "/ˈmer.ə.neɪd/",
+      "enDef": "a seasoned liquid mixture massaged into raw meat, fish, or poultry before cooking to tenderize and infuse flavor",
+      "zhDef": "腌料汁；（动词 marinate）腌制码味",
+      "example": "Skip table salt in a flash-fried beef marinade and use oyster sauce plus scallion-ginger water instead.",
+      "docQuote": "always finish marinade with 10 mL oil seal",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
+      "id": "splatter",
+      "term": "splatter",
+      "forms": [
+        "splattering",
+        "splatter"
+      ],
+      "pos": "verb [I] / noun",
+      "cefr": "B2",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/ˈsplæt.ər/",
+      "usIpa": "/ˈsplæt̬.ɚ/",
+      "enDef": "explosive popping and spraying of hot oil droplets caused when residual water hits a heated pan",
+      "zhDef": "热油飞溅炸锅（铁锅未擦干或食材带明水下油锅引发的危险溅油）",
+      "example": "Heat the empty wok completely dry before swirling in oil so zero water causes splattering.",
+      "docQuote": "Ensure the wok has zero standing water droplets (water + hot oil = violent splattering).",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
+      "id": "blot",
+      "term": "blot (pat dry)",
+      "forms": [
+        "blot",
+        "Blot",
+        "Blotting",
+        "un-blotted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Knife Geometry & Meat Velveting",
+      "ukIpa": "/blɒt/",
+      "usIpa": "/blɑːt/",
+      "enDef": "to press kitchen paper towels gently onto washed shrimp, fish, or greens to absorb surface moisture without rubbing",
+      "zhDef": "用厨房纸吸干表面明水（脆口虾仁上浆前与煎鱼前不粘不腥的第一秘诀）",
+      "example": "Blot peeled shrimp bone-dry with paper towels before tossing them with salt and cornstarch.",
+      "docQuote": "Blotting shrimp 100% dry with paper towels before marinating is the #1 secret to crisp restaurant 玻璃虾仁 bounce",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
+      "id": "across-the-grain",
+      "term": "across the grain",
+      "forms": [
+        "across grain",
+        "across the grain",
+        "Across Grain"
+      ],
+      "pos": "phrase",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Knife Geometry & Meat Velveting",
+      "ukIpa": "/əˌkrɒs ðə ˈɡreɪn/",
+      "usIpa": "/əˌkrɑːs ðə ˈɡreɪn/",
+      "enDef": "slicing perpendicular (90 degrees) across visible parallel muscle fibers so beef and lamb chew tender rather than stringy",
+      "zhDef": "逆纹横切（垂直切断牛羊肉粗韧肌纤维，实现“横切牛羊”嫩滑不塞牙）",
+      "example": "Always slice beef sirloin thin at ninety degrees across the grain for stir-frying.",
+      "docQuote": "Cut 90 Deg Across Grain (横切): Shortens Fibers to 1.5 to 2 mm",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
+      "id": "tacky",
+      "term": "tacky",
+      "forms": [
+        "tacky"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Knife Geometry & Meat Velveting",
+      "ukIpa": "/ˈtæk.i/",
+      "usIpa": "/ˈtæk.i/",
+      "enDef": "pleasantly sticky and gluey to the touch after raw meat has absorbed salted water into its myosin lattice during velveting",
+      "zhDef": "抓水起胶发黏的（肉丝打水按摩吸饱葱姜水后表面黏手的状态，此时再加淀粉锁水）",
+      "example": "Massage pork slivers clockwise until zero water pools in the bowl and the meat feels tacky.",
+      "docQuote": "Stop when zero free liquid pools at the bottom of the bowl and the meat feels tacky and sticky (发黏起胶).",
+      "sourceModule": "01-HEAT-WOK-HEI-KNIFE-AND-VELVETING"
+    },
+    {
       "id": "tare",
       "term": "tare",
       "forms": [
@@ -468,6 +700,84 @@
       "sourceModule": "02-PANTRY-AND-GOLDEN-SAUCE-FORMULAS"
     },
     {
+      "id": "star-anise",
+      "term": "star anise",
+      "forms": [
+        "Star Anise",
+        "star anise"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Pantry Chemistry & Sauce Emulsions",
+      "ukIpa": "/ˌstɑːr ˈæn.ɪs/",
+      "usIpa": "/ˌstɑːr ˈæn.ɪs/",
+      "enDef": "star-shaped dried brown seed pods with warm sweet-licorice aroma used sparingly in Chinese pork and beef braises",
+      "zhDef": "八角；大料（红烧炖肉核心香料，500克排骨放1至2颗即可，放多反而夺味发苦）",
+      "example": "One whole pod of star anise and two bay leaves perfume five hundred grams of red-braised ribs.",
+      "docQuote": "1. Star Anise (八角): Sweet licorice anethole—use 1 to 2 whole pods max per 500 g pork/ribs.",
+      "sourceModule": "02-PANTRY-AND-GOLDEN-SAUCE-FORMULAS"
+    },
+    {
+      "id": "cassia-bark",
+      "term": "cassia cinnamon (cassia bark)",
+      "forms": [
+        "Cassia Cinnamon",
+        "cassia bark",
+        "cassia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "culinary",
+      "domain": "Pantry Chemistry & Sauce Emulsions",
+      "ukIpa": "/ˈkæs.i.ə bɑːk/",
+      "usIpa": "/ˈkæs.i.ə bɑːrk/",
+      "enDef": "thick, woody dried bark from Chinese cinnamon trees used in savory red-braising and master滷水 stocks",
+      "zhDef": "桂皮（中式红烧与卤水去腥增温润木香的树皮香料，500克肉仅用拇指大一小块）",
+      "example": "Snap off a thumb-sized shard of cassia bark for red-braised pork belly.",
+      "docQuote": "2. Cassia Cinnamon (桂皮): Warm woody sweetness—use 1 thumb-sized bark shard (3 g) per 500 g meat.",
+      "sourceModule": "02-PANTRY-AND-GOLDEN-SAUCE-FORMULAS"
+    },
+    {
+      "id": "deseed",
+      "term": "deseed (seeded)",
+      "forms": [
+        "deseeded",
+        "seeded"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Pantry Chemistry & Sauce Emulsions",
+      "ukIpa": "/ˌdiːˈsiːd/",
+      "usIpa": "/ˌdiːˈsiːd/",
+      "enDef": "to snip open chilies and shake out the inner seeds and pith so they toast fragrant without burning black or excessively hot",
+      "zhDef": "去籽（干辣椒剪段抖掉辣椒籽再下锅，防止籽先烧焦发黑发苦）",
+      "example": "Use snipped, deseeded Erjingtiao chilies so Kung Pao chicken smells nutty-fruity rather than charred.",
+      "docQuote": "6–8 dried 二荆条 chili segments (deseeded) + 1 tsp (2 g) whole red Sichuan peppercorns",
+      "sourceModule": "02-PANTRY-AND-GOLDEN-SAUCE-FORMULAS"
+    },
+    {
+      "id": "mince",
+      "term": "mince",
+      "forms": [
+        "mince",
+        "Mince",
+        "minced"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Knife Geometry & Meat Velveting",
+      "ukIpa": "/mɪns/",
+      "usIpa": "/mɪns/",
+      "enDef": "to chop garlic, ginger, doubanjiang, or meat very finely into tiny uniform two-millimeter granules",
+      "zhDef": "剁细；切末（如剁细郫县豆瓣酱防咬到蚕豆皮，大蒜切2毫米蒜末而非打成蒜泥）",
+      "example": "Always mince Pixian doubanjiang on your cutting board for thirty seconds before frying out its red oil.",
+      "docQuote": "Scoop onto your cutting board and mince finely for 30 seconds (剁细) before cooking",
+      "sourceModule": "02-PANTRY-AND-GOLDEN-SAUCE-FORMULAS"
+    },
+    {
       "id": "curd",
       "term": "curd",
       "forms": [
@@ -602,6 +912,121 @@
       "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
     },
     {
+      "id": "sear",
+      "term": "sear",
+      "forms": [
+        "Searing",
+        "searing",
+        "Sear",
+        "sear",
+        "seared"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/sɪər/",
+      "usIpa": "/sɪr/",
+      "enDef": "to brown the dry exterior of meat or vegetables rapidly over intense heat to trigger savory Maillard crust aromas",
+      "zhDef": "猛火煎封焦化（快速锁住肉块表面产生美拉德焦香）",
+      "example": "Pat chicken wings dry before pan-searing them skin-side down to golden brown.",
+      "docQuote": "Pan-sear wings skin-side down in 1 tsp oil over medium heat (3 min per side) until golden-brown.",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
+      "id": "blister",
+      "term": "blister (green peppers)",
+      "forms": [
+        "blistering",
+        "blister"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/ˈblɪs.tər/",
+      "usIpa": "/ˈblɪs.tɚ/",
+      "enDef": "to dry-press chili peppers or green beans against a hot pan until their skins puff and char into wrinkled tiger-skin spots",
+      "zhDef": "煸出虎皮焦斑（干锅按压青椒或四季豆使表皮起皱微焦入味）",
+      "example": "Dry-sear green peppers for forty-five seconds until fragrant tiger-skin blister spots appear.",
+      "docQuote": "Dry-sear or lightly oil-sear green pepper slivers with 1 g salt over high heat (45s) until crisp-tender with light blister spots",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
+      "id": "simmer",
+      "term": "simmer",
+      "forms": [
+        "simmer",
+        "simmering",
+        "Simmer"
+      ],
+      "pos": "verb [I/T] / noun",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/ˈsɪm.ər/",
+      "usIpa": "/ˈsɪm.ɚ/",
+      "enDef": "to cook gently in liquid held at 90–95°C with lazy small bubbles, just below a violent rolling boil",
+      "zhDef": "小火慢炖；微沸煨煮（90-95°C微冒小泡，使胶原蛋白柔润水解而不把肉煮柴）",
+      "example": "Cover the pot and simmer spare ribs gently for forty minutes before reducing the glaze.",
+      "docQuote": "Cover and simmer on gentle low heat (90°C) for 40 min (ribs) or 55 min (pork belly).",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
+      "id": "skillet",
+      "term": "skillet",
+      "forms": [
+        "Skillet",
+        "skillet"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Wok Physics, Heat & Hardware",
+      "ukIpa": "/ˈskɪl.ɪt/",
+      "usIpa": "/ˈskɪl.ɪt/",
+      "enDef": "a shallow flat-bottomed frying pan with flared sides, ideal in non-stick form for potstickers and morning eggs",
+      "zhDef": "平底煎锅（备一口24厘米小号不粘平底锅专煎冰花煎饺与早餐鸡蛋）",
+      "example": "Arrange frozen dumplings in a cold flat non-stick skillet before adding the starch-water slurry.",
+      "docQuote": "Arrange 12–15 frozen dumplings in a cold flat non-stick skillet with 1 tbsp oil",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
+      "id": "al-dente",
+      "term": "al dente",
+      "forms": [
+        "al dente"
+      ],
+      "pos": "adj. / adv.",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/æl ˈden.teɪ/",
+      "usIpa": "/ɑːl ˈden.teɪ/",
+      "enDef": "boiled just long enough to be cooked through while retaining a springy, firm bite at the core rather than turning soggy",
+      "zhDef": "弹牙筋道的；断生有嚼劲的（煮面条约2.5分钟捞出防坨烂）",
+      "example": "Boil thin wheat noodles al dente for two and a half minutes before tossing in warm scallion oil.",
+      "docQuote": "Boil 120 g thin alkaline wheat noodles (阳春面/苏式细面) al dente (2.5 min), drain well",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
+      "id": "pitted",
+      "term": "pitted",
+      "forms": [
+        "pitted"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Homestyle Cooking Techniques",
+      "ukIpa": "/ˈpɪt.ɪd/",
+      "usIpa": "/ˈpɪt̬.ɪd/",
+      "enDef": "having had the hard inner stone or seed core removed before simmering",
+      "zhDef": "去核的（广东煲汤放红枣务必剪开去核，汤水清甜不燥热不发苦）",
+      "example": "Use three pitted red dates in corn-and-pork-rib soup for gentle sweetness.",
+      "docQuote": "3 red dates (红枣, pitted so soup isn't heaty/bitter), 3 slices ginger, 1.5 L boiling water.",
+      "sourceModule": "03-SIGNATURE-HOMESTYLE-DISHES-PLAYBOOK"
+    },
+    {
       "id": "mise-en-place",
       "term": "mise en place",
       "forms": [
@@ -729,6 +1154,44 @@
       "zhDef": "禽肉（鸡、鸭、鹅肉的总称，生禽肉表面易携弯曲杆菌与沙门氏菌，严禁在水龙头下猛冲飞溅）",
       "example": "Instead of washing raw poultry under a splashing faucet, blot the chicken dry with disposable paper towels and cook it to seventy-four degrees Celsius.",
       "docQuote": "Do not blast raw poultry under high-pressure tap water! Blot gently with disposable paper towels, discard paper immediately, and cook poultry core to >= 74°C (100% opaque juices).",
+      "sourceModule": "04-WORKDAY-MEAL-PREP-AND-KITCHEN-WORKFLOW"
+    },
+    {
+      "id": "solanine",
+      "term": "solanine",
+      "forms": [
+        "solanine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "toxicology",
+      "domain": "Kitchen Workflow & Food Toxicology",
+      "ukIpa": "/ˈsəʊ.lə.niːn/",
+      "usIpa": "/ˈsoʊ.lə.niːn/",
+      "enDef": "a heat-stable glycoalkaloid neuro- and gastrointestinal toxin concentrated in green-skinned or sprouted potatoes",
+      "zhDef": "龙葵碱；茄碱（发芽或表皮变绿土豆产生的耐高温毒素，普通炒煮不分解，发现直接整颗丢弃）",
+      "example": "Discard any green or sprouted potato immediately because cooking heat does not break down solanine.",
+      "docQuote": "green/sprouted potatoes contain heat-stable solanine (龙葵碱) -> violent vomiting/gastroenteritis",
+      "sourceModule": "04-WORKDAY-MEAL-PREP-AND-KITCHEN-WORKFLOW"
+    },
+    {
+      "id": "thaw",
+      "term": "thaw",
+      "forms": [
+        "thaw",
+        "thaws",
+        "thawing",
+        "Thawing"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "domain": "Kitchen Workflow & Food Toxicology",
+      "ukIpa": "/θɔː/",
+      "usIpa": "/θɑː/",
+      "enDef": "to bring frozen meat safely back above freezing using refrigerator overnight chill or a cold tap-water bath, never hot water",
+      "zhDef": "解冻化冻（扁平分装肉袋浸室温冷水4分钟即化，严禁泡热水防细菌繁殖）",
+      "example": "Submerge a five-millimeter flat-packed pork bag in cool tap water to thaw it cleanly in four minutes.",
+      "docQuote": "Pull pre-portioned meat bag into cold water bowl (5m rapid thaw)",
       "sourceModule": "04-WORKDAY-MEAL-PREP-AND-KITCHEN-WORKFLOW"
     }
   ]

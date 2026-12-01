@@ -180,6 +180,263 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "bulky",
+      "term": "bulky",
+      "forms": [
+        "bulky",
+        "Bulky"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈbʌl.ki/",
+      "usIpa": "/ˈbʌl.ki/",
+      "enDef": "large, heavy, and thick in build in a way that looks wide or stiff rather than lean and agile",
+      "zhDef": "壮硕臃肿的；大块头的；笨重的",
+      "example": "Targeted shoulder and back work builds clean definition without making your neck or waist look bulky.",
+      "docQuote": "Most software engineers do not want to look like a bulky 100 kg powerlifter whose neck disappears into giant upper traps and whose thighs rip through straight-leg trousers.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "powerlifter",
+      "term": "powerlifter",
+      "forms": [
+        "powerlifter",
+        "powerlifting",
+        "Powerlifting"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˈpaʊəˌlɪf.tər/",
+      "usIpa": "/ˈpaʊ.ɚˌlɪf.tɚ/",
+      "enDef": "an athlete who competes in lifting maximum one-rep weight across three barbell lifts: squat, bench press, and deadlift",
+      "zhDef": "力量举运动员（主攻深蹲、卧推、硬拉极限重量的训练者）",
+      "example": "Training like a competitive powerlifter builds maximal barbell strength, whereas moderate-rep hypertrophy shapes balanced proportions.",
+      "docQuote": "Most software engineers do not want to look like a bulky 100 kg powerlifter whose neck disappears into giant upper traps and whose thighs rip through straight-leg trousers.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "one-rep-max",
+      "term": "1-rep max (1RM)",
+      "forms": [
+        "1-rep maxes",
+        "1RM"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "fitness",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˌwʌn ˈrep mæks/",
+      "usIpa": "/ˌwʌn ˈrep mæks/",
+      "enDef": "the heaviest weight a person can lift once with proper technique before needing rest",
+      "zhDef": "单次最大重复重量（一次标准动作所能举起的极限重量）",
+      "example": "Testing heavy barbell 1-rep maxes carries far more joint risk than progressing steadily in the 8-to-12 rep range.",
+      "docQuote": "building 4–6 kg of lean muscle in the exact right visual places while sitting at 13%–16% body fat is dramatically faster, safer on your joints, and infinitely easier to sustain at age 32 than chasing heavy barbell 1-rep maxes.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "skinny-fat",
+      "term": "skinny-fat",
+      "forms": [
+        "Skinny-Fat",
+        "skinny-fat"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈskɪn.i ˌfæt/",
+      "usIpa": "/ˈskɪn.i ˌfæt/",
+      "enDef": "having a normal body weight and thin limbs in clothing while carrying low muscle mass and soft abdominal fat",
+      "zhDef": "假瘦型肥胖的；四肢偏细但体脂偏高、有小肚子的",
+      "example": "Crash dieting worsens a skinny-fat build by burning away shoulder muscle while leaving stubborn waist fat behind.",
+      "docQuote": "At age 32, 75% of desk-working East Asian engineers start out Skinny-Fat (正常体重肥胖 / 假瘦): e.g., 175 cm, 68–73 kg (normal BMI!), thin arms and narrow shoulders in a T-shirt, yet 84–88 cm soft belly fat around the navel",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dirty-bulk",
+      "term": "dirty bulk",
+      "forms": [
+        "dirty bulks",
+        "Dirty Bulk",
+        "dirty bulk"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "slang",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈdɜː.ti bʌlk/",
+      "usIpa": "/ˈdɝː.t̬i bʌlk/",
+      "enDef": "eating a massive, undisciplined calorie surplus to gain weight quickly, accumulating mostly body fat alongside minor muscle growth",
+      "zhDef": "脏增肌（靠猛吃高热量食物快速增重、结果长出大量脂肪的做法）",
+      "example": "A reckless dirty bulk puffs up your face and waistline long before adding noticeable muscle to your frame.",
+      "docQuote": "Stop doing random cardio that shrinks shoulders or dirty bulks that puff up your face",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "oblique",
+      "term": "oblique",
+      "forms": [
+        "oblique",
+        "obliques"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomy",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/əˈbliːk/",
+      "usIpa": "/əˈbliːk/",
+      "enDef": "either of the diagonal abdominal muscles running along the sides of the waist that frame the midsection",
+      "zhDef": "腹斜肌；人鱼线/马甲线侧腹肌群",
+      "example": "At around fifteen percent body fat, subtle oblique lines frame the waist without requiring extreme dieting.",
+      "docQuote": "13%–16% Sweet Spot — visible flat abs/oblique lines in good light, healthy hormones, great energy & restaurant freedom!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sloping-shoulders",
+      "term": "sloping shoulders",
+      "forms": [
+        "sloping shoulders"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˌsləʊ.pɪŋ ˈʃəʊl.dəz/",
+      "usIpa": "/ˌsloʊ.pɪŋ ˈʃoʊl.dɚz/",
+      "enDef": "shoulders that angle downward steeply from the base of the neck rather than extending horizontally",
+      "zhDef": "溜肩（肩线向下倾斜、撑不起衬衫的体态）",
+      "example": "Adding two centimeters of lateral deltoid cap visually squares off narrow, sloping shoulders.",
+      "docQuote": "Adds 2–3 cm of horizontal cap width to each shoulder and pulls rounded \"programmer shoulders\" backward—instantly erasing narrow/sloping shoulders",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "droopy",
+      "term": "droopy",
+      "forms": [
+        "droopy"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈdruː.pi/",
+      "usIpa": "/ˈdruː.pi/",
+      "enDef": "hanging downward loosely or lacking firm upward contour",
+      "zhDef": "下垂的；松垮塌陷的",
+      "example": "Prioritizing thirty-degree incline presses builds upper-chest shelf height instead of a heavy, droopy lower chest.",
+      "docQuote": "Overdoing heavy flat bench press builds a droopy lower chest (下胸下垂显油腻), whereas 15°--30° incline pressing builds a clean, flat armor plate right beneath your collarbones!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "thoracic-spine",
+      "term": "thoracic spine",
+      "forms": [
+        "thoracic spine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomy",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/θɔːˌræs.ɪk ˈspaɪn/",
+      "usIpa": "/θəˌræs.ɪk ˈspaɪn/",
+      "enDef": "the middle twelve-vertebra section of the backbone spanning from the base of the neck to the bottom of the ribcage",
+      "zhDef": "胸椎（连接颈椎与腰椎的上中背部脊柱段）",
+      "example": "Strong mid-back rhomboids and lats keep your thoracic spine tall after hours at a keyboard.",
+      "docQuote": "Creates the subtle V-shape tapering from armpits to waist and holds your thoracic spine effortlessly tall without conscious effort.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "glutes",
+      "term": "glutes (gluteal muscles)",
+      "forms": [
+        "glutes",
+        "Glutes",
+        "glute",
+        "Glute"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ɡluːts/",
+      "usIpa": "/ɡluːts/",
+      "enDef": "the group of three muscles forming the buttocks, crucial for hip extension, lower-back support, and trouser fit",
+      "zhDef": "臀肌；臀部肌群",
+      "example": "Romanian deadlifts and split squats build strong glutes that protect the lower spine and fill out straight-leg jeans.",
+      "docQuote": "plus athletic glutes so straight jeans sit cleanly without sagging at the seat (扁平臀裤子塌腰)!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "navel",
+      "term": "navel",
+      "forms": [
+        "navel"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈneɪ.vəl/",
+      "usIpa": "/ˈneɪ.vəl/",
+      "enDef": "the small hollow or scar in the center of the abdomen where the umbilical cord was attached; the belly button",
+      "zhDef": "肚脐（测量核心腹围与内脏脂肪的基准点）",
+      "example": "Measure waist circumference horizontally across the navel each morning after exhaling normally.",
+      "docQuote": "thin arms and narrow shoulders in a T-shirt, yet 84–88 cm soft belly fat around the navel",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "crash-diet",
+      "term": "crash diet",
+      "forms": [
+        "Crash Diet",
+        "crash diet"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈkræʃ ˌdaɪ.ət/",
+      "usIpa": "/ˈkræʃ ˌdaɪ.ət/",
+      "enDef": "an extreme, severely calorie-restricted diet undertaken to lose weight rapidly, usually sacrificing muscle mass and metabolic rate",
+      "zhDef": "极端节食；突击猛饿减肥法",
+      "example": "A starvation crash diet strips away lean shoulder tissue and triggers rebound overeating within weeks.",
+      "docQuote": "TRAP A: Crash Diet + Daily 5km Jogging",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "glycogen",
+      "term": "glycogen",
+      "forms": [
+        "glycogen"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "physiology",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈɡlaɪ.kə.dʒən/",
+      "usIpa": "/ˈɡlaɪ.kə.dʒən/",
+      "enDef": "the stored form of glucose kept inside skeletal muscles and the liver as rapid fuel for high-intensity exertion",
+      "zhDef": "糖原；肌糖原（储存在肌肉与肝脏中的快速供能碳水储备）",
+      "example": "A banana forty-five minutes before training tops up muscle glycogen so your final reps stay crisp.",
+      "docQuote": "muscles feel firmer/fuller (intracellular glycogen + water), scale weight barely moves",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "midsection",
+      "term": "midsection",
+      "forms": [
+        "midsection"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈmɪdˌsek.ʃən/",
+      "usIpa": "/ˈmɪdˌsek.ʃən/",
+      "enDef": "the middle part of the human torso around the waist, stomach, and flanks",
+      "zhDef": "腰腹部；躯干中段核心区",
+      "example": "Combining progressive lifting with a slight calorie deficit tightens your midsection without hollowing out your face.",
+      "docQuote": "+3 to 4.5 kg permanent contractile tissue across shoulders, upper chest, and lats, flat defined midsection, lifelong metabolic armor.",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "hypertrophy",
       "term": "hypertrophy",
       "forms": [
@@ -346,6 +603,174 @@
       "zhDef": "肩峰（肩胛骨外上方的骨性突起，构成肩关节顶部的骨棚）",
       "example": "Pressing with flared elbows narrows the space beneath the acromion and irritates the rotator cuff.",
       "docQuote": "Flaring at 90° pinches your supraspinatus rotator cuff tendon (冈上肌肌腱) directly under the acromion bone (肩峰撞击综合征).",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "shrug",
+      "term": "shrug",
+      "forms": [
+        "shrug",
+        "shrugs",
+        "shrugging",
+        "shrugged"
+      ],
+      "pos": "verb / noun",
+      "cefr": "B2",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/ʃrʌɡ/",
+      "usIpa": "/ʃrʌɡ/",
+      "enDef": "to raise your shoulders upward toward your ears, engaging the upper trapezius muscle",
+      "zhDef": "耸肩；（健身）耸肩训练动作",
+      "example": "Keep your shoulders depressed during lateral raises so you do not accidentally shrug the load with your neck.",
+      "docQuote": "Imagine pushing the dumbbells horizontally outward toward the left and right walls (向远端推出去) rather than shrugging upward",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "reps-in-reserve",
+      "term": "Reps In Reserve (RIR)",
+      "forms": [
+        "Reps In Reserve",
+        "RIR"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "fitness",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/ˌreps ɪn rɪˈzɜːv/",
+      "usIpa": "/ˌreps ɪn rɪˈzɝːv/",
+      "enDef": "the exact number of additional clean repetitions you could still perform at the end of a set before reaching muscular failure",
+      "zhDef": "保留次数（RIR，每组结束时在动作不变形前提下还能多做的余量次数）",
+      "example": "Stopping compound sets at one to two Reps In Reserve captures nearly all muscle growth with far less joint fatigue.",
+      "docQuote": "When a muscle fiber contracts hard against resistance and involuntarily slows down on the final few reps of a set (approaching 1–2 Reps In Reserve RIR)",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "shy-of-sth",
+      "term": "shy of sth",
+      "forms": [
+        "shy of"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/ˈʃaɪ əv/",
+      "usIpa": "/ˈʃaɪ əv/",
+      "enDef": "slightly less than or stopping just short of a specified number, limit, or threshold",
+      "zhDef": "差一点到……；略低于……；在……前一步停下",
+      "example": "End each working set one or two reps shy of form breakdown so your joints stay healthy.",
+      "docQuote": "hypertrophy per set is 100% IDENTICAL—provided both sets end 1–2 reps shy of technical failure!",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "trapezius",
+      "term": "trapezius (traps)",
+      "forms": [
+        "trapezius",
+        "traps",
+        "Traps"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomy",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/trəˈpiː.zi.əs/",
+      "usIpa": "/trəˈpiː.zi.əs/",
+      "enDef": "the broad diamond-shaped muscle spanning the back of the neck, upper shoulders, and mid-back",
+      "zhDef": "斜方肌（上束过发达易显脖子短粗，中下束负责挺拔体态）",
+      "example": "Relaxing the upper trapezius while strengthening the mid- and lower traps lengthens your neckline.",
+      "docQuote": "Because raising your arms straight out to 90° while shrugging your shoulders upward hands 70% of the torque to the upper trapezius!",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "torque",
+      "term": "torque",
+      "forms": [
+        "torque"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "biomechanics",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/tɔːk/",
+      "usIpa": "/tɔːrk/",
+      "enDef": "rotational force acting around a joint axis, determined by the load multiplied by its perpendicular moment arm",
+      "zhDef": "扭矩；力矩（决定关节与目标肌群受力大小的关键力学变量）",
+      "example": "Cables maintain smooth rotational torque across the entire arc of a lateral raise.",
+      "docQuote": "Because raising your arms straight out to 90° while shrugging your shoulders upward hands 70% of the torque to the upper trapezius!",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "rotator-cuff",
+      "term": "rotator cuff",
+      "forms": [
+        "rotator cuff",
+        "Rotator Cuffs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomy",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/rəʊˈteɪ.tə ˌkʌf/",
+      "usIpa": "/ˈroʊ.teɪ.t̬ɚ ˌkʌf/",
+      "enDef": "the group of four deep stabilizing muscles and tendons surrounding the shoulder ball-and-socket joint",
+      "zhDef": "肩袖（包裹并稳定肩关节深层的四块核心肌群与肌腱）",
+      "example": "Tucking your elbows slightly inward during bench presses spares the delicate rotator cuff tendons from pinching.",
+      "docQuote": "Flaring at 90° pinches your supraspinatus rotator cuff tendon (冈上肌肌腱) directly under the acromion bone",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "flare-out",
+      "term": "flare (out)",
+      "forms": [
+        "flare",
+        "Flaring"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/fleər/",
+      "usIpa": "/fler/",
+      "enDef": "to spread or angle outward wide away from the centerline of the body during a pressing movement",
+      "zhDef": "（手肘等）向外撇开；外展架肘",
+      "example": "Do not let your elbows flare out perpendicular to your torso when performing push-ups or incline presses.",
+      "docQuote": "Never flare your elbows out at a 90° T-shape (大字型架肘) during push-ups, dumbbell bench presses, or overhead presses!",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "sternum",
+      "term": "sternum",
+      "forms": [
+        "sternum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomy",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈstɜː.nəm/",
+      "usIpa": "/ˈstɝː.nəm/",
+      "enDef": "the flat vertical breastbone at the center of the chest to which the ribs and collarbones connect",
+      "zhDef": "胸骨（前胸正中央连接肋骨的扁骨）",
+      "example": "Lift your sternum slightly toward the bar on lat pulldowns so your upper back arches cleanly without leaning way back.",
+      "docQuote": "think \"drive my elbows down and back toward my hips\" while lifting your sternum slightly to meet the bar.",
+      "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
+    },
+    {
+      "id": "lifting-straps",
+      "term": "lifting straps",
+      "forms": [
+        "Lifting Straps",
+        "wrist straps"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "register": "fitness",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˈlɪf.tɪŋ stræps/",
+      "usIpa": "/ˈlɪf.tɪŋ stræps/",
+      "enDef": "heavy cotton or leather wrist loops wrapped around a bar or dumbbell handle so back and hamstring muscles can work past forearm grip fatigue",
+      "zhDef": "拉力带；握力助力带（消除小臂握力短板的划船/硬拉辅助装备）",
+      "example": "Wrapping lifting straps around heavy dumbbells lets your lats reach true muscular fatigue before your fingers slip.",
+      "docQuote": "Buy a Pair of RMB 45 Lifting Straps (助力带 / Versa Gripps 平替握力带): Using wrist straps on heavy rows, RDLs, and lat pulldowns removes forearm grip bottlenecks immediately",
       "sourceModule": "01-HYPERTROPHY-BIOMECHANICS-AND-FORM-CUES"
     },
     {
@@ -526,6 +951,153 @@
       "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
     },
     {
+      "id": "bro-split",
+      "term": "bro split",
+      "forms": [
+        "bro split"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "slang",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˈbrəʊ splɪt/",
+      "usIpa": "/ˈbroʊ splɪt/",
+      "enDef": "an old-school bodybuilding routine that trains only one isolated body part per day across five or six gym visits a week",
+      "zhDef": "传统单部位五/六分化训练（周一胸、周二背等一周只练一次单肌群的旧式练法）",
+      "example": "A three-day upper-lower-full-body plan beats a rigid six-day bro split for busy engineers.",
+      "docQuote": "You do not need a 6-day bodybuilder \"bro split\" (Monday Chest, Tuesday Back...) where missing one workday ruins the cycle.",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "squishy",
+      "term": "squishy",
+      "forms": [
+        "squishy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˈskwɪʃ.i/",
+      "usIpa": "/ˈskwɪʃ.i/",
+      "enDef": "soft, spongy, and easily compressed under pressure, offering poor lateral stability under heavy loads",
+      "zhDef": "软塌海绵感的；踩屎感过软不稳的",
+      "example": "Leave squishy marathon running shoes at home on leg day and wear flat canvas sneakers instead.",
+      "docQuote": "never squishy marathon foam running shoes when squatting or hinging (soft foam wobbles under your ankles!).",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "re-rack",
+      "term": "re-rack",
+      "forms": [
+        "Re-rack",
+        "re-rack"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "fitness",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˌriːˈræk/",
+      "usIpa": "/ˌriːˈræk/",
+      "enDef": "to return dumbbells, barbells, and weight plates neatly to their designated storage racks after finishing your sets",
+      "zhDef": "归位器械（练完将哑铃或杠铃片放回原架位的健身房基本礼仪）",
+      "example": "Always wipe down the bench and re-rack your dumbbells to their matching weight slots.",
+      "docQuote": "Re-rack dumbbells to their numbered slots after finishing, bring a small clean sweat towel (擦汗毛巾) to lay over benches",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "work-in",
+      "term": "work in (with sb)",
+      "forms": [
+        "work in"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "fitness",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/ˌwɜːk ˈɪn/",
+      "usIpa": "/ˌwɝːk ˈɪn/",
+      "enDef": "to take turns sharing a gym machine or rack with another lifter by performing your set during their rest interval",
+      "zhDef": "交替共用器械；拼组（在对方组间休息时轮流使用同一台器械）",
+      "example": "During peak evening hours, asking politely to work in on a cable station saves everyone ten minutes.",
+      "docQuote": "politely ask \"请问这台器械我们能交替组用吗？\" (\"Mind if I work in while you rest?\") if busy.",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "spinal-shear",
+      "term": "spinal shear",
+      "forms": [
+        "spinal shear"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "biomechanics",
+      "domain": "Hypertrophy & Biomechanics",
+      "ukIpa": "/ˌspaɪ.nəl ˈʃɪər/",
+      "usIpa": "/ˌspaɪ.nəl ˈʃɪr/",
+      "enDef": "horizontal sliding force acting across intervertebral discs when the torso leans forward under heavy unsupported weight",
+      "zhDef": "脊柱剪切力（俯身无支撑负重时对腰椎间盘产生的横向错位压力）",
+      "example": "Bracing your chest against an incline pad during dumbbell rows eliminates lower-back spinal shear.",
+      "docQuote": "chest pad supports torso so lower back takes zero spinal shear!",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "hamstrings",
+      "term": "hamstrings",
+      "forms": [
+        "Hamstrings",
+        "hamstrings",
+        "hamstring"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "register": "anatomy",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈhæm.strɪŋz/",
+      "usIpa": "/ˈhæm.strɪŋz/",
+      "enDef": "the three large posterior thigh muscles running from the sit bones to behind the knee that bend the knee and extend the hip",
+      "zhDef": "腘绳肌；大腿后侧肌群",
+      "example": "Pushing your hips straight backward during Romanian deadlifts puts a deep stretch across the hamstrings.",
+      "docQuote": "Hamstrings, Glutes & Lower-Back Armor — push hips straight backward like closing a car door with your butt",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "tailbone",
+      "term": "tailbone (coccyx)",
+      "forms": [
+        "tailbone"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Physique Aesthetics & Anatomy",
+      "ukIpa": "/ˈteɪl.bəʊn/",
+      "usIpa": "/ˈteɪl.boʊn/",
+      "enDef": "the small triangular bone at the very base of the spinal column",
+      "zhDef": "尾骨（悬垂举腿时需向上卷起以真正练到腹直肌的骨盆底端骨）",
+      "example": "Curl your tailbone upward at the top of a hanging knee raise so your abs flex rather than just your hip flexors.",
+      "docQuote": "curl tailbone upward toward chest (卷尾骨), don't just swing straight legs from hip flexors!",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
+      "id": "lunge",
+      "term": "lunge",
+      "forms": [
+        "Lunges",
+        "lunges",
+        "lunge"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Training Programs & Exercise Execution",
+      "ukIpa": "/lʌndʒ/",
+      "usIpa": "/lʌndʒ/",
+      "enDef": "a single-leg lower-body exercise in which one foot steps forward and both knees bend until the rear knee hovers above the floor",
+      "zhDef": "箭步蹲；弓步蹲",
+      "example": "Walking dumbbell lunges build single-leg balance and glute definition with light weights.",
+      "docQuote": "Walking Dumbbell Lunges + Cable Crunch (哑铃箭步走 + 跪姿绳索卷腹)",
+      "sourceModule": "02-AESTHETIC-GYM-AND-HOME-DUMBBELL-PROGRAMS"
+    },
+    {
       "id": "leucine",
       "term": "leucine",
       "forms": [
@@ -689,6 +1261,134 @@
       "zhDef": "麦芽糊精（由淀粉水解制成的超快吸收高升糖多糖粉末，常作为廉价“增肌粉”中占比80%的填充糖分，极易引发胰岛素暴涨与内脏脂肪堆积）",
       "example": "Commercial mass-gainer powders are mostly overpriced maltodextrin that rapidly expands your waistline rather than your shoulders.",
       "docQuote": "80% cheap maltodextrin (麦芽糊精 = pure fast sugar!) spiking insulin and visceral belly fat! Eat real jasmine rice, oats, or bananas instead.",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "tenderloin",
+      "term": "tenderloin",
+      "forms": [
+        "tenderloin"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈten.də.lɔɪn/",
+      "usIpa": "/ˈten.dɚ.lɔɪn/",
+      "enDef": "the leanest, most tender strip of muscle cut from along the spine of pork or beef",
+      "zhDef": "里脊肉（猪小里脊或牛菲力，极高蛋白极低脂肪的优质瘦肉部位）",
+      "example": "Velveted pork tenderloin stir-fried with peppers delivers thirty grams of lean protein in five minutes.",
+      "docQuote": "Chinese culinary ingredients—seafood, beef shank, eggs, soy/tofu, lean pork tenderloin, and hotpot—are naturally world-class lean-muscle foods",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "beef-shank",
+      "term": "beef shank",
+      "forms": [
+        "beef shank",
+        "Beef Shank"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈbiːf ʃæŋk/",
+      "usIpa": "/ˈbiːf ʃæŋk/",
+      "enDef": "a lean, collagen-rich cut of beef from the leg portion that turns tender and gelatinous when slow-braised",
+      "zhDef": "牛腱子肉（高蛋白低脂肪、富含筋膜胶原的卤水健身神肉）",
+      "example": "Chilled spiced beef shank sliced thin over buckwheat noodles makes an effortless post-workout dinner.",
+      "docQuote": "Slice cold braised beef shank (山姆卤牛腱 / 自卤牛腱) straight onto evening noodles or salad",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "sea-bass",
+      "term": "sea bass",
+      "forms": [
+        "Sea Bass",
+        "sea bass"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "culinary",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈsiː ˌbæs/",
+      "usIpa": "/ˈsiː ˌbæs/",
+      "enDef": "a mild, flaky, high-protein white fish prized in Chinese steaming recipes for having few fine pin bones",
+      "zhDef": "海鲈鱼；鲈鱼（少刺高蛋白低脂的家常清蒸首选鱼类）",
+      "example": "Steaming a fresh sea bass with ginger and scallions takes eight minutes and packs thirty-six grams of protein.",
+      "docQuote": "Hema delivers cleaned butterfly-slit sea bass in 30 min—8 minutes in steamer = restaurant luxury!",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "plateau",
+      "term": "plateau",
+      "forms": [
+        "plateaus",
+        "plateau"
+      ],
+      "pos": "verb [I] / noun",
+      "cefr": "C1",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈplæt.əʊ/",
+      "usIpa": "/plæˈtoʊ/",
+      "enDef": "to level off and stop increasing after reaching a biological ceiling or steady state",
+      "zhDef": "进入平台期；趋于平缓封顶（不再随摄入增加而继续上升）",
+      "example": "Muscle protein synthesis plateaus around 1.6 grams of protein per kilogram of body weight.",
+      "docQuote": "A landmark meta-analysis of 49 trials (Morton et al., British Journal of Sports Medicine) proved muscle protein synthesis plateaus completely at 1.62 g/kg/day!",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "endogenous",
+      "term": "endogenous",
+      "forms": [
+        "endogenous"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "physiology",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/enˈdɒdʒ.ɪ.nəs/",
+      "usIpa": "/enˈdɑː.dʒə.nəs/",
+      "enDef": "produced naturally inside the body's own glands and tissues rather than taken from external supplements or drugs",
+      "zhDef": "内源性的；人体自身分泌合成的",
+      "example": "Seven and a half hours of deep sleep protects endogenous testosterone and growth hormone output.",
+      "docQuote": "7.5+ hours of sleep releases 70% of daily pulsatile Growth Hormone (生长激素 GH) and keeps endogenous Testosterone (睾酮) high",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "lactase",
+      "term": "lactase",
+      "forms": [
+        "lactase"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "biochemistry",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/ˈlæk.teɪs/",
+      "usIpa": "/ˈlæk.teɪs/",
+      "enDef": "the digestive brush-border enzyme in the small intestine needed to break down milk sugar (lactose)",
+      "zhDef": "乳糖酶（成年东亚人群普遍活性下降、导致普通牛奶或浓缩乳清胀气的消化酶）",
+      "example": "Adults with low intestinal lactase tolerate whey protein isolate far better than cheap whey concentrate.",
+      "docQuote": "Roughly 80% of East Asians have mild adult lactase reduction—standard cheap Whey Concentrate (浓缩乳清 WPC) often causes bloating, gas, or acne",
+      "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
+    },
+    {
+      "id": "creatinine",
+      "term": "creatinine",
+      "forms": [
+        "creatinine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Sports Nutrition & Supplements",
+      "ukIpa": "/kriˈæt.ɪ.niːn/",
+      "usIpa": "/kriˈæt̬.ə.niːn/",
+      "enDef": "a natural metabolic breakdown byproduct of muscle creatine measured in blood tests as a rough proxy for kidney filtration",
+      "zhDef": "肌酐（肌肉肌酸代谢产物，练力量或服肌酸者体检指标会生理性轻度偏高）",
+      "example": "Daily creatine supplementation benignly nudges serum creatinine upward without harming healthy kidneys.",
+      "docQuote": "Creatine naturally raises benign blood creatinine 肌酐 slightly on annual checkups; ask for Cystatin C 胱抑素C if checking kidney filtration!",
       "sourceModule": "03-HIGH-PROTEIN-CHINESE-MEALS-AND-SUPPLEMENTS"
     }
   ]
