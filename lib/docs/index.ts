@@ -39,3 +39,28 @@ export {
   type KokoroVoiceId,
   type SpeechSegment,
 } from './speech-utils';
+export {
+  normalizeGlossarySurface,
+  parseFolderGlossary,
+  cleanSpeakableTerm,
+  compileGlossaryMatcher,
+  extractGlossarySearchData,
+  findFolderGlossaryMeta,
+  type GlossaryMatcher,
+} from './glossary-utils';
+export {
+  createRehypeFolderGlossary,
+  type HastNode,
+} from './rehype-folder-glossary';
+export { getCachedFolderGlossary, loadFolderGlossary } from './glossary-loader';
+export {
+  registerWarmKokoroSynthesizer,
+  requestWarmKokoroSynthesis,
+  type WarmKokoroSynthesizer,
+} from './kokoro-bridge';
+export {
+  pronounceGlossaryText,
+  stopGlossaryPronunciation,
+  type GlossaryAccent,
+  type PronounceGlossaryOptions,
+} from './pronounce';

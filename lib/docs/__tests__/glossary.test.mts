@@ -1,0 +1,238 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  parseFolderGlossary,
+  cleanSpeakableTerm,
+  compileGlossaryMatcher,
+  extractGlossarySearchData,
+  findFolderGlossaryMeta,
+} from '../glossary-utils.ts';
+import { createRehypeFolderGlossary } from '../rehype-folder-glossary.ts';
+import {
+  registerWarmKokoroSynthesizer,
+  requestWarmKokoroSynthesis,
+} from '../kokoro-bridge.ts';
+
+const SAMPLE_JSON = JSON.stringify({
+  category: 'character-ethics-and-life-philosophy',
+  title: 'Vocabulary, Idioms & Expressions',
+  entries: [
+    {
+      id: 'curdle',
+      term: 'curdle',
+      forms: ['curdle', 'curdles'],
+      pos: 'verb',
+      domain: 'Metaphors',
+      ukIpa: '/ˈkɜː.dəl/',
+      usIpa: '/ˈkɜːr.dəl/',
+      enDef: 'to turn sour and lumpy',
+      zhDef: '凝结变酸',
+      example: 'Milk curdles in heat.',
+      docQuote: 'ego curdles',
+      sourceModule: '00-README',
+    },
+    {
+      id: 'curdle-into',
+      term: 'curdle into sth',
+      forms: ['curdle into', 'curdles into', 'curdled into'],
+      pos: 'phrasal verb',
+      cefr: 'C2',
+      domain: 'Metaphors',
+      ukIpa: '/ˈkɜː.dəl ˈɪn.tuː/',
+      usIpa: '/ˈkɜːr.dəl ˈɪn.tuː/',
+      enDef: 'to gradually spoil into something unpleasant',
+      zhDef: '逐渐变质恶化为',
+      example: 'Pride curdled into resentment.',
+      docQuote: 'ego easily curdles into impatience',
+      sourceModule: '00-README',
+    },
+    {
+      id: 'ram',
+      term: 'ram',
+      forms: ['ram'],
+      pos: 'noun [C]',
+      domain: 'Hardware',
+      ukIpa: '/ræm/',
+      usIpa: '/ræm/',
+      enDef: 'a striking plunger',
+      zhDef: '冲头',
+      example: 'Use a hydraulic ram.',
+      docQuote: 'ram',
+      sourceModule: '00-README',
+    },
+  ],
+});
+
+test('Review Focus 1 & 2: longest multi-word phrase wins across newlines; hyphen/apostrophe/substring boundaries respected', () => {
+  const glossary = parseFolderGlossary(SAMPLE_JSON)!;
+  const matcher = compileGlossaryMatcher(glossary)!;
+  const transform = createRehypeFolderGlossary(matcher);
+
+  const tree = {
+    type: 'root',
+    children: [
+      {
+        type: 'element',
+        tagName: 'p',
+        properties: {},
+        children: [
+          {
+            type: 'text',
+            value:
+              "In a frame or ram-packed or ram's horn, ego curdles\ninto pride before milk curdles.",
+          },
+        ],
+      },
+    ],
+  };
+
+  transform(tree as never);
+  const pChildren = tree.children[0].children as Array<Record<string, unknown>>;
+  const spans = pChildren.filter((n) => n.type === 'element');
+  assert.equal(spans.length, 2);
+  assert.equal(
+    (spans[0].properties as Record<string, string>)['data-glossary-id'],
+    'curdle-into'
+  );
+  assert.equal(
+    (spans[0].children as Array<{ value: string }>)[0].value,
+    'curdles\ninto'
+  );
+  assert.equal(
+    (spans[1].properties as Record<string, string>)['data-glossary-id'],
+    'curdle'
+  );
+});
+
+test('Review Focus 3: skips headings, code, links, katex; deduplicates per block and resets across blocks', () => {
+  const glossary = parseFolderGlossary(SAMPLE_JSON)!;
+  const matcher = compileGlossaryMatcher(glossary)!;
+  const transform = createRehypeFolderGlossary(matcher);
+
+  const tree = {
+    type: 'root',
+    children: [
+      {
+        type: 'element',
+        tagName: 'h2',
+        properties: {},
+        children: [{ type: 'text', value: 'Why milk curdles into lumps' }],
+      },
+      {
+        type: 'element',
+        tagName: 'p',
+        properties: {},
+        children: [
+          { type: 'text', value: 'Milk curdles fast, and curdles again, ' },
+          {
+            type: 'element',
+            tagName: 'code',
+            properties: {},
+            children: [{ type: 'text', value: 'curdles into' }],
+          },
+          {
+            type: 'element',
+            tagName: 'span',
+            properties: { className: ['katex'] },
+            children: [{ type: 'text', value: 'curdles into' }],
+          },
+        ],
+      },
+      {
+        type: 'element',
+        tagName: 'p',
+        properties: {},
+        children: [{ type: 'text', value: 'Next paragraph curdles too.' }],
+      },
+    ],
+  };
+
+  transform(tree as never);
+  assert.equal(tree.children[0].children.length, 1); // h2 untouched
+  const p1Spans = tree.children[1].children.filter(
+    (n: { tagName?: string; properties?: Record<string, unknown> }) =>
+      n.tagName === 'span' && n.properties?.['data-glossary-id']
+  );
+  assert.equal(p1Spans.length, 1); // deduplicated within first <p>, code & katex skipped
+  const p2Spans = tree.children[2].children.filter(
+    (n: { tagName?: string; properties?: Record<string, unknown> }) =>
+      n.tagName === 'span' && n.properties?.['data-glossary-id']
+  );
+  assert.equal(p2Spans.length, 1); // reset in second <p>
+});
+
+test('Review Focus 4: malformed or empty glossary.json returns null safely', () => {
+  assert.equal(parseFolderGlossary('{bad json'), null);
+  assert.equal(parseFolderGlossary('{"entries":[]}'), null);
+});
+
+test('Review Focus 5: cleanSpeakableTerm removes dictionary placeholders cleanly', () => {
+  assert.equal(cleanSpeakableTerm('curdle into sth'), 'curdle into');
+  assert.equal(
+    cleanSpeakableTerm('give sb the benefit of the doubt'),
+    'give somebody the benefit of the doubt'
+  );
+  assert.equal(cleanSpeakableTerm("stand one's ground"), 'stand your ground');
+  assert.equal(cleanSpeakableTerm('squeegee (n./v.)'), 'squeegee');
+});
+
+test('extractGlossarySearchData builds deep-linkable term headings and CJK+EN text', () => {
+  const glossary = parseFolderGlossary(SAMPLE_JSON)!;
+  const search = extractGlossarySearchData(glossary);
+  assert.equal(search.headings[1].slug, 'term-curdle-into');
+  assert.match(search.text, /逐渐变质恶化为/);
+});
+
+test('findFolderGlossaryMeta matches only kind==="glossary" for the target category (zero-404 guard)', () => {
+  const files = [
+    {
+      slug: 'chinese-cooking/00-README',
+      filename: '00-README.md',
+      title: 'Chinese Cooking Mastery',
+      category: 'chinese-cooking',
+      publicPath: '/vaults/life-wellness/chinese-cooking/00-README.md',
+      wordCount: 1200,
+      readingMinutes: 6,
+      kind: 'markdown' as const,
+    },
+    {
+      slug: 'chinese-cooking/glossary',
+      filename: 'glossary.json',
+      title: 'Vocabulary, Idioms & Expressions',
+      category: 'chinese-cooking',
+      publicPath: '/vaults/life-wellness/chinese-cooking/glossary.json',
+      wordCount: 36,
+      readingMinutes: 2,
+      kind: 'glossary' as const,
+    },
+  ];
+
+  const found = findFolderGlossaryMeta(files, 'chinese-cooking');
+  assert.ok(found);
+  assert.equal(found.slug, 'chinese-cooking/glossary');
+  assert.equal(findFolderGlossaryMeta(files, 'other-folder'), null);
+  assert.equal(findFolderGlossaryMeta([], 'chinese-cooking'), null);
+});
+
+test('kokoro-bridge returns null when unregistered or failing, and delegates to registered warm synthesizer', async () => {
+  registerWarmKokoroSynthesizer(null);
+  assert.equal(
+    await requestWarmKokoroSynthesis('curdle into', 'bf_emma'),
+    null
+  );
+
+  registerWarmKokoroSynthesizer(async (text, voice) => `blob:${voice}:${text}`);
+  assert.equal(
+    await requestWarmKokoroSynthesis('curdle into', 'bf_emma'),
+    'blob:bf_emma:curdle into'
+  );
+
+  registerWarmKokoroSynthesizer(async () => {
+    throw new Error('worker busy');
+  });
+  assert.equal(
+    await requestWarmKokoroSynthesis('curdle into', 'af_heart'),
+    null
+  );
+  registerWarmKokoroSynthesizer(null);
+});

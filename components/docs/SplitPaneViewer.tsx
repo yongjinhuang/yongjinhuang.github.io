@@ -2,11 +2,12 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import type { InterviewFileMeta } from '@/types';
+import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import { MarkdownContent } from './MarkdownContent';
 import { HtmlVaultDocument } from './HtmlSandboxPreview';
+import { GlossaryVaultDocument } from './GlossaryVaultDocument';
 import type { ReaderAppearancePrefs } from './ReaderAppearancePicker';
-import { HiXMark, HiArrowsRightLeft } from 'react-icons/hi2';
+import { HiXMark, HiArrowsRightLeft, HiBookOpen } from 'react-icons/hi2';
 
 interface SplitPaneViewerProps {
   readonly mainFile: InterviewFileMeta;
@@ -17,6 +18,9 @@ interface SplitPaneViewerProps {
   readonly mainCategoryLabel?: string;
   readonly mainPrevFile?: InterviewFileMeta | null;
   readonly mainNextFile?: InterviewFileMeta | null;
+  readonly mainFolderGlossary?: FolderGlossary | null;
+  readonly mainGlossaryMeta?: InterviewFileMeta | null;
+  readonly onOpenMainGlossary?: () => void;
   readonly splitFile: InterviewFileMeta;
   readonly splitContent?: string;
   readonly splitLoading?: boolean;
@@ -25,16 +29,22 @@ interface SplitPaneViewerProps {
   readonly splitCategoryLabel?: string;
   readonly splitPrevFile?: InterviewFileMeta | null;
   readonly splitNextFile?: InterviewFileMeta | null;
+  readonly splitFolderGlossary?: FolderGlossary | null;
+  readonly splitGlossaryMeta?: InterviewFileMeta | null;
+  readonly onOpenSplitGlossary?: () => void;
+  readonly activeHash?: string;
+  readonly hashTrigger?: number;
+  readonly files?: readonly InterviewFileMeta[];
   readonly activePane: 'left' | 'right';
   readonly onActivePaneChange: (pane: 'left' | 'right') => void;
   readonly onActiveScrollElChange?: (el: HTMLElement | null) => void;
   readonly onMainFileSelect: (
     slug: string,
-    options?: { vault?: string; hash?: string }
+    options?: { vault?: string; hash?: string; split?: boolean }
   ) => void;
   readonly onSplitFileSelect: (
     slug: string,
-    options?: { vault?: string; hash?: string }
+    options?: { vault?: string; hash?: string; split?: boolean }
   ) => void;
   readonly onNavigateHash?: (hash: string) => void;
   readonly onSwapPanes: () => void;
@@ -62,6 +72,9 @@ export function SplitPaneViewer({
   mainCategoryLabel,
   mainPrevFile,
   mainNextFile,
+  mainFolderGlossary = null,
+  mainGlossaryMeta = null,
+  onOpenMainGlossary,
   splitFile,
   splitContent,
   splitLoading,
@@ -70,6 +83,12 @@ export function SplitPaneViewer({
   splitCategoryLabel,
   splitPrevFile,
   splitNextFile,
+  splitFolderGlossary = null,
+  splitGlossaryMeta = null,
+  onOpenSplitGlossary,
+  activeHash,
+  hashTrigger,
+  files,
   activePane,
   onActivePaneChange,
   onActiveScrollElChange,
@@ -141,6 +160,11 @@ export function SplitPaneViewer({
     };
   }, []);
 
+  const mainGlossaryCount =
+    mainFolderGlossary?.entries.length ?? mainGlossaryMeta?.wordCount ?? 0;
+  const splitGlossaryCount =
+    splitFolderGlossary?.entries.length ?? splitGlossaryMeta?.wordCount ?? 0;
+
   return (
     <div ref={containerRef} className="flex h-full w-full">
       {/* Left pane */}
@@ -176,11 +200,40 @@ export function SplitPaneViewer({
               {mainFile.title}
             </span>
           </div>
-          {mainFile.readingMinutes > 0 && (
-            <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] shrink-0">
-              {mainFile.readingMinutes}m
-            </span>
-          )}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {mainFile.kind !== 'glossary' &&
+              mainGlossaryCount > 0 &&
+              onOpenMainGlossary && (
+                <button
+                  type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenMainGlossary();
+                  }}
+                  title="Open Cambridge Vocabulary & Idioms for this folder"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-semibold bg-[#1d2a57] text-white border border-[#fec400]/75 hover:border-[#fec400] hover:bg-[#25366e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                >
+                  <HiBookOpen
+                    aria-hidden="true"
+                    className="w-3 h-3 text-[#fec400] shrink-0"
+                  />
+                  <span className="hidden sm:inline">Glossary</span>
+                  <span className="font-mono tabular-nums text-[#fec400]">
+                    {mainGlossaryCount}
+                  </span>
+                </button>
+              )}
+            {mainFile.kind === 'glossary' ? (
+              <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
+                {mainFile.wordCount} terms
+              </span>
+            ) : mainFile.readingMinutes > 0 ? (
+              <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
+                {mainFile.readingMinutes}m
+              </span>
+            ) : null}
+          </div>
         </div>
         <div
           ref={leftPaneRef}
@@ -205,6 +258,27 @@ export function SplitPaneViewer({
               nextFile={mainNextFile}
               compactHeader
             />
+          ) : mainFile.kind === 'glossary' ? (
+            <GlossaryVaultDocument
+              file={mainFile}
+              content={mainContent}
+              isLoading={mainLoading}
+              loadError={mainError}
+              onRetryLoad={onRetryMain}
+              activeHash={activeHash}
+              hashTrigger={hashTrigger}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              files={files}
+              vaultName={vaultName ?? 'interviews'}
+              vaultLabel={vaultLabel}
+              categoryLabel={mainCategoryLabel}
+              prevFile={mainPrevFile}
+              nextFile={mainNextFile}
+              onFileSelect={onMainFileSelect}
+              onNavigateHash={onNavigateHash}
+              compactHeader
+            />
           ) : (
             <MarkdownContent
               file={mainFile}
@@ -225,6 +299,9 @@ export function SplitPaneViewer({
               knownVaults={knownVaults}
               prevFile={mainPrevFile}
               nextFile={mainNextFile}
+              folderGlossary={mainFolderGlossary}
+              glossaryFileMeta={mainGlossaryMeta}
+              onOpenGlossary={onOpenMainGlossary}
               compactHeader
             />
           )}
@@ -307,11 +384,38 @@ export function SplitPaneViewer({
             </span>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            {splitFile.readingMinutes > 0 && (
+            {splitFile.kind !== 'glossary' &&
+              splitGlossaryCount > 0 &&
+              onOpenSplitGlossary && (
+                <button
+                  type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenSplitGlossary();
+                  }}
+                  title="Open Cambridge Vocabulary & Idioms for this folder"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 mr-1 rounded-full text-[10px] font-sans font-semibold bg-[#1d2a57] text-white border border-[#fec400]/75 hover:border-[#fec400] hover:bg-[#25366e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                >
+                  <HiBookOpen
+                    aria-hidden="true"
+                    className="w-3 h-3 text-[#fec400] shrink-0"
+                  />
+                  <span className="hidden sm:inline">Glossary</span>
+                  <span className="font-mono tabular-nums text-[#fec400]">
+                    {splitGlossaryCount}
+                  </span>
+                </button>
+              )}
+            {splitFile.kind === 'glossary' ? (
+              <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] mr-1">
+                {splitFile.wordCount} terms
+              </span>
+            ) : splitFile.readingMinutes > 0 ? (
               <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] mr-1">
                 {splitFile.readingMinutes}m
               </span>
-            )}
+            ) : null}
             <button
               type="button"
               onClick={(e) => {
@@ -361,6 +465,27 @@ export function SplitPaneViewer({
               nextFile={splitNextFile}
               compactHeader
             />
+          ) : splitFile.kind === 'glossary' ? (
+            <GlossaryVaultDocument
+              file={splitFile}
+              content={splitContent}
+              isLoading={splitLoading}
+              loadError={splitError}
+              onRetryLoad={onRetrySplit}
+              activeHash={activeHash}
+              hashTrigger={hashTrigger}
+              audioOpen={audioOpen}
+              categoryLabelMap={categoryLabelMap}
+              files={files}
+              vaultName={vaultName ?? 'interviews'}
+              vaultLabel={vaultLabel}
+              categoryLabel={splitCategoryLabel}
+              prevFile={splitPrevFile}
+              nextFile={splitNextFile}
+              onFileSelect={onSplitFileSelect}
+              onNavigateHash={onNavigateHash}
+              compactHeader
+            />
           ) : (
             <MarkdownContent
               file={splitFile}
@@ -381,6 +506,9 @@ export function SplitPaneViewer({
               knownVaults={knownVaults}
               prevFile={splitPrevFile}
               nextFile={splitNextFile}
+              folderGlossary={splitFolderGlossary}
+              glossaryFileMeta={splitGlossaryMeta}
+              onOpenGlossary={onOpenSplitGlossary}
               compactHeader
             />
           )}

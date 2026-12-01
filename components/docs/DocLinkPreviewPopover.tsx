@@ -17,6 +17,7 @@ import {
   fetchDocContent,
   buildHeadingIdMap,
   stripMarkdownFormatting,
+  parseFolderGlossary,
 } from '@/lib/docs';
 import { VaultIconGlyph } from './VaultPicker';
 
@@ -45,6 +46,38 @@ interface PreviewTarget {
   readonly left: number;
   readonly top: number;
   readonly placeAbove: boolean;
+}
+
+function extractGlossaryPreviewExcerpt(
+  rawJson: string,
+  category: string,
+  targetHash: string
+): { readonly sectionTitle: string | null; readonly excerpt: string } {
+  const glossary = parseFolderGlossary(rawJson, category);
+  if (!glossary) {
+    return { sectionTitle: null, excerpt: '' };
+  }
+
+  if (targetHash.startsWith('term-')) {
+    const entryId = targetHash.slice(5);
+    const matched = glossary.entries.find((e) => e.id === entryId);
+    if (matched) {
+      return {
+        sectionTitle: `${matched.term} (${matched.pos})`,
+        excerpt: `${matched.enDef} · ${matched.zhDef}`,
+      };
+    }
+  }
+
+  const sampleTerms = glossary.entries
+    .slice(0, 5)
+    .map((e) => e.term)
+    .join(', ');
+  const excerpt = glossary.description
+    ? glossary.description
+    : `${glossary.entries.length} bilingual expressions — ${sampleTerms}${glossary.entries.length > 5 ? '…' : ''}`;
+
+  return { sectionTitle: null, excerpt };
 }
 
 function extractPreviewExcerpt(
@@ -324,18 +357,27 @@ export function DocLinkPreviewPopover({
   useEffect(() => {
     if (!target) return;
     const reqKey = `${target.vault}:${target.file.slug}#${target.hash}`;
+    const parseForTarget = (rawText: string) =>
+      target.file.kind === 'glossary'
+        ? extractGlossaryPreviewExcerpt(
+            rawText,
+            target.file.category,
+            target.hash
+          )
+        : extractPreviewExcerpt(rawText, target.hash);
+
     const cached = getCachedDocContent(target.vault, target.file.slug);
     if (cached !== undefined) {
-      const parsed = extractPreviewExcerpt(cached, target.hash);
+      const parsed = parseForTarget(cached);
       setExcerptData({ key: reqKey, ...parsed });
       return;
     }
 
     let cancelled = false;
     fetchDocContent(target.vault, target.file)
-      .then((mdText) => {
+      .then((rawText) => {
         if (cancelled) return;
-        const parsed = extractPreviewExcerpt(mdText, target.hash);
+        const parsed = parseForTarget(rawText);
         setExcerptData({ key: reqKey, ...parsed });
       })
       .catch(() => {

@@ -16,6 +16,10 @@ import {
   extractHtmlHeadings,
   extractHtmlPlainText,
 } from './markdown-utils';
+import {
+  extractGlossarySearchData,
+  parseFolderGlossary,
+} from './glossary-utils';
 
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
@@ -229,6 +233,43 @@ function readMarkdownFiles(
   }
 }
 
+function readCategoryGlossary(
+  dir: string,
+  category: string,
+  vaultName: string,
+  isTopLevel = false
+): InterviewFile | null {
+  try {
+    const filePath = path.join(dir, 'glossary.json');
+    if (!fs.existsSync(filePath)) {
+      return null;
+    }
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const glossary = parseFolderGlossary(content, category);
+    if (!glossary || glossary.entries.length === 0) {
+      return null;
+    }
+
+    const publicPath = isTopLevel
+      ? `/vaults/${vaultName}/glossary.json`
+      : `/vaults/${vaultName}/${category}/glossary.json`;
+
+    return {
+      slug: `${category}/glossary`,
+      filename: 'glossary.json',
+      title: glossary.title,
+      content,
+      category,
+      publicPath,
+      wordCount: glossary.entries.length,
+      readingMinutes: Math.max(1, Math.ceil(glossary.entries.length / 18)),
+      kind: 'glossary',
+    };
+  } catch {
+    return null;
+  }
+}
+
 function resolveSafeVaultDir(vaultName: string): string | null {
   if (
     !vaultName ||
@@ -274,12 +315,21 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
 
   try {
     // Top-level .md files (flat vault structure)
-    const topLevelFiles = readMarkdownFiles(
+    const topLevelMdFiles = readMarkdownFiles(
       vaultDir,
       vaultName,
       vaultName,
       true
     );
+    const topLevelGlossary = readCategoryGlossary(
+      vaultDir,
+      vaultName,
+      vaultName,
+      true
+    );
+    const topLevelFiles = topLevelGlossary
+      ? [...topLevelMdFiles, topLevelGlossary]
+      : topLevelMdFiles;
 
     const entries = fs
       .readdirSync(vaultDir, { withFileTypes: true })
@@ -294,6 +344,13 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
       .flatMap((entry) => {
         const subDir = path.join(vaultDir, entry.name);
         const mdFiles = readMarkdownFiles(subDir, entry.name, vaultName, false);
+        const subGlossary = readCategoryGlossary(
+          subDir,
+          entry.name,
+          vaultName,
+          false
+        );
+        const directFiles = subGlossary ? [...mdFiles, subGlossary] : mdFiles;
 
         let nestedFiles: readonly InterviewFile[] = [];
         try {
@@ -309,13 +366,27 @@ export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
           nestedFiles = nestedEntries.flatMap((nested) => {
             const nestedDir = path.join(subDir, nested.name);
             const category = `${entry.name}/${nested.name}`;
-            return readMarkdownFiles(nestedDir, category, vaultName, false);
+            const nestedMdFiles = readMarkdownFiles(
+              nestedDir,
+              category,
+              vaultName,
+              false
+            );
+            const nestedGlossary = readCategoryGlossary(
+              nestedDir,
+              category,
+              vaultName,
+              false
+            );
+            return nestedGlossary
+              ? [...nestedMdFiles, nestedGlossary]
+              : nestedMdFiles;
           });
         } catch {
           nestedFiles = [];
         }
 
-        return [...mdFiles, ...nestedFiles];
+        return [...directFiles, ...nestedFiles];
       });
 
     return [...topLevelFiles, ...subdirFiles];
@@ -383,6 +454,26 @@ export function buildSearchIndex(): readonly SearchIndexEntry[] {
     const categories = getVaultCategories(vault.name);
     for (const cat of categories) {
       for (const file of cat.files) {
+        if (file.kind === 'glossary') {
+          const parsedGlossary = parseFolderGlossary(file.content, cat.name);
+          const glossarySearch = parsedGlossary
+            ? extractGlossarySearchData(parsedGlossary)
+            : { headings: [], text: '' };
+          entries.push({
+            vault: vault.name,
+            vaultLabel: vault.label,
+            category: cat.name,
+            categoryLabel: cat.label,
+            slug: file.slug,
+            title: file.title,
+            publicPath: file.publicPath,
+            kind: file.kind,
+            headings: glossarySearch.headings,
+            text: glossarySearch.text,
+          });
+          continue;
+        }
+
         const isHtml = file.kind === 'html';
         entries.push({
           vault: vault.name,

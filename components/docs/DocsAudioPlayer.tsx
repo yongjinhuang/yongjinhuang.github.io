@@ -20,6 +20,7 @@ import {
   KOKORO_VOICES,
   extractSpeechSegments,
   findBestSpeechSegmentIndex,
+  registerWarmKokoroSynthesizer,
   type KokoroVoiceId,
 } from '@/lib/docs';
 
@@ -27,6 +28,7 @@ type TtsEngine = 'kokoro' | 'browser';
 
 const TTS_PREFS_KEY = 'docs-tts-prefs-v1';
 const SPEED_OPTIONS = [0.85, 1, 1.15, 1.25, 1.5] as const;
+const SHORT_CLIP_CACHE_MAX = 48;
 
 interface StoredTtsPrefs {
   readonly engine?: TtsEngine;
@@ -46,8 +48,87 @@ let sharedWorker: Worker | null = null;
 let sharedModelReady = false;
 let sharedBackend: 'webgpu' | 'wasm' = 'wasm';
 let workerSessionCounter = 1;
+let activePlayerBusy = false;
+let shortClipRequestCounter = 0;
 const pendingWorkerRequests = new Map<string, PendingRequest>();
 const workerListeners = new Set<(msg: Record<string, unknown>) => void>();
+const shortClipCache = new Map<string, string>();
+const shortClipInflight = new Map<string, Promise<string | null>>();
+
+function setShortClipCacheEntry(key: string, blobUrl: string): void {
+  const existing = shortClipCache.get(key);
+  if (existing) {
+    shortClipCache.delete(key);
+    if (existing !== blobUrl) {
+      URL.revokeObjectURL(existing);
+    }
+  }
+  while (shortClipCache.size >= SHORT_CLIP_CACHE_MAX) {
+    const oldestKey = shortClipCache.keys().next().value;
+    if (typeof oldestKey !== 'string') break;
+    const oldestUrl = shortClipCache.get(oldestKey);
+    shortClipCache.delete(oldestKey);
+    if (oldestUrl) {
+      URL.revokeObjectURL(oldestUrl);
+    }
+  }
+  shortClipCache.set(key, blobUrl);
+}
+
+export async function synthesizeKokoroShortClip(
+  text: string,
+  voice: KokoroVoiceId
+): Promise<string | null> {
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  if (!sharedWorker || !sharedModelReady || activePlayerBusy) {
+    return null;
+  }
+
+  const cacheKey = `${voice}:${trimmed}`;
+  const cached = shortClipCache.get(cacheKey);
+  if (cached) {
+    shortClipCache.delete(cacheKey);
+    shortClipCache.set(cacheKey, cached);
+    return cached;
+  }
+
+  const inflight = shortClipInflight.get(cacheKey);
+  if (inflight) return inflight;
+
+  const worker = sharedWorker;
+  const sessionId = workerSessionCounter;
+  shortClipRequestCounter += 1;
+  const requestId = `glossary:${sessionId}:${shortClipRequestCounter}:${Math.random().toString(36).slice(2, 8)}`;
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
+  const promise = new Promise<string>((resolve, reject) => {
+    pendingWorkerRequests.set(requestId, { resolve, reject });
+    worker.postMessage({
+      type: 'synthesize',
+      requestId,
+      sessionId,
+      text: trimmed,
+      voice,
+      preferCompact: isMobile,
+    });
+  })
+    .then((blobUrl) => {
+      setShortClipCacheEntry(cacheKey, blobUrl);
+      return activePlayerBusy ? null : blobUrl;
+    })
+    .catch(() => null)
+    .finally(() => {
+      shortClipInflight.delete(cacheKey);
+    });
+
+  shortClipInflight.set(cacheKey, promise);
+  return promise;
+}
+
+if (typeof window !== 'undefined') {
+  registerWarmKokoroSynthesizer(synthesizeKokoroShortClip);
+}
 
 function getOrCreateKokoroWorker(): Worker {
   if (sharedWorker) return sharedWorker;
@@ -172,9 +253,18 @@ export function DocsAudioPlayer({
   const inflightChunksRef = useRef<Map<string, Promise<string>>>(new Map());
   const playTokenRef = useRef(0);
   const sessionIdRef = useRef(workerSessionCounter);
+  const playerActiveRef = useRef(false);
   const speedRef = useRef(speed);
   const playNextRef = useRef<((idx: number) => Promise<void>) | null>(null);
   const handledSeekIdRef = useRef<number>(0);
+
+  useEffect(() => {
+    registerWarmKokoroSynthesizer(synthesizeKokoroShortClip);
+  }, []);
+
+  useEffect(() => {
+    activePlayerBusy = isOpen && (isPlaying || isSynthesizing);
+  }, [isOpen, isPlaying, isSynthesizing]);
 
   const segments = useMemo(
     () => (isOpen ? extractSpeechSegments(markdown) : []),
@@ -245,23 +335,36 @@ export function DocsAudioPlayer({
   }, []);
 
   const stopPlayback = useCallback(() => {
+    const wasPlayerActive = playerActiveRef.current || activePlayerBusy;
+    playerActiveRef.current = false;
+    activePlayerBusy = false;
     playTokenRef.current += 1;
-    workerSessionCounter += 1;
-    sessionIdRef.current = workerSessionCounter;
     pausedSegmentRef.current = null;
 
-    if (sharedWorker) {
-      sharedWorker.postMessage({
-        type: 'cancel',
-        sessionId: sessionIdRef.current,
-      });
+    if (wasPlayerActive) {
+      workerSessionCounter += 1;
+      sessionIdRef.current = workerSessionCounter;
+      for (const [, req] of pendingWorkerRequests) {
+        req.reject(new Error('Kokoro synthesis cancelled'));
+      }
+      pendingWorkerRequests.clear();
+
+      if (sharedWorker) {
+        sharedWorker.postMessage({
+          type: 'cancel',
+          sessionId: sessionIdRef.current,
+        });
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } else {
+      sessionIdRef.current = workerSessionCounter;
     }
+
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.removeAttribute('src');
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
     }
     setIsPlaying(false);
     setIsSynthesizing(false);
@@ -269,6 +372,7 @@ export function DocsAudioPlayer({
 
   const pausePlayback = useCallback(() => {
     playTokenRef.current += 1;
+    activePlayerBusy = false;
     pausedSegmentRef.current = currentIndex;
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
@@ -440,6 +544,8 @@ export function DocsAudioPlayer({
 
       playTokenRef.current += 1;
       const myToken = playTokenRef.current;
+      playerActiveRef.current = true;
+      activePlayerBusy = true;
       pausedSegmentRef.current = null;
       setCurrentIndex(idx);
       setIsPlaying(true);
@@ -591,6 +697,8 @@ export function DocsAudioPlayer({
       const audio = audioRef.current;
       if (audio && audio.src && audio.currentTime > 0 && !audio.ended) {
         pausedSegmentRef.current = null;
+        playerActiveRef.current = true;
+        activePlayerBusy = true;
         audio.playbackRate = speedRef.current;
         setIsPlaying(true);
         void audio.play().catch(() => {
@@ -604,6 +712,8 @@ export function DocsAudioPlayer({
         window.speechSynthesis.paused
       ) {
         pausedSegmentRef.current = null;
+        playerActiveRef.current = true;
+        activePlayerBusy = true;
         window.speechSynthesis.resume();
         setIsPlaying(true);
         return;

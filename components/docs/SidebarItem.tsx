@@ -4,7 +4,11 @@ import { useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent } from '@/lib/docs';
-import { HiDocumentText, HiCodeBracketSquare } from 'react-icons/hi2';
+import {
+  HiDocumentText,
+  HiCodeBracketSquare,
+  HiBookOpen,
+} from 'react-icons/hi2';
 
 interface SidebarItemProps {
   readonly file: InterviewFileMeta;
@@ -54,6 +58,16 @@ export function SidebarItem({
             isSelected ? 'text-accent-text' : 'text-accent-text/80'
           )}
         />
+      ) : file.kind === 'glossary' ? (
+        <HiBookOpen
+          aria-hidden="true"
+          className={cn(
+            'w-3.5 h-3.5 shrink-0',
+            isSelected
+              ? 'text-accent-text'
+              : 'text-[#1d2a57] dark:text-[#fec400]/90'
+          )}
+        />
       ) : (
         <HiDocumentText
           aria-hidden="true"
@@ -67,6 +81,11 @@ export function SidebarItem({
       {file.kind === 'html' && (
         <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-accent/12 text-accent-text shrink-0">
           HTML
+        </span>
+      )}
+      {file.kind === 'glossary' && (
+        <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#1d2a57]/12 text-[#1d2a57] dark:bg-[#fec400]/15 dark:text-[#fec400] shrink-0">
+          VOCAB
         </span>
       )}
     </button>

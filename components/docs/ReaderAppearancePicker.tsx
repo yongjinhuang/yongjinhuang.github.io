@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   HiBars3BottomLeft,
   HiHashtag,
+  HiBookOpen,
   HiArrowPath,
   HiMinus,
   HiPlus,
@@ -23,6 +24,7 @@ export interface ReaderAppearancePrefs {
   readonly lineWidth: ReaderLineWidth;
   readonly paperTheme: ReaderPaperTheme;
   readonly codeLineNumbers: boolean;
+  readonly glossaryHighlights: boolean;
 }
 
 export const DEFAULT_READER_APPEARANCE: ReaderAppearancePrefs = {
@@ -31,6 +33,7 @@ export const DEFAULT_READER_APPEARANCE: ReaderAppearancePrefs = {
   lineWidth: 'optimal',
   paperTheme: 'auto',
   codeLineNumbers: false,
+  glossaryHighlights: true,
 };
 
 export const FONT_SIZE_ORDER: readonly ReaderFontSize[] = [
@@ -192,7 +195,9 @@ export function ReaderAppearancePicker({
     appearance.fontSize !== DEFAULT_READER_APPEARANCE.fontSize ||
     appearance.lineWidth !== DEFAULT_READER_APPEARANCE.lineWidth ||
     appearance.paperTheme !== DEFAULT_READER_APPEARANCE.paperTheme ||
-    appearance.codeLineNumbers !== DEFAULT_READER_APPEARANCE.codeLineNumbers;
+    appearance.codeLineNumbers !== DEFAULT_READER_APPEARANCE.codeLineNumbers ||
+    appearance.glossaryHighlights !==
+      DEFAULT_READER_APPEARANCE.glossaryHighlights;
 
   return (
     <div ref={containerRef} className="relative">
@@ -493,6 +498,25 @@ export function ReaderAppearancePicker({
                 >
                   <HiHashtag aria-hidden="true" className="w-3.5 h-3.5" />
                   Line Nos
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={appearance.glossaryHighlights}
+                  onClick={() =>
+                    onChange({
+                      glossaryHighlights: !appearance.glossaryHighlights,
+                    })
+                  }
+                  title="Toggle inline Cambridge vocabulary & idiom underlines"
+                  className={cn(
+                    'col-span-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                    appearance.glossaryHighlights
+                      ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                      : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                  )}
+                >
+                  <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
+                  Inline Glossary
                 </button>
               </div>
             </div>

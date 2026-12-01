@@ -39,11 +39,12 @@ import {
   HiArrowsPointingOut,
   HiMagnifyingGlassPlus,
   HiMagnifyingGlassMinus,
+  HiBookOpen,
 } from 'react-icons/hi2';
 import 'katex/dist/katex.min.css';
 import './hljs-themes.css';
 import { cn } from '@/lib/utils';
-import type { InterviewFileMeta } from '@/types';
+import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import * as md from '@/lib/docs';
 import type { CodeThemeId } from './CodeThemePicker';
 import {
@@ -1243,6 +1244,9 @@ interface MarkdownContentProps {
   readonly prevFile?: InterviewFileMeta | null;
   readonly nextFile?: InterviewFileMeta | null;
   readonly compactHeader?: boolean;
+  readonly folderGlossary?: FolderGlossary | null;
+  readonly glossaryFileMeta?: InterviewFileMeta | null;
+  readonly onOpenGlossary?: () => void;
 }
 
 export const MarkdownContent = memo(function MarkdownContent({
@@ -1265,6 +1269,9 @@ export const MarkdownContent = memo(function MarkdownContent({
   prevFile,
   nextFile,
   compactHeader = false,
+  folderGlossary = null,
+  glossaryFileMeta = null,
+  onOpenGlossary,
 }: MarkdownContentProps) {
   const [zoomedImage, setZoomedImage] = useState<{
     src: string;
@@ -1335,18 +1342,34 @@ export const MarkdownContent = memo(function MarkdownContent({
     ]
   );
 
+  const glossaryMatcher = useMemo(
+    () =>
+      appearance.glossaryHighlights && folderGlossary
+        ? md.compileGlossaryMatcher(folderGlossary)
+        : null,
+    [appearance.glossaryHighlights, folderGlossary]
+  );
+
+  const activeRehypePlugins = useMemo<RehypePlugins>(() => {
+    if (!glossaryMatcher) return REHYPE_PLUGINS;
+    return [
+      ...(REHYPE_PLUGINS ?? []),
+      md.createRehypeFolderGlossary(glossaryMatcher),
+    ];
+  }, [glossaryMatcher]);
+
   const renderedMarkdown = useMemo(() => {
     if (!normalizedContent) return null;
     return (
       <ReactMarkdown
         remarkPlugins={REMARK_PLUGINS}
-        rehypePlugins={REHYPE_PLUGINS}
+        rehypePlugins={activeRehypePlugins}
         components={components}
       >
         {normalizedContent}
       </ReactMarkdown>
     );
-  }, [normalizedContent, components]);
+  }, [normalizedContent, activeRehypePlugins, components]);
 
   const sizeMeta = FONT_SIZE_META[appearance.fontSize];
   const widthMeta = LINE_WIDTH_META[appearance.lineWidth];
@@ -1399,14 +1422,21 @@ export const MarkdownContent = memo(function MarkdownContent({
               <span className="truncate max-w-[140px]">{adjCatLabel}</span>
             </>
           )}
-          {item.readingMinutes > 0 && (
+          {item.kind === 'glossary' ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums font-mono text-[10.5px]">
+                {item.wordCount} terms
+              </span>
+            </>
+          ) : item.readingMinutes > 0 ? (
             <>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums font-mono text-[10.5px]">
                 {item.readingMinutes}m
               </span>
             </>
-          )}
+          ) : null}
           {isNext && (
             <HiChevronRight
               aria-hidden="true"
@@ -1421,6 +1451,9 @@ export const MarkdownContent = memo(function MarkdownContent({
     );
   };
 
+  const glossaryTermCount =
+    folderGlossary?.entries.length ?? glossaryFileMeta?.wordCount ?? 0;
+
   return (
     <>
       <article
@@ -1433,6 +1466,8 @@ export const MarkdownContent = memo(function MarkdownContent({
             : 'pb-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]'
         )}
         data-code-theme={codeTheme}
+        data-glossary-category={file.category}
+        data-glossary-slug={file.slug}
       >
         <div className="max-w-[var(--reader-block-max,54rem)] mx-auto [&_hr:has(+h2)]:hidden">
           {!compactHeader && (
@@ -1455,14 +1490,41 @@ export const MarkdownContent = memo(function MarkdownContent({
                   </span>
                 )}
               </div>
-              {file.readingMinutes > 0 && (
-                <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
-                  <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
-                  <span>{file.readingMinutes} min read</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{file.wordCount.toLocaleString()} words</span>
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {onOpenGlossary &&
+                  glossaryTermCount > 0 &&
+                  file.kind !== 'glossary' && (
+                    <button
+                      type="button"
+                      onClick={onOpenGlossary}
+                      title="Open Cambridge Vocabulary & Idioms for this folder"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[#1d2a57] text-white border border-[#fec400]/75 hover:border-[#fec400] hover:bg-[#25366e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shadow-2xs"
+                    >
+                      <HiBookOpen
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-[#fec400] shrink-0"
+                      />
+                      <span>Glossary</span>
+                      <span aria-hidden="true" className="text-[#fec400]">
+                        ·
+                      </span>
+                      <span className="font-mono tabular-nums text-[#fec400]">
+                        {glossaryTermCount}
+                      </span>
+                    </button>
+                  )}
+                {file.readingMinutes > 0 && (
+                  <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
+                    <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
+                    <span>{file.readingMinutes} min read</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {file.wordCount.toLocaleString()}{' '}
+                      {file.kind === 'glossary' ? 'terms' : 'words'}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 

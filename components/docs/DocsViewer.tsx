@@ -9,6 +9,7 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type {
+  FolderGlossary,
   InterviewFileMeta,
   InterviewMetaCategory,
   VaultInfo,
@@ -23,12 +24,17 @@ import {
   prefetchDocContent,
   findHeadingBySlug,
   warmSearchIndexOnIdle,
+  findFolderGlossaryMeta,
+  getCachedFolderGlossary,
+  loadFolderGlossary,
+  parseFolderGlossary,
 } from '@/lib/docs';
 import { useTheme } from '@/components/theme';
 import { DocsHeader } from './DocsHeader';
 import { Sidebar } from './Sidebar';
 import { MarkdownContent } from './MarkdownContent';
 import { HtmlVaultDocument } from './HtmlSandboxPreview';
+import { GlossaryVaultDocument } from './GlossaryVaultDocument';
 import {
   TableOfContents,
   getFilteredTocItems,
@@ -54,6 +60,7 @@ import {
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 import { SelectionActionToolbar } from './SelectionActionToolbar';
 import { DocLinkPreviewPopover } from './DocLinkPreviewPopover';
+import { CambridgeTermPopover } from './CambridgeTermPopover';
 
 const MAX_TABS = 10;
 const MAX_RECENT_DOCS = 8;
@@ -156,6 +163,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const [loadingDocs, setLoadingDocs] = useState<Record<string, boolean>>({});
   const [errorDocs, setErrorDocs] = useState<Record<string, string>>({});
   const [retryCounter, setRetryCounter] = useState(0);
+  const [loadedGlossaries, setLoadedGlossaries] = useState<
+    Record<string, FolderGlossary>
+  >({});
+  const [hashTrigger, setHashTrigger] = useState(0);
 
   // Layout & UI state
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -257,6 +268,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
               typeof ap.codeLineNumbers === 'boolean'
                 ? ap.codeLineNumbers
                 : DEFAULT_READER_APPEARANCE.codeLineNumbers,
+            glossaryHighlights:
+              typeof ap.glossaryHighlights === 'boolean'
+                ? ap.glossaryHighlights
+                : DEFAULT_READER_APPEARANCE.glossaryHighlights,
           });
         }
       }
@@ -586,6 +601,91 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const splitLoading = splitDocKey ? Boolean(loadingDocs[splitDocKey]) : false;
   const splitError = splitDocKey ? (errorDocs[splitDocKey] ?? null) : null;
 
+  const mainGlossaryMeta = useMemo(
+    () =>
+      selectedFile
+        ? findFolderGlossaryMeta(files, selectedFile.category)
+        : null,
+    [files, selectedFile]
+  );
+  const splitGlossaryMeta = useMemo(
+    () =>
+      splitFile ? findFolderGlossaryMeta(files, splitFile.category) : null,
+    [files, splitFile]
+  );
+
+  // Zero-404 on-demand load of folder glossary for active main (and split) category
+  useEffect(() => {
+    const categoriesToLoad = Array.from(
+      new Set(
+        [
+          selectedFile?.category,
+          isSplitActive ? splitFile?.category : undefined,
+        ].filter((c): c is string => Boolean(c))
+      )
+    );
+    if (categoriesToLoad.length === 0) return;
+
+    let cancelled = false;
+
+    for (const category of categoriesToLoad) {
+      const meta = findFolderGlossaryMeta(files, category);
+      if (!meta) continue;
+
+      const key = `${vault}:${category}`;
+      if (loadedGlossaries[key]) continue;
+
+      const syncCached = getCachedFolderGlossary(vault, category);
+      if (syncCached) {
+        setLoadedGlossaries((prev) =>
+          prev[key] ? prev : { ...prev, [key]: syncCached }
+        );
+        continue;
+      }
+
+      loadFolderGlossary(vault, category, files)
+        .then((parsed) => {
+          if (cancelled || !parsed) return;
+          setLoadedGlossaries((prev) =>
+            prev[key] ? prev : { ...prev, [key]: parsed }
+          );
+        })
+        .catch(() => {
+          // Ignore glossary load failures
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    vault,
+    files,
+    selectedFile?.category,
+    splitFile?.category,
+    isSplitActive,
+    loadedGlossaries,
+    retryCounter,
+  ]);
+
+  const glossariesByCategory = useMemo(() => {
+    const map: Record<string, FolderGlossary> = {};
+    const prefix = `${vault}:`;
+    for (const [k, v] of Object.entries(loadedGlossaries)) {
+      if (k.startsWith(prefix)) {
+        map[k.slice(prefix.length)] = v;
+      }
+    }
+    return map;
+  }, [loadedGlossaries, vault]);
+
+  const mainFolderGlossary = selectedFile
+    ? (glossariesByCategory[selectedFile.category] ?? null)
+    : null;
+  const splitFolderGlossary = splitFile
+    ? (glossariesByCategory[splitFile.category] ?? null)
+    : null;
+
   // Prefetch adjacent documents once current article loads
   useEffect(() => {
     if (!mainContent) return;
@@ -627,10 +727,31 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const activeScrollElement: HTMLElement | null = isSplitActive
     ? splitScrollEl
     : singleScrollEl;
-  const activeTocContent =
+  const activeTocFile =
+    isSplitActive && activeSplitPane === 'right' ? splitFile : selectedFile;
+  const rawActiveContent =
     isSplitActive && activeSplitPane === 'right'
       ? (splitContent ?? '')
       : (mainContent ?? '');
+  const activeTocContent =
+    activeTocFile?.kind === 'glossary' ? '' : rawActiveContent;
+  const activeAudioMarkdown = useMemo(() => {
+    if (activeTocFile?.kind !== 'glossary') return rawActiveContent;
+    const parsed = parseFolderGlossary(
+      rawActiveContent,
+      activeTocFile.category
+    );
+    if (!parsed) return '';
+    const lines = [`# ${parsed.title}`];
+    if (parsed.description) lines.push(parsed.description);
+    for (const entry of parsed.entries) {
+      lines.push(
+        `## ${entry.term}`,
+        `${entry.enDef} For example: ${entry.example}`
+      );
+    }
+    return lines.join('\n\n');
+  }, [activeTocFile, rawActiveContent]);
   const tocItems = useMemo(
     () => getFilteredTocItems(activeTocContent),
     [activeTocContent]
@@ -689,7 +810,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       ro?.disconnect();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [activeScrollElement, activeTocContent]);
+  }, [activeScrollElement, rawActiveContent]);
 
   // Scroll restoration or #hash deep-link scrolling when document or hash changes
   useEffect(() => {
@@ -745,8 +866,15 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       const targetVault = options?.vault ?? vault;
       saveCurrentScrollPosition();
 
+      if (options?.hash) {
+        setHashTrigger((n) => n + 1);
+      }
+
       if (options?.split && canShowSplit && targetVault === vault) {
         setSplitSlug(slug);
+        if (options.hash !== undefined) {
+          setHash(options.hash);
+        }
         setActiveSplitPane('right');
         setMobileSidebarOpen(false);
         return;
@@ -777,6 +905,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       canShowSplit,
       saveCurrentScrollPosition,
       setSplitSlug,
+      setHash,
       navigateTo,
     ]
   );
@@ -972,20 +1101,83 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
 
   const handleNavigateHash = useCallback(
     (nextHash: string) => {
+      setHashTrigger((n) => n + 1);
       setHash(nextHash);
     },
     [setHash]
   );
 
   const handleSplitPaneFileSelect = useCallback(
-    (slug: string, opts?: { vault?: string; hash?: string }) => {
+    (
+      slug: string,
+      opts?: { vault?: string; hash?: string; split?: boolean }
+    ) => {
       if (opts?.vault && opts.vault !== vault) {
         handleNavigateDoc(slug, opts);
         return;
       }
+      if (opts?.hash !== undefined) {
+        setHashTrigger((n) => n + 1);
+        setHash(opts.hash);
+      }
       setSplitSlug(slug);
     },
-    [vault, handleNavigateDoc, setSplitSlug]
+    [vault, handleNavigateDoc, setSplitSlug, setHash]
+  );
+
+  const handleOpenCategoryGlossary = useCallback(
+    (
+      category: string,
+      options?: { readonly hash?: string; readonly preferSplit?: boolean }
+    ) => {
+      const meta = findFolderGlossaryMeta(files, category);
+      if (!meta) return;
+
+      const glossarySlug = meta.slug;
+      const nextHash = options?.hash;
+      if (nextHash) {
+        setHashTrigger((n) => n + 1);
+      }
+
+      if (selectedFile?.slug === glossarySlug) {
+        if (isSplitActive) {
+          setActiveSplitPane('left');
+        }
+        if (nextHash !== undefined) {
+          setHash(nextHash);
+        }
+        return;
+      }
+
+      if (isSplitActive && splitFile?.slug === glossarySlug) {
+        setActiveSplitPane('right');
+        if (nextHash !== undefined) {
+          setHash(nextHash);
+        }
+        return;
+      }
+
+      if ((options?.preferSplit ?? true) && canShowSplit) {
+        setSplitSlug(glossarySlug);
+        setActiveSplitPane('right');
+        if (nextHash !== undefined) {
+          setHash(nextHash);
+        }
+        return;
+      }
+
+      handleNavigateDoc(glossarySlug, { hash: nextHash });
+    },
+    [
+      files,
+      selectedFile?.slug,
+      splitFile?.slug,
+      isSplitActive,
+      canShowSplit,
+      setSplitSlug,
+      setHash,
+      handleNavigateDoc,
+    ]
   );
 
   const handleOpenGlobalSearch = useCallback((initialQuery = '') => {
@@ -1359,6 +1551,16 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 mainCategoryLabel={activeCategoryLabel}
                 mainPrevFile={prevFile}
                 mainNextFile={nextFile}
+                mainFolderGlossary={mainFolderGlossary}
+                mainGlossaryMeta={mainGlossaryMeta}
+                onOpenMainGlossary={
+                  mainGlossaryMeta
+                    ? () =>
+                        handleOpenCategoryGlossary(selectedFile.category, {
+                          preferSplit: true,
+                        })
+                    : undefined
+                }
                 splitFile={splitFile}
                 splitContent={splitContent}
                 splitLoading={splitLoading}
@@ -1367,6 +1569,19 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 splitCategoryLabel={splitCategoryLabel}
                 splitPrevFile={splitPrevFile}
                 splitNextFile={splitNextFile}
+                splitFolderGlossary={splitFolderGlossary}
+                splitGlossaryMeta={splitGlossaryMeta}
+                onOpenSplitGlossary={
+                  splitGlossaryMeta
+                    ? () =>
+                        handleOpenCategoryGlossary(splitFile.category, {
+                          preferSplit: true,
+                        })
+                    : undefined
+                }
+                activeHash={hash}
+                hashTrigger={hashTrigger}
+                files={files}
                 activePane={activeSplitPane}
                 onActivePaneChange={setActiveSplitPane}
                 onActiveScrollElChange={setSplitScrollEl}
@@ -1416,6 +1631,26 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                     prevFile={prevFile}
                     nextFile={nextFile}
                   />
+                ) : selectedFile.kind === 'glossary' ? (
+                  <GlossaryVaultDocument
+                    file={selectedFile}
+                    content={mainContent}
+                    isLoading={mainLoading}
+                    loadError={mainError}
+                    onRetryLoad={handleRetryLoad}
+                    activeHash={hash}
+                    hashTrigger={hashTrigger}
+                    audioOpen={audioOpen}
+                    categoryLabelMap={categoryLabelMap}
+                    files={files}
+                    vaultName={vault}
+                    vaultLabel={activeVaultLabel}
+                    categoryLabel={activeCategoryLabel}
+                    prevFile={prevFile}
+                    nextFile={nextFile}
+                    onFileSelect={handleNavigateDoc}
+                    onNavigateHash={handleNavigateHash}
+                  />
                 ) : (
                   <MarkdownContent
                     file={selectedFile}
@@ -1436,6 +1671,16 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                     knownVaults={knownVaultNames}
                     prevFile={prevFile}
                     nextFile={nextFile}
+                    folderGlossary={mainFolderGlossary}
+                    glossaryFileMeta={mainGlossaryMeta}
+                    onOpenGlossary={
+                      mainGlossaryMeta
+                        ? () =>
+                            handleOpenCategoryGlossary(selectedFile.category, {
+                              preferSplit: true,
+                            })
+                        : undefined
+                    }
                   />
                 )}
               </div>
@@ -1496,7 +1741,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                   : selectedFile?.title) ?? 'Document'
               }
               vaultLabel={activeVaultLabel}
-              markdown={activeTocContent}
+              markdown={activeAudioMarkdown}
               seekRequest={audioSeekRequest}
               onReadingSyncChange={setReadingSync}
               onJumpToSection={(slug) => {
@@ -1548,6 +1793,22 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         currentVault={vault}
         canShowSplit={canShowSplit}
         onNavigateDoc={handleNavigateDoc}
+      />
+
+      {/* Cambridge English-Chinese Inline Glossary Popover */}
+      <CambridgeTermPopover
+        enabled={appearance.glossaryHighlights}
+        glossariesByCategory={glossariesByCategory}
+        files={files}
+        currentVault={vault}
+        canShowSplit={canShowSplit}
+        onNavigateDoc={handleNavigateDoc}
+        onOpenGlossaryEntry={(category, entryId, opts) =>
+          handleOpenCategoryGlossary(category, {
+            hash: `term-${entryId}`,
+            preferSplit: Boolean(opts?.split),
+          })
+        }
       />
 
       <GlobalSearchModal

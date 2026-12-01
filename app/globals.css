@@ -14,11 +14,18 @@
   --color-surface-dark: #0f0f14;
   --color-surface-darker: #0a0a0f;
 
-  --shadow-glow-accent: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
+  --shadow-glow-accent: 0 0 20px
+    color-mix(in srgb, var(--accent) 40%, transparent);
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --font-serif: 'Newsreader', 'Iowan Old Style', 'Charter', 'Palatino Linotype', 'Book Antiqua', 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-sans:
+    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-serif:
+    'Newsreader', 'Iowan Old Style', 'Charter', 'Palatino Linotype',
+    'Book Antiqua', 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+  --font-mono:
+    'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
@@ -87,7 +94,12 @@
   --blob-secondary: #d97706;
 
   /* Smooth color scheme transitions */
-  transition: --accent 1s ease, --accent-light 1s ease, --accent-dark 1s ease, --blob-primary 1s ease, --blob-secondary 1s ease;
+  transition:
+    --accent 1s ease,
+    --accent-light 1s ease,
+    --accent-dark 1s ease,
+    --blob-primary 1s ease,
+    --blob-secondary 1s ease;
 
   /* Brutal Design Tokens */
   --offset-brutal: 4px 4px 0;
@@ -123,7 +135,7 @@
    ================================ */
 
 /* Amber (default - values match :root) */
-[data-color-scheme="amber"] {
+[data-color-scheme='amber'] {
   --accent: #d97706;
   --accent-text: #b45309;
   --accent-foreground: #000000;
@@ -132,7 +144,7 @@
   --blob-primary: #fbbf24;
   --blob-secondary: #d97706;
 }
-.dark[data-color-scheme="amber"] {
+.dark[data-color-scheme='amber'] {
   --accent: #fbbf24;
   --accent-text: #fcd34d;
   --accent-foreground: #000000;
@@ -143,7 +155,7 @@
 }
 
 /* Aurora - Cool Emerald */
-[data-color-scheme="aurora"] {
+[data-color-scheme='aurora'] {
   --accent: #059669;
   --accent-text: #047857;
   --accent-foreground: #ffffff;
@@ -152,7 +164,7 @@
   --blob-primary: #34d399;
   --blob-secondary: #059669;
 }
-.dark[data-color-scheme="aurora"] {
+.dark[data-color-scheme='aurora'] {
   --accent: #34d399;
   --accent-text: #6ee7b7;
   --accent-foreground: #000000;
@@ -163,7 +175,7 @@
 }
 
 /* Sunset - Bold Crimson */
-[data-color-scheme="sunset"] {
+[data-color-scheme='sunset'] {
   --accent: #dc2626;
   --accent-text: #b91c1c;
   --accent-foreground: #ffffff;
@@ -172,7 +184,7 @@
   --blob-primary: #f87171;
   --blob-secondary: #dc2626;
 }
-.dark[data-color-scheme="sunset"] {
+.dark[data-color-scheme='sunset'] {
   --accent: #f87171;
   --accent-text: #fca5a5;
   --accent-foreground: #000000;
@@ -183,7 +195,7 @@
 }
 
 /* Ocean - Deep Blue */
-[data-color-scheme="ocean"] {
+[data-color-scheme='ocean'] {
   --accent: #2563eb;
   --accent-text: #1d4ed8;
   --accent-foreground: #ffffff;
@@ -192,7 +204,7 @@
   --blob-primary: #60a5fa;
   --blob-secondary: #2563eb;
 }
-.dark[data-color-scheme="ocean"] {
+.dark[data-color-scheme='ocean'] {
   --accent: #60a5fa;
   --accent-text: #93c5fd;
   --accent-foreground: #000000;
@@ -203,7 +215,7 @@
 }
 
 /* Violet - Rich Purple */
-[data-color-scheme="violet"] {
+[data-color-scheme='violet'] {
   --accent: #7c3aed;
   --accent-text: #6d28d9;
   --accent-foreground: #ffffff;
@@ -212,7 +224,7 @@
   --blob-primary: #a78bfa;
   --blob-secondary: #7c3aed;
 }
-.dark[data-color-scheme="violet"] {
+.dark[data-color-scheme='violet'] {
   --accent: #a78bfa;
   --accent-text: #c4b5fd;
   --accent-foreground: #000000;
@@ -223,7 +235,7 @@
 }
 
 /* Rose - Pink-Red Elegance */
-[data-color-scheme="rose"] {
+[data-color-scheme='rose'] {
   --accent: #e11d48;
   --accent-text: #be123c;
   --accent-foreground: #ffffff;
@@ -232,7 +244,7 @@
   --blob-primary: #fb7185;
   --blob-secondary: #e11d48;
 }
-.dark[data-color-scheme="rose"] {
+.dark[data-color-scheme='rose'] {
   --accent: #fb7185;
   --accent-text: #fda4af;
   --accent-foreground: #000000;
@@ -243,7 +255,7 @@
 }
 
 /* Cyan - Electric Teal */
-[data-color-scheme="cyan"] {
+[data-color-scheme='cyan'] {
   --accent: #0891b2;
   --accent-text: #0e7490;
   --accent-foreground: #ffffff;
@@ -252,7 +264,7 @@
   --blob-primary: #22d3ee;
   --blob-secondary: #0891b2;
 }
-.dark[data-color-scheme="cyan"] {
+.dark[data-color-scheme='cyan'] {
   --accent: #22d3ee;
   --accent-text: #67e8f9;
   --accent-foreground: #000000;
@@ -263,7 +275,7 @@
 }
 
 /* Indigo - Electric Cobalt */
-[data-color-scheme="indigo"] {
+[data-color-scheme='indigo'] {
   --accent: #4f46e5;
   --accent-text: #4338ca;
   --accent-foreground: #ffffff;
@@ -272,7 +284,7 @@
   --blob-primary: #818cf8;
   --blob-secondary: #4f46e5;
 }
-.dark[data-color-scheme="indigo"] {
+.dark[data-color-scheme='indigo'] {
   --accent: #818cf8;
   --accent-text: #a5b4fc;
   --accent-foreground: #000000;
@@ -283,7 +295,7 @@
 }
 
 /* Lime - Acid Chartreuse */
-[data-color-scheme="lime"] {
+[data-color-scheme='lime'] {
   --accent: #65a30d;
   --accent-text: #3f6212;
   --accent-foreground: #000000;
@@ -292,7 +304,7 @@
   --blob-primary: #a3e635;
   --blob-secondary: #65a30d;
 }
-.dark[data-color-scheme="lime"] {
+.dark[data-color-scheme='lime'] {
   --accent: #a3e635;
   --accent-text: #bef264;
   --accent-foreground: #000000;
@@ -303,7 +315,7 @@
 }
 
 /* Orange - Tangerine Blaze */
-[data-color-scheme="orange"] {
+[data-color-scheme='orange'] {
   --accent: #ea580c;
   --accent-text: #c2410c;
   --accent-foreground: #ffffff;
@@ -312,7 +324,7 @@
   --blob-primary: #fb923c;
   --blob-secondary: #ea580c;
 }
-.dark[data-color-scheme="orange"] {
+.dark[data-color-scheme='orange'] {
   --accent: #fb923c;
   --accent-text: #fdba74;
   --accent-foreground: #000000;
@@ -323,7 +335,7 @@
 }
 
 /* Fuchsia - Cyber Magenta */
-[data-color-scheme="fuchsia"] {
+[data-color-scheme='fuchsia'] {
   --accent: #c026d3;
   --accent-text: #a21caf;
   --accent-foreground: #ffffff;
@@ -332,7 +344,7 @@
   --blob-primary: #e879f9;
   --blob-secondary: #c026d3;
 }
-.dark[data-color-scheme="fuchsia"] {
+.dark[data-color-scheme='fuchsia'] {
   --accent: #e879f9;
   --accent-text: #f0abfc;
   --accent-foreground: #000000;
@@ -343,7 +355,7 @@
 }
 
 /* Slate - Monochrome Graphite */
-[data-color-scheme="slate"] {
+[data-color-scheme='slate'] {
   --accent: #475569;
   --accent-text: #334155;
   --accent-foreground: #ffffff;
@@ -352,7 +364,7 @@
   --blob-primary: #94a3b8;
   --blob-secondary: #475569;
 }
-.dark[data-color-scheme="slate"] {
+.dark[data-color-scheme='slate'] {
   --accent: #94a3b8;
   --accent-text: #cbd5e1;
   --accent-foreground: #000000;
@@ -361,7 +373,6 @@
   --blob-primary: #cbd5e1;
   --blob-secondary: #64748b;
 }
-
 
 html {
   scroll-behavior: smooth;
@@ -372,7 +383,10 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-sans);
-  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1,
+    'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -417,12 +431,14 @@ body {
 
 .dark .brutal-btn-accent {
   border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: var(--offset-brutal) color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: var(--offset-brutal)
+    color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .dark .brutal-btn-accent:hover {
   border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: var(--offset-brutal-lg) color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: var(--offset-brutal-lg)
+    color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 /* ================================
@@ -475,7 +491,8 @@ body {
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent)
+    transparent;
 }
 
 .scrollbar-thin::-webkit-scrollbar {
@@ -522,7 +539,8 @@ body {
 
 .dark .glass-card:not(.glass-card-static):hover {
   border-color: var(--accent);
-  box-shadow: var(--offset-brutal-lg) color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: var(--offset-brutal-lg)
+    color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* ================================
@@ -684,4 +702,67 @@ body {
   transition:
     background-color 220ms ease,
     box-shadow 220ms ease;
+}
+
+/* ================================
+   CAMBRIDGE INLINE GLOSSARY TERMS
+   ================================ */
+[data-docs-root] {
+  --docs-glossary-underline: rgba(180, 110, 12, 0.72);
+  --docs-glossary-underline-active: #92400e;
+  --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.22);
+}
+
+.dark [data-docs-root],
+.dark[data-docs-root] {
+  --docs-glossary-underline: rgba(254, 196, 0, 0.65);
+  --docs-glossary-underline-active: #fec400;
+  --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.16);
+}
+
+[data-docs-root][data-reader-paper='sepia'] {
+  --docs-glossary-underline: rgba(154, 88, 12, 0.76);
+  --docs-glossary-underline-active: #78350f;
+  --docs-glossary-highlight-bg: rgba(245, 158, 11, 0.2);
+}
+
+.dark [data-docs-root][data-reader-paper='sepia'] {
+  --docs-glossary-underline: rgba(252, 211, 77, 0.65);
+  --docs-glossary-underline-active: #fcd34d;
+  --docs-glossary-highlight-bg: rgba(252, 211, 77, 0.15);
+}
+
+.docs-prose .docs-glossary-term {
+  border-bottom: 1.5px dotted var(--docs-glossary-underline);
+  border-radius: 0.1875rem;
+  padding-inline: 1px;
+  margin-inline: -1px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.docs-prose .docs-glossary-term:hover,
+.docs-prose .docs-glossary-term:focus-visible,
+.docs-prose .docs-glossary-term[data-glossary-open='true'] {
+  background-color: var(--docs-glossary-highlight-bg);
+  border-bottom-style: solid;
+  border-bottom-color: var(--docs-glossary-underline-active);
+}
+
+.docs-prose .docs-glossary-term:focus-visible {
+  outline: 2px solid var(--docs-glossary-underline-active);
+  outline-offset: 2px;
+}
+
+@media print {
+  .docs-prose .docs-glossary-term {
+    border-bottom: none !important;
+    background-color: transparent !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+  }
 }
