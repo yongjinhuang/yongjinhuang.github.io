@@ -6,7 +6,10 @@
     {
       "id": "olfactory",
       "term": "olfactory",
-      "forms": ["olfactory", "Olfactory"],
+      "forms": [
+        "olfactory",
+        "Olfactory"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -22,7 +25,10 @@
     {
       "id": "gustatory",
       "term": "gustatory",
-      "forms": ["gustatory", "Gustatory"],
+      "forms": [
+        "gustatory",
+        "Gustatory"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -38,7 +44,10 @@
     {
       "id": "biophilic",
       "term": "biophilic",
-      "forms": ["biophilic", "Biophilic"],
+      "forms": [
+        "biophilic",
+        "Biophilic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "formal",
@@ -54,7 +63,9 @@
     {
       "id": "foliage",
       "term": "foliage",
-      "forms": ["foliage"],
+      "forms": [
+        "foliage"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "botanical",
@@ -70,14 +81,18 @@
     {
       "id": "catechins",
       "term": "catechin",
-      "forms": ["catechins", "Catechins", "catechin"],
+      "forms": [
+        "catechins",
+        "Catechins",
+        "catechin"
+      ],
       "pos": "noun [C, usually plural]",
       "cefr": "C2",
       "register": "technical",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈkæt.ɪ.kɪnz/",
       "usIpa": "/ˈkæt̬.ə.kɪnz/",
-      "enDef": "natural antioxidant polyphenol compounds in tea leaves (`儿茶素`) that impart briskness and mouth-puckering astringency when extracted in water hotter than 85°C",
+      "enDef": "natural antioxidant polyphenol compounds in tea leaves (儿茶素) that impart briskness and mouth-puckering astringency when extracted in water hotter than 85°C",
       "zhDef": "儿茶素（茶叶中茶多酚的主体成分，水温高于85°C或久泡时大量析出并带来苦涩收敛感）",
       "example": "Cold-brewing green tea in the refrigerator extracts sweet amino acids while leaving most of the bitter catechins behind in the leaf.",
       "docQuote": "Tea is not RMB 30,000/jin master calligraphy hype—it is polyphenol enzymatic oxidation (0% -> 100%) plus temperature-dependent extraction kinetics of sweet L-theanine vs. bitter catechins & caffeine.",
@@ -86,7 +101,9 @@
     {
       "id": "hypoxia",
       "term": "hypoxia",
-      "forms": ["hypoxia"],
+      "forms": [
+        "hypoxia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -102,7 +119,9 @@
     {
       "id": "hepatic",
       "term": "hepatic",
-      "forms": ["hepatic"],
+      "forms": [
+        "hepatic"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "medical",
@@ -118,14 +137,16 @@
     {
       "id": "withering",
       "term": "withering",
-      "forms": ["withering"],
+      "forms": [
+        "withering"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "culinary",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈwɪð.ər.ɪŋ/",
       "usIpa": "/ˈwɪð.ɚ.ɪŋ/",
-      "enDef": "the foundational tea-making step (`萎凋`) of spreading freshly plucked tea leaves in gentle sunlight or ventilated shade so moisture slowly evaporates and enzymatic aroma develops",
+      "enDef": "the foundational tea-making step (萎凋) of spreading freshly plucked tea leaves in gentle sunlight or ventilated shade so moisture slowly evaporates and enzymatic aroma develops",
       "zhDef": "萎凋（制茶首道工序，将鲜叶摊放散失部分水分并促成内含物温和转化的过程，尤为核心白茶工艺）",
       "example": "White tea relies almost entirely on natural sun and indoor withering rather than high-heat pan-firing or heavy rolling.",
       "docQuote": "Pure sun/indoor withering + low drying—neither pan-fired nor rolled!",
@@ -134,14 +155,18 @@
     {
       "id": "astringency",
       "term": "astringency",
-      "forms": ["Astringency", "astringency", "astringent"],
+      "forms": [
+        "Astringency",
+        "astringency",
+        "astringent"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "culinary",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/əˈstrɪn.dʒən.si/",
       "usIpa": "/əˈstrɪn.dʒən.si/",
-      "enDef": "a dry, puckering, slightly rough sensation on the tongue (`涩感`, distinct from bitterness) caused by tea polyphenols binding to salivary proteins",
+      "enDef": "a dry, puckering, slightly rough sensation on the tongue (涩感, distinct from bitterness) caused by tea polyphenols binding to salivary proteins",
       "zhDef": "涩感，收敛感（茶多酚与口腔唾液蛋白结合产生的干涩紧缩感，区别于咖啡碱的“苦味”）",
       "example": "Pouring your infusion out of the gaiwan within ten seconds prevents harsh catechin astringency from overpowering the orchid aroma.",
       "docQuote": "Catechins / Tea Polyphenols (= Astringency): Extraction accelerates sharply above 85°C and after 25 seconds of steeping.",
@@ -150,14 +175,18 @@
     {
       "id": "steeping",
       "term": "steep",
-      "forms": ["steeping", "steep", "steeped"],
+      "forms": [
+        "steeping",
+        "steep",
+        "steeped"
+      ],
       "pos": "verb [I/T] / noun [U]",
       "cefr": "C1",
       "register": "culinary",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈstiː.pɪŋ/",
       "usIpa": "/ˈstiː.pɪŋ/",
-      "enDef": "to soak tea leaves or herbs in water so their soluble flavors, amino acids, and aromas infuse into the liquid (`冲泡/浸泡`)",
+      "enDef": "to soak tea leaves or herbs in water so their soluble flavors, amino acids, and aromas infuse into the liquid (冲泡/浸泡)",
       "zhDef": "冲泡，浸泡，闷泡（将茶叶浸入水中析出风味物质的过程）",
       "example": "Avoid steeping tender green tea leaves for minutes in a closed thermos, which cooks the leaves yellow and bitter.",
       "docQuote": "Catechins / Tea Polyphenols (= Astringency): Extraction accelerates sharply above 85°C and after 25 seconds of steeping.",
@@ -166,14 +195,17 @@
     {
       "id": "gaiwan",
       "term": "gaiwan",
-      "forms": ["Gaiwan", "gaiwan"],
+      "forms": [
+        "Gaiwan",
+        "gaiwan"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "culinary",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈɡaɪ.wɑːn/",
       "usIpa": "/ˈɡaɪ.wɑːn/",
-      "enDef": "a classic Chinese three-piece lidded porcelain bowl (`盖碗`: lid, bowl, saucer) that lets you inspect leaf unfurling, control heat, and decant tea cleanly in seconds",
+      "enDef": "a classic Chinese three-piece lidded porcelain bowl (盖碗: lid, bowl, saucer) that lets you inspect leaf unfurling, control heat, and decant tea cleanly in seconds",
       "zhDef": "盖碗（又称“三才碗”，由盖、碗、托组成的白瓷泡茶器，不吸味、散热快、出水利落）",
       "example": "A simple 120-milliliter white Dehua porcelain gaiwan brews all six Chinese tea classes cleanly without absorbing prior flavors.",
       "docQuote": "Setup A — The 120 ml White Dehua Porcelain Gaiwan (~RMB 60 + Glass Fair-Cup RMB 30)",
@@ -182,14 +214,18 @@
     {
       "id": "infusion",
       "term": "infusion",
-      "forms": ["infusion", "Infusions", "infusions"],
+      "forms": [
+        "infusion",
+        "Infusions",
+        "infusions"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "culinary",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ɪnˈfjuː.ʒən/",
       "usIpa": "/ɪnˈfjuː.ʒən/",
-      "enDef": "a single round of steeping and pouring tea (`一泡茶汤`), or the aromatic liquid produced by steeping tea leaves or herbs in water",
+      "enDef": "a single round of steeping and pouring tea (一泡茶汤), or the aromatic liquid produced by steeping tea leaves or herbs in water",
       "zhDef": "（茶的）一泡，冲泡出的茶汤",
       "example": "With high-mountain oolong in a gaiwan, decant the first four infusions within ten seconds so not a single drop sits stewing on the leaves.",
       "docQuote": "For Oolong/Black/White tea, pour along the rim, and pour every last drop out into the fair-cup within 8–12 seconds for Infusions 1–4!",
@@ -198,14 +234,17 @@
     {
       "id": "spearmint",
       "term": "spearmint",
-      "forms": ["Spearmint", "spearmint"],
+      "forms": [
+        "Spearmint",
+        "spearmint"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "botanical",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈspɪə.mɪnt/",
       "usIpa": "/ˈspɪr.mɪnt/",
-      "enDef": "a wrinkle-leaved garden mint (*Mentha spicata*, `留兰香薄荷`) rich in sweet, gentle *R-carvone* rather than harsh menthol, essential for brewing authentic Moroccan *Atay*",
+      "enDef": "a wrinkle-leaved garden mint (Mentha spicata, 留兰香薄荷) rich in sweet, gentle R-carvone rather than harsh menthol, essential for brewing authentic Moroccan Atay",
       "zhDef": "留兰香薄荷，绿薄荷（叶片起皱、富含清甜香芹酮而非辛辣薄荷醇，是正宗摩洛哥薄荷茶Atay的灵魂香草）",
       "example": "Authentic Moroccan mint tea requires fresh spearmint rather than harsh peppermint so the brew tastes sweet and herbal rather than medicinal.",
       "docQuote": "Must be Fresh Spearmint (rich in sweet R-carvone)—NOT harsh menthol Peppermint!",
@@ -214,7 +253,11 @@
     {
       "id": "entrain",
       "term": "entrain",
-      "forms": ["entrains", "entrain", "entraining"],
+      "forms": [
+        "entrains",
+        "entrain",
+        "entraining"
+      ],
       "pos": "verb [T]",
       "cefr": "C2",
       "register": "technical",
@@ -230,14 +273,17 @@
     {
       "id": "saponin",
       "term": "saponin",
-      "forms": ["saponins", "saponin"],
+      "forms": [
+        "saponins",
+        "saponin"
+      ],
       "pos": "noun [C, usually plural]",
       "cefr": "C2",
       "register": "technical",
       "domain": "Tea Chemistry & Moroccan Atay",
       "ukIpa": "/ˈsæp.ə.nɪn/",
       "usIpa": "/ˈsæp.ə.nɪn/",
-      "enDef": "naturally occurring amphiphilic glycosides in tea leaves (`茶皂素`) that act as mild natural surfactants, stabilizing a fine crown of foam when tea is poured from a height",
+      "enDef": "naturally occurring amphiphilic glycosides in tea leaves (茶皂素) that act as mild natural surfactants, stabilizing a fine crown of foam when tea is poured from a height",
       "zhDef": "茶皂素，皂苷（茶叶中天然表面活性物质，高冲拉茶时包裹气泡形成持久“皇冠沫”）",
       "example": "Natural tea saponins stabilize the tiny air bubbles created during a high Moroccan pour into a lasting crown of foam.",
       "docQuote": "Pouring hot Atay from half a meter above the ornate heat-resistant glass (Kass) entrains air bubbles coated by tea saponins",
@@ -246,7 +292,10 @@
     {
       "id": "sebum",
       "term": "sebum",
-      "forms": ["sebum", "Sebum"],
+      "forms": [
+        "sebum",
+        "Sebum"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "skincare",
@@ -262,14 +311,17 @@
     {
       "id": "apocrine",
       "term": "apocrine",
-      "forms": ["apocrine", "Apocrine"],
+      "forms": [
+        "apocrine",
+        "Apocrine"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "medical",
       "domain": "Grooming, Scent & Home Fragrance",
       "ukIpa": "/ˈæp.ə.kraɪn/",
       "usIpa": "/ˈæp.ə.krɪn/",
-      "enDef": "relating to the specialized underarm sweat glands (`顶泌汗腺/大汗腺`) that secrete lipid- and protein-rich fluid, which skin bacteria break down into pungent body odor",
+      "enDef": "relating to the specialized underarm sweat glands (顶泌汗腺/大汗腺) that secrete lipid- and protein-rich fluid, which skin bacteria break down into pungent body odor",
       "zhDef": "顶泌汗腺的，大汗腺的（分布于腋下，分泌含脂质与蛋白的无味液体，被棒状杆菌分解后产生体味）",
       "example": "While watery eccrine sweat cools the skin without odor, underarm apocrine secretions feed bacteria unless blocked by an antiperspirant.",
       "docQuote": "Underarm apocrine glands secrete odorless lipids and proteins that Corynebacterium cleave into volatile thioalcohols & 3M2H.",
@@ -278,7 +330,10 @@
     {
       "id": "antiperspirant",
       "term": "antiperspirant",
-      "forms": ["Antiperspirant", "antiperspirant"],
+      "forms": [
+        "Antiperspirant",
+        "antiperspirant"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "skincare",
@@ -294,14 +349,16 @@
     {
       "id": "nape",
       "term": "nape",
-      "forms": ["nape"],
+      "forms": [
+        "nape"
+      ],
       "pos": "noun [C, usually singular]",
       "cefr": "C2",
       "register": "formal",
       "domain": "Grooming, Scent & Home Fragrance",
       "ukIpa": "/neɪp/",
       "usIpa": "/neɪp/",
-      "enDef": "the back of the neck (`后颈/脖颈后方`) right along the shirt collar line",
+      "enDef": "the back of the neck (后颈/脖颈后方) right along the shirt collar line",
       "zhDef": "后颈，颈背（衬衣后领口贴合处，皮脂腺密集需每日清洗）",
       "example": "Scrubbing behind the ears and across the nape of the neck during your evening shower keeps white shirt collars crisp and fresh.",
       "docQuote": "Behind the ears and along the nape of the neck sit dense sebaceous glands that oxidize into greasy 2-nonenal (\"pillow/collar smell\") after age 30.",
@@ -310,14 +367,17 @@
     {
       "id": "decant",
       "term": "decant",
-      "forms": ["decants", "decant"],
+      "forms": [
+        "decants",
+        "decant"
+      ],
       "pos": "noun [C] / verb [T]",
       "cefr": "C2",
       "register": "fragrance",
       "domain": "Grooming, Scent & Home Fragrance",
       "ukIpa": "/dɪˈkænt/",
       "usIpa": "/dɪˈkænt/",
-      "enDef": "a small 2 mL or 5 mL sample vial filled from an authentic full-size perfume bottle (`分装试香小样`) so you can test how a fragrance develops on your own skin over several days before buying",
+      "enDef": "a small 2 mL or 5 mL sample vial filled from an authentic full-size perfume bottle (分装试香小样) so you can test how a fragrance develops on your own skin over several days before buying",
       "zhDef": "（香水的）分装小样，试香管；倾倒分装",
       "example": "Always test two-milliliter decants on your own skin for three workdays before committing to a full bottle of fragrance.",
       "docQuote": "Build a tiny 2-bottle seasonal rotation (1 Spring/Summer crisp citrus-tea, 1 Autumn/Winter dry woody-vetiver; always buy 2 ml official decants/samples and wear on your own skin for 3 days before buying a 50 ml bottle!)",
@@ -326,14 +386,17 @@
     {
       "id": "bergamot",
       "term": "bergamot",
-      "forms": ["bergamot", "Bergamot"],
+      "forms": [
+        "bergamot",
+        "Bergamot"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "fragrance",
       "domain": "Grooming, Scent & Home Fragrance",
       "ukIpa": "/ˈbɜː.ɡə.mɒt/",
       "usIpa": "/ˈbɝː.ɡə.mɑːt/",
-      "enDef": "a small aromatic Italian citrus fruit (*Citrus bergamia*, `香柠檬/佛手柑`) whose cold-pressed peel oil provides the crisp, bitter-bright opening top note in classic masculine colognes and Earl Grey tea",
+      "enDef": "a small aromatic Italian citrus fruit (Citrus bergamia, 香柠檬/佛手柑) whose cold-pressed peel oil provides the crisp, bitter-bright opening top note in classic masculine colognes and Earl Grey tea",
       "zhDef": "香柠檬，佛手柑（果皮精油兼具柑橘清冽与微苦绿意，是绅士柑橘调与茶香调香水最经典的开篇前调）",
       "example": "Rubbing your wrists together generates friction heat that burns off delicate bergamot top notes in seconds.",
       "docQuote": "Frictional heat prematurely flashes off delicate low-molecular-weight citrus/bergamot top notes, collapsing the fragrance pyramid straight into muddied mid notes.",
@@ -342,14 +405,18 @@
     {
       "id": "vetiver",
       "term": "vetiver",
-      "forms": ["vetiver", "Vetiver", "woody-vetiver"],
+      "forms": [
+        "vetiver",
+        "Vetiver",
+        "woody-vetiver"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "fragrance",
       "domain": "Grooming, Scent & Home Fragrance",
       "ukIpa": "/ˈvet.ɪ.vər/",
       "usIpa": "/ˈvet̬.ə.vɚ/",
-      "enDef": "a tall tropical grass (*Chrysopogon zizanioides*, `香根草/岩兰草`) whose distilled roots yield an earthy, smoky, rain-washed woody base note prized in sophisticated masculine fragrances",
+      "enDef": "a tall tropical grass (Chrysopogon zizanioides, 香根草/岩兰草) whose distilled roots yield an earthy, smoky, rain-washed woody base note prized in sophisticated masculine fragrances",
       "zhDef": "香根草，岩兰草（根部提炼的精油呈雨后泥土、干燥木质与微烟熏气息，是30+沉稳男香的灵魂基调）",
       "example": "A dry cedar and vetiver fragrance projects quiet authority in autumn and winter without ever smelling sugary.",
       "docQuote": "Study / Desk — Rosemary, Cedarwood, Vetiver — Volcanic stone passive drop",
@@ -358,7 +425,11 @@
     {
       "id": "reed-diffuser",
       "term": "reed diffuser",
-      "forms": ["Reed Diffuser", "reed diffuser", "reed diffusers"],
+      "forms": [
+        "Reed Diffuser",
+        "reed diffuser",
+        "reed diffusers"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "household",
@@ -374,14 +445,16 @@
     {
       "id": "terracotta",
       "term": "terracotta",
-      "forms": ["terracotta"],
+      "forms": [
+        "terracotta"
+      ],
       "pos": "noun [U] / adj.",
       "cefr": "C1",
       "register": "household",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/ˌter.əˈkɒt.ə/",
       "usIpa": "/ˌter.əˈkɑː.t̬ə/",
-      "enDef": "un-glazed, porous brownish-orange fired clay (`红陶/赤陶`) whose breathable walls allow excess soil moisture to evaporate, helping prevent root rot",
+      "enDef": "un-glazed, porous brownish-orange fired clay (红陶/赤陶) whose breathable walls allow excess soil moisture to evaporate, helping prevent root rot",
       "zhDef": "红陶，赤陶（质地多孔透气的哑光陶盆材质，既具侘寂自然质感又能辅助盆土排湿防烂根）",
       "example": "Potting a Mediterranean olive tree in a breathable matte terracotta planter helps the soil dry evenly after watering.",
       "docQuote": "A single architectural floor plant in a matte terracotta or off-white ceramic planter transforms a sterile apartment into a warm, breathing editorial home for RMB 80–200.",
@@ -390,7 +463,11 @@
     {
       "id": "dilate",
       "term": "dilate",
-      "forms": ["dilate", "dilates", "dilated"],
+      "forms": [
+        "dilate",
+        "dilates",
+        "dilated"
+      ],
       "pos": "verb [I/T]",
       "cefr": "C1",
       "register": "medical",
@@ -406,14 +483,17 @@
     {
       "id": "drench",
       "term": "drench",
-      "forms": ["drench", "Drench"],
+      "forms": [
+        "drench",
+        "Drench"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/drentʃ/",
       "usIpa": "/drentʃ/",
-      "enDef": "to water potting soil thoroughly and evenly until 15% excess water runs out the bottom drainage hole, flushing stale air out and drawing fresh oxygen down to the roots (`浇则浇透`)",
+      "enDef": "to water potting soil thoroughly and evenly until 15% excess water runs out the bottom drainage hole, flushing stale air out and drawing fresh oxygen down to the roots (浇则浇透)",
       "zhDef": "浇透（待盆土干透后一次性慢浇至盆底排水孔流出15%余水，利用水流活塞效应为根系换气）",
       "example": "Wait until the top five centimeters of soil feel bone-dry, then drench the pot slowly until water flows out the drainage hole.",
       "docQuote": "Take it to the balcony/shower or saucer, drench slowly all around until 15% excess water flushes out the bottom drainage hole (pulling fresh oxygen down into root pores!), then empty the bottom saucer within 15 minutes!",
@@ -422,14 +502,16 @@
     {
       "id": "cachepot",
       "term": "cachepot",
-      "forms": ["cachepot"],
+      "forms": [
+        "cachepot"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/ˈkæʃ.pɒt/",
       "usIpa": "/ˈkæʃ.pɑːt/",
-      "enDef": "an outer decorative ceramic, stone, or woven planter (`套盆外盆`) into which a slotted plastic nursery pot is slipped, giving boutique aesthetics while preserving bottom root drainage",
+      "enDef": "an outer decorative ceramic, stone, or woven planter (套盆外盆) into which a slotted plastic nursery pot is slipped, giving boutique aesthetics while preserving bottom root drainage",
       "zhDef": "装饰外盆，套盆（将带排水孔的青山控根盆套入无孔高颜值陶瓷/编织外盆中的养花方法）",
       "example": "Slipping a slotted plastic nursery pot inside a matte travertine cachepot gives you magazine aesthetics without sacrificing root drainage.",
       "docQuote": "NEVER buy decorative pots without a bottom drainage hole — use a plastic nursery pot slipped inside an outer decorative cachepot!",
@@ -438,14 +520,17 @@
     {
       "id": "frond",
       "term": "frond",
-      "forms": ["fronds", "frond"],
+      "forms": [
+        "fronds",
+        "frond"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/frɒnd/",
       "usIpa": "/frɑːnd/",
-      "enDef": "the long, feathery, finely divided leaf of a palm or fern (`棕榈/散尾葵或蕨类植物的羽状叶片`)",
+      "enDef": "the long, feathery, finely divided leaf of a palm or fern (棕榈/散尾葵或蕨类植物的羽状叶片)",
       "zhDef": "（散尾葵、袖珍椰子等棕榈科或蕨类植物的）羽状大叶，蕨叶",
       "example": "An areca palm's arching green fronds add soft tropical movement to a living room and are completely non-toxic to cats.",
       "docQuote": "Bright indirect light (1,000–3,000 Lux); keep lightly moist in summer, mist fronds in dry AC",
@@ -454,14 +539,17 @@
     {
       "id": "top-dress",
       "term": "top-dress",
-      "forms": ["top-dress", "top-dressing"],
+      "forms": [
+        "top-dress",
+        "top-dressing"
+      ],
       "pos": "verb [T] / noun [U]",
       "cefr": "C2",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/ˈtɒp.dres/",
       "usIpa": "/ˈtɑːp.dres/",
-      "enDef": "to cover the bare potting soil surface with a two-centimeter layer of washed volcanic rock, pine bark, or river sand (`盆面铺面石/铺面砂`), hiding dark soil and physically blocking fungus gnats from laying eggs",
+      "enDef": "to cover the bare potting soil surface with a two-centimeter layer of washed volcanic rock, pine bark, or river sand (盆面铺面石/铺面砂), hiding dark soil and physically blocking fungus gnats from laying eggs",
       "zhDef": "铺面（在花盆表土覆盖2厘米火山石、松鳞或麦饭石，既提升视觉整洁度又阻断小黑飞产卵）",
       "example": "If you top-dress your indoor plant pots with two centimeters of washed volcanic rock, adult fungus gnats cannot reach the damp soil to lay eggs.",
       "docQuote": "Hide ugly black plastic nursery pots inside a woven seagrass basket, brushed stainless Bauhaus cylinder, or matte travertine/terracotta cachepot, and top-dress the soil surface with 2 cm of washed volcanic lava rock or pine bark—instantly looks like a RMB 1,000 boutique hotel installation AND blocks gnats!",
@@ -470,14 +558,18 @@
     {
       "id": "fungus-gnats",
       "term": "fungus gnat",
-      "forms": ["Fungus Gnats", "fungus gnats", "fungus-gnat"],
+      "forms": [
+        "Fungus Gnats",
+        "fungus gnats",
+        "fungus-gnat"
+      ],
       "pos": "noun [C, usually plural]",
       "cefr": "C2",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/ˈfʌŋ.ɡəs ˌnæts/",
       "usIpa": "/ˈfʌŋ.ɡəs ˌnæts/",
-      "enDef": "tiny, weak-flying dark mosquitoes (`小黑飞/眼蕈蚊`) whose larvae hatch inside overly wet, unsterilized organic potting soil or rotting tea leaves dumped on pots",
+      "enDef": "tiny, weak-flying dark mosquitoes (小黑飞/眼蕈蚊) whose larvae hatch inside overly wet, unsterilized organic potting soil or rotting tea leaves dumped on pots",
       "zhDef": "眼蕈蚊（俗称室内绿植“小黑飞”，幼虫孳生于长期潮湿的劣质腐殖土或乱倒茶叶渣的花盆表土中）",
       "example": "Mixing thirty percent granular pumice into your potting mix and never dumping wet tea leaves on the soil eliminates fungus gnats permanently.",
       "docQuote": "Eliminating Fungus Gnats — Those tiny black flies hovering around computer screens breed in cheap, unsterilized organic Taobao soil!",
@@ -486,14 +578,16 @@
     {
       "id": "dormancy",
       "term": "dormancy",
-      "forms": ["dormancy"],
+      "forms": [
+        "dormancy"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "botanical",
       "domain": "Indoor Botany & Light Physics",
       "ukIpa": "/ˈdɔː.mən.si/",
       "usIpa": "/ˈdɔːr.mən.si/",
-      "enDef": "a winter resting state (`休眠期`) triggered when indoor temperatures drop below 12°C, during which tropical plants stop growing and absorb very little water",
+      "enDef": "a winter resting state (休眠期) triggered when indoor temperatures drop below 12°C, during which tropical plants stop growing and absorb very little water",
       "zhDef": "休眠期（冬季室温低于12°C时热带观叶植物新陈代谢近乎停滞的状态，此时必须大幅控水防冻烂根）",
       "example": "Because tropical houseplants enter dormancy during unheated Shanghai winters, you should cut your watering frequency by seventy percent from December to February.",
       "docQuote": "Tropical foliage enters dormancy below 12°C.",
@@ -502,14 +596,16 @@
     {
       "id": "geriatric",
       "term": "geriatric",
-      "forms": ["geriatric"],
+      "forms": [
+        "geriatric"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "medical",
       "domain": "Pet Stewardship & Biosecurity",
       "ukIpa": "/ˌdʒer.iˈæt.rɪk/",
       "usIpa": "/ˌdʒer.iˈæt.rɪk/",
-      "enDef": "relating to old age and the medical care of aging humans or senior companion animals (`高龄老年期的`, typically cats and dogs over age 10)",
+      "enDef": "relating to old age and the medical care of aging humans or senior companion animals (高龄老年期的, typically cats and dogs over age 10)",
       "zhDef": "老年的，高龄动物医疗的（猫狗10岁后进入高龄期，需预留慢性肾病或心脏病专项医疗基金）",
       "example": "Responsible pet owners budget a dedicated emergency reserve before adoption to cover geriatric veterinary care after year ten.",
       "docQuote": "Watching cat reels or golden-retriever videos at midnight shows you 15 seconds of dopamine—not the 5,500 consecutive days of scooping litter, 06:30 rainy-morning walks, RMB 15,000 geriatric vet ICU bills, holiday boarding logistics, or 4–7 month international rabies-titer quarantine paperwork when flying between Shanghai and Morocco/Europe.",
@@ -518,14 +614,16 @@
     {
       "id": "dander",
       "term": "dander",
-      "forms": ["dander"],
+      "forms": [
+        "dander"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
       "domain": "Pet Stewardship & Biosecurity",
       "ukIpa": "/ˈdæn.dər/",
       "usIpa": "/ˈdæn.dɚ/",
-      "enDef": "microscopic flecks of shed skin and dried saliva (`宠物皮屑`) from cats or dogs that float in indoor air and trigger allergic rhinitis or asthma in sensitized people",
+      "enDef": "microscopic flecks of shed skin and dried saliva (宠物皮屑) from cats or dogs that float in indoor air and trigger allergic rhinitis or asthma in sensitized people",
       "zhDef": "（猫狗脱落的微小）动物皮屑（携带Fel d 1或Can f 1致敏蛋白，是引发人类过敏性鼻炎与哮喘的真正元凶，而非单纯毛发）",
       "example": "Pet allergies are triggered not by fur length itself, but by microscopic proteins attached to airborne cat saliva and dog dander.",
       "docQuote": "Roughly 10%–15% of adults carry latent sensitization to cat salivary/sebaceous protein Fel d 1 (much smaller airborne particles 2.5 μm that stick to walls for months!) or dog dander Can f 1.",
@@ -534,14 +632,18 @@
     {
       "id": "rehome",
       "term": "rehome",
-      "forms": ["Rehoming", "rehoming", "rehome"],
+      "forms": [
+        "Rehoming",
+        "rehoming",
+        "rehome"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "household",
       "domain": "Pet Stewardship & Biosecurity",
       "ukIpa": "/ˌriːˈhəʊm/",
       "usIpa": "/ˌriːˈhoʊm/",
-      "enDef": "to find a new permanent household for a pet when the original owner can no longer keep it (`转送弃养/重新找领养家庭`)",
+      "enDef": "to find a new permanent household for a pet when the original owner can no longer keep it (转送弃养/重新找领养家庭)",
       "zhDef": "为宠物另寻领养家庭，转送他人（领养前先做医院IgE过敏筛查，避免日后被迫送走伤害感情）",
       "example": "Running a hospital allergy blood test before adopting ensures you never face the heartbreak of rehoming a bonded cat.",
       "docQuote": "Rehoming an attached animal 3 months later breaks everyone's heart.",
@@ -550,7 +652,9 @@
     {
       "id": "necrosis",
       "term": "necrosis",
-      "forms": ["necrosis"],
+      "forms": [
+        "necrosis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -566,14 +670,19 @@
     {
       "id": "spay-neuter",
       "term": "spay / neuter",
-      "forms": ["Spay/Neuter", "spay/neuter", "spay", "neuter"],
+      "forms": [
+        "Spay/Neuter",
+        "spay/neuter",
+        "spay",
+        "neuter"
+      ],
       "pos": "verb [T]",
       "cefr": "C1",
       "register": "medical",
       "domain": "Pet Stewardship & Biosecurity",
       "ukIpa": "/speɪ/ /ˈnjuː.tər/",
       "usIpa": "/speɪ/ /ˈnuː.t̬ɚ/",
-      "enDef": "to surgically sterilize a female animal (*spay*, removing ovaries/uterus) or male animal (*neuter*, castration) under gas anesthesia to prevent reproductive cancers and territorial spraying",
+      "enDef": "to surgically sterilize a female animal (spay, removing ovaries/uterus) or male animal (neuter, castration) under gas anesthesia to prevent reproductive cancers and territorial spraying",
       "zhDef": "绝育手术（母宠卵巢子宫摘除称spay，公宠去势称neuter；推荐术前血检配合呼吸麻醉）",
       "example": "Scheduling a gas-anesthesia spay/neuter procedure in the first year prevents pyometra and eliminates nighttime yowling.",
       "docQuote": "RMB 4,500 – 7,500 (Spay/Neuter w/ pre-op bloodwork & gas anesthesia: RMB 1,200–2,500)",
@@ -582,7 +691,9 @@
     {
       "id": "serological",
       "term": "serological",
-      "forms": ["serological"],
+      "forms": [
+        "serological"
+      ],
       "pos": "adj.",
       "cefr": "C2",
       "register": "medical",
@@ -598,7 +709,11 @@
     {
       "id": "titer",
       "term": "titer (UK: titre)",
-      "forms": ["titer", "rabies-titer", "Titration"],
+      "forms": [
+        "titer",
+        "rabies-titer",
+        "Titration"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",

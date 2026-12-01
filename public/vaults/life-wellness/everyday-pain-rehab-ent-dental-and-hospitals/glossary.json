@@ -6,7 +6,11 @@
     {
       "id": "epicondylalgia",
       "term": "lateral epicondylalgia",
-      "forms": ["lateral epicondylalgia", "Lateral Epicondylalgia", "epicondylalgia"],
+      "forms": [
+        "lateral epicondylalgia",
+        "Lateral Epicondylalgia",
+        "epicondylalgia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -22,7 +26,9 @@
     {
       "id": "pericoronitis",
       "term": "pericoronitis",
-      "forms": ["pericoronitis"],
+      "forms": [
+        "pericoronitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -38,7 +44,9 @@
     {
       "id": "articular-cartilage",
       "term": "articular cartilage",
-      "forms": ["articular cartilage"],
+      "forms": [
+        "articular cartilage"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "anatomical",
@@ -54,7 +62,11 @@
     {
       "id": "macrophage",
       "term": "macrophage",
-      "forms": ["macrophage", "macrophages", "macrophage-driven"],
+      "forms": [
+        "macrophage",
+        "macrophages",
+        "macrophage-driven"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "scientific",
@@ -70,7 +82,10 @@
     {
       "id": "prehab",
       "term": "prehab",
-      "forms": ["prehab", "Prehab"],
+      "forms": [
+        "prehab",
+        "Prehab"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -86,7 +101,10 @@
     {
       "id": "radiculopathy",
       "term": "radiculopathy",
-      "forms": ["radiculopathy", "cervical radiculopathy"],
+      "forms": [
+        "radiculopathy",
+        "cervical radiculopathy"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -102,7 +120,10 @@
     {
       "id": "seborrheic-dermatitis",
       "term": "seborrheic dermatitis",
-      "forms": ["seborrheic dermatitis", "Seborrheic Dermatitis"],
+      "forms": [
+        "seborrheic dermatitis",
+        "Seborrheic Dermatitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -118,7 +139,10 @@
     {
       "id": "vertebral-artery-dissection",
       "term": "vertebral artery dissection",
-      "forms": ["vertebral artery dissection", "Vertebral artery dissection"],
+      "forms": [
+        "vertebral artery dissection",
+        "Vertebral artery dissection"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -134,7 +158,10 @@
     {
       "id": "analgesia",
       "term": "analgesia",
-      "forms": ["analgesia", "isometric analgesia"],
+      "forms": [
+        "analgesia",
+        "isometric analgesia"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -150,7 +177,10 @@
     {
       "id": "perfusion",
       "term": "perfusion",
-      "forms": ["perfusion", "capillary perfusion"],
+      "forms": [
+        "perfusion",
+        "capillary perfusion"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -166,7 +196,9 @@
     {
       "id": "autogenic-inhibition",
       "term": "autogenic inhibition",
-      "forms": ["autogenic inhibition"],
+      "forms": [
+        "autogenic inhibition"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -182,7 +214,10 @@
     {
       "id": "tendinopathy",
       "term": "tendinopathy",
-      "forms": ["tendinopathy", "Tendinopathy"],
+      "forms": [
+        "tendinopathy",
+        "Tendinopathy"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -198,7 +233,10 @@
     {
       "id": "carpal-tunnel",
       "term": "carpal tunnel",
-      "forms": ["carpal tunnel", "Carpal Tunnel"],
+      "forms": [
+        "carpal tunnel",
+        "Carpal Tunnel"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "medical",
@@ -214,7 +252,12 @@
     {
       "id": "impingement",
       "term": "impingement",
-      "forms": ["impingement", "Impingement", "Shoulder Impingement", "shoulder impingement"],
+      "forms": [
+        "impingement",
+        "Impingement",
+        "Shoulder Impingement",
+        "shoulder impingement"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -230,7 +273,9 @@
     {
       "id": "kyphotic",
       "term": "kyphotic",
-      "forms": ["kyphotic"],
+      "forms": [
+        "kyphotic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -246,7 +291,10 @@
     {
       "id": "crepitus",
       "term": "crepitus",
-      "forms": ["crepitus", "Crepitus"],
+      "forms": [
+        "crepitus",
+        "Crepitus"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -262,7 +310,11 @@
     {
       "id": "vasoconstrictor",
       "term": "vasoconstrictor",
-      "forms": ["vasoconstrictor", "vasoconstrictors", "Vasoconstrictor"],
+      "forms": [
+        "vasoconstrictor",
+        "vasoconstrictors",
+        "Vasoconstrictor"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "medical",
@@ -278,7 +330,10 @@
     {
       "id": "ciliary-muscle",
       "term": "ciliary muscle",
-      "forms": ["ciliary muscle", "Ciliary Muscle"],
+      "forms": [
+        "ciliary muscle",
+        "Ciliary Muscle"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -294,7 +349,9 @@
     {
       "id": "retinal-detachment",
       "term": "retinal detachment",
-      "forms": ["retinal detachment"],
+      "forms": [
+        "retinal detachment"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -310,7 +367,9 @@
     {
       "id": "vitrectomy",
       "term": "vitrectomy",
-      "forms": ["vitrectomy"],
+      "forms": [
+        "vitrectomy"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -326,14 +385,18 @@
     {
       "id": "sulcus",
       "term": "sulcus",
-      "forms": ["sulcus", "gumline sulcus", "gum sulcus"],
+      "forms": [
+        "sulcus",
+        "gumline sulcus",
+        "gum sulcus"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
       "domain": "Ophthalmology & Preventive Dentistry",
       "ukIpa": "/ˈsʌl.kəs/",
       "usIpa": "/ˈsʌl.kəs/",
-      "enDef": "the shallow V-shaped crevice (`gingival sulcus`) around the neck of each tooth where the free margin of the gum meets the tooth enamel, and where plaque rapidly calcifies into subgingival tartar if unbrushed",
+      "enDef": "the shallow V-shaped crevice (gingival sulcus) around the neck of each tooth where the free margin of the gum meets the tooth enamel, and where plaque rapidly calcifies into subgingival tartar if unbrushed",
       "zhDef": "（牙龈）沟，龈沟（牙齿颈部与游离牙龈交界处约1至2毫米深的浅沟，是牙菌斑最易藏匿钙化、巴氏刷牙法45度刷毛与牙线必须重点清洁的核心位置）",
       "example": "Modified Bass brushing angles the bristles at forty-five degrees directly into the gumline sulcus.",
       "docQuote": "Angle bristles 45° into the gumline sulcus (牙龈沟)—not flat 90° scrubbing across crowns!",
@@ -342,7 +405,10 @@
     {
       "id": "remineralize",
       "term": "remineralize",
-      "forms": ["remineralize", "remineralizes"],
+      "forms": [
+        "remineralize",
+        "remineralizes"
+      ],
       "pos": "verb [T/I]",
       "cefr": "C2",
       "register": "scientific",
@@ -358,7 +424,9 @@
     {
       "id": "interproximal",
       "term": "interproximal",
-      "forms": ["interproximal"],
+      "forms": [
+        "interproximal"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -374,7 +442,10 @@
     {
       "id": "calculus",
       "term": "calculus",
-      "forms": ["calculus", "Calculus"],
+      "forms": [
+        "calculus",
+        "Calculus"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -390,7 +461,12 @@
     {
       "id": "rhinitis",
       "term": "rhinitis",
-      "forms": ["rhinitis", "Rhinitis", "allergic rhinitis", "Allergic Rhinitis"],
+      "forms": [
+        "rhinitis",
+        "Rhinitis",
+        "allergic rhinitis",
+        "Allergic Rhinitis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -406,7 +482,11 @@
     {
       "id": "turbinate",
       "term": "turbinate",
-      "forms": ["turbinate", "turbinates", "nasal turbinate"],
+      "forms": [
+        "turbinate",
+        "turbinates",
+        "nasal turbinate"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -422,7 +502,10 @@
     {
       "id": "isotonic",
       "term": "isotonic",
-      "forms": ["isotonic", "Isotonic"],
+      "forms": [
+        "isotonic",
+        "Isotonic"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -438,7 +521,9 @@
     {
       "id": "cerumen",
       "term": "cerumen",
-      "forms": ["cerumen"],
+      "forms": [
+        "cerumen"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -454,7 +539,10 @@
     {
       "id": "tinnitus",
       "term": "tinnitus",
-      "forms": ["tinnitus", "Tinnitus"],
+      "forms": [
+        "tinnitus",
+        "Tinnitus"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -470,7 +558,9 @@
     {
       "id": "commensal",
       "term": "commensal",
-      "forms": ["commensal"],
+      "forms": [
+        "commensal"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -486,7 +576,10 @@
     {
       "id": "vellus",
       "term": "vellus",
-      "forms": ["vellus", "vellus fuzz"],
+      "forms": [
+        "vellus",
+        "vellus fuzz"
+      ],
       "pos": "noun [U] / adjective",
       "cefr": "C2",
       "register": "anatomical",
@@ -502,7 +595,10 @@
     {
       "id": "stomatology",
       "term": "stomatology",
-      "forms": ["stomatology", "Stomatology"],
+      "forms": [
+        "stomatology",
+        "Stomatology"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -518,14 +614,17 @@
     {
       "id": "compounded",
       "term": "compounded",
-      "forms": ["compounded", "compounded creams"],
+      "forms": [
+        "compounded",
+        "compounded creams"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "medical",
       "domain": "Shanghai Grade-3A Hospital Navigation",
       "ukIpa": "/kəmˈpaʊn.dɪd/",
       "usIpa": "/ˈkɑːm.paʊn.dɪd/",
-      "enDef": "of a medication or topical cream: formulated and mixed in-house by a hospital's own clinical pharmacy (`院内自制剂`) for its patients at low cost",
+      "enDef": "of a medication or topical cream: formulated and mixed in-house by a hospital's own clinical pharmacy (院内自制剂) for its patients at low cost",
       "zhDef": "（医院药房）院内配制的，自制制剂的（如华山医院皮肤科著名的十几种院内自制乳膏，疗效确切且仅售十几至几十元）",
       "example": "Fudan Huashan Hospital's in-house compounded creams for eczema and dry skin barrier repair are legendary across China.",
       "docQuote": "In-house compounded creams (华山自制剂: 尿素乳膏/白玉霜) cost RMB 15–30 and work wonders!",
@@ -534,7 +633,9 @@
     {
       "id": "arthroscopy",
       "term": "arthroscopy",
-      "forms": ["arthroscopy"],
+      "forms": [
+        "arthroscopy"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C2",
       "register": "medical",
@@ -550,7 +651,10 @@
     {
       "id": "meniscus",
       "term": "meniscus",
-      "forms": ["meniscus", "menisci"],
+      "forms": [
+        "meniscus",
+        "menisci"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -566,7 +670,10 @@
     {
       "id": "rheumatology",
       "term": "rheumatology",
-      "forms": ["rheumatology", "Rheumatology"],
+      "forms": [
+        "rheumatology",
+        "Rheumatology"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "medical",
@@ -582,7 +689,10 @@
     {
       "id": "topical",
       "term": "topical",
-      "forms": ["topical", "Topical"],
+      "forms": [
+        "topical",
+        "Topical"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "medical",
@@ -598,7 +708,10 @@
     {
       "id": "direct-billing",
       "term": "direct-billing",
-      "forms": ["direct-billing", "direct billing"],
+      "forms": [
+        "direct-billing",
+        "direct billing"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "formal",

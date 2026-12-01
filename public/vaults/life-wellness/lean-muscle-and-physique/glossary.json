@@ -6,7 +6,10 @@
     {
       "id": "v-taper",
       "term": "V-taper",
-      "forms": ["V-taper", "V-Taper"],
+      "forms": [
+        "V-taper",
+        "V-Taper"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -22,7 +25,11 @@
     {
       "id": "recomposition",
       "term": "body recomposition",
-      "forms": ["body recomposition", "Body Recomposition", "recomposition"],
+      "forms": [
+        "body recomposition",
+        "Body Recomposition",
+        "recomposition"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -38,7 +45,13 @@
     {
       "id": "deltoid",
       "term": "deltoid",
-      "forms": ["deltoid", "deltoids", "Deltoids", "delts", "Delts"],
+      "forms": [
+        "deltoid",
+        "deltoids",
+        "Deltoids",
+        "delts",
+        "Delts"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "anatomical",
@@ -54,7 +67,10 @@
     {
       "id": "clavicular",
       "term": "clavicular",
-      "forms": ["clavicular", "Clavicular"],
+      "forms": [
+        "clavicular",
+        "Clavicular"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "anatomical",
@@ -70,7 +86,10 @@
     {
       "id": "latissimus-dorsi",
       "term": "latissimus dorsi",
-      "forms": ["latissimus dorsi", "Latissimus Dorsi"],
+      "forms": [
+        "latissimus dorsi",
+        "Latissimus Dorsi"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "anatomical",
@@ -86,7 +105,10 @@
     {
       "id": "brachialis",
       "term": "brachialis",
-      "forms": ["brachialis", "Brachialis"],
+      "forms": [
+        "brachialis",
+        "Brachialis"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -102,7 +124,10 @@
     {
       "id": "rectus-abdominis",
       "term": "rectus abdominis",
-      "forms": ["rectus abdominis", "Rectus Abdominis"],
+      "forms": [
+        "rectus abdominis",
+        "Rectus Abdominis"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "anatomical",
@@ -118,14 +143,18 @@
     {
       "id": "serratus",
       "term": "serratus",
-      "forms": ["serratus", "Serratus", "serratus anterior"],
+      "forms": [
+        "serratus",
+        "Serratus",
+        "serratus anterior"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "anatomical",
       "domain": "Physique Aesthetics & Anatomy",
       "ukIpa": "/səˈreɪ.təs/",
       "usIpa": "/səˈreɪ.t̬əs/",
-      "enDef": "the saw-toothed muscle wrapping across the upper ribs beneath the armpit (`serratus anterior`) that protracts and stabilizes the shoulder blade against the ribcage",
+      "enDef": "the saw-toothed muscle wrapping across the upper ribs beneath the armpit (serratus anterior) that protracts and stabilizes the shoulder blade against the ribcage",
       "zhDef": "前锯肌（位于胸廓侧面肋骨上、形似鲨鱼鳃线的锯齿状肌群，负责稳定肩胛骨并勾勒出精干的侧肋线条）",
       "example": "Push-ups with a full protraction at the top and overhead presses sculpt the serratus along the upper ribs.",
       "docQuote": "Rectus Abdominis, Serratus & Glutes (平坦腹肌与挺拔臀线)",
@@ -134,7 +163,10 @@
     {
       "id": "contractile",
       "term": "contractile",
-      "forms": ["contractile", "contractile tissue"],
+      "forms": [
+        "contractile",
+        "contractile tissue"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "scientific",
@@ -150,7 +182,10 @@
     {
       "id": "hypertrophy",
       "term": "hypertrophy",
-      "forms": ["hypertrophy", "Hypertrophy"],
+      "forms": [
+        "hypertrophy",
+        "Hypertrophy"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -166,7 +201,10 @@
     {
       "id": "mechanotransduction",
       "term": "mechanotransduction",
-      "forms": ["mechanotransduction", "Mechanotransduction"],
+      "forms": [
+        "mechanotransduction",
+        "Mechanotransduction"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -182,7 +220,10 @@
     {
       "id": "sarcomere",
       "term": "sarcomere",
-      "forms": ["sarcomere", "sarcomeres"],
+      "forms": [
+        "sarcomere",
+        "sarcomeres"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "scientific",
@@ -198,7 +239,10 @@
     {
       "id": "concentric",
       "term": "concentric",
-      "forms": ["concentric", "Concentric"],
+      "forms": [
+        "concentric",
+        "Concentric"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "technical",
@@ -214,7 +258,10 @@
     {
       "id": "eccentric",
       "term": "eccentric",
-      "forms": ["eccentric", "Eccentric"],
+      "forms": [
+        "eccentric",
+        "Eccentric"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "technical",
@@ -230,7 +277,10 @@
     {
       "id": "scapular-depression",
       "term": "scapular depression",
-      "forms": ["scapular depression", "Scapular Depression"],
+      "forms": [
+        "scapular depression",
+        "Scapular Depression"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -246,7 +296,10 @@
     {
       "id": "scapular-plane",
       "term": "scapular plane",
-      "forms": ["scapular plane", "Scapular Plane"],
+      "forms": [
+        "scapular plane",
+        "Scapular Plane"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -262,7 +315,9 @@
     {
       "id": "supraspinatus",
       "term": "supraspinatus",
-      "forms": ["supraspinatus"],
+      "forms": [
+        "supraspinatus"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -278,7 +333,9 @@
     {
       "id": "acromion",
       "term": "acromion",
-      "forms": ["acromion"],
+      "forms": [
+        "acromion"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "anatomical",
@@ -294,7 +351,10 @@
     {
       "id": "compound-lift",
       "term": "compound lift",
-      "forms": ["compound lift", "compound lifts"],
+      "forms": [
+        "compound lift",
+        "compound lifts"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -310,7 +370,10 @@
     {
       "id": "isolation",
       "term": "isolation",
-      "forms": ["isolation", "isolations"],
+      "forms": [
+        "isolation",
+        "isolations"
+      ],
       "pos": "noun [C/U]",
       "cefr": "C1",
       "register": "technical",
@@ -326,7 +389,12 @@
     {
       "id": "lat-pulldown",
       "term": "lat pulldown",
-      "forms": ["lat pulldown", "lat pulldowns", "Lat Pulldown", "Lat Pulldowns"],
+      "forms": [
+        "lat pulldown",
+        "lat pulldowns",
+        "Lat Pulldown",
+        "Lat Pulldowns"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -342,7 +410,12 @@
     {
       "id": "lateral-raise",
       "term": "lateral raise",
-      "forms": ["lateral raise", "lateral raises", "Lateral Raise", "Lateral Raises"],
+      "forms": [
+        "lateral raise",
+        "lateral raises",
+        "Lateral Raise",
+        "Lateral Raises"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -358,7 +431,10 @@
     {
       "id": "romanian-deadlift",
       "term": "Romanian deadlift",
-      "forms": ["Romanian deadlift", "Romanian Deadlift"],
+      "forms": [
+        "Romanian deadlift",
+        "Romanian Deadlift"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -374,7 +450,12 @@
     {
       "id": "face-pull",
       "term": "face pull",
-      "forms": ["face pull", "face pulls", "Face Pull", "Face Pulls"],
+      "forms": [
+        "face pull",
+        "face pulls",
+        "Face Pull",
+        "Face Pulls"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -390,7 +471,10 @@
     {
       "id": "counterweight",
       "term": "counterweight",
-      "forms": ["counterweight", "counterweights"],
+      "forms": [
+        "counterweight",
+        "counterweights"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -406,7 +490,10 @@
     {
       "id": "spotter",
       "term": "spotter",
-      "forms": ["spotter", "spotters"],
+      "forms": [
+        "spotter",
+        "spotters"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "technical",
@@ -422,7 +509,10 @@
     {
       "id": "double-progression",
       "term": "double progression",
-      "forms": ["double progression", "Double Progression"],
+      "forms": [
+        "double progression",
+        "Double Progression"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",
@@ -438,7 +528,10 @@
     {
       "id": "leucine",
       "term": "leucine",
-      "forms": ["leucine", "Leucine"],
+      "forms": [
+        "leucine",
+        "Leucine"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -454,7 +547,9 @@
     {
       "id": "pasteurized",
       "term": "pasteurized",
-      "forms": ["pasteurized"],
+      "forms": [
+        "pasteurized"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -470,7 +565,9 @@
     {
       "id": "fasted",
       "term": "fasted",
-      "forms": ["fasted"],
+      "forms": [
+        "fasted"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "technical",
@@ -486,7 +583,10 @@
     {
       "id": "anabolic-window",
       "term": "anabolic window",
-      "forms": ["anabolic window", "Anabolic Window"],
+      "forms": [
+        "anabolic window",
+        "Anabolic Window"
+      ],
       "pos": "noun [C]",
       "cefr": "C2",
       "register": "technical",
@@ -502,7 +602,9 @@
     {
       "id": "pulsatile",
       "term": "pulsatile",
-      "forms": ["pulsatile"],
+      "forms": [
+        "pulsatile"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -518,7 +620,11 @@
     {
       "id": "whey-protein-isolate",
       "term": "whey protein isolate",
-      "forms": ["whey protein isolate", "Whey Protein Isolate", "Whey Isolate"],
+      "forms": [
+        "whey protein isolate",
+        "Whey Protein Isolate",
+        "Whey Isolate"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "technical",
@@ -534,7 +640,9 @@
     {
       "id": "phosphocreatine",
       "term": "phosphocreatine",
-      "forms": ["phosphocreatine"],
+      "forms": [
+        "phosphocreatine"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "scientific",
@@ -550,7 +658,9 @@
     {
       "id": "subcutaneous",
       "term": "subcutaneous",
-      "forms": ["subcutaneous"],
+      "forms": [
+        "subcutaneous"
+      ],
       "pos": "adjective",
       "cefr": "C2",
       "register": "medical",
@@ -566,7 +676,9 @@
     {
       "id": "maltodextrin",
       "term": "maltodextrin",
-      "forms": ["maltodextrin"],
+      "forms": [
+        "maltodextrin"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "technical",

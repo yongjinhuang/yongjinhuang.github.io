@@ -126,6 +126,9 @@ export function CambridgeTermPopover({
   const dismissPopover = useCallback(
     (restoreFocus = false) => {
       clearTimers();
+      if (activeAnchorRef.current) {
+        stopGlossaryPronunciation();
+      }
       const anchor = activeAnchorRef.current;
       const focusInsidePopover =
         restoreFocus &&
@@ -239,10 +242,7 @@ export function CambridgeTermPopover({
       if (!node) return;
 
       if (popoverRef.current?.contains(node)) {
-        if (closeTimerRef.current !== null) {
-          clearTimeout(closeTimerRef.current);
-          closeTimerRef.current = null;
-        }
+        clearTimers();
         return;
       }
 
