@@ -156,6 +156,821 @@
       "sourceModule": "00-README"
     },
     {
+      "id": "erosion",
+      "term": "erosion",
+      "forms": [
+        "erosion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ɪˈrəʊ.ʒən/",
+      "usIpa": "/ɪˈroʊ.ʒən/",
+      "enDef": "the gradual wearing away, weakening, or diminution of something over time, such as physical vitality, quality of life, or tooth enamel",
+      "zhDef": "逐渐侵蚀；慢性损耗（指生活质量、身体机能或牙釉质在长期低度损耗下不知不觉被蚕食、削弱的过程）",
+      "example": "Unchecked desk posture and chronic rhinitis cause a steady erosion of daily energy and sleep quality.",
+      "docQuote": "Most quality-of-life erosion between age 30 and 45 does not come from catastrophic illness—it comes from chronic low-grade hardware degradation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "catastrophic",
+      "term": "catastrophic",
+      "forms": [
+        "catastrophic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌkæt.əˈstrɒf.ɪk/",
+      "usIpa": "/ˌkæt̬.əˈstrɑː.fɪk/",
+      "enDef": "involving or causing sudden, extreme, and often irreversible damage, ruin, or medical crisis",
+      "zhDef": "灾难性的；毁灭性的；重疾突发的（指突发的重大疾病或不可逆的严重结构损伤）",
+      "example": "Preventive rehab stops minor tendon overload from escalating into a catastrophic rupture.",
+      "docQuote": "Most quality-of-life erosion between age 30 and 45 does not come from catastrophic illness—it comes from chronic low-grade hardware degradation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tough-out",
+      "term": "tough out",
+      "forms": [
+        "tough out",
+        "toughing out",
+        "toughed out"
+      ],
+      "pos": "phrasal verb [T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/tʌf aʊt/",
+      "usIpa": "/tʌf aʊt/",
+      "enDef": "to endure or push stubbornly through a painful or difficult situation without seeking proper treatment or relief",
+      "zhDef": "硬扛；死撑；咬牙硬挺（指面对身体疼痛或劳损时不科学就医干预，凭毅力盲目死撑）",
+      "example": "Trying to tough out a sudden unilateral hearing drop for three days can cost you permanent auditory recovery.",
+      "docQuote": "it comes from chronic low-grade hardware degradation that engineers either tough out (硬扛), mistreat at street-corner massage parlors (盲目正骨按残), or overpay RMB 20,000 for",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "massage-parlor",
+      "term": "massage parlor",
+      "forms": [
+        "massage parlor",
+        "massage parlors",
+        "parlor",
+        "parlors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈmæs.ɑːʒ ˌpɑː.lər/",
+      "usIpa": "/məˈsɑːʒ ˌpɑːr.lɚ/",
+      "enDef": "a commercial street-side establishment offering recreational massage or non-medical bodywork, lacking medical imaging or licensed physical therapy credentials",
+      "zhDef": "街边按摩店；推拿养生馆（无医学影像诊断与正规康复资质的商业按摩场所，切忌在此进行颈椎顿挫扳动或盲目暴力正骨）",
+      "example": "Never allow an unlicensed street massage parlor to perform high-velocity neck thrusts on an acute stiff neck.",
+      "docQuote": "it comes from chronic low-grade hardware degradation that engineers either tough out (硬扛), mistreat at street-corner massage parlors (盲目正骨按残)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tendon",
+      "term": "tendon",
+      "forms": [
+        "tendon",
+        "tendons",
+        "Tendons"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈten.dən/",
+      "usIpa": "/ˈten.dən/",
+      "enDef": "a tough, fibrous cord of dense collagen tissue that connects muscle to bone and transmits mechanical force across a joint",
+      "zhDef": "肌腱；蹄筋（连接肌肉与骨骼、传递收缩力量的致密胶原纤维束，血液供应极少，需靠离心与等长力学负荷刺激重塑）",
+      "example": "Heavy slow resistance training thickens and stiffens tendons far more effectively than passive stretching.",
+      "docQuote": "Treat your tendons, spine, retina, enamel, nasal mucosa, scalp follicles, and Shanghai hospital routing with evidence-based clinical engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "retina",
+      "term": "retina",
+      "forms": [
+        "retina",
+        "retinal",
+        "Retinal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Ophthalmology & Preventive Dentistry",
+      "ukIpa": "/ˈret.ɪ.nə/",
+      "usIpa": "/ˈret.ən.ə/",
+      "enDef": "the thin, light-sensitive neural membrane lining the inner back wall of the eyeball that converts optical images into electrical signals sent via the optic nerve to the brain",
+      "zhDef": "视网膜（眼球后壁内侧负责感光的神经薄膜，宛如相机的底片；高度近视者因眼轴拉长会导致周边视网膜变薄甚至裂孔）",
+      "example": "An elongated eyeball stretches the peripheral retina thin, making annual dilated fundus exams essential for high myopes.",
+      "docQuote": "Treat your tendons, spine, retina, enamel, nasal mucosa, scalp follicles, and Shanghai hospital routing with evidence-based clinical engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "enamel",
+      "term": "enamel",
+      "forms": [
+        "enamel"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Ophthalmology & Preventive Dentistry",
+      "ukIpa": "/ɪˈnæm.əl/",
+      "usIpa": "/ɪˈnæm.əl/",
+      "enDef": "the densely mineralized, translucent outer protective layer covering the crown of a tooth—the hardest substance in the human body, yet non-regenerating once worn away or cavitated",
+      "zhDef": "牙釉质；珐琅质（覆盖在牙冠最外层的坚硬矿化保护层，一旦被酸蚀蛀穿或横向刷牙磨出楔状缺损便无法自我再生）",
+      "example": "Fluoride ions integrate into microscopic surface defects to harden tooth enamel against bacterial acid.",
+      "docQuote": "Treat your tendons, spine, retina, enamel, nasal mucosa, scalp follicles, and Shanghai hospital routing with evidence-based clinical engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mucosa",
+      "term": "mucosa",
+      "forms": [
+        "mucosa",
+        "nasal mucosa",
+        "mucosal"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/mjuːˈkəʊ.sə/",
+      "usIpa": "/mjuːˈkoʊ.sə/",
+      "enDef": "the moist epithelial tissue membrane that lines internal body cavities and passages exposed to the exterior, such as the nasal passages, mouth, and gastrointestinal tract",
+      "zhDef": "黏膜（覆盖在鼻腔、口腔及消化道内壁的湿润上皮组织，如鼻黏膜在接触过敏原或滥用减充血剂时易发生水肿与损伤）",
+      "example": "Warm isotonic saline gently washes allergens off the nasal mucosa without damaging its microscopic cilia.",
+      "docQuote": "Treat your tendons, spine, retina, enamel, nasal mucosa, scalp follicles, and Shanghai hospital routing with evidence-based clinical engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "follicle",
+      "term": "follicle",
+      "forms": [
+        "follicle",
+        "follicles",
+        "scalp follicles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/ˈfɒl.ɪ.kəl/",
+      "usIpa": "/ˈfɑː.lɪ.kəl/",
+      "enDef": "a tiny tubular sheath and dermal papilla embedded in the skin from which a hair shaft grows and into which sebaceous oil glands open",
+      "zhDef": "毛囊（真皮层内孕育毛发并连接皮脂腺的微小管状结构；雄脱早期毛囊只是萎缩变小，一旦彻底纤维化闭合则任何药物均无法再生新发）",
+      "example": "Starting finasteride while hair follicles are still alive reverses miniaturization before permanent fibrosis sets in.",
+      "docQuote": "Treat your tendons, spine, retina, enamel, nasal mucosa, scalp follicles, and Shanghai hospital routing with evidence-based clinical engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hypertrophy",
+      "term": "hypertrophy",
+      "forms": [
+        "hypertrophy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/haɪˈpɜː.trə.fi/",
+      "usIpa": "/haɪˈpɝː.trə.fi/",
+      "enDef": "the enlargement and growth of skeletal muscle tissue through an increase in the cross-sectional size of its constituent muscle fibers in response to progressive resistance training",
+      "zhDef": "（肌肉）肥大，肌纤维增粗（通过渐进抗阻力量训练使骨骼肌横截面积增大的生理适应过程）",
+      "example": "Chasing chest hypertrophy without matching upper-back pulling volume frequently leads to rounded shoulders and impingement.",
+      "docQuote": "while lean-muscle-and-physique governs hypertrophy and body composition. Neither covers what to do on Tuesday morning when:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "de-quervains",
+      "term": "De Quervain's",
+      "forms": [
+        "De Quervain's",
+        "De Quervain's tenosynovitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/də ˈkɜː.veɪnz/",
+      "usIpa": "/də kɚˈveɪnz/",
+      "enDef": "stenosing tenosynovitis of the two thumb tendons passing through the first dorsal compartment on the thumb side of the wrist, provoked by repetitive phone scrolling or awkward trackpad thumb reach",
+      "zhDef": "德奎尔万氏腱鞘炎；桡骨茎突狭窄性腱鞘炎（俗称“妈妈手”或大拇指腱鞘炎，手腕拇指侧肌腱鞘管因高频滑手机或触控板操作引发的卡压剧痛）",
+      "example": "A positive Finkelstein thumb-tuck test confirms De Quervain's tenosynovitis at the radial styloid.",
+      "docQuote": "You wake up unable to turn your head (急性落枕), your mouse wrist burns with De Quervain's / lateral epicondylalgia (腱鞘炎/网球肘), or a heavy deadlift tweaks your L4–L5 lumbar facet.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tweak",
+      "term": "tweak",
+      "forms": [
+        "tweak",
+        "tweaks",
+        "tweaked"
+      ],
+      "pos": "verb [T] / noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/twiːk/",
+      "usIpa": "/twiːk/",
+      "enDef": "to suddenly twist, pinch, or mildly strain a muscle, joint capsule, or spinal segment during a movement, causing acute localized pain or protective spasm",
+      "zhDef": "（动作不慎）扭伤，闪到，拉伤（熟词僻义：除“微调代码”外，在运动医学口语中常指深蹲硬拉或转身时突然“闪了腰”或扭到小关节）",
+      "example": "Losing intra-abdominal bracing at the bottom of a heavy squat can easily tweak a lumbar facet joint.",
+      "docQuote": "You wake up unable to turn your head (急性落枕), your mouse wrist burns with De Quervain's / lateral epicondylalgia (腱鞘炎/网球肘), or a heavy deadlift tweaks your L4–L5 lumbar facet.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "lumbar-facet",
+      "term": "lumbar facet",
+      "forms": [
+        "lumbar facet",
+        "facet"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈlʌm.bər ˈfæs.ɪt/",
+      "usIpa": "/ˈlʌm.bɑːr ˈfæs.ət/",
+      "enDef": "any of the paired small stabilizing synovial joints on the back (posterior) side of the lower-back vertebrae that guide spinal motion and can pinch or lock under hyperextension or twisting loads",
+      "zhDef": "腰椎小关节；腰椎关节突关节（位于腰椎椎体后侧成对的导向滑膜关节，硬拉塌腰或过度反弓时极易发生小关节卡压与急性腰肌保护性痉挛）",
+      "example": "Acute localized back pain after an arched overhead press often stems from a pinched lumbar facet rather than a ruptured disc.",
+      "docQuote": "or a heavy deadlift tweaks your L4–L5 lumbar facet.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "floater",
+      "term": "floater",
+      "forms": [
+        "floater",
+        "floaters",
+        "Floaters"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Ophthalmology & Preventive Dentistry",
+      "ukIpa": "/ˈfləʊ.tər/",
+      "usIpa": "/ˈfloʊ.t̬ɚ/",
+      "enDef": "a microscopic clump of condensed collagen fibers drifting inside the eye's vitreous gel that casts a translucent cobweb, dot, or thread-like shadow across the visual field",
+      "zhDef": "飞蚊症黑影；玻璃体混浊漂浮物（玻璃体液化凝结成的胶原纤维碎屑投射在视网膜上的半透明蚊影；若短期内如墨汁大雨般暴增伴闪光感，须立即急诊排查视网膜裂孔）",
+      "example": "A few stable translucent floaters are benign vitreous aging, but a sudden shower of new floaters with flashes is a retinal emergency.",
+      "docQuote": "Floaters (飞蚊症) flash in a -6.00 D myopic eye, a wisdom tooth pericoronitis flares up before a flight, or springtime allergic rhinitis (过敏性鼻炎) ruins deep sleep.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "myopic",
+      "term": "myopic",
+      "forms": [
+        "myopic",
+        "myopia",
+        "Myopia"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Ophthalmology & Preventive Dentistry",
+      "ukIpa": "/maɪˈɒp.ɪk/",
+      "usIpa": "/maɪˈɑː.pɪk/",
+      "enDef": "nearsighted; having an elongated eyeball axial length that focuses distant light rays in front of the retina rather than directly on it",
+      "zhDef": "近视的（指眼轴过长导致远处平行光线聚焦在视网膜前方的屈光状态，600度以上属高度近视）",
+      "example": "Even after laser refractive surgery, a previously highly myopic eye retains an elongated axial length and thin peripheral retina.",
+      "docQuote": "Floaters (飞蚊症) flash in a -6.00 D myopic eye, a wisdom tooth pericoronitis flares up before a flight",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "flare-up",
+      "term": "flare up",
+      "forms": [
+        "flare up",
+        "flares up",
+        "flared up",
+        "flare-up",
+        "flare-ups"
+      ],
+      "pos": "phrasal verb [I] / noun [C]",
+      "cefr": "B2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/fleər ʌp/",
+      "usIpa": "/fler ʌp/",
+      "enDef": "of a dormant or chronic medical condition, inflammation, or pain: to suddenly worsen or return with acute intensity",
+      "zhDef": "（慢性病痛或炎症）急性发作，复发加剧（如智齿冠周炎、过敏性鼻炎、脂溢性皮炎或肌腱疼痛在诱因刺激下突然加重）",
+      "example": "Sleep deprivation before a product launch frequently triggers a wisdom-tooth pericoronitis flare-up.",
+      "docQuote": "Floaters (飞蚊症) flash in a -6.00 D myopic eye, a wisdom tooth pericoronitis flares up before a flight, or springtime allergic rhinitis (过敏性鼻炎) ruins deep sleep.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "temple-anatomy",
+      "term": "temple",
+      "forms": [
+        "temple",
+        "temples",
+        "M-temple",
+        "M-temples"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "anatomical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/ˈtem.pəl/",
+      "usIpa": "/ˈtem.pəl/",
+      "enDef": "the flat lateral region on either side of the forehead between the outer corner of the eye and the upper hairline, where male androgenetic alopecia typically begins to recede into an M-shape",
+      "zhDef": "太阳穴；额角；鬓角上缘（熟词僻义：除“寺庙”外，解剖学指前额两侧太阳穴与发际线转角区，是男性30岁后M型脱发最先退缩的部位）",
+      "example": "Receding frontal temples are often the earliest visible sign of dihydrotestosterone-driven follicle miniaturization.",
+      "docQuote": "Male temples subtly miniaturize at 32+ (雄激素性脱发早期), or you stand inside a crowded hospital lobby",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "miniaturize",
+      "term": "miniaturize",
+      "forms": [
+        "miniaturize",
+        "miniaturizes",
+        "miniaturized",
+        "miniaturization"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/ˈmɪn.ɪ.tʃər.aɪz/",
+      "usIpa": "/ˈmɪn.i.ə.tʃɚ.aɪz/",
+      "enDef": "in dermatology, for hair follicles under androgenic influence to progressively shrink across successive growth cycles, producing ever-thinner, shorter hair shafts until only microscopic fuzz remains",
+      "zhDef": "（毛囊）微小化，萎缩退化（在雄激素DHT作用下，毛囊生长期缩短、体积逐代缩小，使粗硬终毛逐渐变细软绒毛的病理过程）",
+      "example": "When over twenty percent of hairs in a scalp zone miniaturize on dermoscopy, clinical androgenetic alopecia is confirmed.",
+      "docQuote": "Male temples subtly miniaturize at 32+ (雄激素性脱发早期), or you stand inside a crowded hospital lobby",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage",
+        "Triage"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Shanghai Grade-3A Hospital Navigation",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/triˈɑːʒ/",
+      "enDef": "the clinical process of rapidly sorting symptoms by urgency and organ system to determine whether a patient needs immediate emergency-room rescue, targeted specialist diagnostics, or conservative self-rehab",
+      "zhDef": "（医疗）分诊，病情轻重缓急研判（根据危险红线症状判断是立即冲三甲急诊抢救黄金窗、挂专科门诊，还是居家执行循证康复）",
+      "example": "Accurate symptom triage distinguishes a harmless stiff neck from a neurological emergency requiring immediate hospital imaging.",
+      "docQuote": "First Principles of Tissue Repair & Clinical Triage",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "intervertebral-disc",
+      "term": "intervertebral disc",
+      "forms": [
+        "intervertebral disc",
+        "intervertebral discs",
+        "discs",
+        "disc"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌɪn.tə.vɜːˈtiː.brəl ˈdɪsk/",
+      "usIpa": "/ˌɪn.t̬ɚ.vɝːˈtiː.brəl ˈdɪsk/",
+      "enDef": "a fibrocartilaginous shock-absorbing cushion with a gel-like central nucleus pulposus and tough outer annulus fibrosus situated between adjacent vertebrae of the spine",
+      "zhDef": "椎间盘（位于相邻椎骨之间、由外层纤维环与中央胶冻状髓核构成的减震软骨垫；久坐弯腰驼背会把髓核向后挤压导致膨出或突出）",
+      "example": "Brisk daily walking gently pumps fluid and nutrients into avascular lumbar intervertebral discs.",
+      "docQuote": "Tendons, intervertebral discs, and articular cartilage are mechanotransductive tissues—complete bed rest (绝对静养躺平) starves avascular tendons/discs of nutrient diffusion",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mechanotransductive",
+      "term": "mechanotransductive",
+      "forms": [
+        "mechanotransductive",
+        "mechanotransduction"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌmek.ə.nəʊ.trænzˈdʌk.tɪv/",
+      "usIpa": "/ˌmek.ə.noʊ.trænzˈdʌk.tɪv/",
+      "enDef": "converting mechanical tension and compression forces into biochemical cellular signals that direct tissue synthesis, collagen alignment, and structural remodeling",
+      "zhDef": "力学转导的；将机械负荷转化为细胞修复信号的（指肌腱、软骨与椎间盘必须接受适度牵拉或负荷刺激，细胞才会合成并整齐排列胶原蛋白）",
+      "example": "Because tendons are mechanotransductive tissues, controlled eccentric loading stimulates tenocytes to lay down aligned collagen fibers.",
+      "docQuote": "Tendons, intervertebral discs, and articular cartilage are mechanotransductive tissues—complete bed rest (绝对静养躺平) starves avascular tendons/discs of nutrient diffusion",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "avascular",
+      "term": "avascular",
+      "forms": [
+        "avascular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/eɪˈvæs.kjʊ.lər/",
+      "usIpa": "/eɪˈvæs.kjə.lɚ/",
+      "enDef": "having few or no direct blood vessels, and therefore relying on cyclic mechanical compression and diffusion from surrounding fluids for oxygen and nutrient supply",
+      "zhDef": "无血管的；乏血管供血的（如关节软骨、椎间盘内层及肌腱核心区缺乏直接血管，需靠规律运动挤压扩散营养，故恢复比肌肉慢得多）",
+      "example": "Complete immobilization starves avascular cartilage and intervertebral discs of the cyclic pressure needed for nutrient diffusion.",
+      "docQuote": "complete bed rest (绝对静养躺平) starves avascular tendons/discs of nutrient diffusion and shrinks load capacity",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "micro-tear",
+      "term": "micro-tear",
+      "forms": [
+        "micro-tear",
+        "micro-tears"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈmaɪ.krəʊ.teər/",
+      "usIpa": "/ˈmaɪ.kroʊ.ter/",
+      "enDef": "a microscopic structural disruption of muscle or tendon collagen fibers caused by mechanical overload or aggressive stretching",
+      "zhDef": "微撕裂；显微纤维损伤（肌腱或肌肉纤维在过度负荷或暴力拉伸下产生的微观断裂，若盲目用筋膜枪猛击会进一步扩大损伤）",
+      "example": "Hammering an inflamed elbow tendon attachment with a percussion massage gun worsens collagen micro-tears.",
+      "docQuote": "whereas aggressive stretching or blind deep-tissue smashing (暴力筋膜枪打骨突) worsens micro-tears.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "isometric",
+      "term": "isometric",
+      "forms": [
+        "isometric",
+        "Isometric",
+        "isometrics"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌaɪ.səˈmet.rɪk/",
+      "usIpa": "/ˌaɪ.səˈmet.rɪk/",
+      "enDef": "involving muscular tension and force generation while the muscle length and joint angle remain completely stationary (such as a wall sit, plank, or static wrist hold)",
+      "zhDef": "等长的；静力性收缩的（关节角度不变、肌肉持续发力维持静态姿势的训练方式，如靠墙静蹲或平板支撑，是肌腱急性疼痛期镇痛与安全加载的首选）",
+      "example": "Isometric holds load the tendon safely without joint friction and calm cortical pain signaling.",
+      "docQuote": "Mild discomfort (<= 3/10 VAS) during controlled isometric or eccentric rehab is safe if and only if baseline morning stiffness the next day is equal to or better than yesterday.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "eccentric",
+      "term": "eccentric",
+      "forms": [
+        "eccentric",
+        "Eccentric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ɪkˈsen.trɪk/",
+      "usIpa": "/ɪkˈsen.trɪk/",
+      "enDef": "in biomechanics, referring to the controlled lengthening of a muscle-tendon unit while it is actively resisting an external load (the lowering or braking phase of a lift)",
+      "zhDef": "离心收缩的；受控缓慢放下的（熟词僻义：日常指“古怪的”，生物力学中指肌肉在持续发力制动的同时被缓慢拉长的阶段，是重塑受损肌腱胶原排列的黄金训练动作）",
+      "example": "Lowering a dumbbell over four seconds in an eccentric wrist extension stimulates disorganized tendon fibers to realign.",
+      "docQuote": "Mild discomfort (<= 3/10 VAS) during controlled isometric or eccentric rehab is safe if and only if baseline morning stiffness the next day is equal to or better than yesterday.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sprain",
+      "term": "sprain",
+      "forms": [
+        "sprain",
+        "sprains"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "B2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/spreɪn/",
+      "usIpa": "/spreɪn/",
+      "enDef": "a stretching or tearing injury of the fibrous ligaments that connect bone to bone across a joint capsule, distinguished from a muscle or tendon strain",
+      "zhDef": "（关节韧带）扭伤，崴伤（指连接骨与骨的韧带或关节囊受到过度牵拉损伤，如踝关节崴脚或腰椎小关节扭伤）",
+      "example": "Early gentle weight-bearing within pain limits heals routine ankle sprains faster than weeks of rigid immobilization.",
+      "docQuote": "Modern sports medicine retired aggressive icing + NSAIDs (RICE) for routine soft-tissue sprains because excessive anti-inflammatory suppression blunts macrophage-driven collagen remodeling",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blunt-verb",
+      "term": "blunt",
+      "forms": [
+        "blunt",
+        "blunts",
+        "blunted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/blʌnt/",
+      "usIpa": "/blʌnt/",
+      "enDef": "to weaken, dampen, or reduce the physiological sharpness, effectiveness, or intensity of a biological response or signal",
+      "zhDef": "削弱；钝化；抑制（熟词僻义：作动词指削弱生理反应或修复机制的强度，如大剂量消炎药会钝化巨噬细胞主导的组织重塑）",
+      "example": "Taking high-dose NSAIDs around the clock after a minor workout strain can blunt natural tendon adaptation.",
+      "docQuote": "because excessive anti-inflammatory suppression blunts macrophage-driven collagen remodeling:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "remodeling",
+      "term": "remodeling",
+      "forms": [
+        "remodeling",
+        "remodel",
+        "remodels"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌriːˈmɒd.əl.ɪŋ/",
+      "usIpa": "/ˌriːˈmɑː.dəl.ɪŋ/",
+      "enDef": "the biological phase of tissue healing in which immature, haphazardly laid collagen fibers are progressively cross-linked and reorganized along lines of mechanical stress",
+      "zhDef": "（组织/胶原纤维的）重塑，改建（损伤修复后期，原本杂乱脆弱的新生胶原纤维在科学力学负荷牵引下重新沿受力方向整齐排列并强化抗拉强度的过程）",
+      "example": "Tendon collagen remodeling requires six to twelve weeks of progressive mechanical loading.",
+      "docQuote": "because excessive anti-inflammatory suppression blunts macrophage-driven collagen remodeling:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "neuromuscular",
+      "term": "neuromuscular",
+      "forms": [
+        "neuromuscular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˌnjʊə.rəʊˈmʌs.kjʊ.lər/",
+      "usIpa": "/ˌnʊr.oʊˈmʌs.kjə.lɚ/",
+      "enDef": "relating to the coordinated interaction between motor nerves and muscles that governs joint stability, proprioception, and precise movement timing",
+      "zhDef": "神经肌肉的；神经肌肉协同控制的（大脑运动神经对深层稳定肌群招募时机与本体感觉的精准协调控制）",
+      "example": "Single-leg balance drills rebuild neuromuscular control of the hip and knee after a patellar flare-up.",
+      "docQuote": "Vascularisation (pain-free Zone 2 cardio boosts blood flow) -> Exercise (eccentric + neuromuscular control).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "saddle-numbness",
+      "term": "saddle numbness",
+      "forms": [
+        "saddle numbness",
+        "Saddle numbness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈsæd.əl ˌnʌm.nəs/",
+      "usIpa": "/ˈsæd.əl ˌnʌm.nəs/",
+      "enDef": "loss of sensation across the groin, buttocks, perineum, and inner thighs—the areas that would touch a horse's saddle—indicating acute cauda equina spinal nerve compression",
+      "zhDef": "鞍区麻木（会阴部、臀部内侧及大腿根部等“骑马接触马鞍区域”失去知觉，是马尾神经综合征的危急红线症状，须在数小时内急诊手术减压以防永久大小便失禁）",
+      "example": "Lower-back pain accompanied by saddle numbness or urinary retention requires immediate emergency spinal decompression.",
+      "docQuote": "Saddle numbness / Bladder issue Radiating arm/leg weakness Curtain shadow / Lightning flashes in eye",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unilateral",
+      "term": "unilateral",
+      "forms": [
+        "unilateral",
+        "Unilateral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/ˌjuː.nɪˈlæt.ər.əl/",
+      "usIpa": "/ˌjuː.nəˈlæt̬.ɚ.əl/",
+      "enDef": "affecting or occurring on only one side of the body, such as sudden hearing loss in a single ear or tingling down one arm",
+      "zhDef": "单侧的（仅发生在身体一侧的症状，如突发单侧耳闷耳鸣或单侧手臂放射麻木，常提示局部神经或血管病变）",
+      "example": "Sudden unilateral hearing loss in one ear must be treated at an ENT emergency room within seventy-two hours.",
+      "docQuote": "Sudden unilateral hearing drop (< 72h)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "patellofemoral",
+      "term": "patellofemoral",
+      "forms": [
+        "patellofemoral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/pəˌtel.əʊˈfem.ər.əl/",
+      "usIpa": "/pəˌtel.oʊˈfem.ɚ.əl/",
+      "enDef": "relating to the articulation between the kneecap (patella) and the trochlear groove of the thighbone (femur), where poor hip stabilization causes anterior knee ache on stairs or squats",
+      "zhDef": "髌股关节的（髌骨与股骨滑车槽构成的关节面；当臀中肌薄弱导致膝内扣时，髌股关节面压强骤增，引发上下楼梯膝盖前侧酸痛即“跑步膝”）",
+      "example": "Strengthening the lateral hip abductors reduces patellofemoral joint stress when descending stairs.",
+      "docQuote": "shoulder impingement, McGill Big 3 lumbar rehab, and patellofemoral knee care",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "meibomian-gland",
+      "term": "meibomian gland",
+      "forms": [
+        "meibomian gland",
+        "Meibomian gland",
+        "Meibomian glands",
+        "meibomian glands"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Ophthalmology & Preventive Dentistry",
+      "ukIpa": "/maɪˈbəʊ.mi.ən ˌɡlænd/",
+      "usIpa": "/maɪˈboʊ.mi.ən ˌɡlænd/",
+      "enDef": "any of the vertical sebaceous glands embedded inside the upper and lower eyelids that secrete a protective lipid oil layer onto the tear film during every complete blink to prevent tear evaporation",
+      "zhDef": "睑板腺（排列于上下眼睑内、每次完全眨眼时挤出脂质油膜锁住泪液的腺体；程序员写代码眨眼减半会导致睑板腺油脂凝固堵塞，引发蒸发过强型干眼症）",
+      "example": "A forty-two-degree warm compress melts waxy blockages inside the meibomian glands and stabilizes the tear film.",
+      "docQuote": "Meibomian gland dry-eye physics, high-myopia (>= -5.00D) retinal detachment defense",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bone-setter",
+      "term": "bone-setter",
+      "forms": [
+        "bone-setter",
+        "bone-setters",
+        "Bone-Setters"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈbəʊnˌset.ər/",
+      "usIpa": "/ˈboʊnˌset̬.ɚ/",
+      "enDef": "a traditional or non-medical practitioner who performs manual joint manipulation and bone adjustment, often without diagnostic X-ray or MRI imaging",
+      "zhDef": "民间正骨师；跌打正骨师傅（未经现代医学影像排查便徒手实施顿挫扳动的人员；在未拍片排除椎间盘突出或椎动脉异常前盲目正骨极易致残）",
+      "example": "Letting non-medical bone-setters wrench your cervical spine without prior imaging risks catastrophic nerve or artery injury.",
+      "docQuote": "Never Let Non-Medical \"Bone-Setters\" Perform High-Velocity Cervical Manipulation (严禁盲目颈椎顿挫正骨)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cervical",
+      "term": "cervical",
+      "forms": [
+        "cervical",
+        "Cervical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/səˈvaɪ.kəl/",
+      "usIpa": "/ˈsɝː.vɪ.kəl/",
+      "enDef": "in orthopedics and neurology, relating to the seven vertebrae (C1–C7), discs, muscles, and nerve roots of the neck",
+      "zhDef": "颈部的；颈椎的（指C1至C7七节颈椎及其周围的神经根、椎间盘与深层颈屈肌群）",
+      "example": "Tucking the chin gently activates the deep cervical flexors and relieves load on the C5–C6 disc.",
+      "docQuote": "Never Let Non-Medical \"Bone-Setters\" Perform High-Velocity Cervical Manipulation (严禁盲目颈椎顿挫正骨)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "brainstem",
+      "term": "brainstem",
+      "forms": [
+        "brainstem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Musculoskeletal Pain & Rehab",
+      "ukIpa": "/ˈbreɪn.stem/",
+      "usIpa": "/ˈbreɪn.stem/",
+      "enDef": "the stalk-like base of the brain connecting the cerebrum and cerebellum to the spinal cord, which controls vital autonomic functions such as breathing, heart rate, swallowing, and consciousness",
+      "zhDef": "脑干（连接大脑与脊髓的生命中枢，掌管呼吸、心跳与吞咽；由穿行颈椎的椎动脉供血，一旦暴力扳脖子引发椎动脉夹层血栓脱落，即可导致致命的脑干卒中）",
+      "example": "A blood clot migrating from a torn vertebral artery can cause a devastating brainstem stroke.",
+      "docQuote": "Vertebral artery dissection (椎动脉夹层) causes brainstem stroke in young adults every year.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tonic",
+      "term": "tonic",
+      "forms": [
+        "tonic"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/ˈtɒn.ɪk/",
+      "usIpa": "/ˈtɑː.nɪk/",
+      "enDef": "a topical liquid preparation or herbal lotion marketed to invigorate, restore, or stimulate the scalp or body, often lacking pharmaceutical efficacy",
+      "zhDef": "滋补液；生发水/育发液（常指宣传具有防脱生发或滋补功效的草本涂抹液；若无国药准字号，仅属普通化妆品，无法阻断DHT毛囊萎缩）",
+      "example": "Spending thousands on cosmetic herbal hair regrowth tonics delays proven finasteride and minoxidil treatment.",
+      "docQuote": "Packaging sold on livestream e-commerce as \"miracle rhinitis spray,\" \"herbal hair regrowth tonic,\" or \"probiotic whitening paste\" without a 国药准字 approval number has zero clinical efficacy mandate",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "efficacy",
+      "term": "efficacy",
+      "forms": [
+        "efficacy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Shanghai Grade-3A Hospital Navigation",
+      "ukIpa": "/ˈef.ɪ.kə.si/",
+      "usIpa": "/ˈef.ə.kə.si/",
+      "enDef": "the scientifically demonstrated capacity of a drug, medical device, or therapeutic intervention to produce its intended beneficial clinical result under controlled trials",
+      "zhDef": "（药物或疗法的）临床疗效，有效性（经受控临床试验验证的治疗效果，唯有“国药准字”药品受国家药监局严格疗效审批监管）",
+      "example": "Always verify whether a product carries an NMPA drug approval number that guarantees clinical efficacy.",
+      "docQuote": "without a 国药准字 approval number has zero clinical efficacy mandate—and illegal 消字号 creams often spike potent clobetasol steroids or heavy metals.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "spike-adulterate",
+      "term": "spike",
+      "forms": [
+        "spike",
+        "spiked",
+        "spikes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/spaɪk/",
+      "usIpa": "/spaɪk/",
+      "enDef": "to secretly adulterate or lace a product, food, or cosmetic cream with an undeclared potent drug, steroid, or chemical so it produces deceptive rapid effects",
+      "zhDef": "偷偷掺入；非法添加（违禁猛药或激素）（熟词僻义：除“峰值飙升”外，作及物动词常指在“纯植物消字号”药膏中暗中非法掺入强效激素）",
+      "example": "Unregulated herbal eczema creams frequently spike super-potent steroids that trigger severe facial rebound dermatitis.",
+      "docQuote": "without a 国药准字 approval number has zero clinical efficacy mandate—and illegal 消字号 creams often spike potent clobetasol steroids or heavy metals.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clobetasol",
+      "term": "clobetasol",
+      "forms": [
+        "clobetasol"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "ENT, Dermatology & Hairline Defense",
+      "ukIpa": "/kləʊˈbet.ə.sɒl/",
+      "usIpa": "/kloʊˈbet̬.ə.sɔːl/",
+      "enDef": "an ultra-high-potency Class I topical corticosteroid (clobetasol propionate) reserved for short-term prescription use on thick plaques, which causes severe skin atrophy and steroid rosacea if applied unknowingly to the face",
+      "zhDef": "氯倍他索（超强效一类外用糖皮质激素；常被不法“消字号”抑菌膏偷偷添加以制造“一抹即消”假象，长期涂抹面部会导致毁容性的激素依赖性皮炎与皮肤萎缩）",
+      "example": "Never apply unknown antibacterial creams to your face, as they often contain undeclared clobetasol.",
+      "docQuote": "and illegal 消字号 creams often spike potent clobetasol steroids or heavy metals.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "orthopedic",
+      "term": "orthopedic",
+      "forms": [
+        "orthopedic",
+        "orthopedics",
+        "Orthopedics"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Shanghai Grade-3A Hospital Navigation",
+      "ukIpa": "/ˌɔː.θəˈpiː.dɪk/",
+      "usIpa": "/ˌɔːr.θəˈpiː.dɪk/",
+      "enDef": "relating to the medical and surgical specialty concerned with disorders, trauma, and reconstruction of the bones, joints, spine, ligaments, and muscles",
+      "zhDef": "骨科的；矫形外科的（诊治骨骼、关节、脊柱、韧带与肌肉创伤及退行性疾病的医学专科，上海六院与长征医院为此领域全国标杆）",
+      "example": "Shanghai Sixth People's Hospital is China's top referral center for complex orthopedic trauma and joint reconstruction.",
+      "docQuote": "For anything involving surgical judgment, retinal lasers, root-canal complexity, orthopedic MRI interpretation, or pathology, Shanghai's national-tier Grade-3A specialty centers (国家医学中心) cost RMB 25–50",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pathology",
+      "term": "pathology",
+      "forms": [
+        "pathology",
+        "pathological",
+        "Pathological"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Shanghai Grade-3A Hospital Navigation",
+      "ukIpa": "/pəˈθɒl.ə.dʒi/",
+      "usIpa": "/pəˈθɑː.lə.dʒi/",
+      "enDef": "the microscopic and molecular examination of biopsied tissue or excised lesions to establish a definitive gold-standard diagnosis, or the underlying structural abnormality of a disease itself",
+      "zhDef": "病理学；组织病理诊断；器质性病变（切除肿物或活检后在显微镜下判定良恶性的最终医学“金标准”，亦指疾病背后的器质性病变）",
+      "example": "Whenever a suspect mole is surgically excised, sending the specimen for histopathology provides a definitive diagnosis.",
+      "docQuote": "For anything involving surgical judgment, retinal lasers, root-canal complexity, orthopedic MRI interpretation, or pathology, Shanghai's national-tier Grade-3A specialty centers (国家医学中心) cost RMB 25–50",
+      "sourceModule": "00-README"
+    },
+    {
       "id": "analgesia",
       "term": "analgesia",
       "forms": [

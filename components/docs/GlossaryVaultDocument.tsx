@@ -765,6 +765,7 @@ export function GlossaryVaultDocument({
                     <CambridgeTermCard
                       key={entry.id}
                       idAttribute={`term-${entry.id}`}
+                      className="[content-visibility:auto] [contain-intrinsic-size:auto_280px]"
                       entry={entry}
                       category={file.category}
                       moduleTitle={fileTitleBySlug.get(modSlug)}
