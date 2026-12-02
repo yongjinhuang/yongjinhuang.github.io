@@ -47,10 +47,19 @@ const CATEGORY_LABELS: Record<string, string> = {
 
   // Mental Models: Code, Frameworks & Business
   'ai-era-code-xray': 'Post-Syntax Code X-Ray & Invariants',
+  'auth-security-and-trust-boundaries':
+    'Auth & Security: Keys, Valets & Bouncers',
   'business-domain-primitives': 'Business Logic: Ledgers, Sagas & Permissions',
+  'engineering-judgment-and-evolution':
+    'Engineering Judgment: Fences, Doors & Simplicity',
   'frontend-and-ui-physics': 'Frontend Frameworks, Reactivity & Frame Physics',
+  'git-docker-and-infra-intuition':
+    'Git, Docker & Cloud: Snapshots, Apartments & Thermostats',
+  'http-network-and-browser-boundaries': 'Network, HTTP & Browser Boundaries',
+  'js-ts-runtime-intuition': 'JS & TS Runtime: Wires, Backpacks & Sets',
   'library-and-runtime-archetypes':
     'Library Archetypes: Onions, Hooks, ASTs & Streams',
+  'sql-and-database-intuition': 'Databases & SQL: Indexes, Locks & N+1',
   'state-caching-and-sync': 'State, Caching, Logs & Local-First Sync',
   'systems-thinking-and-tradeoffs':
     'Systems Thinking, Feedback Loops & Trade-Offs',
