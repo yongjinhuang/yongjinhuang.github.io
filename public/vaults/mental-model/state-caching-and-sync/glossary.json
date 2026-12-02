@@ -1,0 +1,753 @@
+{
+  "category": "state-caching-and-sync",
+  "title": "State, Caching & Sync Physics Glossary",
+  "description": "Cambridge-grade bilingual lexicon of derived state normalization, stale-while-revalidate caching, append-only logs, MVCC snapshots, CRDT convergence, and queueing theory.",
+  "entries": [
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "forms": [
+        "single source of truth"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/ˌsɪŋ.ɡəl ˌsɔːs əv ˈtruːθ/",
+      "usIpa": "/ˌsɪŋ.ɡəl ˌsɔːrs əv ˈtruːθ/",
+      "enDef": "the one authoritative location where a piece of data is stored and mutated, from which every other view or summary is derived",
+      "zhDef": "单一事实来源；唯一权威数据源（所有派生视图均由此计算得出）",
+      "example": "Treat the URL query string as your single source of truth for table filters so shared links always reproduce the exact same view.",
+      "docQuote": "Store the irreducible single source of truth once in normalized form, and let pure, deterministic selectors project every UI view on demand.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boil-down-to",
+      "term": "boil down to sth",
+      "forms": [
+        "boil down to",
+        "boils down to",
+        "boiled down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "usIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "enDef": "to have a single underlying cause, core principle, or essential choice once secondary details are stripped away",
+      "zhDef": "归根结底是；本质上归结为",
+      "example": "Most cache invalidation bugs boil down to storing the same entity under two uncoordinated keys.",
+      "docQuote": "Most frontend and distributed state bugs boil down to a single architectural sin: storing a derived answer alongside the raw facts that produced it.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "out-of-lockstep",
+      "term": "out of lockstep",
+      "forms": [
+        "out of lockstep",
+        "in lockstep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/ˌaʊt əv ˈlɒk.step/",
+      "usIpa": "/ˌaʊt əv ˈlɑːk.step/",
+      "enDef": "no longer updating or moving in strict coordination with another copy or component, resulting in state drift",
+      "zhDef": "步调脱节；失去严格同步（导致副本或状态之间产生偏差）",
+      "example": "Whenever a service writes to Redis and PostgreSQL without a transactional outbox, the two stores eventually drift out of lockstep.",
+      "docQuote": "When an engineer keeps items[], a copied selectedItem object, and a manual unreadCount integer in separate mutable slots, those silos inevitably drift out of lockstep.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "paper-over",
+      "term": "paper over sth",
+      "forms": [
+        "paper over",
+        "papers over",
+        "papering over",
+        "papered over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˈpeɪ.pər ˌəʊ.vər/",
+      "usIpa": "/ˈpeɪ.pɚ ˌoʊ.vɚ/",
+      "enDef": "to hide a fundamental structural flaw with superficial patches rather than fixing its underlying root cause",
+      "zhDef": "粉饰；掩盖；用表面补丁糊弄深层结构缺陷",
+      "example": "Adding an arbitrary timeout only papers over a race condition that will resurface on slower mobile devices.",
+      "docQuote": "To paper over the rift, teams add imperative useEffect listeners and ad-hoc setter patches.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "term": "combinatorial explosion",
+      "forms": [
+        "combinatorial explosion",
+        "combinatorial explosions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl ɪkˈsploʊ.ʒən/",
+      "enDef": "a rapid, unmanageable multiplication of possible states, edge cases, or update paths as new variables are added",
+      "zhDef": "组合爆炸（因变量或分支叠加导致状态空间与同步路径呈指数级激增）",
+      "example": "Replacing six independent boolean flags with a discriminated union prevents a combinatorial explosion of impossible UI states.",
+      "docQuote": "Under the hood, every new mutation path triggers a combinatorial explosion of bookkeeping, widening the blast radius until a routine delete leaves a zombie pointer masquerading as live data.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade-as",
+      "term": "masquerade as sth",
+      "forms": [
+        "masquerading as",
+        "masquerade as",
+        "masquerades as"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˌmæs.kəˈreɪd æz/",
+      "usIpa": "/ˌmæs.kəˈreɪd æz/",
+      "enDef": "to appear indistinguishable from something valid while actually having a different, stale, or broken underlying nature",
+      "zhDef": "伪装成；冒充为；以……的假象出现",
+      "example": "A cached HTTP 200 error envelope can masquerade as valid user profile data unless responses are validated at the edge.",
+      "docQuote": "Under the hood, every new mutation path triggers a combinatorial explosion of bookkeeping, widening the blast radius until a routine delete leaves a zombie pointer masquerading as live data.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reify",
+      "term": "reify",
+      "forms": [
+        "reify",
+        "reifies",
+        "reified",
+        "reifying"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/ˈriː.ɪ.faɪ/",
+      "usIpa": "/ˈriː.ə.faɪ/",
+      "enDef": "to turn an abstract relationship, derived calculation, or transient rule into a concrete, stored data object",
+      "zhDef": "具象化；物化（将抽象规则或派生计算结果固化为具体的数据结构或可变存储）",
+      "example": "Event sourcing reifies every state transition into a first-class domain record that can be inspected, replayed, or audited.",
+      "docQuote": "Whenever you reify a computed value into mutable storage, every write must remember to update N peers.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky abstraction",
+        "leaky abstractions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "enDef": "a wrapper or model that claims to hide underlying complexity, yet forces callers to confront those messy details when edge cases occur",
+      "zhDef": "抽象泄漏（未能彻底屏蔽底层机制，导致异常或边界场景下底层复杂性外露的设计）",
+      "example": "Remote procedure calls become a leaky abstraction the moment callers assume a network hop has the same reliability as a local function call.",
+      "docQuote": "Placing state in the wrong home creates a leaky abstraction that fights the platform:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "in-flight",
+      "term": "in-flight",
+      "forms": [
+        "in-flight",
+        "in flight"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Server Cache & SWR Lifecycle",
+      "ukIpa": "/ˌɪnˈflaɪt/",
+      "usIpa": "/ˌɪnˈflaɪt/",
+      "enDef": "currently traversing a network or executing asynchronously, having been initiated but not yet settled or acknowledged",
+      "zhDef": "在途的；执行中尚未完成的（指已发出但尚未收到响应的网络请求或并发事务）",
+      "example": "Aborting an in-flight search request whenever the user types a new character prevents stale results from flashing onscreen.",
+      "docQuote": "Five components mount on the same screen and fire five identical GET /user calls in unison instead of sharing one in-flight promise.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "Thundering-herd",
+        "thundering-herd",
+        "thundering herd",
+        "Thundering Herd",
+        "thundering herds"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Server Cache & SWR Lifecycle",
+      "ukIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːd/",
+      "usIpa": "/ˌθʌn.dɚ.ɪŋ ˈhɝːd/",
+      "enDef": "a sudden surge of many clients or threads waking up simultaneously to request the exact same uncached or contended resource",
+      "zhDef": "惊群效应（大量并发客户端或线程在同一时刻同时抢占或请求同一资源的雪崩现象）",
+      "example": "Adding randomized jitter to cache TTLs prevents a thundering herd from hammering the database when a hot key expires.",
+      "docQuote": "Thundering-herd stampedes: Five components mount on the same screen and fire five identical GET /user calls in unison instead of sharing one in-flight promise.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "clobber",
+      "term": "clobber",
+      "forms": [
+        "clobbering",
+        "clobber",
+        "clobbered",
+        "clobbers"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Server Cache & SWR Lifecycle",
+      "ukIpa": "/ˈklɒb.ər/",
+      "usIpa": "/ˈklɑː.bɚ/",
+      "enDef": "to accidentally overwrite newer or valid data in memory or storage, typically due to an unguarded write or out-of-order response",
+      "zhDef": "意外覆盖；冲掉（因乱序响应或无保护整包写入而抹掉较新的有效数据）",
+      "example": "Without an ETag precondition, a slow mobile tab saving old form data will silently clobber edits made minutes earlier on desktop.",
+      "docQuote": "Request A (?q=re, slow 600ms) resolves after Request B (?q=react, fast 90ms), silently clobbering fresh UI with an obsolete payload.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "grind-to-a-halt",
+      "term": "grind to a halt",
+      "forms": [
+        "grinds to a halt",
+        "grind to a halt",
+        "ground to a halt"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˌɡraɪnd tuː ə ˈhɒlt/",
+      "usIpa": "/ˌɡraɪnd tuː ə ˈhɑːlt/",
+      "enDef": "to slow down progressively under friction, resource exhaustion, or overload until forward progress stops completely",
+      "zhDef": "陷入瘫痪；逐渐慢下来直至彻底停摆",
+      "example": "When garbage-collection pauses exceed the load-balancer health timeout, the entire worker cluster grinds to a halt.",
+      "docQuote": "Without explicit freshness and garbage-collection leases, cached objects either linger forever out of lockstep with the backend or refetch on every tab switch until the API grinds to a halt.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "coalesce",
+      "term": "coalesce",
+      "forms": [
+        "coalesce",
+        "coalesces",
+        "coalesced",
+        "coalescing"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Server Cache & SWR Lifecycle",
+      "ukIpa": "/ˌkəʊ.əˈles/",
+      "usIpa": "/ˌkoʊ.əˈles/",
+      "enDef": "to merge multiple concurrent requests, small writes, or adjacent fragments into a single unified unit of work",
+      "zhDef": "合并；归并（将多个并发重复请求、零散写入或内存块聚合成单一操作）",
+      "example": "A singleflight cache layer coalesces dozens of concurrent reads for the same user profile into one upstream database query.",
+      "docQuote": "Trigger Mount 5 Components to watch five concurrent reads coalesce into a single wire packet",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "conflate",
+      "term": "conflate",
+      "forms": [
+        "conflate",
+        "conflates",
+        "conflated",
+        "conflating"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/kənˈfleɪt/",
+      "usIpa": "/kənˈfleɪt/",
+      "enDef": "to mistakenly treat two distinct concepts as if they were identical, blurring crucial differences in their lifecycle or behavior",
+      "zhDef": "混为一谈；混淆（误将两个生命周期或职责截然不同的概念当作同一回事）",
+      "example": "Developers frequently conflate data freshness with memory retention when tuning client-side query caches.",
+      "docQuote": "Engineers routinely conflate freshness with memory retention.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "escape-hatch",
+      "term": "escape hatch",
+      "forms": [
+        "escape hatch",
+        "escape hatches"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "usIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "enDef": "a deliberate fallback mechanism or safe bypass built into a system so callers can recover cleanly when optimistic assumptions fail",
+      "zhDef": "逃生通道；安全兜底机制（当常规抽象或乐观假设失效时用于安全回滚或绕行的出口）",
+      "example": "Saving the previous query snapshot before mutating state gives your UI a deterministic escape hatch if the server returns 500.",
+      "docQuote": "Never leave an optimistic mutation without an escape hatch.",
+      "sourceModule": "01-SERVER-CACHE-VS-CLIENT-STATE-STALE-WHILE-REVALIDATE"
+    },
+    {
+      "id": "peel-back",
+      "term": "peel back sth",
+      "forms": [
+        "Peel back",
+        "peel back",
+        "peeling back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Metaphors",
+      "ukIpa": "/ˌpiːl ˈbæk/",
+      "usIpa": "/ˌpiːl ˈbæk/",
+      "enDef": "to strip away surface syntax, branding, or domain jargon in order to inspect the fundamental mechanism beneath",
+      "zhDef": "剥开表象；层层剖析（拨开表面语法或领域行话以洞察底层本质机理）",
+      "example": "Peel back the ORM syntax and every pagination helper still translates into either an index cursor or an offset scan.",
+      "docQuote": "Peel back the domain jargon and PostgreSQL's Write-Ahead Log, Git's commit DAG, Kafka streams, and Redux reducers are isomorphic engines built on the same time-travel primitive.",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic",
+        "isomorphism",
+        "Isomorphism"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪk/",
+      "enDef": "sharing the exact same underlying structure and operational laws despite differing in surface appearance or terminology",
+      "zhDef": "同构的（表面形态或命名不同，但底层结构与演化规律完全一致的）",
+      "example": "A Redux reducer folding dispatched actions is structurally isomorphic to a database replaying write-ahead log records.",
+      "docQuote": "Peel back the domain jargon and PostgreSQL's Write-Ahead Log, Git's commit DAG, Kafka streams, and Redux reducers are isomorphic engines built on the same time-travel primitive.",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "in-place",
+      "term": "in-place",
+      "forms": [
+        "In-place",
+        "in-place",
+        "in place"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/ˌɪnˈpleɪs/",
+      "usIpa": "/ˌɪnˈpleɪs/",
+      "enDef": "mutating existing memory addresses or disk blocks directly rather than writing a new immutable version alongside the old data",
+      "zhDef": "原地的；就地覆写的（直接修改原内存或磁盘字节，而非追加不可变新版本）",
+      "example": "Sorting an array in-place saves memory allocation overhead at the cost of mutating the caller's original reference.",
+      "docQuote": "In-place mutation (UPDATE accounts SET balance = 630) suffers from structural amnesia: overwriting bytes in place destroys the causal history of how you arrived there",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only",
+        "Append-only"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/əˈpend ˌəʊn.li/",
+      "usIpa": "/əˈpend ˌoʊn.li/",
+      "enDef": "permitting new records to be written exclusively at the end of a log while forbidding any modification or deletion of earlier entries",
+      "zhDef": "仅追加的（只允许在日志尾部顺序写入新记录、禁止篡改历史条目的存储模式）",
+      "example": "An append-only audit ledger guarantees that even a compromised application node cannot silently alter past financial transactions.",
+      "docQuote": "Recording facts in an immutable, append-only log unlocks three superpowers under the hood:",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortizes",
+        "amortize",
+        "amortized",
+        "Amortized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread the cost of an expensive periodic operation—such as checkpointing, compaction, or buffer allocation—across many fast operations",
+      "zhDef": "分摊；平摊（将昂贵的周期性检查点、压缩或扩容开销均摊到大量高频操作上）",
+      "example": "Batching writes into a 4 KB memory buffer before flushing to disk amortizes syscall overhead across hundreds of log entries.",
+      "docQuote": "Every production log amortizes replay cost with periodic checkpoints + compaction:",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "compaction",
+      "term": "compaction",
+      "forms": [
+        "compaction",
+        "Compaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/kəmˈpæk.ʃən/",
+      "usIpa": "/kəmˈpæk.ʃən/",
+      "enDef": "the background process of reclaiming storage space in a log or engine by discarding obsolete versions while retaining the latest value per key",
+      "zhDef": "日志压缩；空间紧缩（后台清理已被覆盖的历史旧版本、仅保留各键最新有效状态以回收存储空间）",
+      "example": "Kafka log compaction retains at least the latest record per key so new consumers can bootstrap state without replaying years of history.",
+      "docQuote": "Every production log amortizes replay cost with periodic checkpoints + compaction:",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "supersede",
+      "term": "supersede",
+      "forms": [
+        "superseded",
+        "supersede",
+        "supersedes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Immutable Logs & MVCC",
+      "ukIpa": "/ˌsuː.pəˈsiːd/",
+      "usIpa": "/ˌsuː.pɚˈsiːd/",
+      "enDef": "to replace an older record, tuple version, or snapshot that has become obsolete because a newer committed version now exists",
+      "zhDef": "取代；使过时作废（因新提交版本的出现而使旧记录或旧元组被替代）",
+      "example": "Once every active reader advances past transaction 500, earlier row versions are superseded and safe for vacuum reclamation.",
+      "docQuote": "Once no active reader holds a snapshot older than tx = 10_000, superseded tuple versions (xmax <= 10_000) or overwritten Kafka keys are garbage-collected without breaking determinism.",
+      "sourceModule": "02-IMMUTABLE-APPEND-LOGS-AND-MVCC-TIME-TRAVEL"
+    },
+    {
+      "id": "commutativity",
+      "term": "commutativity",
+      "forms": [
+        "commutativity",
+        "commutative",
+        "commute"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Local-First Sync & CRDTs",
+      "ukIpa": "/kəˌmjuː.təˈtɪv.ə.ti/",
+      "usIpa": "/kəˌmjuː.t̬əˈtɪv.ə.t̬i/",
+      "enDef": "the algebraic property in which applying concurrent operations in any arrival order produces the exact same merged state",
+      "zhDef": "交换律；可交换性（无论并发操作以何种先后顺序到达各节点，合并结果均完全一致的性质）",
+      "example": "Set union enjoys natural commutativity, which is why adding tags on two offline devices merges cleanly without a central lock.",
+      "docQuote": "Distributed locks turn the speed of light into UI latency; commutativity turns latency into pure algebra.",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "Idempotent",
+        "idempotence"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local-First Sync & CRDTs",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same state whether an operation or packet is applied once or replayed multiple times over an unreliable network",
+      "zhDef": "幂等的（同一操作执行一次与重复重放多次所产生的系统状态完全相同）",
+      "example": "Attaching a unique client idempotency key makes payment retries idempotent even when the first HTTP acknowledgement drops.",
+      "docQuote": "When every mutation is modeled as an associative, commutative, and idempotent join over a semilattice",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "semilattice",
+      "term": "semilattice",
+      "forms": [
+        "semilattice",
+        "join-semilattice",
+        "join-semilattices"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Local-First Sync & CRDTs",
+      "ukIpa": "/ˌsem.iˈlæt.ɪs/",
+      "usIpa": "/ˌsem.iˈlæt̬.ɪs/",
+      "enDef": "a partially ordered algebraic structure in which any two divergent states share a unique least upper bound, guaranteeing deterministic convergence",
+      "zhDef": "半格（任意两个分叉状态都存在唯一最小上界的偏序代数结构，从数学上保证无锁合并收敛）",
+      "example": "Modeling replica state as a join-semilattice guarantees that merging divergent edits always climbs toward a single shared apex.",
+      "docQuote": "A state-based CRDT climbs monotonically up a join-semilattice; arrival order and duplicate retries never alter the apex.",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonically",
+        "monotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Local-First Sync & CRDTs",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "advancing strictly in a single direction—only ever increasing or growing—without ever stepping backward or retracting prior state",
+      "zhDef": "单调递增的；单向演进的（只朝同一方向推进、绝不回退或倒流的性质）",
+      "example": "Always measure request duration with a monotonic clock rather than the system wall clock, which NTP sync can jump backward.",
+      "docQuote": "A state-based CRDT climbs monotonically up a join-semilattice; arrival order and duplicate retries never alter the apex.",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonical",
+        "Canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "accepted as the official, authoritative, and standard representation of data when multiple views, drafts, or replicas exist",
+      "zhDef": "权威的；规范标准的（在多个副本、草稿或投影视图中作为基准事实的正式状态）",
+      "example": "Once the server commits the mutation, the optimistic draft is evicted in favor of the canonical database record.",
+      "docQuote": "Notice how operations cross the wire in opposite orders (ΔA → ΔB on Alice, ΔB → ΔA on Bob) yet land on the exact same canonical state",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Normalized State & Projections",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "short-lived and intentionally temporary, existing in memory only for a brief interaction before being discarded or committed",
+      "zhDef": "短暂的；瞬态的（仅在短时间交互或组件挂载期间驻留内存、无需持久化的临时状态）",
+      "example": "Tooltip hover state and unconfirmed optimistic mutations are ephemeral data that should never pollute durable storage.",
+      "docQuote": "Even without peer-to-peer gossip, client-server apps like Linear achieve instant feel by splitting canonical confirmed state from an ephemeral queue of unconfirmed optimistic mutations:",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "tombstone",
+      "term": "tombstone",
+      "forms": [
+        "tombstones",
+        "tombstone"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Local-First Sync & CRDTs",
+      "ukIpa": "/ˈtuːm.stəʊn/",
+      "usIpa": "/ˈtuːm.stoʊn/",
+      "enDef": "a lightweight marker retained in place of a deleted item so distributed replicas learn of the deletion rather than resurrecting the item during sync",
+      "zhDef": "墓碑标记（分布式系统或存储引擎中记录某条目已被删除的占位元数据，防止同步时被旧副本“复活”）",
+      "example": "Without a tombstone marker, an offline laptop syncing yesterday's snapshot would accidentally restore items a teammate deleted this morning.",
+      "docQuote": "CRDTs are not free magic; under the hood, every CRDT trades metadata overhead (vector clocks, causal dots, or tombstones) to buy lock-free determinism:",
+      "sourceModule": "03-LOCAL-FIRST-OPTIMISTIC-UI-AND-CRDT-CONVERGENCE"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable",
+        "Metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "trapped in a self-sustaining degraded state—such as a retry storm—that persists even after the original trigger or traffic spike disappears",
+      "zhDef": "亚稳态的（因重试风暴等正反馈循环而陷入自我维持的瘫痪状态，即便外部峰值消退也无法自行恢复）",
+      "example": "Unbounded client retries turned a ten-second network blip into a two-hour metastable outage across the checkout cluster.",
+      "docQuote": "A system becomes metastable when a temporary traffic spike triggers timeouts, callers retry on top of the still-draining backlog, and the service stays wedged at 0% goodput long after external traffic returns to normal.",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure",
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "explicit resistance signaled upstream by a saturated consumer so fast producers slow down or shed excess work before memory overflows",
+      "zhDef": "背压；反压（下游消费者接近饱和时向上游施加限流或拒收信号，防止队列无限膨胀导致内存耗尽）",
+      "example": "Bounded channels apply natural backpressure by blocking or rejecting upstream producers the instant the worker queue fills.",
+      "docQuote": "By Little’s Law (L = λ W), an unbounded queue never manufactures throughput—it only converts transient spikes into memory exhaustion and metastable failure unless backpressure sheds load at the gate.",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible",
+        "Irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˌɪr.ɪˈdjuː.sə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈduː.sə.bəl/",
+      "enDef": "impossible to simplify, compress, or eliminate any further without losing essential information or violating fundamental laws",
+      "zhDef": "不可约简的；最精简本质的（无法再进一步压缩或绕开的底层状态或物理铁律）",
+      "example": "Normalized schema design strips away redundant caches until only the irreducible facts of the domain remain.",
+      "docQuote": "Peel back that intuition and two irreducible queueing laws govern every thread pool, database connection pool, and LLM GPU batcher under the hood:",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "spare capacity left below a system's saturation limit that absorbs sudden micro-bursts of demand without queueing spikes",
+      "zhDef": "余量；缓冲空间（距离系统饱和上限所预留的安全空闲容量，用于吸收突发流量）",
+      "example": "Provisioning database primaries with at least thirty percent CPU headroom keeps tail latency flat during regional failover.",
+      "docQuote": "Engineers routinely assume that a service cruising at 65% CPU with 8 ms latency still has 35% of headroom left.",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "thrashing",
+      "term": "thrashing",
+      "forms": [
+        "thrashing",
+        "thrashes",
+        "thrash"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈθræʃ.ɪŋ/",
+      "usIpa": "/ˈθræʃ.ɪŋ/",
+      "enDef": "severe degradation where a system spends nearly all its cycles swapping context, invalidating CPU caches, or fighting over locks instead of doing productive work",
+      "zhDef": "颠簸；频繁争用抖动（系统将绝大部分算力耗费在上下文切换、缓存失效或锁竞争上，而非执行有效任务）",
+      "example": "Spinning up five hundred database connections on an eight-core host causes severe lock thrashing that halves query throughput.",
+      "docQuote": "Under Gunther’s Universal Scalability Law (USL), extra concurrency past physical core/lock parallelism does not merely plateau—coherency and lock thrashing (κN(N-1)) drive throughput retrograde:",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "retrograde",
+      "term": "retrograde",
+      "forms": [
+        "retrograde",
+        "Retrograde"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈret.rə.ɡreɪd/",
+      "usIpa": "/ˈret.rə.ɡreɪd/",
+      "enDef": "moving backward or declining into worse total throughput as more concurrent workers or connections are added past the contention peak",
+      "zhDef": "倒退的；逆行恶化的（并发度超过最优拐点后，系统总吞吐量随资源增加反而倒退下降的现象）",
+      "example": "Past thirty-two active worker threads, spinlock contention pushed database throughput into a steep retrograde collapse.",
+      "docQuote": "Under Gunther’s Universal Scalability Law (USL), extra concurrency past physical core/lock parallelism does not merely plateau—coherency and lock thrashing (κN(N-1)) drive throughput retrograde:",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of users, services, or state that can be damaged when a bug, bad deploy, or downstream brownout occurs",
+      "zhDef": "爆炸半径；故障波及范围（单次缺陷、错误变更或下游抖动所能影响的最大系统边界）",
+      "example": "Isolating background analytics on a dedicated read replica contains the blast radius of a runaway reporting query.",
+      "docQuote": "To contain the blast radius of a downstream brownout, place a bounded admission gate in front of your scarce pool so excess arrivals fail in <1 ms",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "load-shedding",
+      "term": "load shedding",
+      "forms": [
+        "Load Shedding",
+        "load shedding",
+        "sheds load",
+        "shed load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈləʊd ˌʃed.ɪŋ/",
+      "usIpa": "/ˈloʊd ˌʃed.ɪŋ/",
+      "enDef": "the deliberate fast rejection of excess or low-priority requests during overload so a service remains responsive for admitted traffic",
+      "zhDef": "负载削减；主动弃载（过载时快速拒绝超出容量或低优先级的请求，以保全核心流量的可用性与低延迟）",
+      "example": "Fast-fail load shedding at the ingress proxy kept checkout p99 latency under 40 ms while non-critical widgets degraded gracefully.",
+      "docQuote": "Then flip ON Load Shedding + Bounded Queue to watch fast-fail 429 admission control collapse tail latency back to safety.",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    },
+    {
+      "id": "goodput",
+      "term": "goodput",
+      "forms": [
+        "goodput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Contention, Queues & Backpressure",
+      "ukIpa": "/ˈɡʊd.pʊt/",
+      "usIpa": "/ˈɡʊd.pʊt/",
+      "enDef": "the rate of genuinely useful, successfully completed responses delivered to callers before deadlines expire, excluding wasted retries and timed-out work",
+      "zhDef": "有效吞吐量（扣除超时作废、重复重试与队列损耗后，真正按期成功交付给调用方的有效处理速率）",
+      "example": "Even though raw CPU utilization stayed at 100%, service goodput plunged to zero because every query finished after the caller's deadline.",
+      "docQuote": "A system becomes metastable when a temporary traffic spike triggers timeouts, callers retry on top of the still-draining backlog, and the service stays wedged at 0% goodput long after external traffic returns to normal.",
+      "sourceModule": "04-CONCURRENCY-CONTENTION-QUEUES-AND-LITTLES-LAW"
+    }
+  ]
+}

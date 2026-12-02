@@ -25,21 +25,35 @@ const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
 const VAULT_META: Record<string, { label: string; order: number }> = {
   interviews: { label: 'Technical Interviews', order: 1 },
-  'ai-agents': { label: 'AI, LLM & Agent Systems', order: 2 },
-  'systems-and-security': { label: 'Systems, Networking & Security', order: 3 },
-  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 4 },
-  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 5 },
-  'product-growth': { label: 'Product, Frontend & Career', order: 6 },
-  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 7 },
-  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 8 },
-  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 9 },
-  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 10 },
-  blog: { label: 'Blog & Notes', order: 11 },
+  'mental-model': {
+    label: 'Mental Models: Code, Frameworks & Business',
+    order: 2,
+  },
+  'ai-agents': { label: 'AI, LLM & Agent Systems', order: 3 },
+  'systems-and-security': { label: 'Systems, Networking & Security', order: 4 },
+  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 5 },
+  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 6 },
+  'product-growth': { label: 'Product, Frontend & Career', order: 7 },
+  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 8 },
+  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 9 },
+  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 10 },
+  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 11 },
+  blog: { label: 'Blog & Notes', order: 12 },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
   // Technical Interviews
   'ai-staff-interview-prep': '2027 AI & Staff Interview Prep',
+
+  // Mental Models: Code, Frameworks & Business
+  'ai-era-code-xray': 'Post-Syntax Code X-Ray & Invariants',
+  'business-domain-primitives': 'Business Logic: Ledgers, Sagas & Permissions',
+  'frontend-and-ui-physics': 'Frontend Frameworks, Reactivity & Frame Physics',
+  'library-and-runtime-archetypes':
+    'Library Archetypes: Onions, Hooks, ASTs & Streams',
+  'state-caching-and-sync': 'State, Caching, Logs & Local-First Sync',
+  'systems-thinking-and-tradeoffs':
+    'Systems Thinking, Feedback Loops & Trade-Offs',
   general: 'Project Deep-Dives & HR Prep',
   'system-design': 'System Design',
   'system-design-zh': 'System Design (中文)',

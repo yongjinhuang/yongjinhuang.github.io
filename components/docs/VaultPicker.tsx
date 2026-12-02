@@ -12,6 +12,7 @@ import {
   HiChevronDown,
   HiCommandLine,
   HiCpuChip,
+  HiCubeTransparent,
   HiLightBulb,
   HiRocketLaunch,
   HiServerStack,
@@ -24,6 +25,7 @@ import type { VaultInfo } from '@/types';
 
 export const VAULT_ICONS: Record<string, IconType> = {
   interviews: HiAcademicCap,
+  'mental-model': HiCubeTransparent,
   'ai-agents': HiCpuChip,
   'systems-and-security': HiShieldCheck,
   'backend-cloud': HiServerStack,

@@ -1,0 +1,748 @@
+{
+  "category": "ai-era-code-xray",
+  "title": "Post-Syntax Code X-Ray & Invariants Glossary",
+  "description": "Cambridge-grade bilingual lexicon of program invariants, state-space geometry, concurrency seams, and structural code-auditing expressions for the post-syntax AI era.",
+  "entries": [
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "lasting for only a very short time before changing, fading, or being replaced",
+      "zhDef": "转瞬即逝的；短暂易逝的（指框架语法表皮随工具演进而迅速更替，不具备长期复利价值）",
+      "example": "Framework syntax is ephemeral, whereas mental models of concurrency and data invariants compound across decades.",
+      "docQuote": "Syntax is an ephemeral costume that AI agents generate at zero marginal cost; engineering mastery now boils down to how fast you can peel back framework ceremony and X-ray the irreducible invariants, state transitions, and failure seams underneath.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boil-down-to",
+      "term": "boil down to sth",
+      "forms": [
+        "boils down to",
+        "boil down to",
+        "boiled down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/bɔɪl ˈdaʊn tuː/",
+      "usIpa": "/bɔɪl ˈdaʊn tuː/",
+      "enDef": "to have something as the single most essential, fundamental part or explanation after removing superficial details",
+      "zhDef": "归根结底是；本质上归结为",
+      "example": "Most distributed caching bugs boil down to stale reads racing against out-of-order invalidation events.",
+      "docQuote": "Syntax is an ephemeral costume that AI agents generate at zero marginal cost; engineering mastery now boils down to how fast you can peel back framework ceremony and X-ray the irreducible invariants, state transitions, and failure seams underneath.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "peel-back",
+      "term": "peel back sth",
+      "forms": [
+        "peel back",
+        "Peel back",
+        "peels back",
+        "peeling back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/piːl ˈbæk/",
+      "usIpa": "/piːl ˈbæk/",
+      "enDef": "to strip away outer layers of decoration or ceremony in order to inspect the underlying mechanism",
+      "zhDef": "剥开；揭去表层（剥离语法糖与框架仪式感，透视底层真实机制）",
+      "example": "Once you peel back the decorator syntax, a FastAPI dependency tree is simply a directed acyclic graph of function calls.",
+      "docQuote": "Peel back React, Vue, Solid, and SwiftUI to see fine-grained dependency graphs and the immutable 16.6ms frame budget under the hood.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade-as",
+      "term": "masquerade as sth",
+      "forms": [
+        "masqueraded as",
+        "masquerade as",
+        "masquerades as",
+        "masquerading as"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌmæs.kəˈreɪd æz/",
+      "usIpa": "/ˌmæs.kəˈreɪd æz/",
+      "enDef": "to disguise itself or falsely appear as something genuine, safe, or authoritative when it is not",
+      "zhDef": "伪装成；冒充；披着……的外衣",
+      "example": "Scattered null checks often masquerade as defensive engineering while quietly hiding broken boundary contracts.",
+      "docQuote": "For forty years, fluency in punctuation masqueraded as software engineering.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grind-to-a-halt",
+      "term": "grind to a halt",
+      "forms": [
+        "grind to a halt",
+        "grinds to a halt",
+        "ground to a halt"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌɡraɪnd tuː ə ˈhɒlt/",
+      "usIpa": "/ˌɡraɪnd tuː ə ˈhɑːlt/",
+      "enDef": "to slow down progressively and stop operating altogether because of congestion, resource exhaustion, or cascading failure",
+      "zhDef": "陷入瘫痪；逐渐停摆（系统因连接池耗尽、死锁或级联阻塞而完全卡死）",
+      "example": "Holding database row locks across slow third-party HTTP calls will make the entire checkout cluster grind to a halt under peak load.",
+      "docQuote": "Yet production systems still grind to a halt—not from missing semicolons, but from silent race conditions, leaky abstractions, and unguarded side effects that paper over broken domain rules.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky abstractions",
+        "leaky abstraction",
+        "Leaky Abstraction"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "enDef": "an interface or wrapper designed to hide low-level implementation details that nevertheless exposes underlying failure modes, latency, or edge cases",
+      "zhDef": "抽象泄漏（原本旨在屏蔽底层复杂细节的封装，在延迟、并发或异常边界处暴露出底层脆弱性）",
+      "example": "Remote procedure calls that look like ordinary local functions become a leaky abstraction the moment packets drop or time out.",
+      "docQuote": "Yet production systems still grind to a halt—not from missing semicolons, but from silent race conditions, leaky abstractions, and unguarded side effects that paper over broken domain rules.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic",
+        "isomorphism",
+        "Isomorphism"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪk/",
+      "enDef": "sharing the exact same underlying structure, state transitions, and mathematical relationships despite different surface names or syntax",
+      "zhDef": "同构的（表面语法或领域术语不同，但底层状态结构、映射关系与不变量完全一致）",
+      "example": "Redux reducers, event-sourced aggregates, and database write-ahead logs are isomorphic folds of immutable events over state.",
+      "docQuote": "Once you recognize an optimistic UI reducer, a PostgreSQL serializable ledger, and an idempotent webhook handler as isomorphic variations of guarded state transitions, learning a new framework takes an afternoon—you only ask how its skin maps onto those four bones.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "accidental-complexity",
+      "term": "accidental complexity",
+      "forms": [
+        "accidental complexity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˌæk.sɪˈden.təl kəmˈplek.sə.ti/",
+      "usIpa": "/ˌæk.səˈden.t̬əl kəmˈplek.sə.t̬i/",
+      "enDef": "friction and intricacy introduced by clumsy tooling, redundant flags, or poor abstractions rather than inherent to the domain problem itself",
+      "zhDef": "偶然复杂度；人为附带复杂度（由低劣抽象、样板代码或状态冗余引入的非业务本质复杂性）",
+      "example": "Replacing four uncoordinated boolean flags with a single discriminated union strips away layers of accidental complexity.",
+      "docQuote": "This chapter opens the six-part mental-model atlas—designed so you can X-ray individual functions, see through framework skins, and model messy business realities without drowning in accidental complexity.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariants",
+        "invariant",
+        "Invariants",
+        "Invariant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a domain rule, conservation law, or structural condition guaranteed to remain true before and after every valid operation",
+      "zhDef": "不变量；不变式（在任何合法状态转换、重试或异常恢复前后都必须恒成立的核心领域铁律）",
+      "example": "In a double-entry ledger, the core invariant states that the sum of all debits and credits across every transaction must equal zero.",
+      "docQuote": "Strip away classes, controllers, and dependency injection, and every program boils down to a pipeline of data transformations—your architecture stands or falls on whether invariants are reified once at the perimeter or re-checked anxiously inside every function.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "stand-or-fall-on",
+      "term": "stand or fall on sth",
+      "forms": [
+        "stands or falls on",
+        "stand or fall on"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌstænd ɔː ˈfɔːl ɒn/",
+      "usIpa": "/ˌstænd ɔːr ˈfɑːl ɑːn/",
+      "enDef": "to succeed completely or fail completely depending on one decisive factor or architectural choice",
+      "zhDef": "成败完全取决于；全系于……之上",
+      "example": "A billing platform stands or falls on whether its ledger enforces idempotency across ambiguous network retries.",
+      "docQuote": "Strip away classes, controllers, and dependency injection, and every program boils down to a pipeline of data transformations—your architecture stands or falls on whether invariants are reified once at the perimeter or re-checked anxiously inside every function.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "reify",
+      "term": "reify",
+      "forms": [
+        "reified",
+        "reify",
+        "reifies",
+        "reifying",
+        "Reifies",
+        "Reify"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈriː.ɪ.faɪ/",
+      "usIpa": "/ˈriː.ə.faɪ/",
+      "enDef": "to turn an implicit rule, assumption, or workflow constraint into a concrete, compiler-enforced data structure or state machine",
+      "zhDef": "具象化；实体化（将隐式的业务假设或流程约束编码为一等公民类型、值对象或显式状态机）",
+      "example": "Instead of leaving positive-balance assumptions in code comments, reify them into a branded PositiveCents value type.",
+      "docQuote": "your architecture stands or falls on whether invariants are reified once at the perimeter or re-checked anxiously inside every function.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "reduced to a single authoritative, normalized, and standard representation accepted as the one true form across a system",
+      "zhDef": "规范化的；权威标准的（消除多源异构歧义后全系统唯一认可的标准形态或范式）",
+      "example": "Normalizing user emails and money units into a canonical format at ingress prevents subtle reconciliation bugs downstream.",
+      "docQuote": "Experienced engineers peel back those nouns and see a refinery: raw, hostile bytes enter at the edge, narrow into canonical domain values, flow through pure deterministic functions, and emit effects at the exit seam.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "shotgun-validation",
+      "term": "shotgun validation",
+      "forms": [
+        "shotgun validation",
+        "Shotgun validation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˌʃɒt.ɡʌn ˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ˌʃɑːt.ɡʌn ˌvæl.əˈdeɪ.ʃən/",
+      "enDef": "the anti-pattern of scattering ad-hoc null checks and partial input guards throughout interior functions instead of parsing untrusted data once at the perimeter",
+      "zhDef": "霰弹式校验（不在系统入口一次性解析收窄类型，而是在内部各层到处散落防御性判空与类型检查的反模式）",
+      "example": "Shotgun validation clutters every business calculation with defensive branches while still letting malformed payloads slip into storage.",
+      "docQuote": "Shotgun validation repeats partial checks everywhere and guarantees nothing; Parse, Don't Validate concentrates rejection at a narrow perimeter gate so the functional core operates on total, invariant-preserving types.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "paper-over",
+      "term": "paper over sth",
+      "forms": [
+        "papering over",
+        "paper over",
+        "papers over",
+        "papered over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˈpeɪ.pər ˌəʊ.vər/",
+      "usIpa": "/ˈpeɪ.pɚ ˌoʊ.vɚ/",
+      "enDef": "to mask a deep structural defect with a superficial fallback or workaround so it looks harmless without fixing the root cause",
+      "zhDef": "粉饰；掩盖（用空泛的 catch 或默认兜底值表面糊弄过去，实则掩盖了底层结构缺陷）",
+      "example": "Coercing invalid input strings to zero with a fallback operator only papers over upstream data corruption.",
+      "docQuote": "Those defensive checks masquerade as safety while actually papering over a fatal flaw: downstream functions still cannot trust their inputs, so null, NaN, and negative quantities leak deeper until calculations silently corrupt or grind to a halt.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "take-on-faith",
+      "term": "take sth on faith",
+      "forms": [
+        "take it on faith",
+        "take on faith",
+        "taking it on faith"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌteɪk ɒn ˈfeɪθ/",
+      "usIpa": "/ˌteɪk ɑːn ˈfeɪθ/",
+      "enDef": "to accept that an assumption or precondition holds true without verifiable proof or compiler guarantees",
+      "zhDef": "盲信；仅凭信任默认其成立（缺乏类型凭证或数学证明，只能祈祷上游已经校验过）",
+      "example": "When an internal service accepts raw strings instead of a parsed AccountId type, every caller down the stack has to take input validity on faith.",
+      "docQuote": "Validation checks a predicate and throws away the proof, forcing every caller down the call stack to take it on faith.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "out-of-lockstep",
+      "term": "out of lockstep",
+      "forms": [
+        "out of lockstep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌaʊt əv ˈlɒk.step/",
+      "usIpa": "/ˌaʊt əv ˈlɑːk.step/",
+      "enDef": "no longer moving or updating in strict synchronization with related variables or external state",
+      "zhDef": "步调失调；失去同步（多个原本应严格联动的布尔标志或缓存状态在异步回调中彼此错位脱节）",
+      "example": "Separate loading and error booleans inevitably drift out of lockstep when an aborted network request resolves late.",
+      "docQuote": "Every independent boolean flag doubles your state space, silently manufacturing impossible states where async callbacks drift out of lockstep; reifying workflows as explicit finite state machines collapses multiplicative chaos into additive determinism.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "cartesian-product",
+      "term": "Cartesian product",
+      "forms": [
+        "Cartesian product",
+        "Cartesian products"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/kɑːˌtiː.zi.ən ˈprɒd.ʌkt/",
+      "usIpa": "/kɑːrˌtiː.ʒən ˈprɑː.dʌkt/",
+      "enDef": "the mathematical set of all combinations formed by pairing every possible value of one field with every possible value of the others, multiplying total state count",
+      "zhDef": "笛卡尔积（由多个独立字段的所有可能取值两两组合而成的乘积状态空间，导致状态数呈指数膨胀）",
+      "example": "Modeling a view state as a Cartesian product of nullable fields creates dozens of illegal combinations that sum types prevent.",
+      "docQuote": "Under the hood, four booleans form a Cartesian product (2 x 2 x 2 x 2 = 16 combinations), yet the real domain workflow possesses only five legal states.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "appearing stable under normal load while poised to tip into a persistent broken or overloaded state after a transient timing glitch or spike",
+      "zhDef": "亚稳态的（平时看似平稳，一旦遭遇轻微的并发时序扰动或流量尖峰便跌入无法自愈的故障陷阱）",
+      "example": "Aggressive retry loops create metastable failure modes where a brief database blip triggers an endless outage even after traffic subsides.",
+      "docQuote": "Those eleven surplus combinations do not vanish just because you ignore them; they lurk as metastable bug traps waiting for a cancelled timeout, a double-clicked submit button, or an out-of-order network response to light up isLoading && isSuccess simultaneously.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "unrepresentable",
+      "term": "unrepresentable",
+      "forms": [
+        "unrepresentable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌʌn.rep.rɪˈzen.tə.bəl/",
+      "usIpa": "/ˌʌn.rep.rɪˈzen.t̬ə.bəl/",
+      "enDef": "structurally impossible to construct, express, or compile within a program's type definitions",
+      "zhDef": "不可表示的（在类型系统层面令非法业务状态根本无法被构造或通过编译，即“让非法状态不可表示”）",
+      "example": "Designing tagged sum types makes contradictory states like 'settled without a receipt' unrepresentable at compile time.",
+      "docQuote": "Atomic transition(state, event) makes illegal states unrepresentable",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "ricochet-off",
+      "term": "ricochet off sth",
+      "forms": [
+        "ricochet off",
+        "ricochets off",
+        "ricocheted off"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˈrɪk.ə.ʃeɪ ɒf/",
+      "usIpa": "/ˌrɪk.əˈʃeɪ ɑːf/",
+      "enDef": "to bounce harmlessly away from a guarded boundary or state without penetrating or corrupting what is inside",
+      "zhDef": "弹开；被无害反弹（重复点击或乱序事件撞上状态机守卫后直接作为无操作被安全弹回）",
+      "example": "When an order state machine is already in PAID, duplicate webhook deliveries simply ricochet off the transition guard as safe no-ops.",
+      "docQuote": "legal transitions glide cleanly along directed arcs, while illegal events harmlessly ricochet off the active state's perimeter shield.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "escape-hatch",
+      "term": "escape hatch",
+      "forms": [
+        "escape hatch",
+        "escape hatches"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "usIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "enDef": "a deliberate bypass mechanism—or an improvised ad-hoc shortcut—used to step around the strict rules of an abstraction or state model",
+      "zhDef": "逃生舱口；应急后门（绕开既有抽象约束的特例开关或可控回滚通道）",
+      "example": "Adding an extra boolean escape hatch to bypass statechart rules quickly reintroduces impossible UI combinations.",
+      "docQuote": "Instead of adding a fifth or sixth boolean escape hatch, hierarchical statecharts nest sub-states inside a composite parent so shared transitions (such as CANCEL or fatal timeout) are declared in one canonical place rather than duplicated across every node.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "mutually-exclusive",
+      "term": "mutually exclusive",
+      "forms": [
+        "mutually exclusive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "usIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "enDef": "incapable of both being true, active, or inhabited at the exact same moment",
+      "zhDef": "互斥的；不可兼得的（同一时刻只能处于其中唯一一种合法生命周期阶段）",
+      "example": "Because Loading, Success, and Failed are mutually exclusive phases, they belong in a tagged union rather than separate boolean fields.",
+      "docQuote": "Write down the mutually exclusive modes a user or domain entity can genuinely inhabit (Idle, Loading, Success, Failed).",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "lull-into",
+      "term": "lull sb into sth",
+      "forms": [
+        "lulls the human eye into",
+        "lulls",
+        "lulled into"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˈlʌl ˌɪn.tuː/",
+      "usIpa": "/ˈlʌl ˌɪn.tuː/",
+      "enDef": "to make someone feel deceptively calm, confident, or safe so they overlook an approaching hazard",
+      "zhDef": "使麻痹大意；哄骗某人陷入（虚假的安全感或线性执行错觉）",
+      "example": "Passing single-threaded unit tests can lull a team into false confidence right before concurrent production traffic hits.",
+      "docQuote": "Synchronous syntax lulls the human eye into a comforting lie: line 2 runs immediately after line 1 in a frozen world.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "coroutine",
+      "term": "coroutine",
+      "forms": [
+        "coroutine",
+        "coroutines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈkəʊ.ruː.tiːn/",
+      "usIpa": "/ˈkoʊ.ruː.tiːn/",
+      "enDef": "a function execution unit that can pause itself at explicit suspension points and later resume from the exact same frame while concurrent work runs",
+      "zhDef": "协程（可在 await 等挂起点主动让出执行权、并在异步 I/O 完成后从断点恢复续延的执行单元）",
+      "example": "Every time an async coroutine suspends at an await point, concurrent requests may mutate shared database rows behind its back.",
+      "docQuote": "Under the hood, an await, RPC call, or queue boundary suspends your coroutine and hands control back to a concurrent universe.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "interleave",
+      "term": "interleave",
+      "forms": [
+        "interleave",
+        "interleaves",
+        "interleaved",
+        "Interleaved",
+        "interleaving"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˌɪn.təˈliːv/",
+      "usIpa": "/ˌɪn.t̬ɚˈliːv/",
+      "enDef": "to alternate or overlap the execution steps of two or more concurrent operations across shared time windows",
+      "zhDef": "交错执行；穿插（两个或多个并发请求的读写步骤在时间窗口内相互穿插重叠，极易引发竞态条件）",
+      "example": "Without an atomic database precondition, two withdrawal requests can interleave between read and write to spend the same balance twice.",
+      "docQuote": "They read a row into application memory, await a network side effect, and write back a computed delta—papering over the chasm where two requests interleave.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "fencing-token",
+      "term": "fencing token",
+      "forms": [
+        "fencing token",
+        "fencing tokens"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈfen.sɪŋ ˌtəʊ.kən/",
+      "usIpa": "/ˈfen.sɪŋ ˌtoʊ.kən/",
+      "enDef": "a strictly increasing version or epoch number attached to a claim or lease so storage servers can reject delayed writes from stale workers",
+      "zhDef": "栅栏令牌；隔离令牌（单调递增的版本号或纪元号，用于在分布式系统中拦截暂停过久的过期僵尸写请求）",
+      "example": "Even if a paused worker wakes up after its lease expires, storage rejects its write because a higher fencing token has already been committed.",
+      "docQuote": "First, atomically transition the ledger into a RESERVED state; second, invoke the external boundary with a deterministic Idempotency-Key and monotonic fencing token; third, finalize or compensate.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic",
+        "monotonically"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "always advancing in a single direction—never jumping backward or repeating—so causal ordering can be verified reliably",
+      "zhDef": "单调递增的（只增不减、绝不回退的序列或时钟属性，可用于精确识别并丢弃乱序旧事件）",
+      "example": "Wall-clock timestamps can jump backward during NTP adjustments, so distributed ledgers rely on monotonic version counters instead.",
+      "docQuote": "Design updates to commute (CRDT/max-version) or reject stale events via monotonic sequence numbers.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "idempotency",
+        "Idempotency"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same system state whether an identical operation or message is applied once or replayed multiple times",
+      "zhDef": "幂等的（同一请求被执行一次与重复重试多次所产生的系统副作用完全一致，即 f(f(x)) = f(x)）",
+      "example": "Attaching a deterministic idempotency key ensures that retrying a timed-out payment request never charges the customer twice.",
+      "docQuote": "Because network partitions make exactly-once delivery physically impossible across distinct machines, production reliability boils down to at-least-once delivery paired with idempotent receivers.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "commute",
+      "term": "commute",
+      "forms": [
+        "commute",
+        "Commute",
+        "commutes",
+        "commutative"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/kəˈmjuːt/",
+      "usIpa": "/kəˈmjuːt/",
+      "enDef": "to converge to the exact same final state regardless of the order in which two or more operations arrive and execute",
+      "zhDef": "满足交换律；顺序无关地收敛（无论并发消息或操作以何种到达顺序执行，最终收敛的状态都完全一致）",
+      "example": "Taking the maximum sequence version commutes across out-of-order queue deliveries, whereas blind overwriting does not.",
+      "docQuote": "Design updates to commute (CRDT/max-version) or reject stale events via monotonic sequence numbers.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure",
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "a flow-control mechanism by which an overloaded downstream consumer signals upstream producers to slow down, queue boundedly, or shed load",
+      "zhDef": "背压；反压（下游消费者过载时向上游生产者传递限速、有界排队或拒绝请求的流控反馈机制）",
+      "example": "Without explicit backpressure, a fast ingestion stream will overwhelm a slow database until worker memory overflows.",
+      "docQuote": "Exponential backoff with full jitter, concurrency budgets, and explicit caller backpressure.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "plausibility",
+      "term": "plausibility",
+      "forms": [
+        "plausibility",
+        "plausible",
+        "Plausible"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˌplɔː.zəˈbɪl.ə.ti/",
+      "usIpa": "/ˌplɑː.zəˈbɪl.ə.t̬i/",
+      "enDef": "the quality of appearing reasonable, idiomatic, and convincing on the surface without necessarily being structurally sound",
+      "zhDef": "表面合理性；貌似可信度（AI 生成代码命名优雅、语法地道、看似无懈可击，实则可能暗藏系统性漏洞的特质）",
+      "example": "High surface plausibility makes AI-generated pull requests harder to audit than messy junior code because subtle race bugs blend right in.",
+      "docQuote": "AI coding agents optimize relentlessly for local plausibility and green happy-path mocks while remaining blind to systemic invariants.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal",
+        "Orthogonality",
+        "orthogonality"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "structurally independent so that examining or changing one dimension does not entangle or disturb the others",
+      "zhDef": "正交的；彼此独立解耦的（各维度互不干扰、职责边界清晰，可单独审视或修改而不牵一发而动全身）",
+      "example": "Authentication and discount pricing should remain orthogonal concerns so changing a promo formula never weakens tenant security.",
+      "docQuote": "Never read a generated diff top-to-bottom like prose—sweep it in four 15-second orthogonal passes across Boundary, State, Time, and Blast Radius.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize",
+        "amortizes",
+        "amortized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread an upfront cognitive, computational, or financial cost across many operations so the average cost per unit stays low",
+      "zhDef": "摊销；均摊（将一次性的架构建模、批处理或结构化审查成本分摊到大量操作中以显著降低单次开销）",
+      "example": "Building a strict schema parser at the API gateway amortizes validation effort across dozens of downstream microservices.",
+      "docQuote": "Four orthogonal 15-second sweeps amortize review effort and expose systemic failure modes before reading implementation minutiae.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "minutiae",
+      "term": "minutiae",
+      "forms": [
+        "minutiae"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/maɪˈnjuː.ʃi.aɪ/",
+      "usIpa": "/mɪˈnuː.ʃi.iː/",
+      "enDef": "small, minor, or trivial implementation details that can distract attention away from high-level structural flaws",
+      "zhDef": "细枝末节；琐碎细节（如括号格式、局部变量命名等容易消耗审查者注意力的表层细节）",
+      "example": "Automated linters handle stylistic minutiae so human reviewers can focus on concurrency seams and blast radius.",
+      "docQuote": "Four orthogonal 15-second sweeps amortize review effort and expose systemic failure modes before reading implementation minutiae.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "term": "combinatorial explosion",
+      "forms": [
+        "combinatorial explosion"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl ɪkˈsploʊ.ʒən/",
+      "enDef": "the rapid exponential growth in possible system states or execution paths as independent flags, branches, or parameters are combined",
+      "zhDef": "组合爆炸（随着独立布尔标志或分支参数的增加，系统状态空间与测试路径呈指数级失控膨胀）",
+      "example": "Every uncoordinated feature flag added to a checkout flow risks triggering a combinatorial explosion of untested edge cases.",
+      "docQuote": "Collapse combinatorial explosion into explicit discriminated unions with a single source of truth.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd",
+        "Thundering Herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˈθʌn.dər.ɪŋ ˌhɜːd/",
+      "usIpa": "/ˈθʌn.dɚ.ɪŋ ˌhɝːd/",
+      "enDef": "a cascading overload in which hundreds or thousands of clients simultaneously wake up, miss a cache, or retry a recovering service at once",
+      "zhDef": "惊群效应（大量并发客户端或工作协程在同一瞬间集中重试或穿透过期缓存，瞬间击垮正在恢复的下游服务）",
+      "example": "Adding randomized jitter to exponential backoff prevents synchronized retries from turning a brief network hiccup into a thundering herd.",
+      "docQuote": "Ask what happens when item 6 of 20 throws, when a downstream dependency slows 50x into a thundering herd, or when a catch block swallows an exception and returns a lying 200 OK.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius",
+        "Blast Radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of users, tenants, data records, or dependent services that can be damaged if a component fails or a bad change ships",
+      "zhDef": "爆炸半径；故障波及范围（某个模块出错、部分批处理中断或错误变更上线时所能破坏的最大数据与服务边界）",
+      "example": "Cell-based tenant isolation shrinks the blast radius of a corrupted configuration push to less than one percent of customers.",
+      "docQuote": "Boilerplate DTO mappers and CSS spacing tweaks have near-zero blast radius—delegate those to deterministic typecheckers, property fuzzers, and visual snapshots so you can hoard human attention for high-comprehension-risk, irreversible seams.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "fan-out",
+        "fan out"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "the architectural pattern in which a single incoming request or job spawns multiple parallel downstream calls or tasks",
+      "zhDef": "扇出；并发扩散（单个上游请求同时触发数十乃至数千个下游并行子请求或异步任务的扩散模式）",
+      "example": "An unbounded Promise.all fan-out over ten thousand tenant seats will exhaust database connections in milliseconds.",
+      "docQuote": "Enforce explicit concurrency caps and backpressure budgets at every I/O fan-out.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    }
+  ]
+}
