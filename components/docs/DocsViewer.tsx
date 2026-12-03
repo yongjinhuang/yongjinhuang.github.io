@@ -28,6 +28,9 @@ import {
   getCachedFolderGlossary,
   loadFolderGlossary,
   parseFolderGlossary,
+  DEFAULT_SIDEBAR_WIDTH,
+  clampSidebarWidth,
+  useSidebarResize,
 } from '@/lib/docs';
 import { useTheme } from '@/components/theme';
 import { DocsHeader } from './DocsHeader';
@@ -77,6 +80,7 @@ const STORAGE_KEYS = {
 
 interface StoredPrefs {
   readonly leftPanelOpen?: boolean;
+  readonly leftPanelWidth?: number;
   readonly rightPanelOpen?: boolean;
   readonly codeTheme?: CodeThemeId;
   readonly userPickedCodeTheme?: boolean;
@@ -172,10 +176,16 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [leftPanelOpen, setLeftPanelOpen] = useState(true);
+  const [leftPanelWidth, setLeftPanelWidth] = useState(DEFAULT_SIDEBAR_WIDTH);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
   const [prefsHydrated, setPrefsHydrated] = useState(false);
   const [zenMode, setZenMode] = useState(false);
+  const [focusTreeTrigger, setFocusTreeTrigger] = useState(0);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const docsRootRef = useRef<HTMLDivElement>(null);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const mobileDrawerRef = useRef<HTMLElement>(null);
+  const prevMobileFocusRef = useRef<HTMLElement | null>(null);
   const [appearance, setAppearance] = useState<ReaderAppearancePrefs>(
     DEFAULT_READER_APPEARANCE
   );
@@ -237,6 +247,12 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         if (typeof parsed.leftPanelOpen === 'boolean') {
           setLeftPanelOpen(parsed.leftPanelOpen);
           hasStoredLeft = true;
+        }
+        if (
+          typeof parsed.leftPanelWidth === 'number' &&
+          Number.isFinite(parsed.leftPanelWidth)
+        ) {
+          setLeftPanelWidth(clampSidebarWidth(parsed.leftPanelWidth));
         }
         if (typeof parsed.rightPanelOpen === 'boolean') {
           setRightPanelOpen(parsed.rightPanelOpen);
@@ -315,10 +331,11 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
 
   // Persist UI preferences
   useEffect(() => {
-    if (!isHydrated) return;
+    if (!isHydrated || !prefsHydrated) return;
     try {
       const payload: StoredPrefs = {
         leftPanelOpen,
+        leftPanelWidth,
         rightPanelOpen,
         codeTheme,
         userPickedCodeTheme,
@@ -331,7 +348,9 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     }
   }, [
     isHydrated,
+    prefsHydrated,
     leftPanelOpen,
+    leftPanelWidth,
     rightPanelOpen,
     codeTheme,
     userPickedCodeTheme,
@@ -917,9 +936,11 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     []
   );
 
-  // Global keyboard shortcuts: Cmd/Ctrl+K, '/', '\', '[', ']', '?', Alt+Left/Right, Alt+L, and Escape
+  // Global keyboard shortcuts: Cmd/Ctrl+K, Cmd/Ctrl+Shift+E, '/', '\', '[', ']', '?', Alt+Left/Right, Alt+L, and Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
+
       if (e.key === 'Escape') {
         if (shortcutsModalOpen) {
           setShortcutsModalOpen(false);
@@ -943,6 +964,22 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         e.preventDefault();
         setSearchInitialQuery('');
         setSearchModalOpen((prev) => !prev);
+        return;
+      }
+
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        e.shiftKey &&
+        e.key.toLowerCase() === 'e'
+      ) {
+        e.preventDefault();
+        if (zenMode) setZenMode(false);
+        if (window.innerWidth >= 1024) {
+          setLeftPanelOpen(true);
+        } else {
+          setMobileSidebarOpen(true);
+        }
+        setFocusTreeTrigger((n) => n + 1);
         return;
       }
 
@@ -1305,10 +1342,82 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
     [vaults, vaultMeta]
   );
 
+  const openTabsSet = useMemo(() => new Set(openTabs), [openTabs]);
+
+  const handleToggleSplitFromSidebar = useCallback(
+    (slug: string) => {
+      const nextSplit = splitSlug === slug ? null : slug;
+      setSplitSlug(nextSplit);
+      if (nextSplit) setActiveSplitPane('right');
+    },
+    [splitSlug, setSplitSlug]
+  );
+
+  const handleCollapseLeftPanel = useCallback(() => {
+    setLeftPanelOpen(false);
+  }, []);
+
+  const sidebarResize = useSidebarResize({
+    preferredWidth: leftPanelWidth,
+    onCommitWidth: setLeftPanelWidth,
+    onCollapse: handleCollapseLeftPanel,
+    workspaceRef,
+    docsRootRef,
+    isRightPanelOpen: Boolean(
+      !zenMode && rightPanelOpen && selectedFile && hasTocItems
+    ),
+    isSplitActive,
+    isEnabled: Boolean(!zenMode && leftPanelOpen),
+  });
+
+  // Mobile drawer Tab focus trap and focus restoration on dismiss
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    prevMobileFocusRef.current = document.activeElement as HTMLElement | null;
+    const raf = window.requestAnimationFrame(() => {
+      const firstFocusable =
+        mobileDrawerRef.current?.querySelector<HTMLElement>(
+          'input:not(:disabled), button:not(:disabled), [tabindex="0"]'
+        );
+      firstFocusable?.focus();
+    });
+
+    const handleTrapKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !mobileDrawerRef.current) return;
+      const focusables = mobileDrawerRef.current.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleTrapKey);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('keydown', handleTrapKey);
+      prevMobileFocusRef.current?.focus?.();
+    };
+  }, [mobileSidebarOpen]);
+
   const sidebarProps = {
     categories,
     selectedSlug: activeTab,
-    onSelect: (slug: string) => handleNavigateDoc(slug),
+    onSelect: (slug: string, options?: { split?: boolean }) =>
+      handleNavigateDoc(slug, options),
+    onToggleSplit: handleToggleSplitFromSidebar,
+    openTabs: openTabsSet,
+    splitSlug: isSplitActive ? splitSlug : null,
+    canShowSplit,
+    isResizing: sidebarResize.isResizing,
+    focusTreeTrigger,
     vaults,
     currentVault: vault,
     vaultDocCounts,
@@ -1325,6 +1434,7 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
 
   return (
     <div
+      ref={docsRootRef}
       data-docs-root="true"
       data-reader-paper={appearance.paperTheme}
       className="h-dvh w-full flex flex-col overflow-hidden bg-[var(--docs-chrome-bg)] text-[var(--docs-heading-fg)] transition-colors duration-200"
@@ -1386,7 +1496,10 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         </div>
       )}
 
-      <div className="flex-1 flex min-h-0 relative overflow-hidden">
+      <div
+        ref={workspaceRef}
+        className="flex-1 flex min-h-0 relative overflow-hidden"
+      >
         {!zenMode && mobileSidebarOpen && (
           <div
             aria-hidden="true"
@@ -1396,7 +1509,9 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
         )}
         {!zenMode && (
           <aside
-            aria-label="Documentation navigation"
+            ref={mobileDrawerRef}
+            aria-label="Mobile documentation navigation"
+            aria-hidden={!mobileSidebarOpen || undefined}
             inert={!mobileSidebarOpen || undefined}
             onTouchStart={(e) => {
               const t = e.touches[0];
@@ -1422,16 +1537,48 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
                 : '-translate-x-full invisible pointer-events-none'
             )}
           >
-            <Sidebar {...sidebarProps} />
+            {mobileSidebarOpen && <Sidebar {...sidebarProps} />}
           </aside>
         )}
 
         {!zenMode && leftPanelOpen && (
           <aside
+            id="docs-left-sidebar"
             aria-label="Documentation navigation"
-            className="hidden lg:block w-68 xl:w-72 shrink-0 h-full border-r border-[var(--docs-border)]"
+            className="hidden lg:flex relative shrink-0 h-full lg:w-[var(--docs-sidebar-w,272px)] border-r border-[var(--docs-border)]"
           >
-            <Sidebar {...sidebarProps} />
+            <div
+              className={cn(
+                'flex-1 min-w-0 h-full transition-opacity duration-150',
+                sidebarResize.willCollapse && 'opacity-45'
+              )}
+            >
+              <Sidebar {...sidebarProps} />
+            </div>
+
+            {sidebarResize.willCollapse && (
+              <div
+                aria-live="polite"
+                className="pointer-events-none absolute top-1/2 left-full ml-2.5 -translate-y-1/2 z-30 whitespace-nowrap rounded-md px-2.5 py-1 bg-[var(--docs-elevated-bg)] border border-[var(--docs-border)] text-[11px] font-medium text-[var(--docs-heading-fg)] shadow-md"
+              >
+                Release to hide
+              </div>
+            )}
+
+            <div
+              {...sidebarResize.separatorProps}
+              className="group/sash absolute top-0 bottom-0 -right-[6px] w-[10px] z-20 touch-none cursor-col-resize focus-visible:outline-none"
+            >
+              <div
+                aria-hidden="true"
+                className={cn(
+                  'absolute top-0 bottom-0 left-[4px] w-[3px] -translate-x-1/2 rounded-full transition-[opacity,background-color] duration-150',
+                  sidebarResize.isResizing
+                    ? 'opacity-100 bg-accent delay-0'
+                    : 'opacity-0 bg-accent/70 group-hover/sash:opacity-100 group-hover/sash:delay-100 group-focus-visible/sash:opacity-100 group-focus-visible/sash:bg-accent group-focus-visible/sash:delay-0'
+                )}
+              />
+            </div>
           </aside>
         )}
 

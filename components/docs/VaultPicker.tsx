@@ -81,6 +81,7 @@ export function VaultPicker({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.stopPropagation();
         setIsOpen(false);
         buttonRef.current?.focus();
       }
@@ -107,16 +108,16 @@ export function VaultPicker({
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center justify-between mb-1.5 px-1">
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+      <div className="flex items-center justify-between gap-1.5 mb-1.5 px-1">
+        <span className="min-w-0 inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)]">
           <HiArchiveBox
             aria-hidden="true"
-            className="w-3.5 h-3.5 text-accent"
+            className="w-3.5 h-3.5 text-accent shrink-0"
           />
-          Knowledge Vault
+          <span className="truncate">Knowledge Vault</span>
         </span>
         {typeof activeCount === 'number' && (
-          <span className="text-[10px] font-mono tabular-nums text-gray-400 dark:text-gray-500">
+          <span className="hidden @[220px]/sidebar:inline shrink-0 text-[10px] font-mono tabular-nums text-[var(--docs-muted-fg)]/80">
             {vaults.length} vaults
           </span>
         )}
@@ -125,6 +126,7 @@ export function VaultPicker({
       <button
         ref={buttonRef}
         type="button"
+        title={activeVault?.label ?? currentVault}
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') {
@@ -172,7 +174,7 @@ export function VaultPicker({
         <HiChevronDown
           aria-hidden="true"
           className={cn(
-            'w-3.5 h-3.5 text-gray-400 dark:text-gray-500 shrink-0 transition-transform duration-200',
+            'w-3.5 h-3.5 text-[var(--docs-muted-fg)] shrink-0 transition-transform duration-200',
             isOpen && 'rotate-180 text-accent'
           )}
         />
@@ -187,7 +189,7 @@ export function VaultPicker({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute left-0 right-0 top-full mt-2 z-50 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
+            className="absolute left-0 top-full mt-2 z-50 min-w-[232px] w-full rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
           >
             <div className="space-y-0.5">
               {vaults.map((v, idx) => {
@@ -237,7 +239,7 @@ export function VaultPicker({
                         'w-6 h-6 rounded-md flex items-center justify-center shrink-0 border transition-colors',
                         isSelected
                           ? 'bg-accent text-[var(--accent-foreground,#000)] border-black/20 dark:border-white/25'
-                          : 'bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 border-gray-200/80 dark:border-white/10'
+                          : 'bg-black/[0.04] dark:bg-white/5 text-[var(--docs-muted-fg)] border-[var(--docs-border)]'
                       )}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -251,7 +253,7 @@ export function VaultPicker({
                           'text-[10px] font-mono tabular-nums shrink-0',
                           isSelected
                             ? 'text-accent font-semibold'
-                            : 'text-gray-400 dark:text-gray-500'
+                            : 'text-[var(--docs-muted-fg)]/80'
                         )}
                       >
                         {count}

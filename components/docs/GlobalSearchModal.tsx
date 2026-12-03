@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  useState,
-  useEffect,
-  useMemo,
-  useRef,
-  useDeferredValue,
-  type ReactNode,
-} from 'react';
+import { useState, useEffect, useMemo, useRef, useDeferredValue } from 'react';
 import {
   HiMagnifyingGlass,
   HiXMark,
@@ -25,7 +18,11 @@ import type {
   SearchHeadingItem,
   RecentDocEntry,
 } from '@/types';
-import { getCachedSearchIndex, loadSearchIndex } from '@/lib/docs';
+import {
+  getCachedSearchIndex,
+  loadSearchIndex,
+  highlightMatches,
+} from '@/lib/docs';
 import { VaultIconGlyph } from './VaultPicker';
 
 interface VaultMetaBundle {
@@ -61,34 +58,6 @@ interface RankedSearchResult {
 }
 
 const MAX_RESULTS = 30;
-
-function escapeRegExp(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function highlightMatches(text: string, tokens: readonly string[]): ReactNode {
-  if (!text || tokens.length === 0) return text;
-  const valid = tokens.filter((t) => t.length > 0);
-  if (valid.length === 0) return text;
-
-  const pattern = new RegExp(`(${valid.map(escapeRegExp).join('|')})`, 'gi');
-  const parts = text.split(pattern);
-  if (parts.length <= 1) return text;
-
-  const lowerSet = new Set(valid.map((t) => t.toLowerCase()));
-  return parts.map((part, idx) =>
-    lowerSet.has(part.toLowerCase()) ? (
-      <mark
-        key={idx}
-        className="bg-accent/25 dark:bg-accent/30 text-[var(--docs-heading-fg)] font-semibold rounded-xs px-0.5 underline decoration-accent decoration-2 underline-offset-2"
-      >
-        {part}
-      </mark>
-    ) : (
-      part
-    )
-  );
-}
 
 function extractContextSnippet(
   fullText: string,

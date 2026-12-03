@@ -693,6 +693,10 @@ body {
   text-autospace: normal;
 }
 
+[data-resizing='true'] iframe {
+  pointer-events: none !important;
+}
+
 .docs-prose [data-tts-active='true'] {
   background-color: color-mix(in srgb, var(--accent) 11%, transparent);
   box-shadow:

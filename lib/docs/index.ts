@@ -64,3 +64,20 @@ export {
   type GlossaryAccent,
   type PronounceGlossaryOptions,
 } from './pronounce';
+export {
+  escapeRegExp,
+  tokenizeSearchQuery,
+  highlightMatches,
+  type HighlightMatchesOptions,
+} from './highlight-matches';
+export {
+  MIN_SIDEBAR_WIDTH,
+  DEFAULT_SIDEBAR_WIDTH,
+  MAX_SIDEBAR_WIDTH,
+  COLLAPSE_THRESHOLD_PX,
+  clampSidebarWidth,
+  useSidebarResize,
+  type UseSidebarResizeOptions,
+  type SidebarSeparatorProps,
+  type UseSidebarResizeResult,
+} from './useSidebarResize';

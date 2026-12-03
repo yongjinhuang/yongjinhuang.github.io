@@ -19,6 +19,25 @@ const SHORTCUT_GROUPS = [
     ],
   },
   {
+    title: 'Sidebar & Explorer',
+    items: [
+      { keys: ['⌘', '⇧', 'E'], label: 'Focus sidebar file tree' },
+      { keys: ['↑'], altKeys: ['↓'], label: 'Navigate folders & documents' },
+      {
+        keys: ['←'],
+        altKeys: ['→'],
+        label: 'Collapse / expand folder or parent',
+      },
+      {
+        keys: ['⌘', '↵'],
+        altKeys: ['⌥', 'Click'],
+        label: 'Open document in Split View',
+      },
+      { keys: ['/'], label: 'Filter current vault (when in tree)' },
+      { keys: ['S'], label: 'Pin / highlight focused folder' },
+    ],
+  },
+  {
     title: 'Reading & Workspace',
     items: [
       { keys: ['\\'], altKeys: ['⌘', '\\'], label: 'Toggle Zen Focus Mode' },
@@ -35,6 +54,7 @@ export function KeyboardShortcutsModal({
   isOpen,
   onClose,
 }: KeyboardShortcutsModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -45,7 +65,24 @@ export function KeyboardShortcutsModal({
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
         onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKey);
@@ -66,6 +103,7 @@ export function KeyboardShortcutsModal({
       className="fixed inset-0 z-[95] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain"
     >
       <div
+        ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl overflow-hidden"
       >

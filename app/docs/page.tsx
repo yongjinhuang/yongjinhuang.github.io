@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const DEFAULT_VAULT = 'interviews';
+const SIDEBAR_WIDTH_BOOTSTRAP_SCRIPT = `try{var p=JSON.parse(localStorage.getItem('docs-ui-prefs-v1')||'null');if(p&&typeof p.leftPanelWidth==='number'&&isFinite(p.leftPanelWidth)){var w=Math.round(Math.max(200,Math.min(460,p.leftPanelWidth)));document.documentElement.style.setProperty('--docs-sidebar-w',w+'px');}}catch(e){}`;
 
 export default function DocsAppPage() {
   const vaults = getAvailableVaults();
@@ -34,6 +35,9 @@ export default function DocsAppPage() {
   return (
     <ThemeProvider defaultTheme="dark" disableTransitionOnChange>
       <ColorSchemeProvider>
+        <script
+          dangerouslySetInnerHTML={{ __html: SIDEBAR_WIDTH_BOOTSTRAP_SCRIPT }}
+        />
         <DocsViewer
           vaults={vaults}
           vaultMeta={vaultMeta}
