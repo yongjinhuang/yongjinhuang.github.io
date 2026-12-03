@@ -26,7 +26,7 @@ const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 const VAULT_META: Record<string, { label: string; order: number }> = {
   interviews: { label: 'Technical Interviews', order: 1 },
   'mental-model': {
-    label: 'Mental Models: Code, Frameworks & Business',
+    label: 'Mental Models: Code, Decisions & Leverage',
     order: 2,
   },
   'ai-agents': { label: 'AI, LLM & Agent Systems', order: 3 },
@@ -45,10 +45,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   // Technical Interviews
   'ai-staff-interview-prep': '2027 AI & Staff Interview Prep',
 
-  // Mental Models: Code, Frameworks & Business
+  // Mental Models: Code, Decisions & Leverage
   'ai-era-code-xray': 'Post-Syntax Code X-Ray & Invariants',
   'auth-security-and-trust-boundaries':
     'Auth & Security: Keys, Valets & Bouncers',
+  'bets-luck-and-power-laws':
+    'Bets, Luck & Power Laws: Stop Playing for Averages',
   'business-domain-primitives': 'Business Logic: Ledgers, Sagas & Permissions',
   'engineering-judgment-and-evolution':
     'Engineering Judgment: Fences, Doors & Simplicity',
@@ -56,9 +58,14 @@ const CATEGORY_LABELS: Record<string, string> = {
   'git-docker-and-infra-intuition':
     'Git, Docker & Cloud: Snapshots, Apartments & Thermostats',
   'http-network-and-browser-boundaries': 'Network, HTTP & Browser Boundaries',
+  'incentives-games-and-signals':
+    'Incentives, Games & Signals: Why People Do Weird Things',
   'js-ts-runtime-intuition': 'JS & TS Runtime: Wires, Backpacks & Sets',
+  'leverage-deletion-and-focus':
+    'Leverage, Deletion & Inversion: Do 10x Less, Win 10x More',
   'library-and-runtime-archetypes':
     'Library Archetypes: Onions, Hooks, ASTs & Streams',
+  'reality-checks-and-ai-taste': 'Reality Checks, Napkin Math & AI Taste',
   'sql-and-database-intuition': 'Databases & SQL: Indexes, Locks & N+1',
   'state-caching-and-sync': 'State, Caching, Logs & Local-First Sync',
   'systems-thinking-and-tradeoffs':
