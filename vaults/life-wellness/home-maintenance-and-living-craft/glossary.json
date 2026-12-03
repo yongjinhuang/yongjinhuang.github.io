@@ -1,0 +1,1142 @@
+{
+  "category": "home-maintenance-and-living-craft",
+  "title": "Home Maintenance & Living Craft Glossary",
+  "description": "Cambridge-grade bilingual lexicon of residential plumbing, building envelope acoustics, dehumidification, textile care, pest exclusion, and safe DIY repair expressions across the Home Maintenance & Living Craft curriculum.",
+  "entries": [
+    {
+      "id": "squeegee",
+      "term": "squeegee",
+      "forms": [
+        "squeegee",
+        "squeegees",
+        "squeegeed",
+        "squeegeeing"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ˈskwiː.dʒiː/",
+      "usIpa": "/ˈskwiː.dʒiː/",
+      "enDef": "a tool with a flat rubber or silicone blade used to push water off glass or tile surfaces, or to wipe water away using this tool",
+      "zhDef": "（玻璃或地面的）硅胶刮水器；用刮水器刮干水分",
+      "example": "Using a silicone squeegee on the shower glass for fifteen seconds after bathing prevents hard-water spots and mildew.",
+      "docQuote": "Put on one 3-song playlist after dinner cleanup: clear dining table to zero items, wipe kitchen induction/gas stove + sink strainer, hang worn-once jackets onto entryway hooks, squeegee shower glass, and check robot-vacuum floor clearance.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "weatherstripping",
+      "term": "weatherstripping",
+      "forms": [
+        "weatherstripping",
+        "weatherstrip"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈweð.əˌstrɪp.ɪŋ/",
+      "usIpa": "/ˈweð.ɚˌstrɪp.ɪŋ/",
+      "enDef": "narrow strips of rubber, foam, or silicone fitted around door and window frames to block drafts, noise, dust, and insects",
+      "zhDef": "门窗密封条；防风隔音胶条",
+      "example": "Applying fresh rubber weatherstripping around the apartment front door silenced corridor footsteps and blocked kitchen cooking odors.",
+      "docQuote": "Self-adhesive D-type EPDM cellular rubber weatherstripping on door frame + slide-on silicone bottom door sweep",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "aerator",
+      "term": "aerator",
+      "forms": [
+        "aerator",
+        "aerators"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈeə.reɪ.tər/",
+      "usIpa": "/ˈer.eɪ.t̬ɚ/",
+      "enDef": "a small mesh nozzle screwed onto the end of a water tap that mixes air into the stream to prevent splashing and save water",
+      "zhDef": "水龙头起泡器（安装在龙头出水口防飞溅、节水过滤的网嘴组件）",
+      "example": "Unscrewing the bathroom faucet aerator and soaking it in citric acid dissolved a year of crusty white limescale.",
+      "docQuote": "Solid brass universal dual-spray 720° swivel aerator with adapter ring",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "limescale",
+      "term": "limescale",
+      "forms": [
+        "limescale"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈlaɪm.skeɪl/",
+      "usIpa": "/ˈlaɪm.skeɪl/",
+      "enDef": "a hard, chalky white deposit of calcium carbonate that builds up inside kettles, boilers, and showerheads where water is hard",
+      "zhDef": "水垢；水碱（硬水加热或蒸发后沉积的碳酸钙白垢）",
+      "example": "Filtering tap water before boiling keeps the electric kettle completely free of chalky limescale.",
+      "docQuote": "Zero plumbing modifications (move-out portable!), filters down to 0.0001 microns (TDS drops from 180–260 ppm to < 15 ppm — zero kettle limescale, crisp tea/pour-over coffee), and dispenses 45°C / 85°C / 98°C water in 3 seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "descale",
+      "term": "descale",
+      "forms": [
+        "Descale",
+        "descale",
+        "descaling",
+        "descaled"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˌdiːˈskeɪl/",
+      "usIpa": "/ˌdiːˈskeɪl/",
+      "enDef": "to remove hard mineral deposits (limescale) from inside pipes, kettles, coffee machines, or shower nozzles using a mild acid",
+      "zhDef": "除水垢（用柠檬酸等弱酸溶解水壶、咖啡机或花洒内的矿物水碱）",
+      "example": "You should descale your electric kettle and espresso machine every autumn using food-grade citric acid.",
+      "docQuote": "Descale electric kettle and showerhead nozzles in warm food-grade citric acid",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "weep-hole",
+      "term": "weep hole",
+      "forms": [
+        "weep holes",
+        "weep hole",
+        "weep-hole"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "building",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈwiːp ˌhəʊl/",
+      "usIpa": "/ˈwiːp ˌhoʊl/",
+      "enDef": "a small drainage slot at the bottom of an exterior window track or masonry wall that lets trapped rainwater drain outside",
+      "zhDef": "（窗框轨道或外墙底部的）排水孔，泄水孔",
+      "example": "Covering window track weep holes with breathable stainless mesh stops mosquitoes from crawling indoors without blocking rain drainage.",
+      "docQuote": "Clear exterior window track weep holes so typhoons cannot overflow sills",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "weeping",
+      "term": "weeping",
+      "forms": [
+        "weeping",
+        "micro-weep"
+      ],
+      "pos": "adj. / verb [I]",
+      "cefr": "C2",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈwiː.pɪŋ/",
+      "usIpa": "/ˈwiː.pɪŋ/",
+      "enDef": "(of a pipe joint or valve) oozing tiny droplets of water very slowly through threads or a worn seal rather than spraying openly",
+      "zhDef": "（管道接口或阀门）微渗的，慢渗水珠的",
+      "example": "Pressing a dry tissue against the brass threads revealed a weeping joint that needed another quarter-turn with the wrench.",
+      "docQuote": "Glance under the kitchen sink and vanity cabinet with your phone flashlight for any weeping angle-valve droplets.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "baffle",
+      "term": "baffle",
+      "forms": [
+        "baffle",
+        "baffles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "household",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈbæf.əl/",
+      "usIpa": "/ˈbæf.əl/",
+      "enDef": "an angled metal or mesh plate inside a kitchen range hood that deflects airflow and traps airborne cooking grease",
+      "zhDef": "（抽油烟机的）导油挡板，集烟滤油网板",
+      "example": "Wiping the range-hood grease baffle while the metal is still warm after stir-frying takes ten seconds and prevents sticky buildup.",
+      "docQuote": "Empty robot-vacuum mop dirty-water tank and wipe kitchen range-hood grease baffle while still warm after cooking.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mercaptan",
+      "term": "mercaptan",
+      "forms": [
+        "mercaptan"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/mɜːˈkæp.tæn/",
+      "usIpa": "/mɝːˈkæp.tæn/",
+      "enDef": "a pungent sulfur compound smelling like rotten eggs or decaying cabbage that utilities add to odorless natural gas so leaks can be smelled immediately",
+      "zhDef": "硫醇（燃气公司添加在无味天然气中的臭鸡蛋味加臭剂，用于警示漏气）",
+      "example": "Natural gas is odorless on its own, so utilities inject traces of mercaptan to alert residents to even tiny pipe leaks.",
+      "docQuote": "If you ever smell rotten-egg mercaptan gas, NEVER touch any light switch, range hood, or doorbell (micro-sparks ignite gas!) — open windows gently by hand, close the yellow meter valve if safe, walk outside to open air, and call the municipal gas emergency line.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hygrometer",
+      "term": "hygrometer",
+      "forms": [
+        "hygrometers",
+        "hygrometer",
+        "Hygrometer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/haɪˈɡrɒm.ɪ.tər/",
+      "usIpa": "/haɪˈɡrɑː.mə.t̬ɚ/",
+      "enDef": "an instrument used for measuring the relative humidity (moisture content) of the air in a room or cabinet",
+      "zhDef": "湿度计（测量室内或防潮箱空气相对湿度的仪表）",
+      "example": "Placing an e-ink hygrometer in both the bedroom and wardrobe tells you the exact moment to switch on the dehumidifier.",
+      "docQuote": "Two e-ink Bluetooth hygrometers (bedroom + bathroom/closet, RMB 90) — Objective trigger for dehumidifier/AC (target 45%–55% RH) before mold spores ever germinate",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "musty",
+      "term": "musty",
+      "forms": [
+        "musty"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ˈmʌs.ti/",
+      "usIpa": "/ˈmʌs.ti/",
+      "enDef": "having a stale, damp, moldy smell from poor air circulation or lingering moisture",
+      "zhDef": "发霉闷潮味的；有陈腐潮气的",
+      "example": "Foam-cleaning AC evaporator coils every May eliminates musty summer blasts.",
+      "docQuote": "a mountain of unopened delivery boxes blocking the entryway, musty towels souring in Shanghai's June humidity",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "austerity",
+      "term": "austerity",
+      "forms": [
+        "austerity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ɒsˈter.ə.ti/",
+      "usIpa": "/ɔːˈster.ə.t̬i/",
+      "enDef": "extreme self-denial or penny-pinching comfort deprivation even when affordable upgrades would dramatically improve daily life",
+      "zhDef": "苦行式的过度抠省；没苦硬吃的凑合心态",
+      "example": "Tolerating a calcified showerhead for two years to save 120 yuan is irrational austerity.",
+      "docQuote": "Refusing to spend RMB 600 (0.6% of annual rent on a RMB 8,000/month Shanghai 1-bedroom) to upgrade the exact physical interfaces touching your skin, eyes, and lungs every day is irrational austerity.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "strainer",
+      "term": "strainer (sink strainer)",
+      "forms": [
+        "strainer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈstreɪ.nər/",
+      "usIpa": "/ˈstreɪ.nɚ/",
+      "enDef": "the perforated metal basket inside a kitchen sink drain that catches food scraps before they enter the pipe",
+      "zhDef": "水槽提篮滤网（每晚清空厨余残渣防果蝇与下水反臭）",
+      "example": "Empty and rinse the kitchen sink strainer every night before going to bed.",
+      "docQuote": "Every Night (22:00, 5 minutes): Clear kitchen sink strainer (厨余滤网不过夜), squeegee shower walls",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "smother",
+      "term": "smother",
+      "forms": [
+        "smothers",
+        "smother"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˈsmʌð.ər/",
+      "usIpa": "/ˈsmʌð.ɚ/",
+      "enDef": "to extinguish an oil fire instantly by covering the pan tightly to cut off its oxygen supply",
+      "zhDef": "窒息扑灭（如用灭火毯或锅盖盖住起火油锅隔绝氧气灭火，严禁泼水）",
+      "example": "Drape a fiberglass fire blanket over a burning wok to smother the flames in three seconds.",
+      "docQuote": "kitchen fire blanket (厨房灭火毯, hangs inside pantry door — smothers wok oil fires in 3 seconds; NEVER splash water onto burning cooking oil!)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "casement-window",
+      "term": "casement window",
+      "forms": [
+        "Casement windows",
+        "casement window",
+        "casement windows"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "building",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈkeɪs.mənt ˌwɪn.dəʊ/",
+      "usIpa": "/ˈkeɪs.mənt ˌwɪn.doʊ/",
+      "enDef": "a window attached to its frame by side hinges that swings open like a door and seals tightly against rubber gaskets when locked",
+      "zhDef": "平开窗（通过侧边合页开合、锁闭时可压紧密封胶条的高隔音窗型）",
+      "example": "Double-glazed casement windows block street traffic noise far more effectively than old rattling sliding tracks.",
+      "docQuote": "Casement windows compress rubber gaskets tightly; old sliding aluminum tracks rattle in wind and leak 15+ dBA of street noise.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "party-wall",
+      "term": "party wall",
+      "forms": [
+        "party walls",
+        "party-wall",
+        "party wall",
+        "Party-Wall"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "building",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈpɑː.ti ˌwɔːl/",
+      "usIpa": "/ˈpɑːr.t̬i ˌwɔːl/",
+      "enDef": "the dividing wall shared between two adjacent apartments or houses",
+      "zhDef": "分户墙，共墙（相邻两套住宅或房间之间共用的隔墙）",
+      "example": "Always rap your knuckles against the bedroom party wall during a viewing to confirm it is solid masonry rather than hollow drywall.",
+      "docQuote": "Commercial electricity (RMB 1.2–1.5/kWh), no gas stove, single-aspect poor cross-breeze, hollow gypsum party walls",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "seepage",
+      "term": "seepage",
+      "forms": [
+        "seepage",
+        "Seepage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "building",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈsiː.pɪdʒ/",
+      "usIpa": "/ˈsiː.pɪdʒ/",
+      "enDef": "the slow leaking of rainwater or moisture through cracks in exterior walls, window frames, or bathroom floors",
+      "zhDef": "渗水，渗漏（雨水或管道水沿墙体缝隙缓慢渗透）",
+      "example": "Blistered paint along the window sill is a classic sign of exterior rainwater seepage during summer typhoons.",
+      "docQuote": "Bubbling plaster, yellow water halos, or suspiciously bright patches of fresh paint over one corner indicate chronic rain seepage or upstairs bathroom waterproofing failure.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "riser",
+      "term": "riser",
+      "forms": [
+        "risers",
+        "riser",
+        "Risers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈraɪ.zər/",
+      "usIpa": "/ˈraɪ.zɚ/",
+      "enDef": "a main vertical pipe that carries water, gas, or sewage up and down between floors in a multi-story building",
+      "zhDef": "（整栋建筑垂直贯通各楼层的供水或排水）主立管，竖管",
+      "example": "In walk-up buildings from the 1980s, corroded iron risers often drop shower water pressure whenever a neighbor flushes.",
+      "docQuote": "Pass: Strong, steady cone (>= 8–10 L/min); Fail: Collapses to a weak dribble or turns rusty yellow (corroded galvanized risers or weak rooftop gravity tank)",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "flue",
+      "term": "flue",
+      "forms": [
+        "flue",
+        "flues",
+        "Flue"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "building",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/fluː/",
+      "usIpa": "/fluː/",
+      "enDef": "a vertical duct or chimney shaft inside a building that vents cooking smoke and exhaust gases from kitchen range hoods or heaters to the roof",
+      "zhDef": "公共烟道，排烟管（排放油烟或热水器废气的竖井管道）",
+      "example": "If the plastic check-valve on the shared kitchen flue cracks, your apartment will smell of your downstairs neighbor's chili stir-fry every evening.",
+      "docQuote": "Open upper cabinet above the range hood, sniff at 18:30–19:30, and switch hood ON/OFF — Kitchen Communal Flue Check-Valve",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "flange",
+      "term": "flange",
+      "forms": [
+        "flange",
+        "Flange"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/flændʒ/",
+      "usIpa": "/flændʒ/",
+      "enDef": "a projecting flat rim, collar, or wax/silicone sealing ring at the base of a toilet that connects and seals the bowl onto the floor sewer pipe",
+      "zhDef": "（马桶底座连接排污管的）法兰圈，密封法兰",
+      "example": "A degraded wax flange underneath the toilet bowl allows sewer odor and dark water to seep through the bathroom floor gap.",
+      "docQuote": "Toilet Siphon Flush & Flange Seal — Toss 3 crumpled sheets of toilet paper into bowl and flush; press knees gently against bowl sides",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "frass",
+      "term": "frass",
+      "forms": [
+        "frass",
+        "Frass"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/fræs/",
+      "usIpa": "/fræs/",
+      "enDef": "tiny pepper-like specks of insect excrement or wood debris left behind by cockroaches or wood-boring termites inside dark crevices",
+      "zhDef": "虫粪（尤指橱柜铰链暗角处如黑胡椒粒般的蟑螂粪便点或白蚁蛀屑）",
+      "example": "Spotting dark specks of cockroach frass inside the kitchen cabinet hinges during a viewing warns you of an active infestation.",
+      "docQuote": "Hidden Cockroach Frass & Termite Trails — Shine your flashlight onto warm dark corners: kitchen cabinet metal hinges, refrigerator rear compressor bay, and rubber door gaskets.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "sublessor",
+      "term": "sublessor",
+      "forms": [
+        "sublessor",
+        "sublessors",
+        "Sublessors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˌsʌb.leˈsɔːr/",
+      "usIpa": "/ˌsʌbˈles.ɔːr/",
+      "enDef": "an intermediate tenant or operator who rents a property from the legal owner and then sublets it to you (a 'second landlord')",
+      "zhDef": "二房东，转租人（从产权人手中承租房屋后再转租给次承租人的中间方）",
+      "example": "Never wire a security deposit to a sublessor unless they present the property owner's written authorization to sublet.",
+      "docQuote": "Instant Walk-Away: Newly flipped formaldehyde rental; unvented gas heater; > 45 dBA closed-window elevated-road/construction roar; heavy upstairs heel-thud impact; Floor-1 dampness; unverified sublessor; indoor hallway e-bike charging.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "arrears",
+      "term": "arrears",
+      "forms": [
+        "arrears",
+        "Arrears"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/əˈrɪəz/",
+      "usIpa": "/əˈrɪrz/",
+      "enDef": "money that is owed from an earlier period and should already have been paid, such as unpaid utility bills or overdue rent left by a prior tenant",
+      "zhDef": "欠款，欠费（如前任租客遗留未结清的水电燃气及物业历史欠费）",
+      "example": "Before signing the handover sheet, check the utility app to make sure the previous tenant left zero electricity or gas arrears.",
+      "docQuote": "Verify on Alipay/WeChat Living Payment that historical arrears equal RMB 0.00.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "caulk",
+      "term": "caulk",
+      "forms": [
+        "caulk",
+        "caulking"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "building",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/kɔːk/",
+      "usIpa": "/kɑːk/",
+      "enDef": "waterproof flexible silicone or acrylic sealant squeezed along the joints around sinks, bathtubs, and window frames to prevent water leaks",
+      "zhDef": "（水槽、浴缸或窗框接缝处的）防水密封胶，玻璃胶；打胶密封",
+      "example": "Zoom in on the bathroom sink edge during your move-in video to document any existing black mold on the silicone caulk.",
+      "docQuote": "Zoom in on sink/toilet hairline cracks and existing black mold on silicone caulk.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "particleboard",
+      "term": "particleboard",
+      "forms": [
+        "particleboard"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈpɑː.tɪ.kəl.bɔːd/",
+      "usIpa": "/ˈpɑːr.t̬ɪ.kəl.bɔːrd/",
+      "enDef": "low-cost engineered wood panels pressed from wood chips and synthetic resin glue, notorious for long-term formaldehyde emission in cheap flipped rentals",
+      "zhDef": "刨花板；颗粒板（串串房廉价柜体常用胶合板材，劣质胶水可持续释放甲醛多年）",
+      "example": "Walk away immediately if closed bedroom wardrobes made of cheap particleboard sting your eyes.",
+      "docQuote": "and every window is thrown wide open to disperse sewer gas (下水道反味) and particleboard formaldehyde (劣质板材甲醛).",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "walk-up",
+      "term": "walk-up",
+      "forms": [
+        "Walk-Up",
+        "walk-ups"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈwɔːk.ʌp/",
+      "usIpa": "/ˈwɔːk.ʌp/",
+      "enDef": "an older multi-story residential apartment building (typically five or six floors) built without an elevator",
+      "zhDef": "无电梯步梯老公房（上海内环80-90年代6层住宅常见形态，选3-4楼最均衡）",
+      "example": "Third-floor units in 1990s walk-ups balance metro convenience without brutal six-floor stair climbs.",
+      "docQuote": "2. Renovated 1980s–90s Walk-Up (内环老公房 3–4楼)",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "drywall",
+      "term": "drywall (gypsum board)",
+      "forms": [
+        "drywall"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈdraɪ.wɔːl/",
+      "usIpa": "/ˈdraɪ.wɔːl/",
+      "enDef": "hollow plasterboard interior partition sheets framed over thin studs that leak neighbor speech and alarms directly into bedrooms",
+      "zhDef": "轻质石膏板隔断墙（敲击发出咚咚空响，隔音极差，看房时一票否决）",
+      "example": "Rap your knuckles across bedroom walls to distinguish solid brick from hollow drywall partitions.",
+      "docQuote": "a hollow drum echo (咚咚空响) exposes gypsum drywall partitions (轻质石膏板隔断房/群租改建)",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "pungent",
+      "term": "pungent",
+      "forms": [
+        "pungent"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ˈpʌn.dʒənt/",
+      "usIpa": "/ˈpʌn.dʒənt/",
+      "enDef": "having a sharp, irritating chemical or acrid smell that stings the nose and throat",
+      "zhDef": "刺鼻呛人的（如劣质装修胶水、酸性玻璃胶散发的气味）",
+      "example": "Shut wardrobe doors for fifteen minutes and check for any pungent chemical odor before renting.",
+      "docQuote": "pungent sweet/chemical smell inside closed wardrobes, cheap cream-colored \"网红奶油风\" particleboard furniture",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "check-valve",
+      "term": "check-valve (non-return valve)",
+      "forms": [
+        "Check-Valves",
+        "Check-Valve",
+        "check-valve"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈtʃek vælv/",
+      "usIpa": "/ˈtʃek vælv/",
+      "enDef": "a one-way spring flapper valve mounted where the range-hood duct meets the communal flue to block neighbors' cooking smoke from blowing backward",
+      "zhDef": "烟道止逆阀/止回阀（装在油烟机公共烟道口防止邻居家炒辣椒油烟倒灌的单向阀）",
+      "example": "Sniff inside the upper range-hood cabinet at 7 PM to confirm the communal flue check-valve seals tightly.",
+      "docQuote": "Grease-caked broken plastic check-valve (止逆阀破裂串味, demand landlord replace before move-in!)",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "delinquent",
+      "term": "delinquent",
+      "forms": [
+        "delinquent"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/dɪˈlɪŋ.kwənt/",
+      "usIpa": "/dɪˈlɪŋ.kwənt/",
+      "enDef": "past due and unpaid beyond the contractual payment deadline",
+      "zhDef": "拖欠逾期的（如恶意拖欠房租或水电费）",
+      "example": "Landlords gladly shave 400 yuan off monthly rent for reliable engineers who never make delinquent payments.",
+      "docQuote": "Individual landlords fear three nightmares above all: subleasing (群租转租), trashed interiors, and delinquent payments.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "unscrupulous",
+      "term": "unscrupulous",
+      "forms": [
+        "unscrupulous"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "domain": "Building Envelope & Apartment Hunting",
+      "ukIpa": "/ʌnˈskruː.pjə.ləs/",
+      "usIpa": "/ʌnˈskruː.pjə.ləs/",
+      "enDef": "dishonest, unethical, and willing to exploit customers through hidden loan traps or bogus deductions",
+      "zhDef": "黑心无良的；不择手段坑人的",
+      "example": "Never scan facial-verification installment links pushed by unscrupulous apartment operators.",
+      "docQuote": "unscrupulous operators secretly take out a 12-month personal consumer bank loan (个人征信消费贷) in your name",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "deadbolt",
+      "term": "deadbolt",
+      "forms": [
+        "deadbolt"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˈded.bəʊlt/",
+      "usIpa": "/ˈded.boʊlt/",
+      "enDef": "a solid internal security lock bolt engaged manually from inside the apartment door before sleeping",
+      "zhDef": "室内防盗反锁方舌（睡前拧上室内反锁旋钮可防止外部卡片或临时密码开门）",
+      "example": "Turn the indoor mechanical deadbolt knob every night before going to sleep.",
+      "docQuote": "Enable the indoor anti-peep deadbolt knob (室内反锁旋钮) every night before bed.",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "vanity",
+      "term": "vanity (bathroom vanity)",
+      "forms": [
+        "vanity",
+        "Vanity"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈvæn.ə.ti/",
+      "usIpa": "/ˈvæn.ə.t̬i/",
+      "enDef": "the bathroom sink countertop and the storage cabinet underneath it",
+      "zhDef": "洗手台柜；浴室台盆柜（柜下排污管口必须加防臭密封塞阻断反味与蟑螂）",
+      "example": "Keep bottles wall-mounted so you can wipe the entire bathroom vanity dry in four seconds.",
+      "docQuote": "Open the bathroom sink cabinet doors and inspect where the flexible drain tube enters the floor/wall 50 mm PVC pipe",
+      "sourceModule": "01-TWENTY-POINT-APARTMENT-HUNTING-CHECKLIST"
+    },
+    {
+      "id": "crisper-drawer",
+      "term": "crisper drawer",
+      "forms": [
+        "crisper drawers",
+        "crisper drawer",
+        "Crisper Drawer",
+        "Crisper"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈkrɪs.pə ˌdrɔːr/",
+      "usIpa": "/ˈkrɪs.pɚ ˌdrɔːr/",
+      "enDef": "a dedicated bottom compartment inside a refrigerator designed to hold higher humidity so leafy vegetables and fruits stay fresh and crisp",
+      "zhDef": "（冰箱底部的）果蔬保鲜控湿抽屉",
+      "example": "Lining the bottom of the refrigerator crisper drawer with two dry paper towels absorbs excess condensation and keeps spinach fresh twice as long.",
+      "docQuote": "Crisper Drawer: Line the bottom with two dry paper towels — leafy greens stay crisp twice as long without slimy rot!",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "sodium-percarbonate",
+      "term": "sodium percarbonate",
+      "forms": [
+        "Sodium Percarbonate",
+        "sodium percarbonate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˌsəʊ.di.əm pɜːˈkɑː.bən.eɪt/",
+      "usIpa": "/ˌsoʊ.di.əm pɝːˈkɑːr.bə.neɪt/",
+      "enDef": "an eco-friendly oxygen-bleach powder that dissolves in warm water into hydrogen peroxide and soda ash, stripping organic stains, biofilm, and odors without chlorine corrosion",
+      "zhDef": "过碳酸钠（俗称“爆炸盐/活氧彩漂粉”，遇温水分解出双氧水与纯碱，强效去黄除霉除臭且不伤不锈钢）",
+      "example": "Running a monthly hot-water drum clean with 150 grams of sodium percarbonate strips black mold biofilm out of the washing machine.",
+      "docQuote": "Empty the drum, pour 150 g pure Sodium Percarbonate powder directly into the drum, and run the 60°C–90°C Tub Clean program.",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "loft",
+      "term": "loft",
+      "forms": [
+        "loft",
+        "lofted",
+        "Loft"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "textiles",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/lɒft/",
+      "usIpa": "/lɑːft/",
+      "enDef": "the thickness, fluffiness, and air-trapping springiness of down feathers or insulation inside a winter jacket or duvet",
+      "zhDef": "（羽绒服或羽绒被的）蓬松度，回弹蓄热厚度",
+      "example": "Tumble-drying a washed down jacket on low heat with three wool dryer balls restores its full insulating loft.",
+      "docQuote": "Proper Wash & Loft Recovery: Spot-clean cuffs with neutral detergent, zip closed inside a large mesh bag, run cold Down/Gentle wash, then tumble-dry on low heat (<= 50°C) with 3 clean wool dryer balls until 100% lofted.",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "pilling",
+      "term": "pilling",
+      "forms": [
+        "pilling",
+        "Pilling",
+        "pills"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "textiles",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈpɪl.ɪŋ/",
+      "usIpa": "/ˈpɪl.ɪŋ/",
+      "enDef": "the formation of tiny tangled balls of fiber ('pills') on the surface of wool sweaters or knitwear caused by everyday friction",
+      "zhDef": "（毛衣、羊绒或针织面料因摩擦产生的）起球现象，毛球",
+      "example": "A rechargeable six-blade fabric shaver removes underarm pilling from a cashmere sweater in two minutes without snagging the knit.",
+      "docQuote": "Underarm and hip friction inevitably raises fiber pills on fine merino sweaters, cashmere scarves, and winter coats — pilling is physics of soft short fibers, not poor quality!",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "dew-point",
+      "term": "dew point",
+      "forms": [
+        "dew point",
+        "Dew-Point"
+      ],
+      "pos": "noun [C, usually singular]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ˈdjuː ˌpɔɪnt/",
+      "usIpa": "/ˈduː ˌpɔɪnt/",
+      "enDef": "the exact temperature below which water vapor in humid air begins to condense into liquid water droplets on cooler floors and walls",
+      "zhDef": "露点温度（潮湿空气冷却至水汽开始在地板或墙面凝结成水珠的临界温度）",
+      "example": "When the outdoor dew point exceeds your apartment's floor tile temperature during Plum Rain season, opening windows causes instant condensation indoors.",
+      "docQuote": "Check the psychrometric math: outdoor air at 29°C and 88% RH carries a dew point of 26.8°C (25.4 g/m^3 absolute water vapor).",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "desiccant",
+      "term": "desiccant",
+      "forms": [
+        "Desiccant",
+        "desiccant",
+        "desiccants"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ˈdes.ɪ.kənt/",
+      "usIpa": "/ˈdes.ɪ.kənt/",
+      "enDef": "a hygroscopic substance such as silica gel or calcium chloride that absorbs moisture from the air inside a closed container or wardrobe",
+      "zhDef": "干燥剂，吸湿剂（如硅胶颗粒或氯化钙除湿盒，用于密闭衣柜或防潮袋吸潮）",
+      "example": "Small calcium chloride desiccant boxes work well inside sealed shoe cabinets, but only a compressor dehumidifier can dry an entire room.",
+      "docQuote": "Calcium Chloride Desiccant Boxes — Useless for whole rooms! Hang strictly inside closed wardrobes and shoe cabinets",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "encasement",
+      "term": "encasement",
+      "forms": [
+        "encasements",
+        "encasement",
+        "Encasement"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "household",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ɪnˈkeɪs.mənt/",
+      "usIpa": "/ɪnˈkeɪs.mənt/",
+      "enDef": "a zippered, tightly woven micro-pore protective cover that completely seals a mattress or pillow to block dust mites and allergens",
+      "zhDef": "（全包围拉链式物理防螨）床垫保护套，全包床笠/枕芯套",
+      "example": "Zipping a rental mattress inside a micro-pore anti-mite encasement seals away years of prior dust and allergens.",
+      "docQuote": "Zip your rental mattress and pillow cores inside breathable Evolon / high-density physical anti-mite encasements underneath your normal cotton sheets — physically sealing decades of prior mattress dander away from your airway.",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "evaporator-fins",
+      "term": "evaporator fins",
+      "forms": [
+        "evaporator fins",
+        "evaporator coils",
+        "evaporator"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/ɪˈvæp.ə.reɪ.tə ˌfɪnz/",
+      "usIpa": "/ɪˈvæp.ə.reɪ.t̬ɚ ˌfɪnz/",
+      "enDef": "the rows of thin aluminum heat-exchange blades behind an air conditioner's dust screen where warm room air is chilled and moisture condenses",
+      "zhDef": "（空调内机滤网后方的）蒸发器铝散热翅片",
+      "example": "Spraying neutral coil foam across the AC evaporator fins every May flushes musty biofilm down the condensate hose before summer starts.",
+      "docQuote": "Washing only the two plastic mesh dust screens leaves a millimeter of damp dust, skin dander, Aspergillus spores, and Legionella bacteria caked across the cold aluminum evaporator fins directly underneath.",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "ootheca",
+      "term": "ootheca",
+      "forms": [
+        "oothecae",
+        "ootheca"
+      ],
+      "pos": "noun [C] (plural: oothecae)",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˌəʊ.əˈθiː.kə/",
+      "usIpa": "/ˌoʊ.əˈθiː.kə/",
+      "enDef": "the tough, brown capsule-like egg case produced by female cockroaches, capable of hatching 30 to 40 nymphs from a single hidden pod",
+      "zhDef": "（蟑螂或螳螂的）卵鞘（母蟑螂常产在快递瓦楞纸箱夹层中的深褐色胶囊状卵壳，一枚可孵出三四十只若虫）",
+      "example": "Unbox parcels at the front door and flatten corrugated cartons immediately so cockroach oothecae hidden in the cardboard flutes never hatch indoors.",
+      "docQuote": "Warehouse corrugated flutes are warm, humid nurseries where female roaches glue brown oothecae (each hatching 30–40 nymphs!).",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "weevil",
+      "term": "weevil (pantry weevil)",
+      "forms": [
+        "weevils"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈwiː.vəl/",
+      "usIpa": "/ˈwiː.vəl/",
+      "enDef": "a tiny snouted beetle (such as the rice weevil) that infests unsealed bags of rice, flour, and dried noodles in warm summer kitchens",
+      "zhDef": "米象；米虫（梅雨与夏季极易在未密封大米面粉袋中滋生的小甲虫）",
+      "example": "Pouring opened rice and flour straight into silicone-gasket jars prevents summer pantry weevils.",
+      "docQuote": "opened flour/noodle bags attract pantry weevils (米象)",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "wring",
+      "term": "wring",
+      "forms": [
+        "wring",
+        "Damp-wrung"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/rɪŋ/",
+      "usIpa": "/rɪŋ/",
+      "enDef": "to twist a wet cloth or garment forcefully to squeeze water out (helpful for mops, destructive for wool sweaters)",
+      "zhDef": "拧干（拖布应拧至半干擦木地板，而美利奴羊毛衫严禁拧绞以防变形）",
+      "example": "Never wring a wet merino sweater; press excess water gently into a dry bath towel instead.",
+      "docQuote": "Cold 20°C–30°C dedicated Wool Cycle (羊毛柔洗程序) or gentle cold hand-press (never wring/twist!)",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "silverfish",
+      "term": "silverfish",
+      "forms": [
+        "silverfish",
+        "Silverfish"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈsɪl.və.fɪʃ/",
+      "usIpa": "/ˈsɪl.vɚ.fɪʃ/",
+      "enDef": "a small wingless silvery insect that thrives above 70% humidity and chews paper book bindings, starch, and wool",
+      "zhDef": "衣鱼；蠹鱼（潮湿书柜与衣柜中啃食纸张浆糊和羊毛的银色小虫，控湿55%以下即绝迹）",
+      "example": "Keeping apartment humidity at fifty percent and placing red cedar blocks in closets eliminates silverfish.",
+      "docQuote": "an unengineered apartment rapidly breeds Aspergillus black mold, sour-smelling laundry, silverfish (衣鱼), and German cockroaches",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "mothball",
+      "term": "mothballs",
+      "forms": [
+        "mothballs"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "domain": "Storage, Fabric Care & Pest Control",
+      "ukIpa": "/ˈmɒθ.bɔːlz/",
+      "usIpa": "/ˈmɑːθ.bɔːlz/",
+      "enDef": "pungent white chemical pellets containing naphthalene or paradichlorobenzene that pose hemolytic toxicity risks and taint clothes",
+      "zhDef": "樟脑丸/卫生球（含萘或对二氯苯的化学防虫丸具有溶血毒性且气味难散，宜换天然红雪松木块）",
+      "example": "Use natural red cedar blocks in coat closets instead of toxic naphthalene mothballs.",
+      "docQuote": "NEVER put toxic naphthalene/paradichlorobenzene mothballs (绝对禁用含萘/对二氯苯樟脑丸 — carcinogenic hemolytic toxin that permanently taints clothing!) inside wardrobes.",
+      "sourceModule": "02-DECLUTTERING-STORAGE-AND-SHANGHAI-PLUM-RAIN"
+    },
+    {
+      "id": "ptfe-tape",
+      "term": "PTFE thread seal tape",
+      "forms": [
+        "PTFE tape",
+        "PTFE thread tape",
+        "PTFE Thread Seal Tape"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˌpiː.tiː.efˈiː ˈteɪp/",
+      "usIpa": "/ˌpiː.tiː.efˈiː ˈteɪp/",
+      "enDef": "a thin, stretchable white polytetrafluoroethylene (Teflon) film wound clockwise around male pipe threads to lubricate and seal metal plumbing joints against leaks",
+      "zhDef": "生料带（聚四氟乙烯螺纹密封带，顺时针缠绕于无垫片金属外螺纹以防漏水）",
+      "example": "Always wind twelve taut turns of PTFE tape clockwise around the brass angle-valve threads before screwing it into the wall elbow.",
+      "docQuote": "Press the end of the white PTFE tape onto the second thread back from the tip (leaving the very first thread bare prevents shredded tape ribbons from breaking off inside pipes and jamming ceramic valve cartridges!).",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "gasket",
+      "term": "gasket",
+      "forms": [
+        "gasket",
+        "gaskets",
+        "Gasket",
+        "flat-gasket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈɡæs.kɪt/",
+      "usIpa": "/ˈɡæs.kɪt/",
+      "enDef": "a shaped ring or strip of rubber or silicone compressed between two surfaces (such as a shower hose nut, refrigerator door, or washing machine door) to make a watertight or airtight seal",
+      "zhDef": "密封垫圈，密封胶条（用于软管螺母端面、冰箱门或洗衣机舱门防漏的橡胶/硅胶密封件）",
+      "example": "A leaking shower hose nut uses a flat compression joint, so replacing the worn silicone washer or gasket fixes the drip without any thread tape.",
+      "docQuote": "Flat Gasket Compression Joints — Showerhead hoses, washing-machine inlet hoses, and flexible under-sink braided hoses seal by pressing a flat black/white 4分 (19 mm OD) rubber/silicone washer squarely against the flat nose of the fitting.",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "flange-plunger",
+      "term": "flange plunger",
+      "forms": [
+        "Flange Plunger",
+        "flange plunger"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈflændʒ ˌplʌn.dʒər/",
+      "usIpa": "/ˈflændʒ ˌplʌn.dʒɚ/",
+      "enDef": "a toilet plunger with an extended soft rubber sleeve ('flange') folding out from the cup rim that seals tightly inside curved toilet siphon throats for maximum suction",
+      "zhDef": "带翻边马桶皮搋子（碗口带有可延伸橡胶内翻边的专用搋子，贴合马桶排污口形成强密封吸力）",
+      "example": "A toilet-specific flange plunger generates three times the hydraulic suction of a flat-cup sink plunger when clearing paper clogs.",
+      "docQuote": "Barbed Hair Snakes x 5 + Keratin-Dissolving Gel + Flange Plunger — Clearing slow shower hair drains and toilet paper siphon clogs",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "auger",
+      "term": "auger",
+      "forms": [
+        "auger",
+        "Auger"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈɔː.ɡər/",
+      "usIpa": "/ˈɑː.ɡɚ/",
+      "enDef": "a flexible coiled steel cable ('plumber's snake') rotated by hand or electric motor to bore through stubborn blockages deep inside drain pipes or toilets",
+      "zhDef": "（疏通下水管道或马桶深层堵塞的）螺旋钢丝疏通器，电动弹簧疏通机",
+      "example": "Because most bathroom hair clogs sit within the top thirty centimeters of the drain, a two-yuan barbed plastic strip works without calling for a power auger.",
+      "docQuote": "When shower water pools around your ankles or the bathroom basin drains sluggishly, the blockage sits within the top 15 to 40 cm — zero need for a RMB 400 power auger",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "knurled",
+      "term": "knurled",
+      "forms": [
+        "knurled"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/nɜːld/",
+      "usIpa": "/nɝːld/",
+      "enDef": "patterned with small ridges or cross-hatched bumps around a metal or plastic cap rim so your fingers can grip and unscrew it without slipping",
+      "zhDef": "（旋盖或螺母边缘带防滑）滚花的，刻有防滑棱纹的",
+      "example": "You can unscrew the knurled cleanout cap at the bottom of a bathroom sink bottle-trap by hand without needing a wrench.",
+      "docQuote": "Hand-unscrew the knurled bottom cleanout cap counter-clockwise — zero tools required!",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "angle-valve",
+      "term": "angle valve",
+      "forms": [
+        "angle valve",
+        "angle valves",
+        "angle-valve",
+        "Angle Valve",
+        "Angle Valves"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "plumbing",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈæŋ.ɡəl ˌvælv/",
+      "usIpa": "/ˈæŋ.ɡəl ˌvælv/",
+      "enDef": "a 90-degree local shutoff valve screwed into the wall beneath a sink or behind a toilet that lets you cut off water to that single fixture without shutting down the whole apartment",
+      "zhDef": "三角阀，角阀（安装在台盆下或马桶后墙面的90度局部止水阀门）",
+      "example": "Before disconnecting the toilet fill hose, turn the wall angle valve behind the bowl ninety degrees clockwise to shut off the water.",
+      "docQuote": "Old zinc-alloy angle valves snap cleanly in half inside the wall female elbow; if the hallway meter valve wasn't shut first, high-pressure water floods 3 floors!",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "rcd",
+      "term": "RCD (residual-current device)",
+      "forms": [
+        "RCD",
+        "RCBO"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "electrical",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˌɑː.siːˈdiː/",
+      "usIpa": "/ˌɑːr.siːˈdiː/",
+      "enDef": "a life-saving circuit breaker in your electrical panel that cuts power in milliseconds whenever it detects current leaking to earth (such as through a damp kettle or faulty water heater)",
+      "zhDef": "漏电保护器（配电箱内带T试验键和复位小方钮的断路器，检测到>=30mA漏电时毫秒级跳闸防触电）",
+      "example": "When an RCD trips because moisture got under the electric kettle base, you must push the tiny square reset pin in flush before flipping the main switch back up.",
+      "docQuote": "On a 30 mA RCD / RCBO (wider module with a T test button and a tiny blue/gray square Reset Pin), a leakage trip pops that tiny square pin outward 3 mm as a mechanical lockout.",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "wired-backhaul",
+      "term": "wired backhaul",
+      "forms": [
+        "wired-backhaul",
+        "Wired-Backhaul",
+        "wired backhaul"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˌwaɪəd ˈbæk.hɔːl/",
+      "usIpa": "/ˌwaɪrd ˈbæk.hɑːl/",
+      "enDef": "connecting satellite Mesh Wi-Fi routers back to the main router using physical in-wall Ethernet cables rather than wireless repeater hops, guaranteeing full gigabit speed through concrete walls",
+      "zhDef": "有线回程（用预埋网线将卧室子路由与客厅主路由物理直连的Mesh组网方式，彻底解决穿墙衰减）",
+      "example": "Linking the bedroom Mesh node to the living-room router via wired backhaul delivered a rock-solid 900 Mbps connection right beside the desk.",
+      "docQuote": "Deploy Wired-Backhaul Dual-Node Mesh — Almost every post-2008 Chinese apartment has pre-buried Ethernet tubes running from the entryway weak-current box to the living-room TV wall and master bedroom.",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "hermetically",
+      "term": "hermetically",
+      "forms": [
+        "hermetically"
+      ],
+      "pos": "adv.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "HVAC, Microclimate & Mold Defense",
+      "ukIpa": "/hɜːˈmet.ɪ.kəl.i/",
+      "usIpa": "/hɝːˈmet̬.ɪ.kəl.i/",
+      "enDef": "in a completely airtight, welded manner so that no gas or fluid can escape or enter",
+      "zhDef": "气密地，完全密闭封死地（如空调制冷铜管焊接形成的不消耗制冷剂的闭路系统）",
+      "example": "Because an air conditioner's copper refrigerant loop is hermetically sealed, refrigerant never 'runs out' unless a pipe joint has physically cracked.",
+      "docQuote": "Air conditioners circulate refrigerant (R32 / R410A) inside a hermetically brazed copper closed loop.",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "pliers",
+      "term": "pliers (needle-nose pliers)",
+      "forms": [
+        "pliers",
+        "Pliers"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "B2",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˈplaɪ.əz/",
+      "usIpa": "/ˈplaɪ.ɚz/",
+      "enDef": "pivoted hand-gripping jaws used to pull stuck filter screens, hold small nuts, or bend wire",
+      "zhDef": "钳子；尖嘴钳（拧镀铬龙头件时记得垫抹布防留齿痕，严禁拿无绝缘钳碰220V强电）",
+      "example": "Keep needle-nose pliers in your 200-yuan apartment toolbox to pull calcified faucet aerator screens.",
+      "docQuote": "Needle-Nose Pliers + Pencil Graphite Powder (尖嘴钳 + 锁芯专用石墨粉)",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "ratchet",
+      "term": "ratchet (screwdriver)",
+      "forms": [
+        "Ratchet",
+        "ratchet"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ˈrætʃ.ɪt/",
+      "usIpa": "/ˈrætʃ.ɪt/",
+      "enDef": "a directional gear mechanism allowing you to drive or loosen screws rapidly by oscillating your wrist without re-gripping the handle",
+      "zhDef": "棘轮（如24合一棘轮螺丝刀，手腕往复转动即可连续拧紧橱柜铰链与升降桌螺丝）",
+      "example": "A compact 24-in-1 ratchet screwdriver assembles standing desks in half the time of an L-key.",
+      "docQuote": "1 | 24-in-1 Ratchet Screwdriver Set (棘轮螺丝刀+S2钢批头组套) | RMB 45",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "washer-seal",
+      "term": "washer (silicone washer)",
+      "forms": [
+        "washer",
+        "Washers",
+        "washers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˈwɒʃ.ər/",
+      "usIpa": "/ˈwɑː.ʃɚ/",
+      "enDef": "a flat circular silicone or rubber sealing ring pressed inside a G1/2-inch shower or supply hose nut to prevent leaks",
+      "zhDef": "平垫片；4分硅胶密封垫圈（花洒软管漏水99%只需换一枚1元硅胶垫片，无需缠生料带）",
+      "example": "Popping a fresh silicone washer into a dripping shower hose fixes the leak in sixty seconds.",
+      "docQuote": "Calling a top-sponsored search-engine repairman for a dripping shower hose that only needed a RMB 1 silicone washer",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "caustic-soda",
+      "term": "caustic soda (lye)",
+      "forms": [
+        "caustic-soda",
+        "caustic lye"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "chemistry",
+      "domain": "Plumbing, Seals & Drainage",
+      "ukIpa": "/ˌkɔː.stɪk ˈsəʊ.də/",
+      "usIpa": "/ˌkɑː.stɪk ˈsoʊ.də/",
+      "enDef": "strongly alkaline sodium hydroxide powder that boils violently on contact with water, risking burned eyes and melted thin PVC hoses",
+      "zhDef": "火碱；苛性钠（强碱固体管道疏通粉遇水剧烈沸腾喷溅，极易烫坏薄波纹管与灼伤眼睛）",
+      "example": "Use mild liquid hair-dissolving gel rather than violent exothermic caustic-soda granules.",
+      "docQuote": "NEVER use violent exothermic caustic-soda/aluminum powder granules (慎用强碱性固体火碱粉剂) in corrugated hoses",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    },
+    {
+      "id": "extortion",
+      "term": "extortion (rip-off)",
+      "forms": [
+        "extortion",
+        "Extortion",
+        "extorted"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Electrical, Tools & Safe DIY",
+      "ukIpa": "/ɪkˈstɔː.ʃən/",
+      "usIpa": "/ɪkˈstɔːr.ʃən/",
+      "enDef": "predatory price-gouging or intimidation used by unvetted search-ad repairmen once hardware is disassembled inside your home",
+      "zhDef": "坐地起价宰客；敲诈式天价收费（网页竞价排名野鸡维修常见黑产套路）",
+      "example": "Calling your building's 24-hour property engineering desk protects you from search-ad plumber extortion.",
+      "docQuote": "8 of the top 10 sponsored results are industrialized lead-gen extortion rings (竞价排名天价维修黑产：平台抽成60%，师傅靠宰客回本).",
+      "sourceModule": "03-TEN-MINUTE-SAFE-DIY-FIXES-AND-REPAIR-ANTI-SCAM"
+    }
+  ]
+}

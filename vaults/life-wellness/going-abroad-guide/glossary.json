@@ -1,0 +1,1195 @@
+{
+  "category": "going-abroad-guide",
+  "title": "Going Abroad & International Travel Glossary",
+  "description": "Cambridge-grade bilingual lexicon of international travel operations, passport and consular visa strategy, EMV contactless payment rails, dynamic currency conversion defense, overseas driving legality, customs biosecurity, and Moroccan cross-cultural etiquette.",
+  "entries": [
+    {
+      "id": "endorsement-page",
+      "term": "endorsement page",
+      "forms": [
+        "endorsement pages",
+        "endorsement page",
+        "endorsement"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Passports & Border Control",
+      "ukIpa": "/ɪnˈdɔːs.mənt peɪdʒ/",
+      "usIpa": "/ɪnˈdɔːrs.mənt peɪdʒ/",
+      "enDef": "a designated page near the front or back of a passport reserved for official administrative observations or amendments rather than visa stickers or entry stamps",
+      "zhDef": "（护照上的）备注页；加注页（用于记载姓名或旧照加注等官方说明，不可用于贴签证或盖出入境章）",
+      "example": "Immigration officers cannot place entry stamps on passport endorsement pages, so make sure you have at least two blank visa pages remaining.",
+      "docQuote": "has at least 2 to 4 completely blank visa pages, excluding endorsement pages at the back",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "denomination",
+      "term": "denomination",
+      "forms": [
+        "denominations",
+        "denomination"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Currency & Banking",
+      "ukIpa": "/dɪˌnɒm.ɪˈneɪ.ʃən/",
+      "usIpa": "/dɪˌnɑː.məˈneɪ.ʃən/",
+      "enDef": "the face value of a specific banknote or coin issued by a central bank",
+      "zhDef": "（纸币或硬币的）面额，面值（出国前向银行预约取现时应优先申请小面额零钞）",
+      "example": "Requesting banknotes in small denominations before departure makes paying for airport buses and street taxis much easier.",
+      "docQuote": "specifically requesting small denominations if available (e.g., JPY 1,000, USD 10/20, EUR 10/20, THB 100/500)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "confiscate",
+      "term": "confiscate",
+      "forms": [
+        "confiscated",
+        "confiscate",
+        "confiscates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Aviation Security & Customs",
+      "ukIpa": "/ˈkɒn.fɪ.skeɪt/",
+      "usIpa": "/ˈkɑːn.fə.skeɪt/",
+      "enDef": "to officially seize or take away personal property by authority, such as when airport security removes non-compliant lithium batteries or oversized liquids",
+      "zhDef": "没收；扣押；收缴（如民航安检对超标充电宝、超大容器液体或火种的强制收缴）",
+      "example": "Airport security officers will confiscate any power bank whose watt-hour capacity label has rubbed off.",
+      "docQuote": "a 150ml bottle that is only one-quarter full will still be confiscated!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contraband",
+      "term": "contraband",
+      "forms": [
+        "contraband"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Customs & Biosecurity",
+      "ukIpa": "/ˈkɒn.trə.bænd/",
+      "usIpa": "/ˈkɑːn.trə.bænd/",
+      "enDef": "goods or substances that are prohibited by law from being imported into or exported out of a country",
+      "zhDef": "违禁品；走私物品（海关严禁携带入境的生鲜肉果、含管制麻黄碱或阿片成分药品及濒危物种制品）",
+      "example": "Failing to declare agricultural products at Australian customs is treated as bringing undeclared contraband across the border.",
+      "docQuote": "whereas undeclared contraband triggers immediate fines of AUD 3,000+ or visa cancellation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "indivisible",
+      "term": "indivisible",
+      "forms": [
+        "indivisible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Customs Duty Valuation",
+      "ukIpa": "/ˌɪn.dɪˈvɪz.ə.bəl/",
+      "usIpa": "/ˌɪn.dəˈvɪz.ə.bəl/",
+      "enDef": "unable to be divided or split into smaller separate parts for customs duty assessment",
+      "zhDef": "不可分割的（海关行邮税术语，“不可分割单件”如单块名表或单只奢侈品包超出免税额时须按全额征税）",
+      "example": "Under inbound customs rules, a single indivisible luxury item exceeding the duty-free threshold is taxed on its full retail value.",
+      "docQuote": "Single Indivisible Item: Taxed on full value if > CNY 5,000 (if approved as personal use)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "quarantine",
+      "term": "quarantine",
+      "forms": [
+        "quarantine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Border Biosecurity",
+      "ukIpa": "/ˈkwɒr.ən.tiːn/",
+      "usIpa": "/ˈkwɔːr.ən.tiːn/",
+      "enDef": "strict border inspection and isolation rules enforced to prevent foreign pests, animal diseases, or plant pathogens from entering a country",
+      "zhDef": "动植物检疫；入境检疫（各国机场通过检疫犬与X光机严查生鲜水果、肉制品与种子的生物安全防线）",
+      "example": "Discard any leftover airplane fruit before reaching the baggage carousel so you do not violate airport quarantine rules.",
+      "docQuote": "Airport quarantine detector beagles inspect carousel bags; leftover airplane apples or overseas beef jerky must be discarded in biosecurity bins before customs!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "airside",
+      "term": "airside",
+      "forms": [
+        "airside"
+      ],
+      "pos": "adverb / adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Civil Aviation & Transit",
+      "ukIpa": "/ˈeə.saɪd/",
+      "usIpa": "/ˈer.saɪd/",
+      "enDef": "inside the secure international area of an airport beyond passport control and security screening",
+      "zhDef": "（机场安检与边检后的）国际禁区内的，空侧隔离区的（联程机票中转通常留在国际中转禁区内免入境）",
+      "example": "Passengers connecting on a single through-ticket at Singapore Changi can remain airside without clearing local immigration.",
+      "docQuote": "in most Asian/European hubs (SIN, HKG, DOH, DXB, FRA, AMS) you stay airside without clearing transit immigration.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "kiosk",
+      "term": "kiosk (self-service kiosk)",
+      "forms": [
+        "kiosks",
+        "kiosk"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Banking & Payments",
+      "ukIpa": "/ˈkiː.ɒsk/",
+      "usIpa": "/ˈkiː.ɑːsk/",
+      "enDef": "an unattended touch-screen ticket or customs machine at airports, European train stations, or Japanese ramen shops",
+      "zhDef": "无人自助终端机（如欧洲火车站售票机、日本拉面店食券机，通常只收芯片拍卡或当地现金，不支持支付宝扫码）",
+      "example": "Carry an EMV chip Visa or Mastercard for unmanned European train kiosks and airport customs machines.",
+      "docQuote": "Unable to pay hotel deposits (预授权), subways, restaurants, Uber, or unattended kiosks.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stranded",
+      "term": "stranded",
+      "forms": [
+        "Stranded",
+        "stranded"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Civil Aviation & Transit",
+      "ukIpa": "/ˈstræn.dɪd/",
+      "usIpa": "/ˈstræn.dɪd/",
+      "enDef": "left stuck in an unfamiliar airport or city without working payments, connectivity, or onward transport",
+      "zhDef": "滞留受困的（出国若只带支付宝不备实体Visa/Mastercard与海外流量，落地极易寸步难行）",
+      "example": "Pre-installing an overseas eSIM prevents getting stranded at arrivals without maps or ride-hailing.",
+      "docQuote": "Stranded at arrival airport without maps, translation, ride-hailing, or electronic arrival QR codes.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "beagle",
+      "term": "detector beagle",
+      "forms": [
+        "beagles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Customs & Biosecurity",
+      "ukIpa": "/ˈbiː.ɡəl/",
+      "usIpa": "/ˈbiː.ɡəl/",
+      "enDef": "a keen-nosed quarantine inspection dog patrolling airport baggage carousels to sniff out undeclared fruit, jerky, or sausages",
+      "zhDef": "海关检疫比格犬（飞机上没吃完的苹果、肉脯香肠务必在过海关前丢进检疫箱，防检疫犬查获重罚）",
+      "example": "Toss any leftover airplane fruit into biosecurity bins before baggage-claim detector beagles sniff your backpack.",
+      "docQuote": "Airport quarantine detector beagles (检疫犬) inspect carousel bags; leftover airplane apples or overseas beef jerky must be discarded in biosecurity bins",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "narcotic",
+      "term": "narcotics",
+      "forms": [
+        "narcotics",
+        "Narcotics"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "legal / pharmacology",
+      "domain": "Pharmacology & Customs Law",
+      "ukIpa": "/nɑːˈkɒt.ɪks/",
+      "usIpa": "/nɑːrˈkɑː.t̬ɪks/",
+      "enDef": "controlled opiate substances; common Chinese licorice cough tablets (复方甘草片) contain opium powder and trigger felony narcotics seizures abroad",
+      "zhDef": "麻醉毒品管制药（国内药店常见的复方甘草片含阿片粉、强力枇杷露含罂粟壳，带出国会被按走私麻醉品扣留遣返）",
+      "example": "Leave compound licorice tablets at home so foreign customs never flags your bag for banned narcotics.",
+      "docQuote": "bringing household cold medicine (新康泰克 or 复方甘草片) that triggers narcotics detention at customs",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "scrutiny",
+      "term": "scrutiny",
+      "forms": [
+        "scrutiny",
+        "scrutinized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Immigration & Consular Review",
+      "ukIpa": "/ˈskruː.tɪ.ni/",
+      "usIpa": "/ˈskruː.t̬ən.i/",
+      "enDef": "careful, critical, and detailed examination by an authority such as a visa officer or border control inspector",
+      "zhDef": "严格审查；详尽盘查（签证官审理材料或边检官员在入境窗口对旅行真实性的审视）",
+      "example": "Sudden large cash deposits right before printing a bank statement always attract heavy consular scrutiny.",
+      "docQuote": "Crossing international borders smoothly comes down to understanding who actually enforces entry rules and what triggers scrutiny.",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "jurisdiction",
+      "term": "jurisdiction",
+      "forms": [
+        "jurisdiction",
+        "jurisdictions"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Consular & Visa Law",
+      "ukIpa": "/ˌdʒʊə.rɪsˈdɪk.ʃən/",
+      "usIpa": "/ˌdʒʊr.ɪsˈdɪk.ʃən/",
+      "enDef": "the geographic territory or legal scope within which a specific consulate, court, or government agency exercises official authority",
+      "zhDef": "领区管辖权；司法管辖区（如上海领区覆盖江浙沪皖，凭居住证或社保个税即可在常住地领区递签）",
+      "example": "A valid Shanghai Residence Permit establishes your eligibility to apply for multi-year visas within the Shanghai consular jurisdiction.",
+      "docQuote": "These official verifiable QR-coded PDFs establish both your consular jurisdiction and your verified income tier simultaneously.",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "repatriation",
+      "term": "repatriation",
+      "forms": [
+        "repatriation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Travel Medical Insurance",
+      "ukIpa": "/ˌriː.pæt.riˈeɪ.ʃən/",
+      "usIpa": "/ˌriː.peɪ.triˈeɪ.ʃən/",
+      "enDef": "the arranged transport of a seriously ill or injured traveler back to their home country for medical treatment",
+      "zhDef": "医疗运送和送返；遣返转运（申根签证强制要求保额不低于3万欧元且包含紧急医疗运送和送返保障）",
+      "example": "Every Schengen visa application requires a travel insurance certificate that explicitly covers emergency medical repatriation.",
+      "docQuote": "Medical coverage >= EUR 30,000, covering all Schengen states, including emergency medical repatriation",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "biometric",
+      "term": "biometric",
+      "forms": [
+        "biometric",
+        "biometrics"
+      ],
+      "pos": "adjective / noun",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Identity & Border Technology",
+      "ukIpa": "/ˌbaɪ.əʊˈmet.rɪk/",
+      "usIpa": "/ˌbaɪ.oʊˈmet.rɪk/",
+      "enDef": "relating to automated identity verification using unique physical characteristics such as fingerprints and facial geometry",
+      "zhDef": "生物特征识别的；指纹与人脸采样的（电子护照通关与申根/英国签证指纹录入的核心核验机制）",
+      "example": "Submitting your digital arrival card ahead of time unlocks automated biometric e-gates at Singapore Changi Airport.",
+      "docQuote": "Biometrics: Fingerprints collected at TLScontact or VFS Global remain in the Visa Information System (VIS) for 59 months",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "convertible",
+      "term": "convertible",
+      "forms": [
+        "convertible",
+        "convertible currency"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Foreign Exchange",
+      "ukIpa": "/kənˈvɜː.tə.bəl/",
+      "usIpa": "/kənˈvɝː.t̬ə.bəl/",
+      "enDef": "capable of being freely exchanged into other currencies on international foreign exchange markets without restriction",
+      "zhDef": "可自由兑换的（如美元、欧元、人民币现钞在泰国入境现金抽查中均可作为等值可兑换货币核验）",
+      "example": "Border cash spot-checks accept physical banknotes in any major convertible currency equivalent to the statutory threshold.",
+      "docQuote": "any major convertible currency like CNY, USD, or THB counts—Alipay/WeChat screen balances do NOT satisfy formal cash spot-checks",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "overstay",
+      "term": "overstay",
+      "forms": [
+        "overstaying",
+        "overstay"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "register": "legal",
+      "domain": "Immigration Law",
+      "ukIpa": "/ˌəʊ.vəˈsteɪ/",
+      "usIpa": "/ˌoʊ.vɚˈsteɪ/",
+      "enDef": "to remain in a foreign country past the expiration date printed on your landing permission sticker or authorized stay record",
+      "zhDef": "逾期居留；超期滞留（哪怕因算错自然日仅逾期1天，也会导致多年多次签证作废并留下不良出入境记录）",
+      "example": "Always check the exact expiration date on your landing sticker to avoid overstaying by miscounting your arrival day.",
+      "docQuote": "overstaying even by 1 single day due to miscounting calendar days vs 24-hour periods can void multi-year visas permanently!",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "custodial",
+      "term": "custodial",
+      "forms": [
+        "custodial",
+        "custodial penalties"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Immigration Enforcement",
+      "ukIpa": "/kʌˈstəʊ.di.əl/",
+      "usIpa": "/kʌˈstoʊ.di.əl/",
+      "enDef": "involving detention or imprisonment in a state facility as a criminal sentence",
+      "zhDef": "监禁的；拘留判刑的（如在香港入境处作出虚假过境陈述最高可面临监禁处罚）",
+      "example": "Making false statements to immigration officers about your transit plans can result in prosecution and custodial penalties.",
+      "docQuote": "prosecutable under Hong Kong law for making a false representation to an Immigration Officer (which carries custodial penalties!)",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "walk-in",
+      "term": "walk-in",
+      "forms": [
+        "walk-ins",
+        "Walk-In",
+        "walk-up"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "B2",
+      "domain": "Consular & Visa Law",
+      "ukIpa": "/ˈwɔːk ɪn/",
+      "usIpa": "/ˈwɔːk ɪn/",
+      "enDef": "showing up at a consulate, bank branch, or ticket desk in person without an advance appointment or agency submission",
+      "zhDef": "免预约直接上门办理者（日本旅游签绝不接受个人walk-in递签，香港银行开户也强烈建议提前线上预约）",
+      "example": "Japanese consulates never accept individual tourist walk-ins; submit through an accredited travel agency.",
+      "docQuote": "Japan embassies/consulates never accept individual walk-ins for tourist visas",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "spot-check",
+      "term": "spot-check",
+      "forms": [
+        "Spot-Check",
+        "spot-checked",
+        "spot-checks"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "B2",
+      "domain": "Passports & Border Control",
+      "ukIpa": "/ˈspɒt tʃek/",
+      "usIpa": "/ˈspɑːt tʃek/",
+      "enDef": "a random unannounced border inspection verifying return tickets, hotel bookings, or physical cash minimums",
+      "zhDef": "随机抽查（如泰国免签入境偶有随身2万泰铢等值现钞抽查，微信支付宝余额不算现钞）",
+      "example": "Carry printed return flights and emergency banknotes in case border officers run a random spot-check.",
+      "docQuote": "visa-exempt tourists can be spot-checked at land/air borders to show THB 20,000 per person",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "bullion",
+      "term": "gold bullion",
+      "forms": [
+        "bullion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "customs",
+      "domain": "Customs Duty Valuation",
+      "ukIpa": "/ˈbʊl.jən/",
+      "usIpa": "/ˈbʊl.jən/",
+      "enDef": "high-purity gold bars, ingots, or heavy pure-gold jewelry subject to strict mandatory declaration at Japanese customs",
+      "zhDef": "高纯度金条/足金饰品（日本海关对纯度超90%黄金极其敏感，戴大克重足金项链手镯不申报入境面临巨额罚金甚至扣留）",
+      "example": "Leave heavy pure-gold jewelry at home or declare it explicitly on your Japan customs form alongside any bullion.",
+      "docQuote": "> JPY 1,000,000 (incl. gold bullion >90% purity requires declaration!)",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "money-laundering",
+      "term": "money laundering",
+      "forms": [
+        "money laundering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "legal",
+      "domain": "Customs Duty Valuation",
+      "ukIpa": "/ˈmʌn.i ˌlɔːn.dər.ɪŋ/",
+      "usIpa": "/ˈmʌn.i ˌlɑːn.dɚ.ɪŋ/",
+      "enDef": "concealing the origins of cross-border funds; failing to declare >USD/EUR 10,000 family cash at customs triggers immediate anti-money-laundering seizure",
+      "zhDef": "洗钱（携带超1万美元/欧元家庭合计现钞本身合法不收税，但瞒报不填表会被按涉嫌洗钱当场没收）",
+      "example": "Always declare combined family cash above ten thousand dollars so customs never flags it for money laundering.",
+      "docQuote": "failing to declare it is what triggers immediate seizure for suspected money laundering",
+      "sourceModule": "01-PASSPORT-VISAS-AND-BORDER-CONTROL"
+    },
+    {
+      "id": "turnstile",
+      "term": "turnstile",
+      "forms": [
+        "turnstile",
+        "turnstiles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Public Transit",
+      "ukIpa": "/ˈtɜːn.staɪl/",
+      "usIpa": "/ˈtɝːn.staɪl/",
+      "enDef": "an automated mechanical gate at the entrance of a subway station that opens when a passenger taps a transit card or contactless bank card",
+      "zhDef": "（地铁或车站的）检票闸机，旋转闸门",
+      "example": "Tapping an EMV contactless card directly on a London Underground turnstile lets you board without queuing at a ticket machine.",
+      "docQuote": "relying solely on WeChat Pay, Alipay, or a domestic single-logo UnionPay (62 prefix) card is the single fastest way to get stranded at a subway turnstile",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "pre-authorization",
+      "term": "pre-authorization",
+      "forms": [
+        "pre-authorization",
+        "pre-authorizations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Card Payment Rails",
+      "ukIpa": "/ˌpriː.ɔː.θər.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌpriː.ɑː.θɚ.əˈzeɪ.ʃən/",
+      "enDef": "a temporary hold placed on a credit card's credit limit by a hotel or car rental company as a security deposit, which is released after checkout if no extra charges occur",
+      "zhDef": "预授权；预授权冻结（海外酒店入住与租车提车时必刷实体国际信用卡冻结押金，退房还车后自动解冻）",
+      "example": "Always bring a physical Visa or Mastercard to cover the hotel pre-authorization deposit at check-in.",
+      "docQuote": "QR wallets cannot process open-ended credit pre-authorizations.",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "skim",
+      "term": "skim",
+      "forms": [
+        "skimmed",
+        "skimming",
+        "skimmers",
+        "skimmer"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Payment Security",
+      "ukIpa": "/skɪm/",
+      "usIpa": "/skɪm/",
+      "enDef": "to illegally copy card data from a magnetic stripe using a concealed electronic reader attached to an ATM or payment terminal",
+      "zhDef": "侧录盗刷；复制磁条卡信息（犯罪分子在街边ATM或加油机卡槽加装读卡套壳窃取磁条数据的欺诈手法）",
+      "example": "Using Apple Pay or EMV contactless tap prevents criminals from skimming your physical card at unattended terminals.",
+      "docQuote": "Old cards bearing both UnionPay + Visa on one magnetic stripe lack modern EMV chips, cannot tap, and are easily skimmed in Southeast Asia and the Americas.",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "surcharge",
+      "term": "surcharge",
+      "forms": [
+        "surcharge",
+        "surcharges"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Banking & Payments",
+      "ukIpa": "/ˈsɜː.tʃɑːdʒ/",
+      "usIpa": "/ˈsɝː.tʃɑːrdʒ/",
+      "enDef": "an additional fee or extra charge added on top of a standard price or transaction amount, such as a foreign currency conversion fee or ATM operator fee",
+      "zhDef": "附加费；额外手续费（如传统非全币种卡的 1.5% 货币转换附加费或泰国ATM每笔220泰铢受理费）",
+      "example": "Applying for a zero-foreign-transaction-fee credit card eliminates the standard one-point-five percent currency conversion surcharge.",
+      "docQuote": "Traditional USD-denominated cards charge a 1.5% currency conversion surcharge whenever you spend in a non-USD currency",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "cryptogram",
+      "term": "cryptogram",
+      "forms": [
+        "cryptogram"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Payment Cryptography",
+      "ukIpa": "/ˈkrɪp.tə.ɡræm/",
+      "usIpa": "/ˈkrɪp.tə.ɡræm/",
+      "enDef": "a dynamic, one-time encrypted verification code generated by an EMV chip or Apple Pay Secure Element for a single transaction",
+      "zhDef": "动态加密密文（Apple Pay 与 EMV 芯片卡每次拍卡生成的单次加密校验码，杜绝重放与复制盗刷）",
+      "example": "Because Apple Pay generates a unique dynamic cryptogram for every tap, an intercepted signal cannot be reused by thieves.",
+      "docQuote": "When you pay via Apple Pay, your iPhone transmits a randomized cryptographic Device Account Number (DPAN) and dynamic one-time cryptogram rather than your real card number",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "dormant",
+      "term": "dormant",
+      "forms": [
+        "dormant",
+        "dormant account"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Retail Banking",
+      "ukIpa": "/ˈdɔː.mənt/",
+      "usIpa": "/ˈdɔːr.mənt/",
+      "enDef": "temporarily inactive and having no customer-initiated financial transactions over a prolonged period, which can trigger a security freeze by the bank",
+      "zhDef": "休眠的；不动户的（香港银行账户若长期无主动交易易被列为不动户冻结，需每3至6个月进行一次小额交易保活）",
+      "example": "Topping up your transit card by ten Hong Kong dollars every few months keeps your overseas bank account from going dormant.",
+      "docQuote": "Prevent Dormant Account Freeze: Make at least 1 small transaction every 3–6 months",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargeback",
+        "Chargeback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Card Dispute Resolution",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "the formal reversal of a disputed or fraudulent credit card transaction initiated by the cardholder's issuing bank through the Visa or Mastercard network",
+      "zhDef": "拒付；退单追索（遭遇境外非本人授权盗刷或商户欺诈时，向发卡行申请通过国际卡组织追回款项的法定机制）",
+      "example": "If you spot an unauthorized overseas charge on your statement, freeze the card immediately and ask your bank to open a chargeback investigation.",
+      "docQuote": "please freeze the card, block settlement if still in pre-authorization, and open a Visa/Mastercard Chargeback investigation",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "void-transaction",
+      "term": "void (a card transaction)",
+      "forms": [
+        "void"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "payments",
+      "domain": "Banking & Payments",
+      "ukIpa": "/vɔɪd/",
+      "usIpa": "/vɔɪd/",
+      "enDef": "to cancel an unsettled POS card swipe on the spot before signing so the cashier can re-run it cleanly in local currency without DCC",
+      "zhDef": "当场撤销刷卡交易（若收银员擅自替你按了人民币DCC结算，拒签小票并要求 void 重刷当地币种）",
+      "example": "If a foreign POS slip prints CNY instead of Euros, ask the cashier politely to void and charge in Euros.",
+      "docQuote": "politely refuse to sign and ask them to void and re-run in local currency (\"Please void and charge in Euros / Yen, no conversion\").",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "tout",
+      "term": "tout",
+      "forms": [
+        "touts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Security Engineering",
+      "ukIpa": "/taʊt/",
+      "usIpa": "/taʊt/",
+      "enDef": "an aggressive street solicitor or unlicensed intermediary hawking overpriced taxi rides, tours, or unnecessary bank-opening services",
+      "zhDef": "街头揽客黄牛；黑中介（机场到达厅拉客黑车或收两千元开港卡的黑中介一律无视）",
+      "example": "Walk straight past airport taxi touts and open Hong Kong bank accounts yourself for zero intermediary fee.",
+      "docQuote": "for zero intermediary fee (0元中介费, never pay CNY 2,000+ to touts!)",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "claw-back",
+      "term": "claw back",
+      "forms": [
+        "claw back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Customs Duty Valuation",
+      "ukIpa": "/ˌklɔː ˈbæk/",
+      "usIpa": "/ˌklɑː ˈbæk/",
+      "enDef": "to forcefully deduct back previously refunded tax-free cash (plus a 15% penalty) from your credit card if customs never receives your exit stamp",
+      "zhDef": "追回倒扣（在巴黎老佛爷市区提前领现金退税后若漏盖离境海关章，退税公司会从担保信用卡全额倒扣并罚15%）",
+      "example": "Skip downtown cash tax refunds because missing the airport stamp lets operators claw back the refund plus a penalty.",
+      "docQuote": "If airport customs fails to receive your stamped form within 21 days (or queue is too long and you miss stamping), they claw back the full refund PLUS a 15% penalty!",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "phishing",
+      "term": "phishing",
+      "forms": [
+        "Phishing",
+        "phishing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "cybersecurity",
+      "domain": "Payment Security",
+      "ukIpa": "/ˈfɪʃ.ɪŋ/",
+      "usIpa": "/ˈfɪʃ.ɪŋ/",
+      "enDef": "fraudulent messages (including compromised real hotel chat accounts on Booking.com) tricking travelers into re-entering credit card numbers on fake links",
+      "zhDef": "网络钓鱼盗刷骗局（警惕Booking等酒店聊天框内发来的“支付验证失败点链接重填卡号”钓鱼木马）",
+      "example": "Never click external payment links inside hotel chat messages; Booking.com phishing scams are rampant.",
+      "docQuote": "3. Booking.com / Hotel Chat Phishing (酒店后台被黑钓鱼链接 — Huge Global Wave!)",
+      "sourceModule": "02-OVERSEAS-PAYMENTS-CARDS-AND-FX"
+    },
+    {
+      "id": "tokenized",
+      "term": "tokenized",
+      "forms": [
+        "tokenized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Contactless Transit & Payments",
+      "ukIpa": "/ˈtəʊ.kən.aɪzd/",
+      "usIpa": "/ˈtoʊ.kən.aɪzd/",
+      "enDef": "replaced with a device-specific surrogate identification number so that a physical card, phone, and watch each appear as separate cards to a transit gate",
+      "zhDef": "令牌化的；虚拟卡号映射的（实体卡、iPhone 与 Apple Watch 各自拥有独立的虚拟设备卡号 DPAN，进出地铁闸机切勿混刷）",
+      "example": "Because your phone and watch transmit different tokenized card numbers, you must always tap in and tap out with the exact same device.",
+      "docQuote": "Your physical Visa card (FPAN), your iPhone Apple Pay (DPAN #1), and your Apple Watch (DPAN #2) transmit three completely different tokenized card numbers to the transit computer!",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "notarized",
+      "term": "notarized",
+      "forms": [
+        "notarized",
+        "Notarized",
+        "notarization"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Overseas Self-Drive Law",
+      "ukIpa": "/ˈnəʊ.tə.raɪzd/",
+      "usIpa": "/ˈnoʊ.t̬ə.raɪzd/",
+      "enDef": "officially certified by a licensed notary public to verify the authenticity of a document or translation, such as a driver's license translation",
+      "zhDef": "经公证处公证的（如中国驾照英文或法文公证件，在美英法澳新等承认中国驾照短期自驾的国家配合驾照原件合法使用）",
+      "example": "Carry both your original Chinese driver's license and a notarized English translation when renting a car in California.",
+      "docQuote": "Renting a car in Japan with a notarized license translation that constitutes arrestable unlicensed driving.",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "deportation",
+      "term": "deportation",
+      "forms": [
+        "deportation",
+        "deported"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Immigration & Criminal Law",
+      "ukIpa": "/ˌdiː.pɔːˈteɪ.ʃən/",
+      "usIpa": "/ˌdiː.pɔːrˈteɪ.ʃən/",
+      "enDef": "the lawful expulsion and forced removal of a foreign national from a country following a visa violation or criminal offense",
+      "zhDef": "驱逐出境；遣返（因无证驾驶、携带违禁品或签证造假被外国执法机关强制遣返并列入入境黑名单）",
+      "example": "Driving in Japan without a genuine Geneva Convention permit is a criminal offense that can lead to arrest and deportation.",
+      "docQuote": "Using it in a country that legally requires a genuine 1949 Geneva IDP (such as Japan or South Korea) is criminal unlicensed driving, resulting in police arrest, criminal record, deportation, and 100% insurance denial!",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "deductible",
+      "term": "deductible",
+      "forms": [
+        "deductible",
+        "Deductible"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Auto Rental & Travel Insurance",
+      "ukIpa": "/dɪˈdʌk.tə.bəl/",
+      "usIpa": "/dɪˈdʌk.tə.bəl/",
+      "enDef": "the initial out-of-pocket amount a policyholder or car renter must pay toward a damage claim before the insurance company covers the remainder",
+      "zhDef": "免赔额；起赔额（海外租车建议升级为“0起赔额全险 Zero Deductible”，避免小刮擦被扣数千美元起赔金）",
+      "example": "Upgrading to a zero-deductible rental insurance package protects you from paying out of pocket for minor bumper scratches.",
+      "docQuote": "Buy Full Zero-Deductible Insurance + USD 1,000,000 Liability",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "octagonal",
+      "term": "octagonal",
+      "forms": [
+        "octagonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "neutral",
+      "domain": "Road Signage & Traffic Law",
+      "ukIpa": "/ɒkˈtæɡ.ən.əl/",
+      "usIpa": "/ɑːkˈtæɡ.ən.əl/",
+      "enDef": "shaped like a flat polygon with eight sides and eight angles, universally used for road STOP signs",
+      "zhDef": "八角形的（欧美澳新道路上红色八角形 STOP 标志的几何形状，见此标志车轮必须100%完全刹停3秒）",
+      "example": "Every time you approach a red octagonal STOP sign abroad, bring your wheels to a complete standstill behind the white line.",
+      "docQuote": "In North America, Australia, and Europe, a red octagonal STOP sign means your wheels must come to a 100% dead stop (0 km/h) behind the white line for 2–3 seconds",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "unleaded",
+      "term": "unleaded",
+      "forms": [
+        "unleaded",
+        "unleaded gasoline"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Automotive Refueling",
+      "ukIpa": "/ʌnˈled.ɪd/",
+      "usIpa": "/ʌnˈled.ɪd/",
+      "enDef": "referring to standard motor gasoline formulated without tetraethyl lead additives",
+      "zhDef": "无铅汽油的（美国加油站普通无铅汽油标为 Regular 87，切勿按国内颜色习惯误拿绿色柴油油枪）",
+      "example": "At American gas stations, check the octane label carefully because green pump handles often dispense diesel rather than unleaded gasoline.",
+      "docQuote": "In the US: Regular (87) is normal unleaded gasoline (green handles in the US are often Diesel—do NOT grab green by habit!).",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "cobblestone",
+      "term": "cobblestone",
+      "forms": [
+        "cobblestone"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Urban Infrastructure & Luggage",
+      "ukIpa": "/ˈkɒb.əl.stəʊn/",
+      "usIpa": "/ˈkɑː.bəl.stoʊn/",
+      "enDef": "rounded or squared natural stones set into historic European streets and plazas, which quickly wear down small spinner suitcase wheels",
+      "zhDef": "鹅卵石铺面；石板路（欧洲历史城区常见路面，拖行28寸大行李箱极费力且易损万向轮）",
+      "example": "Using station luggage storage apps saves you from dragging heavy suitcases across uneven European cobblestone streets.",
+      "docQuote": "Dragging two 28-inch suitcases up narrow European cobblestone stairs, onto crowded Kyoto buses, or across Shinkansen transfers is exhausting and unnecessary",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "ordeal",
+      "term": "ordeal",
+      "forms": [
+        "ordeal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Public Transit",
+      "ukIpa": "/ɔːˈdɪəl/",
+      "usIpa": "/ɔːrˈdiːl/",
+      "enDef": "a prolonged, exhausting, stressful trial caused by poor travel preparation",
+      "zhDef": "折磨人的苦差事；狼狈煎熬的经历",
+      "example": "Downloading offline maps at home prevents turning a thirty-exit Tokyo station transfer into an ordeal.",
+      "docQuote": "Landing in a foreign country without working cellular data, offline maps, or a legal mobility plan turns trivial tasks—finding your hotel exit in Shinjuku Station or hailing a ride from LAX—into expensive, stressful ordeal loops.",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "detour",
+      "term": "detour",
+      "forms": [
+        "detours",
+        "detour"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "B2",
+      "domain": "Public Transit",
+      "ukIpa": "/ˈdiː.tʊər/",
+      "usIpa": "/ˈdiː.tʊr/",
+      "enDef": "an alternate route around a rail strike, road closure, or taxi scam",
+      "zhDef": "绕行路线；（黑出租）故意绕路宰客",
+      "example": "Citymapper calculates live subway strike detours automatically in London and Paris.",
+      "docQuote": "tells you the exact subway car (Front / Middle / Back) to board for the fastest transfer and real-time strike (罢工) detours!",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "glovebox",
+      "term": "glovebox (glove compartment)",
+      "forms": [
+        "glovebox"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Overseas Self-Drive Law",
+      "ukIpa": "/ˈɡlʌv.bɒks/",
+      "usIpa": "/ˈɡlʌv.bɑːks/",
+      "enDef": "the small latched storage compartment in the dashboard in front of the passenger seat where rental registration and safety vests are kept",
+      "zhDef": "副驾手套箱（欧洲租车在高速路边下车前必须先从手套箱取出反光背心穿上）",
+      "example": "Check the rental car's glovebox at pickup for the registration papers and neon safety vest.",
+      "docQuote": "In Europe, every rental car carries neon safety vests in the glovebox—put one on before stepping onto a highway shoulder",
+      "sourceModule": "03-CONNECTIVITY-APPS-TRANSPORT-AND-DRIVING"
+    },
+    {
+      "id": "precursor",
+      "term": "precursor",
+      "forms": [
+        "precursor",
+        "precursors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Pharmacology & Customs Law",
+      "ukIpa": "/ˌpriːˈkɜː.sər/",
+      "usIpa": "/ˌpriːˈkɝː.sɚ/",
+      "enDef": "a chemical compound such as pseudoephedrine that can be used to synthesize controlled illicit drugs and is therefore strictly regulated at international borders",
+      "zhDef": "（化学或制毒）前体，前体化学品（如新康泰克、白加黑与连花清瘟中含有的麻黄碱/伪麻黄碱成分，在多国海关属严管前体物质）",
+      "example": "Cold tablets containing high doses of pseudoephedrine are restricted abroad because the chemical is a regulated stimulant precursor.",
+      "docQuote": "Many over-the-counter (OTC) household medicines sold freely in Mainland pharmacies contain chemical precursors or opiate extracts classified abroad as Controlled Stimulants, Narcotics, or Illegal Psychotropics.",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "psychotropic",
+      "term": "psychotropic",
+      "forms": [
+        "psychotropics",
+        "Psychotropics",
+        "psychotropic"
+      ],
+      "pos": "noun / adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pharmacology & Controlled Substances",
+      "ukIpa": "/ˌsaɪ.kəʊˈtrəʊ.pɪk/",
+      "usIpa": "/ˌsaɪ.koʊˈtroʊ.pɪk/",
+      "enDef": "a medication or substance that acts on the central nervous system to alter sleep, anxiety, pain perception, or mood, requiring strict medical documentation across borders",
+      "zhDef": "精神类药物（如佐匹克隆、地西泮及含丙烯异丙乙酸尿素的日本EVE止痛药，跨境携带受严苛法律管制）",
+      "example": "Never pack prescription sleeping pills or controlled psychotropics without an English hospital diagnosis and prescription matching your passport.",
+      "docQuote": "classified abroad as Controlled Stimulants, Narcotics, or Illegal Psychotropics.",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "blister-pack",
+      "term": "blister pack",
+      "forms": [
+        "blister packs",
+        "blister pack"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Pharmaceutical Packaging",
+      "ukIpa": "/ˈblɪs.tə pæk/",
+      "usIpa": "/ˈblɪs.tɚ pæk/",
+      "enDef": "a sealed plastic-and-foil pharmaceutical sheet with individual cavities for each tablet, kept inside its factory box to prove medicine identity at customs",
+      "zhDef": "铝塑泡罩包装板（出国带药切勿将药片从铝塑板抠出混装进分装盒，必须保留原厂外盒与英文通用名说明书备查）",
+      "example": "Keep all travel medications sealed in their original factory blister packs and retail boxes so customs officers can verify the generic ingredients.",
+      "docQuote": "Never strip pills out of blister packs into unlabeled plastic 7-day pill organizers!",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "misdemeanor",
+      "term": "misdemeanor",
+      "forms": [
+        "misdemeanor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Criminal & Aviation Law",
+      "ukIpa": "/ˌmɪs.dɪˈmiː.nər/",
+      "usIpa": "/ˌmɪs.dɪˈmiː.nɚ/",
+      "enDef": "a criminal offense less severe than a felony that still carries heavy fines, court summons, or jail time, such as launching a drone inside a US National Park",
+      "zhDef": "轻罪（英美刑法概念；如在美国国家公园内起飞无人机即构成联邦轻罪，面临高额罚金与法庭传唤）",
+      "example": "Flying a recreational drone inside Yosemite or Yellowstone is a federal misdemeanor regardless of whether the aircraft weighs under 250 grams.",
+      "docQuote": "100% BANNED inside all US National Parks (Yellowstone, Yosemite, Grand Canyon — federal misdemeanor!)",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "compartmentalization",
+      "term": "compartmentalization",
+      "forms": [
+        "compartmentalization",
+        "Compartmentalization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Security Engineering",
+      "ukIpa": "/kəmˌpɑːt.men.təl.aɪˈzeɪ.ʃən/",
+      "usIpa": "/kəmˌpɑːrt.men.t̬əl.əˈzeɪ.ʃən/",
+      "enDef": "the security practice of dividing critical assets such as cards, cash, and identity documents across independent physical locations so a single theft cannot strand you",
+      "zhDef": "分仓隔离；三三制分装（将主力卡、备用卡、应急美金与护照原件/复印件分装于贴身内袋与酒店上锁行李箱的防盗容灾法则）",
+      "example": "Strict compartmentalization of your cards and cash ensures that losing a daypack on the Paris metro never leaves you penniless.",
+      "docQuote": "The 3-3-3 Compartmentalization Rule",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "itemized",
+      "term": "itemized",
+      "forms": [
+        "itemized",
+        "Itemized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Medical Billing & Insurance Claims",
+      "ukIpa": "/ˈaɪ.tə.maɪzd/",
+      "usIpa": "/ˈaɪ.t̬ə.maɪzd/",
+      "enDef": "listing every individual medical procedure, diagnostic test, and medication line by line with its corresponding price rather than showing only a lump-sum total",
+      "zhDef": "逐项列明的；分项明细的（海外自费就医回国理赔时，除刷卡小票与收据外，必须向医院索要逐项列明的费用明细清单 Itemized Bill）",
+      "example": "Travel insurance companies will reject an overseas hospital reimbursement claim unless you submit a line-by-line itemized invoice.",
+      "docQuote": "a credit card POS slip alone is rejected by insurers without the line-by-line itemized hospital invoice!",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "anaphylaxis",
+      "term": "anaphylaxis",
+      "forms": [
+        "anaphylaxis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Emergency Medicine",
+      "ukIpa": "/ˌæn.ə.fɪˈlæk.sɪs/",
+      "usIpa": "/ˌæn.ə.fəˈlæk.sɪs/",
+      "enDef": "an acute, potentially fatal systemic allergic reaction that can occur within minutes of receiving an antibiotic such as penicillin",
+      "zhDef": "过敏性休克；严重速发型过敏反应（欧美医院开具青霉素类抗生素通常不做皮试，就诊时必须主动用英文声明药物过敏史）",
+      "example": "Because foreign clinics rarely perform routine penicillin skin tests, clearly stating your drug allergies prevents life-threatening anaphylaxis.",
+      "docQuote": "Prevents life-threatening anaphylaxis when foreign ER doctors prescribe antibiotics without domestic skin-testing",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "pickpocket",
+      "term": "pickpocket (pickpocketing)",
+      "forms": [
+        "Pickpocketing",
+        "anti-pickpocket",
+        "pickpocket"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "B2",
+      "domain": "Security Engineering",
+      "ukIpa": "/ˈpɪkˌpɒk.ɪt/",
+      "usIpa": "/ˈpɪkˌpɑː.kɪt/",
+      "enDef": "an organized street or metro thief who steals phones and wallets from distracted tourists in European plazas and train doors",
+      "zhDef": "扒手；（名词 pickpocketing）扒窃（在巴黎/罗马/巴塞罗那务必配斜挎手机绳并将原件锁酒店保险箱）",
+      "example": "Use a crossbody phone lanyard and zippered inner jacket pockets in high-pickpocket European cities.",
+      "docQuote": "Pickpocketing and distraction theft in Paris, Rome, Milan, Barcelona, Madrid, London, Brussels, and Athens operate as organized, industrialized teamwork",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "accomplice",
+      "term": "accomplice",
+      "forms": [
+        "accomplice's",
+        "accomplice"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Security Engineering",
+      "ukIpa": "/əˈkʌm.plɪs/",
+      "usIpa": "/əˈkɑːm.plɪs/",
+      "enDef": "a partner in crime who unzips your backpack from behind while a distraction scammer waves a clipboard in front of your face",
+      "zhDef": "同伙；扒窃搭档",
+      "example": "Never stop for street clipboard petitions—the sheet blocks your sight while an accomplice unzips your bag.",
+      "docQuote": "the clipboard blocks your downward line of sight while an accomplice's hand unzips your coat or bag underneath!",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "sleight-of-hand",
+      "term": "sleight of hand",
+      "forms": [
+        "sleight-of-hand"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Security Engineering",
+      "ukIpa": "/ˌslaɪt əv ˈhænd/",
+      "usIpa": "/ˌslaɪt əv ˈhænd/",
+      "enDef": "fast finger-trickery used by fake street police or shady money-changers to palm half your banknotes while counting them",
+      "zhDef": "障眼法抽钞手速（欧洲街头假便衣警察要求“检查假钞”实为用障眼法瞬间抽走一半大额欧元）",
+      "example": "Never hand your wallet to fake street police who steal cash via sleight-of-hand.",
+      "docQuote": "Two men flash a fake badge for 0.5 seconds and demand to inspect your passport and \"count your cash notes for counterfeits\" (sleight-of-hand stealing half your EUR 50 notes!).",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "bedbug",
+      "term": "bedbugs",
+      "forms": [
+        "Bedbug",
+        "Bedbugs"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "domain": "Security Engineering",
+      "ukIpa": "/ˈbed.bʌɡz/",
+      "usIpa": "/ˈbed.bʌɡz/",
+      "enDef": "tiny nocturnal blood-feeding insects hiding in hotel mattress seams in Paris, London, and New York that hitchhike home in cloth luggage",
+      "zhDef": "床虱；臭虫（入住欧美酒店先将行李箱放浴室瓷砖上，掀开床笠四角用手电查床垫滚边有无铁锈色黑点）",
+      "example": "Set your suitcase on the bathroom tile first and check mattress corners with a flashlight for bedbugs.",
+      "docQuote": "3. Anti-Bedbug Inspection (巴黎/伦敦/北美酒店防臭虫 Bedbugs 铁律!)",
+      "sourceModule": "04-SAFETY-MEDICINES-CULTURE-AND-EMERGENCIES"
+    },
+    {
+      "id": "medina",
+      "term": "medina",
+      "forms": [
+        "medina",
+        "Medina"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "North African Urban Architecture",
+      "ukIpa": "/məˈdiː.nə/",
+      "usIpa": "/məˈdiː.nə/",
+      "enDef": "the historic walled old quarter of a North African city, characterized by narrow pedestrian lanes, traditional markets, and centuries-old residences",
+      "zhDef": "麦地那老城（北非摩洛哥等国历史悠久、被城墙环绕的传统老城区与集市街巷）",
+      "example": "Unlike the chaotic tourist alleys of Marrakech, the Rabat medina offers wide, relaxed streets where local families shop in peace.",
+      "docQuote": "Rabat is extraordinarily photogenic — warm ochre walls, whitewashed medina lanes, cobalt-blue doors in the Oudayas",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "kasbah",
+      "term": "kasbah",
+      "forms": [
+        "kasbah",
+        "Kasbah"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Moroccan Heritage & Architecture",
+      "ukIpa": "/ˈkæz.bɑː/",
+      "usIpa": "/ˈkɑːz.bɑː/",
+      "enDef": "a fortified citadel or cliffside fortress quarter in a Moroccan city, such as the twelfth-century Kasbah of the Oudayas overlooking the Atlantic in Rabat",
+      "zhDef": "卡斯巴城堡；设防古堡城区（如拉巴特大西洋畔著名的蓝白古堡“乌达雅堡 Kasbah of the Oudayas”）",
+      "example": "Sipping hot mint tea overlooking the river after strolling through the blue lanes of the Kasbah of the Oudayas is a quintessential Rabat afternoon.",
+      "docQuote": "Kasbah of the Oudayas: Iconic 12th-century cliffside fortress painted white & blue over the Atlantic and Bou Regreg river",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "riad",
+      "term": "riad",
+      "forms": [
+        "riads",
+        "riad"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Moroccan Architecture & Hospitality",
+      "ukIpa": "/riˈæd/",
+      "usIpa": "/riˈɑːd/",
+      "enDef": "a traditional Moroccan house or palace built around an interior courtyard garden with a central fountain and citrus trees, often converted into a boutique guesthouse",
+      "zhDef": "里亚德庭院住宅；摩洛哥传统内庭院精品客栈",
+      "example": "Many historic riads feature tranquil tiled courtyards shielded from street noise, though couples where one partner holds a Moroccan ID must observe local registration laws.",
+      "docQuote": "Under Article 490 of the Moroccan Penal Code and strict hotel police-registration laws, hotels, riads, and legally registered Airbnbs in Morocco cannot check an unmarried Moroccan citizen (CIN holder) into the same room as a partner",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "souk",
+      "term": "souk",
+      "forms": [
+        "souk",
+        "souks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Middle Eastern & North African Commerce",
+      "ukIpa": "/suːk/",
+      "usIpa": "/suːk/",
+      "enDef": "a traditional open-air or covered marketplace in North Africa and the Middle East organized by craft guilds such as leatherworkers, weavers, and spice merchants",
+      "zhDef": "（阿拉伯与北非城市的）传统露天集市，商业街区",
+      "example": "Rue des Consuls in Rabat is a covered souk street famous for authentic handmade leather slippers, woven carpets, and brass lanterns.",
+      "docQuote": "Authentic, wide, relaxed souk streets where locals actually shop (unlike tourist traps elsewhere)",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "babouche",
+      "term": "babouche",
+      "forms": [
+        "babouches",
+        "babouche"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "neutral",
+      "domain": "Moroccan Dress & Craftsmanship",
+      "ukIpa": "/bæˈbuːʃ/",
+      "usIpa": "/bɑːˈbuːʃ/",
+      "enDef": "a traditional Moroccan handcrafted soft leather slipper with a pointed or rounded toe and flattened heel, worn both indoors and outdoors",
+      "zhDef": "巴布什软皮拖鞋（摩洛哥传统手工羊皮尖头便鞋，拉巴特老城领事街的特产工艺品）",
+      "example": "Artisans along Rue des Consuls stitch supple leather babouches that make lightweight, durable gifts.",
+      "docQuote": "Buying genuine handmade babouches, leather goods, ceramics, and spices",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "tagine",
+      "term": "tagine",
+      "forms": [
+        "Tagine",
+        "tagine"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Moroccan Gastronomy",
+      "ukIpa": "/tæˈʒiːn/",
+      "usIpa": "/tɑːˈʒiːn/",
+      "enDef": "both the conical earthenware cooking pot and the slow-braised Moroccan savory stew of meat, poultry, or fish with vegetables, olives, or caramelized prunes cooked inside it",
+      "zhDef": "塔吉锅；摩洛哥塔吉慢炖菜（锥形陶土锅慢火焖炖的牛羊肉、橄榄柠檬鸡或西梅杏仁炖肉，用右手撕圆面包蘸食自己正前方扇区）",
+      "example": "When sharing a family Tagine in Rabat, tear pieces of warm bread with your right hand and scoop from the section directly in front of you.",
+      "docQuote": "Always shake hands, pass gifts, tear Moroccan round bread (khobz), and scoop from a shared Tagine or Couscous platter using your right hand",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "apostille",
+      "term": "apostille",
+      "forms": [
+        "Apostille",
+        "apostille"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "International Civil Law",
+      "ukIpa": "/əˈpɒs.tiːl/",
+      "usIpa": "/ˈæp.ə.stiːl/",
+      "enDef": "a standardized international authentication certificate issued under the 1961 Hague Convention that verifies the seal and signature on a public document for cross-border legal use",
+      "zhDef": "海牙认证；附加证明书（中国与摩洛哥同属《海牙取消外国公文书认证要求的公约》缔约国，跨国民事公文书仅需单次附加证明书即可互认）",
+      "example": "Because both China and Morocco are members of the Hague Convention, a single Apostille stamp authenticates civil documents without dual consular legalization.",
+      "docQuote": "Whenever official civil documents (birth certificates, single-status certificates, background checks) are needed in the future, a single Apostille stamp replaces the slow, multi-month dual consular legalization process!",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "manicured",
+      "term": "manicured",
+      "forms": [
+        "manicured"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "North African Urban Architecture",
+      "ukIpa": "/ˈmæn.ɪ.kjʊəd/",
+      "usIpa": "/ˈmæn.ɪ.kjʊrd/",
+      "enDef": "neatly trimmed, landscaped, and immaculately maintained (used of parks, gardens, and boulevards)",
+      "zhDef": "修剪整齐、养护精致的（如拉巴特宽阔整洁的棕榈大道与花园）",
+      "example": "Rabat surprises first-time visitors with its calm ocean breeze, modern tramways, and manicured parks.",
+      "docQuote": "Wide palm-lined boulevards, manicured parks, modern tramways, strict municipal policing, Atlantic Ocean breezes",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "hustler",
+      "term": "street hustler",
+      "forms": [
+        "hustlers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Middle Eastern & North African Commerce",
+      "ukIpa": "/ˈhʌs.lər/",
+      "usIpa": "/ˈhʌs.lɚ/",
+      "enDef": "someone aggressively pestering tourists in alleys with fake guiding offers or high-pressure sales",
+      "zhDef": "街头强行带路纠缠揽客的人（摩洛哥首都拉巴特治安严整斯文，几乎没有旅游城市常见的街头纠缠揽客者）",
+      "example": "Unlike crowded tourist hubs, diplomatic Rabat has virtually zero aggressive street hustlers.",
+      "docQuote": "Atlantic Ocean breezes, and virtually zero aggressive street hustlers.",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    },
+    {
+      "id": "stork",
+      "term": "stork",
+      "forms": [
+        "storks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Moroccan Heritage & Architecture",
+      "ukIpa": "/stɔːk/",
+      "usIpa": "/stɔːrk/",
+      "enDef": "a tall white wading bird with long red legs famous for building giant twig nests atop Rabat's ancient Chellah walls and minarets",
+      "zhDef": "白鹳（拉巴特标志性吉祥鸟，成群筑巢在舍拉古城断壁与宣礼塔顶，日落时分极具诗意）",
+      "example": "Golden hour inside Rabat's ancient Chellah gardens is filled with nesting white storks.",
+      "docQuote": "Ancient Roman (Sala Colonia) & medieval Marinid walled garden ruins filled with nesting storks and fig trees",
+      "sourceModule": "05-MOROCCO-AND-RABAT-SPECIAL-GUIDE"
+    }
+  ]
+}

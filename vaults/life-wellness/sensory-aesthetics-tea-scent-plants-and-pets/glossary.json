@@ -1,0 +1,1222 @@
+{
+  "category": "sensory-aesthetics-tea-scent-plants-and-pets",
+  "title": "Sensory Aesthetics: Tea, Scent, Plants & Pets Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Chinese six-tea chemistry, Moroccan mint Atay craft, masculine fragrance notes, indoor botany and light physics, and responsible cross-border pet stewardship.",
+  "entries": [
+    {
+      "id": "olfactory",
+      "term": "olfactory",
+      "forms": [
+        "olfactory",
+        "Olfactory"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Sensory Neuroscience & Toxicology",
+      "ukIpa": "/ɒlˈfæk.tər.i/",
+      "usIpa": "/ɑːlˈfæk.tɚ.i/",
+      "enDef": "connected with the biological sense of smell and the neural pathways that process aromas",
+      "zhDef": "嗅觉的（与气味感知及嗅球神经通路相关的）",
+      "example": "Because the olfactory nerve connects directly to the limbic system, the scent of cedarwood or warm tea calms stress within seconds.",
+      "docQuote": "Switching to olfactory, gustatory, and biophilic channels bypasses the prefrontal cortex directly via the olfactory bulb -> limbic amygdala/hippocampus pathway, dropping sympathetic cortisol within 90 seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "gustatory",
+      "term": "gustatory",
+      "forms": [
+        "gustatory",
+        "Gustatory"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Sensory Neuroscience & Toxicology",
+      "ukIpa": "/ˈɡʌs.tə.tər.i/",
+      "usIpa": "/ˈɡʌs.tə.tɔːr.i/",
+      "enDef": "connected with the sense of taste and flavor perception on the tongue and palate",
+      "zhDef": "味觉的，品尝体验的",
+      "example": "Brewing an afternoon cup of oolong tea provides a quiet gustatory ritual that resets your focus between coding sprints.",
+      "docQuote": "Switching to olfactory, gustatory, and biophilic channels bypasses the prefrontal cortex directly via the olfactory bulb -> limbic amygdala/hippocampus pathway, dropping sympathetic cortisol within 90 seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "biophilic",
+      "term": "biophilic",
+      "forms": [
+        "biophilic",
+        "Biophilic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˌbaɪ.əʊˈfɪl.ɪk/",
+      "usIpa": "/ˌbaɪ.oʊˈfɪl.ɪk/",
+      "enDef": "relating to the innate human tendency to feel calmer and more restored when surrounded by living plants, natural light, and organic textures",
+      "zhDef": "亲生命的，自然生命感的（在室内引入绿植、自然光与天然材质以舒缓神经的设计理念）",
+      "example": "Adding two sculptural floor plants and warm wood textures brings biophilic calm into a concrete high-rise apartment.",
+      "docQuote": "Switching to olfactory, gustatory, and biophilic channels bypasses the prefrontal cortex directly via the olfactory bulb -> limbic amygdala/hippocampus pathway, dropping sympathetic cortisol within 90 seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "foliage",
+      "term": "foliage",
+      "forms": [
+        "foliage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈfəʊ.li.ɪdʒ/",
+      "usIpa": "/ˈfoʊ.li.ɪdʒ/",
+      "enDef": "the leaves and green branches of a plant or tree collectively, especially when valued for their sculptural shape indoors",
+      "zhDef": "（植物的）枝叶，叶簇，观叶植物叶片",
+      "example": "Wiping dust off broad monstera foliage once a month helps the leaves absorb indoor light and look glossy.",
+      "docQuote": "After a 10-hour day debugging distributed systems, what instantly grounds your nervous system is micro-sensory texture: the orchid aroma rising from an 85°C porcelain Gaiwan or a frothy glass of Moroccan mint Atay, the crisp 30 cm cedar-citrus aura on a clean linen shirt, sculptural green foliage catching afternoon light in your Shanghai living room, and a clear-eyed, responsible decision on whether and how to welcome a cat or dog into a 15-year cross-border life.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "catechins",
+      "term": "catechin",
+      "forms": [
+        "catechins",
+        "Catechins",
+        "catechin"
+      ],
+      "pos": "noun [C, usually plural]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈkæt.ɪ.kɪnz/",
+      "usIpa": "/ˈkæt̬.ə.kɪnz/",
+      "enDef": "natural antioxidant polyphenol compounds in tea leaves (儿茶素) that impart briskness and mouth-puckering astringency when extracted in water hotter than 85°C",
+      "zhDef": "儿茶素（茶叶中茶多酚的主体成分，水温高于85°C或久泡时大量析出并带来苦涩收敛感）",
+      "example": "Cold-brewing green tea in the refrigerator extracts sweet amino acids while leaving most of the bitter catechins behind in the leaf.",
+      "docQuote": "Tea is not RMB 30,000/jin master calligraphy hype—it is polyphenol enzymatic oxidation (0% -> 100%) plus temperature-dependent extraction kinetics of sweet L-theanine vs. bitter catechins & caffeine.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hypoxia",
+      "term": "hypoxia",
+      "forms": [
+        "hypoxia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/haɪˈpɒk.si.ə/",
+      "usIpa": "/haɪˈpɑːk.si.ə/",
+      "enDef": "oxygen deprivation inside living tissue or waterlogged potting soil; in houseplants, soggy soil displaces air pores and suffocates roots to death",
+      "zhDef": "缺氧（如盆土长期积水排空孔隙氧气，导致植物根系窒息腐烂的生理现象）",
+      "example": "Overwatering kills indoor plants not because water itself is toxic, but because waterlogged peat causes root hypoxia and fungal rot.",
+      "docQuote": "Houseplants die in 90% of programmer apartments not from \"lack of love,\" but from root hypoxia + misunderstanding inverse-square indoor photon flux (PPFD) two meters away from a Shanghai double-glazed window.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hepatic",
+      "term": "hepatic",
+      "forms": [
+        "hepatic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Sensory Neuroscience & Toxicology",
+      "ukIpa": "/hɪˈpæt.ɪk/",
+      "usIpa": "/hɪˈpæt̬.ɪk/",
+      "enDef": "relating to or affecting the liver (for example, toxic buildup in a cat's liver when exposed to diffused essential oils)",
+      "zhDef": "肝脏的（如猫因肝脏缺乏特定代谢酶而对精油产生肝毒性积聚）",
+      "example": "Ultrasonic essential-oil diffusers are dangerous in cat households because felines lack the liver enzymes needed to prevent hepatic toxicity.",
+      "docQuote": "ZERO Ultrasonic Essential-Oil Diffusers spraying Tea Tree, Eucalyptus, Citrus, Peppermint, or Pine in rooms accessible to cats—feline livers lack UDP-glucuronosyltransferase (UGT1A6) enzymes and suffer toxic hepatic accumulation!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "limbic",
+      "term": "limbic",
+      "forms": [
+        "limbic",
+        "Limbic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "neuroscience",
+      "domain": "Sensory Neuroscience & Toxicology",
+      "ukIpa": "/ˈlɪm.bɪk/",
+      "usIpa": "/ˈlɪm.bɪk/",
+      "enDef": "relating to the deep subcortical brain network (including the amygdala and hippocampus) that regulates emotion, scent memory, and stress calm",
+      "zhDef": "大脑边缘系统的（掌管嗅觉记忆、情绪平复与本能反应的深层脑区）",
+      "example": "Aromas from warm tea or cedarwood travel straight to the limbic brain without passing through analytical thought.",
+      "docQuote": "Switching to olfactory (嗅觉), gustatory (味觉), and biophilic (自然生命感) channels bypasses the prefrontal cortex directly via the olfactory bulb -> limbic amygdala/hippocampus pathway",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "polyphenol",
+      "term": "polyphenol",
+      "forms": [
+        "polyphenol",
+        "polyphenols",
+        "Polyphenol"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "chemistry",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˌpɒl.iˈfiː.nɒl/",
+      "usIpa": "/ˌpɑː.liˈfiː.nɑːl/",
+      "enDef": "an antioxidant plant compound abundant in tea leaves whose degree of oxidation determines whether tea becomes green, oolong, or black",
+      "zhDef": "茶多酚；多酚类植物化合物",
+      "example": "Cold-brewing green tea extracts sweet amino acids while leaving bitter polyphenols behind in the leaf.",
+      "docQuote": "Tea (茶) is not RMB 30,000/jin master calligraphy hype—it is polyphenol enzymatic oxidation (0% -> 100%)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "withering",
+      "term": "withering",
+      "forms": [
+        "withering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "culinary",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈwɪð.ər.ɪŋ/",
+      "usIpa": "/ˈwɪð.ɚ.ɪŋ/",
+      "enDef": "the foundational tea-making step (萎凋) of spreading freshly plucked tea leaves in gentle sunlight or ventilated shade so moisture slowly evaporates and enzymatic aroma develops",
+      "zhDef": "萎凋（制茶首道工序，将鲜叶摊放散失部分水分并促成内含物温和转化的过程，尤为核心白茶工艺）",
+      "example": "White tea relies almost entirely on natural sun and indoor withering rather than high-heat pan-firing or heavy rolling.",
+      "docQuote": "Pure sun/indoor withering + low drying—neither pan-fired nor rolled!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "astringency",
+      "term": "astringency",
+      "forms": [
+        "Astringency",
+        "astringency",
+        "astringent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "culinary",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/əˈstrɪn.dʒən.si/",
+      "usIpa": "/əˈstrɪn.dʒən.si/",
+      "enDef": "a dry, puckering, slightly rough sensation on the tongue (涩感, distinct from bitterness) caused by tea polyphenols binding to salivary proteins",
+      "zhDef": "涩感，收敛感（茶多酚与口腔唾液蛋白结合产生的干涩紧缩感，区别于咖啡碱的“苦味”）",
+      "example": "Pouring your infusion out of the gaiwan within ten seconds prevents harsh catechin astringency from overpowering the orchid aroma.",
+      "docQuote": "Catechins / Tea Polyphenols (= Astringency): Extraction accelerates sharply above 85°C and after 25 seconds of steeping.",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "steeping",
+      "term": "steep",
+      "forms": [
+        "steeping",
+        "steep",
+        "steeped"
+      ],
+      "pos": "verb [I/T] / noun [U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈstiː.pɪŋ/",
+      "usIpa": "/ˈstiː.pɪŋ/",
+      "enDef": "to soak tea leaves or herbs in water so their soluble flavors, amino acids, and aromas infuse into the liquid (冲泡/浸泡)",
+      "zhDef": "冲泡，浸泡，闷泡（将茶叶浸入水中析出风味物质的过程）",
+      "example": "Avoid steeping tender green tea leaves for minutes in a closed thermos, which cooks the leaves yellow and bitter.",
+      "docQuote": "Catechins / Tea Polyphenols (= Astringency): Extraction accelerates sharply above 85°C and after 25 seconds of steeping.",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "gaiwan",
+      "term": "gaiwan",
+      "forms": [
+        "Gaiwan",
+        "gaiwan"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "culinary",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈɡaɪ.wɑːn/",
+      "usIpa": "/ˈɡaɪ.wɑːn/",
+      "enDef": "a classic Chinese three-piece lidded porcelain bowl (盖碗: lid, bowl, saucer) that lets you inspect leaf unfurling, control heat, and decant tea cleanly in seconds",
+      "zhDef": "盖碗（又称“三才碗”，由盖、碗、托组成的白瓷泡茶器，不吸味、散热快、出水利落）",
+      "example": "A simple 120-milliliter white Dehua porcelain gaiwan brews all six Chinese tea classes cleanly without absorbing prior flavors.",
+      "docQuote": "Setup A — The 120 ml White Dehua Porcelain Gaiwan (~RMB 60 + Glass Fair-Cup RMB 30)",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "infusion",
+      "term": "infusion",
+      "forms": [
+        "infusion",
+        "Infusions",
+        "infusions"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ɪnˈfjuː.ʒən/",
+      "usIpa": "/ɪnˈfjuː.ʒən/",
+      "enDef": "a single round of steeping and pouring tea (一泡茶汤), or the aromatic liquid produced by steeping tea leaves or herbs in water",
+      "zhDef": "（茶的）一泡，冲泡出的茶汤",
+      "example": "With high-mountain oolong in a gaiwan, decant the first four infusions within ten seconds so not a single drop sits stewing on the leaves.",
+      "docQuote": "For Oolong/Black/White tea, pour along the rim, and pour every last drop out into the fair-cup within 8–12 seconds for Infusions 1–4!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "spearmint",
+      "term": "spearmint",
+      "forms": [
+        "Spearmint",
+        "spearmint"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "botanical",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈspɪə.mɪnt/",
+      "usIpa": "/ˈspɪr.mɪnt/",
+      "enDef": "a wrinkle-leaved garden mint (Mentha spicata, 留兰香薄荷) rich in sweet, gentle R-carvone rather than harsh menthol, essential for brewing authentic Moroccan Atay",
+      "zhDef": "留兰香薄荷，绿薄荷（叶片起皱、富含清甜香芹酮而非辛辣薄荷醇，是正宗摩洛哥薄荷茶Atay的灵魂香草）",
+      "example": "Authentic Moroccan mint tea requires fresh spearmint rather than harsh peppermint so the brew tastes sweet and herbal rather than medicinal.",
+      "docQuote": "Must be Fresh Spearmint (rich in sweet R-carvone)—NOT harsh menthol Peppermint!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "entrain",
+      "term": "entrain",
+      "forms": [
+        "entrains",
+        "entrain",
+        "entraining"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ɪnˈtreɪn/",
+      "usIpa": "/ɪnˈtreɪn/",
+      "enDef": "(of a flowing stream of liquid) to draw in, trap, and carry along microscopic air bubbles as it falls through the air",
+      "zhDef": "（高速水流下落时）卷入，裹挟（空气微泡以形成绵密茶沫）",
+      "example": "Pouring hot Moroccan tea from half a meter high entrains air into the stream, crowning the glass with a velvety foam.",
+      "docQuote": "Pouring hot Atay from half a meter above the ornate heat-resistant glass (Kass) entrains air bubbles coated by tea saponins (creating the prized \"turban / crown of foam\"—a foamless glass is considered unfinished!) while cooling the 95°C liquid down to a drinkable 68°C and oxygenating spearmint essential oils across the whole room.",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "saponin",
+      "term": "saponin",
+      "forms": [
+        "saponins",
+        "saponin"
+      ],
+      "pos": "noun [C, usually plural]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈsæp.ə.nɪn/",
+      "usIpa": "/ˈsæp.ə.nɪn/",
+      "enDef": "naturally occurring amphiphilic glycosides in tea leaves (茶皂素) that act as mild natural surfactants, stabilizing a fine crown of foam when tea is poured from a height",
+      "zhDef": "茶皂素，皂苷（茶叶中天然表面活性物质，高冲拉茶时包裹气泡形成持久“皇冠沫”）",
+      "example": "Natural tea saponins stabilize the tiny air bubbles created during a high Moroccan pour into a lasting crown of foam.",
+      "docQuote": "Pouring hot Atay from half a meter above the ornate heat-resistant glass (Kass) entrains air bubbles coated by tea saponins",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "pan-fire",
+      "term": "pan-fire (pan-firing)",
+      "forms": [
+        "pan-firing",
+        "pan-fired"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "tea craft",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈpæn ˌfaɪər/",
+      "usIpa": "/ˈpæn ˌfaɪr/",
+      "enDef": "to toast fresh tea leaves rapidly in a hot wok so enzymes stop oxidizing, locking in vibrant green color and toasted bean aroma",
+      "zhDef": "炒青杀青（用热锅快速翻炒鲜叶以钝化氧化酶、锁住豆香栗香的中国绿茶核心工艺）",
+      "example": "Chinese Longjing green tea is pan-fired in hot woks for nutty sweetness, whereas Japanese sencha is steamed.",
+      "docQuote": "High-heat Kill-Green (杀青: pan-firing or steaming) instantly denatures PPO enzymes",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "brisk",
+      "term": "brisk",
+      "forms": [
+        "brisk"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "tasting",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/brɪsk/",
+      "usIpa": "/brɪsk/",
+      "enDef": "pleasantly crisp, lively, and refreshing on the palate without feeling heavy or flat",
+      "zhDef": "鲜爽清冽的（茶汤入口鲜活利落、不闷不腻的口感）",
+      "example": "Brewed at eighty degrees Celsius, early-spring Longjing tastes brisk and sweet with zero harshness.",
+      "docQuote": "80–85°C (Never 100°C boiling on tender buds or it turns bitter yellow!); brisk, cooling",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "swelter",
+      "term": "swelter (sweltering)",
+      "forms": [
+        "Sweltering",
+        "sweltering"
+      ],
+      "pos": "noun [U] / verb",
+      "cefr": "C2",
+      "register": "tea craft",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈswel.tər.ɪŋ/",
+      "usIpa": "/ˈswel.tɚ.ɪŋ/",
+      "enDef": "wrapping warm, slightly damp tea leaves in breathable paper or cloth so mild heat and moisture turn harshness into mellow yellow sweetness",
+      "zhDef": "闷黄（中国黄茶标志性工艺，借湿热作用使茶汤比绿茶更温润甘醇、不伤胃）",
+      "example": "Gentle sweltering mellows out raw grassy notes, making yellow tea noticeably gentler on an empty stomach.",
+      "docQuote": "Green-tea craft + warm damp Sweltering (闷黄) for mellower sweetness",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "bruise",
+      "term": "bruise (leaf edges)",
+      "forms": [
+        "Bruising",
+        "bruising"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/bruːz/",
+      "usIpa": "/bruːz/",
+      "enDef": "to gently tumble or shake withered oolong tea leaves so only the cell edges rupture and oxidize, releasing floral aroma",
+      "zhDef": "摇青碰伤叶缘（乌龙茶通过轻摇擦破叶片边缘促成“绿叶红镶边”与高扬花果香）",
+      "example": "Carefully bruising the leaf edges unlocks orchid and蜜桃 aromatics inside Fenghuang oolong.",
+      "docQuote": "Bruising leaf edges (摇青/做青) + charcoal roasting (焙火)—the highest aroma complexity of all teas!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "volatilize",
+      "term": "volatilize",
+      "forms": [
+        "volatilize"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "chemistry",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈvɒl.ə.təl.aɪz/",
+      "usIpa": "/ˈvɑː.lə.t̬əl.aɪz/",
+      "enDef": "to evaporate from liquid or leaf tissue into fragrant airborne vapor at sufficiently high temperature",
+      "zhDef": "挥发释放（高沸点芳香分子在沸水冲泡下转化为扑鼻香气）",
+      "example": "Oolong tea requires boiling water so high-boiling floral terpenes fully volatilize.",
+      "docQuote": "High-boiling aromatic terpenes (香叶醇/芳樟醇) require 100°C to volatilize!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "porous",
+      "term": "porous",
+      "forms": [
+        "porous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈpɔː.rəs/",
+      "usIpa": "/ˈpɔːr.əs/",
+      "enDef": "containing microscopic air pores that absorb liquids and lingering aromas over repeated use",
+      "zhDef": "多孔透气的（如紫砂泥料带有微气孔易吸味串味，而白瓷釉面完全不吸味）",
+      "example": "Glazed porcelain beats porous unglazed clay when you want to brew six different tea styles in one vessel.",
+      "docQuote": "Skip porous Yixing purple clay pots (紫砂壶水极深且串味) as a beginner!",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "gunpowder-green-tea",
+      "term": "gunpowder green tea",
+      "forms": [
+        "Gunpowder Green Tea",
+        "Gunpowder",
+        "gunpowder"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "tea craft",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/ˈɡʌnˌpaʊ.də ɡriːn tiː/",
+      "usIpa": "/ˈɡʌnˌpaʊ.dɚ ɡriːn tiː/",
+      "enDef": "Zhejiang green tea rolled into tight, dense dark-green pellets resembling tiny grains of gunpowder, prized as the base of Moroccan mint tea",
+      "zhDef": "平水珠茶（紧卷成圆珠颗粒状的浙江出口绿茶，耐煮浓郁，是摩洛哥薄荷茶正宗灵魂茶底）",
+      "example": "Tightly rolled gunpowder green tea pellets stand up to simmering with fresh spearmint without turning mushy.",
+      "docQuote": "the base tea inside every silver teapot from Rabat to Marrakech is Chinese Zhejiang Gunpowder Green Tea",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "sprig",
+      "term": "sprig",
+      "forms": [
+        "sprig"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Tea Chemistry & Moroccan Atay",
+      "ukIpa": "/sprɪɡ/",
+      "usIpa": "/sprɪɡ/",
+      "enDef": "a small freshly plucked stem bearing aromatic leaves or herbs",
+      "zhDef": "嫩枝；一小束香草枝叶（如薄荷嫩枝、迷迭香枝）",
+      "example": "Tuck a generous sprig of fresh spearmint into the teapot just before pouring.",
+      "docQuote": "In winter Morocco, locals also weave in a tiny sprig of Shiba / Wormwood 洋艾/苦艾 for warming herbal depth.",
+      "sourceModule": "01-CHINESE-SIX-TEAS-AND-MOROCCAN-ATAY"
+    },
+    {
+      "id": "sebum",
+      "term": "sebum",
+      "forms": [
+        "sebum",
+        "Sebum"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "skincare",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈsiː.bəm/",
+      "usIpa": "/ˈsiː.bəm/",
+      "enDef": "the natural waxy, oily substance secreted by sebaceous glands (especially behind the ears, along the neck collar line, and on the nose) that oxidizes into a stale odor if unwashed",
+      "zhDef": "皮脂（皮肤皮脂腺分泌的油脂，耳后与后颈处的皮脂氧化后易产生“油头/衣领味”）",
+      "example": "Washing gently behind your ears and along the back of your neck with facial cleanser removes oxidized sebum every evening.",
+      "docQuote": "Spraying RMB 1,500 niche Eau de Parfum over damp gym cotton or oxidized sebum creates a nauseating sour-sweet soup.",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "apocrine",
+      "term": "apocrine",
+      "forms": [
+        "apocrine",
+        "Apocrine"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈæp.ə.kraɪn/",
+      "usIpa": "/ˈæp.ə.krɪn/",
+      "enDef": "relating to the specialized underarm sweat glands (顶泌汗腺/大汗腺) that secrete lipid- and protein-rich fluid, which skin bacteria break down into pungent body odor",
+      "zhDef": "顶泌汗腺的，大汗腺的（分布于腋下，分泌含脂质与蛋白的无味液体，被棒状杆菌分解后产生体味）",
+      "example": "While watery eccrine sweat cools the skin without odor, underarm apocrine secretions feed bacteria unless blocked by an antiperspirant.",
+      "docQuote": "Underarm apocrine glands secrete odorless lipids and proteins that Corynebacterium cleave into volatile thioalcohols & 3M2H.",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "antiperspirant",
+      "term": "antiperspirant",
+      "forms": [
+        "Antiperspirant",
+        "antiperspirant"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "skincare",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˌæn.tiˈpɜː.spər.ənt/",
+      "usIpa": "/ˌæn.t̬iˈpɝː.spɚ.ənt/",
+      "enDef": "an underarm roll-on or stick containing aluminum salts or alum that temporarily plugs sweat ducts to stop perspiration (unlike a deodorant, which only masks smell)",
+      "zhDef": "止汗剂，止汗走珠（含铝盐或明矾成分，夜间涂于干爽腋下可物理收敛汗管，从源头阻断出汗与细菌异味）",
+      "example": "Applying an unscented roll-on antiperspirant to dry underarms before bed keeps shirts completely dry and odor-free the next day.",
+      "docQuote": "Apply an unscented Roll-On Antiperspirant onto bone-dry underarms AT NIGHT before sleep",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "nape",
+      "term": "nape",
+      "forms": [
+        "nape"
+      ],
+      "pos": "noun [C, usually singular]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/neɪp/",
+      "usIpa": "/neɪp/",
+      "enDef": "the back of the neck (后颈/脖颈后方) right along the shirt collar line",
+      "zhDef": "后颈，颈背（衬衣后领口贴合处，皮脂腺密集需每日清洗）",
+      "example": "Scrubbing behind the ears and across the nape of the neck during your evening shower keeps white shirt collars crisp and fresh.",
+      "docQuote": "Behind the ears and along the nape of the neck sit dense sebaceous glands that oxidize into greasy 2-nonenal (\"pillow/collar smell\") after age 30.",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "decant",
+      "term": "decant",
+      "forms": [
+        "decants",
+        "decant"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C2",
+      "register": "fragrance",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/dɪˈkænt/",
+      "usIpa": "/dɪˈkænt/",
+      "enDef": "a small 2 mL or 5 mL sample vial filled from an authentic full-size perfume bottle (分装试香小样) so you can test how a fragrance develops on your own skin over several days before buying",
+      "zhDef": "（香水的）分装小样，试香管；倾倒分装",
+      "example": "Always test two-milliliter decants on your own skin for three workdays before committing to a full bottle of fragrance.",
+      "docQuote": "Build a tiny 2-bottle seasonal rotation (1 Spring/Summer crisp citrus-tea, 1 Autumn/Winter dry woody-vetiver; always buy 2 ml official decants/samples and wear on your own skin for 3 days before buying a 50 ml bottle!)",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "bergamot",
+      "term": "bergamot",
+      "forms": [
+        "bergamot",
+        "Bergamot"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "fragrance",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈbɜː.ɡə.mɒt/",
+      "usIpa": "/ˈbɝː.ɡə.mɑːt/",
+      "enDef": "a small aromatic Italian citrus fruit (Citrus bergamia, 香柠檬/佛手柑) whose cold-pressed peel oil provides the crisp, bitter-bright opening top note in classic masculine colognes and Earl Grey tea",
+      "zhDef": "香柠檬，佛手柑（果皮精油兼具柑橘清冽与微苦绿意，是绅士柑橘调与茶香调香水最经典的开篇前调）",
+      "example": "Rubbing your wrists together generates friction heat that burns off delicate bergamot top notes in seconds.",
+      "docQuote": "Frictional heat prematurely flashes off delicate low-molecular-weight citrus/bergamot top notes, collapsing the fragrance pyramid straight into muddied mid notes.",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "vetiver",
+      "term": "vetiver",
+      "forms": [
+        "vetiver",
+        "Vetiver",
+        "woody-vetiver"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "fragrance",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈvet.ɪ.vər/",
+      "usIpa": "/ˈvet̬.ə.vɚ/",
+      "enDef": "a tall tropical grass (Chrysopogon zizanioides, 香根草/岩兰草) whose distilled roots yield an earthy, smoky, rain-washed woody base note prized in sophisticated masculine fragrances",
+      "zhDef": "香根草，岩兰草（根部提炼的精油呈雨后泥土、干燥木质与微烟熏气息，是30+沉稳男香的灵魂基调）",
+      "example": "A dry cedar and vetiver fragrance projects quiet authority in autumn and winter without ever smelling sugary.",
+      "docQuote": "Study / Desk — Rosemary, Cedarwood, Vetiver — Volcanic stone passive drop",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "reed-diffuser",
+      "term": "reed diffuser",
+      "forms": [
+        "Reed Diffuser",
+        "reed diffuser",
+        "reed diffusers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈriːd dɪˌfjuː.zər/",
+      "usIpa": "/ˈriːd dɪˌfjuː.zɚ/",
+      "enDef": "a flameless glass bottle of fragrance oil into which porous rattan sticks ('reeds') are inserted to draw scent upward by capillary action and diffuse it gently into an entryway",
+      "zhDef": "无火藤条香薰（利用天然藤条毛细作用缓慢挥发香气的玄关扩香器，无明火与水雾隐患）",
+      "example": "Starting with just three rattan sticks in your entryway reed diffuser keeps the scent subtle and prevents olfactory fatigue.",
+      "docQuote": "Natural Rattan Reed Diffuser (3 reeds only—start with 3, not 6!)",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "eccrine",
+      "term": "eccrine",
+      "forms": [
+        "Eccrine",
+        "eccrine"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "physiology",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈek.rɪn/",
+      "usIpa": "/ˈek.rɪn/",
+      "enDef": "relating to the ordinary cooling sweat glands distributed across the skin that secrete virtually odorless salt water",
+      "zhDef": "小汗腺的（遍布全身负责散热排水的汗腺，本身几乎无异味）",
+      "example": "Pure eccrine cooling sweat has almost no odor until underarm bacteria break down apocrine lipids.",
+      "docQuote": "Eccrine sweat (小汗腺) is 99% salt water.",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "mildew",
+      "term": "mildew",
+      "forms": [
+        "Mildew",
+        "mildew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈmɪl.djuː/",
+      "usIpa": "/ˈmɪl.duː/",
+      "enDef": "damp microbial or fungal film growing on slow-drying towels and cotton shirts in humid weather, producing a sour musty smell",
+      "zhDef": "霉味；阴干衣物/毛巾滋生的闷臭霉菌斑",
+      "example": "Warm washing with sodium percarbonate strips plum-rain mildew odor out of cotton gym towels.",
+      "docQuote": "Shanghai Plum-Rain Mildew (梅雨季闷臭毛巾与T恤): That sour damp smell on cotton gym shirts after drying indoors",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "flash-off",
+      "term": "flash off",
+      "forms": [
+        "flashes off"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "perfumery",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˌflæʃ ˈɒf/",
+      "usIpa": "/ˌflæʃ ˈɑːf/",
+      "enDef": "to evaporate away almost instantaneously due to excess heat or friction",
+      "zhDef": "瞬间挥发散失（如搓手腕导致香水前调柑橘分子过快蒸发）",
+      "example": "Rubbing your wrists together generates friction that flashes off delicate citrus top notes prematurely.",
+      "docQuote": "Frictional heat prematurely flashes off delicate low-molecular-weight citrus/bergamot top notes",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "top-note",
+      "term": "top notes (head notes)",
+      "forms": [
+        "top notes"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "perfumery",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/ˈtɒp nəʊts/",
+      "usIpa": "/ˈtɑːp noʊts/",
+      "enDef": "the lightest, brightest initial aromas (such as bergamot, lemon, or neroli) smelled during the first ten to fifteen minutes after spraying a fragrance",
+      "zhDef": "前调（香水喷出后最先闻到的轻盈柑橘/草本气息，随后过渡至中后调）",
+      "example": "Never judge a bottle by its first-minute top notes alone; wear it on skin for three hours to smell the dry-down.",
+      "docQuote": "Frictional heat prematurely flashes off delicate low-molecular-weight citrus/bergamot top notes (前调分子被搓碎挥发)",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "oud-agarwood",
+      "term": "oud (agarwood)",
+      "forms": [
+        "Oud",
+        "agarwood"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "perfumery",
+      "domain": "Grooming, Scent & Home Fragrance",
+      "ukIpa": "/uːd/",
+      "usIpa": "/uːd/",
+      "enDef": "a prized, warm resinous heartwood used in Middle Eastern, Moroccan, and winter niche perfumery",
+      "zhDef": "乌木；沉香（中东与北非极为推崇的温润树脂木质香材）",
+      "example": "Smooth cardamom-balanced oud feels enveloping and dignified on a wool coat in January.",
+      "docQuote": "Tom Ford Oud Wood (乌木沉香—cleanest Westernized smooth agarwood+cardamom)",
+      "sourceModule": "02-CLEAN-MASCULINE-SCENT-AND-HOME-FRAGRANCE"
+    },
+    {
+      "id": "terracotta",
+      "term": "terracotta",
+      "forms": [
+        "terracotta"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˌter.əˈkɒt.ə/",
+      "usIpa": "/ˌter.əˈkɑː.t̬ə/",
+      "enDef": "un-glazed, porous brownish-orange fired clay (红陶/赤陶) whose breathable walls allow excess soil moisture to evaporate, helping prevent root rot",
+      "zhDef": "红陶，赤陶（质地多孔透气的哑光陶盆材质，既具侘寂自然质感又能辅助盆土排湿防烂根）",
+      "example": "Potting a Mediterranean olive tree in a breathable matte terracotta planter helps the soil dry evenly after watering.",
+      "docQuote": "A single architectural floor plant in a matte terracotta or off-white ceramic planter transforms a sterile apartment into a warm, breathing editorial home for RMB 80–200.",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "dilate",
+      "term": "dilate",
+      "forms": [
+        "dilate",
+        "dilates",
+        "dilated"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/daɪˈleɪt/",
+      "usIpa": "/daɪˈleɪt/",
+      "enDef": "(of the pupils of the eyes) to widen automatically in dim indoor spaces to let in more light, tricking humans into thinking a dark living-room corner is bright enough for plants",
+      "zhDef": "（瞳孔在室内弱光下自动）放大，扩张（导致人眼高估客厅角落照度而误放喜光植物）",
+      "example": "Because human pupils dilate indoors, a corner three meters from the window looks bright to you even though it receives less than one percent of outdoor sunlight.",
+      "docQuote": "Human pupils dilate automatically indoors, making a living room 3 meters away from a south window look \"plenty bright.\"",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "drench",
+      "term": "drench",
+      "forms": [
+        "drench",
+        "Drench"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/drentʃ/",
+      "usIpa": "/drentʃ/",
+      "enDef": "to water potting soil thoroughly and evenly until 15% excess water runs out the bottom drainage hole, flushing stale air out and drawing fresh oxygen down to the roots (浇则浇透)",
+      "zhDef": "浇透（待盆土干透后一次性慢浇至盆底排水孔流出15%余水，利用水流活塞效应为根系换气）",
+      "example": "Wait until the top five centimeters of soil feel bone-dry, then drench the pot slowly until water flows out the drainage hole.",
+      "docQuote": "Take it to the balcony/shower or saucer, drench slowly all around until 15% excess water flushes out the bottom drainage hole (pulling fresh oxygen down into root pores!), then empty the bottom saucer within 15 minutes!",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "cachepot",
+      "term": "cachepot",
+      "forms": [
+        "cachepot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈkæʃ.pɒt/",
+      "usIpa": "/ˈkæʃ.pɑːt/",
+      "enDef": "an outer decorative ceramic, stone, or woven planter (套盆外盆) into which a slotted plastic nursery pot is slipped, giving boutique aesthetics while preserving bottom root drainage",
+      "zhDef": "装饰外盆，套盆（将带排水孔的青山控根盆套入无孔高颜值陶瓷/编织外盆中的养花方法）",
+      "example": "Slipping a slotted plastic nursery pot inside a matte travertine cachepot gives you magazine aesthetics without sacrificing root drainage.",
+      "docQuote": "NEVER buy decorative pots without a bottom drainage hole — use a plastic nursery pot slipped inside an outer decorative cachepot!",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "frond",
+      "term": "frond",
+      "forms": [
+        "fronds",
+        "frond"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/frɒnd/",
+      "usIpa": "/frɑːnd/",
+      "enDef": "the long, feathery, finely divided leaf of a palm or fern (棕榈/散尾葵或蕨类植物的羽状叶片)",
+      "zhDef": "（散尾葵、袖珍椰子等棕榈科或蕨类植物的）羽状大叶，蕨叶",
+      "example": "An areca palm's arching green fronds add soft tropical movement to a living room and are completely non-toxic to cats.",
+      "docQuote": "Bright indirect light (1,000–3,000 Lux); keep lightly moist in summer, mist fronds in dry AC",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "top-dress",
+      "term": "top-dress",
+      "forms": [
+        "top-dress",
+        "top-dressing"
+      ],
+      "pos": "verb [T] / noun [U]",
+      "cefr": "C2",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈtɒp.dres/",
+      "usIpa": "/ˈtɑːp.dres/",
+      "enDef": "to cover the bare potting soil surface with a two-centimeter layer of washed volcanic rock, pine bark, or river sand (盆面铺面石/铺面砂), hiding dark soil and physically blocking fungus gnats from laying eggs",
+      "zhDef": "铺面（在花盆表土覆盖2厘米火山石、松鳞或麦饭石，既提升视觉整洁度又阻断小黑飞产卵）",
+      "example": "If you top-dress your indoor plant pots with two centimeters of washed volcanic rock, adult fungus gnats cannot reach the damp soil to lay eggs.",
+      "docQuote": "Hide ugly black plastic nursery pots inside a woven seagrass basket, brushed stainless Bauhaus cylinder, or matte travertine/terracotta cachepot, and top-dress the soil surface with 2 cm of washed volcanic lava rock or pine bark—instantly looks like a RMB 1,000 boutique hotel installation AND blocks gnats!",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "fungus-gnats",
+      "term": "fungus gnat",
+      "forms": [
+        "Fungus Gnats",
+        "fungus gnats",
+        "fungus-gnat"
+      ],
+      "pos": "noun [C, usually plural]",
+      "cefr": "C2",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈfʌŋ.ɡəs ˌnæts/",
+      "usIpa": "/ˈfʌŋ.ɡəs ˌnæts/",
+      "enDef": "tiny, weak-flying dark mosquitoes (小黑飞/眼蕈蚊) whose larvae hatch inside overly wet, unsterilized organic potting soil or rotting tea leaves dumped on pots",
+      "zhDef": "眼蕈蚊（俗称室内绿植“小黑飞”，幼虫孳生于长期潮湿的劣质腐殖土或乱倒茶叶渣的花盆表土中）",
+      "example": "Mixing thirty percent granular pumice into your potting mix and never dumping wet tea leaves on the soil eliminates fungus gnats permanently.",
+      "docQuote": "Eliminating Fungus Gnats — Those tiny black flies hovering around computer screens breed in cheap, unsterilized organic Taobao soil!",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "dormancy",
+      "term": "dormancy",
+      "forms": [
+        "dormancy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "botanical",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈdɔː.mən.si/",
+      "usIpa": "/ˈdɔːr.mən.si/",
+      "enDef": "a winter resting state (休眠期) triggered when indoor temperatures drop below 12°C, during which tropical plants stop growing and absorb very little water",
+      "zhDef": "休眠期（冬季室温低于12°C时热带观叶植物新陈代谢近乎停滞的状态，此时必须大幅控水防冻烂根）",
+      "example": "Because tropical houseplants enter dormancy during unheated Shanghai winters, you should cut your watering frequency by seventy percent from December to February.",
+      "docQuote": "Tropical foliage enters dormancy below 12°C.",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "soggy",
+      "term": "soggy",
+      "forms": [
+        "soggy"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈsɒɡ.i/",
+      "usIpa": "/ˈsɑː.ɡi/",
+      "enDef": "waterlogged, overly wet, and heavy with trapped moisture so no air can circulate",
+      "zhDef": "湿涝积水的；泥泞浸透不透气的",
+      "example": "Potting soil that stays soggy for a week suffocates plant roots and triggers black root rot.",
+      "docQuote": "When dense nursery peat soil stays soggy during Shanghai's June–July Plum-Rain season",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "saucer",
+      "term": "saucer",
+      "forms": [
+        "saucer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈsɔː.sər/",
+      "usIpa": "/ˈsɔː.sɚ/",
+      "enDef": "a shallow dish placed underneath a plant pot to catch excess water draining from the bottom hole",
+      "zhDef": "花盆接水托盘（浇透水15分钟后务必倒空积水以防烂根生虫）",
+      "example": "Always tip out standing water from the pot saucer fifteen minutes after drenching a houseplant.",
+      "docQuote": "then empty the bottom saucer (倒干托盘积水) within 15 minutes!",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "fussy",
+      "term": "fussy",
+      "forms": [
+        "fussy"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈfʌs.i/",
+      "usIpa": "/ˈfʌs.i/",
+      "enDef": "demanding exact humidity, water chemistry, or constant pampering and easily damaged by minor neglect",
+      "zhDef": "娇气难伺候的；挑剔环境的",
+      "example": "Busy engineers should choose resilient monsteras and snake plants rather than fussy maidenhair ferns.",
+      "docQuote": "Skip fussy \"beginner graveyards\" like Maidenhair Fern (铁线蕨—crisps in 2 hours of AC), Calathea (竹芋—curls at tap water)",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "perlite",
+      "term": "perlite",
+      "forms": [
+        "Perlite",
+        "perlite"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "horticulture",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˈpɜː.laɪt/",
+      "usIpa": "/ˈpɝː.laɪt/",
+      "enDef": "lightweight, puffed white volcanic glass granules mixed into potting soil to keep indoor roots airy and fast-draining",
+      "zhDef": "珍珠岩颗粒（掺入营养土中增加透气排水性、防止闷根烂根的白色轻质颗粒）",
+      "example": "Mixing thirty percent perlite and volcanic stone into peat soil prevents plum-rain root rot.",
+      "docQuote": "Mix 30% Perlite / Pumice / Coco-peat granular substrate (珍珠岩+火山石颗粒土)",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "lukewarm",
+      "term": "lukewarm",
+      "forms": [
+        "lukewarm"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Indoor Botany & Light Physics",
+      "ukIpa": "/ˌluːkˈwɔːm/",
+      "usIpa": "/ˌluːkˈwɔːrm/",
+      "enDef": "gently warm, close to room or skin temperature rather than icy cold or hot",
+      "zhDef": "微温的；接近室温不冰手的",
+      "example": "Water tropical houseplants at noon with lukewarm water in January so cold tap water does not shock their roots.",
+      "docQuote": "water only at noon with 25°C lukewarm water (别拿冰冷自来水激根)",
+      "sourceModule": "03-UNKILLABLE-SHANGHAI-PLANTS-AND-LIGHT-PHYSICS"
+    },
+    {
+      "id": "geriatric",
+      "term": "geriatric",
+      "forms": [
+        "geriatric"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˌdʒer.iˈæt.rɪk/",
+      "usIpa": "/ˌdʒer.iˈæt.rɪk/",
+      "enDef": "relating to old age and the medical care of aging humans or senior companion animals (高龄老年期的, typically cats and dogs over age 10)",
+      "zhDef": "老年的，高龄动物医疗的（猫狗10岁后进入高龄期，需预留慢性肾病或心脏病专项医疗基金）",
+      "example": "Responsible pet owners budget a dedicated emergency reserve before adoption to cover geriatric veterinary care after year ten.",
+      "docQuote": "Watching cat reels or golden-retriever videos at midnight shows you 15 seconds of dopamine—not the 5,500 consecutive days of scooping litter, 06:30 rainy-morning walks, RMB 15,000 geriatric vet ICU bills, holiday boarding logistics, or 4–7 month international rabies-titer quarantine paperwork when flying between Shanghai and Morocco/Europe.",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "dander",
+      "term": "dander",
+      "forms": [
+        "dander"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˈdæn.dər/",
+      "usIpa": "/ˈdæn.dɚ/",
+      "enDef": "microscopic flecks of shed skin and dried saliva (宠物皮屑) from cats or dogs that float in indoor air and trigger allergic rhinitis or asthma in sensitized people",
+      "zhDef": "（猫狗脱落的微小）动物皮屑（携带Fel d 1或Can f 1致敏蛋白，是引发人类过敏性鼻炎与哮喘的真正元凶，而非单纯毛发）",
+      "example": "Pet allergies are triggered not by fur length itself, but by microscopic proteins attached to airborne cat saliva and dog dander.",
+      "docQuote": "Roughly 10%–15% of adults carry latent sensitization to cat salivary/sebaceous protein Fel d 1 (much smaller airborne particles 2.5 μm that stick to walls for months!) or dog dander Can f 1.",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "rehome",
+      "term": "rehome",
+      "forms": [
+        "Rehoming",
+        "rehoming",
+        "rehome"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˌriːˈhəʊm/",
+      "usIpa": "/ˌriːˈhoʊm/",
+      "enDef": "to find a new permanent household for a pet when the original owner can no longer keep it (转送弃养/重新找领养家庭)",
+      "zhDef": "为宠物另寻领养家庭，转送他人（领养前先做医院IgE过敏筛查，避免日后被迫送走伤害感情）",
+      "example": "Running a hospital allergy blood test before adopting ensures you never face the heartbreak of rehoming a bonded cat.",
+      "docQuote": "Rehoming an attached animal 3 months later breaks everyone's heart.",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "necrosis",
+      "term": "necrosis",
+      "forms": [
+        "necrosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Sensory Neuroscience & Toxicology",
+      "ukIpa": "/neˈkrəʊ.sɪs/",
+      "usIpa": "/nəˈkroʊ.sɪs/",
+      "enDef": "the irreversible death of living cells or organ tissue (such as fatal acute kidney necrosis in a cat within 48 hours of licking lily pollen)",
+      "zhDef": "（细胞或器官组织的）坏死（如猫舔食两粒百合花粉即可在36–72小时内引发不可逆急性肾小管坏死）",
+      "example": "Even two grains of lily pollen licked off a cat's paw can trigger irreversible kidney necrosis within three days.",
+      "docQuote": "Chewing one leaf, licking 2 grains of lily pollen off fur, or drinking vase water causes irreversible acute kidney necrosis in cats within 36–72 hours!",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "spay-neuter",
+      "term": "spay / neuter",
+      "forms": [
+        "Spay/Neuter",
+        "spay/neuter",
+        "spay",
+        "neuter"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/speɪ/ /ˈnjuː.tər/",
+      "usIpa": "/speɪ/ /ˈnuː.t̬ɚ/",
+      "enDef": "to surgically sterilize a female animal (spay, removing ovaries/uterus) or male animal (neuter, castration) under gas anesthesia to prevent reproductive cancers and territorial spraying",
+      "zhDef": "绝育手术（母宠卵巢子宫摘除称spay，公宠去势称neuter；推荐术前血检配合呼吸麻醉）",
+      "example": "Scheduling a gas-anesthesia spay/neuter procedure in the first year prevents pyometra and eliminates nighttime yowling.",
+      "docQuote": "RMB 4,500 – 7,500 (Spay/Neuter w/ pre-op bloodwork & gas anesthesia: RMB 1,200–2,500)",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "serological",
+      "term": "serological",
+      "forms": [
+        "serological"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˌsɪə.rəˈlɒdʒ.ɪ.kəl/",
+      "usIpa": "/ˌsɪr.əˈlɑː.dʒɪ.kəl/",
+      "enDef": "based on laboratory testing of blood serum, especially to measure neutralizing antibody concentrations for international quarantine clearance",
+      "zhDef": "血清学的（如跨国携宠出入境必需的狂犬病血清中和抗体检测流程）",
+      "example": "Because international pet travel depends on strict serological timelines, you should start microchipping and blood tests six months before flying.",
+      "docQuote": "If you and your partner may spend extended time in Morocco, Europe (EU), or North America in the next decade, never wait until 2 weeks before departure—international pet biosecurity runs on multi-month serological clocks",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "titer",
+      "term": "titer (UK: titre)",
+      "forms": [
+        "titer",
+        "rabies-titer",
+        "Titration"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˈtaɪ.tər/",
+      "usIpa": "/ˈtaɪ.t̬ɚ/",
+      "enDef": "the measured concentration of protective antibodies in blood serum (for international pet travel, rabies neutralizing antibody titer must reach >= 0.5 IU/mL at an accredited lab)",
+      "zhDef": "（血清抗体的）滴度，效价（跨国携宠免隔离入境欧盟或返华要求狂犬抗体滴度>=0.5 IU/mL）",
+      "example": "Returning to Shanghai with a pet without airport quarantine requires an official microchip and an accredited rabies antibody titer report.",
+      "docQuote": "Entering the EU (and returning to Mainland China quarantine-free!) requires a mandatory 3-month (90-day) waiting period AFTER the blood-draw date before travel (whereas lacking a valid accredited titer report + chip forces 30 days of airport quarantine upon re-entering China!).",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "rhinitis",
+      "term": "allergic rhinitis",
+      "forms": [
+        "allergic rhinitis",
+        "rhinitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/əˌlɜː.dʒɪk raɪˈnaɪ.tɪs/",
+      "usIpa": "/əˌlɝː.dʒɪk raɪˈnaɪ.t̬əs/",
+      "enDef": "inflammation of the nasal passages triggered by airborne allergens such as pet dander, dust mites, or pollen, causing sneezing and congestion",
+      "zhDef": "过敏性鼻炎（领养猫狗前务必排查特异 IgE 过敏原以防诱发慢性鼻炎或哮喘）",
+      "example": "Anyone with seasonal allergic rhinitis should test for cat and dog IgE antibodies before adopting.",
+      "docQuote": "if either of you has allergic rhinitis (过敏性鼻炎), run a RMB 200 Serum Specific IgE test",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "flimsy",
+      "term": "flimsy",
+      "forms": [
+        "flimsy"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˈflɪm.zi/",
+      "usIpa": "/ˈflɪm.zi/",
+      "enDef": "weakly built, thin, and easily torn or pushed open under light force",
+      "zhDef": "脆弱单薄的；一抓就破不牢靠的",
+      "example": "Replace flimsy fiberglass insect screens with locked stainless-steel window mesh before bringing a cat home.",
+      "docQuote": "NEVER rely on flimsy nylon bug screens or plastic zip-ties that cats chew/claw through!",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "perch",
+      "term": "perch",
+      "forms": [
+        "perches",
+        "perch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/pɜːtʃ/",
+      "usIpa": "/pɝːtʃ/",
+      "enDef": "an elevated shelf, windowsill platform, or cat-tree ledge where an indoor cat sits safely to survey its territory",
+      "zhDef": "高处栖架/窗台观景台（满足室内猫攀爬俯瞰天性的垂直空间支点）",
+      "example": "A sunny secured window perch gives an indoor cat hours of calm mental stimulation while you are at work.",
+      "docQuote": "tolerates 9-to-7 office days well if enriched with vertical cat trees (猫爬架垂直动线), window bird-watching perches",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "xylitol",
+      "term": "xylitol",
+      "forms": [
+        "Xylitol",
+        "xylitol"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "toxicology",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˈzaɪ.lɪ.tɒl/",
+      "usIpa": "/ˈzaɪ.lə.tɑːl/",
+      "enDef": "a common sugar-free chewing-gum sweetener safe for humans that triggers rapid, life-threatening insulin shock and liver failure in dogs",
+      "zhDef": "木糖醇（无糖口香糖常见甜味剂，对犬类剧毒，误食几粒即可引发致命低血糖与肝衰竭）",
+      "example": "Never leave sugar-free mints or xylitol gum inside a backpack pocket a dog can reach.",
+      "docQuote": "Xylitol causes catastrophic canine hypoglycemia & liver failure in 30 mins",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "asphyxiation",
+      "term": "asphyxiation",
+      "forms": [
+        "asphyxiation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/æsˌfɪk.siˈeɪ.ʃən/",
+      "usIpa": "/æsˌfɪk.siˈeɪ.ʃən/",
+      "enDef": "oxygen deprivation of tissues caused either by airway blockage or chemically impaired red blood cells unable to carry oxygen",
+      "zhDef": "窒息；组织缺氧（如猫误食对乙酰氨基酚导致高铁血红蛋白血症缺氧）",
+      "example": "Acetaminophen destroys feline red blood cell oxygen transport, causing fatal internal asphyxiation.",
+      "docQuote": "1/4 of a single Tylenol tablet kills an adult cat (高铁血红蛋白血症—\"chocolate blood\" asphyxiation, because cats lack glucuronidation enzymes)!",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "laparotomy",
+      "term": "laparotomy",
+      "forms": [
+        "laparotomy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "surgery",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˌlæp.əˈrɒt.ə.mi/",
+      "usIpa": "/ˌlæp.əˈrɑː.t̬ə.mi/",
+      "enDef": "major open abdominal surgery required when a pet swallows string, ribbon, or dental floss that saws into the intestines",
+      "zhDef": "开腹探查手术（猫吞食牙线/细绳引发肠道套叠切割时必须紧急实施的大手术）",
+      "example": "Throwing used dental floss into a lidded bin prevents a twelve-thousand-yuan emergency laparotomy.",
+      "docQuote": "Sawtooth intestinal plication (肠道切割套叠穿孔—RMB 12,000+ emergency laparotomy!).",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    },
+    {
+      "id": "rabies",
+      "term": "rabies",
+      "forms": [
+        "rabies",
+        "Rabies"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Pet Stewardship & Biosecurity",
+      "ukIpa": "/ˈreɪ.biːz/",
+      "usIpa": "/ˈreɪ.biːz/",
+      "enDef": "a fatal viral neurological disease transmitted by mammal bites, strictly regulated by annual pet vaccination and cross-border antibody testing",
+      "zhDef": "狂犬病（城市养犬强制年检免疫及跨国携宠检疫的核心病毒病种）",
+      "example": "Implant an ISO microchip before the rabies shot and schedule antibody testing five months ahead of international travel.",
+      "docQuote": "Rabies Neutralizing Antibody Titration Test (狂犬病血清抗体滴度检测 RNATT >= 0.5 IU/mL)",
+      "sourceModule": "04-RATIONAL-PET-READINESS-AND-15YR-TCO-AUDIT"
+    }
+  ]
+}

@@ -1,0 +1,1356 @@
+{
+  "category": "intimacy-and-reproductive-health",
+  "title": "Intimacy, Female Anatomy & Reproductive Health Glossary",
+  "description": "Cambridge-grade bilingual lexicon of female reproductive anatomy, menstrual cycle endocrinology, consent and arousal physiology, evidence-based contraception, HPV vaccination, and gynecological/urological health across the Intimacy & Reproductive Health curriculum.",
+  "entries": [
+    {
+      "id": "vulva",
+      "term": "vulva",
+      "forms": [
+        "vulva",
+        "Vulva",
+        "vulvar"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈvʌl.və/",
+      "usIpa": "/ˈvʌl.və/",
+      "enDef": "the external female genital anatomy comprising the labia majora, labia minora, clitoris, urethral opening, and vaginal entrance, as distinguished from the internal vaginal canal",
+      "zhDef": "外阴；女阴（女性外部生殖器官的总称，包含大小阴唇、阴蒂、尿道口与阴道口；日常应注意与内部肌肉通道“阴道”区分，且外阴仅需温水外部清洁）",
+      "example": "Understanding the distinction between the external vulva and the internal vaginal canal is foundational to accurate hygiene and care.",
+      "docQuote": "Vulva (外阴) is the external anatomy (labia, clitoris, urethral opening, vaginal entrance); the vagina (阴道) is strictly the internal muscular canal leading to the cervix (宫颈).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cervix",
+      "term": "cervix",
+      "forms": [
+        "cervix",
+        "Cervix",
+        "cervical"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈsɜː.vɪks/",
+      "usIpa": "/ˈsɝː.vɪks/",
+      "enDef": "the firm, narrow lower neck of the uterus that sits at the top of the vaginal canal with a microscopic central opening, preventing any tampon or condom from ever slipping into the abdomen",
+      "zhDef": "子宫颈；宫颈（位于阴道顶端、连接阴道与子宫腔的坚韧圆柱状组织，中央宫颈口仅数毫米宽，因此避孕套或棉条绝不可能“掉进肚子里”）",
+      "example": "The top of the vaginal canal ends in a closed muscular pocket around the cervix.",
+      "docQuote": "the vagina (阴道) is strictly the internal muscular canal leading to the cervix (宫颈).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "urethra",
+      "term": "urethra",
+      "forms": [
+        "urethra",
+        "Urethra",
+        "urethral"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/jʊˈriː.θrə/",
+      "usIpa": "/jʊˈriː.θrə/",
+      "enDef": "the narrow tube that carries urine from the bladder to the exterior of the body; in women it is only about 4 centimeters long and opens separately just above the vaginal entrance",
+      "zhDef": "尿道（连接膀胱与体外的排尿管道；女性尿道仅约4厘米长且独立开口于阴道口正上方，事前清洁双手与事后排尿能有效预防细菌逆行引发尿路感染）",
+      "example": "Urinating within fifteen to thirty minutes after intimacy flushes bacteria out of the short female urethra.",
+      "docQuote": "Because the female urethra is short (~4 cm) and sits right next to the vaginal opening, unwashed male hands, long rough fingernails, or unwashed skin directly introduce E. coli and skin bacteria, causing acute urinary tract infections (尿路感染) or vaginitis (阴道炎).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "vaginal-corona",
+      "term": "vaginal corona",
+      "forms": [
+        "vaginal corona"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/væˌdʒaɪ.nəl kəˈrəʊ.nə/",
+      "usIpa": "/væˈdʒaɪ.nəl kəˈroʊ.nə/",
+      "enDef": "the modern clinical term for the hymen: a thin, elastic crescent or fringe of mucosal tissue around the vaginal entrance that naturally has openings from birth and does not bleed in nearly half of women during first-time intercourse",
+      "zhDef": "阴道瓣（即传统俗称的“处女膜”；天生带有孔隙、厚度与弹性因人而异的环状或半月形黏膜组织，近半数女性初次亲密时若充分放松润滑并不会出血）",
+      "example": "Medical textbooks increasingly use the term vaginal corona to dispel the myth of a sealed membrane that must rupture and bleed.",
+      "docQuote": "Medically termed the vaginal corona (阴道瓣), the hymen is NOT a sealed drumhead lid—it is a thin, elastic crescent or ring of mucosal tissue with natural openings from birth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clitoris",
+      "term": "clitoris",
+      "forms": [
+        "clitoris",
+        "clitoral",
+        "Clitoral"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈklɪt.ər.ɪs/",
+      "usIpa": "/ˈklɪt̬.ɚ.ɪs/",
+      "enDef": "the primary sensory organ of female sexual pleasure, consisting of an external pea-sized glans protected by a hood and an extensive internal wishbone-shaped network containing over 8,000 nerve endings",
+      "zhDef": "阴蒂（女性唯一的纯快感神经器官，包含外部可见的阴蒂头与包皮，以及延伸至皮下包绕阴道口两侧的冰山状勃起组织，拥有八千至上万个神经末梢）",
+      "example": "Because the inner vaginal canal has relatively few touch receptors, most women require gentle external stimulation of the clitoris to reach climax.",
+      "docQuote": "The inner two-thirds of the vaginal canal has relatively few touch/pain nerve endings (an evolutionary adaptation for childbirth!), whereas the clitoris (阴蒂) contains 8,000–10,000+ sensory nerve endings.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "transudate",
+      "term": "transudate",
+      "forms": [
+        "transudate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈtræn.sjuː.deɪt/",
+      "usIpa": "/ˈtræn.sə.deɪt/",
+      "enDef": "clear, protein-poor plasma fluid that filters naturally through capillary walls and across the vaginal epithelium during vascular engorgement to provide natural lubrication",
+      "zhDef": "（阴道）渗出液（女性在放松唤起、盆腔充血时，血浆透过毛细血管与阴道壁渗出形成的天然润滑液，受月经周期激素与紧张程度显著影响）",
+      "example": "Natural vaginal transudate varies significantly across the menstrual cycle, making water-based lubricant a helpful everyday companion.",
+      "docQuote": "Natural vaginal transudate fluctuates wildly with menstrual cycle phase, antihistamines, mild dehydration, room temperature, or first-time nervousness.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "lubricant",
+      "term": "lubricant",
+      "forms": [
+        "lubricant",
+        "lubricants",
+        "water-based lubricant",
+        "Water-Based Lubricant"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈluː.brɪ.kənt/",
+      "usIpa": "/ˈluː.brɪ.kənt/",
+      "enDef": "a pH-balanced, medical-grade liquid or gel (ideally unscented and water-based) applied during intimacy to eliminate dry friction, prevent mucosal micro-tears, and protect latex condoms from breaking",
+      "zhDef": "（人体）润滑液，润滑剂（首选无香精、无甘油的医用水溶性润滑液，可消除干涩摩擦痛并防止乳胶避孕套破损；切忌将凡士林或婴儿油用于乳胶套）",
+      "example": "Using an unscented water-based lubricant protects delicate tissue from friction and never degrades latex condoms.",
+      "docQuote": "Keeping a clean, unscented water-based lubricant (水溶性人体润滑液) on hand is universally recommended by OB-GYNs to prevent painful micro-abrasions and condom breakage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "vaginitis",
+      "term": "vaginitis",
+      "forms": [
+        "vaginitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌvædʒ.ɪˈnaɪ.tɪs/",
+      "usIpa": "/ˌvædʒ.əˈnaɪ.t̬əs/",
+      "enDef": "inflammation or infection of the vagina (such as yeast candidiasis or bacterial vaginosis) causing itching, discomfort, or altered discharge, often triggered by disrupted pH, humidity, antibiotics, or poor hand/foreskin hygiene",
+      "zhDef": "阴道炎（因菌群酸碱平衡破坏、梅雨潮湿、服用抗生素或事前未清洁手部与包皮引发的阴道炎症，去正规三甲医院妇科对症用药即可快速治愈）",
+      "example": "Washing hands thoroughly and rinsing beneath the foreskin before intimacy prevents introducing bacteria that cause partner vaginitis.",
+      "docQuote": "unwashed male hands, long rough fingernails, or unwashed skin directly introduce E. coli and skin bacteria, causing acute urinary tract infections (尿路感染) or vaginitis (阴道炎).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contraception",
+      "term": "contraception",
+      "forms": [
+        "contraception",
+        "Contraception"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌkɒn.trəˈsep.ʃən/",
+      "usIpa": "/ˌkɑːn.trəˈsep.ʃən/",
+      "enDef": "the deliberate, scientifically validated use of barrier methods, daily low-dose hormonal pills, or intrauterine devices to prevent unintended pregnancy",
+      "zhDef": "避孕；避孕措施（通过全程正确使用避孕套、短效避孕药或皮埋/节育器等科学手段预防意外怀孕，绝不依赖“安全期”或“体外”）",
+      "example": "Preparing reliable barrier contraception beforehand shows genuine respect and care for your partner's body.",
+      "docQuote": "Never Gamble With Her Body on Contraception (绝不用侥幸心理赌避孕)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "skip-over",
+      "term": "skip over",
+      "forms": [
+        "skip over",
+        "skipped over",
+        "skipping over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈskɪp ˌəʊ.vər/",
+      "usIpa": "/ˈskɪp ˌoʊ.vɚ/",
+      "enDef": "to pass over or omit a topic, section, or detail intentionally or out of embarrassment without dealing with it properly",
+      "zhDef": "略过；跳过；避而不谈（因尴尬或回避而不在课本或谈话中讲解某章节内容）",
+      "example": "Many middle school biology teachers skipped over the reproductive health chapters in silence.",
+      "docQuote": "School biology textbooks skipped over those chapters in silence, while internet media and movies portray exaggerated, unrealistic choreography",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "choreography",
+        "Choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "the staged, scripted sequence of physical movements designed for visual performance rather than authentic human interaction",
+      "zhDef": "（原指舞蹈编排，引申为影视作品中）刻意摆拍的动作套路；剧本化的表演流程",
+      "example": "Commercial films portray staged choreography that ignores real physical comfort and communication.",
+      "docQuote": "while internet media and movies portray exaggerated, unrealistic choreography that has almost nothing to do with real female physiology, comfort, or emotional connection.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "physiology",
+      "term": "physiology",
+      "forms": [
+        "physiology",
+        "Physiology",
+        "physiological"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌfɪz.iˈɒl.ə.dʒi/",
+      "usIpa": "/ˌfɪz.iˈɑː.lə.dʒi/",
+      "enDef": "the biological functions, mechanisms, and normal processes of a living organism and its organs and tissues",
+      "zhDef": "生理学；生理机能；生理规律（人体器官与内分泌系统自然运作的科学机制）",
+      "example": "Learning accurate female physiology replaces anxious guesswork with calm empathy.",
+      "docQuote": "Periods, cramps, discharge changes, UTIs, HPV vaccination, and checkups are ordinary human physiology—just like dental care or eyesight.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "humility",
+      "term": "humility",
+      "forms": [
+        "humility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/hjuːˈmɪl.ə.ti/",
+      "usIpa": "/hjuːˈmɪl.ə.t̬i/",
+      "enDef": "the quality of being humble, open-minded, and willing to listen and learn without arrogance or defensiveness",
+      "zhDef": "谦逊；虚心（不狂妄自大、不盲目自信，愿意倾听伴侣感受并认真学习科学常识的态度）",
+      "example": "Approaching a relationship with curiosity and humility allows both partners to grow together safely.",
+      "docQuote": "Entering your first relationship in your 30s with curiosity, humility, and scientific knowledge is actually a massive advantage",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "attentive",
+      "term": "attentive",
+      "forms": [
+        "attentive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "warm",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/əˈten.tɪv/",
+      "usIpa": "/əˈten.tɪv/",
+      "enDef": "paying close, caring attention to another person's comfort, subtle signals, and emotional or physical needs",
+      "zhDef": "体贴入微的；细心周到的；专注留意的（敏锐观察并照顾伴侣身体与情绪反应的）",
+      "example": "An attentive partner notices subtle changes in breathing and checks in gently.",
+      "docQuote": "you get to learn how the female body genuinely works from day one—becoming a calm, safe, attentive, and deeply caring partner.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "myth-busting",
+      "term": "myth-busting",
+      "forms": [
+        "myth-busting",
+        "Myth-Busting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈmɪθ ˌbʌs.tɪŋ/",
+      "usIpa": "/ˈmɪθ ˌbʌs.tɪŋ/",
+      "enDef": "the practice of refuting widespread popular misconceptions using scientific evidence and medical facts",
+      "zhDef": "破除迷思；辟谣（用循证医学事实纠正流传已久的生理与两性误区）",
+      "example": "Evidence-based myth-busting frees couples from unrealistic expectations and unnecessary anxiety.",
+      "docQuote": "00: Foundations and Myth-Busting Why Biology Beats Fiction + Core Principles",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "foreplay",
+      "term": "foreplay",
+      "forms": [
+        "foreplay",
+        "Foreplay"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈfɔː.pleɪ/",
+      "usIpa": "/ˈfɔːr.pleɪ/",
+      "enDef": "affectionate kissing, holding, caressing, and verbal warmth shared before intercourse that allows emotional relaxation and physiological arousal to build naturally",
+      "zhDef": "前戏；亲密前奏（深入接触前充分的拥抱、亲吻、爱抚与温柔交流，是让女性盆底肌放松、完成生理充血润滑的核心过程）",
+      "example": "Unhurried foreplay gives the female body time to relax and lubricate naturally.",
+      "docQuote": "Commercial videos are edited athletic performances filmed for cameras, skipping 90% of emotional warmth, verbal check-ins, slow foreplay, lubrication, condom placement, and post-intimacy hygiene.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ob-gyn",
+      "term": "OB-GYN",
+      "forms": [
+        "OB-GYN",
+        "OB-GYNs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌəʊ.biː.dʒiː.waɪˈen/",
+      "usIpa": "/ˌoʊ.biː.dʒiː.waɪˈen/",
+      "enDef": "an obstetrician-gynecologist, or the medical specialty of obstetrics and gynecology devoted to female reproductive health, pregnancy, and childbirth",
+      "zhDef": "妇产科医生；妇产科学（Obstetrician-Gynecologist 的常用缩写）",
+      "example": "Consulting a board-certified OB-GYN at a public hospital ensures safe, evidence-based care.",
+      "docQuote": "Keeping a clean, unscented water-based lubricant on hand is universally recommended by OB-GYNs to prevent painful micro-abrasions and condom breakage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unlearn",
+      "term": "unlearn",
+      "forms": [
+        "unlearn",
+        "Unlearn",
+        "unlearning",
+        "Unlearning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ʌnˈlɜːn/",
+      "usIpa": "/ʌnˈlɝːn/",
+      "enDef": "to consciously discard false beliefs, bad habits, or inaccurate impressions acquired from rumors or media",
+      "zhDef": "摒弃（错误观念）；消除（不良习惯）；重新纠正认知",
+      "example": "Adults often have to unlearn the misleading myths they absorbed from movies and online forums.",
+      "docQuote": "Five Myths Every Adult Must Unlearn Immediately",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "guesswork",
+      "term": "guesswork",
+      "forms": [
+        "guesswork"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈɡes.wɜːk/",
+      "usIpa": "/ˈɡes.wɝːk/",
+      "enDef": "the process of making assumptions or trying to figure something out by guessing rather than relying on reliable knowledge or clear communication",
+      "zhDef": "盲目猜测；全凭臆测（不靠科学知识或坦诚沟通而凭空瞎猜）",
+      "example": "Open communication and basic anatomical knowledge eliminate awkward guesswork between partners.",
+      "docQuote": "Replaces embarrassment and guesswork with calm, medical clarity",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arousal",
+      "term": "arousal",
+      "forms": [
+        "arousal",
+        "Arousal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/əˈraʊ.zəl/",
+      "usIpa": "/əˈraʊ.zəl/",
+      "enDef": "the physiological and psychological awakening of sexual desire, involving increased pelvic blood flow, muscular relaxation, and natural lubrication",
+      "zhDef": "生理唤起；性唤起（在心理放松与亲密刺激下，盆腔血管充血、阴道延展并分泌润滑液的生理过程）",
+      "example": "Female physiological arousal typically requires fifteen to twenty minutes of unhurried warmth and affection.",
+      "docQuote": "Enthusiastic consent, cultural/religious pace respect, arousal physiology, water-based lubricant, first-time expectations & UTI hygiene",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "nine-valent",
+      "term": "9-valent",
+      "forms": [
+        "9-valent",
+        "9-Valent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈnaɪn ˌveɪ.lənt/",
+      "usIpa": "/ˈnaɪn ˌveɪ.lənt/",
+      "enDef": "formulated to immunize against nine distinct strains of a pathogen, specifically the 9-valent HPV vaccine protecting against seven high-risk oncogenic types and two low-risk types",
+      "zhDef": "九价的（特指九价HPV疫苗，可同时预防7种高危致癌型与2种低危型人乳头瘤病毒株，男女皆宜接种）",
+      "example": "Both men and women benefit from getting the 9-valent HPV vaccine to prevent viral transmission and cancers.",
+      "docQuote": "Condom & short-acting pill science vs dangerous myths, 9-valent HPV vaccine for men & women, Grade-3A hospital care",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "check-in",
+      "term": "check-in",
+      "forms": [
+        "check-in",
+        "check-ins",
+        "Check-Ins"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "warm",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈtʃek.ɪn/",
+      "usIpa": "/ˈtʃek.ɪn/",
+      "enDef": "a brief, caring verbal question during intimacy to confirm that one's partner feels comfortable, unhurried, and emotionally safe",
+      "zhDef": "温柔询问；确认感受的沟通（亲密过程中轻声询问伴侣“这样舒服吗”“会不会太快”等确认对方状态的暖心互动）",
+      "example": "Gentle verbal check-ins make a first-time partner feel deeply respected and in control.",
+      "docQuote": "skipping 90% of emotional warmth, verbal check-ins, slow foreplay, lubrication, condom placement, and post-intimacy hygiene.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "labia",
+      "term": "labia",
+      "forms": [
+        "labia",
+        "Labia",
+        "labia majora",
+        "labia minora"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈleɪ.bi.ə/",
+      "usIpa": "/ˈleɪ.bi.ə/",
+      "enDef": "the outer and inner paired folds of skin and mucosal tissue of the female vulva that surround and protect the clitoris, urethral opening, and vaginal entrance",
+      "zhDef": "阴唇（包含外侧的大阴唇 labia majora 与内侧无毛发的小阴唇 labia minora，负责保护尿道口与阴道口，其形态与颜色深浅完全由基因与激素决定）",
+      "example": "The outer and inner labia naturally protect the delicate openings of the urethra and vagina.",
+      "docQuote": "Vulva is the external anatomy (labia, clitoris, urethral opening, vaginal entrance); the vagina is strictly the internal muscular canal leading to the cervix.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "urinate",
+      "term": "urinate",
+      "forms": [
+        "urinate",
+        "urinates",
+        "urinating",
+        "urination"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈjʊə.rɪ.neɪt/",
+      "usIpa": "/ˈjʊr.ə.neɪt/",
+      "enDef": "to discharge urine from the urinary bladder through the urethra to the outside of the body",
+      "zhDef": "排尿；小便（注意女性排尿经由独立的尿道口，而非阴道口；亲密后及时排尿可冲刷尿道口细菌）",
+      "example": "Women urinate through the urethral opening located just above the vaginal entrance.",
+      "docQuote": "Crucially, women do NOT urinate from the vagina—the urethral opening is a separate tiny opening just above the vaginal entrance!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "intercourse",
+      "term": "intercourse",
+      "forms": [
+        "intercourse"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈɪn.tə.kɔːs/",
+      "usIpa": "/ˈɪn.t̬ɚ.kɔːrs/",
+      "enDef": "physical sexual union between partners, specifically penetrative vaginal intimacy",
+      "zhDef": "性交；同房；深入亲密行为（医学与正式语境下的标准用词）",
+      "example": "Unhurried foreplay and water-based lubricant ensure that first-time intercourse is comfortable rather than painful.",
+      "docQuote": "Myth 3: First-time intercourse must hurt and bleed",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hymen",
+      "term": "hymen",
+      "forms": [
+        "hymen"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈhaɪ.mən/",
+      "usIpa": "/ˈhaɪ.mən/",
+      "enDef": "the traditional anatomical term for the vaginal corona: a soft, elastic rim of mucosal tissue framing the vaginal entrance that naturally has one or more openings from birth",
+      "zhDef": "处女膜（现代医学规范名称为“阴道瓣” vaginal corona；并非密封薄膜，而是天生留有孔隙以便经血排出的环状弹性黏膜褶皱）",
+      "example": "Contrary to popular folklore, the hymen is an elastic mucosal fringe with natural openings rather than a sealed barrier.",
+      "docQuote": "Medically termed the vaginal corona, the hymen is NOT a sealed drumhead lid—it is a thin, elastic crescent or ring of mucosal tissue with natural openings from birth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "drumhead",
+      "term": "drumhead",
+      "forms": [
+        "drumhead"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈdrʌm.hed/",
+      "usIpa": "/ˈdrʌm.hed/",
+      "enDef": "the taut membrane stretched across the top of a drum; used in anatomy education to debunk the false belief that the hymen seals the vaginal entrance shut",
+      "zhDef": "鼓面；绷紧的鼓皮（常用于科普辟谣：女性阴道瓣绝非像密封鼓皮一样封死阴道口，否则每月经血根本无法排出）",
+      "example": "Anatomy educators emphasize that the vaginal corona is an elastic fringe, never a taut drumhead.",
+      "docQuote": "the hymen is NOT a sealed drumhead lid—it is a thin, elastic crescent or ring of mucosal tissue with natural openings from birth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "crescent",
+      "term": "crescent",
+      "forms": [
+        "crescent"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈkres.ənt/",
+      "usIpa": "/ˈkres.ənt/",
+      "enDef": "a curved shape resembling a new moon that is wider in the middle and tapered at both ends",
+      "zhDef": "新月形；半月形（阴道瓣最常见的天然解剖形态之一）",
+      "example": "In many women, the vaginal corona forms a soft, stretchy crescent along the lower edge of the vaginal opening.",
+      "docQuote": "it is a thin, elastic crescent or ring of mucosal tissue with natural openings from birth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mucosal",
+      "term": "mucosal",
+      "forms": [
+        "mucosal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/mjuːˈkəʊ.zəl/",
+      "usIpa": "/mjuːˈkoʊ.zəl/",
+      "enDef": "relating to or consisting of mucous membrane—delicate, moist epithelial tissue that lines body cavities and requires gentle lubrication to avoid friction damage",
+      "zhDef": "黏膜的；黏膜组织的（如口腔内壁、小阴唇内侧及阴道壁等娇嫩湿润的上皮组织，缺乏角质层保护，干涩摩擦极易产生微裂口）",
+      "example": "Delicate mucosal tissue needs adequate lubrication and gentle touch to stay healthy and pain-free.",
+      "docQuote": "it is a thin, elastic crescent or ring of mucosal tissue with natural openings from birth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tampon",
+      "term": "tampon",
+      "forms": [
+        "tampon",
+        "tampons",
+        "Tampons"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈtæm.pɒn/",
+      "usIpa": "/ˈtæm.pɑːn/",
+      "enDef": "a small cylindrical plug of sterile absorbent cotton inserted into the muscular upper vaginal canal during menstruation to absorb flow internally",
+      "zhDef": "卫生棉条（置入阴道中上段无痛觉神经区吸收经血的柱状纯棉生理用品，游泳或运动时尤为清爽方便，需每4至8小时更换一次）",
+      "example": "When inserted to the proper depth, a tampon sits comfortably in the upper vaginal canal where there are virtually no touch receptors.",
+      "docQuote": "Its thickness varies hugely by genetics; cycling, gymnastics, or tampons stretch it naturally",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unhurried",
+      "term": "unhurried",
+      "forms": [
+        "unhurried",
+        "Unhurried"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "warm",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ʌnˈhʌr.id/",
+      "usIpa": "/ʌnˈhɝː.id/",
+      "enDef": "moving or taking place at a calm, relaxed, patient pace without rushing or urgency",
+      "zhDef": "从容不迫的；不急不躁的；慢节奏的（亲密关系中给予伴侣充足时间放松身心的温和节奏）",
+      "example": "An unhurried pace allows nervous tension to melt away and natural arousal to take over.",
+      "docQuote": "over 40–50% of women do NOT bleed on their first time, especially when relaxed, unhurried, and well-lubricated.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "penetration",
+      "term": "penetration",
+      "forms": [
+        "penetration",
+        "Penetration",
+        "penetrative"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌpen.ɪˈtreɪ.ʃən/",
+      "usIpa": "/ˌpen.əˈtreɪ.ʃən/",
+      "enDef": "the entry of the penis or fingers into the vaginal canal during sexual intimacy",
+      "zhDef": "（亲密行为中的）进入；插入；纳入式性行为",
+      "example": "Clinical research shows that most women require gentle external clitoral stimulation rather than penetration alone to reach climax.",
+      "docQuote": "Myth 4: Penetration alone naturally produces female orgasm",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "orgasm",
+      "term": "orgasm",
+      "forms": [
+        "orgasm"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈɔː.ɡæz.əm/",
+      "usIpa": "/ˈɔːr.ɡæz.əm/",
+      "enDef": "the physiological peak of sexual excitement characterized by rhythmic pelvic muscle contractions, endorphin and oxytocin release, and deep tension relief",
+      "zhDef": "性高潮（性唤起达峰时的生理释放过程，伴随盆底肌节律性收缩与催产素分泌；对70%至80%的女性而言需依靠阴蒂刺激达成）",
+      "example": "Because the inner vaginal canal has few touch nerve endings, external clitoral stimulation is central to female orgasm.",
+      "docQuote": "Myth 4: Penetration alone naturally produces female orgasm",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "climax",
+      "term": "climax",
+      "forms": [
+        "climax"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈklaɪ.mæks/",
+      "usIpa": "/ˈklaɪ.mæks/",
+      "enDef": "the culmination of sexual arousal; a polite everyday synonym for orgasm",
+      "zhDef": "高潮；顶点（日常与温和科普语境中代替 orgasm 的常用词，常搭配 reach climax）",
+      "example": "Unhurried communication and gentle external touch help most women reach climax comfortably.",
+      "docQuote": "Clinical studies consistently show 70%–80% of women require gentle external clitoral stimulation (not penetration alone) to reach climax.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fluctuate",
+      "term": "fluctuate",
+      "forms": [
+        "fluctuate",
+        "fluctuates",
+        "fluctuating"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈflʌk.tʃu.eɪt/",
+      "usIpa": "/ˈflʌk.tʃu.eɪt/",
+      "enDef": "to rise and fall irregularly in amount, level, or intensity across time due to hormones, stress, or environment",
+      "zhDef": "波动；起伏不定（随激素周期、情绪压力或身体状态而高低变化）",
+      "example": "Hormone levels and natural vaginal moisture fluctuate noticeably across the four phases of the menstrual cycle.",
+      "docQuote": "Natural vaginal transudate fluctuates wildly with menstrual cycle phase, antihistamines, mild dehydration, room temperature, or first-time nervousness.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "antihistamine",
+      "term": "antihistamine",
+      "forms": [
+        "antihistamine",
+        "antihistamines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌæn.tiˈhɪs.tə.miːn/",
+      "usIpa": "/ˌæn.t̬iˈhɪs.tə.miːn/",
+      "enDef": "a medication taken to relieve allergies or cold symptoms (such as loratadine or cetirizine) that dries out nasal passages and simultaneously reduces natural vaginal lubrication",
+      "zhDef": "抗组胺药；抗过敏药（如氯雷他定、西替利嗪等感冒与过敏常用药，在缓解流涕的同时也会减少全身黏膜及阴道的天然润滑分泌）",
+      "example": "Over-the-counter allergy antihistamines dry out mucous membranes throughout the body, making extra water-based lubricant especially helpful.",
+      "docQuote": "Natural vaginal transudate fluctuates wildly with menstrual cycle phase, antihistamines, mild dehydration, room temperature, or first-time nervousness.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unscented",
+      "term": "unscented",
+      "forms": [
+        "unscented"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ʌnˈsen.tɪd/",
+      "usIpa": "/ʌnˈsen.t̬ɪd/",
+      "enDef": "formulated without artificial perfumes or fragrances that could irritate sensitive skin or mucosal tissue",
+      "zhDef": "无香精的；无香味的（选购卫生巾、护理纸巾或水溶性润滑液时，务必选择无香精配方以防过敏和黏膜刺激）",
+      "example": "Always choose unscented sanitary pads and water-based lubricants to avoid irritating delicate mucosal skin.",
+      "docQuote": "Keeping a clean, unscented water-based lubricant on hand is universally recommended by OB-GYNs to prevent painful micro-abrasions and condom breakage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "on-hand",
+      "term": "on hand",
+      "forms": [
+        "on hand"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ɒn ˈhænd/",
+      "usIpa": "/ɑːn ˈhænd/",
+      "enDef": "readily available nearby for immediate use whenever needed",
+      "zhDef": "手头常备；随时可用（提前在床头或随身包里准备好以备不时之需）",
+      "example": "Keeping ibuprofen, a heating pad, and water-based lubricant on hand shows practical thoughtfulness.",
+      "docQuote": "Keeping a clean, unscented water-based lubricant on hand is universally recommended by OB-GYNs to prevent painful micro-abrasions and condom breakage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "micro-abrasion",
+      "term": "micro-abrasion",
+      "forms": [
+        "micro-abrasion",
+        "micro-abrasions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌmaɪ.krəʊ.əˈbreɪ.ʒən/",
+      "usIpa": "/ˌmaɪ.kroʊ.əˈbreɪ.ʒən/",
+      "enDef": "a microscopic scrape or superficial tear in delicate mucosal epithelium caused by dry friction or rough fingernails, which causes stinging pain and invites bacterial infection",
+      "zhDef": "微擦伤；黏膜微小裂口（因干涩摩擦或指甲粗糙在娇嫩黏膜上造成的肉眼难见的细微破损，会导致灼痛并增加感染风险）",
+      "example": "Generous application of water-based lubricant prevents painful mucosal micro-abrasions.",
+      "docQuote": "Keeping a clean, unscented water-based lubricant on hand is universally recommended by OB-GYNs to prevent painful micro-abrasions and condom breakage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "observant",
+      "term": "observant",
+      "forms": [
+        "observant"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/əbˈzɜː.vənt/",
+      "usIpa": "/əbˈzɝː.vənt/",
+      "enDef": "faithfully adhering to the customs, ethics, and timeline traditions of one's religion or cultural heritage (polysemous sense beyond merely noticing details)",
+      "zhDef": "（熟词僻义）恪守宗教或传统习俗的；虔诚遵循礼法的（除“观察敏锐的”之外，常指家庭或个人严格遵守信仰与婚恋传统）",
+      "example": "Respecting marriage timelines in observant families builds lasting trust and emotional safety.",
+      "docQuote": "including full respect for personal, family, cultural, and religious values (such as marriage timelines in observant families).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pout",
+      "term": "pout",
+      "forms": [
+        "pout",
+        "pouting",
+        "pouts"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/paʊt/",
+      "usIpa": "/paʊt/",
+      "enDef": "to sulk, push out one's lips, or display petulant displeasure when one does not get one's way, which creates unfair emotional guilt in a partner",
+      "zhDef": "撅嘴；甩脸子；生闷气（当伴侣表示想暂停或放慢节奏时，切忌用生闷气、摆臭脸的方式给对方施加心理压力）",
+      "example": "When a partner asks to slow down or stop, respond with a warm embrace rather than pouting or sulking.",
+      "docQuote": "\"Wait\" or \"let's stop/slow down\" is always met with a warm hug, never pouting or pressure.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "non-negotiable",
+      "term": "non-negotiable",
+      "forms": [
+        "non-negotiable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌnɒn.nɪˈɡəʊ.ʃi.ə.bəl/",
+      "usIpa": "/ˌnɑːn.nɪˈɡoʊ.ʃi.ə.bəl/",
+      "enDef": "mandatory and not open to compromise, skipping, or exceptions because safety or health depends on it",
+      "zhDef": "不可妥协的；铁律般的；必须严格执行的（关乎伴侣健康与安全、绝不能打折扣的底线原则）",
+      "example": "Washing hands, filing nails smooth, and using reliable contraception are non-negotiable habits for every caring partner.",
+      "docQuote": "Showering, trimming/filing nails smooth, and washing hands beforehand are non-negotiable habits.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "inflict",
+      "term": "inflict",
+      "forms": [
+        "inflict",
+        "inflicts",
+        "inflicted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ɪnˈflɪkt/",
+      "usIpa": "/ɪnˈflɪkt/",
+      "enDef": "to cause someone to suffer severe physical pain, hormonal disruption, or emotional distress",
+      "zhDef": "使遭受（痛苦或伤害）；给……带来沉重伤害（常搭配 inflict harm/pain on sb）",
+      "example": "Careless contraception inflicts severe physical and emotional harm strictly on the woman's body.",
+      "docQuote": "An unplanned pregnancy or repeated emergency contraceptive pills inflict heavy physical and emotional harm strictly on the woman's body.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pull-out",
+      "term": "pull out",
+      "forms": [
+        "pull out",
+        "pulling out",
+        "Pulling Out"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈpʊl aʊt/",
+      "usIpa": "/ˈpʊl aʊt/",
+      "enDef": "to withdraw the penis from the vagina prior to ejaculation (coitus interruptus)—a highly unreliable practice with an 18% to 22% annual pregnancy failure rate because pre-ejaculatory fluid can already contain live motile sperm",
+      "zhDef": "体外射精（俗称“体外”；由于唤起分泌的前列腺液中即可含有活精子且极易控时失误，年意外怀孕失败率高达18%至22%，绝不可作为避孕手段）",
+      "example": "Relying on pulling out instead of using a condom from start to finish leaves couples exposed to a high risk of unintended pregnancy.",
+      "docQuote": "A responsible man masters proper condom use (or dual protection) before intimacy ever begins—and never relies on \"safe days\" or \"pulling out\".",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "perineum",
+      "term": "perineum",
+      "forms": [
+        "perineum",
+        "Perineum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌper.ɪˈniː.əm/",
+      "usIpa": "/ˌper.əˈniː.əm/",
+      "enDef": "the short bridge of skin and underlying pelvic floor muscle situated between the vaginal opening and the anus",
+      "zhDef": "会阴（位于阴道口与肛门之间的狭窄皮肤及肌肉区域；因距离极近，日常擦拭、清洗与亲密接触必须严格遵循“从前往后”单向原则）",
+      "example": "Because the perineum separating the vaginal entrance from the anus is only a few centimeters wide, hygiene must always move strictly from front to back.",
+      "docQuote": "Perineum (会阴) — Skin bridge",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "douche",
+      "term": "douche",
+      "forms": [
+        "douche",
+        "douching"
+      ],
+      "pos": "noun [C] / verb [I/T]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/duːʃ/",
+      "usIpa": "/duːʃ/",
+      "enDef": "a liquid wash squirted inside the vaginal canal (or the act of flushing inside the vagina), which gynecologists universally warn against because it destroys protective Lactobacillus bacteria and causes infection",
+      "zhDef": "阴道内冲洗液；冲洗阴道内部（妇科医学界严令禁止的误区：阴道内部靠乳酸杆菌维持弱酸性自洁，灌洗内部反而会冲走有益菌并诱发阴道炎与盆腔炎）",
+      "example": "Gynecologists strongly advise against using any internal vaginal douche, as the vagina cleans itself naturally.",
+      "docQuote": "Never buy commercial \"internal vaginal wash/douche (妇炎洁等阴道内冲洗液)\"—flushing inside kills good Lactobacilli and causes infections!",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "endometrium",
+      "term": "endometrium",
+      "forms": [
+        "endometrium",
+        "Endometrium"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌen.dəʊˈmiː.tri.əm/",
+      "usIpa": "/ˌen.doʊˈmiː.tri.əm/",
+      "enDef": "the vascular mucous membrane lining the inside of the uterus, which thickens each month under estrogen and progesterone to prepare for an embryo and sheds as menstrual blood when no pregnancy occurs",
+      "zhDef": "子宫内膜（覆盖在子宫腔内壁的功能性黏膜层，随每月雌孕激素周期性增厚，若未受孕则剥落排出形成月经）",
+      "example": "At the start of each cycle, the functional layer of the endometrium sheds when progesterone and estrogen levels drop.",
+      "docQuote": "Uterus (子宫) Pear-sized muscular organ (~7.5 cm) Inner lining = Endometrium (子宫内膜)",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "follicular",
+      "term": "follicular",
+      "forms": [
+        "follicular",
+        "Follicular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/fɒˈlɪk.jʊ.lər/",
+      "usIpa": "/fəˈlɪk.jə.lɚ/",
+      "enDef": "relating to the phase of the menstrual cycle following menstruation (roughly Days 6 to 12) when ovarian follicles mature and rising estrogen restores upbeat mood, mental clarity, and physical stamina",
+      "zhDef": "卵泡期的（月经干净后至排卵前约第6至12天的周期阶段，此时卵巢内卵泡发育、雌激素稳步上升，女性通常精力充沛、心情明朗）",
+      "example": "Rising estrogen during the follicular phase makes it a great week for active outdoor dates and travel.",
+      "docQuote": "2. Follicular (卵泡期, ~Days 6–12): Follicles mature in ovaries; estrogen climbs steadily; uterine lining rebuilds.",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "ovulation",
+      "term": "ovulation",
+      "forms": [
+        "ovulation",
+        "ovulatory",
+        "Ovulatory"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌɒv.jʊˈleɪ.ʃən/",
+      "usIpa": "/ˌɑː.vjəˈleɪ.ʃən/",
+      "enDef": "the mid-cycle release of a mature egg from an ovarian follicle triggered by a surge in luteinizing hormone, marking the peak fertile window of the menstrual cycle",
+      "zhDef": "排卵（月经周期中段在促黄体生成素峰值触发下由卵巢排出成熟卵子的过程；因精子可在体内存活3至5天，排卵前5天至排卵后1天均为易受孕窗口）",
+      "example": "Travel, jet lag, or work stress can shift the timing of ovulation by several days in any given month.",
+      "docQuote": "Normal Daily Discharge (正常白带): Healthy women naturally have 1–4 mL of clear, milky-white, or slightly pale-yellowish odorless fluid per day (which dries slightly yellowish on cotton underwear and becomes stretchy like raw egg white around ovulation).",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "luteal",
+      "term": "luteal",
+      "forms": [
+        "luteal",
+        "Luteal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˈluː.ti.əl/",
+      "usIpa": "/ˈluː.t̬i.əl/",
+      "enDef": "relating to the post-ovulatory second half of the menstrual cycle (roughly Days 16 to 28) dominated by progesterone from the corpus luteum, which raises basal body temperature by 0.3 to 0.5 degrees Celsius and precedes PMS when hormones drop",
+      "zhDef": "黄体期的（排卵后至下次月经来潮前约第16至28天的阶段，孕激素升高使基础体温上升0.3至0.5度，末期激素骤降易引发经前乳房胀痛、疲倦与情绪敏感）",
+      "example": "Recognizing that her energy naturally dips during the late luteal phase helps you offer extra rest and emotional warmth.",
+      "docQuote": "During the 7–10 days before her period starts (Luteal phase), rising progesterone and estrogen cause harmless fluid retention and glandular swelling.",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "prostaglandin",
+      "term": "prostaglandin",
+      "forms": [
+        "prostaglandin",
+        "prostaglandins",
+        "Prostaglandins"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌprɒs.təˈɡlæn.dɪn/",
+      "usIpa": "/ˌprɑː.stəˈɡlæn.dɪn/",
+      "enDef": "a lipid hormone compound released by shedding endometrial cells during menstruation that triggers strong uterine muscle contractions and ischemia (period cramps) as well as increased intestinal motility",
+      "zhDef": "前列腺素（女性月经期子宫内膜剥落时大量释放的脂质激素——并非男性才有！它会引起子宫平滑肌剧烈收缩缺血导致痛经，并刺激邻近肠道引起经期腹泻）",
+      "example": "Ibuprofen relieves period cramps by blocking the enzyme that synthesizes new prostaglandins.",
+      "docQuote": "Primary dysmenorrhea (原发性痛经) is caused by the uterine lining releasing prostaglandins (PGF2alpha), which constrict uterine blood vessels into painful ischemia.",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "dysmenorrhea",
+      "term": "dysmenorrhea",
+      "forms": [
+        "dysmenorrhea"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌdɪs.men.əˈriː.ə/",
+      "usIpa": "/ˌdɪs.men.əˈriː.ə/",
+      "enDef": "the clinical term for painful menstrual cramps; classified as primary (caused by normal prostaglandins without underlying organ disease) or secondary (caused by endometriosis, adenomyosis, or fibroids)",
+      "zhDef": "痛经（分为无器质性病变的“原发性痛经”与由子宫内膜异位症、腺肌症等引发的“继发性痛经”）",
+      "example": "Taking ibuprofen with food at the very first sign of bleeding is the gold-standard treatment for primary dysmenorrhea.",
+      "docQuote": "Primary dysmenorrhea (原发性痛经) is caused by the uterine lining releasing prostaglandins (PGF2alpha), which constrict uterine blood vessels into painful ischemia.",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "endometriosis",
+      "term": "endometriosis",
+      "forms": [
+        "endometriosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌen.dəʊ.miː.triˈəʊ.sɪs/",
+      "usIpa": "/ˌen.doʊ.miː.triˈoʊ.sɪs/",
+      "enDef": "a gynecological condition in which tissue similar to the uterine lining grows outside the uterus on the ovaries or pelvic peritoneum, causing progressively worsening period pain that warrants specialist medical care",
+      "zhDef": "子宫内膜异位症（具有活性的子宫内膜组织生长在子宫腔以外如卵巢“巧克力囊肿”或盆腔处的妇科疾病，若痛经逐年加重且止痛药无效需及时做妇科B超排查）",
+      "example": "Period cramps that grow progressively more severe each year should be evaluated by a gynecologist to rule out endometriosis.",
+      "docQuote": "encourage a gentle checkup (pelvic ultrasound 妇科B超) to rule out treatable conditions like endometriosis (子宫内膜异位症), adenomyosis (子宫腺肌症), or uterine fibroids (子宫肌瘤).",
+      "sourceModule": "01-FEMALE-ANATOMY-AND-MENSTRUAL-CYCLE"
+    },
+    {
+      "id": "enthusiastic-consent",
+      "term": "enthusiastic consent",
+      "forms": [
+        "enthusiastic consent",
+        "Enthusiastic Consent",
+        "enthusiastic, ongoing, reversible consent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ɪnˌθjuː.ziˈæs.tɪk kənˈsent/",
+      "usIpa": "/ɪnˌθuː.ziˈæs.tɪk kənˈsent/",
+      "enDef": "a standard of intimate communication in which physical closeness proceeds only when both partners actively, freely, and ongoingly express comfort and desire, with the unconditional freedom to pause or stop at any moment",
+      "zhDef": "积极同意；发自内心的持续同意（健康亲密关系的基石：不仅是没有说“不”，而是双方在完全放松、无压力的状态下主动愿意，且随时可以慢下来或暂停）",
+      "example": "Checking in verbally and respecting your partner's pace are the hallmarks of enthusiastic consent.",
+      "docQuote": "Enthusiastic Consent & Respecting Cultural / Personal Pace",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "reciprocation",
+      "term": "reciprocation",
+      "forms": [
+        "reciprocation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/rɪˌsɪp.rəˈkeɪ.ʃən/",
+      "usIpa": "/rɪˌsɪp.rəˈkeɪ.ʃən/",
+      "enDef": "warm, mutual responsiveness in affection, touch, or conversation showing that both partners are equally engaged and comfortable",
+      "zhDef": "相互回应；双向互动（亲密接触中对方自然地靠近、呼吸放松与温暖回应，是判断是否舒适自在的关键肢体信号）",
+      "example": "Relaxed breathing and warm reciprocation signal that your partner feels safe and comfortable.",
+      "docQuote": "Pay attention to body language: leaning in, relaxed breathing, and warm reciprocation mean green light; freezing up, tensing shoulders, turning away, or wincing mean pause immediately",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "polyurethane",
+      "term": "polyurethane",
+      "forms": [
+        "polyurethane",
+        "Polyurethane"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌpɒl.iˈjʊə.rə.θeɪn/",
+      "usIpa": "/ˌpɑː.liˈjʊr.ə.θeɪn/",
+      "enDef": "an ultra-thin, hypoallergenic synthetic polymer used to manufacture 0.01 mm and 0.02 mm non-latex condoms that transmit body heat rapidly and are safe for people with latex allergies",
+      "zhDef": "聚氨酯（用于制作001/002超薄避孕套的高分子材料，导热快、无乳胶气味，且完全不会引发乳胶蛋白过敏）",
+      "example": "Couples who experience mild irritation from natural rubber latex can switch to ultra-thin polyurethane condoms.",
+      "docQuote": "Properly sized, in-date Latex or Polyurethane Condoms (避孕套) from a reputable pharmacy/flagship brand (e.g., Durex, Okamoto, Sagami, Jissbon—check expiration date!).",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "pelvic-floor",
+      "term": "pelvic floor",
+      "forms": [
+        "pelvic floor",
+        "Pelvic Floor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Female Anatomy & Cycle Physiology",
+      "ukIpa": "/ˌpel.vɪk ˈflɔːr/",
+      "usIpa": "/ˌpel.vɪk ˈflɔːr/",
+      "enDef": "the hammock-like sling of muscles, ligaments, and fascia spanning the bottom of the pelvis that supports the bladder, uterus, and bowel and surrounds the vaginal entrance",
+      "zhDef": "盆底肌（骨盆底部承托膀胱、子宫和直肠并环绕阴道口的吊床状肌群；紧张、怕痛或受凉时会不自主紧绷，需靠充分前戏与慢呼吸自然放松）",
+      "example": "Pausing gently and breathing slowly together allows the pelvic floor muscles to relax naturally without defensive tension.",
+      "docQuote": "At initial entry, pause completely for 10–20 seconds while breathing slowly together so the pelvic floor muscles (盆底肌) naturally relax rather than clamping down defensively.",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "aftercare",
+      "term": "aftercare",
+      "forms": [
+        "aftercare",
+        "Aftercare",
+        "AFTERCARE"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "warm",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈɑːf.tə.keər/",
+      "usIpa": "/ˈæf.tɚ.ker/",
+      "enDef": "the unhurried period of cuddling, verbal affection, warm water, and hygiene care shared immediately after physical intimacy when oxytocin and emotional vulnerability are at their peak",
+      "zhDef": "事后温存与照护（亲密结束后催产素与心理脆弱感达峰的黄金10至15分钟：拥抱亲吻、表达爱意、递温水并提醒去排尿清洁，切忌转身立刻刷手机）",
+      "example": "Thoughtful aftercare—holding her close, bringing warm water, and talking gently—deepens emotional security.",
+      "docQuote": "Aftercare (温存与事后照顾 — Often Neglected, Deeply Important!): After intimacy, oxytocin (催产素) and vulnerability peak.",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "oxytocin",
+      "term": "oxytocin",
+      "forms": [
+        "oxytocin"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌɒk.sɪˈtəʊ.sɪn/",
+      "usIpa": "/ˌɑːk.sɪˈtoʊ.sɪn/",
+      "enDef": "a neuropeptide hormone synthesized in the hypothalamus and released by the posterior pituitary during hugging, skin-to-skin warmth, climax, childbirth, and breastfeeding, fostering deep interpersonal trust and pair-bonding",
+      "zhDef": "催产素；爱的激素（在拥抱、肌肤温存与亲密关系中大量分泌的脑神经肽激素，能降低皮质醇焦虑并建立深层依恋与信任感）",
+      "example": "Unhurried skin-to-skin holding releases oxytocin and calms both partners' nervous systems.",
+      "docQuote": "After intimacy, oxytocin (催产素) and vulnerability peak. Never immediately roll over to scroll your phone!",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "parasympathetic",
+      "term": "parasympathetic",
+      "forms": [
+        "parasympathetic",
+        "parasympathetic nervous system"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˌpær.ə.sɪm.pəˈθet.ɪk/",
+      "usIpa": "/ˌper.ə.sɪm.pəˈθet̬.ɪk/",
+      "enDef": "relating to the branch of the autonomic nervous system responsible for rest, relaxation, and vascular dilation; physical arousal and erection depend on parasympathetic dominance and are temporarily inhibited by sympathetic nervousness",
+      "zhDef": "副交感神经的（自主神经系统中负责“放松、安全感与血管舒张”的分支；两性生理唤起与勃起均依赖副交感神经主导，初次紧张引发交感神经兴奋时只需坦诚拥抱放松即可自然恢复）",
+      "example": "Feeling emotionally safe activates the parasympathetic nervous system, which is required for natural vascular arousal.",
+      "docQuote": "Physical erection requires the parasympathetic nervous system (副交感神经 — \"rest, relax, feel safe\") to dilate blood vessels.",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "foreskin",
+      "term": "foreskin",
+      "forms": [
+        "foreskin"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "anatomical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈfɔː.skɪn/",
+      "usIpa": "/ˈfɔːr.skɪn/",
+      "enDef": "the retractable fold of skin covering the glans of the penis, which must be gently pulled back and rinsed with plain warm water during daily showers and before intimacy",
+      "zhDef": "包皮（覆盖于男性龟头外部的可翻起皮肤褶皱；每日淋浴及亲密前务必轻轻翻开用温水洗净内部，是对伴侣妇科健康最基本的保护）",
+      "example": "Gently retracting the foreskin and rinsing with warm water in the shower is an essential daily hygiene habit for men.",
+      "docQuote": "Before intimacy, gently pull back the foreskin (包皮) in the shower and rinse away any accumulated sebum/smegma (包皮垢) with plain warm water",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "smegma",
+      "term": "smegma",
+      "forms": [
+        "smegma"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Healthy Intimacy & Hygiene",
+      "ukIpa": "/ˈsmeɡ.mə/",
+      "usIpa": "/ˈsmeɡ.mə/",
+      "enDef": "the whitish accumulation of shed epithelial cells, skin oils, and moisture that collects beneath the foreskin if not rinsed daily, harboring anaerobic bacteria that can trigger partner vaginitis",
+      "zhDef": "包皮垢（包皮内侧皮脂腺分泌物与脱落上皮堆积形成的白色污垢，易滋生厌氧菌并直接导致伴侣阴道炎或尿路感染，温水冲洗即可轻松清除）",
+      "example": "Rinsing away smegma with plain warm water before intimacy dramatically reduces your partner's risk of vaginitis and urinary tract infections.",
+      "docQuote": "Before intimacy, gently pull back the foreskin (包皮) in the shower and rinse away any accumulated sebum/smegma (包皮垢) with plain warm water—male smegma carries dense anaerobic bacteria linked directly to partner vaginitis and cervical irritation.",
+      "sourceModule": "02-HEALTHY-INTIMACY-CONSENT-AND-FIRST-TIME-CARE"
+    },
+    {
+      "id": "pearl-index",
+      "term": "Pearl Index",
+      "forms": [
+        "Pearl Index",
+        "pearl index"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈpɜːl ˌɪn.deks/",
+      "usIpa": "/ˈpɝːl ˌɪn.deks/",
+      "enDef": "the standard biostatistical metric used in obstetrics and gynecology to evaluate contraceptive efficacy, defined as the number of unintended pregnancies per 100 women using a given method over one year",
+      "zhDef": "比尔指数；珀尔指数（妇产科衡量避孕方法可靠性的国际标准指标，即每100对伴侣使用该方法一年内发生意外怀孕的人数比例，数值越低越可靠）",
+      "example": "Judged by the clinical Pearl Index, calendar safe-day counting and withdrawal have unacceptably high failure rates.",
+      "docQuote": "Obstetricians measure birth control reliability using the Pearl Index—the percentage of couples experiencing an unintended pregnancy within 1 year",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "subdermal-implant",
+      "term": "subdermal implant",
+      "forms": [
+        "subdermal implant",
+        "Subdermal Implant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/sʌbˌdɜː.məl ˈɪm.plɑːnt/",
+      "usIpa": "/sʌbˌdɝː.məl ˈɪm.plænt/",
+      "enDef": "a matchstick-sized, flexible progestin rod inserted just beneath the skin of a woman's inner upper arm by a gynecologist, providing over 99.9% reversible contraception for three years",
+      "zhDef": "皮下埋植避孕剂（简称“皮埋”；由妇科医生植入女性上臂内侧皮下的一根火柴棍大小的软棒，可提供长达3年、有效率超99.9%的可逆避孕保护）",
+      "example": "A subdermal implant has the lowest failure rate of any reversible contraceptive method in clinical medicine.",
+      "docQuote": "Subdermal Implant (皮下埋植) / Hormonal or Copper IUD (宫内节育器)",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "motile",
+      "term": "motile",
+      "forms": [
+        "motile"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈməʊ.taɪl/",
+      "usIpa": "/ˈmoʊ.t̬əl/",
+      "enDef": "of cells such as spermatozoa: capable of active, self-propelled swimming motion through fluid toward an egg",
+      "zhDef": "能主动游动的；有活力的（如具活动能力的精子；男性唤起初期分泌的前列腺液中即可夹带具有游动受精能力的活精子，因此必须从一开始就全程戴套）",
+      "example": "Because pre-ejaculatory fluid can carry live motile sperm, putting a condom on halfway through is never safe.",
+      "docQuote": "Pre-ejaculatory fluid (前列腺液 / 尿道球腺液) secreted automatically during arousal can pick up live motile sperm remaining in the urethra and requires zero sensation of ejaculation to release.",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "reservoir-tip",
+      "term": "reservoir tip",
+      "forms": [
+        "reservoir tip",
+        "Reservoir Tip"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈrez.ə.vwɑː ˌtɪp/",
+      "usIpa": "/ˈrez.ɚ.vwɑːr ˌtɪp/",
+      "enDef": "the small 1-centimeter pouch at the closed front end of a condom, which must be pinched flat with two fingers to expel trapped air while unrolling the condom to prevent friction breakage",
+      "zhDef": "（避孕套前端的）储精囊（戴套展开前必须用拇指和食指捏扁前端储精囊排空空气，否则残留气泡在摩擦受压时极易导致避孕套破裂）",
+      "example": "Always pinch the reservoir tip flat to squeeze out air before unrolling a condom to the base.",
+      "docQuote": "Pinch the Reservoir Tip (捏扁前端储精囊排空空气 — #1 Anti-Breakage Step!): Pinch the 1 cm nipple tip at the front flat with thumb and index finger while unrolling all the way to the base.",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "levonorgestrel",
+      "term": "levonorgestrel",
+      "forms": [
+        "levonorgestrel",
+        "Levonorgestrel"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌliː.vəʊ.nɔːˈdʒes.trəl/",
+      "usIpa": "/ˌliː.voʊ.nɔːrˈdʒes.trəl/",
+      "enDef": "a synthetic progestin medication used in a high single 1.5 mg dose as an over-the-counter emergency contraceptive pill within 72 hours of a condom accident to delay ovulation",
+      "zhDef": "左炔诺孕酮（单次1.5毫克大剂量用于避孕套意外破损后72小时内补救的紧急避孕药成分，越早服用越有效，但绝不可作为常规避孕手段反复服用）",
+      "example": "Single-dose levonorgestrel is strictly an emergency backup after a broken condom, never a substitute for regular contraception.",
+      "docQuote": "If within 72 hours (ideally within 12–24 hours—sooner = much higher efficacy!), consult a pharmacist or OB-GYN for a single-dose Emergency Contraceptive Pill (紧急避孕药, e.g., Levonorgestrel 左炔诺孕酮 1.5 mg).",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "contraindicated",
+      "term": "contraindicated",
+      "forms": [
+        "contraindicated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌkɒn.trəˈɪn.dɪ.keɪ.tɪd/",
+      "usIpa": "/ˌkɑːn.trəˈɪn.də.keɪ.t̬ɪd/",
+      "enDef": "inadvisable or medically prohibited for a specific patient because a condition (such as migraine with aura, smoking over age 35, or clotting risk) makes a drug or treatment unsafe",
+      "zhDef": "禁忌的；医学上不宜使用的（因患者存在特定基础风险如先兆偏头痛、血栓史或35岁以上吸烟等而禁止使用某药物）",
+      "example": "Combined estrogen-progestin oral contraceptives are contraindicated in women who experience migraines with visual aura.",
+      "docQuote": "YES — requires an OB-GYN consultation first (contraindicated for women >35 who smoke, have migraine with aura, history of blood clots/thrombosis, hypertension, or liver/breast conditions)",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "cystitis",
+      "term": "cystitis",
+      "forms": [
+        "cystitis",
+        "Cystitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/sɪˈstaɪ.tɪs/",
+      "usIpa": "/sɪˈstaɪ.t̬əs/",
+      "enDef": "acute inflammation of the urinary bladder, usually caused by ascending Escherichia coli bacteria and characterized by frequent urgent urination and burning pain at the end of voiding",
+      "zhDef": "膀胱炎；急性下尿路感染（表现为尿频、尿急、尿末灼痛，多因大肠杆菌经短尿道逆行入膀胱所致，去三甲医院泌尿科或肾内科查尿常规并对症用药即可快速痊愈）",
+      "example": "Post-intimacy urination and generous hydration prevent bacteria from ascending the urethra to cause acute cystitis.",
+      "docQuote": "Acute UTI / Cystitis (急性尿路感染 / 膀胱炎): Frequent urgent need to pee every 10 minutes, burning/stinging at the end of urination (尿频、尿急、尿痛), cloudy or pink-tinged urine",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "candidiasis",
+      "term": "candidiasis",
+      "forms": [
+        "candidiasis",
+        "Candidiasis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˌkæn.dɪˈdaɪ.ə.sɪs/",
+      "usIpa": "/ˌkæn.dɪˈdaɪ.ə.sɪs/",
+      "enDef": "a common, non-sexually-transmitted fungal overgrowth of Candida albicans in the vagina (yeast infection), often triggered by damp weather, antibiotic use, or tight synthetic clothing and marked by itching and curd-like white discharge",
+      "zhDef": "假丝酵母菌病；念珠菌病（如俗称的“霉菌性阴道炎”，多由梅雨季潮湿、感冒吃抗生素或穿不透气紧身裤诱发，并非性病，正规妇科抗真菌栓剂即可治愈）",
+      "example": "Taking broad-spectrum antibiotics for a throat infection can temporarily reduce protective lactobacilli and trigger vulvovaginal candidiasis.",
+      "docQuote": "Vulvovaginal Candidiasis — Yeast Infection (外阴阴道假丝酵母菌病 / 霉菌性阴道炎): Intense vulvar itching, redness, thick white cottage-cheese/curd-like odorless discharge (豆腐渣样白带)",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    },
+    {
+      "id": "columnar-ectopy",
+      "term": "cervical columnar ectopy",
+      "forms": [
+        "cervical columnar ectopy",
+        "columnar ectopy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Contraception, Vaccines & Clinical Care",
+      "ukIpa": "/ˈsɜː.vɪ.kəl kəˈlʌm.nər ˈek.tə.pi/",
+      "usIpa": "/ˈsɝː.vɪ.kəl kəˈlʌm.nɚ ˈek.tə.pi/",
+      "enDef": "a completely normal, benign physiological phenomenon in young women in which estrogen causes the reddish single-layer columnar epithelium inside the cervical canal to be visible on the outer rim—formerly misnamed cervical erosion and exploited by predatory clinics",
+      "zhDef": "宫颈柱状上皮异位（年轻女性在雌激素作用下宫颈管内柱状上皮外移的正常生理现象，2008年起国内医学教材已正式废除“宫颈糜烂”这一旧称，切勿被不良民营医院骗做激光手术）",
+      "example": "Harmless cervical columnar ectopy requires zero surgery once routine cervical screening is normal.",
+      "docQuote": "note that \"cervical erosion\" was officially removed from Chinese medical textbooks in 2008 because it is normal harmless cervical columnar ectopy 宫颈柱状上皮异位!",
+      "sourceModule": "03-CONTRACEPTION-STI-PREVENTION-AND-MEDICAL-CARE"
+    }
+  ]
+}

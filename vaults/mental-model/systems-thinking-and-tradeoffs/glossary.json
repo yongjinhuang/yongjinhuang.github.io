@@ -1,0 +1,729 @@
+{
+  "category": "systems-thinking-and-tradeoffs",
+  "title": "Systems Thinking & Trade-Offs Glossary",
+  "description": "Cambridge-grade bilingual lexicon of cybernetic feedback loops, metastable failure modes, deep module design, Pareto trade-off frontiers, and agentic harness engineering.",
+  "entries": [
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible",
+        "Irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Queues, Bottlenecks & Flow",
+      "ukIpa": "/ˌɪr.ɪˈdjuː.sə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈduː.sə.bəl/",
+      "enDef": "impossible to make smaller, simpler, or eliminate further because it reflects a fundamental physical law or essential domain rule",
+      "zhDef": "不可化约的；无法再简化的；本质固有的",
+      "example": "Cross-region network round-trip latency is an irreducible constraint imposed by the speed of light in fiber.",
+      "docQuote": "Every multi-stage system has at most one irreducible bottleneck governing end-to-end flow at any instant.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Queues, Bottlenecks & Flow",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "spare capacity or safety margin available before a system reaches saturation, queue buildup, or tail-latency collapse",
+      "zhDef": "容量余量；安全裕度；缓冲空间（系统触及饱和阈值前的可用负载余地）",
+      "example": "Running database CPU at ninety percent leaves zero headroom to absorb sudden regional failover traffic.",
+      "docQuote": "Widening an upstream stage merely floods the bottleneck faster, turning idle headroom into queue backlog and memory pressure.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd",
+        "thundering herds",
+        "thundering-herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːd/",
+      "usIpa": "/ˌθʌn.dɚ.ɪŋ ˈhɝːd/",
+      "enDef": "a sudden stampede of concurrent clients or threads waking up or retrying simultaneously against the same shared resource and overwhelming it",
+      "zhDef": "惊群效应（大量并发请求或重试在同一瞬间涌向同一共享资源，引发级联过载）",
+      "example": "When a hot cache key expires without request coalescing, thousands of workers trigger a thundering herd against the primary database.",
+      "docQuote": "By Little's Law (L = λW), once arrival rate λ exceeds the bottleneck's service rate, queue length L and wait time W explode nonlinearly until timeouts trigger a thundering herd that brings the cluster to a halt.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure",
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Queues, Bottlenecks & Flow",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "a balancing feedback mechanism by which an overloaded downstream consumer signals upstream producers to slow down or shed excess work",
+      "zhDef": "背压；反压（下游饱和时向上游传递限流、阻塞或拒绝信号以防内存与队列无限膨胀的机制）",
+      "example": "Bounded channels apply deterministic backpressure to fast producers instead of letting unread messages exhaust heap memory.",
+      "docQuote": "Widen a non-bottleneck stage by 10x, then toggle between a reinforcing retry spiral and balancing backpressure.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "fan-out",
+        "fan out"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Queues, Bottlenecks & Flow",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "the concurrent dispatch of a single incoming request or event into multiple parallel downstream calls, tasks, or storage partitions",
+      "zhDef": "扇出；并发扩散（单个上游请求裂变为多个并行下游调用或分片查询的模式）",
+      "example": "High fan-out search queries amplify tail latency because the aggregator must wait for the slowest shard to respond.",
+      "docQuote": "Syntax makes unbounded fan-out look effortless; under the hood, every concurrent promise claims a socket, memory buffer, or lock slot from a finite pool.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "under-the-hood",
+      "term": "under the hood",
+      "forms": [
+        "under the hood",
+        "Under the hood"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˌʌn.də ðə ˈhʊd/",
+      "usIpa": "/ˌʌn.dɚ ðə ˈhʊd/",
+      "enDef": "beneath the visible surface syntax or API, inside the underlying runtime, kernel, or hardware machinery that actually executes the work",
+      "zhDef": "在底层；在引擎盖下；在内部实现机制中",
+      "example": "Although the query builder looks like plain TypeScript, under the hood it opens three separate database round-trips.",
+      "docQuote": "Optimizing anything outside that narrowest constraint yields zero end-to-end throughput while piling up dangerous inventory under the hood.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Queues, Bottlenecks & Flow",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "competition among concurrent threads, transactions, or cluster nodes for exclusive access to the same lock, cache line, or I/O channel",
+      "zhDef": "争用；锁竞争（多个并发单元争夺同一排他锁或共享硬件资源所引发的排队等待）",
+      "example": "Sharding the hot counter across sixteen buckets eliminated row-lock contention during flash-sale checkouts.",
+      "docQuote": "Eliminate cross-node lock coherence & shared contention",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "paper-over",
+      "term": "paper over sth",
+      "forms": [
+        "paper over",
+        "papers over",
+        "papering over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˈpeɪ.pər ˌəʊ.vər/",
+      "usIpa": "/ˈpeɪ.pɚ ˌoʊ.vɚ/",
+      "enDef": "to conceal or mask an underlying architectural flaw temporarily with a superficial workaround rather than fixing its root cause",
+      "zhDef": "掩盖；粉饰；用权宜补丁遮掩（暂时掩饰深层架构缺陷而非根治问题）",
+      "example": "Restarting worker pods on a cron schedule merely papers over the memory leak until peak traffic arrives.",
+      "docQuote": "Without full jitter, retry budgets, and a circuit breaker, the very resilience code written to paper over transient blips creates a reinforcing feedback loop that locks production into metastable collapse long after the original root cause has healed.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable",
+        "Metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "operating stably under normal load yet prone to tipping into a self-perpetuating collapsed state after a brief transient disturbance",
+      "zhDef": "亚稳态的（常规状态下看似健康，一旦遭遇短暂扰动便跌入即使故障源已恢复也无法自愈的持续崩溃状态）",
+      "example": "Unbounded retries turned a three-second network blip into a two-hour metastable outage across the checkout fleet.",
+      "docQuote": "In physics, a metastable system rests safely in a shallow valley until a brief shock kicks it over a ridge into a deeper canyon from which it cannot climb out on its own.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "lasting for only a very brief moment or lifecycle and vanishing without leaving persistent state behind",
+      "zhDef": "短暂的；瞬态的；非持久化的",
+      "example": "Spot containers treat local scratch disks as ephemeral scratchpads that can disappear on thirty seconds' notice.",
+      "docQuote": "A brief GC pause, BGP flap, or lock spike stalls downstream responses for two seconds. The underlying fault is ephemeral and heals automatically.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "in-lockstep",
+      "term": "in lockstep",
+      "forms": [
+        "in lockstep",
+        "lockstep",
+        "Lockstep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ɪn ˈlɒk.step/",
+      "usIpa": "/ɪn ˈlɑːk.step/",
+      "enDef": "acting or changing in rigid, synchronized unison so that every client, layer, or service moves at the exact same instant",
+      "zhDef": "步调高度一致地；齐步同步地（多客户端同时重试，或多模块被迫同步发版与修改）",
+      "example": "Fixed five-second retry timers keep thousands of disconnected mobile apps hammering the gateway in lockstep.",
+      "docQuote": "Plain exponential backoff (1s, 2s, 4s) still keeps a stalled cohort marching in lockstep — it merely spaces out the collisions.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius",
+        "Blast Radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of tenants, subsystems, or traffic damaged when a fault occurs or a defective deployment rolls out",
+      "zhDef": "爆炸半径；故障波及面（单次故障或变更失误所能牵连的最大业务与系统范围）",
+      "example": "Cell-based architecture caps the blast radius of any poison-pill request to less than two percent of active tenants.",
+      "docQuote": "Across a 3-hop microservice chain where each hop retries 3 times, a single user click explodes into 3^3 = 27 downstream calls — an instant blast radius multiplier.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "goodput",
+      "term": "goodput",
+      "forms": [
+        "goodput",
+        "Goodput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ˈɡʊd.pʊt/",
+      "usIpa": "/ˈɡʊd.pʊt/",
+      "enDef": "the rate of useful application work successfully delivered before caller deadlines expire, excluding duplicate retries and aborted work",
+      "zhDef": "有效吞吐量（扣除超时废工、重复传输与重试风暴后，真正转化为成功业务结果的吞吐率）",
+      "example": "Raw request throughput stayed high during the incident, but actual goodput dropped near zero because responses arrived after client timeouts.",
+      "docQuote": "The server burns CPU parsing headers, allocating TLS state, and executing queries for callers that have already timed out. Useful goodput plunges even as CPU pins at 100%.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "full-jitter",
+      "term": "full jitter",
+      "forms": [
+        "full jitter",
+        "Full Jitter",
+        "full-jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feedback Loops & Resilience",
+      "ukIpa": "/ˌfʊl ˈdʒɪt.ər/",
+      "usIpa": "/ˌfʊl ˈdʒɪt̬.ɚ/",
+      "enDef": "a randomization technique that samples each retry wait uniformly between zero and the exponential backoff ceiling to desynchronize client bursts",
+      "zhDef": "全抖动策略（在零至指数退避上限区间内均匀随机取值以彻底打散同步重试波峰的算法）",
+      "example": "Adding full jitter to our webhook retry worker cut peak database connection spikes by eighty percent.",
+      "docQuote": "Full jitter multiplies the exponential ceiling by Math.random(), smearing spikes into uncorrelated uniform rain.",
+      "sourceModule": "01-FEEDBACK-LOOPS-RETRY-STORMS-AND-METASTABLE-FAILURES"
+    },
+    {
+      "id": "earn-its-keep",
+      "term": "earn its keep",
+      "forms": [
+        "earns its keep",
+        "earn its keep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "idiom",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˌɜːn ɪts ˈkiːp/",
+      "usIpa": "/ˌɝːn ɪts ˈkiːp/",
+      "enDef": "to justify the cognitive, maintenance, or runtime cost of introducing a layer or component by absorbing far more complexity than it adds",
+      "zhDef": "物有所值；证明自身存在的合理性（某抽象层所消化的复杂度远超其引入的维护与认知开销）",
+      "example": "Every helper wrapper must earn its keep by enforcing a real domain invariant rather than merely renaming parameters.",
+      "docQuote": "An abstraction earns its keep only when its public interface is dramatically narrower than the complexity it absorbs.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "squander",
+      "term": "squander",
+      "forms": [
+        "squander",
+        "squanders",
+        "squandering"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ˈskwɒn.dər/",
+      "usIpa": "/ˈskwɑːn.dɚ/",
+      "enDef": "to waste a scarce, high-value budget such as context window capacity, working memory, or error budget on unproductive overhead",
+      "zhDef": "挥霍；白白耗费（宝贵的上下文窗口、注意力预算或系统余量）",
+      "example": "Verbose boilerplate interfaces squander thousands of prompt tokens before an agent reaches the actual business logic.",
+      "docQuote": "Shallow wrappers that mirror every knob under the hood double cognitive load for humans and squander precious context tokens for AI coding agents.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "deep-module",
+      "term": "deep module",
+      "forms": [
+        "deep module",
+        "deep modules",
+        "Deep Modules",
+        "deep-module"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ˌdiːp ˈmɒdʒ.uːl/",
+      "usIpa": "/ˌdiːp ˈmɑː.dʒuːl/",
+      "enDef": "a software component that hides substantial algorithmic, protocol, or state-management complexity behind a compact, intuitive public interface",
+      "zhDef": "深模块（对外暴露极窄、极简契约，同时在水平面下封装庞大实现复杂度的高杠杆模块）",
+      "example": "Unix file descriptors are a classic deep module: five simple system calls conceal entire file systems, caches, and block drivers.",
+      "docQuote": "A deep module lets an agent read 15 lines of type signatures and safely wield 30,000 lines of battle-tested machinery.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "substrate",
+      "term": "substrate",
+      "forms": [
+        "substrate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ˈsʌb.streɪt/",
+      "usIpa": "/ˈsʌb.streɪt/",
+      "enDef": "the underlying physical or low-level execution layer — such as NVMe pages, TCP packets, or CPU caches — upon which higher abstractions rest",
+      "zhDef": "底层基质；物理底座（支撑高层软件抽象运行的磁盘页、网络包、CPU缓存等底层硬件与系统介质）",
+      "example": "High-frequency trading engines align structs to 64-byte boundaries out of respect for the silicon cache-line substrate.",
+      "docQuote": "Great abstractions never pretend the physical substrate does not exist.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "escape-hatch",
+      "term": "escape hatch",
+      "forms": [
+        "escape hatch",
+        "escape hatches",
+        "Escape Hatches"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "usIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "enDef": "an intentional, quarantined low-level API that lets callers bypass a high-level abstraction safely when rare performance or hardware edge cases demand direct control",
+      "zhDef": "逃生舱口；底层直通口（高级抽象层为少数极端性能或定制场景预留的受控底层操作接口）",
+      "example": "Raw parameterized SQL queries serve as a clean escape hatch when an ORM cannot express a complex window function.",
+      "docQuote": "Pair a clean 95% declarative seam with a quarantined 5% escape hatch so performance tuning never requires ripping out the entire abstraction.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪk/",
+      "enDef": "having an identical one-to-one structural shape, mapping, or signature without transforming meaning or hiding any new design secret",
+      "zhDef": "同构的（在结构、字段或方法签名上一一对应，在坏架构中常指毫无信息隐藏价值的透传克隆层）",
+      "example": "Copying identical DTO fields across four service layers creates isomorphic ceremony that slows every schema change.",
+      "docQuote": "If adding a single field forces lockstep edits across Controller -> ServiceInterface -> ServiceImpl -> Mapper -> Repository, those boundaries are isomorphic clones rather than true seams.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "orthogonality",
+      "term": "orthogonality",
+      "forms": [
+        "orthogonality",
+        "orthogonal",
+        "Orthogonal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ɔːˌθɒɡ.əˈnæl.ə.ti/",
+      "usIpa": "/ˌɔːr.θɑː.ɡəˈnæl.ə.t̬i/",
+      "enDef": "the design property whereby independent capabilities or modules can vary freely without triggering unintended side effects in one another",
+      "zhDef": "正交性（各模块职责相互独立解耦、改动其一不会波及其他维度的架构特性）",
+      "example": "Strict orthogonality between authentication middleware and billing rules lets teams test pricing logic with zero network mocks.",
+      "docQuote": "When a module owns its state invariants with high orthogonality, humans and agents can property-test the narrow public port exhaustively without mocking twelve internal collaborators.",
+      "sourceModule": "02-LEAKY-ABSTRACTIONS-DEEP-MODULES-AND-SEAM-DESIGN"
+    },
+    {
+      "id": "linearizable",
+      "term": "linearizable",
+      "forms": [
+        "linearizable",
+        "Linearizable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Pareto Frontiers & Trade-Offs",
+      "ukIpa": "/ˈlɪn.i.ə.raɪ.zə.bəl/",
+      "usIpa": "/ˈlɪn.i.ɚ.aɪ.zə.bəl/",
+      "enDef": "guaranteeing the strongest single-object consistency model in which every operation appears to take effect atomically at one real-time instant between invocation and response",
+      "zhDef": "可线性化的；强一致性的（分布式读写在全局实时序上表现得如同单副本原子生效，绝不读到过期快照）",
+      "example": "Distributed lock leases require linearizable quorum reads so two workers never believe they hold leadership simultaneously.",
+      "docQuote": "Every architecture that promises zero latency, linearizable durability, and effortless simplicity is hiding an unpaid bill in a corner you have not load-tested yet.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "boil-down-to",
+      "term": "boil down to sth",
+      "forms": [
+        "boils down to",
+        "boil down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "usIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "enDef": "to reduce to a single essential principle, choice, or root factor once secondary details are stripped away",
+      "zhDef": "归结为；本质上取决于",
+      "example": "Most distributed caching bugs boil down to invalidation ordering and stale read windows.",
+      "docQuote": "Mature systems engineering boils down to two distinct moves: purge accidental waste until you reach the Pareto frontier, then deliberately trade coordinates along an irreducible conservation law.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "pareto-frontier",
+      "term": "Pareto frontier",
+      "forms": [
+        "Pareto frontier",
+        "Pareto frontiers",
+        "Pareto Frontiers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Pareto Frontiers & Trade-Offs",
+      "ukIpa": "/pəˈreɪ.təʊ frʌnˈtɪər/",
+      "usIpa": "/pəˈreɪ.t̬oʊ frʌnˈtɪr/",
+      "enDef": "the outer optimality boundary along which all accidental inefficiency has been eliminated, so improving any metric necessarily degrades at least one competing metric",
+      "zhDef": "帕累托前沿（剔除一切无谓浪费后的物理极限边界，在此边界上提升任一指标必然以牺牲另一指标为代价）",
+      "example": "Once your storage engine sits on the Pareto frontier, faster write ingestion must be paid for in read or space amplification.",
+      "docQuote": "Fixing accidental waste gives you a genuine free lunch—both latency and correctness improve at once—until you hit the Pareto frontier, where every gain on one axis forces a measurable tax on another.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "languish",
+      "term": "languish",
+      "forms": [
+        "languish",
+        "languishes",
+        "languishing"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Pareto Frontiers & Trade-Offs",
+      "ukIpa": "/ˈlæŋ.ɡwɪʃ/",
+      "usIpa": "/ˈlæŋ.ɡwɪʃ/",
+      "enDef": "to remain stuck in an underperforming, neglected, or suboptimal state far below attainable potential",
+      "zhDef": "长期滞留于低效状态；停滞不前；委靡受困",
+      "example": "Without query profiling, legacy services languish at ten percent of hardware capacity due to chatty ORM loops.",
+      "docQuote": "Most production systems do not even sit on that physical boundary yet; they languish inside the sloppy interior, burning CPU on N+1 queries, chatty serialization, or unindexed scans.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "trilemma",
+      "term": "trilemma",
+      "forms": [
+        "trilemma",
+        "trilemmas",
+        "Trilemmas"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Pareto Frontiers & Trade-Offs",
+      "ukIpa": "/traɪˈlem.ə/",
+      "usIpa": "/traɪˈlem.ə/",
+      "enDef": "a three-way structural constraint in which a system can fully optimize at most two of three desirable properties simultaneously",
+      "zhDef": "三难困境；不可能三角（三项理想指标最多只能同时兼顾其二、必有一项承压的约束定律）",
+      "example": "The RUM conjecture frames storage engine design as a fundamental trilemma among read overhead, update cost, and memory footprint.",
+      "docQuote": "Every engineering trilemma maps onto a barycentric simplex where w_1 + w_2 + w_3 = 100%: pulling mass toward one vertex mechanically starves the other two.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize",
+        "amortizes",
+        "amortizing",
+        "Amortizing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Pareto Frontiers & Trade-Offs",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread a fixed expensive overhead — such as an fsync flush, network handshake, or abstraction investment — across many individual operations",
+      "zhDef": "分摊；摊销（通过批量聚合或复用，将单次昂贵的I/O、网络或复杂度成本均摊到大量操作上）",
+      "example": "Group commit amortizes a single NVMe fsync across dozens of concurrent transactions without sacrificing durability.",
+      "docQuote": "Amortizing network overhead via batching adds queuing delay",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "grind-to-a-halt",
+      "term": "grind to a halt",
+      "forms": [
+        "grind to a halt",
+        "grinds to a halt",
+        "ground to a halt"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˌɡraɪnd tuː ə ˈhɒlt/",
+      "usIpa": "/ˌɡraɪnd tuː ə ˈhɑːlt/",
+      "enDef": "to lose momentum progressively under friction, bureaucracy, or resource contention until forward progress stops altogether",
+      "zhDef": "陷入停顿；逐渐瘫痪停摆",
+      "example": "Product delivery grinds to a halt when every minor internal refactor requires sign-off from three review committees.",
+      "docQuote": "Organizations grind to a halt when they treat reversible local tweaks like irreversible migrations—or paint themselves into a corner by rushing a one-way door with a system-wide blast radius.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "paint-yourself-into-a-corner",
+      "term": "paint yourself into a corner",
+      "forms": [
+        "paint themselves into a corner",
+        "paint yourself into a corner",
+        "painting yourself into a corner"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "idiom",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˌpeɪnt jɔːˈself ˌɪn.tuː ə ˈkɔː.nər/",
+      "usIpa": "/ˌpeɪnt jɚˈself ˌɪn.tuː ə ˈkɔːr.nɚ/",
+      "enDef": "to trap yourself in an inflexible architectural position with no clean migration path left because of hasty, irreversible early choices",
+      "zhDef": "作茧自缚；把自己逼入绝境（因草率做出不可逆的架构决策而丧失后续演进空间）",
+      "example": "Exposing internal database primary keys in public webhook URLs will paint your team into a corner when you shard tenants later.",
+      "docQuote": "Organizations grind to a halt when they treat reversible local tweaks like irreversible migrations—or paint themselves into a corner by rushing a one-way door with a system-wide blast radius.",
+      "sourceModule": "03-FUNDAMENTAL-TRADEOFF-TRIANGLES-AND-PARETO-CURVES"
+    },
+    {
+      "id": "stochastic",
+      "term": "stochastic",
+      "forms": [
+        "stochastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/stəˈkæs.tɪk/",
+      "usIpa": "/stəˈkæs.tɪk/",
+      "enDef": "governed by probabilistic sampling and random variation rather than producing the exact same deterministic output on every run",
+      "zhDef": "随机的；概率性的（由概率分布采样驱动、相同输入每次可能生成不同路径的特性）",
+      "example": "Because LLM code generation is inherently stochastic, deterministic typecheckers and property tests must guard every merge.",
+      "docQuote": "An AI coding agent is a high-velocity stochastic compiler over your specification: feed it a vague vibe, and it will synthesize the median GitHub race condition at a thousand tokens per second.",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "reify",
+      "term": "reify",
+      "forms": [
+        "reifying",
+        "reify",
+        "reifies",
+        "reified",
+        "Reified"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/ˈriː.ɪ.faɪ/",
+      "usIpa": "/ˈriː.ə.faɪ/",
+      "enDef": "to turn an abstract mental rule or implicit assumption into a concrete, first-class artifact enforced by types, data structures, or runtime checks",
+      "zhDef": "具象化；实体化（将抽象的业务不变量或隐含假设转化为编译器、类型系统或数据结构直接强制执行的一等公民）",
+      "example": "Reifying money as a branded integer minor-unit type makes floating-point rounding bugs impossible to compile.",
+      "docQuote": "In the post-syntax era, human leverage shifts from typing control flow to reifying irreducible invariants across canonical prompts, algebraic types, and deterministic verification harnesses.",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariant",
+        "invariants",
+        "Invariants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a domain or state property that must remain strictly true before and after every valid transaction, mutation, or failure recovery",
+      "zhDef": "不变量；不变式（无论并发交错、局部重试或故障恢复如何发生，系统都必须恒定成立的核心约束条件）",
+      "example": "Double-entry accounting enforces the invariant that every posted journal batch sums to zero across debits and credits.",
+      "docQuote": "Prose instructions alone are a leaky abstraction under long-context drift; types and database constraints never forget. Contrast what an unconstrained prompt emits versus what happens when you bake conservation invariants into the domain boundary first",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "gravitate-toward",
+      "term": "gravitate toward sth",
+      "forms": [
+        "gravitate toward",
+        "gravitates toward",
+        "gravitate towards"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Architectural Metaphors",
+      "ukIpa": "/ˈɡræv.ɪ.teɪt təˈwɔːd/",
+      "usIpa": "/ˈɡræv.ə.teɪt təˈwɔːrd/",
+      "enDef": "to drift or be pulled naturally toward the most statistically common pattern or default choice unless explicitly steered elsewhere",
+      "zhDef": "自然趋向于；受引力般滑向（未经明确约束时，模型或团队本能滑向最常见的平庸默认做法）",
+      "example": "Without explicit architectural constraints, language models gravitate toward naive CRUD patterns copied from introductory tutorials.",
+      "docQuote": "Ask an unguided coding agent for a \"wallet endpoint,\" and its autoregressive weights gravitate toward tutorial-grade happy paths—mutable floating-point columns, unguarded READ COMMITTED reads, and retry handlers that silently double-charge on network timeouts.",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "term": "combinatorial explosion",
+      "forms": [
+        "combinatorial explosion"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl ɪkˈsploʊ.ʒən/",
+      "enDef": "the rapid exponential multiplication of possible states, code paths, or failure interleavings as independent flags or concurrent steps are combined",
+      "zhDef": "组合爆炸（随着布尔配置项或并发交错步骤增加，系统可能状态数呈指数级失控激增的现象）",
+      "example": "Replacing six independent boolean flags with a four-state discriminated union eliminated a combinatorial explosion of invalid UI states.",
+      "docQuote": "Mental models compress a combinatorial explosion of failure states into four or five canonical nouns.",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "Idempotent",
+        "idempotence",
+        "idempotency",
+        "Idempotency"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same state change and side effects whether an operation is executed once or replayed multiple times with the same key",
+      "zhDef": "幂等的（同一请求无论执行一次还是因超时重放多次，对系统状态产生的副作用完全一致）",
+      "example": "Attaching a client-generated request UUID makes payment capture idempotent across ambiguous network timeouts.",
+      "docQuote": "Naming double-entry immutable ledger, idempotent mutation key, or commutative CRDT op-log collapses ambiguous probability mass before a single token of implementation is emitted",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "commutative",
+      "term": "commutative",
+      "forms": [
+        "commutative",
+        "commutativity"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agentic Harnesses & Invariants",
+      "ukIpa": "/kəˈmjuː.tə.tɪv/",
+      "usIpa": "/kəˈmjuː.t̬ə.t̬ɪv/",
+      "enDef": "converging to the exact same final state regardless of the order in which concurrent updates or messages arrive and are applied",
+      "zhDef": "满足交换律的；顺序无关收敛的（并发操作无论按何种网络到达顺序合并，最终状态都严格一致）",
+      "example": "Conflict-free replicated counters rely on commutative merge functions so offline replicas converge without central coordination.",
+      "docQuote": "Hybrid Logical Clock, append-only op-log, commutative CRDT",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky abstraction",
+        "leaky abstractions",
+        "Leaky Abstractions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Module Geometry & Seams",
+      "ukIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "enDef": "a high-level interface that purports to hide underlying implementation details yet forces callers to confront them when edge cases, drift, or load arise",
+      "zhDef": "抽象泄漏（声称屏蔽底层细节、但在高负载或边界场景下仍迫使调用方直面底层机制缺陷的抽象层）",
+      "example": "Distributed RPC frameworks become a leaky abstraction the moment callers assume a remote call has the latency and reliability of a local function.",
+      "docQuote": "Prose instructions alone are a leaky abstraction under long-context drift; types and database constraints never forget.",
+      "sourceModule": "04-STEERING-AI-AGENTS-WITH-ARCHITECTURAL-MENTAL-MODELS"
+    }
+  ]
+}

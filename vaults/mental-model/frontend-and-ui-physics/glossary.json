@@ -1,0 +1,714 @@
+{
+  "category": "frontend-and-ui-physics",
+  "title": "Frontend Frameworks & UI Physics Glossary",
+  "description": "Cambridge-grade bilingual lexicon of declarative UI projection, fine-grained reactive graphs, rendering hydration topologies, CSS constraint layout, and 60fps browser frame mechanics.",
+  "entries": [
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Declarative UI & State Projection",
+      "ukIpa": "/ˌɪr.ɪˈdjuː.sə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈduː.sə.bəl/",
+      "enDef": "impossible to make smaller, simpler, or break down into more fundamental components without losing its core meaning",
+      "zhDef": "不可化约的；最根本的；无法再简化的",
+      "example": "Network round-trip latency across oceans is an irreducible physical constraint that no client framework can eliminate.",
+      "docQuote": "Every frontend framework of the past two decades is merely a compiler and scheduling strategy for one irreducible equation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "peel-back",
+      "term": "peel back sth",
+      "forms": [
+        "peel back",
+        "Peel back",
+        "peels back",
+        "peeling back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/piːl bæk/",
+      "usIpa": "/piːl bæk/",
+      "enDef": "to strip away outer layers of syntax, marketing, or abstraction in order to inspect the true mechanism underneath",
+      "zhDef": "剥开（表象、语法糖或封装层）；层层剖析",
+      "example": "Once you peel back JSX syntax sugar, every element expression compiles into plain JavaScript descriptor calls or DOM templates.",
+      "docQuote": "When you peel back the surface syntax of JSX, templates, runes, or server streams, every runtime boils down to how cheaply it keeps a mutable pixel tree in lockstep with a canonical state log.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "in-lockstep",
+      "term": "in lockstep (with sth)",
+      "forms": [
+        "in lockstep",
+        "out of lockstep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Declarative UI & State Projection",
+      "ukIpa": "/ɪn ˈlɒk.step/",
+      "usIpa": "/ɪn ˈlɑːk.step/",
+      "enDef": "moving, updating, or staying strictly synchronized with another state or system at every transition",
+      "zhDef": "步调完全一致；严密同步（反义：out of lockstep 失步、脱节）",
+      "example": "Declarative state projection keeps header cart badges in lockstep with checkout totals without manual DOM queries.",
+      "docQuote": "every runtime boils down to how cheaply it keeps a mutable pixel tree in lockstep with a canonical state log.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade-as",
+      "term": "masquerade as sth",
+      "forms": [
+        "masquerade as",
+        "masquerades as",
+        "masquerading as"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/ˌmæs.kəˈreɪd æz/",
+      "usIpa": "/ˌmæs.kəˈreɪd æz/",
+      "enDef": "to appear or present itself as something else, concealing its true underlying nature or cause",
+      "zhDef": "伪装成；冒充；以……的表象出现",
+      "example": "Main-thread microtask starvation often masquerades as a network stall when spinners freeze right before painting.",
+      "docQuote": "Frameworks masquerade as competing philosophies, yet under the hood they wrestle with the exact same browser physics",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grind-to-a-halt",
+      "term": "grind (sth) to a halt",
+      "forms": [
+        "grinds the main thread to a halt",
+        "grinds to a halt",
+        "grind to a halt",
+        "ground to a halt"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/ɡraɪnd tuː ə hɔːlt/",
+      "usIpa": "/ɡraɪnd tuː ə hɑːlt/",
+      "enDef": "to slow down progressively and stop responding altogether under excessive computational load or contention",
+      "zhDef": "（因负载过重或严重阻塞而）陷入停顿，卡死",
+      "example": "Mounting ten thousand unvirtualized SVG nodes on every filter keystroke grinds the main thread to a halt.",
+      "docQuote": "tearing down and recreating the entire document on every keystroke grinds the main thread to a halt.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "succumb-to",
+      "term": "succumb to sth",
+      "forms": [
+        "succumbs to",
+        "succumb to",
+        "succumbed to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/səˈkʌm tuː/",
+      "usIpa": "/səˈkʌm tuː/",
+      "enDef": "to fail to resist mounting complexity, pressure, or structural decay and eventually be overwhelmed by it",
+      "zhDef": "屈服于；沦陷于；难以抵御（某种系统性劣化）",
+      "example": "Without strict unidirectional data flow, large interactive dashboards quickly succumb to race conditions and stale UI.",
+      "docQuote": "Without a single source of truth, imperative code succumbs to a combinatorial explosion of ad-hoc DOM mutations.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "term": "combinatorial explosion",
+      "forms": [
+        "combinatorial explosion"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Declarative UI & State Projection",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl ɪkˈsploʊ.ʒən/",
+      "enDef": "an exponential, unmanageable surge in interaction pathways or state permutations as more variables and events combine",
+      "zhDef": "组合爆炸（随着事件与状态维度叠加，分支路径呈指数级失控激增）",
+      "example": "Replacing scattered boolean flags with a discriminated union prevents a combinatorial explosion of invalid modal states.",
+      "docQuote": "Without a single source of truth, imperative code succumbs to a combinatorial explosion of ad-hoc DOM mutations.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "idempotency"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Declarative UI & State Projection",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same state or visual output whether an operation is executed once or repeated multiple times with identical input",
+      "zhDef": "幂等的（同一操作或视图函数以相同输入重复执行多次与执行一次结果完全一致）",
+      "example": "Pure render functions must stay idempotent so concurrent schedulers can safely abort and replay interrupted renders.",
+      "docQuote": "Each era solved the bottleneck of its predecessor while preserving the exact same mathematical goal—making view updates feel idempotent and predictable",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "a-priori",
+      "term": "a priori",
+      "forms": [
+        "a priori"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˌeɪ praɪˈɔː.raɪ/",
+      "usIpa": "/ˌeɪ praɪˈɔːr.aɪ/",
+      "enDef": "in advance, using static structure or prior reasoning alone before actually executing and observing runtime behavior",
+      "zhDef": "先验地；事前（无需实际运行程序即可凭静态结构预先获知）",
+      "example": "Dynamic template engines with arbitrary JavaScript expressions cannot know a priori which leaf nodes depend on a mutated prop.",
+      "docQuote": "When state mutates inside a pull-based Virtual DOM runtime, the engine cannot know a priori which descendant JSX expressions depend on that variable.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "short-lived and temporary, existing only for a single render cycle or interaction before being discarded",
+      "zhDef": "短暂的；瞬态的；朝生暮死的（仅在单次渲染或短周期内存活的对象或状态）",
+      "example": "Generating thousands of ephemeral virtual node objects during a 60fps pointer drag increases young-generation garbage collection.",
+      "docQuote": "To preserve determinism, it cascades down every child component function, allocates fresh ephemeral VDOM descriptors, and diffs old against new",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the scope of components, bundles, or layout subtrees invalidated, re-executed, or disrupted when a single change occurs",
+      "zhDef": "爆炸半径；波及范围（单点状态变更、异常或重排所牵连的组件与系统范围）",
+      "example": "Pushing high-frequency hover state down into a tiny leaf component keeps the re-render blast radius near zero.",
+      "docQuote": "unless you manually erect memo dams to contain the blast radius.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "reify",
+      "term": "reify",
+      "forms": [
+        "reify",
+        "reifies",
+        "reified",
+        "reifying"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˈriː.ɪ.faɪ/",
+      "usIpa": "/ˈriː.ə.faɪ/",
+      "enDef": "to turn an abstract concept or implicit data dependency into a concrete, first-class data structure at runtime",
+      "zhDef": "具象化；物化（将抽象概念或隐式依赖转化为内存中可追踪、可操作的具体数据结构）",
+      "example": "Fine-grained signal libraries reify reactive dependencies as explicit subscriber sets rather than implicit call-tree diffs.",
+      "docQuote": "Fine-grained reactive runtimes (Solid, Svelte 5 Runes, Vue Vapor, Preact Signals) reify an explicit Directed Acyclic Graph (DAG) at read time.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "caught in a fragile, inconsistent intermediate state—or a self-sustaining overload state—before true equilibrium can be restored",
+      "zhDef": "亚稳态的（处于短暂撕裂失衡或因反馈循环而持续卡死的不稳定状态）",
+      "example": "Eager push observables often emit metastable glitches when one branch of a diamond updates before its sibling.",
+      "docQuote": "suffered from metastable glitches whenever two derived computations converged in a diamond",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "short-circuit",
+      "term": "short-circuit",
+      "forms": [
+        "short-circuits",
+        "short-circuit",
+        "short-circuited",
+        "short-circuiting"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˌʃɔːtˈsɜː.kɪt/",
+      "usIpa": "/ˌʃɔːrtˈsɝː.kɪt/",
+      "enDef": "to halt a computation or update cascade early as soon as an intermediate check proves no downstream output can change",
+      "zhDef": "短路截断；提前终止（一旦判定派生值未发生变化便立即停止向后传播更新）",
+      "example": "Derived memos short-circuit downstream DOM effects whenever their recomputed value compares equal to the cached result.",
+      "docQuote": "recomputes to the same boolean, propagation short-circuits before touching the DOM.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "referential-equality",
+      "term": "referential equality",
+      "forms": [
+        "referential equality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˌref.əˈren.ʃəl iˈkwɒl.ə.ti/",
+      "usIpa": "/ˌref.əˈren.ʃəl iˈkwɑː.lə.t̬i/",
+      "enDef": "identity comparison in which two expressions match only when they point to the exact same memory reference rather than merely holding equivalent fields",
+      "zhDef": "引用相等性（仅当两个变量指向同一内存地址时才判定相等，而非按结构深比较）",
+      "example": "Passing a freshly allocated array literal on every render breaks referential equality and invalidates child memo caches.",
+      "docQuote": "Compiler memoization amortizes wasted subtree diffs without changing React's mental model, yet the runtime still walks component fibers top-down and trips whenever unstable object literals break referential equality.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky abstraction",
+        "leaky abstractions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Reactive Graphs & Compiler Semantics",
+      "ukIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "enDef": "a high-level design facade that hides low-level mechanics in routine usage yet exposes surprising internal constraints in edge cases",
+      "zhDef": "抽象泄漏（高层封装未能彻底屏蔽底层实现细节，在异步或边界条件下迫使开发者处理底层机制）",
+      "example": "Synchronous signal auto-tracking becomes a leaky abstraction whenever developers read reactive values after an async await.",
+      "docQuote": "Beware the leaky abstraction: reading a signal after an await boundary misses the tracking frame unless explicitly wrapped.",
+      "sourceModule": "01-TREE-DIFFING-VS-FINE-GRAINED-REACTIVE-DAGS"
+    },
+    {
+      "id": "continuum",
+      "term": "continuum",
+      "forms": [
+        "continuum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/kənˈtɪn.ju.əm/",
+      "usIpa": "/kənˈtɪn.ju.əm/",
+      "enDef": "a continuous spectrum along which design choices shift by degree rather than falling into mutually exclusive binary camps",
+      "zhDef": "连续统；连续谱（各架构模式在时空维度上平滑过渡、而非二元对立的连续谱系）",
+      "example": "Build-time static generation, incremental revalidation, and per-request streaming occupy different points on a single rendering continuum.",
+      "docQuote": "CSR, SSG, SSR, Islands, and React Server Components are not rival ideologies—they are coordinates on a two-axis physics continuum: When a component computes and Where its state boundary lives.",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "boil-down-to",
+      "term": "boil down to sth",
+      "forms": [
+        "boils down to",
+        "boil down to",
+        "boiled down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/bɔɪl daʊn tuː/",
+      "usIpa": "/bɔɪl daʊn tuː/",
+      "enDef": "to reduce to a single core principle, trade-off, or root cause once secondary details are stripped away",
+      "zhDef": "归根结底是；本质上归结为",
+      "example": "Choosing between client fetching and server components boils down to where your data lives and how interactive the leaf UI must be.",
+      "docQuote": "Once you peel back framework marketing, distributed rendering boils down to factoring UI = f(State) into two composed functions across a network wire",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "head-of-line-blocking",
+      "term": "head-of-line blocking",
+      "forms": [
+        "head-of-line blocking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/ˌhed.əv.laɪn ˈblɒk.ɪŋ/",
+      "usIpa": "/ˌhed.əv.laɪn ˈblɑː.kɪŋ/",
+      "enDef": "a queueing bottleneck where a single slow operation at the front stalls the delivery of independent, already-completed work behind it",
+      "zhDef": "队头阻塞（排在最前方的单个慢查询或慢数据包卡住通道，导致后续已就绪的页面区块被迫等待）",
+      "example": "Out-of-order HTML streaming eliminates head-of-line blocking when one personalized widget queries a slow database.",
+      "docQuote": "Without streaming, a single slow downstream microservice creates head-of-line blocking—either delaying First Byte for everyone or triggering a thundering herd of client-side useEffect fetches.",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːd/",
+      "usIpa": "/ˌθʌn.dɚ.ɪŋ ˈhɝːd/",
+      "enDef": "a sudden surge of concurrent client requests or awakened threads stampeding toward a shared server or resource simultaneously",
+      "zhDef": "惊群效应（大量客户端组件或并发进程在同一瞬间同时发起请求，冲击后端服务或主线程）",
+      "example": "Hydrating thirty independent data widgets without server prefetching unleashes a thundering herd of parallel API requests.",
+      "docQuote": "Without streaming, a single slow downstream microservice creates head-of-line blocking—either delaying First Byte for everyone or triggering a thundering herd of client-side useEffect fetches.",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "interleave",
+      "term": "interleave",
+      "forms": [
+        "interleaves",
+        "interleave",
+        "interleaved",
+        "interleaving"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/ˌɪn.təˈliːv/",
+      "usIpa": "/ˌɪn.t̬ɚˈliːv/",
+      "enDef": "to alternate chunks of two or more streams or task types across a single shared connection or execution timeline",
+      "zhDef": "交错传输；穿插编排（在单一连接或执行序列中交替穿插多路数据流或读写动作）",
+      "example": "Chunked transfer encoding lets the server interleave static navigation markup with late-arriving recommendation payloads.",
+      "docQuote": "Streaming interleaves immediate shell HTML with deferred Suspense swaps over a single persistent HTTP connection",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "uncanny-valley",
+      "term": "uncanny valley",
+      "forms": [
+        "uncanny valley",
+        "Uncanny Valley"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/ʌnˌkæn.i ˈvæl.i/",
+      "usIpa": "/ʌnˌkæn.i ˈvæl.i/",
+      "enDef": "in server-side rendering, the deceptive window during which painted HTML looks completely ready to use while clicks fail because client JavaScript has not finished hydrating",
+      "zhDef": "（前端注水前的）恐怖谷窗口期（SSR 画面已渲染看似可点，但因客户端事件尚未完成绑定而点击失效的假活状态）",
+      "example": "Islands architecture shrinks the uncanny valley by shipping only a few kilobytes of JavaScript for interactive controls.",
+      "docQuote": "Until all three converge on a budget mobile CPU, the screen masquerades as interactive while dropping or stalling taps in an uncanny valley.",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "dogmatic",
+      "term": "dogmatic",
+      "forms": [
+        "dogmatic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Rendering & Hydration",
+      "ukIpa": "/dɒɡˈmæt.ɪk/",
+      "usIpa": "/dɑːɡˈmæt̬.ɪk/",
+      "enDef": "rigidly enforcing a single architectural doctrine across every scenario without weighing workload-specific trade-offs",
+      "zhDef": "教条主义的；生搬硬套的（不顾具体业务特征而僵化套用单一技术范式的）",
+      "example": "Treating either pure SPA or pure SSR as a dogmatic rule ignores how wildly route workloads differ inside one product.",
+      "docQuote": "Choose your rendering coordinate per subtree—never as a dogmatic monolith across an entire application",
+      "sourceModule": "02-RENDERING-SPECTRUM-CSR-SSR-RSC-AND-ISLANDS"
+    },
+    {
+      "id": "capricious",
+      "term": "capricious",
+      "forms": [
+        "capricious"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/kəˈprɪʃ.əs/",
+      "usIpa": "/kəˈprɪʃ.əs/",
+      "enDef": "seeming arbitrary, erratic, or governed by sudden whim rather than predictable deterministic rules",
+      "zhDef": "变幻莫测的；反复无常的（表面看似毫无规律、实则源于未理解底层约束规则的）",
+      "example": "Margin collapsing only seems capricious until you understand how block formatting contexts seal vertical boundaries.",
+      "docQuote": "When engineers complain that CSS feels capricious, they are usually treating properties like width, height, and z-index as imperative commands rather than relational inputs.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪk/",
+      "enDef": "having the exact same underlying structure and formal behavior despite differing in surface vocabulary or implementation",
+      "zhDef": "同构的（表面语法或引擎实现不同，但底层数学结构与推导流程完全一致的）",
+      "example": "SwiftUI layout negotiation and CSS Flexbox sizing follow an isomorphic parent-down, child-up constraint protocol.",
+      "docQuote": "Every render engine—Blink, WebKit, or Gecko—solves geometry through an isomorphic two-directional pass before a single pixel hits the screen",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "extrinsic",
+      "term": "extrinsic",
+      "forms": [
+        "Extrinsic",
+        "extrinsic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/ekˈstrɪn.zɪk/",
+      "usIpa": "/ekˈstrɪn.zɪk/",
+      "enDef": "determined from the outside by an enclosing container or viewport constraint rather than by an element's own inner content",
+      "zhDef": "外源性的；外部给定的（由父容器或网格轨道自上而下施加的几何尺寸约束）",
+      "example": "CSS Grid prioritizes extrinsic track sizing so columns align cleanly regardless of varying card text lengths.",
+      "docQuote": "Extrinsic Constraints Flow Down: A parent container computes its content box and hands an available inline width (and occasionally a definite block height) down to its children.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "intrinsic",
+      "term": "intrinsic",
+      "forms": [
+        "intrinsic",
+        "Intrinsic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/ɪnˈtrɪn.zɪk/",
+      "usIpa": "/ɪnˈtrɪn.zɪk/",
+      "enDef": "arising naturally from an element's own internal text runs or media dimensions before parent container bounds are applied",
+      "zhDef": "内源性的；固有的（由元素内部文本或媒体内容自下而上决定的自然尺寸需求）",
+      "example": "An unbroken URL raises a flex item's intrinsic minimum width unless you explicitly set min-width to zero.",
+      "docQuote": "every layout pass is a deterministic two-way negotiation where parents pass available geometric constraints down and children report intrinsic content demand up inside an explicit Formatting Context.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "orthogonality",
+      "term": "orthogonality",
+      "forms": [
+        "orthogonality",
+        "orthogonal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/ɔːˌθɒɡ.əˈnæl.ə.ti/",
+      "usIpa": "/ɔːrˌθɑː.ɡəˈnæl.ə.t̬i/",
+      "enDef": "the clean separation of independent axes or architectural concerns so adjusting one dimension does not cause unintended side effects in another",
+      "zhDef": "正交性（几何轴向或系统关注点彼此独立解耦、互不牵连的性质）",
+      "example": "Logical CSS properties preserve layout orthogonality across horizontal and vertical writing modes.",
+      "docQuote": "Changing display does not tweak cosmetic alignment; it swaps the active Formatting Context—the deterministic solver governing orthogonality, margin collapse, and track distribution.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "arms-race",
+      "term": "arms race",
+      "forms": [
+        "arms races",
+        "arms race"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/ˈɑːmz ˌreɪs/",
+      "usIpa": "/ˈɑːrmz ˌreɪs/",
+      "enDef": "a counterproductive escalation where competing styles, modules, or rules keep raising arbitrary priority numbers to override one another",
+      "zhDef": "军备竞赛（各组件不断堆高优先级数值或 !important 以互相覆盖压制的恶性循环）",
+      "example": "Isolating component stacking contexts eliminates the five-digit z-index arms race between modals, dropdowns, and sticky headers.",
+      "docQuote": "Developers routinely escalate z-index into five-digit arms races because they assume z-index addresses a flat global number line.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "lexicographic",
+      "term": "lexicographic",
+      "forms": [
+        "Lexicographic",
+        "lexicographic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "CSS Constraint & Compositing Physics",
+      "ukIpa": "/ˌlek.sɪ.kəˈɡræf.ɪk/",
+      "usIpa": "/ˌlek.sɪ.kəˈɡræf.ɪk/",
+      "enDef": "ordered by comparing hierarchical positions from left to right—like dictionary words or version numbers—so an ancestor rank strictly outweighs any nested child rank",
+      "zhDef": "字典序的（自左向右按层级逐位比对，父级上下文一旦落败则子级数值再高也无法越级胜出）",
+      "example": "Nested stacking contexts obey lexicographic comparison, meaning layer 2.0 always paints above layer 0.9999.",
+      "docQuote": "Lexicographic z-index portals: just as software version 2.0 outranks 0.9999, a root sibling at z-index: 2 unconditionally paints over any descendant trapped inside a transform portal at root layer 0.",
+      "sourceModule": "03-CSS-LAYOUT-AS-CONSTRAINT-NEGOTIATION"
+    },
+    {
+      "id": "yield",
+      "term": "yield",
+      "forms": [
+        "yields",
+        "yield",
+        "yielding"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/jiːld/",
+      "usIpa": "/jiːld/",
+      "enDef": "to voluntarily pause execution and hand control of a shared thread back to the scheduler so pending input events and frame renders can run",
+      "zhDef": "让出主线程控制权；交回执行权（主动暂停长任务以便浏览器处理输入事件与画面渲染）",
+      "example": "Breaking heavy indexing work into 4ms slices that yield to the browser keeps typing responsive at 60fps.",
+      "docQuote": "a single-threaded Event Loop pops one macrotask per turn, drains the Microtask Queue to total exhaustion, and only crosses the 16.67ms VSync gate into the 5-stage Pixel Pipeline when JavaScript finally yields.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "jank",
+      "term": "jank",
+      "forms": [
+        "jank",
+        "janky"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/dʒæŋk/",
+      "usIpa": "/dʒæŋk/",
+      "enDef": "perceptible visual stuttering, frozen input, or uneven motion caused when main-thread tasks overrun the display's 16.67ms frame budget",
+      "zhDef": "界面卡顿；掉帧抖动（因主线程任务超时错过屏幕刷新脉冲而产生的视觉顿挫感）",
+      "example": "Animating CSS transform on the GPU compositor thread avoids scroll jank even when JavaScript is busy parsing JSON.",
+      "docQuote": "Most UI jank masquerades as \"slow framework code\" when the real culprit is scheduling choreography.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "the deliberate sequencing and timing of tasks, microtasks, animation callbacks, and rendering stages across event-loop turns",
+      "zhDef": "协同编排；时序调度（宏任务、微任务、动画回调与渲染阶段在帧周期内的精密配合）",
+      "example": "Reliable FLIP animations depend on exact frame choreography between initial geometry reads and compositor transform writes.",
+      "docQuote": "Most UI jank masquerades as \"slow framework code\" when the real culprit is scheduling choreography.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "starve",
+      "term": "starve",
+      "forms": [
+        "starving",
+        "starved",
+        "starves",
+        "starve",
+        "starvation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/stɑːv/",
+      "usIpa": "/stɑːrv/",
+      "enDef": "to deprive a lower-priority queue, input handler, or rendering pipeline of CPU turns by continuously monopolizing execution",
+      "zhDef": "使陷入饥饿阻塞（因高优先级队列持续霸占执行权，导致渲染管线或输入事件长期得不到调度）",
+      "example": "Unbounded recursive Promise chains starve the browser paint pipeline because the microtask queue must empty before rendering.",
+      "docQuote": "Once you peel back async syntax, every dropped frame boils down to starving the VSync gate or forcing synchronous geometry recalculations mid-turn.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "layout-thrashing",
+      "term": "layout thrashing",
+      "forms": [
+        "layout thrashing",
+        "Layout thrashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/ˈleɪ.aʊt ˌθræʃ.ɪŋ/",
+      "usIpa": "/ˈleɪ.aʊt ˌθræʃ.ɪŋ/",
+      "enDef": "a severe main-thread slowdown caused by alternating style mutations and synchronous DOM geometry reads inside the same frame, forcing repeated reflows",
+      "zhDef": "布局颠簸；强制同步重排风暴（在同一帧内交替修改样式与读取几何尺寸，迫使浏览器反复同步重算布局）",
+      "example": "Batching all getBoundingClientRect measurements before mutating DOM styles completely eliminates layout thrashing.",
+      "docQuote": "Inject workloads into the live canvas engine below to watch how macrotask yielding, recursive Promise floods, layout thrashing, and GPU compositor bypasses reshape frame delivery.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Event Loop & Frame Choreography",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "a natural flow-control resistance that slows down data producers or batch schedulers whenever the consumer or frame pipeline falls behind",
+      "zhDef": "背压；反压（当下游消费端或渲染主线程跟不上处理速度时，向上游施压以放缓吞吐的流控机制）",
+      "example": "Chunking WebSocket message bursts across macrotasks introduces natural backpressure so 60Hz frames continue painting smoothly.",
+      "docQuote": "chunking via MessageChannel or scheduler.yield() restores natural backpressure so frames commute cleanly between batches.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    },
+    {
+      "id": "paper-over",
+      "term": "paper over sth",
+      "forms": [
+        "paper over",
+        "papers over",
+        "papering over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Architectural Idioms & Phrasal Verbs",
+      "ukIpa": "/ˈpeɪ.pər ˈəʊ.vər/",
+      "usIpa": "/ˈpeɪ.pɚ ˈoʊ.vɚ/",
+      "enDef": "to mask a deeper structural flaw or performance bottleneck with a superficial workaround instead of resolving the underlying cause",
+      "zhDef": "粉饰；掩盖；用权宜补丁糊弄（表面遮掩深层架构缺陷或性能瓶颈而未根治病因）",
+      "example": "Debouncing a sluggish input handler merely papers over an expensive O(n²) filter running on the main thread.",
+      "docQuote": "animate motion exclusively via transform and opacity instead of trying to paper over main-thread stalls.",
+      "sourceModule": "04-BROWSER-FRAME-BUDGET-AND-EVENT-LOOP-CHOREOGRAPHY"
+    }
+  ]
+}

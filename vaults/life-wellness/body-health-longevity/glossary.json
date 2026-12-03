@@ -1,0 +1,1124 @@
+{
+  "category": "body-health-longevity",
+  "title": "Body Health & Longevity Glossary",
+  "description": "Cambridge-grade bilingual lexicon of metabolic physiology, cardiovascular biomarkers, sleep and circadian biology, desk spine ergonomics, evidence-based Chinese nutrition, and clinical checkup triage across the Body Health & Longevity curriculum.",
+  "entries": [
+    {
+      "id": "sarcopenia",
+      "term": "sarcopenia",
+      "forms": [
+        "sarcopenia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌsɑː.kəʊˈpiː.ni.ə/",
+      "usIpa": "/ˌsɑːr.koʊˈpiː.ni.ə/",
+      "enDef": "the progressive, age-related loss of skeletal muscle mass, strength, and physical function that begins quietly in the fourth decade of life if countered without resistance training",
+      "zhDef": "肌少症；骨骼肌减少症（随年龄增长出现的渐进性肌肉量与肌力流失，30岁后若缺乏抗阻训练即悄然加速）",
+      "example": "Consistent compound resistance training and adequate dietary protein are the two most effective defenses against age-related sarcopenia.",
+      "docQuote": "Loses 3% to 8% per decade after 30 (early sarcopenia), shrinking your primary glucose sink",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "visceral",
+      "term": "visceral",
+      "forms": [
+        "visceral",
+        "visceral fat",
+        "visceral adipose tissue"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈvɪs.ər.əl/",
+      "usIpa": "/ˈvɪs.ər.əl/",
+      "enDef": "relating to the deep internal organs inside the abdominal cavity rather than the outer layer beneath the skin",
+      "zhDef": "内脏的；腹腔深处脏器的（如“内脏脂肪 visceral fat”，围绕肝肠分布，是胰岛素抵抗与代谢综合征的核心推手）",
+      "example": "Even individuals with a normal body mass index can carry dangerous levels of visceral fat around their liver and intestines.",
+      "docQuote": "At the exact same BMI (for example, 22.5 kg/m2 — well inside the normal window), East Asians carry significantly higher visceral adipose tissue (VAT) and intrahepatic lipid than Caucasians.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "endothelium",
+      "term": "endothelium",
+      "forms": [
+        "endothelium",
+        "endothelial"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Cardiovascular & Vascular Health",
+      "ukIpa": "/ˌen.dəʊˈθiː.li.əm/",
+      "usIpa": "/ˌen.doʊˈθiː.li.əm/",
+      "enDef": "the delicate single-cell layer lining the interior surface of blood vessels and lymphatic vessels, which regulates vascular tone, blood pressure, and plaque formation",
+      "zhDef": "（血管或淋巴管的）内皮，内皮层（控制血管舒缩并抵御动脉粥样硬化斑块沉积的关键单层细胞屏障）",
+      "example": "High blood pressure and elevated ApoB particles gradually damage the arterial endothelium over decades.",
+      "docQuote": "Vascular Endothelium: Compliant arterial walls; minimal plaque burden",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "epistemology",
+      "term": "epistemology",
+      "forms": [
+        "epistemology",
+        "epistemological"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Evidence-Based Medicine",
+      "ukIpa": "/ɪˌpɪs.təˈmɒl.ə.dʒi/",
+      "usIpa": "/ɪˌpɪs.təˈmɑː.lə.dʒi/",
+      "enDef": "the theory of knowledge and justified belief, especially the rigorous method used to distinguish verified scientific evidence from anecdote or superstition",
+      "zhDef": "认识论；知识论（文中指以循证医学证据等级甄别科学事实与养生谣言的认知方法论）",
+      "example": "Sound clinical epistemology requires ranking randomized controlled trials far above celebrity anecdotes.",
+      "docQuote": "When taking ownership of your health in your thirties, your first defensive filter is scientific epistemology.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "self-limiting",
+      "term": "self-limiting",
+      "forms": [
+        "self-limiting",
+        "Self-Limiting"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Evidence-Based Medicine",
+      "ukIpa": "/ˌselfˈlɪm.ɪ.tɪŋ/",
+      "usIpa": "/ˌselfˈlɪm.ɪ.t̬ɪŋ/",
+      "enDef": "of a medical condition or viral infection: resolving naturally on its own through the body's immune response without requiring specific curative medical intervention",
+      "zhDef": "自限性的（指疾病发展到一定程度后能靠机体自身免疫力自然痊愈，如普通病毒性感冒）",
+      "example": "Because the common cold is a self-limiting viral illness, taking antibiotics neither shortens its duration nor prevents complications.",
+      "docQuote": "Self-Limiting Trajectories: 90% of upper respiratory viral infections resolve in 7 days on their own.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "xenobiotic",
+      "term": "xenobiotic",
+      "forms": [
+        "xenobiotic",
+        "xenobiotics"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌzen.əʊ.baɪˈɒt.ɪk/",
+      "usIpa": "/ˌzen.oʊ.baɪˈɑː.t̬ɪk/",
+      "enDef": "a chemical substance, such as a pharmaceutical drug, environmental pollutant, or synthetic compound, that is foreign to a living organism's normal biochemistry",
+      "zhDef": "外源性化学物；异生物质（人体内原本不存在的药物、环境污染物或植物毒素，主要由肝脏与肾脏代谢清除）",
+      "example": "Hepatic cytochrome P450 enzymes convert lipid-soluble xenobiotics into water-soluble metabolites for renal excretion.",
+      "docQuote": "Actual metabolic waste and xenobiotics are cleared almost 100% by your liver (bile/stool) and kidneys (urine).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "postprandial",
+      "term": "postprandial",
+      "forms": [
+        "postprandial",
+        "Postprandial"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌpəʊstˈpræn.di.əl/",
+      "usIpa": "/ˌpoʊstˈpræn.di.əl/",
+      "enDef": "occurring or measured during the period shortly after eating a meal",
+      "zhDef": "餐后的；饭后的（常用于描述餐后血糖波动或餐后困倦“晕碳”）",
+      "example": "A brisk ten-minute walk immediately after lunch significantly flattens the postprandial blood glucose curve.",
+      "docQuote": "Postprandial Clarity: Cognitive alertness at 14:30 after lunch",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "epigastric",
+      "term": "epigastric",
+      "forms": [
+        "epigastric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌep.ɪˈɡæs.trɪk/",
+      "usIpa": "/ˌep.əˈɡæs.trɪk/",
+      "enDef": "located in or relating to the upper central region of the abdomen just below the breastbone and ribs, directly over the stomach",
+      "zhDef": "上腹部的；心窝部的（胸骨剑突正下方的胃脘区域）",
+      "example": "Recurring epigastric burning two hours after dinner often points toward gastroesophageal reflux or Helicobacter pylori gastritis.",
+      "docQuote": "Male, 32, software engineer. Intermittent dull epigastric burning for 3 weeks, mostly 2 hours after dinner and when lying flat at night.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sedentary",
+      "term": "sedentary",
+      "forms": [
+        "sedentary",
+        "Sedentary"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈsed.ən.tər.i/",
+      "usIpa": "/ˈsed.ən.ter.i/",
+      "enDef": "spending most of the day sitting motionless with very little physical movement",
+      "zhDef": "久坐不动的；缺乏体力活动的",
+      "example": "A sedentary desk routine shrinks cardiorespiratory capacity by roughly ten percent per decade.",
+      "docQuote": "Declines ~10% per decade when sedentary; strongest single predictor of all-cause mortality",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stenosis",
+      "term": "stenosis (coronary stenosis)",
+      "forms": [
+        "stenosis"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Cardiovascular & Vascular Health",
+      "ukIpa": "/stəˈnəʊ.sɪs/",
+      "usIpa": "/stəˈnoʊ.sɪs/",
+      "enDef": "pathological narrowing of an artery or spinal canal caused by plaque buildup or bone overgrowth",
+      "zhDef": "血管/椎管狭窄（如冠状动脉狭窄达70%才装支架属事后抢救，32岁起控好ApoB与血压才是源头预防）",
+      "example": "Medicine 3.0 lowers ApoB decades before coronary stenosis ever requires a stent.",
+      "docQuote": "waits until a biomarker crosses a diagnostic disease threshold (e.g., Fasting Glucose >= 7.0 mmol/L for Type 2 Diabetes, or 70% coronary stenosis for stenting)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "purine",
+      "term": "purine",
+      "forms": [
+        "purines",
+        "Purine",
+        "purine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "biochemistry",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈpjʊə.riːn/",
+      "usIpa": "/ˈpjʊr.iːn/",
+      "enDef": "water-soluble nitrogenous compounds inside cell nuclei that leach heavily into slow-simmered meat broths and metabolize into uric acid",
+      "zhDef": "嘌呤（易溶于水，久炖老火肉汤与火锅浓汤富含嘌呤极易升高尿酸，吃焯过水的瘦肉反而低嘌呤）",
+      "example": "Skip milky bone broth because water-soluble purines spike serum uric acid without adding calcium.",
+      "docQuote": "Milky color comes from emulsified animal fat and purines, not calcium.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "esophagus",
+      "term": "esophageal (esophagus)",
+      "forms": [
+        "Esophageal",
+        "esophageal",
+        "Esophagitis"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "C2",
+      "register": "anatomy",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/iːˌsɒf.əˈdʒiː.əl/",
+      "usIpa": "/ɪˌsɑː.fəˈdʒiː.əl/",
+      "enDef": "relating to the muscular swallowing tube connecting the throat to the stomach, whose delicate lining burns silently above 65°C",
+      "zhDef": "食管的；食道的（长期“趁热喝”超65°C烫茶烫汤会反复烫伤食管黏膜，属2A类致癌诱因）",
+      "example": "Let hot soup and tea cool below 55°C to protect delicate esophageal mucosa.",
+      "docQuote": "Esophageal mucosa burns silently above 60°C. Chronic consumption of beverages > 65°C causes repeated mucosal thermal injury",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "opioid",
+      "term": "opioid",
+      "forms": [
+        "opioids",
+        "non-opioid"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "pharmacology",
+      "domain": "Evidence-Based Medicine",
+      "ukIpa": "/ˈəʊ.pi.ɔɪd/",
+      "usIpa": "/ˈoʊ.pi.ɔɪd/",
+      "enDef": "a narcotic central painkiller (such as morphine or oxycodone) carrying addiction risk—completely distinct from non-addictive OTC ibuprofen or acetaminophen",
+      "zhDef": "阿片类成瘾镇痛药（如吗啡；切勿把布洛芬/对乙酰氨基酚等非阿片退烧止痛药误当成会上瘾的止痛药硬扛剧痛）",
+      "example": "Standard ibuprofen is a non-opioid anti-inflammatory with zero addiction risk when taken occasionally for acute pain.",
+      "docQuote": "Confuses non-opioid NSAIDs/analgesics (布洛芬 / 对乙酰氨基酚) with narcotic opioids (吗啡 / 羟考酮).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "somnolence",
+      "term": "somnolence",
+      "forms": [
+        "somnolence",
+        "Somnolence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈsɒm.nə.ləns/",
+      "usIpa": "/ˈsɑːm.nə.ləns/",
+      "enDef": "a state of strong drowsiness, heavy-lidded sleepiness, or struggle to stay awake during daytime hours",
+      "zhDef": "嗜睡；困倦；昏昏欲睡（如高碳水午餐后出现的“餐后困倦/晕碳”）",
+      "example": "Sequencing fibrous vegetables and lean protein before white rice eliminates afternoon somnolence during code reviews.",
+      "docQuote": "In Chinese office culture this is called \"carb dizziness\" (晕碳 / Postprandial Somnolence).",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "hyperinsulinemia",
+      "term": "hyperinsulinemia",
+      "forms": [
+        "hyperinsulinemia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌhaɪ.pər.ɪn.sjʊ.lɪˈniː.mi.ə/",
+      "usIpa": "/ˌhaɪ.pɚ.ɪn.sə.lɪˈniː.mi.ə/",
+      "enDef": "a metabolic condition in which the concentration of insulin circulating in the blood is chronically elevated to compensate for insulin resistance in muscle and liver tissue",
+      "zhDef": "高胰岛素血症（因肌肉与肝脏胰岛素抵抗，胰腺被迫代偿性过量分泌胰岛素的状态，常比空腹血糖升高早出现5至10年）",
+      "example": "Fasting blood glucose can appear completely normal for years while chronic hyperinsulinemia quietly drives visceral fat accumulation.",
+      "docQuote": "Your fasting glucose looks normal for a full decade while chronic hyperinsulinemia silently drives visceral fat storage, fatty liver, hypertension, and endothelial inflammation — until beta-cells eventually exhaust and fasting glucose finally breaks above 6.1 mmol/L.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "de-novo-lipogenesis",
+      "term": "de novo lipogenesis",
+      "forms": [
+        "de novo lipogenesis",
+        "De Novo Lipogenesis",
+        "lipogenesis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌdeɪ ˈnəʊ.vəʊ ˌlɪp.əʊˈdʒen.ə.sɪs/",
+      "usIpa": "/ˌdeɪ ˈnoʊ.voʊ ˌlɪp.oʊˈdʒen.ə.sɪs/",
+      "enDef": "the biochemical pathway in which the liver synthesizes new fatty acids and triglycerides directly from excess non-fat substrates such as fructose and refined carbohydrates",
+      "zhDef": "从头脂肪生成（肝脏将过量摄入的果糖和精制碳水直接合成饱和脂肪酸与甘油三酯并沉积在肝细胞内的生化过程）",
+      "example": "Liquid fructose from sweetened iced tea bypasses normal metabolic checkpoints and rapidly triggers hepatic de novo lipogenesis.",
+      "docQuote": "Fatty liver is not primarily caused by eating fatty meat; it is driven by substrate overflow and hepatic de novo lipogenesis (DNL)",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "steatohepatitis",
+      "term": "steatohepatitis",
+      "forms": [
+        "steatohepatitis",
+        "Steatohepatitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌstiː.ə.təʊˌhep.əˈtaɪ.tɪs/",
+      "usIpa": "/ˌstiː.ə.t̬oʊˌhep.əˈtaɪ.t̬əs/",
+      "enDef": "advanced fatty liver disease characterized not only by fat accumulation inside liver cells but also by active hepatocellular inflammation, cell injury, and elevated liver enzymes",
+      "zhDef": "脂肪性肝炎（脂肪肝从单纯脂肪沉积进展到伴随肝细胞发炎、损伤及转氨酶升高的阶段，仍可通过减重逆转）",
+      "example": "A seven percent reduction in body weight combined with aerobic exercise can completely resolve metabolic steatohepatitis.",
+      "docQuote": "Clinical biopsy trials prove that losing 5% of body weight noticeably reduces liver fat, losing 7% resolves steatohepatitis (MASH), and losing >= 10% regresses early fibrosis (F1/F2) in the majority of patients.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "atherogenic",
+      "term": "atherogenic",
+      "forms": [
+        "atherogenic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Cardiovascular & Vascular Health",
+      "ukIpa": "/ˌæθ.ər.əʊˈdʒen.ɪk/",
+      "usIpa": "/ˌæθ.ə.roʊˈdʒen.ɪk/",
+      "enDef": "tending to initiate, promote, or accelerate the formation of lipid-rich atherosclerotic plaques inside arterial walls",
+      "zhDef": "致动脉粥样硬化的（指能够穿透血管内皮、引发动脉斑块沉积的，如携带ApoB的脂蛋白颗粒）",
+      "example": "Measuring serum ApoB captures the total concentration of all atherogenic lipoprotein particles in circulation.",
+      "docQuote": "Every single atherogenic particle capable of penetrating the arterial wall — LDL, VLDL, IDL, and Lp(a) — carries exactly one molecule of Apolipoprotein B (载脂蛋白B, ApoB) on its surface.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "hyperuricemia",
+      "term": "hyperuricemia",
+      "forms": [
+        "hyperuricemia",
+        "Hyperuricemia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌhaɪ.pər.jʊə.rɪˈsiː.mi.ə/",
+      "usIpa": "/ˌhaɪ.pɚ.jʊr.ɪˈsiː.mi.ə/",
+      "enDef": "an abnormally elevated concentration of uric acid in the blood (> 420 micromoles per liter), which predisposes joints to gouty crystal deposition and kidneys to urate stones",
+      "zhDef": "高尿酸血症（空腹血尿酸超过 420 μmol/L 的代谢异常，易诱发痛风性关节炎与尿酸肾结石）",
+      "example": "Cutting out sugary beverages, beer, and long-simmered meat broths is essential for reversing hyperuricemia.",
+      "docQuote": "Hyperuricemia (高尿酸血症, fasting serum uric acid > 420 umol/L on two separate days) has surged among Chinese men in their twenties and thirties.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "nephrotoxic",
+      "term": "nephrotoxic",
+      "forms": [
+        "nephrotoxic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌnef.rəʊˈtɒk.sɪk/",
+      "usIpa": "/ˌnef.roʊˈtɑːk.sɪk/",
+      "enDef": "poisonous or damaging to the delicate filtering nephrons and tubules of the kidneys",
+      "zhDef": "具有肾毒性的；伤肾的（如脱水状态下滥用非甾体抗炎药或含马兜铃酸的中草药）",
+      "example": "Taking high doses of painkillers while severely dehydrated after a marathon can have acute nephrotoxic effects.",
+      "docQuote": "Never hold urine for 3 hours during deep coding blocks (不憋尿), and avoid nephrotoxic abuse of NSAIDs when dehydrated or unproven herbal compounds containing aristolochic acid (马兜铃酸).",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "gluconeogenesis",
+      "term": "gluconeogenesis",
+      "forms": [
+        "gluconeogenesis",
+        "Gluconeogenesis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˌɡluː.kəʊ.niː.əʊˈdʒen.ə.sɪs/",
+      "usIpa": "/ˌɡluː.koʊ.niː.oʊˈdʒen.ə.sɪs/",
+      "enDef": "the metabolic synthesis of glucose in the liver and kidneys from non-carbohydrate precursors such as amino acids, lactate, and glycerol",
+      "zhDef": "糖异生（肝脏利用氨基酸、乳酸等非碳水底物合成葡萄糖的过程；慢性压力高皮质醇或极端节食会加速分解肌肉蛋白进行糖异生）",
+      "example": "Elevated evening cortisol stimulates hepatic gluconeogenesis, raising fasting blood glucose even when you skip dinner.",
+      "docQuote": "Without resistance training and 1.6 g/kg protein, an aggressive starvation deficit forces hepatic gluconeogenesis to strip amino acids out of your muscle tissue.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "fructose",
+      "term": "fructose",
+      "forms": [
+        "fructose",
+        "Fructose"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "biochemistry",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈfrʌk.təʊs/",
+      "usIpa": "/ˈfrʌk.toʊs/",
+      "enDef": "fruit/syrup simple sugar processed almost 100% by the liver; liquid fructose in milk tea and juice directly drives fatty liver and uric acid spikes",
+      "zhDef": "果糖（奶茶果茶里的液态果葡糖浆直奔肝脏转化为内脏脂肪并同步推高血尿酸，是不喝酒程序员脂肪肝头号元凶）",
+      "example": "Cutting liquid fructose drinks reverses early fatty liver faster than cutting dietary meat.",
+      "docQuote": "When a bolus of liquid fructose hits the portal vein faster than the intestine can buffer it, the liver converts the excess directly into palmitate and triglycerides",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "cirrhosis",
+      "term": "cirrhosis",
+      "forms": [
+        "Cirrhosis",
+        "cirrhosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/səˈrəʊ.sɪs/",
+      "usIpa": "/səˈroʊ.sɪs/",
+      "enDef": "late-stage irreversible scarring of liver tissue after decades of unaddressed steatohepatitis, alcohol damage, or viral hepatitis",
+      "zhDef": "肝硬化（单纯性脂肪肝与脂肪性肝炎阶段100%可逆，切勿拖延演变为不可逆肝纤维化与肝硬化）",
+      "example": "Reversing fatty liver in your thirties prevents decades-long progression toward fibrosis and cirrhosis.",
+      "docQuote": "Simple Steatosis (单纯性脂肪肝) -> MASH / Steatohepatitis -> Hepatic Fibrosis -> Cirrhosis / HCC (肝硬化). The first two stages are 100% reversible.",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "gout",
+      "term": "gout",
+      "forms": [
+        "Gout",
+        "gout",
+        "gouty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ɡaʊt/",
+      "usIpa": "/ɡaʊt/",
+      "enDef": "excruciating acute joint inflammation (classically at the base of the big toe) caused by needle-like urate crystals precipitating when uric acid exceeds 420 μmol/L",
+      "zhDef": "痛风（血尿酸超420微摩尔/升后析出尿酸盐针状结晶引发的剧烈关节炎）",
+      "example": "Daily water hydration and ditching sugary drinks + beer slash your risk of hyperuricemia and gout.",
+      "docQuote": "precipitating needle-shaped crystals that trigger excruciating acute gouty arthritis (痛风) as well as silent urate kidney stones",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "acid-reflux-gerd",
+      "term": "acid reflux (GERD)",
+      "forms": [
+        "Acid Reflux",
+        "acid reflux",
+        "GERD",
+        "reflux"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "medicine",
+      "domain": "Metabolism & Organ Physiology",
+      "ukIpa": "/ˈæs.ɪd ˈriː.flʌks/",
+      "usIpa": "/ˈæs.ɪd ˈriː.flʌks/",
+      "enDef": "upward wash of stomach acid past the lower esophageal sphincter when lying flat too soon after heavy late-night meals",
+      "zhDef": "胃酸反流；胃食管反流（吃完夜宵不足3小时平躺极易诱发烧心、晨起干咳咽异物感）",
+      "example": "Finishing dinner at least three hours before lying flat prevents nighttime acid reflux.",
+      "docQuote": "Silent Acid Reflux (胃食管反流 GERD / LPR): Eating heavy, greasy late-night takeout at 22:30 and lying flat at 23:30",
+      "sourceModule": "01-METABOLISM-CARDIO-ORGAN-SYSTEMS"
+    },
+    {
+      "id": "circadian",
+      "term": "circadian",
+      "forms": [
+        "circadian",
+        "Circadian"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/sɜːˈkeɪ.di.ən/",
+      "usIpa": "/sɝːˈkeɪ.di.ən/",
+      "enDef": "relating to the endogenous biological rhythms that cycle approximately every 24 hours in response to environmental light and darkness",
+      "zhDef": "昼夜节律的；生物钟的（以约24小时为周期调控睡眠、体温与激素分泌的内源性生理节律）",
+      "example": "Viewing outdoor natural daylight within thirty minutes of waking anchors your master circadian clock.",
+      "docQuote": "When you delay sleep until 02:30 AM, your circadian clock still biases the late-night window toward REM, amputating your N3 deep-sleep physical and glymphatic recovery even if total hours look adequate.",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "ultradian",
+      "term": "ultradian",
+      "forms": [
+        "ultradian"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/ʌlˈtreɪ.di.ən/",
+      "usIpa": "/ʌlˈtreɪ.di.ən/",
+      "enDef": "relating to biological cycles that repeat multiple times within a single 24-hour day, such as the 90-minute progression from light sleep through deep slow-wave sleep to REM sleep",
+      "zhDef": "超日节律的；短于24小时周期的（如夜间每90分钟交替一次的浅睡—深睡—快速眼动睡眠周期）",
+      "example": "A full night of restorative rest typically comprises five consecutive ninety-minute ultradian sleep cycles.",
+      "docQuote": "Healthy sleep cycles through four to five 90-minute ultradian cycles, but their internal composition shifts across the night",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "glymphatic",
+      "term": "glymphatic",
+      "forms": [
+        "glymphatic",
+        "glymphatic system"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/ɡlɪmˈfæt.ɪk/",
+      "usIpa": "/ɡlɪmˈfæt̬.ɪk/",
+      "enDef": "relating to the glial-dependent waste-clearance pathway in the central nervous system that flushes metabolic neurotoxins out of brain tissue predominantly during deep slow-wave sleep",
+      "zhDef": "脑胶质淋巴系统的；类淋巴系统的（大脑在深度睡眠期间收缩胶质细胞、通过脑脊液冲刷β-淀粉样蛋白等代谢废物的排毒通道）",
+      "example": "Chronic sleep restriction before 2:00 AM severely impairs glymphatic clearance of amyloid and tau proteins.",
+      "docQuote": "Pituitary secretes ~70% of daily Growth Hormone for tissue repair; glial cells shrink by 60% to activate the glymphatic system, flushing metabolic neurotoxins (beta-amyloid and tau proteins) out of brain parenchyma",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "lordosis",
+      "term": "lordosis",
+      "forms": [
+        "lordosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/lɔːˈdəʊ.sɪs/",
+      "usIpa": "/lɔːrˈdoʊ.sɪs/",
+      "enDef": "the natural inward C-shaped curvature of the cervical and lumbar regions of the human spine, which acts as an elastic shock absorber under gravity",
+      "zhDef": "（颈椎或腰椎的）生理前凸，生理曲度（维持脊柱力学平衡的天然前弯弧度；长期低头或瘫坐会导致曲度变直甚至反弓）",
+      "example": "Adjusting your chair backrest to support natural lumbar lordosis dramatically reduces intradiscal pressure while coding.",
+      "docQuote": "Natural lumbar lordosis distributes load across facet joints and disc evenly",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "avascular",
+      "term": "avascular",
+      "forms": [
+        "avascular",
+        "Avascular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/ˌeɪˈvæs.kjʊ.lər/",
+      "usIpa": "/ˌeɪˈvæs.kjə.lɚ/",
+      "enDef": "having few or no blood vessels, and therefore relying on mechanical movement and osmotic diffusion rather than direct arterial blood flow for nutrient delivery",
+      "zhDef": "无血管的；缺乏直接血液供应的（如成年人的椎间盘，必须依靠姿势交替产生的渗透泵效应才能获取水分与营养）",
+      "example": "Because spinal discs are avascular, sitting completely motionless for four hours starves them of hydration even in an expensive ergonomic chair.",
+      "docQuote": "Adult intervertebral discs are the largest avascular structures in the body. Nutrients and water enter only via cyclic osmotic pumping when pressure alternates.",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "meibomian-gland",
+      "term": "meibomian gland",
+      "forms": [
+        "meibomian gland",
+        "meibomian glands",
+        "Meibomian Gland",
+        "Meibomian Glands"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/maɪˈbəʊ.mi.ən ˌɡlænd/",
+      "usIpa": "/maɪˈboʊ.mi.ən ˌɡlænd/",
+      "enDef": "any of the row of tiny sebaceous glands along the rims of the eyelids that secrete a protective lipid layer upon blinking to prevent tears from evaporating",
+      "zhDef": "睑板腺（位于上下眼睑内分泌脂质锁水层的微小腺体；紧盯屏幕导致眨眼减少会使睑脂凝固堵塞，引发干眼症）",
+      "example": "Applying a regulated forty-degree warm compress every night melts stagnant oil inside clogged meibomian glands.",
+      "docQuote": "85% of chronic dry, gritty, burning eyes in programmers is evaporative dry eye caused by Meibomian Gland Dysfunction (睑板腺功能障碍, MGD), not lack of watery tears",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "periodontitis",
+      "term": "periodontitis",
+      "forms": [
+        "periodontitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˌper.i.əʊ.dɒnˈtaɪ.tɪs/",
+      "usIpa": "/ˌper.i.oʊ.dɑːnˈtaɪ.t̬əs/",
+      "enDef": "chronic bacterial inflammation of the gums and deeper supporting tissues around the teeth that progressively destroys alveolar jawbone and leads to tooth loosening",
+      "zhDef": "牙周炎（由牙菌斑与牙结石引发的慢性牙周组织炎症，会导致不可逆的牙槽骨吸收与牙龈萎缩，是成年人掉牙的首要原因）",
+      "example": "Nightly string flossing and semi-annual ultrasonic scaling halt chronic periodontitis before irreversible bone loss occurs.",
+      "docQuote": "In China, chronic periodontitis (慢性牙周炎) affects over 80% of adults in their thirties and is the #1 cause of tooth loss after age 40",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "sleep-apnea",
+      "term": "obstructive sleep apnea",
+      "forms": [
+        "obstructive sleep apnea",
+        "Obstructive Sleep Apnea",
+        "sleep apnea",
+        "Sleep Apnea"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/əbˌstrʌk.tɪv ˈsliːp ˌæp.ni.ə/",
+      "usIpa": "/əbˌstrʌk.tɪv ˈsliːp ˌæp.ni.ə/",
+      "enDef": "a sleep disorder in which the soft tissues of the throat repeatedly collapse and block the upper airway during sleep, causing intermittent oxygen desaturation and nocturnal blood pressure spikes",
+      "zhDef": "阻塞性睡眠呼吸暂停（睡眠中咽部软组织反复塌陷堵塞气道，导致间歇性缺氧、微觉醒与难治性高血压）",
+      "example": "Loud irregular snoring punctuated by silent breathing pauses is a classic warning sign of obstructive sleep apnea.",
+      "docQuote": "Clinically, loud irregular snoring punctuated by silent pauses and gasps is the hallmark of Obstructive Sleep Apnea (OSA) — a silent destroyer of cardiovascular and cognitive health",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "tinnitus",
+      "term": "tinnitus",
+      "forms": [
+        "tinnitus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˈtɪn.ɪ.təs/",
+      "usIpa": "/ˈtɪn.ɪ.t̬əs/",
+      "enDef": "persistent ringing, buzzing, or high-pitched whining in the ears caused by non-regenerative inner-ear hair cell overload or stress",
+      "zhDef": "耳鸣（地铁飞机上用主动降噪耳机将音量压在60%以下，保护不可再生的耳蜗毛细胞免遭永久性神经性耳鸣）",
+      "example": "Using active noise-cancelling earbuds on loud subways protects cochlear hair cells against permanent tinnitus.",
+      "docQuote": "Inner-ear stereocilia hair cells never regenerate; cumulative overload causes permanent high-frequency hearing loss and incurable 24/7 ringing tinnitus",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "adenosine",
+      "term": "adenosine",
+      "forms": [
+        "Adenosine",
+        "adenosine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "neurobiology",
+      "domain": "Sleep & Circadian Biology",
+      "ukIpa": "/əˈden.ə.siːn/",
+      "usIpa": "/əˈden.ə.siːn/",
+      "enDef": "the neurochemical byproduct of daytime brain energy use that builds homeostatic sleepiness; temporarily blocked (not cleared) by caffeine",
+      "zhDef": "腺苷（清醒越久在大脑累积越多的“困意分子”；咖啡因只是临时占坑阻断其受体，睡深睡眠才能真正清除）",
+      "example": "Delay your first coffee sixty minutes after waking so residual morning adenosine clears naturally.",
+      "docQuote": "From the moment you wake up, neuronal ATP consumption accumulates extracellular adenosine (腺苷) in the basal forebrain.",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "supine",
+      "term": "supine",
+      "forms": [
+        "Supine",
+        "supine"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "anatomy",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/ˈsuː.paɪn/",
+      "usIpa": "/suːˈpaɪn/",
+      "enDef": "lying flat on your back facing upward (unloads lumbar disc pressure to 20%, though side-sleeping is better if you snore)",
+      "zhDef": "仰卧平躺的（急性腰突发作时唯一真正卸除腰椎轴向负荷的姿势；打呼噜者则宜改侧卧）",
+      "example": "Lying supine unloads L4–L5 intervertebral disc pressure to a fraction of slouched sitting.",
+      "docQuote": "Lying Supine (Flat on Back) | 20%--25% | Gravity removed from axial column",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "sciatica",
+      "term": "sciatica",
+      "forms": [
+        "sciatica"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Spine & Desk Ergonomics",
+      "ukIpa": "/saɪˈæt.ɪ.kə/",
+      "usIpa": "/saɪˈæt̬.ɪ.kə/",
+      "enDef": "sharp shooting pain, tingling, or numbness radiating from a compressed lower-back nerve root down through the buttock and leg",
+      "zhDef": "坐骨神经痛（多由L4-L5或L5-S1腰椎间盘向后突出压迫神经根引发的下肢放射痛）",
+      "example": "Bending forward with a slouched spine to lift a heavy box is a classic trigger for disc tear and sciatica.",
+      "docQuote": "Seated Slouched + Leaning to Pick Up Heavy Object | ~275% | Classic mechanical trigger for acute annulus tear / sciatica",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "floaters",
+      "term": "floaters (eye floaters)",
+      "forms": [
+        "floaters"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "ophthalmology",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˈfləʊ.təz/",
+      "usIpa": "/ˈfloʊ.t̬ɚz/",
+      "enDef": "tiny cobweb-like shadows drifting across vision; a sudden shower of new floaters with light flashes requires same-day retinal inspection",
+      "zhDef": "飞蚊症黑影（高度近视者若突然出现成片新飞蚊伴闪电感或视野黑幕遮挡，须当天急诊排查视网膜裂孔/脱离）",
+      "example": "High-myopia engineers who notice a sudden shower of dark floaters and flashes must visit an eye ER the same day.",
+      "docQuote": "If you ever see a sudden shower of dark floaters, lightning flashes (闪光感), or a dark curtain blocking peripheral vision, go to an ophthalmic ER the same day",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "alopecia",
+      "term": "androgenetic alopecia",
+      "forms": [
+        "Androgenetic Alopecia",
+        "alopecia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "dermatology",
+      "domain": "Ocular, Dental & Auditory Care",
+      "ukIpa": "/ˌæn.drə.dʒəˌnet.ɪk ˌæl.əˈpiː.ʃə/",
+      "usIpa": "/ˌæn.drə.dʒəˌnet̬.ɪk ˌæl.əˈpiː.ʃə/",
+      "enDef": "male-pattern hairline or crown thinning driven by DHT shrinking genetically sensitive follicles, treatable early with minoxidil and finasteride",
+      "zhDef": "雄激素性脱发；脂溢性脱发（毛囊受双氢睾酮DHT作用渐进微小化，唯一循证一线方案为外用5%米诺地尔与处方1mg非那雄胺）",
+      "example": "Ginger shampoo does nothing for androgenetic alopecia; consult a hospital hair clinic early while follicles are active.",
+      "docQuote": "Early Intervention for Androgenetic Alopecia (雄激素性脱发 / 发际线后移)",
+      "sourceModule": "02-SLEEP-CIRCADIAN-AND-DESK-ERGONOMICS"
+    },
+    {
+      "id": "myokine",
+      "term": "myokine",
+      "forms": [
+        "myokine",
+        "myokines",
+        "Myokine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈmaɪ.əʊ.kaɪn/",
+      "usIpa": "/ˈmaɪ.oʊ.kaɪn/",
+      "enDef": "any of several signaling peptides and cytokines released by contracting skeletal muscle fibers that exert anti-inflammatory, metabolic, and neuroprotective effects across the body",
+      "zhDef": "肌动蛋白；肌肉因子（骨骼肌在收缩运动时分泌的信号分子，如鸢尾素与脑源性神经营养因子，能跨器官促进大脑神经发生与抗炎修复）",
+      "example": "Resistance training stimulates skeletal muscle to release beneficial myokines that sharpen hippocampal memory and executive function.",
+      "docQuote": "Myokine Signaling & Neuroprotection: Contracting muscles secrete BDNF (Brain-Derived Neurotrophic Factor) and irisin, promoting hippocampal neurogenesis, executive focus, and stress resilience.",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "progressive-overload",
+      "term": "progressive overload",
+      "forms": [
+        "progressive overload",
+        "Progressive Overload"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/prəˌɡres.ɪv ˈəʊ.və.ləʊd/",
+      "usIpa": "/prəˌɡres.ɪv ˈoʊ.vɚ.loʊd/",
+      "enDef": "the foundational strength-training principle of gradually increasing mechanical demand on the musculoskeletal system—via small increments in repetitions or load—so muscles and bones continually adapt",
+      "zhDef": "渐进超负荷（力量训练的核心原则：在保证动作标准的前提下，循序渐进增加次数或负重，迫使肌肉与骨骼持续适应生长）",
+      "example": "Following a structured double-progression rule ensures safe progressive overload without ego-lifting or lower-back injury.",
+      "docQuote": "Safe Progressive Overload & Joint Longevity Rules",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "retrogradation",
+      "term": "retrogradation",
+      "forms": [
+        "retrogradation",
+        "starch retrogradation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˌret.rəʊ.ɡrəˈdeɪ.ʃən/",
+      "usIpa": "/ˌret.roʊ.ɡrəˈdeɪ.ʃən/",
+      "enDef": "the molecular recrystallization of gelatinized starch chains when cooked rice, potatoes, or oats are cooled at refrigerator temperatures, converting digestible starch into prebiotic resistant starch",
+      "zhDef": "（淀粉的）老化回生（煮熟的米饭或薯类冷藏降温后，糊化淀粉重新结晶转化为不易被小肠吸收的3型抗性淀粉，从而降低升糖指数并滋养肠道菌群）",
+      "example": "Chilling cooked multigrain rice overnight induces starch retrogradation, noticeably lowering its glycemic impact when reheated.",
+      "docQuote": "Leftover cooked rice cooled overnight in the fridge at 4 C and reheated undergoes starch retrogradation (老化回生), converting a meaningful fraction into Type 3 Resistant Starch (抗性淀粉) that feeds gut bacteria and lowers glycemic impact!",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "gastric-emptying",
+      "term": "gastric emptying",
+      "forms": [
+        "gastric emptying",
+        "Gastric Emptying"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˌɡæs.trɪk ˈemp.ti.ɪŋ/",
+      "usIpa": "/ˌɡæs.trɪk ˈemp.ti.ɪŋ/",
+      "enDef": "the physiological rate at which partially digested food passes out of the stomach through the pyloric sphincter into the small intestine",
+      "zhDef": "胃排空（食物从胃部进入小肠的速度；先吃蔬菜和蛋白质能刺激GLP-1分泌、延缓胃排空，从而大幅削平餐后血糖峰值）",
+      "example": "Eating vegetables and lean protein before refined carbohydrates stimulates GLP-1 release and slows gastric emptying.",
+      "docQuote": "Eat yogurt, tofu, or meat/vegetables 20 min BEFORE first sip to slow gastric emptying; match every 1 glass of wine/spirits with 250 mL plain water",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "ergogenic",
+      "term": "ergogenic",
+      "forms": [
+        "ergogenic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˌɜː.ɡəʊˈdʒen.ɪk/",
+      "usIpa": "/ˌɝː.ɡoʊˈdʒen.ɪk/",
+      "enDef": "enhancing physical power output, high-intensity work capacity, or physiological recovery during athletic training",
+      "zhDef": "增强运动表现的；促力性的（指经临床证实能提升体能输出、耐力或恢复效率的物质，如一水肌酸与咖啡因）",
+      "example": "Creatine monohydrate is the most extensively validated ergogenic supplement for improving high-output strength and cognitive stamina.",
+      "docQuote": "Most studied ergogenic compound in sports medicine: boosts intramuscular phosphocreatine ATP regeneration AND supports brain cognitive resilience under sleep deprivation.",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "telogen-effluvium",
+      "term": "telogen effluvium",
+      "forms": [
+        "telogen effluvium",
+        "Telogen Effluvium"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈtel.ə.dʒən ɪˈfluː.vi.əm/",
+      "usIpa": "/ˈtel.ə.dʒən ɪˈfluː.vi.əm/",
+      "enDef": "a form of diffuse, temporary hair shedding triggered two to three months after a severe physiological shock such as crash dieting, protein deficiency, or high fever",
+      "zhDef": "休止期脱发（因极端节食、蛋白质/铁缺乏、高烧或重度压力，导致大量毛囊同步提前进入休止期并在2至3个月后集中脱落的现象）",
+      "example": "Crash diets under a thousand calories per day frequently trigger alarming telogen effluvium two months later.",
+      "docQuote": "Telogen Effluvium (休止期脱发): Sudden caloric/iron/zinc/protein restriction shocks hair follicles into synchronous resting phase, causing alarming handfuls of hair shedding 8 to 12 weeks later.",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "deload",
+      "term": "deload",
+      "forms": [
+        "deload",
+        "deloads",
+        "Deload",
+        "Deload Week"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈdiː.ləʊd/",
+      "usIpa": "/ˈdiː.loʊd/",
+      "enDef": "a planned recovery week in a strength-training cycle during which training volume and load are intentionally reduced by 30% to 50% to allow slower-healing tendons, ligaments, and central nervous system fatigue to recover",
+      "zhDef": "减载；减载周（每训练6至8周后有计划地将训练量与负重下调约40%的恢复周，使血供较少、恢复较慢的肌腱与韧带得以充分修复）",
+      "example": "Taking a scheduled deload every seventh week keeps your elbows, shoulders, and lower back pain-free year-round.",
+      "docQuote": "Schedule a Deload Week (减载周) Every 6 to 8 Weeks: Muscle fibers recover in 48 hours, whereas tendons and ligaments (肌腱与韧带) have sparse blood supply and recover 3x slower.",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "gallstones",
+      "term": "gallstones",
+      "forms": [
+        "Gallstone",
+        "gallstones"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈɡɔːl.stəʊnz/",
+      "usIpa": "/ˈɡɑːl.stoʊnz/",
+      "enDef": "hardened cholesterol stones precipitated inside a stagnant gallbladder when someone chronically skips breakfast or crash-diets with zero fat",
+      "zhDef": "胆结石（长期不吃早饭或极端零脂节食导致胆汁淤积浓缩，是青年胆囊结石头号诱因）",
+      "example": "Eating eggs or milk at breakfast contracts the gallbladder regularly and helps prevent gallstones.",
+      "docQuote": "Skipping breakfast or eating near-zero fat for weeks leaves bile stagnant and supersaturated with cholesterol crystals — precipitating gallstones",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "laxative",
+      "term": "laxative (stimulant laxative)",
+      "forms": [
+        "laxatives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "pharmacology",
+      "domain": "Exercise & Nutrition Science",
+      "ukIpa": "/ˈlæk.sə.tɪv/",
+      "usIpa": "/ˈlæk.sə.t̬ɪv/",
+      "enDef": "a bowel-loosening agent; avoid harsh anthraquinone stimulant laxatives (senna, detox plums) that blacken the colon, and use gentle osmotic PEG 4000 or lactulose if needed",
+      "zhDef": "泻药（警惕酵素梅/清肠茶暗加番泻叶等蒽醌类刺激性泻药导致结肠黑变病；偶发便秘应选乳果糖或聚乙二醇4000）",
+      "example": "Throw away 'detox enzyme plums' spiked with anthraquinone stimulant laxatives.",
+      "docQuote": "Almost all \"natural detox plums/jellies/teas\" secretly spike anthraquinone stimulant laxatives (番泻叶 / 大黄 / 芦荟苷 / 决明子)",
+      "sourceModule": "03-EXERCISE-AND-CHINESE-DIET-NUTRITION"
+    },
+    {
+      "id": "ground-glass-nodule",
+      "term": "ground-glass nodule",
+      "forms": [
+        "ground-glass nodule",
+        "ground-glass nodules"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌɡraʊndˈɡlɑːs ˈnɒd.juːl/",
+      "usIpa": "/ˌɡraʊndˈɡlæs ˈnɑː.dʒuːl/",
+      "enDef": "a hazy, semi-transparent focal opacity seen on thin-slice chest CT scans that does not obscure underlying bronchial structures or pulmonary vessels, requiring size-based longitudinal follow-up",
+      "zhDef": "（肺部）磨玻璃结节（薄层胸部CT上表现为云雾状半透明影的局灶性结节，普通胸片极易漏诊，需根据大小与实性成分按指南定期随访）",
+      "example": "Low-dose spiral chest CT can detect millimeter-scale ground-glass nodules that standard two-dimensional chest X-rays completely miss.",
+      "docQuote": "A 2D chest X-ray has low spatial resolution and superimposes ribs, clavicle, heart, and diaphragm over lung tissue, missing > 70% of sub-centimeter ground-glass nodules (磨玻璃结节).",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "occult-blood",
+      "term": "occult blood",
+      "forms": [
+        "occult blood",
+        "Occult Blood"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/əˈkʌlt ˈblʌd/",
+      "usIpa": "/əˈkʌlt ˈblʌd/",
+      "enDef": "trace amounts of blood in the stool that are invisible to the naked eye and detectable only by chemical or immunochemical laboratory assays, serving as an early screening signal for gastrointestinal polyps or ulcers",
+      "zhDef": "潜血；隐血（肉眼不可见、需通过实验室免疫化学法检出的粪便微量血液，是筛查结直肠腺瘤性息肉与消化道溃疡的重要早期指标）",
+      "example": "An annual quantitative fecal occult blood test is a simple, non-invasive screen for silent colonic polyps.",
+      "docQuote": "Quantitative Fecal Occult Blood (定量便潜血 FIT): Microscopic GI bleeding from silent colon polyps or ulcers",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage",
+        "Triage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/triˈɑːʒ/",
+      "enDef": "the clinical process of rapidly assessing symptoms and vital signs to determine the urgency of medical need and route a patient to emergency resuscitation, same-day outpatient care, or home observation",
+      "zhDef": "分诊；病情轻重缓急评估（根据红旗危重症状快速判断应立即拨打120急救、当日门诊就医还是居家对症观察的决策流程）",
+      "example": "Measuring blood pressure, temperature, and blood oxygen saturation at home provides objective data for accurate symptom triage.",
+      "docQuote": "Acute Symptom Triage: ER Red Flags vs. Self-Limiting Illness",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "thrombolysis",
+      "term": "thrombolysis",
+      "forms": [
+        "thrombolysis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/θrɒmˈbɒl.ɪ.sɪs/",
+      "usIpa": "/θrɑːmˈbɑː.lə.sɪs/",
+      "enDef": "emergency pharmacological treatment that uses clot-dissolving medications given intravenously within a strict time window to restore blood flow during an acute ischemic stroke or myocardial infarction",
+      "zhDef": "溶栓治疗；静脉溶栓（急性缺血性脑卒中或心梗发作后，在4.5小时黄金时间窗内静脉注射溶栓药物以打通堵塞血管的急救手段）",
+      "example": "Recognizing stroke symptoms immediately with the BE-FAST test allows paramedics to reach a stroke center inside the window for intravenous thrombolysis.",
+      "docQuote": "Call 120 to a certified Stroke Center (卒中中心) — intravenous thrombolysis has a strict 4.5-hour golden window before brain tissue dies permanently!",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "cauda-equina-syndrome",
+      "term": "cauda equina syndrome",
+      "forms": [
+        "cauda equina syndrome",
+        "Cauda Equina Syndrome"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌkɔː.də ɪˈkwaɪ.nə ˈsɪn.drəʊm/",
+      "usIpa": "/ˌkɔː.də ɪˈkwaɪ.nə ˈsɪn.droʊm/",
+      "enDef": "a surgical spinal emergency in which a massive lumbar disc herniation compresses the bundle of nerve roots at the base of the spinal cord, causing groin numbness and bladder or bowel dysfunction",
+      "zhDef": "马尾综合征（因重度腰椎间盘突出压迫脊髓末端马尾神经束引发的骨科急症，表现为会阴鞍区麻木与大小便障碍，需在24至48小时内急诊手术减压）",
+      "example": "Lower-back pain accompanied by saddle numbness or urinary retention must be evaluated immediately in the emergency room for cauda equina syndrome.",
+      "docQuote": "Cauda Equina Syndrome (马尾综合征 — Spine Surgical Emergency): Lower back pain or sciatica suddenly accompanied by numbness in the groin/perineum (\"saddle anesthesia\" 会阴骑跨区麻木), difficulty initiating urination (尿潴留), or bowel/bladder incontinence.",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "anaphylaxis",
+      "term": "anaphylaxis",
+      "forms": [
+        "anaphylaxis",
+        "Anaphylaxis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌæn.ə.fɪˈlæk.sɪs/",
+      "usIpa": "/ˌæn.ə.fəˈlæk.sɪs/",
+      "enDef": "an acute, potentially fatal systemic allergic reaction that develops within minutes of exposure to an allergen, characterized by hives, airway swelling, wheezing, and a dangerous drop in blood pressure",
+      "zhDef": "严重过敏反应；过敏性休克（接触海鲜、坚果或药物后数分钟内爆发的全身性危重过敏，伴随荨麻疹、喉头水肿、喘息或血压骤降，需立即急救）",
+      "example": "Hives paired with throat tightness or hoarseness after eating shellfish signals acute anaphylaxis rather than a mild skin rash.",
+      "docQuote": "Anaphylaxis (严重过敏反应): Generalized hives (荨麻疹) accompanied by voice hoarseness, throat tightness, wheezing, lip/tongue swelling, or dizziness minutes after eating seafood/nuts or taking medication — airway edema can close the larynx in 15 minutes!",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "antipyretic",
+      "term": "antipyretic",
+      "forms": [
+        "antipyretic",
+        "antipyretics"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌæn.ti.paɪˈret.ɪk/",
+      "usIpa": "/ˌæn.t̬i.paɪˈret̬.ɪk/",
+      "enDef": "a medication or agent, such as acetaminophen or ibuprofen, that reduces fever by acting on the thermoregulatory center in the hypothalamus",
+      "zhDef": "退烧药；解热镇痛药；退热的（通过作用于下丘脑体温调节中枢降低发热体温的药物，如对乙酰氨基酚与布洛芬）",
+      "example": "Single-ingredient acetaminophen is a gentle antipyretic for patients who have a history of gastric ulcers.",
+      "docQuote": "Acetaminophen (对乙酰氨基酚片, 500 mg): Gentle stomach-safe antipyretic/analgesic",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "shingles",
+      "term": "shingles (herpes zoster)",
+      "forms": [
+        "Shingles",
+        "shingles"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˈʃɪŋ.ɡəlz/",
+      "usIpa": "/ˈʃɪŋ.ɡəlz/",
+      "enDef": "painful blistering nerve rash caused by reactivation of dormant chickenpox virus after age 50; 90%+ preventable for your parents via recombinant Shingrix vaccine",
+      "zhDef": "带状疱疹；缠腰龙（50岁以上父母高发且后遗神经痛极其折磨，送父母两针重组带状疱疹疫苗是最高ROI健康礼）",
+      "example": "Booking two doses of recombinant shingles vaccine for parents over fifty spares them years of nerve pain.",
+      "docQuote": "1 in 3 older adults develops shingles (缠腰龙), whose nerve pain (带状疱疹后遗神经痛) can cause excruciating insomnia for years",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "appendicitis",
+      "term": "appendicitis",
+      "forms": [
+        "appendicitis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/əˌpen.dɪˈsaɪ.tɪs/",
+      "usIpa": "/əˌpen.dəˈsaɪ.t̬əs/",
+      "enDef": "acute surgical inflammation of the appendix, classically starting as dull pain near the navel that migrates to the lower right abdomen",
+      "zhDef": "急性阑尾炎（典型表现为肚脐周围隐痛在6-12小时内转移并固定于右下腹，切勿乱吃止痛药掩盖病情，须立即就医）",
+      "example": "Abdominal pain that starts around the belly button and shifts to the lower right side signals possible appendicitis.",
+      "docQuote": "Dull pain around the navel that migrates to the right lower quadrant over 6 to 12 hours (转移性右下腹痛 — acute appendicitis 急性阑尾炎).",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "sprain",
+      "term": "sprain (acute ankle sprain)",
+      "forms": [
+        "Sprains",
+        "sprain"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "B2",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/spreɪn/",
+      "usIpa": "/spreɪn/",
+      "enDef": "stretching or tearing of joint ligaments when twisting an ankle; elevate and ice gently in the first 48 hours—never rub hot safflower oil",
+      "zhDef": "急性关节韧带扭伤（崴脚后48小时内微血管仍在渗血，应抬高冷敷弹性包扎，严禁热敷或大力揉搓红花油）",
+      "example": "Never massage heating safflower oil onto an acute ankle sprain during the first forty-eight hours.",
+      "docQuote": "4. Acute Ankle or Joint Sprains (急性扭伤 48小时内严禁热敷或揉红花油)",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    },
+    {
+      "id": "deep-vein-thrombosis",
+      "term": "Deep Vein Thrombosis (DVT)",
+      "forms": [
+        "Deep Vein Thrombosis",
+        "DVT"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medicine",
+      "domain": "Clinical Checkups & Triage",
+      "ukIpa": "/ˌdiːp veɪn θrɒmˈbəʊ.sɪs/",
+      "usIpa": "/ˌdiːp veɪn θrɑːmˈboʊ.sɪs/",
+      "enDef": "a blood clot forming in a deep calf vein during immobile 8+ hour flights or coding marathons that can break loose into the lungs",
+      "zhDef": "下肢深静脉血栓（俗称经济舱综合征，长途飞行超6小时穿医用渐进压力袜、每小时喝水做勾脚尖踝泵运动可有效预防）",
+      "example": "Wear compression socks and walk the aisle every ninety minutes on intercontinental flights to prevent DVT.",
+      "docQuote": "Flights > 6 hours triple the risk of calf Deep Vein Thrombosis (下肢深静脉血栓).",
+      "sourceModule": "04-ANNUAL-CHECKUPS-TRIAGE-AND-FIRST-AID"
+    }
+  ]
+}

@@ -1,0 +1,1454 @@
+{
+  "category": "chinese-etiquette-gifting-and-family-boundaries",
+  "title": "Chinese Etiquette, Gifting & Family Boundaries Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Chinese banquet protocol, graceful toasting, non-drinking boundaries, refined cross-cultural gifting, and extended-family firewall expressions.",
+  "entries": [
+    {
+      "id": "flattery",
+      "term": "flattery",
+      "forms": [
+        "flattery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈflæt.ər.i/",
+      "usIpa": "/ˈflæt̬.ɚ.i/",
+      "enDef": "excessive, insincere praise given to win favor or please authority figures",
+      "zhDef": "奉承；阿谀；油腻的恭维场面话",
+      "example": "Sincere, specific gratitude at a dinner table carries far more weight than hollow bureaucratic flattery.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "intrusive",
+      "term": "intrusive",
+      "forms": [
+        "intrusive",
+        "Intrusive"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ɪnˈtruː.sɪv/",
+      "usIpa": "/ɪnˈtruː.sɪv/",
+      "enDef": "crossing personal boundaries in an unwelcome, overly prying way, such as probing into private salary or marriage timelines",
+      "zhDef": "越界的；侵扰隐私的；刨根问底令人不适的",
+      "example": "A warm smile paired with a quick pivot deflects intrusive holiday questions without starting a family feud.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "poise",
+      "term": "poise",
+      "forms": [
+        "poise"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/pɔɪz/",
+      "usIpa": "/pɔɪz/",
+      "enDef": "calm, self-assured dignity and social grace that feels warm without being stiff or servile",
+      "zhDef": "体面从容；温润有度的气场与风度",
+      "example": "True adult poise combines thoughtful consideration for others with an unshakeable personal boundary.",
+      "docQuote": "True adult poise (体面不油腻) combines a Velvet Exterior (周到温润的礼数) with a Titanium Spine (清晰温和的底线防火墙).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "feudal",
+      "term": "feudal",
+      "forms": [
+        "feudal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈfjuː.dəl/",
+      "usIpa": "/ˈfjuː.dəl/",
+      "enDef": "resembling an outdated, rigid hierarchy based on rank, submission, and obedience",
+      "zhDef": "封建等级式的；陈腐重辈分尊卑的",
+      "example": "Strip away feudal status games, and good table manners are simply about making every guest feel comfortable.",
+      "docQuote": "Strip away feudal hierarchy and toxic drinking culture, and healthy Chinese etiquette (礼数) is simply low-latency emotional signaling:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "etiquette",
+      "term": "etiquette",
+      "forms": [
+        "etiquette",
+        "Etiquette"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˈet.ɪ.ket/",
+      "usIpa": "/ˈet̬.ɪ.kət/",
+      "enDef": "the customary code of polite behavior, hospitality, and mutual respect in social or dining settings",
+      "zhDef": "礼仪；礼数；社交与餐桌规范",
+      "example": "Mastering basic banquet etiquette frees your attention to focus on warm conversation.",
+      "docQuote": "Strip away feudal hierarchy and toxic drinking culture, and healthy Chinese etiquette (礼数) is simply low-latency emotional signaling:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "red-envelope",
+      "term": "red envelope",
+      "forms": [
+        "red envelopes",
+        "red-envelope",
+        "Red Envelopes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˌred ˈen.və.ləʊp/",
+      "usIpa": "/ˌred ˈen.və.loʊp/",
+      "enDef": "a traditional red packet containing a monetary gift presented at Chinese weddings, Lunar New Year, or family milestones to convey auspicious blessings",
+      "zhDef": "红包；随礼份子钱（用于婚宴、春节或人生喜事的礼金载体）",
+      "example": "Keeping a private log of wedding red envelopes ensures you reciprocate generously when friends hit their own milestones.",
+      "docQuote": "In long-term relationships (熟人社会), favors and red envelopes (随礼) are asynchronous state machines.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "extended-family",
+      "term": "extended family",
+      "forms": [
+        "extended families",
+        "extended-family",
+        "Extended-Family"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ɪkˌsten.dɪd ˈfæm.əl.i/",
+      "usIpa": "/ɪkˌsten.dɪd ˈfæm.əl.i/",
+      "enDef": "a wider family network that includes parents, aunts, uncles, cousins, and in-laws beyond the core married couple",
+      "zhDef": "大家庭；原生家庭及七大姑八大姨等亲属网络（区别于夫妻“核心小家庭”）",
+      "example": "Once married, your two-person household comes first while extended families are met with warm, clear boundaries.",
+      "docQuote": "Once you partner up or marry, your nuclear two-person unit (核心小家庭) becomes Ring 0 kernel space, and both extended families (双方原生家庭与七大姑八大姨) move to Ring 3 user space—connected via a strict, loving API gateway.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "coerce",
+      "term": "coerce",
+      "forms": [
+        "Coercing",
+        "coercing",
+        "coerce"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/kəʊˈɜːs/",
+      "usIpa": "/koʊˈɝːs/",
+      "enDef": "to pressure or force someone into doing something unwillingly through social intimidation or guilt",
+      "zhDef": "强迫；逼迫（如酒桌上道德绑架式的“劝酒/逼酒”）",
+      "example": "A gracious host welcomes guests to drink tea or wine at their own pace and never coerces anyone.",
+      "docQuote": "Coercing drinks (\"不喝就是看不起我\"), hollow flattery (\"全靠领导栽培\")",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clink",
+      "term": "clink",
+      "forms": [
+        "clinking",
+        "clink"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "etiquette",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/klɪŋk/",
+      "usIpa": "/klɪŋk/",
+      "enDef": "to lightly tap glasses or teacups together with a soft ringing sound when making a toast",
+      "zhDef": "碰杯（碰出清脆声响；中式敬酒礼仪中对长辈或前辈常“碰杯低半寸”）",
+      "example": "Clinking your glass rim slightly lower than an elder's cup is a quiet gesture of respect.",
+      "docQuote": "Specific, 2-sentence gratitude naming one real detail, clinking your rim 1 cm lower with tea or wine: \"Drink at your own pace (随意就好)\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tonic",
+      "term": "tonic",
+      "forms": [
+        "tonics",
+        "tonic"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈtɒn.ɪk/",
+      "usIpa": "/ˈtɑː.nɪk/",
+      "enDef": "a medicinal liquid or health supplement marketed to restore vigor or vitality",
+      "zhDef": "滋补品；保健补剂",
+      "example": "Avoid gifting mystery health tonics to elders; choose fine tea, cashmere, or culinary ingredients instead.",
+      "docQuote": "Flashy mystery health tonics (三无保健品) or awkward cash-like pressure",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "artisanal",
+      "term": "artisanal",
+      "forms": [
+        "artisanal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˌɑː.tɪˈzæn.əl/",
+      "usIpa": "/ˈɑːr.t̬ə.zən.əl/",
+      "enDef": "made in small batches by skilled craftspeople using high-quality traditional ingredients and methods",
+      "zhDef": "匠心手作的；小批量精品工艺的",
+      "example": "An artisanal box of spring Longjing tea feels far more thoughtful than a generic supermarket gift basket.",
+      "docQuote": "High unit-value within a modest category (小品类里的高配精品: top-grade spring tea, artisanal pastries, silk scarf)—luxurious to use, zero burden to accept",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rebel-against",
+      "term": "rebel against",
+      "forms": [
+        "rebel against",
+        "rebelling against",
+        "rebelled against"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/rɪˈbel əˌɡenst/",
+      "usIpa": "/rɪˈbel əˌɡenst/",
+      "enDef": "to resist, reject, or push back against established social customs, authority, or expectations",
+      "zhDef": "逆反；抵触；反抗（传统习俗、酒桌套路或强加的规矩）",
+      "example": "Many young engineers rebel against performative banquet culture by avoiding formal dinners altogether.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "greasy",
+      "term": "greasy",
+      "forms": [
+        "greasy",
+        "Greasy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈɡriː.si/",
+      "usIpa": "/ˈɡriː.si/",
+      "enDef": "unpleasantly slick, insincere, and overly ingratiating in social interactions",
+      "zhDef": "油腻的；圆滑世故且虚伪做作的（如“酒桌油腻套路”）",
+      "example": "Warm, specific gratitude feels genuine and never comes across as greasy.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bureaucratic",
+      "term": "bureaucratic",
+      "forms": [
+        "bureaucratic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌbjʊə.rəˈkræt.ɪk/",
+      "usIpa": "/ˌbjʊr.əˈkræt̬.ɪk/",
+      "enDef": "characteristic of rigid, hierarchical officialdom or formulaic institutional manners",
+      "zhDef": "官僚腔的；官场作派的；科层制套路的",
+      "example": "Replacing bureaucratic toast clichés with one real personal memory immediately warms up the table.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "swing-to-the-opposite-extreme",
+      "term": "swing to the opposite extreme",
+      "forms": [
+        "swinging to the opposite extreme",
+        "swing to the opposite extreme",
+        "swung to the opposite extreme"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌswɪŋ tə ðɪ ˈɒp.ə.zɪt ɪkˈstriːm/",
+      "usIpa": "/ˌswɪŋ tə ðɪ ˈɑː.pə.zɪt ɪkˈstriːm/",
+      "enDef": "to overreact to a flaw or bad habit by shifting all the way to the contrary, equally problematic behavior",
+      "zhDef": "走向另一个极端；矫枉过正",
+      "example": "When rejecting toxic drinking pressure, do not swing to the opposite extreme of cold, silent stiffness.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "socially-stiff",
+      "term": "socially stiff",
+      "forms": [
+        "socially stiff",
+        "stiff"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌsəʊ.ʃəl.i ˈstɪf/",
+      "usIpa": "/ˌsoʊ.ʃəl.i ˈstɪf/",
+      "enDef": "awkward, rigid, and unnatural in social settings; unable to relax or put others at ease",
+      "zhDef": "社交拘谨生硬的；放不开的；局促木讷的",
+      "example": "Knowing the basic seating rules keeps you from feeling socially stiff when walking into a banquet room.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clueless",
+      "term": "clueless",
+      "forms": [
+        "clueless"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈkluː.ləs/",
+      "usIpa": "/ˈkluː.ləs/",
+      "enDef": "having no knowledge, understanding, or practical idea of how to handle a situation",
+      "zhDef": "一窍不通的；毫无头绪的；不知如何是好的（如拜访长辈时不懂礼数）",
+      "example": "A clear gift formula ensures you never show up clueless when visiting your partner's parents.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "paralyzed",
+      "term": "paralyzed",
+      "forms": [
+        "paralyzed",
+        "paralyze"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˈpær.ə.laɪzd/",
+      "usIpa": "/ˈper.ə.laɪzd/",
+      "enDef": "rendered unable to think, speak, or act effectively due to sudden social pressure or shock",
+      "zhDef": "僵住的；手足无措的；大脑一片空白不知所措的",
+      "example": "Rehearsed deflection scripts prevent you from feeling paralyzed when relatives ask invasive questions.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cross-boundaries",
+      "term": "cross boundaries",
+      "forms": [
+        "cross boundaries",
+        "crossing boundaries",
+        "crossed boundaries"
+      ],
+      "pos": "collocation",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˌkrɒs ˈbaʊn.dər.iz/",
+      "usIpa": "/ˌkrɑːs ˈbaʊn.dɚ.iz/",
+      "enDef": "to overstep acceptable limits of privacy, autonomy, or personal respect in a relationship",
+      "zhDef": "越界；逾越分寸；侵犯个人或小家庭边界",
+      "example": "When relatives cross boundaries at holiday dinners, respond with a warm smile and an unyielding pivot.",
+      "docQuote": "Young technical professionals often rebel against greasy bureaucratic flattery (酒桌爹味与油腻套路) by swinging to the opposite extreme—becoming socially stiff, awkward at formal dinners, clueless when visiting elders, or paralyzed when intrusive relatives cross boundaries (既不会来事，又守不住边界).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "velvet",
+      "term": "velvet",
+      "forms": [
+        "Velvet",
+        "velvet"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈvel.vɪt/",
+      "usIpa": "/ˈvel.vɪt/",
+      "enDef": "soft, smooth, and gentle in manner or presentation, often contrasted with an unyielding inner core",
+      "zhDef": "天鹅绒般的；温润柔和的（常喻指外柔内刚中的“外在周到温润”）",
+      "example": "A velvet exterior paired with a titanium spine lets you stay gracious without ever being pushed around.",
+      "docQuote": "True adult poise (体面不油腻) combines a Velvet Exterior (周到温润的礼数) with a Titanium Spine (清晰温和的底线防火墙).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "demystify",
+      "term": "demystify",
+      "forms": [
+        "De-Mystifying",
+        "de-mystifying",
+        "demystify",
+        "demystifying"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/diːˈmɪs.tɪ.faɪ/",
+      "usIpa": "/diːˈmɪs.tə.faɪ/",
+      "enDef": "to make a seemingly opaque, mysterious, or intimidating subject clear and easy to understand",
+      "zhDef": "祛魅；揭开神秘面纱；把复杂玄乎的事讲透彻",
+      "example": "Treating Chinese etiquette as clear emotional signaling helps demystify social rules for engineers.",
+      "docQuote": "De-Mystifying 人情世故: Social Protocol as Distributed Handshake Design",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "strip-away",
+      "term": "strip away",
+      "forms": [
+        "Strip away",
+        "strip away",
+        "stripping away"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌstrɪp əˈweɪ/",
+      "usIpa": "/ˌstrɪp əˈweɪ/",
+      "enDef": "to remove outer layers of false complexity, pretension, or baggage so the essential core is revealed",
+      "zhDef": "剥离；剔除；撇除（繁文缛节或糟粕表象）",
+      "example": "When you strip away toxic status games, banquet etiquette is simply about making guests feel cared for.",
+      "docQuote": "Strip away feudal hierarchy and toxic drinking culture, and healthy Chinese etiquette (礼数) is simply low-latency emotional signaling:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "run-dry",
+      "term": "run dry",
+      "forms": [
+        "runs dry",
+        "run dry",
+        "running dry"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˌrʌn ˈdraɪ/",
+      "usIpa": "/ˌrʌn ˈdraɪ/",
+      "enDef": "to become completely empty of liquid or depleted of supply",
+      "zhDef": "（茶杯或酒杯）见底，喝干；耗尽",
+      "example": "An attentive host refills a neighbor's teacup quietly before it ever runs dry.",
+      "docQuote": "Predictability & Respect (让人舒服且被看见): Knowing where elders or mentors sit so nobody stands awkwardly around a round table; pouring tea before a cup runs dry; bringing a thoughtful, un-burdensome gift so hosts feel appreciated without feeling bribed.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bribe",
+      "term": "bribe",
+      "forms": [
+        "bribed",
+        "bribe",
+        "bribing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/braɪb/",
+      "usIpa": "/braɪb/",
+      "enDef": "to give money or an overly expensive item to improperly influence someone, creating ethical discomfort",
+      "zhDef": "贿赂；行贿（或因礼品过于贵重而让人产生“受贿/欠人情”的心理负担）",
+      "example": "Choosing a refined consumable within a modest category ensures your mentor feels appreciated rather than bribed.",
+      "docQuote": "Predictability & Respect (让人舒服且被看见): Knowing where elders or mentors sit so nobody stands awkwardly around a round table; pouring tea before a cup runs dry; bringing a thoughtful, un-burdensome gift so hosts feel appreciated without feeling bribed.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reciprocity",
+      "term": "reciprocity",
+      "forms": [
+        "Reciprocity",
+        "reciprocity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˌres.ɪˈprɒs.ə.ti/",
+      "usIpa": "/ˌres.əˈprɑː.sə.t̬i/",
+      "enDef": "the social practice of exchanging favors, gifts, and goodwill back and forth for mutual benefit and harmony",
+      "zhDef": "礼尚往来；互惠；有来有回的人情互动",
+      "example": "Healthy reciprocity means returning a friend's kindness promptly so no unspoken debt lingers.",
+      "docQuote": "Reciprocity Ledger (礼尚往来有来有回): In long-term relationships (熟人社会), favors and red envelopes (随礼) are asynchronous state machines.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ledger",
+      "term": "ledger",
+      "forms": [
+        "Ledger",
+        "ledger",
+        "ledgers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈledʒ.ə/",
+      "usIpa": "/ˈledʒ.ɚ/",
+      "enDef": "a written or digital book of records tracking financial or social transactions over time",
+      "zhDef": "账本；台账（文中指记录随礼红包与人情往来的“礼尚往来台账”）",
+      "example": "Maintaining a simple digital ledger of red envelopes prevents awkward guesswork years later.",
+      "docQuote": "Reciprocity Ledger (礼尚往来有来有回): In long-term relationships (熟人社会), favors and red envelopes (随礼) are asynchronous state machines.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "promptly",
+      "term": "promptly",
+      "forms": [
+        "promptly"
+      ],
+      "pos": "adv.",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈprɒmpt.li/",
+      "usIpa": "/ˈprɑːmpt.li/",
+      "enDef": "without delay; within a timely and considerate window",
+      "zhDef": "及时地；不拖延地",
+      "example": "Sending a warm thank-you message and reciprocating a favor promptly keeps friendships light and clean.",
+      "docQuote": "Returning warmth promptly—slightly above or matching value, with a handwritten or personal note—closes open loops cleanly so you never owe unspoken psychological debt (人情债).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unspoken",
+      "term": "unspoken",
+      "forms": [
+        "unspoken"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ʌnˈspəʊ.kən/",
+      "usIpa": "/ʌnˈspoʊ.kən/",
+      "enDef": "understood or felt between people without being stated aloud in words",
+      "zhDef": "心照不宣的；未明言的；隐性的（如未明说的“人情债”或潜规则）",
+      "example": "Closing the loop on a favor within two weeks frees you from carrying unspoken social debt.",
+      "docQuote": "Returning warmth promptly—slightly above or matching value, with a handwritten or personal note—closes open loops cleanly so you never owe unspoken psychological debt (人情债).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "asymmetric",
+      "term": "asymmetric",
+      "forms": [
+        "Asymmetric",
+        "asymmetric"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "usIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "enDef": "intentionally unequal or directional in structure—such as routing all family praise to your partner while absorbing all family blame yourself",
+      "zhDef": "非对称的；不对等设计的（如“功劳归伴侣、黑锅自己背”的非对称双向路由）",
+      "example": "Asymmetric credit and blame routing protects your spouse from friction with your in-laws.",
+      "docQuote": "Asymmetric Coupling (小家庭优先，各自挡枪): Once you partner up or marry, your nuclear two-person unit (核心小家庭) becomes Ring 0 kernel space, and both extended families (双方原生家庭与七大姑八大姨) move to Ring 3 user space—connected via a strict, loving API gateway.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "partner-up",
+      "term": "partner up",
+      "forms": [
+        "partner up",
+        "partnered up",
+        "partnering up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˌpɑːt.nər ˈʌp/",
+      "usIpa": "/ˌpɑːrt.nɚ ˈʌp/",
+      "enDef": "to enter a committed romantic partnership or form a permanent two-person household with someone",
+      "zhDef": "结为伴侣；确立长期伴侣关系",
+      "example": "Once you partner up, your shared two-person household takes priority over extended-family demands.",
+      "docQuote": "Once you partner up or marry, your nuclear two-person unit (核心小家庭) becomes Ring 0 kernel space, and both extended families (双方原生家庭与七大姑八大姨) move to Ring 3 user space—connected via a strict, loving API gateway.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "nuclear",
+      "term": "nuclear",
+      "forms": [
+        "nuclear"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˈnjuː.klɪə/",
+      "usIpa": "/ˈnuː.kliː.ɚ/",
+      "enDef": "forming the innermost core of a family unit, consisting solely of the couple and their immediate children",
+      "zhDef": "核心小家庭的（仅指夫妻二人及其未成年子女，区别于原生大家庭）",
+      "example": "Healthy marriages treat the nuclear two-person unit as the primary decision-making circle.",
+      "docQuote": "Once you partner up or marry, your nuclear two-person unit (核心小家庭) becomes Ring 0 kernel space, and both extended families (双方原生家庭与七大姑八大姨) move to Ring 3 user space—connected via a strict, loving API gateway.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arena",
+      "term": "arena",
+      "forms": [
+        "Arena",
+        "arena",
+        "arenas"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/əˈriː.nə/",
+      "usIpa": "/əˈriː.nə/",
+      "enDef": "a distinct sphere, setting, or domain of social activity and interpersonal interaction",
+      "zhDef": "场域；社交场合；舞台",
+      "example": "Each social arena—from formal banquets to holiday family dinners—calls for its own calibrated script.",
+      "docQuote": "Social & Familial Interaction -> Which Arena?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bulletproof",
+      "term": "bulletproof",
+      "forms": [
+        "Bulletproof",
+        "bulletproof"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈbʊl.ɪt.pruːf/",
+      "usIpa": "/ˈbʊl.ɪt.pruːf/",
+      "enDef": "completely secure, fail-safe, and impossible to challenge or poke holes in",
+      "zhDef": "滴水不漏的；无懈可击的（如无法被劝酒者攻破的挡酒理由）",
+      "example": "Taking antibiotic medication or preparing for pregnancy provides a bulletproof reason to decline alcohol.",
+      "docQuote": "Chinese round-table seating geometry (主陪/主宾/买单位), hosting & ordering math (N±1, allergies/Halal check), tea-tapping & rim etiquette, 3 zero-cringe toast templates, and bulletproof scripts to decline alcohol (挡酒话术) without losing face",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "shove",
+      "term": "shove",
+      "forms": [
+        "shoving",
+        "shove",
+        "shoved"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ʃʌv/",
+      "usIpa": "/ʃʌv/",
+      "enDef": "to push someone roughly or theatricality—such as noisy, performative tussling over seats or restaurant bills",
+      "zhDef": "推搡；拉扯推让（如入座或买单时喧哗的“推推搡搡假客气”）",
+      "example": "Instead of loudly shoving guests toward the main seat, pull out the chair calmly and guide them by name.",
+      "docQuote": "Loudly shoving people around for 5 minutes (推推搡搡假客气)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pull-out",
+      "term": "pull out",
+      "forms": [
+        "pulling out",
+        "pull out",
+        "pulled out"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˌpʊl ˈaʊt/",
+      "usIpa": "/ˌpʊl ˈaʊt/",
+      "enDef": "to draw a dining chair back from the table so an elder or honored guest can sit down comfortably",
+      "zhDef": "（替长辈或贵宾）拉开座椅请其入座",
+      "example": "Quietly pulling out the main chair for your mentor immediately settles the seating order.",
+      "docQuote": "Quietly pulling out the main seat chair for the elder/guest with a warm smile: \"Uncle / Teacher, please sit here—the AC breeze doesn't hit this spot.\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "breeze",
+      "term": "breeze",
+      "forms": [
+        "breeze",
+        "breezes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/briːz/",
+      "usIpa": "/briːz/",
+      "enDef": "a gentle current of air or draft blowing from an air conditioner or window",
+      "zhDef": "微风；（空调吹出的）冷风，直吹风",
+      "example": "Always check that the air-conditioner breeze is not blowing directly onto an elder's seat.",
+      "docQuote": "Quietly pulling out the main seat chair for the elder/guest with a warm smile: \"Uncle / Teacher, please sit here—the AC breeze doesn't hit this spot.\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hollow",
+      "term": "hollow",
+      "forms": [
+        "hollow"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈhɒl.əʊ/",
+      "usIpa": "/ˈhɑː.loʊ/",
+      "enDef": "lacking real sincerity, depth, or genuine feeling; empty and formulaic",
+      "zhDef": "空洞虚伪的；言不由衷的；假大空的",
+      "example": "One concrete memory of how a mentor helped you beats ten minutes of hollow praise.",
+      "docQuote": "Coercing drinks (\"不喝就是看不起我\"), hollow flattery (\"全靠领导栽培\")",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rim",
+      "term": "rim",
+      "forms": [
+        "rim",
+        "rims"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "etiquette",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/rɪm/",
+      "usIpa": "/rɪm/",
+      "enDef": "the upper circular edge or lip of a glass, teacup, or bowl",
+      "zhDef": "杯沿；杯口（敬酒碰杯时，晚辈杯口低于长辈杯沿半寸以示敬意）",
+      "example": "Hold your teacup with both hands and touch your rim slightly below your elder's glass.",
+      "docQuote": "Specific, 2-sentence gratitude naming one real detail, clinking your rim 1 cm lower with tea or wine: \"Drink at your own pace (随意就好)\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "at-your-own-pace",
+      "term": "at your own pace",
+      "forms": [
+        "at your own pace",
+        "at their own pace"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/æt jɔːr ˈəʊn peɪs/",
+      "usIpa": "/æt jʊr ˈoʊn peɪs/",
+      "enDef": "at whatever speed or amount feels comfortable to you, without any external pressure",
+      "zhDef": "按您自己的节奏；随意就好（敬酒时不勉强对方干杯的体面说法）",
+      "example": "After clinking glasses, add a warm smile and invite the guest to sip at their own pace.",
+      "docQuote": "Specific, 2-sentence gratitude naming one real detail, clinking your rim 1 cm lower with tea or wine: \"Drink at your own pace (随意就好)\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "flashy",
+      "term": "flashy",
+      "forms": [
+        "Flashy",
+        "flashy"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈflæʃ.i/",
+      "usIpa": "/ˈflæʃ.i/",
+      "enDef": "ostentatiously bright, gaudy, or showy on the outside while often lacking authentic quality",
+      "zhDef": "花哨浮夸的；包装俗艳张扬的",
+      "example": "Skip flashy oversized gift baskets and choose compact, core-origin spring tea instead.",
+      "docQuote": "Flashy mystery health tonics (三无保健品) or awkward cash-like pressure",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "modest",
+      "term": "modest",
+      "forms": [
+        "modest"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈmɒd.ɪst/",
+      "usIpa": "/ˈmɑː.dɪst/",
+      "enDef": "moderate, unpretentious, and not overly grand in scale or category, so the recipient feels no pressure",
+      "zhDef": "（品类或规格）适度亲民的，不显山露水的，无心理负担的",
+      "example": "Selecting the finest tier within a modest everyday category creates delight without awkwardness.",
+      "docQuote": "High unit-value within a modest category (小品类里的高配精品: top-grade spring tea, artisanal pastries, silk scarf)—luxurious to use, zero burden to accept",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pastry",
+      "term": "pastry",
+      "forms": [
+        "pastries",
+        "pastry"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈpeɪ.stri/",
+      "usIpa": "/ˈpeɪ.stri/",
+      "enDef": "baked goods such as flaky cakes, tarts, or traditional Chinese tea-time confections",
+      "zhDef": "糕点；酥皮点心；茶点",
+      "example": "Freshly baked low-sugar pastries pair wonderfully with loose-leaf tea when visiting grandparents.",
+      "docQuote": "High unit-value within a modest category (小品类里的高配精品: top-grade spring tea, artisanal pastries, silk scarf)—luxurious to use, zero burden to accept",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "yield",
+      "term": "yield",
+      "forms": [
+        "yielding",
+        "yield",
+        "yields"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/jiːld/",
+      "usIpa": "/jiːld/",
+      "enDef": "to give way, surrender ground, or compromise under social pressure or persuasion",
+      "zhDef": "让步；妥协；退让（如“态度极软、立场极硬，寸步不让”）",
+      "example": "You can validate an elder's caring intent warmly without yielding a single millimeter on your life decision.",
+      "docQuote": "Smiling warmly (态度极软), validating their good intent in 5 words, and never yielding 1 millimeter on the decision (立场极硬)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pad",
+      "term": "pad",
+      "forms": [
+        "padding",
+        "pad",
+        "padded"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/pæd/",
+      "usIpa": "/pæd/",
+      "enDef": "to lengthen a speech, text, or project with unnecessary filler just to make it look larger",
+      "zhDef": "注水；凑数；用空话填充",
+      "example": "A concise two-sentence toast is far more memorable than padding your speech with clichés.",
+      "docQuote": "Rather than padding filler files, this domain crystallizes naturally into 3 high-density chapters:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "crystallize",
+      "term": "crystallize",
+      "forms": [
+        "crystallizes",
+        "crystallize",
+        "crystallized"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈkrɪs.təl.aɪz/",
+      "usIpa": "/ˈkrɪs.təl.aɪz/",
+      "enDef": "to take on a clear, definite, and well-structured form out of scattered ideas",
+      "zhDef": "凝练成；结晶为；使清晰定型",
+      "example": "Years of dining and family experience crystallize into a few reliable rules of thumb.",
+      "docQuote": "Rather than padding filler files, this domain crystallizes naturally into 3 high-density chapters:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cohesive",
+      "term": "cohesive",
+      "forms": [
+        "Cohesive",
+        "cohesive"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/kəʊˈhiː.sɪv/",
+      "usIpa": "/koʊˈhiː.sɪv/",
+      "enDef": "united and working together closely as a well-integrated whole",
+      "zhDef": "紧凑连贯的；有凝聚力的；浑然一体的",
+      "example": "A cohesive couple presents a united front whenever extended-family issues arise.",
+      "docQuote": "Module Map (3 Cohesive Chapters)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "word-for-word",
+      "term": "word-for-word",
+      "forms": [
+        "Word-for-Word",
+        "word-for-word"
+      ],
+      "pos": "adj. / adv.",
+      "cefr": "B2",
+      "register": "interpersonal",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌwɜːd.fəˈwɜːd/",
+      "usIpa": "/ˌwɝːd.fɚˈwɝːd/",
+      "enDef": "expressed in the exact words to be spoken, ready to use verbatim without improvisation",
+      "zhDef": "逐字逐句的；可直接照念的（实操话术）",
+      "example": "Having word-for-word scripts ready in your pocket takes the stress out of holiday toasts.",
+      "docQuote": "Scope & Word-for-Word Field Playbook",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "playbook",
+      "term": "playbook",
+      "forms": [
+        "Playbook",
+        "playbook",
+        "playbooks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˈpleɪ.bʊk/",
+      "usIpa": "/ˈpleɪ.bʊk/",
+      "enDef": "a practical collection of proven strategies, scripts, and responses for handling real-world scenarios",
+      "zhDef": "实战手册；应对指南；锦囊",
+      "example": "Keep a shared family playbook with your partner before heading home for Lunar New Year.",
+      "docQuote": "Scope & Word-for-Word Field Playbook",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "zero-cringe",
+      "term": "zero-cringe",
+      "forms": [
+        "zero-cringe",
+        "cringe"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈzɪə.rəʊ krɪndʒ/",
+      "usIpa": "/ˈzɪr.oʊ krɪndʒ/",
+      "enDef": "completely free of awkwardness, secondhand embarrassment, or cheesy pretension",
+      "zhDef": "毫不肉麻尴尬的；不抠脚、不爹味的",
+      "example": "A short, specific thank-you is the secret to a zero-cringe toast at a mentor's dinner.",
+      "docQuote": "Chinese round-table seating geometry (主陪/主宾/买单位), hosting & ordering math (N±1, allergies/Halal check), tea-tapping & rim etiquette, 3 zero-cringe toast templates, and bulletproof scripts to decline alcohol (挡酒话术) without losing face",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "calibration",
+      "term": "calibration",
+      "forms": [
+        "calibration",
+        "calibrate",
+        "calibrating"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˌkæl.ɪˈbreɪ.ʃən/",
+      "usIpa": "/ˌkæl.əˈbreɪ.ʃən/",
+      "enDef": "the careful adjustment of an action or gift amount to match the exact social context and relationship closeness",
+      "zhDef": "分寸拿捏；档位校准（如随礼金额或礼品轻重的精准把控）",
+      "example": "Thoughtful red-envelope calibration considers both local hotel banquet costs and how close you are to the couple.",
+      "docQuote": "The \"Best-in-Small-Category\" gifting formula, visiting parents/mentors, Shanghai-to-Morocco Halal-safe cross-cultural gift list, 随礼 red-envelope calibration in Tier-1 cities, the Couple's Extended-Family Firewall (谁的爸妈谁搞定), and holiday intrusive-question deflection scripts",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ritual",
+      "term": "ritual",
+      "forms": [
+        "rituals",
+        "ritual"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˈrɪtʃ.u.əl/",
+      "usIpa": "/ˈrɪtʃ.u.əl/",
+      "enDef": "a customary, symbolic social practice—such as tapping fingers for tea or clinking glasses lower—that signals respect",
+      "zhDef": "礼俗；仪式；约定俗成的社交礼节",
+      "example": "Small dining rituals like pouring tea for elders communicate warmth without needing long speeches.",
+      "docQuote": "Here we focus specifically on external Chinese social/banquet rituals, gifting mechanics, and extended-family boundary defense.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "guest-of-honor",
+      "term": "guest of honor",
+      "forms": [
+        "guest of honor",
+        "Guest of Honor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˌɡest əv ˈɒn.ə/",
+      "usIpa": "/ˌɡest əv ˈɑː.nɚ/",
+      "enDef": "the most respected or senior person invited to a banquet, traditionally seated facing the entrance or immediately to the host's right",
+      "zhDef": "主宾；贵宾（中式圆桌宴席中居于核心尊位的客人）",
+      "example": "Wait until the host guides the guest of honor to the main seat before taking your own chair.",
+      "docQuote": "When entering a private room, never sit down immediately in the largest chair facing the door unless you are the senior elder or guest of honor!",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "lard",
+      "term": "lard",
+      "forms": [
+        "lard"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/lɑːd/",
+      "usIpa": "/lɑːrd/",
+      "enDef": "rendered white pig fat commonly used in traditional Chinese stir-fries and flaky pastries, which must be strictly avoided for Halal guests",
+      "zhDef": "猪油；大油（中式点心与清炒时蔬中常隐含动物猪油，接待清真宾客需提前确认）",
+      "example": "Always ask the kitchen to use pure vegetable oil instead of lard when hosting Muslim family or friends.",
+      "docQuote": "In non-Halal Chinese restaurants (本帮菜/粤菜), seemingly \"vegetable\" dishes (清炒时蔬 / 葱油拌面 / 枣泥酥) are often stir-fried in lard (猪油) or pork broth (高汤)!",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "appetizer",
+      "term": "appetizer",
+      "forms": [
+        "appetizers",
+        "appetizer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˈæp.ɪ.taɪ.zə/",
+      "usIpa": "/ˈæp.ə.taɪ.zɚ/",
+      "enDef": "a small cold or warm dish served at the beginning of a meal to stimulate the appetite",
+      "zhDef": "开胃前菜；冷盘凉菜",
+      "example": "A balanced six-person banquet starts with two or three crisp cold appetizers before the hot dishes arrive.",
+      "docQuote": "Roughly N to N + 1 dishes (e.g., 6 diners -> 2–3 cold appetizers 冷菜 + 4–5 hot dishes 热菜 + 1 seasonal soup 汤羹 + 1 light dim sum/staple 点心主食).",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "centerpiece",
+      "term": "centerpiece",
+      "forms": [
+        "Centerpiece",
+        "centerpiece"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˈsen.tə.piːs/",
+      "usIpa": "/ˈsen.t̬ɚ.piːs/",
+      "enDef": "the most impressive main dish or focal point of a banquet table around which the rest of the menu is balanced",
+      "zhDef": "镇桌主菜；全场核心亮点的硬菜",
+      "example": "Steamed whole grouper served as the centerpiece dish for the family reunion dinner.",
+      "docQuote": "1 Centerpiece Signature Dish (镇桌硬菜: e.g., steamed yellow croaker/grouper 清蒸东星斑/大黄鱼, roast duck, or braised beef short ribs—avoid messy shell-on crab/shrimp with bones at formal business dinners!).",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "braised",
+      "term": "braised",
+      "forms": [
+        "braised",
+        "sweet-braised"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/breɪzd/",
+      "usIpa": "/breɪzd/",
+      "enDef": "seared and then cooked slowly in a covered pot with a small amount of flavorful liquid or sauce until tender",
+      "zhDef": "红烧的；焖炖的；浓油赤酱慢煨的",
+      "example": "Balance one rich braised beef dish with steamed seafood and crisp stir-fried greens.",
+      "docQuote": "Mix cooking textures: 蒸 + 清炒 + 红烧/啫啫 + 炖汤 (never order three heavy sweet-braised 浓油赤酱 dishes in a row!).",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "tug-of-war",
+      "term": "tug-of-war",
+      "forms": [
+        "tug-of-war"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌtʌɡ.əvˈwɔː/",
+      "usIpa": "/ˌtʌɡ.əvˈwɔːr/",
+      "enDef": "a noisy, performative struggle between two sides—such as guests wrestling over the restaurant bill at the cashier",
+      "zhDef": "拉锯战；推搡争抢（文中指结账时在收银台前撕扯抢买单的尴尬场面）",
+      "example": "Settling the bill quietly when excusing yourself to wash hands avoids a noisy tug-of-war at the end of dinner.",
+      "docQuote": "Bind your card or settle via WeChat/Alipay at the front desk (去洗手间顺路买单) right around the time fruit/dessert is served—zero noisy tug-of-war (撕扯抢单) in front of waitstaff.",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "lazy-susan",
+      "term": "Lazy Susan",
+      "forms": [
+        "Lazy Susan"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "etiquette",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˌleɪ.zi ˈsuː.zən/",
+      "usIpa": "/ˌleɪ.zi ˈsuː.zən/",
+      "enDef": "the revolving glass or wooden turntable at the center of a Chinese round banquet table used to share dishes evenly",
+      "zhDef": "（中式圆桌中央的）旋转餐台，转盘",
+      "example": "Always check that nobody is reaching with chopsticks before rotating the Lazy Susan.",
+      "docQuote": "Lazy Susan Turntable (转盘礼仪): Rotate clockwise, slowly; pause immediately if anyone's chopsticks are reaching toward a dish!",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "brimming",
+      "term": "brimming",
+      "forms": [
+        "brimming"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/ˈbrɪm.ɪŋ/",
+      "usIpa": "/ˈbrɪm.ɪŋ/",
+      "enDef": "filled all the way to the very top edge of a cup or vessel so that it is about to spill",
+      "zhDef": "满到杯沿的；盛满欲溢的（俗谚“茶满欺人，酒满敬人”，倒热茶切忌倒太满烫手）",
+      "example": "Pour hot tea to seventy percent rather than handing someone a brimming cup that burns their fingers.",
+      "docQuote": "Pour to 70%–80% full (茶满欺人，七分留情—a 100% brimming cup scalds fingers!).",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "scald",
+      "term": "scald",
+      "forms": [
+        "scalds",
+        "scald",
+        "scalding"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Banquet & Table Etiquette",
+      "ukIpa": "/skɔːld/",
+      "usIpa": "/skɑːld/",
+      "enDef": "to burn the skin with boiling liquid or hot steam",
+      "zhDef": "（用沸水、热茶或蒸汽）烫伤",
+      "example": "Filling a handleless porcelain teacup to the top easily scalds the guest's fingertips.",
+      "docQuote": "Pour to 70%–80% full (茶满欺人，七分留情—a 100% brimming cup scalds fingers!).",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "cliche",
+      "term": "cliché",
+      "forms": [
+        "clichés",
+        "cliché",
+        "cliches"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈkliː.ʃeɪ/",
+      "usIpa": "/klɪˈʃeɪ/",
+      "enDef": "an overused, predictable phrase that has lost all genuine emotional meaning through repetition",
+      "zhDef": "陈词滥调；套话（如酒桌上空洞的场面话）",
+      "example": "Skip the banquet clichés and name one specific memory you genuinely appreciate about your mentor.",
+      "docQuote": "Drop all hollow bureaucratic clichés (\"千言万语汇成一句话\", \"我干了您随意\").",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "slighted",
+      "term": "slight",
+      "forms": [
+        "slighted",
+        "slight"
+      ],
+      "pos": "verb [T] / adj.",
+      "cefr": "C2",
+      "register": "interpersonal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ˈslaɪ.tɪd/",
+      "usIpa": "/ˈslaɪ.t̬ɪd/",
+      "enDef": "treated as unimportant or disrespected by being given less courtesy than others at the same table",
+      "zhDef": "受冷落的；被轻慢的；觉得没被给面子的",
+      "example": "Holding a consistent zero-alcohol boundary from the start ensures no individual guest feels slighted.",
+      "docQuote": "If you drink Glass #1 for Person A and refuse Person B ten minutes later, Person B genuinely feels slighted (\"跟他喝不跟我喝\").",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "lose-face",
+      "term": "lose face",
+      "forms": [
+        "loses face",
+        "losing face",
+        "lose face"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/luːz feɪs/",
+      "usIpa": "/luːz feɪs/",
+      "enDef": "to suffer public embarrassment or a loss of social respect and dignity in front of others",
+      "zhDef": "丢面子；失体面；下不来台",
+      "example": "When you explain your medication boundary before glasses are poured, nobody at the table loses face.",
+      "docQuote": "If you hold 0.0 ml consistently from Minute 0, nobody loses face—because your rule applies equally to the CEO and the intern!",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "auspicious",
+      "term": "auspicious",
+      "forms": [
+        "auspicious",
+        "Auspicious"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Toasts & Declining Alcohol",
+      "ukIpa": "/ɔːˈspɪʃ.əs/",
+      "usIpa": "/ɑːˈspɪʃ.əs/",
+      "enDef": "suggesting a bright, fortunate, and favorable future; bringing good luck and celebratory goodwill",
+      "zhDef": "吉祥的；吉庆的；兆头好的（如喜事吉利数字或好彩头）",
+      "example": "In Chinese banquet culture, framing a non-drinking boundary around family planning turns a refusal into an auspicious blessing.",
+      "docQuote": "Elders and leaders love hearing family good news—turning a refusal into an auspicious blessing!",
+      "sourceModule": "01-BANQUET-ETIQUETTE-TOASTS-AND-DECLINING-ALCOHOL"
+    },
+    {
+      "id": "knockoff",
+      "term": "knockoff",
+      "forms": [
+        "knockoff",
+        "knockoffs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈnɒk.ɒf/",
+      "usIpa": "/ˈnɑːk.ɑːf/",
+      "enDef": "a cheap, low-quality imitation of a famous luxury brand product",
+      "zhDef": "山寨货；劣质仿冒品",
+      "example": "A top-tier tin of spring green tea is infinitely classier than a cheap knockoff luxury belt.",
+      "docQuote": "Why is an RMB 500 knockoff leather belt a terrible gift, while an RMB 500 tin of core-origin Mingqian Longjing tea (核心产区明前龙井) or Aesop hand balm set feels deeply refined?",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "boutique",
+      "term": "boutique",
+      "forms": [
+        "boutique"
+      ],
+      "pos": "adj. / noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/buːˈtiːk/",
+      "usIpa": "/buːˈtiːk/",
+      "enDef": "small, specialized, and crafted to exceptionally high quality standards for discerning tastes",
+      "zhDef": "精品小众的；高定品质的",
+      "example": "A bottle of boutique cold-pressed olive oil or specialty coffee beans makes an effortless host gift.",
+      "docQuote": "Buy the top 5% artisanal tier of an everyday consumable (RMB 400 boutique olive oil, RMB 500 cashmere scarf, RMB 350 seasonal阳山水蜜桃 / 丹东红颜草莓礼盒).",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "housewarming",
+      "term": "housewarming",
+      "forms": [
+        "Housewarming",
+        "housewarming"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈhaʊsˌwɔː.mɪŋ/",
+      "usIpa": "/ˈhaʊsˌwɔːr.mɪŋ/",
+      "enDef": "a celebration or gift marking someone's move into a new home",
+      "zhDef": "乔迁之喜；暖房聚会（或乔迁贺礼）",
+      "example": "A handmade Jingdezhen tea set is a timeless housewarming gift for a mentor.",
+      "docQuote": "Tech Mentor / Wedding / Housewarming (导师 / 乔迁新居)",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "reed-diffuser",
+      "term": "reed diffuser",
+      "forms": [
+        "reed diffuser"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈriːd dɪˌfjuː.zə/",
+      "usIpa": "/ˈriːd dɪˌfjuː.zɚ/",
+      "enDef": "a flame-free home fragrance vessel that uses slender wooden reeds to disperse essential oils gently into the air",
+      "zhDef": "无火藤条香薰（比明火蜡烛更安全雅致的家居伴手礼）",
+      "example": "A botanical reed diffuser is safer than scented candles when gifting friends who have cats or toddlers.",
+      "docQuote": "Aesop / Diptyque /观夏 (To Summer) reed diffuser (无火藤条香薰—avoid scented candles if they have cats/toddlers!), Jingdezhen handmade minimalist travel Gaiwan set (景德镇手绘主人杯/快客杯), or specialty pour-over coffee bean gift box.",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "revere",
+      "term": "revere",
+      "forms": [
+        "reveres",
+        "revere",
+        "revered"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/rɪˈvɪə/",
+      "usIpa": "/rɪˈvɪr/",
+      "enDef": "to hold someone or something in deep, enduring respect and admiration",
+      "zhDef": "推崇；珍视；崇尚",
+      "example": "Moroccan tea culture deeply reveres fine Chinese gunpowder green tea.",
+      "docQuote": "Morocco's national Atay culture reveres Chinese green tea (Chun Mee / Gunpowder)—presenting imperial whole-leaf Chinese tea is an instant cultural bridge!",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "celadon",
+      "term": "celadon",
+      "forms": [
+        "celadon"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈsel.ə.dɒn/",
+      "usIpa": "/ˈsel.ə.dɑːn/",
+      "enDef": "fine Chinese porcelain glazed in a soft, translucent jade-green hue",
+      "zhDef": "青瓷（色泽温润如玉的中国传统名瓷，极适合作为跨文化雅致礼品）",
+      "example": "A Longquan or Jingdezhen celadon teacup set travels compactly and carries centuries of Chinese artistry.",
+      "docQuote": "Suzhou Double-Sided Silk Embroidery Ornament (苏绣双面绣小摆件) or Jingdezhen celadon tea set.",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "porcine",
+      "term": "porcine",
+      "forms": [
+        "porcine"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈpɔː.saɪn/",
+      "usIpa": "/ˈpɔːr.saɪn/",
+      "enDef": "derived from or relating to pigs (such as porcine gelatin in candies and pastries, which is strictly non-Halal)",
+      "zhDef": "猪源性的；取自猪的（如软糖与糕点中常见的猪皮明胶，清真送礼须严格排查）",
+      "example": "Check candy and pastry ingredient labels carefully to ensure they contain zero porcine gelatin.",
+      "docQuote": "STRICT HALAL CHECK: NEVER bring traditional Chinese pastries (老婆饼/鲜肉月饼/枣泥酥/牛轧糖) unless 100% verified free of lard (猪油), pork floss, alcohol (朗姆酒/料酒), and porcine gelatin (明胶)!",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "newlyweds",
+      "term": "newlyweds",
+      "forms": [
+        "newlyweds"
+      ],
+      "pos": "noun [pl.]",
+      "cefr": "B2",
+      "register": "etiquette",
+      "domain": "Gifting & Cultural Artifacts",
+      "ukIpa": "/ˈnjuː.li.wedz/",
+      "usIpa": "/ˈnuː.li.wedz/",
+      "enDef": "a couple who have very recently gotten married",
+      "zhDef": "新婚夫妇；新人",
+      "example": "When attending a wedding banquet in Shanghai, calibrate your red envelope so the newlyweds are not left covering your seat at a loss.",
+      "docQuote": "Good Friend / Core Teammate (出席婚宴): RMB 800–1,200 solo (RMB 1,600–2,000 if bringing your partner—Shanghai hotel banquet tables cost the couple RMB 8,000–13,000 / 10-person table, so RMB 1,000+/head ensures your presence doesn't leave the newlyweds underwater!).",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "underwater",
+      "term": "underwater",
+      "forms": [
+        "underwater"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Social Idioms & Nuance",
+      "ukIpa": "/ˌʌn.dəˈwɔː.tə/",
+      "usIpa": "/ˌʌn.dɚˈwɑː.t̬ɚ/",
+      "enDef": "losing money on an event or asset because the costs exceed the amount received",
+      "zhDef": "亏本的；入不敷出的；倒贴钱的",
+      "example": "Thoughtful guests match their wedding red envelope to local banquet costs so the hosts do not end up financially underwater.",
+      "docQuote": "Good Friend / Core Teammate (出席婚宴): RMB 800–1,200 solo (RMB 1,600–2,000 if bringing your partner—Shanghai hotel banquet tables cost the couple RMB 8,000–13,000 / 10-person table, so RMB 1,000+/head ensures your presence doesn't leave the newlyweds underwater!).",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "outsource",
+      "term": "outsource",
+      "forms": [
+        "outsourced",
+        "outsource"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˈaʊt.sɔːs/",
+      "usIpa": "/ˈaʊt.sɔːrs/",
+      "enDef": "to hand off a difficult responsibility that belongs to you—such as setting boundaries with your own parents—onto someone else",
+      "zhDef": "外包；推卸转嫁（如把应对自己父母的冲突推给伴侣去顶雷）",
+      "example": "Setting firm boundaries with your own relatives should never be outsourced to your spouse.",
+      "docQuote": "Therefore, all hard boundaries, \"no\" decisions, and friction with YOUR side of the family MUST be spoken in first-person (\"I decided...\") by YOU—never outsourced to your partner!",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "well-meaning",
+      "term": "well-meaning",
+      "forms": [
+        "well-meaning"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/ˌwel ˈmiː.nɪŋ/",
+      "usIpa": "/ˌwel ˈmiː.nɪŋ/",
+      "enDef": "having good, caring intentions, even if the resulting advice or questions feel clumsy or intrusive",
+      "zhDef": "本意是好的；出于好心的（哪怕方式笨拙或越界）",
+      "example": "With well-meaning elders, acknowledge their care warmly while keeping your life decisions completely autonomous.",
+      "docQuote": "Never debate logic (讲道理必输且伤和气) with well-meaning or nosy aunts/uncles at holiday dinners.",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    },
+    {
+      "id": "deflection",
+      "term": "deflection",
+      "forms": [
+        "Deflection",
+        "deflection"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Extended-Family Boundaries",
+      "ukIpa": "/dɪˈflek.ʃən/",
+      "usIpa": "/dɪˈflek.ʃən/",
+      "enDef": "the skill of smoothly redirecting an intrusive question toward a safe, pleasant topic with warmth and humor rather than direct confrontation",
+      "zhDef": "太极式化解；巧妙转移话题（笑脸迎人、不漏实底地把越界提问轻巧拨开）",
+      "example": "Graceful deflection lets you protect your privacy at Lunar New Year dinners without spoiling the festive mood.",
+      "docQuote": "Zero-Friction Tai-Chi Deflection (笑脸打太极，半句实底不漏)",
+      "sourceModule": "02-GIFTING-RED-ENVELOPES-AND-FAMILY-FIREWALL"
+    }
+  ]
+}

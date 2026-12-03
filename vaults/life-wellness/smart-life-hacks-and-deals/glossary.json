@@ -1,0 +1,1096 @@
+{
+  "category": "smart-life-hacks-and-deals",
+  "title": "Smart Life Hacks, Travel & China Deals Glossary",
+  "description": "Cambridge-grade bilingual lexicon of airline GDS fare buckets, open-jaw routing, luxury hotel consortia perks, high-speed rail and car rental mechanics, behavioral pricing traps, and consumer rights.",
+  "entries": [
+    {
+      "id": "rack-rate",
+      "term": "rack rate",
+      "forms": [
+        "rack rates",
+        "rack rate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˈræk ˌreɪt/",
+      "usIpa": "/ˈræk ˌreɪt/",
+      "enDef": "the official, full undiscounted walk-in retail price printed by a hotel for a room (门市挂牌全价) before corporate, agency, or member discounts",
+      "zhDef": "（酒店客房未经任何协议或渠道折扣的）门市挂牌全价",
+      "example": "Showing up at a business hotel without a reservation or corporate code can force you to pay the full walk-in rack rate.",
+      "docQuote": "Working 60 hours a week to earn high compensation, then casually handing back 25%–50% of post-tax disposable income to dynamic pricing algorithms, opaque OTA markups, retail rack rates, and silent auto-renewing subscriptions—convincing themselves that \"paying full retail saves time.\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "red-eye",
+      "term": "red-eye (flight)",
+      "forms": [
+        "red-eye"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈred.aɪ/",
+      "usIpa": "/ˈred.aɪ/",
+      "enDef": "an overnight commercial flight departing late at night and landing early the next morning (红眼航班), named after the fatigued red eyes of sleep-deprived passengers",
+      "zhDef": "红眼航班（深夜起飞、次日清晨抵达的跨夜航班，极易破坏昼夜节律）",
+      "example": "Saving four hundred yuan by booking a 1:30 AM economy red-eye is a poor trade if it wrecks two full days of cognitive focus.",
+      "docQuote": "Saving RMB 400 by taking a 01:30 AM red-eye with a 6-hour terminal-floor layover destroys 48 hours of cognitive sharpness and immunity.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "seat-pitch",
+      "term": "seat pitch",
+      "forms": [
+        "seat pitch",
+        "pitch",
+        "Seat Pitch"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈsiːt ˌpɪtʃ/",
+      "usIpa": "/ˈsiːt ˌpɪtʃ/",
+      "enDef": "the longitudinal distance between a point on one aircraft seat and the exact same point on the seat in front of it (座椅前后排距, typically 28 in on budget carriers vs 31–33 in on mainline widebodies)",
+      "zhDef": "（飞机座椅的）前后排距，腿部空间间距（廉航常压缩至28英寸顶膝盖，宽体干线机可达31–33英寸）",
+      "example": "Checking Umetrip before booking lets you pick a mainline Airbus A350 with 32-inch seat pitch over a cramped 28-inch budget cabin.",
+      "docQuote": "Spending 40 minutes forwarding spam links in WeChat groups to shave RMB 2.30 off paper towels, booking miserable 5:15 AM budget red-eye flights with 28-inch seat pitch that wreck two days of sleep, or eating low-grade takeout to save RMB 15.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "arbitrage",
+        "Arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bə.trɑːʒ/",
+      "enDef": "capturing a risk-free price or value difference for the exact same good or service across two different distribution channels (跨渠道无风险套利/消除信息差溢价)",
+      "zhDef": "套利，跨渠道价差套利（利用信息差在官方代理、信用卡权益或二级卡券市场以更低净成本获取完全相同商品或服务的策略）",
+      "example": "Booking the exact same five-star hotel room through a Virtuoso luxury agency rather than an OTA is pure consumer arbitrage.",
+      "docQuote": "Build a permanent mental filter that separates high-leverage arbitrage from low-value penny-pinching",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "penny-pinching",
+      "term": "penny-pinching",
+      "forms": [
+        "penny-pinching",
+        "Penny-Pinching"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈpen.iˌpɪn.tʃɪŋ/",
+      "usIpa": "/ˈpen.iˌpɪn.tʃɪŋ/",
+      "enDef": "wasting disproportionate mental energy, time, or dignity trying to save tiny amounts of money on low-cost everyday items (低时薪抠门/斤斤计较)",
+      "zhDef": "斤斤计较，低价值抠门内耗（花费大量时间与社交精力去省几块钱小钱的行为）",
+      "example": "Forwarding spam group links for twenty minutes to save two yuan is exhausting penny-pinching, not financial strategy.",
+      "docQuote": "Build a permanent mental filter that separates high-leverage arbitrage from low-value penny-pinching",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "inelastic",
+      "term": "inelastic (demand)",
+      "forms": [
+        "inelastic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˌɪn.ɪˈlæs.tɪk/",
+      "usIpa": "/ˌɪn.ɪˈlæs.tɪk/",
+      "enDef": "(of buyer demand) insensitive to price increases because the buyer is urgent, locked into a fixed date, or out of alternatives (缺乏价格弹性的/刚需紧迫的)",
+      "zhDef": "（需求）缺乏弹性的，刚需不敏感的（如雨夜11点低电量打车或同日反复搜索同一航班时，算法判定你会接受高价）",
+      "example": "Searching the exact same flight date six times in one hour signals inelastic demand to dynamic pricing engines.",
+      "docQuote": "Querying the exact same flight date (PVG -> TYO on Oct 1) five times in one evening—or hailing a car at 11:30 PM in rain—signals inelastic demand.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fungible",
+      "term": "fungible",
+      "forms": [
+        "fungible"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈfʌn.dʒə.bəl/",
+      "usIpa": "/ˈfʌn.dʒə.bəl/",
+      "enDef": "mutually interchangeable in value (可替代的/等值通用的); one thousand yuan saved on a flight markup is 100% identical in purchasing power to one thousand yuan earned at work",
+      "zhDef": "可替代的，等值互换的（经济学心智模型：旅游账户里省下的1500元机票溢价与日常工资里的1500元具有完全相同的购买力）",
+      "example": "Because money is completely fungible, saving fifteen hundred yuan on a four-minute hotel booking directly funds three great dinners on your trip.",
+      "docQuote": "Money is 100% fungible.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sunk-cost",
+      "term": "sunk cost",
+      "forms": [
+        "sunk cost",
+        "Sunk-Cost"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˌsʌŋk ˈkɒst/",
+      "usIpa": "/ˌsʌŋk ˈkɑːst/",
+      "enDef": "money that has already been spent in the past and cannot be recovered (沉没成本), which rational decision-makers must ignore when comparing today's marginal prices",
+      "zhDef": "沉没成本（过去已经支付且不可收回的开销，如年初买的会员卡年费，不应绑架你当下选择更便宜的竞争渠道）",
+      "example": "An annual warehouse club fee paid six months ago is a sunk cost and should never force you to overpay when another store is cheaper today.",
+      "docQuote": "The membership fee paid months ago is a sunk cost (in marginal decisions).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "price-gouging",
+      "term": "price gouging",
+      "forms": [
+        "Price Gouging",
+        "price gouging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈpraɪs ˌɡaʊ.dʒɪŋ/",
+      "usIpa": "/ˈpraɪs ˌɡaʊ.dʒɪŋ/",
+      "enDef": "the unfair or illegal practice by a merchant or hotel of sharply inflating prices or canceling confirmed bookings to resell rooms higher during a holiday surge (坐地起价/宰客毁约涨价)",
+      "zhDef": "哄抬物价，坐地起价，宰客（如节假日酒店单方毁约涨价或线下商户天价宰客，可直接通过全国12315平台维权）",
+      "example": "If a hotel attempts holiday price gouging by canceling your confirmed reservation, file an immediate complaint on the 12315 platform.",
+      "docQuote": "E-Commerce Fake Promo, Refused Warranty, or Offline Price Gouging —全国12315平台 WeChat/Alipay Mini-Program",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "Chargeback",
+        "chargebacks",
+        "chargeback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "a formal card-network dispute (信用卡国际组织拒付争议) filed through your issuing bank with Visa, Mastercard, or UnionPay to forcibly reverse a charge when an overseas merchant fails to deliver or bills you without authorization",
+      "zhDef": "（信用卡国际卡组织的）拒付，争议撤单（遭遇境外商户跑路未履约或未授权盗刷时，向发卡行申请强制追回款项的机制）",
+      "example": "When an overseas travel site ignored refund emails for a canceled tour, filing a Visa chargeback through the issuing bank recovered the full amount.",
+      "docQuote": "Visa, Mastercard, and UnionPay network rules allow cardholders to file formal Goods/Services Not Provided or Unauthorized Transaction chargebacks within 60–120 days of billing",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "markup",
+      "term": "markup",
+      "forms": [
+        "Markups",
+        "markups",
+        "Markup",
+        "markup"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "commerce",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈmɑː.kʌp/",
+      "usIpa": "/ˈmɑːr.kʌp/",
+      "enDef": "the extra margin padded onto wholesale or supplier base prices by retail channels and algorithms",
+      "zhDef": "渠道加价；隐形溢价",
+      "example": "Asymmetric booking strips out pure OTA markups while upgrading the physical hotel experience.",
+      "docQuote": "Cutting Invisible Markups by 50% While Upgrading Quality of Life",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stockpile",
+      "term": "stockpile",
+      "forms": [
+        "stockpiling",
+        "stockpile"
+      ],
+      "pos": "verb [T] / noun",
+      "cefr": "C1",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈstɒk.paɪl/",
+      "usIpa": "/ˈstɑːk.paɪl/",
+      "enDef": "to hoard excessive multi-year quantities of household goods just to hit a promotional cart threshold",
+      "zhDef": "盲目囤货（为凑满300减50囤五年洗衣液反而占用储物空间并锁死现金）",
+      "example": "Never stockpile five years of laundry detergent just to unlock a fifty-yuan cart coupon.",
+      "docQuote": "stockpiling 5 years of detergent to hit a 满300减50 threshold",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "predatory",
+      "term": "predatory",
+      "forms": [
+        "predatory"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈpred.ə.tər.i/",
+      "usIpa": "/ˈpred.ə.tɔːr.i/",
+      "enDef": "designed to exploit uninformed consumers through hidden 4%–5% currency spreads or deceptive contract traps",
+      "zhDef": "掠夺性宰客的；吃人暗坑式的（如境外刷卡选人民币入账 DCC 暗藏 4%-5% 汇率差）",
+      "example": "Always settle overseas card transactions in local currency to dodge predatory DCC spreads.",
+      "docQuote": "That convenience embeds a 3.5%–5.5% predatory FX spread over Visa/Mastercard/UnionPay wholesale clearing rates.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "decoy-pricing",
+      "term": "decoy (tier)",
+      "forms": [
+        "Decoy",
+        "decoy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈdiː.kɔɪ/",
+      "usIpa": "/ˈdiː.kɔɪ/",
+      "enDef": "an intentionally crippled middle price tier engineered solely to make the most expensive tier look like a bargain",
+      "zhDef": "诱饵定价档位（如中杯34元大杯36元，故意设计鸡肋中档诱导你买高利润大杯或高价全退改机票）",
+      "example": "Spot decoy fare tiers by pricing only the attributes you actually use.",
+      "docQuote": "5.4 Decoy Tier Engineering (诱饵定价模型)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "herd-sb-into-sth",
+      "term": "herd sb into sth",
+      "forms": [
+        "herd you into"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˈhɜːd ˌɪn.tuː/",
+      "usIpa": "/ˈhɝːd ˌɪn.tuː/",
+      "enDef": "to steer customers like a flock of sheep toward a specific high-margin choice",
+      "zhDef": "把消费者赶羊式引导进（高毛利选项）",
+      "example": "Crippled base tiers exist solely to herd travelers into overpriced flex bundles.",
+      "docQuote": "place an intentionally crippled middle or base tier ... solely to herd you into the highest-margin tier.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "devalue",
+      "term": "devalue (miles devaluation)",
+      "forms": [
+        "devalue",
+        "devaluation"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˌdiːˈvæl.juː/",
+      "usIpa": "/ˌdiːˈvæl.juː/",
+      "enDef": "when airlines or hotel chains raise award chart point requirements, shrinking the purchasing power of hoarded miles",
+      "zhDef": "里程/积分温暖升级贬值（航司每2-3年会调高免票所需里程，切忌当守财奴囤积不过期也贬值）",
+      "example": "Redeem airline miles decisively on your next big trip before loyalty programs devalue their charts.",
+      "docQuote": "Airline and hotel loyalty programs devalue award charts every 24–36 months (积分通胀贬值).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mediocre",
+      "term": "mediocre",
+      "forms": [
+        "mediocre"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Behavioral Economics & Anti-Markup",
+      "ukIpa": "/ˌmiː.diˈəʊ.kər/",
+      "usIpa": "/ˌmiː.diˈoʊ.kɚ/",
+      "enDef": "of only average or unimpressive quality; uninspired",
+      "zhDef": "平庸一般的；品质凑合的",
+      "example": "Never eat mediocre mall food you do not crave just because a 50%-off coupon is expiring.",
+      "docQuote": "Broken order: Eating mediocre mall chain food you don't even crave just because you have a 50%-off coupon",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "yield-managed",
+      "term": "yield management",
+      "forms": [
+        "yield-managed",
+        "yield management"
+      ],
+      "pos": "adj. / noun [U]",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈjiːld ˌmæn.ɪdʒd/",
+      "usIpa": "/ˈjiːld ˌmæn.ɪdʒd/",
+      "enDef": "dynamically adjusting seat or room inventory across 26 price buckets based on forecasted demand, time to departure, and route competition to maximize revenue (航司收益管理动态控位定价)",
+      "zhDef": "收益管理动态定价（航空公司根据航线竞争、距离起飞天数与客座率动态开关26个字母子舱位配额的定价机制）",
+      "example": "Because airline seats are aggressively yield-managed, two passengers sitting side by side in economy often paid wildly different fares.",
+      "docQuote": "Airfare is the most aggressively yield-managed consumer product on earth.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "accrual",
+      "term": "accrual",
+      "forms": [
+        "Accrual",
+        "accrual"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/əˈkruː.əl/",
+      "usIpa": "/əˈkruː.əl/",
+      "enDef": "the rate at which frequent-flyer miles or hotel loyalty points accumulate from a paid ticket (里程累积率, determined by the specific GDS booking class letter)",
+      "zhDef": "（航司里程或酒店积分的）累积，累积率（取决于机票子舱位代码，全价Y舱可达100%，特价T/V舱可能为0%–25%）",
+      "example": "Before booking a discounted economy ticket, check the sub-bucket letter to see whether its mileage accrual rate is fifty percent or zero.",
+      "docQuote": "Typical GDS Sub-Bucket Letters (High Price -> Deep Promo) — Refund / Change Flexibility — Mileage Accrual Rate",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "surcharge",
+      "term": "surcharge",
+      "forms": [
+        "Surcharge",
+        "surcharge",
+        "surcharges"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈsɜː.tʃɑːdʒ/",
+      "usIpa": "/ˈsɝː.tʃɑːrdʒ/",
+      "enDef": "an extra fee added on top of the base ticket price, especially carrier-imposed fuel surcharges (燃油附加费 YQ/YR) which are never discounted by promo codes",
+      "zhDef": "附加费（尤指国际机票中航司征收的YQ/YR燃油附加费，促销折扣码通常只减裸票价而不减燃油附加费）",
+      "example": "Always inspect the carrier fuel surcharge breakdown on international tickets, because promo codes only discount the base fare.",
+      "docQuote": "Base Fare vs Carrier-Imposed Surcharge (Base Fare + YQ/YR + airport tax)",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "layover",
+      "term": "layover",
+      "forms": [
+        "layovers",
+        "layover"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈleɪˌəʊ.vər/",
+      "usIpa": "/ˈleɪˌoʊ.vɚ/",
+      "enDef": "a scheduled waiting connection at an intermediate transfer airport between two legs of a flight journey (中转停留/转机候机, typically under 24 hours)",
+      "zhDef": "（航班中转的）转机停留，中转候机（通常指24小时以内的联程中转；超过24小时的停留称为Stopover中途停留）",
+      "example": "On international layovers over six hours in Shanghai, Istanbul, or Doha, check the airline app forty-eight hours ahead to claim a free transit hotel.",
+      "docQuote": "Free guided city tour + meals on 6–24 hr layovers, OR 1 night (Economy) / 2 nights (Business) FREE 4–5 star Istanbul hotel!",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "consolidator",
+      "term": "consolidator",
+      "forms": [
+        "consolidator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/kənˈsɒl.ɪ.deɪ.tər/",
+      "usIpa": "/kənˈsɑː.lə.deɪ.t̬ɚ/",
+      "enDef": "a wholesale airfare distributor (机票批发商/控位代理) that contracts bulk seat blocks or private fares from airlines and distributes them through global OTAs like Trip.com",
+      "zhDef": "机票批发商，私有运价代理商（从航司批量拿位并在携程/Trip.com等平台投放低于公开运价的控位票，下单后务必在航旅纵横核验13位真实票号）",
+      "example": "When an OTA quotes a lower international fare via a wholesale consolidator, always verify the 13-digit ticket number in Umetrip after payment.",
+      "docQuote": "On multi-carrier international itineraries or consolidator private fares, Trip.com (often using HKD/EUR/USD with foreign-card promo codes) or Ctrip bare-fare can undercut official sites by RMB 300–900.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "open-jaw",
+      "term": "open-jaw ticket",
+      "forms": [
+        "Open-Jaw",
+        "open-jaw"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˌəʊ.pənˈdʒɔː/",
+      "usIpa": "/ˌoʊ.pənˈdʒɑː/",
+      "enDef": "a single multi-city international return ticket where you fly into City A (e.g., Rabat or Tokyo) and fly home out of City B (e.g., Casablanca or Osaka), traveling overland between them without backtracking (缺口程/开口联程票)",
+      "zhDef": "缺口程机票，开口票（用“多程”功能将“去程A城进、返程B城出”出在同一张联程票号下，既享往返特价又免去走回头路）",
+      "example": "Booking an open-jaw ticket into Tokyo and out of Osaka saves both a three-hour Shinkansen backtrack and thousands of yuan over two one-ways.",
+      "docQuote": "So long as the unflown surface gap is shorter than the shortest flown international leg (standard IATA Open-Jaw tariff rule), the GDS prices the entire ticket as 0.5 x Promo Round-Trip A + 0.5 x Promo Round-Trip B!",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "fifth-freedom",
+      "term": "fifth-freedom flight",
+      "forms": [
+        "Fifth-Freedom",
+        "5th-Freedom",
+        "5th-freedom"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˌfɪfθ ˈfriː.dəm/",
+      "usIpa": "/ˌfɪfθ ˈfriː.dəm/",
+      "enDef": "a commercial flight operated by an airline of Country A between two foreign countries B and C as part of a longer route (such as Emirates flying its flagship A380 between Hong Kong and Bangkok at bargain fares) (第五航权航班)",
+      "zhDef": "第五航权航班（某国航司在飞往第三国途中被允许在两个外国城市间上下客的航线，常能以极低价格体验阿联酋航空A380等顶级宽体旗舰）",
+      "example": "Emirates operates a famous fifth-freedom flight between Hong Kong and Bangkok on its double-decker Airbus A380.",
+      "docQuote": "A Fifth-Freedom Flight occurs when Airline from Country A gets rights to carry commercial passengers solely between Country B and Country C as a tag-on extension of a long-haul route.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "skiplagging",
+      "term": "skiplagging (hidden-city ticketing)",
+      "forms": [
+        "Skiplagging",
+        "skiplagging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈskɪpˌlæɡ.ɪŋ/",
+      "usIpa": "/ˈskɪpˌlæɡ.ɪŋ/",
+      "enDef": "booking a cheaper connecting ticket A -> B -> C when your true destination is hub B and intentionally walking out of the airport at B without boarding the final segment (弃程票/弃尾段; strictly forbidden on first legs or with checked luggage)",
+      "zhDef": "弃程，买联程弃尾段（利用中转联程票比直飞便宜的倒挂机制在中转站直接离开；铁律：严禁弃前段、严禁托运行李、不可高频使用）",
+      "example": "Never check a suitcase if skiplagging on the final leg of a trip, because checked luggage is routed to the ticket's final city.",
+      "docQuote": "Repeated skiplagging violates Conditions of Carriage and can get your airline mileage account frozen.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "widebody",
+      "term": "widebody (aircraft)",
+      "forms": [
+        "widebody"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈwaɪdˌbɒd.i/",
+      "usIpa": "/ˈwaɪdˌbɑː.di/",
+      "enDef": "a large twin-aisle commercial jetliner (双通道宽体客机, such as the Airbus A350, A330, or Boeing 787/777) offering higher ceilings, quieter cabins, better pressurization, and lie-flat business suites compared to single-aisle narrowbodies",
+      "zhDef": "宽体客机（拥有两条客舱走廊的大型客机，如A350、B787、A330；同票价下京沪/广深干线优先挑宽体机，舒适度与客舱气压远胜单通道窄体机）",
+      "example": "Filtering domestic trunk flights for an Airbus A350 or Boeing 787 widebody gives you a quieter cabin and wider seats for the exact same ticket price.",
+      "docQuote": "Two flights departing 30 minutes apart at the exact same RMB 950 ticket price can differ wildly in physical comfort: one might be a cramped 14-year-old narrowbody Boeing 737-800 with 30-inch pitch and no USB port, while the other is a whisper-quiet 2-year-old Airbus A350-900 or Boeing 787-9 widebody with 32-inch pitch, higher cabin humidity, AC/Type-C fast charging, and giant overhead bins!",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "tailwind",
+      "term": "tailwind",
+      "forms": [
+        "tailwinds",
+        "tailwind"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈteɪl.wɪnd/",
+      "usIpa": "/ˈteɪl.wɪnd/",
+      "enDef": "wind blowing in the same direction as an aircraft's flight path (顺风), increasing ground speed and often allowing a late-departing plane to make up time in the air",
+      "zhDef": "顺风（与飞机航向一致的高空风，能缩短飞行时间；注意银行航延险大多按“实际落地时间”而非起飞延误时间理赔）",
+      "example": "Strong jet-stream tailwinds helped our flight make up thirty minutes in the air despite pushing back two hours late.",
+      "docQuote": "Even if a plane takes off 2 hours late, tailwinds can bring it in 1 hour 45 minutes late (missing a 2-hour threshold).",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "undercut",
+      "term": "undercut",
+      "forms": [
+        "undercut"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "commerce",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˌʌn.dəˈkʌt/",
+      "usIpa": "/ˌʌn.dɚˈkʌt/",
+      "enDef": "to offer the identical flight or hotel room at a noticeably lower price than official retail",
+      "zhDef": "以更低价格压过/击穿（官方挂牌价）",
+      "example": "On complex multi-carrier routes, international consolidator fares occasionally undercut airline websites.",
+      "docQuote": "Trip.com (often using HKD/EUR/USD with foreign-card promo codes) or Ctrip bare-fare ... can undercut official sites by RMB 300–900.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "backtrack",
+      "term": "backtrack",
+      "forms": [
+        "backtracking",
+        "Backtrack",
+        "backtrack"
+      ],
+      "pos": "verb [I] / noun",
+      "cefr": "B2",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈbæk.træk/",
+      "usIpa": "/ˈbæk.træk/",
+      "enDef": "to waste travel hours retracing your route back to the arrival city just to catch a round-trip return flight",
+      "zhDef": "走回头路折返（用开口联程票多城进出可彻底省去最后一天折返原机场的耗时与高铁费）",
+      "example": "Open-jaw tickets into Tokyo and out of Osaka eliminate Shinkansen backtracking.",
+      "docQuote": "Booking PVG <-> CMN round-trip, which wastes your precious last vacation day hauling luggage back across the country just to catch your return flight.",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "stopover",
+      "term": "stopover",
+      "forms": [
+        "Stopovers",
+        "Stopover",
+        "stopover"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈstɒpˌəʊ.vər/",
+      "usIpa": "/ˈstɑːpˌoʊ.vɚ/",
+      "enDef": "an intentional multi-day break (over 24 hours) in an airline's hub city such as Doha, Abu Dhabi, or Istanbul, often subsidized with free luxury hotels",
+      "zhDef": "中转停留（超24小时的中途停留游览，卡航/阿提哈德/土航常送免费或百元五星酒店）",
+      "example": "Adding a two-night Doha or Istanbul stopover turns one long flight into two vacations.",
+      "docQuote": "3.2 Free Hub Stopover Programs (白嫖一国两游：中转免费停留与免费五星酒店)",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "no-show",
+      "term": "no-show",
+      "forms": [
+        "No-Show",
+        "no-show"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈnəʊ ʃəʊ/",
+      "usIpa": "/ˈnoʊ ʃoʊ/",
+      "enDef": "failing to check in or board a booked flight segment, which automatically cancels every subsequent leg on the same ticket",
+      "zhDef": "误机/弃乘未登机（国际联程票一旦首段 No-Show，系统会自动作废后续全部往返航段）",
+      "example": "Never skip the first segment of a ticket; a Leg-1 no-show voids your entire return journey.",
+      "docQuote": "If you fail to board Leg 1 (No-Show), the GDS automatically and irrevocably cancels ALL remaining outbound and return legs on that ticket!",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "narrowbody",
+      "term": "narrowbody (single-aisle aircraft)",
+      "forms": [
+        "narrowbody"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "aviation",
+      "domain": "Aviation GDS, Routing & Miles",
+      "ukIpa": "/ˈnær.əʊˌbɒd.i/",
+      "usIpa": "/ˈner.oʊˌbɑː.di/",
+      "enDef": "a smaller single-aisle jet (such as Boeing 737 or Airbus A320) with tighter overhead bins and cabin space than twin-aisle widebodies",
+      "zhDef": "窄体单通道客机（如737/A320；京沪广深蓉干线同票价优先挑A350/787双通道宽体机）",
+      "example": "At the exact same fare on Beijing–Shanghai, pick an A350 widebody over a cramped narrowbody 737.",
+      "docQuote": "one might be a cramped 14-year-old narrowbody Boeing 737-800 with 30-inch pitch and no USB port",
+      "sourceModule": "01-CHEAP-FLIGHTS-MILES-AND-AIRPORT-HACKS"
+    },
+    {
+      "id": "consortia",
+      "term": "consortia (singular: consortium)",
+      "forms": [
+        "Consortia",
+        "consortia"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/kənˈsɔː.ti.ə/",
+      "usIpa": "/kənˈsɔːr.ʃi.ə/",
+      "enDef": "invite-only networks of luxury travel agencies (奢华酒店专享代理联盟, such as Virtuoso, Amex FHR, Hyatt Privé, and Marriott STARS) authorized by 5-star hotel groups to grant free USD 100 dining credits, breakfast, and room upgrades at standard flexible rates",
+      "zhDef": "（奢华酒店官方授权的）专享旅行社联盟（如Virtuoso、FHR、Privé、STARS，国内可通过八大洲或游虾免费预订，享门市价送100美金餐饮额度、双早、升房与集团积分）",
+      "example": "Booking through luxury hotel consortia gives you free breakfast for two and a hundred-dollar dining credit at the same flexible rate as the hotel website.",
+      "docQuote": "Instead, luxury hotels partner with invite-only Preferred Luxury Consortia—where you pay the exact same Official Best Available Flexible Rate, pay at the hotel front desk upon check-in, and receive RMB 1,200–2,000+ in hard perks for free",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "staycation",
+      "term": "staycation",
+      "forms": [
+        "Staycation",
+        "staycation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/steɪˈkeɪ.ʃən/",
+      "usIpa": "/steɪˈkeɪ.ʃən/",
+      "enDef": "a relaxing weekend vacation spent at a luxury hotel in your own city (同城宅度假/周末泡酒店) without airport travel",
+      "zhDef": "宅度假，同城周末酒店度假（无需舟车劳顿，利用一晚FHR/八大洲赠送的100美金晚餐额度与双早，在本地奢华酒店度过松弛周末）",
+      "example": "A one-night Conrad staycation booked with a hundred-dollar dining credit and free breakfast costs less net than a budget chain hotel.",
+      "docQuote": "Concrete Worked Example 1: 1-Night Weekend Staycation / Transit at Conrad",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "shoulder-season",
+      "term": "shoulder season",
+      "forms": [
+        "shoulder seasons",
+        "shoulder-season",
+        "shoulder season"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˈʃəʊl.də ˌsiː.zən/",
+      "usIpa": "/ˈʃoʊl.dɚ ˌsiː.zən/",
+      "enDef": "the pleasant travel period right between peak tourist season and the off-season (平季/错峰黄金期, such as March–April or late October–November), when weather is great, crowds vanish, and hotels run Stay-3-Pay-2 promos",
+      "zhDef": "（旅游旺季与淡季之间的）平季，错峰黄金期（气候宜人、游客稀少且奢华酒店高频推出“住3付2”特惠的时段）",
+      "example": "Traveling during the autumn shoulder season unlocks Stay-3-Pay-2 luxury resort promotions and empty museum galleries.",
+      "docQuote": "Many luxury properties run Stay 3, Pay 2 (= 33% off) or Stay 4, Pay 3 (= 25% off) exclusively through 8Continents / Virtuoso / Privé during shoulder seasons.",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "riad",
+      "term": "riad",
+      "forms": [
+        "Riads",
+        "Riad",
+        "riad"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/riˈæd/",
+      "usIpa": "/riˈɑːd/",
+      "enDef": "a traditional Moroccan mansion or palace built around an inward-facing lush courtyard garden and fountain (摩洛哥传统庭院花园客栈/宅邸), often restored into an intimate boutique hotel in Marrakech, Fes, or Rabat",
+      "zhDef": "摩洛哥传统内庭院宅邸酒店（围绕中庭喷泉、柑橘树与马赛克瓷砖建造的传统摩尔式建筑精品民宿）",
+      "example": "Tapping through Google Maps on your phone into Booking.com often shaves fifteen percent off a boutique riad in Marrakech.",
+      "docQuote": "When booking non-chain boutique hotels, European historic stays, Moroccan Riads, or Japanese hot-spring ryokans",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "ryokan",
+      "term": "ryokan",
+      "forms": [
+        "ryokans",
+        "Ryokan",
+        "ryokan"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˈrjəʊ.kæn/",
+      "usIpa": "/ˈrjoʊ.kɑːn/",
+      "enDef": "a traditional Japanese inn (日本传统温泉旅馆) featuring tatami-mat rooms, volcanic hot-spring baths (onsen), and multi-course seasonal kaiseki dinners",
+      "zhDef": "日式传统温泉旅馆（铺设榻榻米、配有天然温泉汤池与一泊二食怀石料理的日本特色旅馆）",
+      "example": "Comparing Google Maps meta-search links against Jalan and official sites can save twenty percent on a hot-spring ryokan.",
+      "docQuote": "When booking non-chain boutique hotels, European historic stays, Moroccan Riads, or Japanese hot-spring ryokans",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "valet-parking",
+      "term": "valet parking",
+      "forms": [
+        "valet parking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˈvæl.eɪ ˌpɑː.kɪŋ/",
+      "usIpa": "/ˈvæl.eɪ ˌpɑːr.kɪŋ/",
+      "enDef": "a luxury hotel or restaurant service where an attendant parks your car for you at the entrance and brings it back when you depart (代客泊车, often USD 50–80/night in US/European cities, waived for Hyatt Globalists on award stays)",
+      "zhDef": "代客泊车服务（欧美市中心五星酒店代客泊车常高达每晚50–80美金，凯悦环球客使用积分房或GOH券入住时可全额免除）",
+      "example": "Hyatt Globalist status waives expensive downtown valet parking fees on points stays.",
+      "docQuote": "Widely considered the #1 top-tier status in hospitality: waived resort fees, free valet parking on award stays, true suite upgrades, best-in-class Park Hyatt/Grand Hyatt breakfasts, and 16:00 checkout!",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "shakedown",
+      "term": "shakedown",
+      "forms": [
+        "shakedown"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "idiom",
+      "domain": "High-Speed Rail & Car Rental",
+      "ukIpa": "/ˈʃeɪk.daʊn/",
+      "usIpa": "/ˈʃeɪk.daʊn/",
+      "enDef": "an extortionate demand for money under shady pretenses (敲诈勒索/提灯定损宰客, such as an unvetted car-rental shop holding your deposit hostage over a pre-existing bumper scratch)",
+      "zhDef": "敲诈，讹诈宰客（如黑心小租车行在还车时搞“提灯定损”索要高额停运折旧费）",
+      "example": "Renting exclusively from direct corporate fleets like eHi or CAR Inc. protects your road trip from a return-day deposit shakedown.",
+      "docQuote": "Self-drive road trips are unforgettable—unless a shady rental counter turns vehicle return into an extortion shakedown.",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "odometer",
+      "term": "odometer",
+      "forms": [
+        "odometer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "High-Speed Rail & Car Rental",
+      "ukIpa": "/əʊˈdɒm.ɪ.tər/",
+      "usIpa": "/oʊˈdɑː.mə.t̬ɚ/",
+      "enDef": "the instrument on a car's dashboard that records total kilometers or miles driven (车辆里程表), which you should film alongside the fuel gauge at rental pickup and drop-off",
+      "zhDef": "（汽车仪表盘上的）里程表（取还车拍4K视频时务必拍下里程表与满油油表刻度，防事后乱扣油费或超里程费）",
+      "example": "Always film the rental car's dashboard odometer and full fuel gauge before driving out of the airport garage.",
+      "docQuote": "Before driving 1 meter out of the garage, turn on your iPhone flashlight and shoot one continuous 90-second 4K video covering: (1) all 4 wheel rims, (2) lower front bumper lip, (3) windshield & roof, (4) interior upholstery, and (5) dashboard odometer + fuel level.",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "gratuity",
+      "term": "gratuity",
+      "forms": [
+        "gratuities",
+        "gratuity"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ɡrəˈtjuː.ə.ti/",
+      "usIpa": "/ɡrəˈtuː.ə.t̬i/",
+      "enDef": "a service tip or mandatory percentage service charge (小费/服务费) added to a hotel dining or spa bill, which is usually excluded from the USD 100 FHR/Privé property credit",
+      "zhDef": "小费，服务费（酒店账单中的服务费或小费通常不可用100美金餐饮额度抵扣，需留意欢迎信细则）",
+      "example": "Remember that hotel property credits cover food and spa treatments, while taxes and gratuities are billed separately at checkout.",
+      "docQuote": "Always confirm in writing on the printed FHR / Privé / STARS Welcome Letter at check-in: (a) the exact local RMB/JPY/EUR exchange rate the hotel uses for USD 100, and (b) whether it covers In-Room Dining, Hotel Specialty Restaurants, or Spa Treatments (note: third-party outsourced restaurants, retail gift shops, taxes/gratuities, and room rates themselves are typically excluded—always charge meals to your Room Number!).",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "placebo",
+      "term": "placebo",
+      "forms": [
+        "placebo",
+        "Placebo"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "High-Speed Rail & Car Rental",
+      "ukIpa": "/pləˈsiː.bəʊ/",
+      "usIpa": "/pləˈsiː.boʊ/",
+      "enDef": "an inert or useless add-on (like third-party 12306 'VIP speed packs') that charges money without changing actual system priority",
+      "zhDef": "心理安慰剂；纯智商税假加速包（第三方OTA抢票加速包排在12306官方候补队列之后，毫无特权）",
+      "example": "Third-party train-ticket acceleration packs are a fifty-yuan placebo because 12306 fills official waitlists first.",
+      "docQuote": "pay RMB 50 extra for a placebo \"12306 VIP 抢票加速包\"",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "complimentary",
+      "term": "complimentary",
+      "forms": [
+        "Complimentary",
+        "complimentary"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "usIpa": "/ˌkɑːm.pləˈmen.t̬ɚ.i/",
+      "enDef": "provided free of charge as a hospitality benefit (such as daily breakfast, suite upgrades, or airport transfers)",
+      "zhDef": "免费赠送礼遇的（酒店与航司英语高频词，不要与拼写相近的 complementary“互补的”混淆）",
+      "example": "Luxury preferred agency bookings include complimentary daily breakfast for two and a USD 100 dining credit.",
+      "docQuote": "Complimentary Breakfast: Many APAC corporate contracts automatically bundle 1 (or 2) daily breakfasts.",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "suite",
+      "term": "suite (junior / corner suite)",
+      "forms": [
+        "Suite",
+        "Suites",
+        "suite",
+        "suites"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/swiːt/",
+      "usIpa": "/swiːt/",
+      "enDef": "a spacious multi-zone luxury hotel accommodation featuring a separate living room and bedroom",
+      "zhDef": "酒店套房（发音同 sweet /swiːt/，1-2晚短住配合提前礼貌谈心更容易获免费升套）",
+      "example": "Shorter one- or two-night stays have dramatically higher complimentary suite upgrade odds.",
+      "docQuote": "Giving you a free suite on a 1-night or 2-night stay blocks virtually zero paid suite inventory",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "upholstery",
+      "term": "upholstery",
+      "forms": [
+        "upholstery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "domain": "High-Speed Rail & Car Rental",
+      "ukIpa": "/ʌpˈhəʊl.stər.i/",
+      "usIpa": "/ʌpˈhoʊl.stɚ.i/",
+      "enDef": "the fabric or leather seat coverings and interior trim inside a car or apartment",
+      "zhDef": "汽车座椅软包内饰；沙发织物面料（租车提车视频务必扫一眼座椅内饰有无原有烟洞污渍）",
+      "example": "Include the car's interior upholstery and fuel gauge in your ninety-second pickup walkaround video.",
+      "docQuote": "(3) windshield & roof (挡风玻璃星点裂纹与车顶), (4) interior upholstery, and (5) dashboard odometer + fuel level",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "bell-desk",
+      "term": "bell desk (concierge luggage desk)",
+      "forms": [
+        "bell desk"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "hospitality",
+      "domain": "Luxury Hospitality & Consortia",
+      "ukIpa": "/ˈbel desk/",
+      "usIpa": "/ˈbel desk/",
+      "enDef": "the hotel lobby luggage-handling counter where porters store suitcases or hand them off to airport couriers",
+      "zhDef": "酒店礼宾行李台（退房日早9点把行李交礼宾台寄同城快递直达虹桥/浦东机场，全天轻松空手逛街）",
+      "example": "Leave your suitcase at the hotel bell desk for direct courier delivery to the airport.",
+      "docQuote": "Hand your suitcase to the hotel bell desk at 09:30 AM -> courier delivers it directly to Shanghai Hongqiao / Pudong Airport",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "rebate",
+      "term": "rebate",
+      "forms": [
+        "rebate",
+        "rebates"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈriː.beɪt/",
+      "usIpa": "/ˈriː.beɪt/",
+      "enDef": "a partial refund or percentage cashback returned after a qualifying purchase",
+      "zhDef": "返利；消费返现回馈（如12306铁路畅行5%积分回馈及出境刷卡8%-10%返现）",
+      "example": "Activating 12306 rail membership unlocks an automatic five percent free-ticket rebate.",
+      "docQuote": "an automatic 5% tax-free rebate!",
+      "sourceModule": "02-FIVE-STAR-HOTELS-TRAIN-AND-TRAVEL-TRICKS"
+    },
+    {
+      "id": "shadow-order",
+      "term": "shadow order",
+      "forms": [
+        "shadow order"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈʃæd.əʊ ˌɔː.dər/",
+      "usIpa": "/ˈʃæd.oʊ ˌɔːr.dɚ/",
+      "enDef": "a new e-commerce order placed down to the checkout screen without paying (锁单不付款的比价影子订单), used to screenshot the exact newly discounted coupon price so customer service can refund the price difference on your earlier purchase",
+      "zhDef": "（申请人工退差价时使用的）锁价未付款新单（当新出优惠券导致自动一键价保失败时，下一笔不付款的新单截图找京东Plus客服可人工退回差价）",
+      "example": "When automated price protection rejected a new category coupon, placing an unpaid shadow order and sending the screenshot to support unlocked a manual refund.",
+      "docQuote": "If automated 1-click price protection says \"unsupported\" only because a new coupon launched, place an unpaid shadow order and send the screenshot to JD Plus human customer service—they routinely refund the coupon gap manually!",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "clearinghouse",
+      "term": "clearinghouse",
+      "forms": [
+        "clearinghouse"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈklɪə.rɪŋ.haʊs/",
+      "usIpa": "/ˈklɪr.ɪŋ.haʊs/",
+      "enDef": "a central marketplace or exchange where unused vouchers, points, and entitlements are matched with buyers in real time (二级流转撮合市场)",
+      "zhDef": "清算中心，二级流转集散地（如闲鱼作为全网银行积分、电影票代下与咖啡券实时折价变现的二级市场）",
+      "example": "Xianyu acts as a real-time secondary clearinghouse where credit-card holders liquidate unused cinema and coffee perks at half price.",
+      "docQuote": "Beyond selling used gear, Xianyu is a massive real-time secondary clearinghouse where corporate employees, bank-point holders, and VIP members liquidate unused perks at 40%–65% off retail",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "kiosk",
+      "term": "kiosk",
+      "forms": [
+        "kiosk",
+        "kiosks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "household",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈkiː.ɒsk/",
+      "usIpa": "/ˈkiː.ɑːsk/",
+      "enDef": "a self-service touchscreen terminal (自助取票机/自助终端) in a cinema lobby, train station, or airport where you scan a QR code to print your physical ticket",
+      "zhDef": "（电影院、高铁站或机场大厅的）自助取票机，自助服务终端",
+      "example": "Never tap confirm-receipt on Xianyu until you have scanned the QR code at the cinema kiosk and hold the printed IMAX tickets in your hand.",
+      "docQuote": "NEVER click \"Confirm Receipt\" BEFORE you have scanned the QR code at the cinema kiosk or picked up the coffee in your hand!",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "dormant",
+      "term": "dormant",
+      "forms": [
+        "dormant",
+        "Dormant"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈdɔː.mənt/",
+      "usIpa": "/ˈdɔːr.mənt/",
+      "enDef": "temporarily inactive or untouched (沉睡的/长期未动用的, such as an unused app account that receives retention coupons, an idle personal medical insurance balance, or a forgotten auto-renewing membership)",
+      "zhDef": "沉睡的，闲置未动用的（如可用于美团买药线上支付的医保个人账户闲置余额，或久未下单获发“回归神券”的低频账号）",
+      "example": "You can pay for delivered over-the-counter allergy medicine on Meituan using your dormant personal medical insurance balance instead of cash.",
+      "docQuote": "Most Tier-1 cities (including Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou) now support Online Personal Medical Insurance Account Payment right inside Meituan/Ele.me/JD Pharmacy — Spend Dormant Medical Balance Online!",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "private-label",
+      "term": "private-label",
+      "forms": [
+        "private-label",
+        "Private-Label"
+      ],
+      "pos": "adj. / noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˌpraɪ.vət ˈleɪ.bəl/",
+      "usIpa": "/ˌpraɪ.vət ˈleɪ.bəl/",
+      "enDef": "products manufactured by top-tier OEM factories (大牌同源代工厂) but sold under a retailer's own house brand (such as ALDI 超值 or Sam's Club Member's Mark) at 35–50% below advertised brand prices",
+      "zhDef": "（超市或零售商委托一线代工厂生产的）自有品牌商品（如奥乐齐ALDI“超值”系列或山姆Member's Mark，省去品牌营销溢价）",
+      "example": "Buying ALDI private-label dairy and nuts gets you the exact same tier-one OEM factory quality at forty percent below big-brand retail.",
+      "docQuote": "In Shanghai, ALDI \"超值\" & private-label lines and Sam's Club Member's Mark contract directly with top-tier OEM factories while cutting 35%–50% brand marketing markup.",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "sashimi",
+      "term": "sashimi",
+      "forms": [
+        "sashimi"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "culinary",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/sæˈʃiː.mi/",
+      "usIpa": "/sɑːˈʃiː.mi/",
+      "enDef": "fresh raw fish or seafood sliced into thin bite-sized pieces (生鱼片/刺身), which supermarkets like Hema and ALDI discount by 30–50% after 20:30 so zero fresh inventory carries overnight",
+      "zhDef": "刺身，生鱼片（盒马与奥乐齐每晚8点半后常对当日鲜切三文鱼刺身、牛排与烘焙进行出清打折）",
+      "example": "Strolling into Hema or ALDI after 8:30 PM unlocks thirty to fifty percent evening clearance discounts on fresh salmon sashimi and steak.",
+      "docQuote": "Walking past Hema or ALDI after 20:30 also unlocks 30%–50% daily-fresh clearance on sashimi, steak, and bakery items.",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "middleman",
+      "term": "middleman",
+      "forms": [
+        "middleman"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈmɪd.əl.mæn/",
+      "usIpa": "/ˈmɪd.əl.mæn/",
+      "enDef": "an intermediary agent or broker who charges a markup fee for a transaction or municipal service that you can execute directly in three minutes on official apps (中间商/黄牛代办)",
+      "zhDef": "中间商，代办黄牛（如在12123或随申办App上3分钟即可免费办结的驾照换证、免检标申领，无需花几百元找代办）",
+      "example": "Renewing your driver's license directly inside the official 12123 app costs ten yuan in postage with zero middleman fees.",
+      "docQuote": "RMB 10 direct license renewal & digital certificates with zero middleman fees",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "zombie-subscription",
+      "term": "zombie subscription",
+      "forms": [
+        "zombie subscriptions",
+        "zombie apps",
+        "zombie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈzɒm.bi səbˌskrɪp.ʃən/",
+      "usIpa": "/ˈzɑːm.bi səbˌskrɪp.ʃən/",
+      "enDef": "a forgotten free-trial or first-month-one-yuan membership (僵尸自动续费订阅) that silently auto-debits your Apple Account, WeChat Pay, or Alipay every month long after you stopped using the app",
+      "zhDef": "僵尸订阅，幽灵自动扣费（指“首月1元”或免费试用后忘记关闭、每月在苹果订阅或微信支付宝免密扣款里静默吸血的闲置会员）",
+      "example": "A three-minute quarterly audit of your iOS, WeChat, and Alipay auto-debit settings purges silent zombie subscriptions.",
+      "docQuote": "3-minute quarterly purge of silent auto-renewing zombie subscriptions",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "unboxing",
+      "term": "unboxing",
+      "forms": [
+        "Unboxing",
+        "unboxing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "household",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ʌnˈbɒk.sɪŋ/",
+      "usIpa": "/ʌnˈbɑːk.sɪŋ/",
+      "enDef": "the act of opening a newly delivered factory-sealed package (开箱), which should always be filmed in one continuous unedited shot when buying high-value electronics online to lock in ironclad return evidence",
+      "zhDef": "开箱（网购高价值数码相机或手机时，务必拍摄从快递面单、外封条到机身序列号“一镜到底”的开箱视频作为维权铁证）",
+      "example": "Always film an unedited unboxing video showing the shipping label and serial number when buying lenses or laptops online.",
+      "docQuote": "Mandatory Unboxing Protocol: Shoot a continuous phone video showing the intact courier label -> outer seal -> product box serial number -> matching serial number on Apple/Sony/DJI official warranty website before tearing inner plastic.",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "liquidate",
+      "term": "liquidate",
+      "forms": [
+        "liquidate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈlɪk.wɪ.deɪt/",
+      "usIpa": "/ˈlɪk.wə.deɪt/",
+      "enDef": "to convert unused perks, points, or second-hand gear rapidly into cash",
+      "zhDef": "变现出手；折现清仓（如持卡人在闲鱼半价出手用不完的电影票/咖啡权益）",
+      "example": "Bank cardholders liquidate unused cinema and coffee perks at half price on Xianyu.",
+      "docQuote": "where corporate employees, bank-point holders, and VIP members liquidate unused perks at 40%–65% off retail",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    },
+    {
+      "id": "shady",
+      "term": "shady",
+      "forms": [
+        "shady"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "China Deal Stack & Consumer Rights",
+      "ukIpa": "/ˈʃeɪ.di/",
+      "usIpa": "/ˈʃeɪ.di/",
+      "enDef": "borderline fraudulent, untrustworthy, or operating in a gray/black market",
+      "zhDef": "不正规有猫腻的；灰黑产可疑的",
+      "example": "Split an official six-friend family plan rather than buying shady shared passwords that get banned.",
+      "docQuote": "avoiding shady 闲鱼 \"月抛共享号\" that get kicked offline every 20 days.",
+      "sourceModule": "03-HIDDEN-MONEY-SAVING-APPS-AND-CHINA-DEALS"
+    }
+  ]
+}

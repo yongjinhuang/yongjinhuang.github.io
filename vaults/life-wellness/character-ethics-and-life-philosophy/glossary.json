@@ -1,0 +1,1171 @@
+{
+  "category": "character-ethics-and-life-philosophy",
+  "title": "Character, Ethics & Life Philosophy Glossary",
+  "description": "Cambridge-grade bilingual lexicon of moral philosophy, character cultivation (修身), interpersonal dignity, and literary idioms across the Character, Ethics & Life Philosophy curriculum.",
+  "entries": [
+    {
+      "id": "eulogy",
+      "term": "eulogy",
+      "forms": [
+        "eulogy",
+        "eulogies",
+        "Eulogy Virtues"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈjuː.lə.dʒi/",
+      "usIpa": "/ˈjuː.lə.dʒi/",
+      "enDef": "a speech or piece of writing praising someone highly, especially a tribute given at a funeral for someone who has recently died",
+      "zhDef": "悼词；颂词；（尤指葬礼上的）赞颂演说（文中“Eulogy Virtues”指品格美德，即人们在葬礼悼词中真正怀念的内在为人）",
+      "example": "Her lifelong best friend delivered a deeply moving eulogy that left the entire chapel in tears.",
+      "docQuote": "Eulogy Virtues (Internal Moral Core): The qualities that sit at the core of your being—whether you are honest when a lie would be convenient, how you treat people who cannot help your career, whether your kindness has courage behind it, how gracefully you admit fault, and how safe and uplifted people feel after spending an hour with you.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "curdle-into",
+      "term": "curdle into sth",
+      "forms": [
+        "curdle into",
+        "curdles into",
+        "curdled into"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˈkɜː.dəl ˈɪn.tuː/",
+      "usIpa": "/ˈkɜːr.dəl ˈɪn.tuː/",
+      "enDef": "if a positive feeling, quality, or atmosphere curdles into something unpleasant, it gradually spoils and turns sour or bitter",
+      "zhDef": "（美好的品质、情感或气氛）变质为，恶化成，发酵为（负面的情绪或态度）",
+      "example": "Left unaddressed, his early idealism slowly curdled into bitter cynicism toward the entire industry.",
+      "docQuote": "Without deliberate cultivation, high competence paired with an unexamined ego easily curdles into impatience, subtle arrogance, transactional relationships, or defensive pride.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "covenant",
+      "term": "covenant",
+      "forms": [
+        "covenant",
+        "covenants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈkʌv.ən.ənt/",
+      "usIpa": "/ˈkʌv.ən.ənt/",
+      "enDef": "a solemn, binding commitment or moral pledge between people grounded in mutual trust and fidelity rather than mere financial transaction",
+      "zhDef": "盟约；庄严承诺；道义契约（重在相互信任与道义，而非纯粹利益交换）",
+      "example": "Marriage and deep friendship thrive as a moral covenant rather than a short-term consumer contract.",
+      "docQuote": "Covenant; integrity; reciprocity without petty scorekeeping",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reciprocity",
+      "term": "reciprocity",
+      "forms": [
+        "reciprocity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˌres.ɪˈprɒs.ə.ti/",
+      "usIpa": "/ˌres.əˈprɑː.sə.t̬i/",
+      "enDef": "behavior in which two people or groups treat each other with mutual care, help, or respect in a balanced exchange",
+      "zhDef": "互惠；相互性；礼尚往来；将心比心的回馈",
+      "example": "Lasting adult friendships depend on quiet reciprocity rather than one person doing all the emotional labor.",
+      "docQuote": "Covenant; integrity; reciprocity without petty scorekeeping",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "litmus-test",
+      "term": "litmus test",
+      "forms": [
+        "litmus test",
+        "litmus tests"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˈlɪt.məs ˌtest/",
+      "usIpa": "/ˈlɪt.məs ˌtest/",
+      "enDef": "a single revealing event, question, or situation that clearly proves someone's true character, beliefs, or intentions",
+      "zhDef": "试金石；决定性的考验（能一针见血检验出真实品格或立场的指标）",
+      "example": "How someone treats restaurant staff during a busy rush is a reliable litmus test of their character.",
+      "docQuote": "Why external optimization leaves a moral gap; David Brooks' Resume vs. Eulogy framework; the 1% Daily Practice Loop; three everyday litmus tests; and the 8-point Self-Honesty Audit below.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "steelman",
+      "term": "steelman",
+      "forms": [
+        "steelman",
+        "steelmans",
+        "steelmanned",
+        "steelmanning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈstiːl.mæn/",
+      "usIpa": "/ˈstiːl.mæn/",
+      "enDef": "to articulate the strongest, most charitable version of an opponent's argument before offering your own critique (the opposite of a strawman)",
+      "zhDef": "（在辩论或分歧中）以最善意、最有力的方式重构并阐述对方观点（与“稻草人谬误”相对，体现求真与大度）",
+      "example": "A great tech lead always steelmans a junior engineer's proposal before pointing out architectural trade-offs.",
+      "docQuote": "Steelmans the junior's point first; admits openly if the junior is right",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unvarnished",
+      "term": "unvarnished",
+      "forms": [
+        "unvarnished"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ʌnˈvɑː.nɪʃt/",
+      "usIpa": "/ʌnˈvɑːr.nɪʃt/",
+      "enDef": "plain, direct, and completely natural without any disguise, polish, or artificial decoration",
+      "zhDef": "不加掩饰的；未加粉饰的；卸下伪装的；原原本本的",
+      "example": "She appreciated her mentor's unvarnished assessment of where her presentation needed work.",
+      "docQuote": "Treating the people closest to you—who see you unvarnished every day—with at least as much courtesy and patience as a new acquaintance.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hermetically-sealed",
+      "term": "hermetically sealed",
+      "forms": [
+        "hermetically sealed"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/hɜːˌmet.ɪ.kəl.i ˈsiːld/",
+      "usIpa": "/hɝːˌmet̬.ɪ.kəl.i ˈsiːld/",
+      "enDef": "completely closed off and isolated from outside contact, friction, or human involvement",
+      "zhDef": "完全密封的；（比喻）与世隔绝的，封闭在自我舒适圈里的",
+      "example": "No one builds deep wisdom while living inside a hermetically sealed bubble of personal convenience.",
+      "docQuote": "Staying hermetically sealed inside solo comfort—never lying or stealing, yet never mentoring anyone, never hosting, never checking on a grieving friend, and never contributing warmth to shared spaces.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stewardship",
+      "term": "stewardship",
+      "forms": [
+        "stewardship"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈstjuː.əd.ʃɪp/",
+      "usIpa": "/ˈstuː.ɚd.ʃɪp/",
+      "enDef": "the responsible, caring protection and management of people, shared spaces, or resources entrusted to you",
+      "zhDef": "尽责守护；悉心照管；担当与托举",
+      "example": "Senior leadership is ultimately an act of stewardship over the team's growth and psychological safety.",
+      "docQuote": "Active stewardship—recognizing that mature strength exists to shelter, encourage, and lift the people around you.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "counterfeit",
+      "term": "counterfeit",
+      "forms": [
+        "counterfeit",
+        "counterfeits"
+      ],
+      "pos": "noun [C] / adj.",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈkaʊn.tə.fɪt/",
+      "usIpa": "/ˈkaʊn.t̬ɚ.fɪt/",
+      "enDef": "something fake that closely imitates a genuine virtue or valuable thing in order to deceive others or oneself",
+      "zhDef": "赝品；伪造物；冒牌货（文中“moral counterfeits”指貌似善良实则逃避冲突或谋求私利的“伪善”）",
+      "example": "People-pleasing is a clever counterfeit of kindness that hides a deep fear of conflict.",
+      "docQuote": "Before auditing your habits, watch out for five common moral counterfeits.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reckon-with-sth",
+      "term": "reckon with sth",
+      "forms": [
+        "reckon with"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈrek.ən wɪð/",
+      "usIpa": "/ˈrek.ən wɪð/",
+      "enDef": "to confront, take seriously, and grapple honestly with a deep reality or tension",
+      "zhDef": "正视面对；认真思量应对",
+      "example": "Every ambitious thirty-something eventually has to reckon with the gap between career success and inner character.",
+      "docQuote": "In The Road to Character, writer David Brooks names the two distinct sets of virtues every adult must reckon with",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "petty",
+      "term": "petty",
+      "forms": [
+        "petty",
+        "pettily"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈpet.i/",
+      "usIpa": "/ˈpet̬.i/",
+      "enDef": "small-minded, overly fixated on trivial slights or tiny RMB imbalances",
+      "zhDef": "斤斤计较的；小心眼琐碎的",
+      "example": "Dropping petty household ledgers makes shared life immediately warmer.",
+      "docQuote": "Covenant; integrity; reciprocity without petty scorekeeping",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unglamorous",
+      "term": "unglamorous",
+      "forms": [
+        "unglamorous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ʌnˈɡlæm.ər.əs/",
+      "usIpa": "/ʌnˈɡlæm.ɚ.əs/",
+      "enDef": "ordinary, quiet, and lacking flashy applause, yet essential to real reliability and care",
+      "zhDef": "朴实无光环的；默默无闻不显眼的",
+      "example": "Great leaders publicly name teammates whose unglamorous groundwork kept the launch stable.",
+      "docQuote": "When things go well, you look out the window to name specific teammates whose unglamorous work made it happen.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "freebie",
+      "term": "freebie",
+      "forms": [
+        "freebie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈfriː.bi/",
+      "usIpa": "/ˈfriː.bi/",
+      "enDef": "something received free of charge—including an uncharged item on a bill that tests unseen honesty",
+      "zhDef": "白捡的便宜；免费赠品",
+      "example": "Mentioning a forgotten dish on a small restaurant's bill beats pocketing an unfair freebie.",
+      "docQuote": "Small restaurant undercharges bill | Takes the freebie quietly; calls it good luck",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "villainy",
+      "term": "villainy",
+      "forms": [
+        "villainy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈvɪl.ə.ni/",
+      "usIpa": "/ˈvɪl.ə.ni/",
+      "enDef": "blatant wickedness or deliberately harmful wrongdoing",
+      "zhDef": "明显的恶行；坏事歹毒行为",
+      "example": "People-pleasing avoids obvious villainy yet quietly starves relationships of real honesty.",
+      "docQuote": "Because each one avoids obvious villainy, smart adults often wear them for years without realizing they are substitutes for real character",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grievance",
+      "term": "grievance",
+      "forms": [
+        "grievance"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈɡriː.vəns/",
+      "usIpa": "/ˈɡriː.vəns/",
+      "enDef": "a nursing sense of resentment and unfairness over having been wronged",
+      "zhDef": "怨气委屈；愤愤不平的积怨",
+      "example": "Treat broken plans as live character training rather than spiraling into chronic grievance.",
+      "docQuote": "When plans broke or unfair friction hit this month, I treated the annoyance as live character training (事上练) rather than spiraling into grievance.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "condescension",
+      "term": "condescension",
+      "forms": [
+        "condescension"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˌkɒn.dɪˈsen.ʃən/",
+      "usIpa": "/ˌkɑːn.dɪˈsen.ʃən/",
+      "enDef": "behavior that shows you believe you are superior or more intelligent than other people and are talking down to them",
+      "zhDef": "居高临下；俯就；傲慢轻视的态度",
+      "example": "He explained the system architecture clearly and warmly, without a trace of condescension toward the interns.",
+      "docQuote": "Cruelty or condescension toward powerless people is never a sign of high standards; it is a diagnostic leak of inner insecurity.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "punitive",
+      "term": "punitive",
+      "forms": [
+        "punitive"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈpjuː.nɪ.tɪv/",
+      "usIpa": "/ˈpjuː.nə.t̬ɪv/",
+      "enDef": "intended as a severe punishment or harsh retaliation",
+      "zhDef": "惩罚性的；严厉报复的；苛责的",
+      "example": "Healthy engineering post-mortems focus on systemic fixes rather than punitive blame.",
+      "docQuote": "When heavy rain delays a RMB 35 takeout order by 15 minutes, do you remember that a human being is navigating wet asphalt on an electric scooter for RMB 5 of margin, say \"Thank you, ride safe in the rain,\" and skip punitive ratings unless there was genuine malice?",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "magnanimity",
+      "term": "magnanimity",
+      "forms": [
+        "magnanimity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˌmæɡ.nəˈnɪm.ə.ti/",
+      "usIpa": "/ˌmæɡ.nəˈnɪm.ə.t̬i/",
+      "enDef": "kindness, generosity of spirit, and willingness to forgive or overlook minor slights without pettiness, especially when you are in a strong position",
+      "zhDef": "宽宏大量；大气；豁达大度",
+      "example": "She showed remarkable magnanimity in praising her rival's contribution after the heated debate.",
+      "docQuote": "One of the most attractive qualities in a mature adult is 大气 (generosity of spirit / magnanimity)—and one of the most suffocating qualities to live or work beside is 斤斤计较 (petty scorekeeping).",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "scorekeeping",
+      "term": "scorekeeping",
+      "forms": [
+        "scorekeeping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈskɔːˌkiː.pɪŋ/",
+      "usIpa": "/ˈskɔːrˌkiː.pɪŋ/",
+      "enDef": "the habit of mentally tracking every small favor, cost, or mistake in a relationship to prove you have done more than the other person",
+      "zhDef": "（人际关系中的）斤斤计较；记人情账；算旧账",
+      "example": "Constant scorekeeping over household chores quickly drains the warmth out of a marriage.",
+      "docQuote": "Petty scorekeeping turns human relationships into double-entry accounting ledgers where every favor, RMB 40 coffee, household chore, or minor slight is silently logged with compound interest:",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "benefit-of-the-doubt",
+      "term": "give sb the benefit of the doubt",
+      "forms": [
+        "benefit of the doubt",
+        "give people the benefit of the doubt"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ɡɪv ˈsʌm.bə.di ðə ˈben.ɪ.fɪt əv ðə daʊt/",
+      "usIpa": "/ɡɪv ˈsʌm.bɑː.di ðə ˈben.ə.fɪt əv ðə daʊt/",
+      "enDef": "to choose to believe that someone had honest or harmless intentions when you cannot be certain why they acted as they did",
+      "zhDef": "姑且信其善意；往好处想；在证据不足时假定对方无恶意",
+      "example": "Since he has always been reliable, let's give him the benefit of the doubt about missing the morning call.",
+      "docQuote": "Give people the benefit of the doubt once or twice in case they were simply overwhelmed.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "conscientious",
+      "term": "conscientious",
+      "forms": [
+        "conscientious"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˌkɒn.ʃiˈen.ʃəs/",
+      "usIpa": "/ˌkɑːn.ʃiˈen.ʃəs/",
+      "enDef": "putting a great deal of care, diligence, and moral responsibility into doing your work and fulfilling your duties well",
+      "zhDef": "认真尽责的；一丝不苟的；凭良心行事的",
+      "example": "Conscientious engineers often need reminders to protect their boundaries so they do not burn out.",
+      "docQuote": "Many gentle, conscientious people confuse goodness with compliance.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "stand-ones-ground",
+      "term": "stand one's ground",
+      "forms": [
+        "stand their ground",
+        "standing their ground",
+        "stand your ground"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/stænd wʌnz ɡraʊnd/",
+      "usIpa": "/stænd wʌnz ɡraʊnd/",
+      "enDef": "to maintain your position or principles firmly and calmly when facing pressure, criticism, or intimidation",
+      "zhDef": "坚守立场；寸步不让；顶住压力不退缩",
+      "example": "Even when the client pushed to skip security testing, the lead engineer stood her ground calmly.",
+      "docQuote": "Only someone who is fully capable of standing their ground, saying a calm \"no,\" and walking away from disrespect can offer genuine, resentment-free warmth.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "compersion",
+      "term": "compersion",
+      "forms": [
+        "compersion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Virtue & Character",
+      "ukIpa": "/kəmˈpɜː.ʃən/",
+      "usIpa": "/kəmˈpɝː.ʒən/",
+      "enDef": "wholehearted, empathetic joy felt when witnessing another person's happiness, success, or good fortune (the direct opposite of envy)",
+      "zhDef": "随喜（随喜赞叹）；共情喜悦（因他人取得成功或幸福而由衷感到高兴，与“嫉妒”相反）",
+      "example": "Practicing compersion whenever a peer gets promoted frees your mind from bitter status comparison.",
+      "docQuote": "Then deliberately choose mudita / compersion (随喜赞叹): send them a warm, unguarded congratulatory message within five minutes.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "epistemic-trespassing",
+      "term": "epistemic trespassing",
+      "forms": [
+        "epistemic trespassing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˌep.ɪˈstem.ɪk ˈtres.pə.sɪŋ/",
+      "usIpa": "/ˌep.əˈstem.ɪk ˈtres.pæs.ɪŋ/",
+      "enDef": "judging or speaking with unwarranted authority on matters outside your actual field of expertise simply because you are smart in one narrow domain",
+      "zhDef": "认知越界；知识傲慢（因在某一技术领域出色，便对不熟悉的专业或他人经验妄加指点）",
+      "example": "Assuming that coding skill makes you an expert in economics or medicine is a classic case of epistemic trespassing.",
+      "docQuote": "Smart engineers easily slip into epistemic trespassing and condescension—rolling their eyes at non-technical people, correcting minor phrasing at dinner tables to look sharp, or equating someone's IQ/salary with their human worth.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "rub-sbs-nose-in-it",
+      "term": "rub sb's nose in sth/it",
+      "forms": [
+        "rubs their nose in it",
+        "rub their nose in it",
+        "rubbing their nose in it"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/rʌb ˈsʌm.bə.diz nəʊz ɪn ɪt/",
+      "usIpa": "/rʌb ˈsʌm.bɑː.diz noʊz ɪn ɪt/",
+      "enDef": "to cruelly or triumphantly remind someone of a mistake, failure, or embarrassment they have already suffered",
+      "zhDef": "揭人疮疤；不给人留台阶；就某人的失误反复羞辱或幸灾乐祸",
+      "example": "He already knows his estimate was wrong—there is no need to rub his nose in it during the team meeting.",
+      "docQuote": "When someone realizes mid-argument that they are wrong, an immature ego rubs their nose in it (\"See? I told you five times!\").",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "gloat",
+      "term": "gloat",
+      "forms": [
+        "gloat",
+        "gloats",
+        "gloating",
+        "gloated"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "interpersonal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ɡləʊt/",
+      "usIpa": "/ɡloʊt/",
+      "enDef": "to show smug, arrogant pleasure over your own success or over someone else's mistake or misfortune",
+      "zhDef": "幸灾乐祸；沾沾自喜；得意忘形地炫耀",
+      "example": "A mature winner congratulates the other side rather than gloating over the victory.",
+      "docQuote": "Gloats (\"Finally you admit it!\")",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "skip-level",
+      "term": "skip-level",
+      "forms": [
+        "skip-level"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "C1",
+      "register": "workplace",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈskɪp ˌlev.əl/",
+      "usIpa": "/ˈskɪp ˌlev.əl/",
+      "enDef": "one level higher than your direct manager in an organizational reporting chain",
+      "zhDef": "隔级上司的（讨好隔级老板不算涵养，对毫无利益筹码的外卖员与新人温和才是真修养）",
+      "example": "Ignore how someone charms their skip-level director; watch how they speak to a delayed delivery rider.",
+      "docQuote": "If you want to know someone's true character within ten minutes, ignore how they speak to their skip-level director, an investor, or someone they are trying to impress",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "talk-down-to-sb",
+      "term": "talk down to sb",
+      "forms": [
+        "talk down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˌtɔːk ˈdaʊn tuː/",
+      "usIpa": "/ˌtɔːk ˈdaʊn tuː/",
+      "enDef": "to speak to someone in a patronizing, superior tone as though they are beneath you",
+      "zhDef": "居高临下地训话；摆架子看低别人",
+      "example": "Secure adults never need to sigh loudly or talk down to restaurant staff when an order gets mixed up.",
+      "docQuote": "or do you sigh loudly and talk down to them to look \"high-standards\" in front of guests?",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "abrasive",
+      "term": "abrasive",
+      "forms": [
+        "Abrasive",
+        "abrasive"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/əˈbreɪ.sɪv/",
+      "usIpa": "/əˈbreɪ.sɪv/",
+      "enDef": "harsh, grating, and needlessly rough in manner toward other people",
+      "zhDef": "生硬刺耳的；咄咄逼人伤人的",
+      "example": "Holding a steel boundary does not require becoming cold or abrasive.",
+      "docQuote": "Zero Warmth + High Spine: Abrasive Aggression",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "fume",
+      "term": "fume",
+      "forms": [
+        "fumes",
+        "fume"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/fjuːm/",
+      "usIpa": "/fjuːm/",
+      "enDef": "to seethe silently with suppressed anger and resentment",
+      "zhDef": "生闷气；窝火暗恼",
+      "example": "Saying a fake people-pleasing yes on Friday evening only makes you fume all weekend.",
+      "docQuote": "\"Uh, okay sure, no problem...\" (cancels personal plans, fumes all weekend)",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "nitpick",
+      "term": "nitpick",
+      "forms": [
+        "nitpicking",
+        "nitpick"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈnɪt.pɪk/",
+      "usIpa": "/ˈnɪt.pɪk/",
+      "enDef": "to hunt for tiny, inconsequential flaws in tone or wording just to avoid conceding a larger point",
+      "zhDef": "吹毛求疵；抠字眼找茬",
+      "example": "Scout mindset listens for valid truth rather than nitpicking minor phrasing to defend pride.",
+      "docQuote": "treating your initial opinion as sacred territory to defend at all costs, moving goalposts, nitpicking tone, and refusing to yield an inch",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "pile-on",
+      "term": "pile on (gossip pile-on)",
+      "forms": [
+        "Piles on",
+        "pile-on"
+      ],
+      "pos": "phrasal verb / noun",
+      "cefr": "C1",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈpaɪl ɒn/",
+      "usIpa": "/ˈpaɪl ɑːn/",
+      "enDef": "to join a group in piling extra criticism or mockery onto an absent or struggling person",
+      "zhDef": "跟风落井下石；扎堆背后议论吐槽",
+      "example": "Refuse to join an office gossip pile-on about an absent teammate.",
+      "docQuote": "Go 14 consecutive days without joining a gossip pile-on; say one specific positive thing about an absent friend or teammate instead.",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "brood",
+      "term": "brood",
+      "forms": [
+        "brooding",
+        "brood"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/bruːd/",
+      "usIpa": "/bruːd/",
+      "enDef": "to dwell gloomily and resentfully for hours over a perceived slight or criticism",
+      "zhDef": "闷闷不乐地反刍钻牛角尖；耿耿于怀",
+      "example": "Extract the useful 80% from blunt code review feedback instead of brooding all evening.",
+      "docQuote": "firing back five defensive comments explaining why you were rushed, or brooding all evening that the reviewer \"has it out for you.\"",
+      "sourceModule": "01-INTEGRITY-KINDNESS-WITH-SPINE-AND-HUMILITY"
+    },
+    {
+      "id": "crucible",
+      "term": "crucible",
+      "forms": [
+        "crucible",
+        "crucibles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˈkruː.sɪ.bəl/",
+      "usIpa": "/ˈkruː.sə.bəl/",
+      "enDef": "a severe trial or high-pressure ordeal in which different elements interact, testing and forging a person's deepest character",
+      "zhDef": "严峻考验；熔炉；磨砺品格的逆境",
+      "example": "Three years of caring for an ailing parent became the crucible that transformed his outlook on life.",
+      "docQuote": "Out of that crucible came Yangming School of Mind (阳明心学)—arguably East Asia's sharpest manual for embodied character.",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "gnarled",
+      "term": "gnarled",
+      "forms": [
+        "gnarled"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/nɑːld/",
+      "usIpa": "/nɑːrld/",
+      "enDef": "twisted, rough, and covered in knots or bumps, especially because of age or harsh weather",
+      "zhDef": "（树木、树枝或手）盘根错节的，多节粗糙的，饱经风霜弯曲的",
+      "example": "We rested beneath the shade of an ancient, gnarled olive tree overlooking the valley.",
+      "docQuote": "A carpenter dismisses a massive, gnarled oak tree as \"useless\" because its twisted timber cannot be sawed into straight planks.",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "eudaimonia",
+      "term": "eudaimonia",
+      "forms": [
+        "eudaimonia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˌjuː.daɪˈməʊ.ni.ə/",
+      "usIpa": "/ˌjuː.daɪˈmoʊ.ni.ə/",
+      "enDef": "in Aristotelian ethics, deep human flourishing and fulfillment achieved by living a life of moral virtue, purpose, and practical wisdom",
+      "zhDef": "（亚里士多德哲学中的）至善，幸福圆满，人生丰盛（指通过践行美德与理性达到的生命蓬勃状态，而非短暂感官享乐）",
+      "example": "For Aristotle, eudaimonia is not a fleeting mood of pleasure, but the lifelong practice of excellence.",
+      "docQuote": "In ancient Greece, Aristotle (Nicomachean Ethics) asked a foundational question: What constitutes a genuinely good, flourishing human life (eudaimonia)?",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "phronesis",
+      "term": "phronesis",
+      "forms": [
+        "phronesis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/frəˈniː.sɪs/",
+      "usIpa": "/froʊˈniː.sɪs/",
+      "enDef": "practical moral wisdom: the ability to discern how to act virtuously and proportionately in a specific, messy real-world situation",
+      "zhDef": "实践智慧；审慎明断（在具体复杂情境中把握分寸、做出合乎德性判断的能力）",
+      "example": "Rules alone cannot solve every leadership dilemma; applying them fairly requires phronesis.",
+      "docQuote": "Practical wisdom (phronesis) is knowing how to hit the proportionate middle for the specific context.",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "fawning",
+      "term": "fawning",
+      "forms": [
+        "fawning",
+        "fawn"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C2",
+      "register": "psychology",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈfɔː.nɪŋ/",
+      "usIpa": "/ˈfɑː.nɪŋ/",
+      "enDef": "showing exaggerated flattery, submissive compliance, or self-erasing eagerness to please others in order to avoid conflict or disapproval",
+      "zhDef": "讨好；奉承；卑躬屈膝的顺从（心理学中也指面对压力时的“讨好型应激反应”）",
+      "example": "Replacing anxious fawning with warm, honest boundaries immediately improved her self-respect at work.",
+      "docQuote": "Deceit / Fawning: Telling people whatever they want to hear",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "candor",
+      "term": "candor",
+      "forms": [
+        "candor",
+        "candour"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈkæn.də/",
+      "usIpa": "/ˈkæn.dɚ/",
+      "enDef": "the quality of speaking honestly, openly, and sincerely without hidden agendas or evasiveness",
+      "zhDef": "坦诚；直言不讳；真诚直率",
+      "example": "Warm candor builds far deeper trust on an engineering team than polite silence ever could.",
+      "docQuote": "Warm Candor: Speaking truth with care, timing, and good intent",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "profligacy",
+      "term": "profligacy",
+      "forms": [
+        "profligacy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˈprɒf.lɪ.ɡə.si/",
+      "usIpa": "/ˈprɑː.flɪ.ɡə.si/",
+      "enDef": "reckless wastefulness or extravagant overspending of money, time, or personal energy beyond sustainable limits",
+      "zhDef": "挥霍无度；肆意浪费（亚里士多德伦理学中“慷慨”过度时的极端恶习）",
+      "example": "True generosity lies between stingy hoarding and reckless financial profligacy.",
+      "docQuote": "Profligacy / Martyrdom: Giving away rent money or burning out to please others",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "vindictive",
+      "term": "vindictive",
+      "forms": [
+        "vindictive"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/vɪnˈdɪk.tɪv/",
+      "usIpa": "/vɪnˈdɪk.tɪv/",
+      "enDef": "having or showing a strong, unreasonable desire to hurt or take revenge on someone who has wronged you",
+      "zhDef": "怀恨在心的；报复心强的；睚眦必报的",
+      "example": "Enforcing a clear boundary is healthy self-respect; launching a vindictive campaign to ruin someone is not.",
+      "docQuote": "Vindictive Rage: Escalating small slights into scorched-earth feuds",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "scorched-earth",
+      "term": "scorched-earth",
+      "forms": [
+        "scorched-earth"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˌskɔːtʃt ˈɜːθ/",
+      "usIpa": "/ˌskɔːrtʃt ˈɝːθ/",
+      "enDef": "involving extreme, destructive measures that destroy all goodwill and relationships just to win a dispute",
+      "zhDef": "焦土式的；鱼死网破的；不留余地彻底决裂的",
+      "example": "Going scorched-earth over a minor contract disagreement burned bridges across the entire industry.",
+      "docQuote": "Vindictive Rage: Escalating small slights into scorched-earth feuds",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "string-sb-along",
+      "term": "string sb along",
+      "forms": [
+        "string someone along",
+        "stringing someone along"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/strɪŋ ˈsʌm.wʌn əˈlɒŋ/",
+      "usIpa": "/strɪŋ ˈsʌm.wʌn əˈlɑːŋ/",
+      "enDef": "to deceive someone over a period of time by letting them believe you share their romantic plans or intentions when you actually do not",
+      "zhDef": "吊着某人；耽误人家；用虚假的希望敷衍拖延某人（尤指感情或承诺上）",
+      "example": "If you know you do not want a long-term future together, be honest rather than stringing someone along.",
+      "docQuote": "Never string someone along for companionship, physical intimacy, or domestic comfort while hiding vital truth that would change their consent (for example, pretending you want commitment when you know you plan to leave).",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "sovereignty",
+      "term": "sovereignty",
+      "forms": [
+        "sovereignty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˈsɒv.rɪn.ti/",
+      "usIpa": "/ˈsɑː.vrən.t̬i/",
+      "enDef": "supreme inner authority and self-governance over your own mind, choices, and moral response",
+      "zhDef": "自主权；主宰权；内在精神的最高自主（不受外界境遇剥夺的心灵自由）",
+      "example": "Even in chaotic seasons, you retain full sovereignty over how kindly and honestly you respond.",
+      "docQuote": "Watching how prisoners responded to identical horror in Man's Search for Meaning, he observed that while external circumstances strip away comfort, wealth, and safety, one final sovereignty remains: the freedom to choose one's attitude in any given set of circumstances.",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "ivory-tower",
+      "term": "ivory-tower",
+      "forms": [
+        "Ivory-Tower",
+        "ivory-tower"
+      ],
+      "pos": "adj. / noun",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˌaɪ.vər.i ˈtaʊər/",
+      "usIpa": "/ˌaɪ.vɚ.i ˈtaʊ.ɚ/",
+      "enDef": "aloof academic theorizing disconnected from messy everyday human responsibilities and hardships",
+      "zhDef": "象牙塔式的（脱离柴米油盐与现实风浪的空谈理论）",
+      "example": "Wang Yangming forged his philosophy inside real turmoil rather than ivory-tower comfort.",
+      "docQuote": "1. Why Modern Builders Need Applied Philosophy (Not Ivory-Tower Trivia)",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "banish",
+      "term": "banish",
+      "forms": [
+        "banished",
+        "banish"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˈbæn.ɪʃ/",
+      "usIpa": "/ˈbæn.ɪʃ/",
+      "enDef": "to exile someone forcibly to a remote frontier as political punishment",
+      "zhDef": "贬谪流放（如王阳明因仗义执言被贬贵州龙场驿）",
+      "example": "Even when banished to a remote mountain post, Wang Yangming deepened his inner clarity.",
+      "docQuote": "After speaking up for imprisoned officials against a corrupt palace eunuch, he was publicly beaten, banished to a malaria-ridden frontier post in Guizhou",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "parable",
+      "term": "parable",
+      "forms": [
+        "Parables",
+        "parable"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/ˈpær.ə.bəl/",
+      "usIpa": "/ˈper.ə.bəl/",
+      "enDef": "a vivid short story or fable illustrating a deep philosophical or moral truth",
+      "zhDef": "寓言故事（如庄子“虚舟”、“无用之木”等借物喻理的哲理故事）",
+      "example": "Zhuangzi's empty-boat parable defuses road rage in ten seconds.",
+      "docQuote": "Three Parables Every 30-Something Should Carry",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "spinelessness",
+      "term": "spinelessness (spineless)",
+      "forms": [
+        "Spinelessness",
+        "spineless"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C1",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈspaɪn.ləs.nəs/",
+      "usIpa": "/ˈspaɪn.ləs.nəs/",
+      "enDef": "lack of moral backbone or courage to enforce fair boundaries against bullies or unreasonable pressure",
+      "zhDef": "懦弱无骨气；软弱讨好没有底线",
+      "example": "Aristotle's Golden Mean sits squarely between passive spinelessness and vindictive rage.",
+      "docQuote": "Spinelessness: Letting bullies mistreat you or your team unchecked",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "lucidity",
+      "term": "lucidity (lucid)",
+      "forms": [
+        "lucidity",
+        "Lucid",
+        "lucid"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "C2",
+      "domain": "Philosophical Frameworks",
+      "ukIpa": "/luːˈsɪd.ə.ti/",
+      "usIpa": "/luːˈsɪd.ə.t̬i/",
+      "enDef": "clear-eyed, awake realism without self-deception or comforting illusions",
+      "zhDef": "清醒澄明；看清真相依然热爱的通透感",
+      "example": "Camus invites us to love ordinary Tuesdays in full lucidity without waiting for a perfect future.",
+      "docQuote": "Instead, he imagines Sisyphus walking back down the mountain in full lucidity",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "fence-sitting",
+      "term": "fence-sitting",
+      "forms": [
+        "Fence-Sitting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈfens ˌsɪt.ɪŋ/",
+      "usIpa": "/ˈfens ˌsɪt̬.ɪŋ/",
+      "enDef": "avoiding taking a clear moral stand between right and wrong out of timidity",
+      "zhDef": "骑墙和稀泥；在是非面前当缩头老好人",
+      "example": "Aristotle's Golden Mean means calibrated courage, never spineless moral fence-sitting.",
+      "docQuote": "3. Misreading Aristotle's Golden Mean as Spineless Fence-Sitting",
+      "sourceModule": "02-EAST-AND-WEST-LIFE-PHILOSOPHY-TOOLKIT"
+    },
+    {
+      "id": "elephant-in-the-room",
+      "term": "the elephant in the room",
+      "forms": [
+        "elephant in the room"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ði ˈel.ɪ.fənt ɪn ðə ruːm/",
+      "usIpa": "/ði ˈel.ə.fənt ɪn ðə ruːm/",
+      "enDef": "an obvious, major problem or uncomfortable truth that everyone is aware of but avoids mentioning",
+      "zhDef": "房间里的大象（显而易见却被大家刻意回避或心照不宣的棘手真相）",
+      "example": "During the planning meeting, nobody wanted to address the elephant in the room: the unrealistic launch date.",
+      "docQuote": "Let us name the elephant in the room with complete honesty: software engineers are world-class procrastinators disguised as knowledge architects.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "sulk",
+      "term": "sulk",
+      "forms": [
+        "sulk",
+        "sulks",
+        "sulking",
+        "sulked"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "interpersonal",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/sʌlk/",
+      "usIpa": "/sʌlk/",
+      "enDef": "to remain silently resentful, bad-tempered, and withdrawn because you are annoyed or your pride was hurt",
+      "zhDef": "生闷气；怄气；冷战摆脸色",
+      "example": "Instead of sulking all weekend over a misunderstanding, speak your needs plainly and repair early.",
+      "docQuote": "Human relationships work the exact same way: what destroys love and respect is rarely an occasional human slip—it is stubborn ego defense, sulking for four days, or offering fake apologies that shift blame onto the hurt person.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "self-flagellation",
+      "term": "self-flagellation",
+      "forms": [
+        "self-flagellation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˌself.flædʒ.əˈleɪ.ʃən/",
+      "usIpa": "/ˌself.flædʒ.əˈleɪ.ʃən/",
+      "enDef": "excessive, harsh self-criticism and emotional punishment of yourself for a mistake, often serving ego drama rather than useful repair",
+      "zhDef": "自我鞭笞；过度的自我苛责与精神内耗",
+      "example": "After a mistake, replace dramatic self-flagellation with a calm apology and a concrete fix.",
+      "docQuote": "Instead, run a strict 10-minute Sunday evening Honest Mirror—no self-flagellation, no poetic performance, just calm telemetry like a blameless engineering retrospective.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "shrapnel",
+      "term": "shrapnel",
+      "forms": [
+        "shrapnel"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˈʃræp.nəl/",
+      "usIpa": "/ˈʃræp.nəl/",
+      "enDef": "flying fragments from an explosion; figuratively, the collateral emotional fallout or irritability splashed onto innocent people nearby",
+      "zhDef": "弹片；（比喻）情绪溅射伤害，池鱼之殃（把工作或外界的窝火撒在无辜家人身上）",
+      "example": "Taking a two-minute walk before coming inside prevents your family from catching emotional shrapnel from your workday.",
+      "docQuote": "Never let the people who love you absorb residual shrapnel from meetings they were not even in.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "wither",
+      "term": "wither",
+      "forms": [
+        "wither",
+        "withers",
+        "withered",
+        "withering"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˈwɪð.ə/",
+      "usIpa": "/ˈwɪð.ɚ/",
+      "enDef": "to dry up, shrivel, and gradually fade away due to neglect or lack of care",
+      "zhDef": "枯萎；凋零；（关系、感情因缺乏经营而）日渐疏远淡化",
+      "example": "Without occasional unhurried conversations, even the warmest college friendships slowly wither.",
+      "docQuote": "Most adult friendships wither because two people both wait for the other to text first.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "walk-on-eggshells",
+      "term": "walk on eggshells",
+      "forms": [
+        "walk on eggshells",
+        "walking on eggshells"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiom",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/wɔːk ɒn ˈeɡ.ʃelz/",
+      "usIpa": "/wɑːk ɑːn ˈeɡ.ʃelz/",
+      "enDef": "to be tensely cautious about every word and action around someone because they easily become angry, offended, or volatile",
+      "zhDef": "如履薄冰；小心翼翼看人脸色（生怕一句话说错就惹对方发火）",
+      "example": "A calm, emotionally predictable leader ensures that junior teammates never have to walk on eggshells.",
+      "docQuote": "Regulate Yourself So Others Never Walk on Eggshells: Perhaps the greatest gift you can give a partner, future child, or team is emotional predictability—knowing that even when you disagree or have had a brutal week, you will remain fair, non-cruel, and open to reason.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "blindsided",
+      "term": "blindside",
+      "forms": [
+        "blindsided",
+        "blindside"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˈblaɪnd.saɪd/",
+      "usIpa": "/ˈblaɪnd.saɪd/",
+      "enDef": "to catch someone completely off guard with an unexpected crisis, shock, or piece of bad news",
+      "zhDef": "打……个措手不及；使毫无防备地遭遇突发冲击",
+      "example": "The entire team was blindsided by the sudden reorganization announcement on Friday afternoon.",
+      "docQuote": "On some Wednesday afternoon, you will sleep five hours, get blindsided by a production outage, and snap at someone or act pettily.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "drop-the-ball",
+      "term": "drop the ball",
+      "forms": [
+        "drop the ball",
+        "dropped the ball",
+        "dropping the ball"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "idiom",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/drɒp ðə bɔːl/",
+      "usIpa": "/drɑːp ðə bɑːl/",
+      "enDef": "to make a mistake by forgetting a promise, missing a responsibility, or failing to follow through when people are counting on you",
+      "zhDef": "掉链子；失职；漏掉承诺的事",
+      "example": "I completely dropped the ball on booking the restaurant—let me fix that right now.",
+      "docQuote": "\"Hey—realizing I dropped the ball on sending over that repo link I promised Tuesday. No excuse, totally slipped my radar. Here it is now, with the two key files highlighted.\"",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "stinginess",
+      "term": "stinginess (stingy)",
+      "forms": [
+        "Stinginess",
+        "stinginess",
+        "stingy"
+      ],
+      "pos": "noun [U] / adj.",
+      "cefr": "B2",
+      "domain": "Virtue & Character",
+      "ukIpa": "/ˈstɪn.dʒi.nəs/",
+      "usIpa": "/ˈstɪn.dʒi.nəs/",
+      "enDef": "unwillingness to share money, warmth, or help even when well within one's comfortable means",
+      "zhDef": "吝啬抠门；小气（设置每月400元随手善意基金可彻底消除结账犹豫与小气感）",
+      "example": "Pre-allocating a small monthly generosity budget cures reflexive checkout stinginess.",
+      "docQuote": "Because the money is already allocated, checkout stinginess disappears completely.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "snarky",
+      "term": "snarky",
+      "forms": [
+        "snarky"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Interpersonal Boundaries & Humility",
+      "ukIpa": "/ˈsnɑː.ki/",
+      "usIpa": "/ˈsnɑːr.ki/",
+      "enDef": "sharply sarcastic, biting, or mocking in comments",
+      "zhDef": "阴阳怪气尖酸的；冷嘲热讽的",
+      "example": "Let a stranger's snarky comment online drift past like an empty boat.",
+      "docQuote": "If a stranger cuts me off in traffic, bumps me on the subway, or leaves a snarky comment, then I mentally whisper \"Empty boat\"",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "hypocrite",
+      "term": "hypocrite (hypocrisy)",
+      "forms": [
+        "hypocrite",
+        "Hypocrisy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "domain": "Cognitive & Moral Traps",
+      "ukIpa": "/ˈhɪp.ə.krɪt/",
+      "usIpa": "/ˈhɪp.ə.krɪt/",
+      "enDef": "someone who preaches high moral standards publicly while violating them or denying fault privately",
+      "zhDef": "伪君子；言行不一的虚伪者",
+      "example": "Admitting fault within twenty-four hours keeps an imperfect human from turning into a hypocrite.",
+      "docQuote": "Anyone waiting for moral perfection will simply become a hypocrite who denies their mistakes.",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    },
+    {
+      "id": "spot-on",
+      "term": "spot on",
+      "forms": [
+        "spot on"
+      ],
+      "pos": "adj.",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Idioms & Figurative Expressions",
+      "ukIpa": "/ˌspɒt ˈɒn/",
+      "usIpa": "/ˌspɑːt ˈɑːn/",
+      "enDef": "completely accurate and right on target",
+      "zhDef": "一针见血完全准确的；说到了点子上的",
+      "example": "Tell a teammate openly when their edge-case warning turned out to be spot on.",
+      "docQuote": "looking at the trace today, you were spot on. Sorry for cutting that short—thank you for flagging it",
+      "sourceModule": "03-FROM-KNOWING-TO-BECOMING-DAILY-PRACTICE"
+    }
+  ]
+}

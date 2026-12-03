@@ -1,0 +1,1796 @@
+{
+  "category": "family-stewardship-and-legal-literacy",
+  "title": "Family Stewardship & Legal Literacy Glossary",
+  "description": "Cambridge-grade bilingual lexicon of family reliability engineering, geriatric fall and vascular prevention, Grade-3A clinical triage, PRC labor and lease law self-defense, personal financial red lines, and 72-hour household emergency readiness.",
+  "entries": [
+    {
+      "id": "stewardship",
+      "term": "stewardship",
+      "forms": [
+        "stewardship",
+        "family steward",
+        "steward"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Family Reliability & Ethics",
+      "ukIpa": "/ˈstjuː.əd.ʃɪp/",
+      "usIpa": "/ˈstuː.ɚd.ʃɪp/",
+      "enDef": "the careful, responsible management and protection of something entrusted to one's care, such as a family's health, safety, and long-term financial stability",
+      "zhDef": "悉心守护；尽责管理；当家托底（指作为家庭顶梁柱，对父母健康、财务安全及危机防线进行系统性护航与尽责管理）",
+      "example": "True family stewardship means quietly eliminating catastrophic risks before they ever reach the people you love.",
+      "docQuote": "For an engineer, adult stewardship is High-Availability Family Reliability Engineering",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "inversion",
+      "term": "inversion",
+      "forms": [
+        "inversion",
+        "structural inversion"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Life-Course Transitions",
+      "ukIpa": "/ɪnˈvɜː.ʃən/",
+      "usIpa": "/ɪnˈvɝː.ʒən/",
+      "enDef": "a complete reversal of positions, roles, or order, especially when adult children transition from being protected dependents to becoming the primary protectors of their aging parents",
+      "zhDef": "倒转；角色反转（特指30岁后子女从“被父母庇护者”转变为“父母与家庭守护者”的结构性角色互换）",
+      "example": "In your early thirties, a quiet structural inversion takes place as your parents begin relying on your medical and legal judgment.",
+      "docQuote": "Around age 32, a quiet structural inversion occurs without any ceremonial announcement.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "predatory",
+      "term": "predatory",
+      "forms": [
+        "predatory"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Contracts & Legal Self-Defense",
+      "ukIpa": "/ˈpred.ə.tər.i/",
+      "usIpa": "/ˈpred.ə.tɔːr.i/",
+      "enDef": "designed to exploit, trap, or take unfair advantage of others for financial or legal gain",
+      "zhDef": "掠夺性的；霸王条款式的；恶意盘剥的（指合同或商业行为专门利用信息差压榨弱势一方）",
+      "example": "Always read employment separation agreements carefully to spot predatory clauses that waive your statutory rights.",
+      "docQuote": "standing in a crowded Grade-3A hospital outpatient hall, reading a predatory severance clause, or fielding a panicky phone call",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "composure",
+      "term": "composure",
+      "forms": [
+        "composure",
+        "emotional composure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Crisis Psychology",
+      "ukIpa": "/kəmˈpəʊ.ʒər/",
+      "usIpa": "/kəmˈpoʊ.ʒɚ/",
+      "enDef": "the state of remaining calm, clear-headed, and in control of one's feelings during a sudden shock or high-pressure emergency",
+      "zhDef": "镇定；沉着；情绪定力（在突发疾病、车祸或裁员等危机时刻保持冷静不慌乱的心理素质）",
+      "example": "Maintaining emotional composure during a medical emergency keeps the entire household from spiraling into panic.",
+      "docQuote": "while building the emotional composure that lets everyone you love sleep soundly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ergodicity",
+      "term": "ergodicity",
+      "forms": [
+        "ergodicity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Risk & Probability Theory",
+      "ukIpa": "/ˌɜː.ɡəʊˈdɪs.ə.ti/",
+      "usIpa": "/ˌɝː.ɡoʊˈdɪs.ə.t̬i/",
+      "enDef": "the statistical property in which the time-series path of a single individual matches the average outcome across a large ensemble, which fails whenever an irreversible ruin barrier exists",
+      "zhDef": "遍历性（概率论概念；真实家庭的生命与财富属于“非遍历性”单次时间序列，一旦触碰破产或重伤吸收壁即永久归零）",
+      "example": "Understanding ergodicity shifts your priority from chasing risky investment returns to eliminating single points of family ruin.",
+      "docQuote": "The Ergodicity Law of Family Ruin: Why Defense Beats Upside",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contagion",
+      "term": "contagion",
+      "forms": [
+        "contagion",
+        "crisis contagion",
+        "emotional contagion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Crisis Psychology",
+      "ukIpa": "/kənˈteɪ.dʒən/",
+      "usIpa": "/kənˈteɪ.dʒən/",
+      "enDef": "the rapid spread of fear, panic, or accusatory anger from one person to another during a stressful event",
+      "zhDef": "（恐慌、焦虑或指责情绪的）蔓延，传染，连锁扩散",
+      "example": "A calm voice acts as a circuit breaker that stops emotional contagion before blame ruins family trust.",
+      "docQuote": "Emotional Stewardship Under Fire: Killing Secondary Crisis Contagion",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "retroactive",
+      "term": "retroactive",
+      "forms": [
+        "retroactive",
+        "retroactive blame"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Communication & Conflict",
+      "ukIpa": "/ˌret.rəʊˈæk.tɪv/",
+      "usIpa": "/ˌret.roʊˈæk.tɪv/",
+      "enDef": "directed backward at past actions or events that have already occurred rather than focusing on present solutions",
+      "zhDef": "事后追责的；追溯既往的（如危机发生后毫无意义的“马后炮式指责”）",
+      "example": "Dropping retroactive blame after a minor car scrape ensures your partner feels safe calling you first in an emergency.",
+      "docQuote": "Confirm Physical Safety First and Explicitly Remove Shame and Retroactive Blame",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dysphagia",
+      "term": "dysphagia",
+      "forms": [
+        "dysphagia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Geriatric Medicine",
+      "ukIpa": "/dɪsˈfeɪ.dʒi.ə/",
+      "usIpa": "/dɪsˈfeɪ.dʒi.ə/",
+      "enDef": "medical difficulty or discomfort in swallowing food or liquids, often seen in advanced age or after neurological injury",
+      "zhDef": "吞咽困难；吞咽障碍（高龄或脑卒中后常见的进食障碍，易引发误吸性肺炎）",
+      "example": "Traveling with your parents during their sixties lets them enjoy regional cuisine freely before age-related dysphagia sets in.",
+      "docQuote": "savor crispy roast duck without dysphagia, and laugh late over tea.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "enmeshment",
+      "term": "enmeshment",
+      "forms": [
+        "enmeshment",
+        "enmeshed"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Family Psychology",
+      "ukIpa": "/ɪnˈmeʃ.mənt/",
+      "usIpa": "/ɪnˈmeʃ.mənt/",
+      "enDef": "a family dynamic in which personal boundaries between generations are blurred and over-involvement or anxious control replaces healthy autonomy",
+      "zhDef": "共生纠缠；边界模糊（家庭心理学概念，指代际之间过度干预、焦虑控制而缺乏健康个人边界的状态）",
+      "example": "Mature stewardship protects life-and-death safety lines while avoiding the daily friction of emotional enmeshment.",
+      "docQuote": "Healthy Boundaries vs. Enmeshment: Guiding Without Controlling",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "covenant",
+      "term": "covenant",
+      "forms": [
+        "covenant",
+        "mortgage-covenant",
+        "covenants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Banking & Contract Law",
+      "ukIpa": "/ˈkʌv.ə.nənt/",
+      "usIpa": "/ˈkʌv.ə.nənt/",
+      "enDef": "a formal, legally binding clause or condition in a financial contract or mortgage agreement that restricts certain borrower actions",
+      "zhDef": "（贷款或合同中的）限制性条款，契约承诺（如房贷合同中严禁借款人对外提供连带担保的合规条款）",
+      "example": "Citing a strict bank mortgage-covenant is the most polite way to decline a relative's loan guarantee request without hurting feelings.",
+      "docQuote": "declines the cousin's guarantee in 15 seconds using the mortgage-covenant script",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bumper",
+      "term": "bumper",
+      "forms": [
+        "bumper",
+        "bumpers",
+        "scrape a bumper"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Automotive & Driving",
+      "ukIpa": "/ˈbʌm.pər/",
+      "usIpa": "/ˈbʌm.pɚ/",
+      "enDef": "a horizontal bar or reinforced plastic panel fixed across the front or back of a motor vehicle to absorb impact in a minor collision",
+      "zhDef": "（汽车前后的）保险杠",
+      "example": "Scraping a rear bumper against a parking pillar is a minor cosmetic issue that auto insurance easily covers.",
+      "docQuote": "When you catch a fever, switch jobs, rent a room, or scrape a bumper, there is almost always an invisible safety net",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "invincible",
+      "term": "invincible",
+      "forms": [
+        "invincible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Psychology & Aging",
+      "ukIpa": "/ɪnˈvɪn.sə.bəl/",
+      "usIpa": "/ɪnˈvɪn.sə.bəl/",
+      "enDef": "too strong, resilient, or powerful to be defeated, harmed, or overcome by illness or adversity",
+      "zhDef": "坚不可摧的；无坚不摧的；永远不会倒下的",
+      "example": "In our twenties, we often treat our parents as if they were still invincible fifty-year-olds.",
+      "docQuote": "parents who still seem invincible in their fifties, campus counselors, or low-stakes personal balance sheets",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "low-stakes",
+      "term": "low-stakes",
+      "forms": [
+        "low-stakes"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Risk & Decision Making",
+      "ukIpa": "/ˌləʊˈsteɪks/",
+      "usIpa": "/ˌloʊˈsteɪks/",
+      "enDef": "involving minimal financial, legal, or personal risk if a mistake occurs",
+      "zhDef": "低风险的；试错代价极小的",
+      "example": "Student life operates on a low-stakes balance sheet where errors rarely cause irreversible family harm.",
+      "docQuote": "parents who still seem invincible in their fifties, campus counselors, or low-stakes personal balance sheets",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ceremonial",
+      "term": "ceremonial",
+      "forms": [
+        "ceremonial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Life-Course Transitions",
+      "ukIpa": "/ˌser.ɪˈməʊ.ni.əl/",
+      "usIpa": "/ˌser.əˈmoʊ.ni.əl/",
+      "enDef": "relating to or used for a formal public ritual, celebration, or official milestone",
+      "zhDef": "仪式性的；隆重正式的",
+      "example": "The shift from being cared for by your parents to protecting them happens quietly without any ceremonial notice.",
+      "docQuote": "Around age 32, a quiet structural inversion occurs without any ceremonial announcement.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "vascular-elasticity",
+      "term": "vascular elasticity",
+      "forms": [
+        "vascular elasticity",
+        "vascular"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Cardiovascular Medicine",
+      "ukIpa": "/ˈvæs.kjə.lər ˌiː.læˈstɪs.ə.ti/",
+      "usIpa": "/ˈvæs.kjə.lɚ ˌiː.læˈstɪs.ə.t̬i/",
+      "enDef": "the ability of arterial walls to expand and recoil smoothly with each heartbeat, which diminishes with age and hypertension",
+      "zhDef": "血管弹性（随年龄增长与血压升高逐渐下降的动脉血管顺应性指标）",
+      "example": "Controlling blood pressure and cholesterol in your sixties preserves vascular elasticity and prevents strokes.",
+      "docQuote": "where vascular elasticity, bone mineral density, and cognitive fraud-resistance begin diverging sharply depending on upstream care.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bone-mineral-density",
+      "term": "bone mineral density",
+      "forms": [
+        "bone mineral density"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Endocrinology & Orthopedics",
+      "ukIpa": "/ˈbəʊn ˈmɪn.ər.əl ˈden.sə.ti/",
+      "usIpa": "/ˈboʊn ˈmɪn.ɚ.əl ˈden.sə.t̬i/",
+      "enDef": "the concentration of calcium and other minerals within bone tissue, measured clinically by a DEXA scan to assess fracture risk",
+      "zhDef": "骨矿物质密度；骨密度（衡量骨骼强度与骨质疏松程度的核心临床指标）",
+      "example": "Postmenopausal women experience a rapid drop in bone mineral density that requires proactive screening.",
+      "docQuote": "where vascular elasticity, bone mineral density, and cognitive fraud-resistance begin diverging sharply depending on upstream care.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diverge",
+      "term": "diverge",
+      "forms": [
+        "diverge",
+        "diverging",
+        "diverged",
+        "diverges"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "General & Analytical",
+      "ukIpa": "/daɪˈvɜːdʒ/",
+      "usIpa": "/dɪˈvɝːdʒ/",
+      "enDef": "to separate and move in increasingly different directions or produce sharply different outcomes over time",
+      "zhDef": "分化；分道扬镳；拉开显著差距",
+      "example": "Health outcomes between screened and unscreened seniors begin diverging sharply after age sixty.",
+      "docQuote": "where vascular elasticity, bone mineral density, and cognitive fraud-resistance begin diverging sharply depending on upstream care.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "outpatient",
+      "term": "outpatient",
+      "forms": [
+        "outpatient",
+        "outpatients"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Hospital Administration",
+      "ukIpa": "/ˈaʊtˌpeɪ.ʃənt/",
+      "usIpa": "/ˈaʊtˌpeɪ.ʃənt/",
+      "enDef": "relating to a patient who visits a hospital for diagnosis, consultation, or treatment without staying overnight in a ward",
+      "zhDef": "门诊的；门诊病人（无需住院过夜的医院诊疗模式）",
+      "example": "Grade-3A hospital outpatient halls are crowded on Monday mornings, so always book specialist slots online in advance.",
+      "docQuote": "standing in a crowded Grade-3A hospital outpatient hall, reading a predatory severance clause",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "field-a-call",
+      "term": "field",
+      "forms": [
+        "fielding",
+        "field",
+        "fielded",
+        "fields"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Crisis Communication",
+      "ukIpa": "/fiːld/",
+      "usIpa": "/fiːld/",
+      "enDef": "to receive and deal with an urgent phone call, tough question, or unexpected request directly and capably",
+      "zhDef": "（熟词僻义）接听并应对（紧急电话）；沉着处理（棘手提问或突发状况）",
+      "example": "Fielding a late-night emergency call from your parents requires immediate vocal calm and structured thinking.",
+      "docQuote": "standing in a crowded Grade-3A hospital outpatient hall, reading a predatory severance clause, or fielding a panicky phone call",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sobering",
+      "term": "sobering",
+      "forms": [
+        "sobering"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Psychology & Reflection",
+      "ukIpa": "/ˈsəʊ.bər.ɪŋ/",
+      "usIpa": "/ˈsoʊ.bɚ.ɪŋ/",
+      "enDef": "making you feel serious, thoughtful, and acutely aware of a grave reality",
+      "zhDef": "令人警醒的；使人瞬间清醒认清现实的",
+      "example": "Realizing that only 120 high-vitality days remain with your aging parents is a sobering mathematical wake-up call.",
+      "docQuote": "you look around and realize a sobering, liberating truth: no more adult adult is coming to take over the keyboard.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "micromanagement",
+      "term": "micromanagement",
+      "forms": [
+        "micromanagement",
+        "micromanage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Family & Workplace Dynamics",
+      "ukIpa": "/ˈmaɪ.krəʊˌmæn.ɪdʒ.mənt/",
+      "usIpa": "/ˈmaɪ.kroʊˌmæn.ɪdʒ.mənt/",
+      "enDef": "excessive, anxious control over every tiny detail of another person's daily habits or tasks",
+      "zhDef": "微观管理；事无巨细的干预控制",
+      "example": "Healthy family care focuses on major medical guardrails rather than anxious micromanagement of harmless daily routines.",
+      "docQuote": "Becoming a true family steward has nothing to do with joyless self-sacrifice, anxious micromanagement, or patriarchal preaching",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "patriarchal",
+      "term": "patriarchal",
+      "forms": [
+        "patriarchal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Family Sociology",
+      "ukIpa": "/ˌpeɪ.triˈɑː.kəl/",
+      "usIpa": "/ˌpeɪ.triˈɑːr.kəl/",
+      "enDef": "characteristic of a domineering male authority figure who lectures or commands family members from above",
+      "zhDef": "大家长式的；父权说教式的；“爹味”居高临下的",
+      "example": "Dropping patriarchal preaching in favor of warm, practical support makes your parents much more willing to follow medical advice.",
+      "docQuote": "Becoming a true family steward has nothing to do with joyless self-sacrifice, anxious micromanagement, or patriarchal preaching",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "wipe-out",
+      "term": "wipe out",
+      "forms": [
+        "wipe out",
+        "wipes out",
+        "wiped out",
+        "wiping out"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Risk & Finance",
+      "ukIpa": "/waɪp ˈaʊt/",
+      "usIpa": "/waɪp ˈaʊt/",
+      "enDef": "to destroy completely or eliminate all of a person's accumulated savings, assets, or stability in a single event",
+      "zhDef": "彻底摧毁；席卷一空；使倾家荡产",
+      "example": "A single joint-liability loan guarantee can wipe out ten years of a software engineer's hard-earned savings overnight.",
+      "docQuote": "systematically eliminating the six or seven catastrophic single points of failure that wipe out middle-class families overnight",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "absorbing-barrier",
+      "term": "absorbing barrier",
+      "forms": [
+        "absorbing barrier",
+        "absorbing barriers",
+        "absorbing ruin barriers",
+        "Absorbing Ruin"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Stochastic Processes & Risk",
+      "ukIpa": "/əbˈzɔː.bɪŋ ˈbær.i.ər/",
+      "usIpa": "/əbˈzɔːr.bɪŋ ˈber.i.ɚ/",
+      "enDef": "a threshold state in a stochastic process that, once touched, permanently halts the process with zero possibility of recovery",
+      "zhDef": "吸收壁；归零边界（随机过程术语，一旦触碰如重伤致残、连带担保破产等状态即永久出局，无法再参与后续复利）",
+      "example": "In non-ergodic family wealth management, your primary job is erecting hard guardrails in front of every absorbing barrier.",
+      "docQuote": "while spending 0% hardening downside absorbing barriers",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tail-risk",
+      "term": "tail risk",
+      "forms": [
+        "tail-risk",
+        "tail risk",
+        "Tail-Risk",
+        "Tail Event"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Risk Engineering & Finance",
+      "ukIpa": "/ˈteɪl ˌrɪsk/",
+      "usIpa": "/ˈteɪl ˌrɪsk/",
+      "enDef": "the risk of a rare, low-probability event at the far extreme of a probability distribution that carries catastrophic consequences if unhedged",
+      "zhDef": "尾部风险；黑天鹅极端风险（发生概率低但一旦发生即造成毁灭性冲击的风险事件）",
+      "example": "Commercial third-party auto insurance and million-RMB medical policies are cheap shields against catastrophic tail-risk events.",
+      "docQuote": "It comes from six well-documented, completely preventable tail-risk traps",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "geriatric",
+      "term": "geriatric",
+      "forms": [
+        "geriatric",
+        "Geriatric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Geriatric Medicine",
+      "ukIpa": "/ˌdʒer.iˈæt.rɪk/",
+      "usIpa": "/ˌdʒer.iˈæt.rɪk/",
+      "enDef": "relating to old people or to the branch of medicine concerned with the diagnosis, treatment, and prevention of disease in older adults",
+      "zhDef": "老年医学的；高龄老人的",
+      "example": "A geriatric hip fracture is far more dangerous than a young adult fracture because prolonged bed rest triggers fatal lung clots.",
+      "docQuote": "Nighttime Bathroom Fall -> Geriatric Hip Fracture",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bedridden",
+      "term": "bedridden",
+      "forms": [
+        "bedridden"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Medical Care & Nursing",
+      "ukIpa": "/ˈbedˌrɪd.ən/",
+      "usIpa": "/ˈbedˌrɪd.ən/",
+      "enDef": "confined to bed for a long period because of severe injury, surgery, frailty, or chronic illness",
+      "zhDef": "长期卧床不起的；瘫痪在床的",
+      "example": "Seniors who become bedridden after an untreated hip fracture face high one-year mortality from pneumonia and blood clots.",
+      "docQuote": "20%–30% 1-year mortality if bedridden; RMB 80,000–200,000 surgery/rehab + years of round-the-clock nursing burnout",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "round-the-clock",
+      "term": "round-the-clock",
+      "forms": [
+        "round-the-clock"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Healthcare & Operations",
+      "ukIpa": "/ˌraʊnd.ðəˈklɒk/",
+      "usIpa": "/ˌraʊnd.ðəˈklɑːk/",
+      "enDef": "happening or provided continuously for twenty-four hours a day without interruption",
+      "zhDef": "全天候的；昼夜24小时不间断的",
+      "example": "Caring for a stroke patient without professional rehab support requires exhausting round-the-clock nursing.",
+      "docQuote": "RMB 80,000–200,000 surgery/rehab + years of round-the-clock nursing burnout",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grab-bar",
+      "term": "grab bar",
+      "forms": [
+        "grab bar",
+        "grab bars"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Home Safety & Ergonomics",
+      "ukIpa": "/ˈɡræb ˌbɑːr/",
+      "usIpa": "/ˈɡræb ˌbɑːr/",
+      "enDef": "a heavy-duty safety rail bolted securely into bathroom walls to help people maintain balance and stand up safely",
+      "zhDef": "（浴室墙面钻孔安装的）安全扶手，防滑抓杆",
+      "example": "Installing drilled stainless-steel grab bars next to the toilet and shower is the single highest-return home safety upgrade for seniors.",
+      "docQuote": "Drilled 304 stainless grab bars + 2700K motion nightlights + TPE drainage mats",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hemiplegia",
+      "term": "hemiplegia",
+      "forms": [
+        "hemiplegia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Neurology & Stroke Care",
+      "ukIpa": "/ˌhem.ɪˈpliː.dʒi.ə/",
+      "usIpa": "/ˌhem.ɪˈpliː.dʒi.ə/",
+      "enDef": "paralysis of one entire side of the body caused by brain injury or an acute ischemic or hemorrhagic stroke",
+      "zhDef": "偏瘫；半身不遂（脑卒中后一侧肢体丧失运动功能的严重后遗症）",
+      "example": "Controlling morning blood pressure and carotid plaque prevents acute strokes and permanent hemiplegia.",
+      "docQuote": "Sudden stroke hemiplegia or late-stage diagnosis after years of normal basic blood routines",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "carotid",
+      "term": "carotid",
+      "forms": [
+        "carotid",
+        "carotid ultrasound"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Anatomy & Vascular Medicine",
+      "ukIpa": "/kəˈrɒt.ɪd/",
+      "usIpa": "/kəˈrɑː.t̬ɪd/",
+      "enDef": "relating to the two major arteries on either side of the neck that supply oxygenated blood to the brain and head",
+      "zhDef": "颈动脉的（颈部向大脑供血的主干动脉，颈动脉超声是评估全身动脉硬化最直观的无创窗口）",
+      "example": "An annual carotid ultrasound checks whether lipid plaques are narrowing the main arteries supplying the brain.",
+      "docQuote": "Home upper-arm BP < 135/85, strict LDL-C control, carotid ultrasound, low-dose chest CT",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sedated",
+      "term": "sedated",
+      "forms": [
+        "sedated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Anesthesiology & Endoscopy",
+      "ukIpa": "/sɪˈdeɪ.tɪd/",
+      "usIpa": "/sɪˈdeɪ.t̬ɪd/",
+      "enDef": "placed into a calm, pain-free state of short sleep using intravenous medication during a medical procedure",
+      "zhDef": "镇静麻醉下的；无痛的（如静脉丙泊酚镇静下的无痛胃肠镜检查）",
+      "example": "Booking a combined sedated gastro-colonoscopy allows your parents to complete digestive cancer screening in a brief, painless sleep.",
+      "docQuote": "low-dose chest CT, and 1 sedated gastro-colonoscopy at 55–60",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "forfeit",
+      "term": "forfeit",
+      "forms": [
+        "forfeit",
+        "forfeiting",
+        "Forfeiting",
+        "forfeits",
+        "forfeited"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "PRC Labor & Contract Law",
+      "ukIpa": "/ˈfɔː.fɪt/",
+      "usIpa": "/ˈfɔːr.fɪt/",
+      "enDef": "to lose or surrender a statutory right, sum of compensation, or legal benefit as a result of an error or coerced action",
+      "zhDef": "丧失；白白放弃（法定经济补偿金或合法权益）",
+      "example": "Signing a voluntary personal resignation form during a company layoff means forfeiting hundreds of thousands of yuan in statutory severance.",
+      "docQuote": "Forfeiting RMB 150,000–400,000 statutory N+1 severance or facing a RMB 1,000,000 non-compete clawback lawsuit",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clawback",
+      "term": "clawback",
+      "forms": [
+        "clawback"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Employment & Compensation Law",
+      "ukIpa": "/ˈklɔː.bæk/",
+      "usIpa": "/ˈklɑː.bæk/",
+      "enDef": "a contractual provision or legal action through which an employer recovers previously paid money or demands heavy penalties from a former employee",
+      "zhDef": "追回；索赔追缴（如企业利用竞业限制条款或离职协议发起的高额违约金追索诉讼）",
+      "example": "Always demand a stamped non-compete waiver upon departure so your former employer cannot launch a surprise clawback lawsuit.",
+      "docQuote": "Forfeiting RMB 150,000–400,000 statutory N+1 severance or facing a RMB 1,000,000 non-compete clawback lawsuit",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "waiver",
+      "term": "waiver",
+      "forms": [
+        "waiver",
+        "Waiver"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Contract & Employment Law",
+      "ukIpa": "/ˈweɪ.vər/",
+      "usIpa": "/ˈweɪ.vɚ/",
+      "enDef": "an official written document stating that a party formally gives up a legal right, claim, or contractual restriction",
+      "zhDef": "豁免通知书；弃权声明（如离职时必须向HR索要盖公章的《不启动竞业限制通知书》）",
+      "example": "Never leave a company that made you sign a non-compete agreement without getting an official stamped waiver notice.",
+      "docQuote": "Pre-signing clause audit + demanding stamped Non-Compete Waiver Notice at exit",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "incapacitation",
+      "term": "incapacitation",
+      "forms": [
+        "incapacitation",
+        "Incapacitation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Medical & Crisis Continuity",
+      "ukIpa": "/ˌɪn.kəˌpæs.ɪˈteɪ.ʃən/",
+      "usIpa": "/ˌɪn.kəˌpæs.əˈteɪ.ʃən/",
+      "enDef": "the state of being deprived of physical or mental capacity to act, communicate, or manage affairs due to sudden illness or injury",
+      "zhDef": "突发失能；丧失行动与意思表达能力（如突发急症进入ICU昏迷的状态）",
+      "example": "A sealed family continuity envelope ensures your partner can access insurance policies and bank accounts during sudden medical incapacitation.",
+      "docQuote": "High-Rise Smoke Inhalation or Incapacitation Lockout",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "retrofit",
+      "term": "retrofit",
+      "forms": [
+        "retrofit",
+        "retrofits",
+        "retrofitting"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Home Engineering & Safety",
+      "ukIpa": "/ˈret.rəʊ.fɪt/",
+      "usIpa": "/ˈret.roʊ.fɪt/",
+      "enDef": "an upgrade that adds new safety hardware, lighting, or ergonomic features to an older apartment that did not have them when built",
+      "zhDef": "适老化改造；加装升级（在父母现有老住房中加装防滑扶手、感应夜灯等工程改造）",
+      "example": "A weekend bathroom safety retrofit costs less than a single hospital emergency room visit.",
+      "docQuote": "Skips bathroom retrofits and targeted checkups for hometown parents",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "co-sign",
+      "term": "co-sign",
+      "forms": [
+        "co-sign",
+        "co-signs",
+        "co-signed",
+        "co-signing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Banking & Personal Guarantees",
+      "ukIpa": "/ˈkəʊ.saɪn/",
+      "usIpa": "/ˈkoʊ.saɪn/",
+      "enDef": "to sign a loan contract jointly with a borrower, legally obligating yourself to repay the entire debt if the borrower defaults",
+      "zhDef": "联名签署；共同担保签字（为他人贷款作连带担保签字，主债务人违约时直接查封担保人财产）",
+      "example": "Never co-sign a relative's business loan out of holiday dinner pressure, no matter how safe they claim it is.",
+      "docQuote": "co-signs a cousin's RMB 800,000 supply-chain loan out of holiday table pressure.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "femoral-neck",
+      "term": "femoral neck",
+      "forms": [
+        "femoral neck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Orthopedics & Anatomy",
+      "ukIpa": "/ˈfem.ər.əl ˈnek/",
+      "usIpa": "/ˈfem.ɚ.əl ˈnek/",
+      "enDef": "the narrowed bridge of bone connecting the ball-shaped head of the thighbone to its main shaft at the hip joint, highly vulnerable to fracture in seniors",
+      "zhDef": "股骨颈（大腿骨顶端连接髋关节的狭窄骨颈部，高龄老人滑倒后最易发生致命性骨折的部位）",
+      "example": "A midnight bathroom slip frequently fractures an osteoporotic senior's femoral neck, requiring immediate joint replacement.",
+      "docQuote": "At age 35, Mother slips at 03:30 AM fracturing her femoral neck",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "oncology",
+      "term": "oncology",
+      "forms": [
+        "oncology"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Medicine & Insurance",
+      "ukIpa": "/ɒŋˈkɒl.ə.dʒi/",
+      "usIpa": "/ɑːŋˈkɑː.lə.dʒi/",
+      "enDef": "the branch of medicine that researches, diagnoses, and treats tumors and cancers",
+      "zhDef": "肿瘤学；肿瘤医学（商业百万医疗险的核心价值之一即覆盖院外高额肿瘤靶向药）",
+      "example": "Verify that your commercial medical insurance policy explicitly covers outside-hospital oncology targeted therapies.",
+      "docQuote": "capping out or excluding many imported oncology targeted therapies, ICU self-pay consumables, and proton-heavy-ion treatments.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "breadwinner",
+      "term": "breadwinner",
+      "forms": [
+        "breadwinner",
+        "Breadwinners",
+        "Breadwinner"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Family Finance & Insurance",
+      "ukIpa": "/ˈbredˌwɪn.ər/",
+      "usIpa": "/ˈbredˌwɪn.ɚ/",
+      "enDef": "a family member whose employment income provides the primary financial support for the household and dependents",
+      "zhDef": "家庭经济支柱；养家糊口的主力成员（定期寿险必须优先配齐在家庭经济支柱身上）",
+      "example": "Every household breadwinner carrying a mortgage or supporting aging parents needs sufficient term life insurance.",
+      "docQuote": "You & Partner (Breadwinners, Age 32)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "deductible",
+      "term": "deductible",
+      "forms": [
+        "deductible"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Insurance & Finance",
+      "ukIpa": "/dɪˈdʌk.tə.bəl/",
+      "usIpa": "/dɪˈdʌk.tə.bəl/",
+      "enDef": "the fixed initial amount of medical or repair expenses that the insured person must pay out of pocket before the insurance policy begins reimbursing",
+      "zhDef": "免赔额；理赔起付线（如百万医疗险通常有1万元年度免赔额，而意外险医疗应选0免赔）",
+      "example": "Choose a comprehensive accident insurance policy with zero medical deductible so minor falls and sprains are reimbursed from the first yuan.",
+      "docQuote": "Comprehensive Accident Insurance (综合意外险, RMB 1,000,000, zero deductible medical)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "underwriting",
+      "term": "underwriting",
+      "forms": [
+        "underwriting",
+        "Underwriting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Insurance & Actuarial Risk",
+      "ukIpa": "/ˈʌn.dəˌraɪ.tɪŋ/",
+      "usIpa": "/ˈʌn.dɚˌraɪ.t̬ɪŋ/",
+      "enDef": "the process by which an insurer evaluates an applicant's medical history and risk profile to decide whether and on what terms to issue coverage",
+      "zhDef": "核保（保险公司审核投保人健康告知与既往病史以决定承保、除外或拒保的风控流程）",
+      "example": "Municipal inclusive medical insurance requires zero health underwriting, making it ideal for seniors with pre-existing conditions.",
+      "docQuote": "Annual Cost Benchmark & Underwriting Notes",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ground-glass-nodule",
+      "term": "ground-glass nodule",
+      "forms": [
+        "ground-glass nodule",
+        "pulmonary ground-glass nodule"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Pulmonology & Radiology",
+      "ukIpa": "/ˌɡraʊndˈɡlɑːs ˈnɒdʒ.uːl/",
+      "usIpa": "/ˌɡraʊndˈɡlæs ˈnɑː.dʒuːl/",
+      "enDef": "a hazy, semi-transparent spot seen on a low-dose chest CT scan that does not obscure underlying lung structures and requires calm specialist follow-up",
+      "zhDef": "肺磨玻璃结节（胸部低剂量螺旋CT常见的局部云雾状阴影，绝大多数良性或惰性，需胸外科或呼吸科定期随访）",
+      "example": "Finding a small pulmonary ground-glass nodule on a parent's chest CT calls for calm specialist follow-up rather than midnight panic.",
+      "docQuote": "Watch two families handle the exact same unexpected shock — a father's CT scan showing a 9 mm pulmonary ground-glass nodule",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rear-end-collision",
+      "term": "rear-end collision",
+      "forms": [
+        "rear-end collision"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Automotive & Traffic Law",
+      "ukIpa": "/ˌrɪərˈend kəˈlɪʒ.ən/",
+      "usIpa": "/ˌrɪrˈend kəˈlɪʒ.ən/",
+      "enDef": "a traffic accident in which the front of one vehicle crashes into the back of the vehicle directly ahead of it",
+      "zhDef": "追尾事故；追尾碰撞",
+      "example": "After a rear-end collision on an elevated highway, turn on your hazard lights immediately and move everyone behind the guardrail.",
+      "docQuote": "a mother losing RMB 6,000 to a fake health lecture, or a rear-end collision on an elevated highway in pouring rain.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "accusatory",
+      "term": "accusatory",
+      "forms": [
+        "accusatory"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Crisis Psychology & Communication",
+      "ukIpa": "/əˈkjuː.zə.tər.i/",
+      "usIpa": "/əˈkjuː.zə.tɔːr.i/",
+      "enDef": "expressing blame, harsh criticism, or the charge that someone has done something wrong",
+      "zhDef": "指责的；兴师问罪的；埋怨怪罪的",
+      "example": "Suppressing accusatory rage during an emergency ensures your parents never hide future health scares or financial mistakes from you.",
+      "docQuote": "Within 90 seconds, fear mutates into accusatory rage",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fine-print",
+      "term": "fine print",
+      "forms": [
+        "fine print"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Contracts & Legal Literacy",
+      "ukIpa": "/ˌfaɪn ˈprɪnt/",
+      "usIpa": "/ˌfaɪn ˈprɪnt/",
+      "enDef": "important legal conditions, exclusions, or obligations printed in small type within a contract or insurance policy",
+      "zhDef": "（合同或保单中的）细则小字，免责与限制性细节条款",
+      "example": "When cortisol floods your bloodstream in a crisis, nobody can read contractual fine print clearly.",
+      "docQuote": "Nobody can read fine print or talk clearly to doctors",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "surge-protector",
+      "term": "surge protector",
+      "forms": [
+        "surge protector"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Electrical Safety & Crisis Metaphor",
+      "ukIpa": "/ˈsɜːdʒ prəˌtek.tər/",
+      "usIpa": "/ˈsɝːdʒ prəˌtek.tɚ/",
+      "enDef": "an electrical device that shields connected appliances from sudden voltage spikes, used figuratively for a family leader who absorbs emotional panic",
+      "zhDef": "浪涌保护器；防雷抗浪涌插座（比喻在突发危机中吸收全家人惊慌情绪的家庭定海神针）",
+      "example": "In a sudden crisis, the family steward acts like a surge protector, absorbing the initial shock so panic never spreads.",
+      "docQuote": "You absorb the initial emotional voltage spike like a surge protector, drop the room's heart rate within sixty seconds",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage",
+        "Triage"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Emergency Medicine & Crisis Response",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/triˈɑːʒ/",
+      "enDef": "the rapid assessment and sorting of urgent problems or patients according to severity so that life-critical actions happen first",
+      "zhDef": "（急诊医学或危机处理中的）分诊，轻重缓急分级处置",
+      "example": "After confirming everyone is physically safe, move immediately into written ticket triage so each person handles one clear task.",
+      "docQuote": "Minutes 5 to 15: Written Ticket Triage",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "forms": [
+        "cadence"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Voice & Communication",
+      "ukIpa": "/ˈkeɪ.dəns/",
+      "usIpa": "/ˈkeɪ.dəns/",
+      "enDef": "the measured rhythm, pace, and rise and fall of the voice when speaking",
+      "zhDef": "（说话的）语调，节奏，韵律缓急",
+      "example": "Speaking in a slow, steady cadence lowers the heart rate of everyone listening during an emergency phone call.",
+      "docQuote": "Memorize the cadence of these four responses BEFORE you ever need them",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rise-to-the-occasion",
+      "term": "rise to the occasion",
+      "forms": [
+        "rise to the occasion"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Crisis Preparedness",
+      "ukIpa": "/ˈraɪz tə ði əˈkeɪ.ʒən/",
+      "usIpa": "/ˈraɪz tə ði əˈkeɪ.ʒən/",
+      "enDef": "to perform unusually well or show unexpected skill and composure when confronted with a sudden challenge",
+      "zhDef": "临危爆发；在关键时刻超常发挥；成功应对突发考验",
+      "example": "Under an acute adrenaline spike, humans rarely rise to the occasion; instead, they fall back on pre-rehearsed checklists.",
+      "docQuote": "in an adrenaline spike, you do not rise to the occasion; you fall to your pre-rehearsed scripts",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "scam-ring",
+      "term": "scam ring",
+      "forms": [
+        "scam rings",
+        "scam ring"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Anti-Fraud & Criminology",
+      "ukIpa": "/ˈskæm ˌrɪŋ/",
+      "usIpa": "/ˈskæm ˌrɪŋ/",
+      "enDef": "an organized criminal group operating together to defraud victims through coordinated scripts, fake identities, and telecom tools",
+      "zhDef": "诈骗团伙；电诈犯罪集团（ring 此处为熟词僻义，指有组织的犯罪集团或团伙）",
+      "example": "Reassure your parents that modern overseas scam rings deploy industrial psychology scripts that deceive even young professionals.",
+      "docQuote": "Today's scam rings use professional psychology scripts and AI voice cloning that trick young engineers too",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hazard-lights",
+      "term": "hazard lights",
+      "forms": [
+        "hazard lights"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Automotive & Road Safety",
+      "ukIpa": "/ˈhæz.əd ˌlaɪts/",
+      "usIpa": "/ˈhæz.ɚd ˌlaɪts/",
+      "enDef": "the pair of amber warning lights at the front and rear of a vehicle that flash simultaneously to alert oncoming traffic of a breakdown or collision",
+      "zhDef": "（汽车的）双闪灯，危险报警闪光灯",
+      "example": "The very first physical action after any highway scrape is switching on your hazard lights before stepping behind the guardrail.",
+      "docQuote": "Turn on hazard lights, step behind the guardrail out of traffic, drop me a pin",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "on-the-spot",
+      "term": "on the spot",
+      "forms": [
+        "on the spot"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Negotiation & Legal Self-Defense",
+      "ukIpa": "/ˌɒn ðə ˈspɒt/",
+      "usIpa": "/ˌɑːn ðə ˈspɑːt/",
+      "enDef": "immediately and at the exact physical place where an event or demand occurs, without taking time to leave and review",
+      "zhDef": "当场；现场立即（职场裁员谈话第一铁律即绝不当场签字）",
+      "example": "Never sign a severance or mutual termination agreement on the spot during a surprise HR meeting.",
+      "docQuote": "Because this involves formal legal rights and compensation calculations, I won't sign any documents on the spot today.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bad-faith",
+      "term": "bad-faith",
+      "forms": [
+        "bad-faith",
+        "bad faith"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Contract & Labor Negotiation",
+      "ukIpa": "/ˌbædˈfeɪθ/",
+      "usIpa": "/ˌbædˈfeɪθ/",
+      "enDef": "involving intentional dishonesty, unfair pressure, or an attempt to deceive the other party out of their lawful rights",
+      "zhDef": "恶意的；不怀好意的；违背诚实信用原则的",
+      "example": "Calmly taking written notes and requesting 48 hours to review documents neutralizes bad-faith negotiators.",
+      "docQuote": "Never sign under artificial countdown pressure; silence and calm note-taking terrify bad-faith negotiators.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "healthspan",
+      "term": "healthspan",
+      "forms": [
+        "healthspan"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Longevity & Geriatrics",
+      "ukIpa": "/ˈhelθ.spæn/",
+      "usIpa": "/ˈhelθ.spæn/",
+      "enDef": "the number of years a person remains healthy, mobile, and capable of independent travel and daily enjoyment, as distinct from total lifespan",
+      "zhDef": "健康寿命；高质量自理与远行窗口期（区别于单纯活着的寿命长度 lifespan）",
+      "example": "Between ages sixty and seventy-two lies your parents' golden healthspan when they can still travel comfortably with you.",
+      "docQuote": "Geriatric epidemiology distinguishes lifespan from active travel-and-dining healthspan",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "osteoarthritis",
+      "term": "osteoarthritis",
+      "forms": [
+        "osteoarthritis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Orthopedics & Rheumatology",
+      "ukIpa": "/ˌɒs.ti.əʊ.ɑːˈθraɪ.tɪs/",
+      "usIpa": "/ˌɑː.sti.oʊ.ɑːrˈθraɪ.t̬əs/",
+      "enDef": "degenerative joint disease in which the protective cartilage cushioning the ends of bones wears down over time, especially in the knees and hips",
+      "zhDef": "骨关节炎；退行性关节炎（高龄老人膝关节软骨磨损导致远行受限的常见慢性病）",
+      "example": "Past age seventy-five, knee osteoarthritis and reduced stamina rapidly narrow how far aging parents can travel.",
+      "docQuote": "Past 75, knee osteoarthritis, stamina limits, and travel insurance restrictions narrow their physical radius rapidly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "episodic-memory",
+      "term": "episodic memory",
+      "forms": [
+        "episodic memory"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Cognitive Psychology",
+      "ukIpa": "/ˌep.ɪˈsɒd.ɪk ˈmem.ər.i/",
+      "usIpa": "/ˌep.əˈsɑː.dɪk ˈmem.ɚ.i/",
+      "enDef": "long-term memory of specific personal experiences, places, emotions, and shared events rather than routine daily habits",
+      "zhDef": "情景记忆（心理学概念，对特定旅行、共同经历与情感场景的鲜活长期记忆，区别于千篇一律的日常重复）",
+      "example": "Taking a four-day off-peak trip to a new city with your parents builds far richer episodic memory than staying home scrolling on phones.",
+      "docQuote": "Four unhurried days exploring a new place together creates more episodic memory for them than five hectic Spring Festivals.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "molar",
+      "term": "molar",
+      "forms": [
+        "molar",
+        "molars"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Dentistry & Anatomy",
+      "ukIpa": "/ˈməʊ.lər/",
+      "usIpa": "/ˈmoʊ.lɚ/",
+      "enDef": "one of the broad, flat teeth at the back of the mouth used for grinding and chewing solid food",
+      "zhDef": "磨牙；臼齿；后槽牙（父母常因心疼看牙费用而默默忍受后槽牙龋坏缺失，严重影响蛋白质咀嚼与营养吸收）",
+      "example": "Replacing or restoring decaying molars directly protects an older adult's ability to chew protein and avoid malnutrition.",
+      "docQuote": "sleeping on a sagging 18-year-old spring mattress, squinting through scratched reading glasses, or enduring rotting molars.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "progressive-lenses",
+      "term": "progressive lenses",
+      "forms": [
+        "progressive lenses"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optometry & Vision Care",
+      "ukIpa": "/prəˈɡres.ɪv ˈlen.zɪz/",
+      "usIpa": "/prəˈɡres.ɪv ˈlen.zɪz/",
+      "enDef": "multifocal eyeglass lenses that transition smoothly from distance vision at the top to reading magnification at the bottom without visible dividing lines",
+      "zhDef": "渐进多焦点镜片（一副眼镜同时解决中老年人看远与老花看近需求，无需频繁摘戴老花镜）",
+      "example": "Fitting your parents with custom progressive lenses spares them from squinting at phone screens and medicine labels.",
+      "docQuote": "Directly buy and schedule the dental implant/cleaning, progressive lenses, firm-support latex/pocket-spring mattress",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "heatstroke",
+      "term": "heatstroke",
+      "forms": [
+        "heatstroke"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Emergency & Geriatric Medicine",
+      "ukIpa": "/ˈhiːt.strəʊk/",
+      "usIpa": "/ˈhiːt.stroʊk/",
+      "enDef": "a life-threatening medical emergency in which the body's temperature regulation fails in extreme heat, leading to organ failure and brain damage",
+      "zhDef": "热射病；重度中暑（酷暑天老年人因舍不得开空调在室内闷热引发的高致死率急症）",
+      "example": "Prepaying your parents' summer electricity bill prevents silent indoor geriatric heatstroke during July heatwaves.",
+      "docQuote": "Extreme indoor heat causes silent geriatric heatstroke, and freezing 5°C bedrooms spike morning blood pressure",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "white-lie",
+      "term": "white lie",
+      "forms": [
+        "white lie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Family Communication",
+      "ukIpa": "/ˌwaɪt ˈlaɪ/",
+      "usIpa": "/ˌwaɪt ˈlaɪ/",
+      "enDef": "a harmless or trivial fib told out of tact and kindness to spare someone's feelings or relieve their guilt about accepting help",
+      "zhDef": "善意的谎言（如告诉节俭的父母电费是“公司发的过期作废福利卡”，让他们安心开空调暖气）",
+      "example": "Telling a warm white lie about expiring company utility credits lets frugal parents run the air conditioner without guilt.",
+      "docQuote": "A harmless white lie about expiring company utility credits unlocks instant guilt-free comfort for frugal parents!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sense-of-agency",
+      "term": "sense of agency",
+      "forms": [
+        "sense of agency",
+        "agency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Psychology & Aging",
+      "ukIpa": "/ˌsens əv ˈeɪ.dʒən.si/",
+      "usIpa": "/ˌsens əv ˈeɪ.dʒən.si/",
+      "enDef": "the subjective feeling of being in control of one's own actions, decisions, and meaningful contributions to the world around one",
+      "zhDef": "自主掌控感；主体性；自我效能感（agency 此处为熟词僻义，不指“代理机构”，而指人的主观能动性与价值掌控感）",
+      "example": "Asking retired parents for culinary or practical advice preserves their dignity and sense of agency well into old age.",
+      "docQuote": "Letting parents contribute small, dignified wisdom keeps their sense of agency vibrant well into their seventies.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "antidote",
+      "term": "antidote",
+      "forms": [
+        "antidote"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Toxicology & Food Safety",
+      "ukIpa": "/ˈæn.tɪ.dəʊt/",
+      "usIpa": "/ˈæn.t̬ə.doʊt/",
+      "enDef": "a specific medical substance that counteracts and neutralizes a poison or toxin inside the body",
+      "zhDef": "解毒剂；特效解药（如久泡木耳产生的米酵菌酸毒素在医学上无特效解毒剂）",
+      "example": "Because bongkrekic acid from overnight-soaked wood-ear mushrooms has no clinical antidote, strict kitchen soaking limits are vital.",
+      "docQuote": "Burkholderia gladioli (米酵菌酸, heat-stable toxin in overnight soaked wood-ear mushrooms or wet rice noodles) has zero antidote and 40%+ fatality",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "quadrivalent",
+      "term": "quadrivalent",
+      "forms": [
+        "quadrivalent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Immunology & Preventive Medicine",
+      "ukIpa": "/ˌkwɒd.rɪˈveɪ.lənt/",
+      "usIpa": "/ˌkwɑː.drəˈveɪ.lənt/",
+      "enDef": "formulated to protect against four different strains or subtypes of a virus, such as two influenza A and two influenza B strains",
+      "zhDef": "四价的（如每年秋季为父母接种的四价流感疫苗，覆盖甲型与乙型四种流感病毒株）",
+      "example": "Booking an annual quadrivalent flu shot in October cuts winter pneumonia hospitalizations in older adults.",
+      "docQuote": "Escort parents for annual quadrivalent flu shot (and Shingrix / pneumococcal if due)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "frugality",
+      "term": "frugality",
+      "forms": [
+        "frugality",
+        "frugal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Generational Psychology",
+      "ukIpa": "/fruːˈɡæl.ə.ti/",
+      "usIpa": "/fruːˈɡæl.ə.t̬i/",
+      "enDef": "the habit of being extremely careful and sparing with money, food, and household resources",
+      "zhDef": "节俭；省吃俭用；俭朴（老一辈父母典型的生活习性，常因舍不得花钱而隐瞒病痛或抗拒开空调）",
+      "example": "Respecting your parents' lifelong frugality while prepaying their utility bills removes their guilt about running the air conditioner.",
+      "docQuote": "fierce frugality paired with silent pain tolerance",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "hypostatic",
+      "term": "hypostatic pneumonia",
+      "forms": [
+        "hypostatic pneumonia",
+        "hypostatic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Geriatric Orthopedics & Pulmonology",
+      "ukIpa": "/ˌhaɪ.pəʊˈstæt.ɪk njuːˈməʊ.ni.ə/",
+      "usIpa": "/ˌhaɪ.poʊˈstæt̬.ɪk nuːˈmoʊ.ni.ə/",
+      "enDef": "a severe lung infection caused by fluid and mucus pooling in the lower lungs when an older patient remains bedridden for a prolonged period",
+      "zhDef": "坠积性肺炎（高龄老人髋部骨折后长期卧床，导致肺底部分泌物淤积引发的致命性肺炎并发症）",
+      "example": "Early bathroom fall prevention saves seniors from hip fractures and the deadly cascade of hypostatic pneumonia.",
+      "docQuote": "Hypostatic pneumonia: Mucus pools in the lower lung lobes when unable to sit upright or cough forcefully.",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "embolism",
+      "term": "pulmonary embolism",
+      "forms": [
+        "pulmonary embolism",
+        "embolism"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Vascular & Emergency Medicine",
+      "ukIpa": "/ˈpʊl.mə.nər.i ˈem.bə.lɪ.zəm/",
+      "usIpa": "/ˈpʊl.mə.ner.i ˈem.bə.lɪ.zəm/",
+      "enDef": "a life-threatening blockage in one of the pulmonary arteries in the lungs, usually caused by blood clots traveling from deep veins in the legs",
+      "zhDef": "肺栓塞（下肢深静脉血栓脱落并随血流堵塞肺动脉所引发的急危重症）",
+      "example": "Prolonged immobilization after a fracture sharply elevates the risk of deep vein thrombosis and pulmonary embolism.",
+      "docQuote": "Deep vein thrombosis & pulmonary embolism: Venous stasis clots break loose and block pulmonary arteries.",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "orthostatic",
+      "term": "orthostatic hypotension",
+      "forms": [
+        "orthostatic",
+        "postural hypotension"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Cardiovascular & Geriatric Medicine",
+      "ukIpa": "/ˌɔː.θəˈstæt.ɪk ˌhaɪ.pəʊˈten.ʃən/",
+      "usIpa": "/ˌɔːr.θəˈstæt̬.ɪk ˌhaɪ.poʊˈten.ʃən/",
+      "enDef": "a sudden drop in blood pressure that occurs when a person stands up quickly from lying down or sitting, causing dizziness or fainting",
+      "zhDef": "体位性低血压；直立性低血压（夜间起床过猛导致脑供血一过性不足、眼前发黑摔倒的常见诱因）",
+      "example": "Pausing on the edge of the bed for thirty seconds prevents dizziness from postural hypotension during nighttime bathroom trips.",
+      "docQuote": "especially if they take antihypertensives or prostate alpha-blockers for BPH, which causes postural hypotension",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "atherosclerotic",
+      "term": "atherosclerotic",
+      "forms": [
+        "atherosclerotic",
+        "atherosclerotic plaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Cardiovascular Medicine",
+      "ukIpa": "/ˌæθ.ər.əʊ.skləˈrɒt.ɪk/",
+      "usIpa": "/ˌæθ.ɚ.oʊ.skləˈrɑː.t̬ɪk/",
+      "enDef": "relating to the buildup of cholesterol, fats, and inflammatory cells inside arterial walls that narrows arteries and triggers strokes or heart attacks",
+      "zhDef": "动脉粥样硬化的（指低密度脂蛋白胆固醇在血管壁沉积形成斑块的过程）",
+      "example": "Keeping low-density lipoprotein cholesterol strictly within target range slows the progression of atherosclerotic plaque in the carotid arteries.",
+      "docQuote": "LDL-C is the direct raw material of atherosclerotic plaque",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "postprandial",
+      "term": "postprandial",
+      "forms": [
+        "postprandial",
+        "postprandial glucose"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Endocrinology & Metabolism",
+      "ukIpa": "/ˌpəʊstˈpræn.di.əl/",
+      "usIpa": "/ˌpoʊstˈpræn.di.əl/",
+      "enDef": "occurring or measured after eating a meal, especially two-hour blood sugar levels",
+      "zhDef": "餐后的（特指餐后2小时血糖监测，对主食精制碳水偏高的中国中老年人筛查早期糖尿病至关重要）",
+      "example": "Refined carbohydrate breakfasts like white rice porridge often trigger steep postprandial glucose spikes even when fasting sugar appears normal.",
+      "docQuote": "Chinese diets (white porridge, noodles, steamed buns) spike 2-hour postprandial glucose; testing fasting glucose alone misses over 40% of early Type-2 diabetes!",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "osteoporosis",
+      "term": "osteoporosis",
+      "forms": [
+        "osteoporosis",
+        "osteoporotic",
+        "osteopenia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "medical",
+      "domain": "Endocrinology & Bone Health",
+      "ukIpa": "/ˌɒs.ti.əʊ.pəˈrəʊ.sɪs/",
+      "usIpa": "/ˌɑː.sti.oʊ.pəˈroʊ.sɪs/",
+      "enDef": "a medical condition in which bones lose mineral density and structural micro-architecture, becoming brittle and fragile enough to fracture from a minor fall",
+      "zhDef": "骨质疏松症（60岁以上尤其是绝经后女性高发的骨密度流失症，需通过双能X线DEXA精准筛查）",
+      "example": "A central DEXA scan of the lumbar spine and femoral neck is the clinical gold standard for diagnosing osteoporosis.",
+      "docQuote": "Lumbar spine + femoral neck T-score >= -1.0 normal; -1.0 to -2.5 osteopenia; <= -2.5 osteoporosis",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "adenomatous",
+      "term": "adenomatous polyp",
+      "forms": [
+        "adenomatous polyps",
+        "adenomatous"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Gastroenterology & Oncology",
+      "ukIpa": "/ˌæd.əˈnəʊ.mə.təs ˈpɒl.ɪp/",
+      "usIpa": "/ˌæd.əˈnoʊ.mə.t̬əs ˈpɑː.lɪp/",
+      "enDef": "a benign precancerous growth on the inner lining of the colon or rectum that can gradually transform into colorectal cancer if left unremoved",
+      "zhDef": "腺瘤性息肉（结直肠癌最主要的癌前病变，通过一次无痛肠镜微创切除即可直接阻断癌变路径）",
+      "example": "Removing benign adenomatous polyps during a baseline colonoscopy prevents the vast majority of future colorectal cancers.",
+      "docQuote": "85% of colon cancers evolve slowly over 8–10 years from benign adenomatous polyps — snipping one polyp during a 20-minute painless scope literally deletes future cancer",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "polypharmacy",
+      "term": "polypharmacy",
+      "forms": [
+        "polypharmacy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Geriatric Pharmacology",
+      "ukIpa": "/ˌpɒl.iˈfɑː.mə.si/",
+      "usIpa": "/ˌpɑː.liˈfɑːr.mə.si/",
+      "enDef": "the concurrent use of multiple medications or supplements by a single patient, which increases the risk of dangerous drug interactions and organ toxicity in older adults",
+      "zhDef": "多重用药（老年人同时服用多种慢病处方药、中成药或偏方，极易引发漏服重服、药物相互作用及肝肾损伤）",
+      "example": "Auditing every pill box in your parents' cabinet is the first step in managing polypharmacy safely.",
+      "docQuote": "Polypharmacy Safety & Anti-Sarcopenia Nutrition",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "phacoemulsification",
+      "term": "phacoemulsification",
+      "forms": [
+        "phacoemulsification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "Ophthalmology",
+      "ukIpa": "/ˌfæ.kəʊ.ɪˌmʌl.sɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌfeɪ.koʊ.ɪˌmʌl.sə.fəˈkeɪ.ʃən/",
+      "enDef": "modern micro-incision cataract surgery in which an ultrasonic probe emulsifies the cloudy natural lens before replacing it with a clear artificial intraocular lens",
+      "zhDef": "白内障超声乳化术（现代眼科微创手术，仅需约2毫米切口即可乳化吸出混浊晶状体并植入人工晶体，无需等白内障“熟透”）",
+      "example": "Modern phacoemulsification restores crisp vision in ten minutes without waiting for a cataract to become overripe.",
+      "docQuote": "today's phacoemulsification + intraocular lens implantation takes 10 minutes through a 2.2 mm micro-incision!",
+      "sourceModule": "01-CARING-FOR-AGING-PARENTS-HEALTH-AND-HEART"
+    },
+    {
+      "id": "severance",
+      "term": "severance",
+      "forms": [
+        "severance",
+        "economic severance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "PRC Labor Law",
+      "ukIpa": "/ˈsev.ər.əns/",
+      "usIpa": "/ˈsev.ɚ.əns/",
+      "enDef": "statutory or negotiated monetary compensation paid by an employer to an employee upon termination of an employment contract",
+      "zhDef": "离职经济补偿金；遣散费（《劳动合同法》框架下的 N、N+1 经济补偿或 2N 违法解除赔偿金）",
+      "example": "Knowing how your twelve-month average pre-tax income is calculated gives you calm leverage during severance negotiations.",
+      "docQuote": "PRC Labor Contract Law Decoded: N, N+1, and 2N Severance Math",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "unilateral",
+      "term": "unilateral",
+      "forms": [
+        "unilateral",
+        "unilaterally"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "PRC Labor & Contract Law",
+      "ukIpa": "/ˌjuː.nɪˈlæt.ər.əl/",
+      "usIpa": "/ˌjuː.nəˈlæt̬.ɚ.əl/",
+      "enDef": "performed or imposed by one party alone without obtaining the mutual agreement of the other party",
+      "zhDef": "单方面的；单方强推的（如用人单位未经协商一致擅自单方降薪、调岗或解除劳动合同）",
+      "example": "Under Article 35 of the PRC Labor Contract Law, a unilateral pay cut without written employee consent is legally invalid.",
+      "docQuote": "Deliver a polite written Letter of Objection within 3 business days, continue reporting to your original seat and performing duties diligently, and never silently accept unilateral pay cuts",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "constructive-dismissal",
+      "term": "constructive dismissal",
+      "forms": [
+        "constructive dismissal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "PRC Labor Law",
+      "ukIpa": "/kənˌstrʌk.tɪv dɪˈsmɪs.əl/",
+      "usIpa": "/kənˌstrʌk.tɪv dɪˈsmɪs.əl/",
+      "enDef": "a termination initiated by the employee in response to a fundamental statutory breach by the employer, such as withholding wages or failing to pay social insurance, which still entitles the worker to full economic severance",
+      "zhDef": "被迫解除劳动合同（《劳动合同法》第38条，因用人单位拖欠工资或未依法缴纳社保等过错，劳动者提出解除仍可获 N 倍经济补偿）",
+      "example": "Before invoking constructive dismissal for unpaid social insurance, always deliver a formal written notice giving the employer a chance to cure.",
+      "docQuote": "Constructive Dismissal for Employer Default",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "compensatory",
+      "term": "compensatory",
+      "forms": [
+        "compensatory",
+        "compensatory rest",
+        "compensatory time off"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Working Hours & Overtime Law",
+      "ukIpa": "/kəmˈpen.sə.tər.i/",
+      "usIpa": "/kəmˈpen.sə.tɔːr.i/",
+      "enDef": "given to make up for time worked beyond normal hours or for a loss suffered, such as rest days arranged in lieu of weekend overtime pay",
+      "zhDef": "补偿性的；调休补休的（根据《劳动法》第44条，休息日加班可安排1:1补休，但工作日延时加班与法定节假日加班不可用调休抵扣）",
+      "example": "Statutory public holiday overtime must be paid at three hundred percent cash wage and cannot be replaced with compensatory rest.",
+      "docQuote": "Employer must either arrange 1:1 compensatory rest or pay 200% daily/hourly wage.",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "admissible",
+      "term": "admissible",
+      "forms": [
+        "admissible",
+        "admissible civil evidence"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Civil & Labor Procedure",
+      "ukIpa": "/ədˈmɪs.ə.bəl/",
+      "usIpa": "/ədˈmɪs.ə.bəl/",
+      "enDef": "legally valid and acceptable for consideration by a court or arbitration tribunal as proof of a fact",
+      "zhDef": "（证据在法庭或仲裁庭上）可采信的，具有法律证明效力的",
+      "example": "An audio recording of a termination conversation in which you directly participated is admissible civil evidence in labor arbitration.",
+      "docQuote": "recording a one-on-one workplace conversation to which you yourself are a party (without planting hidden bugs in others' offices) is lawful admissible civil evidence in PRC labor arbitration!",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "absenteeism",
+      "term": "absenteeism",
+      "forms": [
+        "absenteeism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PRC Labor Law",
+      "ukIpa": "/ˌæb.sənˈtiː.ɪ.zəm/",
+      "usIpa": "/ˌæb.sənˈtiː.ɪ.zəm/",
+      "enDef": "the failure to report to work as scheduled without a valid reason, which unscrupulous employers sometimes fabricate by locking out an employee's badge and accounts",
+      "zhDef": "旷工；无故缺勤（部分企业在裁员纠纷中通过突然断网删门禁企图伪造“连续旷工违纪”的常见陷阱）",
+      "example": "Sending a same-day China Post EMS attendance notice neutralizes any fabricated absenteeism claim after an overnight badge lockout.",
+      "docQuote": "That single RMB 20 EMS envelope completely neutralizes any \"3-day absenteeism\" fabrication.",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "arbitration",
+      "term": "labor arbitration",
+      "forms": [
+        "labor arbitration",
+        "arbitration",
+        "arbitrator"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "PRC Dispute Resolution",
+      "ukIpa": "/ˈleɪ.bər ˌɑː.bɪˈtreɪ.ʃən/",
+      "usIpa": "/ˈleɪ.bɚ ˌɑːr.bəˈtreɪ.ʃən/",
+      "enDef": "the mandatory, zero-fee statutory tribunal process through which employment disputes are heard and resolved before either party may appeal to a people's court",
+      "zhDef": "劳动人事争议仲裁（中国劳动维权的法定前置程序，完全免收受理费，法定审限45天）",
+      "example": "Filing for labor arbitration costs zero yuan and prompts most employers to settle before the formal hearing.",
+      "docQuote": "Most engineers fear labor arbitration simply because they have never seen inside the process.",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "liquidated-damages",
+      "term": "liquidated damages",
+      "forms": [
+        "liquidated damages"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Contract & Non-Compete Law",
+      "ukIpa": "/ˌlɪk.wɪ.deɪ.tɪd ˈdæm.ɪ.dʒɪz/",
+      "usIpa": "/ˌlɪk.wə.deɪ.t̬ɪd ˈdæm.ɪ.dʒɪz/",
+      "enDef": "a specific monetary sum written into a contract in advance to be paid as a penalty if one party breaches a clause such as a non-compete obligation or lease term",
+      "zhDef": "违约金（合同预先约定的违约赔偿数额；若竞业限制协议约定的违约金畸高，可依《民法典》第585条请求法院或仲裁庭调低）",
+      "example": "Courts can reduce excessive liquidated damages in a non-compete contract when the employer paid minimal monthly compensation.",
+      "docQuote": "Under Civil Code Art. 585, if sued, formally petition the arbitrator/court to reduce excessive liquidated damages based on low actual compensation & non-executive status",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "sublessor",
+      "term": "sublessor",
+      "forms": [
+        "sublessor",
+        "sublessors",
+        "sublease"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Real Estate & Tenancy Law",
+      "ukIpa": "/ˌsʌb.leˈsɔːr/",
+      "usIpa": "/ˌsʌbˈles.ɔːr/",
+      "enDef": "an intermediate tenant or property operator who rents an apartment from the property owner and re-rents it to a secondary tenant",
+      "zhDef": "二房东；转租人（签约前必须核验大房东书面同意转租证明及主合同剩余租期，严防“高收低租”卷款跑路）",
+      "example": "Never sign an apartment sublease without inspecting the owner's written authorization and the expiration date of the master lease.",
+      "docQuote": "By PRC Civil Code Art. 717, any sublease period exceeding the sublessor's remaining master lease term is legally unenforceable against the true owner!",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "rescission",
+      "term": "rescission",
+      "forms": [
+        "rescission",
+        "contract rescission"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "PRC Civil Code & Tenancy",
+      "ukIpa": "/rɪˈsɪʒ.ən/",
+      "usIpa": "/rɪˈsɪʒ.ən/",
+      "enDef": "the statutory cancellation or unwinding of a contract that restores both parties to their original positions, such as when a rented apartment fails indoor air safety standards",
+      "zhDef": "合同解除（如承租房屋甲醛严重超标危及健康时，承租人依法享有的单方法定解除权并要求退还全部押金租金）",
+      "example": "Documenting indoor formaldehyde above the national threshold entitles a tenant to immediate contract rescission and a full deposit refund.",
+      "docQuote": "leasing an uninhabitable formaldehyde-exceeding apartment entitles the tenant to immediate contract rescission + full deposit/rent refund!",
+      "sourceModule": "02-ADULT-LEGAL-LITERACY-WORK-RENT-AND-CONTRACTS"
+    },
+    {
+      "id": "nominal",
+      "term": "nominal",
+      "forms": [
+        "nominal",
+        "nominal legal representative",
+        "nominal legal rep"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Corporate & Civil Liability",
+      "ukIpa": "/ˈnɒm.ɪ.nəl/",
+      "usIpa": "/ˈnɑː.mə.nəl/",
+      "enDef": "existing in registered name only without holding real ownership, control, or financial benefit, while still bearing full statutory liability before courts and tax authorities",
+      "zhDef": "挂名的；名义上的（如“挂名法定代表人”或“挂名股东”，虽无实际收益却需承担公司债务限高令与出资加速到期风险）",
+      "example": "Acting as a nominal legal representative for a relative's company exposes your personal credit and travel freedom to court enforcement.",
+      "docQuote": "Nominal Legal Representative or Shareholder",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "illicit",
+      "term": "illicit",
+      "forms": [
+        "illicit"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Financial Crime & Compliance",
+      "ukIpa": "/ɪˈlɪs.ɪt/",
+      "usIpa": "/ɪˈlɪs.ɪt/",
+      "enDef": "unlawful, forbidden by statute, or originating from criminal activities such as telecom fraud or money laundering",
+      "zhDef": "非法的；违法的；涉诈黑钱的（如电诈跑分或地下钱庄对敲换汇中的涉案资金）",
+      "example": "Allowing illicit funds to pass through your personal debit card can trigger a five-year nationwide banking freeze.",
+      "docQuote": "Even with zero criminal intent, if illicit telecom-fraud or Underground FX funds touch your card, all debit cards, WeChat Pay, and Alipay under your ID are frozen nationwide for 5 years",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "counterparty",
+      "term": "counterparty",
+      "forms": [
+        "counterparty"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Banking & Foreign Exchange",
+      "ukIpa": "/ˈkaʊn.təˌpɑː.ti/",
+      "usIpa": "/ˈkaʊn.t̬ɚˌpɑːr.t̬i/",
+      "enDef": "the other person or entity on the opposite side of a financial transaction or currency transfer",
+      "zhDef": "交易对手方；转账对手（私下换汇中，境内人民币对手方账户极易牵连电诈洗钱链条导致司法冻卡）",
+      "example": "In private currency swaps, you have no way to verify whether the domestic counterparty account is linked to telecom fraud.",
+      "docQuote": "First, the domestic RMB counterparty leg is frequently tainted by telecom-fraud money laundering, instantly freezing your domestic bank cards",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "on-lending",
+      "term": "on-lending",
+      "forms": [
+        "on-lending"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Private Lending Law",
+      "ukIpa": "/ˈɒnˌlen.dɪŋ/",
+      "usIpa": "/ˈɑːnˌlen.dɪŋ/",
+      "enDef": "the unlawful practice of borrowing funds from a bank credit card or consumer loan platform and re-lending that money to another individual",
+      "zhDef": "套取信贷资金转贷（刷信用卡、花呗或消费贷借给亲友，依最高法民间借贷司法解释第13条属合同无效，甚至涉嫌高利转贷罪）",
+      "example": "Supreme Court rules render a private loan agreement void whenever the lender engages in on-lending using bank credit.",
+      "docQuote": "on-lending funds drawn from bank credit, Huabei, or consumer loans renders the private lending contract legally VOID",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "statute-of-limitations",
+      "term": "statute of limitations",
+      "forms": [
+        "statute of limitations",
+        "Statute of Limitations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "PRC Civil Procedure",
+      "ukIpa": "/ˌstætʃ.uːt əv ˌlɪm.ɪˈteɪ.ʃənz/",
+      "usIpa": "/ˌstætʃ.uːt əv ˌlɪm.əˈteɪ.ʃənz/",
+      "enDef": "the maximum statutory time period after a maturity date or legal breach within which a creditor may file a lawsuit to enforce repayment",
+      "zhDef": "诉讼时效（《民法典》第188条规定的普通民事权利三年诉讼保护期，借条写明还款日方可清晰起算）",
+      "example": "Writing a specific repayment date on a loan note establishes a clear starting point for the three-year statute of limitations.",
+      "docQuote": "Triggers clear 3-year Statute of Limitations (Civil Code Art. 188) and default overdue interest from day one after maturity",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "non-formulary",
+      "term": "non-formulary",
+      "forms": [
+        "non-formulary",
+        "Non-Formulary"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Auto & Medical Insurance",
+      "ukIpa": "/ˌnɒnˈfɔː.mjə.lər.i/",
+      "usIpa": "/ˌnɑːnˈfɔːr.mjə.ler.i/",
+      "enDef": "referring to imported medications, surgical plates, or ICU consumables that sit outside the public medical insurance reimbursement catalog",
+      "zhDef": "医保目录外的；自费药械的（购买车险三者险时必配“医保外用药责任险”附加险，以防人伤事故中自费进口耗材由车主个人承担）",
+      "example": "Adding an inexpensive non-formulary drug rider to your auto liability policy covers imported orthopedic hardware in an injury crash.",
+      "docQuote": "always buy RMB 3,000,000 to 5,000,000 Commercial Third-Party Liability Insurance PLUS the RMB 30–50 rider for Non-Formulary Medical Expense Rider",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "superheated",
+      "term": "superheated",
+      "forms": [
+        "superheated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "High-Rise Fire Safety",
+      "ukIpa": "/ˌsuː.pəˈhiː.tɪd/",
+      "usIpa": "/ˌsuː.pɚˈhiː.t̬ɪd/",
+      "enDef": "heated to an extreme, lethal temperature capable of scorching the human airway upon a single breath during a building fire",
+      "zhDef": "超高温的；过热的（高层建筑火灾烟囱效应下楼梯间内的剧毒超高温浓烟，是火场致死的首要元凶）",
+      "example": "Never open a hot apartment front door during a downstairs fire, as superheated toxic smoke rises through stairwells in seconds.",
+      "docQuote": "80%+ of fire deaths are caused not by flames, but by 3 minutes of inhaling superheated carbon monoxide and hydrogen cyanide smoke",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "respirator",
+      "term": "smoke respirator",
+      "forms": [
+        "smoke respirator",
+        "smoke respirators",
+        "respirator",
+        "respirators"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Fire & Emergency Gear",
+      "ukIpa": "/ˈsməʊk ˈres.pɪ.reɪ.tər/",
+      "usIpa": "/ˈsmoʊk ˈres.pə.reɪ.t̬ɚ/",
+      "enDef": "a heat-resistant protective hood fitted with a chemical filtration canister that blocks carbon monoxide and toxic smoke particles during fire evacuation",
+      "zhDef": "过滤式消防自救呼吸器；防烟面罩（国标3C认证 TZL30 逃生面罩，可提供30分钟一氧化碳与毒烟过滤防护）",
+      "example": "Keep certified TZL30 smoke respirators right on the bedroom nightstand rather than buried inside a hallway closet.",
+      "docQuote": "put on your TZL30 filtering smoke respirator, close the door, and walk rapidly down to ground level.",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "bolus",
+      "term": "bolus",
+      "forms": [
+        "bolus"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "medical",
+      "domain": "First Aid & Airway Rescue",
+      "ukIpa": "/ˈbəʊ.ləs/",
+      "usIpa": "/ˈboʊ.ləs/",
+      "enDef": "a chewed mass or solid piece of food that can lodge in the throat and cause complete airway obstruction",
+      "zhDef": "食团；异物团块（海姆立克急救法通过向内上方冲击膈肌产生气流，将卡在气道内的食物团块弹出）",
+      "example": "Rapid inward-and-upward abdominal thrusts force air from the lungs to expel a lodged food bolus from the trachea.",
+      "docQuote": "deliver sharp inward-and-upward abdominal thrusts until the bolus pops out!",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    },
+    {
+      "id": "tamper-evident",
+      "term": "tamper-evident",
+      "forms": [
+        "tamper-evident"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Information Security & Continuity",
+      "ukIpa": "/ˈtæm.pər ˌev.ɪ.dənt/",
+      "usIpa": "/ˈtæm.pɚ ˌev.ə.dənt/",
+      "enDef": "designed with a physical seal or sticker that leaves an unmistakable visible trace if opened, protecting privacy during everyday life while allowing emergency access in a crisis",
+      "zhDef": "防拆封条的；开启留痕的（用于封装家庭应急锦囊中的主密码恢复卡，兼顾日常隐私保护与突发失能时的平滑移交）",
+      "example": "Store your master password recovery kit inside a tamper-evident envelope so your family can unlock accounts only during a medical emergency.",
+      "docQuote": "sealed with a signed tamper-evident sticker to be opened only in medical incapacitation or crisis.",
+      "sourceModule": "03-FINANCIAL-RED-LINES-AND-EMERGENCY-READINESS"
+    }
+  ]
+}

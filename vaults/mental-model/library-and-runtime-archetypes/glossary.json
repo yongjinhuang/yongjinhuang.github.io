@@ -1,0 +1,729 @@
+{
+  "category": "library-and-runtime-archetypes",
+  "title": "Library & Runtime Archetypes Glossary",
+  "description": "Cambridge-grade bilingual lexicon of middleware continuations, microkernel inversion of control, AST compilation pipelines, and backpressured stream mechanics.",
+  "entries": [
+    {
+      "id": "boil-down-to",
+      "term": "boil down to sth",
+      "forms": [
+        "boils down to",
+        "boil down to",
+        "boiled down to",
+        "boiling down to"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "usIpa": "/ˌbɔɪl ˈdaʊn tuː/",
+      "enDef": "to have a single underlying principle, structure, or essential cause once surface complexity and secondary details are stripped away",
+      "zhDef": "归根结底是；本质上归结为；浓缩为",
+      "example": "Most distributed consensus bugs boil down to assumptions about clock synchronization or message ordering.",
+      "docQuote": "Package registries host millions of libraries, yet almost every runtime tool in modern software boils down to one of four irreducible control-flow skeletons.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌɪr.ɪˈdʒuː.sə.bəl/",
+      "usIpa": "/ˌɪr.əˈduː.sə.bəl/",
+      "enDef": "impossible to simplify, decompose, or make smaller without losing its fundamental structure or meaning",
+      "zhDef": "不可化约的；无法再简化的；最底层的",
+      "example": "Network latency across continents imposes an irreducible physical floor on synchronous database replication.",
+      "docQuote": "Package registries host millions of libraries, yet almost every runtime tool in modern software boils down to one of four irreducible control-flow skeletons.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "peel-back",
+      "term": "peel back sth",
+      "forms": [
+        "peel back",
+        "Peel back",
+        "peels back",
+        "peeled back",
+        "peeling back"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌpiːl ˈbæk/",
+      "usIpa": "/ˌpiːl ˈbæk/",
+      "enDef": "to remove outer layers of syntax, branding, or wrapper code in order to examine the real mechanism underneath",
+      "zhDef": "剥开（表层）；揭开……的外壳以看清内核",
+      "example": "When you peel back the decorator syntax in Python, you find ordinary higher-order functions wrapping callables.",
+      "docQuote": "Stop memorizing ephemeral API syntax—once you peel back the marketing skin and spot which skeleton sits under the hood, an unfamiliar 50,000-line dependency collapses into a ten-line invariant you already own.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "under-the-hood",
+      "term": "under the hood",
+      "forms": [
+        "under the hood",
+        "Under the hood",
+        "Under the Hood"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌʌn.də ðə ˈhʊd/",
+      "usIpa": "/ˌʌn.dɚ ðə ˈhʊd/",
+      "enDef": "at the internal implementation level of a software system, hidden beneath its public user interface or API surface",
+      "zhDef": "在底层；在内部实现中；在引擎盖下",
+      "example": "Although async/await reads like synchronous code, under the hood the compiler lowers it into a state machine.",
+      "docQuote": "Watch 50,000 lines of package machinery snap into its isomorphic archetype and inspect the exact 10-line micro-implementation driving it under the hood.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade-as",
+      "term": "masquerade as sth",
+      "forms": [
+        "masquerade as",
+        "masquerades as",
+        "masquerading as",
+        "masqueraded as"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌmæs.kəˈreɪd æz/",
+      "usIpa": "/ˌmæs.kəˈreɪd æz/",
+      "enDef": "to present itself as something new or different while actually operating on a familiar or disguised mechanism",
+      "zhDef": "伪装成；乔装成；打着……的幌子出现",
+      "example": "Many configuration files masquerade as simple key-value lists until teams bolt loops and conditionals onto them.",
+      "docQuote": "Instead, they masquerade as novel paradigms while re-implementing one of four canonical skeletons with fresher ergonomics or stricter types.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonical",
+        "Canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "accepted as the standard, authoritative, and normalized form to which alternative representations are reduced",
+      "zhDef": "标准的；规范化的；权威经典的",
+      "example": "Converting every incoming timestamp to UTC at the API gateway establishes one canonical time format across services.",
+      "docQuote": "Instead, they masquerade as novel paradigms while re-implementing one of four canonical skeletons with fresher ergonomics or stricter types.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "escape-hatch",
+      "term": "escape hatch",
+      "forms": [
+        "escape hatch",
+        "escape hatches",
+        "Escape Hatch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "usIpa": "/ɪˈskeɪp ˌhætʃ/",
+      "enDef": "a deliberate low-level API that lets developers bypass a high-level abstraction when an edge case exceeds what the wrapper can express",
+      "zhDef": "逃生舱口；底层逃生通道（高层抽象遇到边界场景时直达原语的后门接口）",
+      "example": "A good ORM handles ninety percent of CRUD queries cleanly while providing a parameterized SQL escape hatch for complex window functions.",
+      "docQuote": "When a production bug strikes or an abstraction leaks, documentation stops helping; only your mental model of the underlying execution topology tells you where state lives, who owns the call stack, and where the escape hatch hides.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "continuation",
+      "term": "continuation",
+      "forms": [
+        "continuation",
+        "continuations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/kənˌtɪn.juˈeɪ.ʃən/",
+      "usIpa": "/kənˌtɪn.juˈeɪ.ʃən/",
+      "enDef": "an executable representation of 'the rest of the computation' from a given pause point, passed as a function such as next()",
+      "zhDef": "续延；延续体（将当前暂停点之后的剩余计算封装为可调用函数的控制流原语）",
+      "example": "In Koa middleware, invoking next() invokes the continuation representing every downstream layer in the request pipeline.",
+      "docQuote": "Middleware is not a flat assembly line; it is a Russian doll of suspended continuations.",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "unwind",
+      "term": "unwind",
+      "forms": [
+        "unwind",
+        "unwinds",
+        "unwound",
+        "unwinding"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ʌnˈwaɪnd/",
+      "usIpa": "/ʌnˈwaɪnd/",
+      "enDef": "to pop suspended stack frames in reverse order as nested calls return or an exception propagates outward, running cleanup blocks along the way",
+      "zhDef": "（调用栈）回退，展开，逐层退出并执行清理逻辑",
+      "example": "Placing lock release inside a finally block guarantees the mutex is freed even if the call stack unwinds on an unhandled error.",
+      "docQuote": "Because each outer function pauses on the call stack at await next(), local variables declared before next() remain alive in closure memory when control unwinds after next().",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "short-circuit",
+      "term": "short-circuit",
+      "forms": [
+        "short-circuits",
+        "short-circuit",
+        "short-circuited",
+        "short-circuiting"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ˌʃɔːtˈsɜː.kɪt/",
+      "usIpa": "/ˌʃɔːrtˈsɝː.kɪt/",
+      "enDef": "to terminate a pipeline or evaluation early and return immediately without invoking remaining downstream stages",
+      "zhDef": "短路；提前终止并返回（跳过后续阶段）",
+      "example": "An authentication guard short-circuits unauthenticated traffic with a 401 status before expensive database handlers ever run.",
+      "docQuote": "Watch the request photon dive inward (1 → 2 → 3 → 4) before await next() and unwind outward (4 → 3 → 2 → 1) in strict LIFO lockstep with the live Call-Stack Tower—even when an inner ring short-circuits or throws!",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "cross-cutting-concern",
+      "term": "cross-cutting concern",
+      "forms": [
+        "cross-cutting concerns",
+        "cross-cutting concern"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ˌkrɒsˈkʌt.ɪŋ kənˈsɜːn/",
+      "usIpa": "/ˌkrɑːsˈkʌt̬.ɪŋ kənˈsɝːn/",
+      "enDef": "an operational capability—such as tracing, authentication, rate limiting, or error formatting—that applies across many modules rather than belonging to one domain feature",
+      "zhDef": "横切关注点（跨越多个业务模块的日志、鉴权、限流等通用工程逻辑）",
+      "example": "Centralizing request tracing as a cross-cutting concern in outer middleware keeps business handlers free of boilerplate timers.",
+      "docQuote": "An outer ring executes first on the way in and last on the way out—making it the natural home for cross-cutting concerns whose blast radius spans the entire transaction:",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius",
+        "Blast Radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of users, requests, or subsystems affected when a component executes, misbehaves, or fails",
+      "zhDef": "爆炸半径；故障波及范围；影响面",
+      "example": "Partitioning tenants onto isolated worker pools shrinks the blast radius of a noisy-neighbor traffic spike.",
+      "docQuote": "An outer ring executes first on the way in and last on the way out—making it the natural home for cross-cutting concerns whose blast radius spans the entire transaction:",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪk/",
+      "enDef": "having the exact same underlying structure and operational behavior despite using different surface names, syntax, or host languages",
+      "zhDef": "同构的（表面语法不同但底层结构与机制完全等价的）",
+      "example": "Python generator dependencies with yield and Koa async middleware rings are isomorphic patterns for resource lifecycle scoping.",
+      "docQuote": "Compare how three radically different ecosystems spell the exact same isomorphic continuation wrapper:",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "non-idempotent",
+        "Non-Idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Control Flow & Continuations",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same system state whether an operation is executed once or retried multiple times with identical input",
+      "zhDef": "幂等的（重复执行多次与执行一次产生完全相同系统状态的）",
+      "example": "Attaching a unique idempotency key ensures that retrying a timed-out payment request remains idempotent and never double-charges the card.",
+      "docQuote": "Unless downstream mutations are strictly idempotent—or compose() enforces the i <= cursor guard shown above—partial headers and duplicate ledger writes corrupt the response.",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "paper-over",
+      "term": "paper over sth",
+      "forms": [
+        "papers over",
+        "paper over",
+        "papering over",
+        "Papering Over",
+        "papered over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌpeɪ.pər ˈəʊ.vər/",
+      "usIpa": "/ˌpeɪ.pɚ ˈoʊ.vɚ/",
+      "enDef": "to hide or mask the visible symptoms of a deeper bug or structural flaw without fixing its underlying cause",
+      "zhDef": "掩盖，粉饰，糊弄过去（只遮蔽表面症状而不解决根本缺陷）",
+      "example": "Wrapping a flaky query in a silent catch block merely papers over connection pool exhaustion until production traffic peaks.",
+      "docQuote": "When an inner ring catches an error and swallows it instead of rethrowing (or setting a canonical error status on ctx), it papers over the failure.",
+      "sourceModule": "01-THE-ONION-MIDDLEWARE-AND-INTERCEPTOR-CONTINUATIONS"
+    },
+    {
+      "id": "microkernel",
+      "term": "microkernel",
+      "forms": [
+        "microkernel",
+        "microkernels",
+        "Microkernel",
+        "Microkernels"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ˈmaɪ.krəʊˌkɜː.nəl/",
+      "usIpa": "/ˈmaɪ.kroʊˌkɝː.nəl/",
+      "enDef": "a minimal software core that manages only lifecycle scheduling and hook dispatch while delegating domain features to external plugins",
+      "zhDef": "微内核（仅冻结核心生命周期总线而将特性全部外置给插件的架构模式）",
+      "example": "Because Rollup is architected as a microkernel, support for new asset formats ships as standalone plugins without modifying bundler core.",
+      "docQuote": "Monoliths rot because every new feature edits the core; microkernels endure because their core knows when milestones happen, never what happens inside them.",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "inversion-of-control",
+      "term": "inversion of control",
+      "forms": [
+        "inversion of control",
+        "Inversion of control",
+        "Inversion of Control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ɪnˈvɜː.ʃən əv kənˈtrəʊl/",
+      "usIpa": "/ɪnˈvɝː.ʒən əv kənˈtroʊl/",
+      "enDef": "an architectural principle in which a host framework owns the execution loop and invokes user-supplied callbacks or plugins at predefined milestones",
+      "zhDef": "控制反转（IoC，由宿主框架掌控执行主循环并在特定生命周期回调用户代码的原则）",
+      "example": "Testing frameworks rely on inversion of control: you declare test functions, and the runner decides when to set up fixtures and execute them.",
+      "docQuote": "Freeze a tiny lifecycle bus, surrender policy to tapped hooks via inversion of control, and ten years of unforeseeable features snap in with zero diffs to the kernel.",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal",
+        "orthogonality",
+        "Orthogonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "designed so that independent dimensions or components can vary freely without creating unintended side effects in one another",
+      "zhDef": "正交的；互不耦合的（各维度彼此独立、修改其一不会牵连其他的）",
+      "example": "Keeping transport compression orthogonal to business serialization lets you swap gzip for zstd without touching domain models.",
+      "docQuote": "That orthogonality lets Vite compile Vue, Svelte, MDX, and WebAssembly despite its core containing zero syntax rules for any of them.",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "extensibility",
+      "term": "extensibility",
+      "forms": [
+        "extensibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ɪkˌsten.səˈbɪl.ə.ti/",
+      "usIpa": "/ɪkˌsten.səˈbɪl.ə.t̬i/",
+      "enDef": "the capacity of a system to accommodate new capabilities and integrations cleanly without modifying its foundational code",
+      "zhDef": "可扩展性（无需改动核心源码即可平滑接入新能力的架构属性）",
+      "example": "ProseMirror achieves remarkable extensibility by treating collaborative cursors, tables, and slash menus as external transaction plugins.",
+      "docQuote": "Inversion of control buys radical extensibility, but three architectural failure modes can still make builds and editors grind to a halt:",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "grind-to-a-halt",
+      "term": "grind to a halt",
+      "forms": [
+        "grind to a halt",
+        "grinds to a halt",
+        "ground to a halt",
+        "grinding to a halt"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ˌɡraɪnd tuː ə ˈhɒlt/",
+      "usIpa": "/ˌɡraɪnd tuː ə ˈhɑːlt/",
+      "enDef": "to lose momentum progressively under contention, resource exhaustion, or overhead until forward progress stops altogether",
+      "zhDef": "逐渐陷入停顿；因过载或阻塞而彻底卡死",
+      "example": "Without connection timeouts, a single unresponsive upstream microservice can make every worker thread grind to a halt.",
+      "docQuote": "Inversion of control buys radical extensibility, but three architectural failure modes can still make builds and editors grind to a halt:",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "term": "combinatorial explosion",
+      "forms": [
+        "combinatorial explosion",
+        "combinatorial explosions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl ɪkˈsploʊ.ʒən/",
+      "enDef": "a rapid, multiplicative surge in possible states, interactions, or adapter pairs as components or flags are added",
+      "zhDef": "组合爆炸（状态数或适配桥接层随变量增加呈乘积级失控增长）",
+      "example": "Introducing an intermediate representation prevents a combinatorial explosion of M-by-N translators between source languages and CPU targets.",
+      "docQuote": "Two plugins claiming to be independent secretly depend on running before one another (enforce: 'pre' | 'post'), sparking a combinatorial explosion of fragile config orderings.",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "out-of-lockstep",
+      "term": "out of lockstep",
+      "forms": [
+        "out of lockstep",
+        "out-of-lockstep",
+        "Out-of-Lockstep"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Microkernels & Extensibility",
+      "ukIpa": "/ˌaʊt əv ˈlɒk.step/",
+      "usIpa": "/ˌaʊt əv ˈlɑːk.step/",
+      "enDef": "no longer synchronized in timing, state, or version with a paired component that must move in exact coordination",
+      "zhDef": "步调失调；失去同步；状态脱节",
+      "example": "Hand-maintained OpenAPI specs inevitably drift out of lockstep with backend route handlers unless generated from one shared schema.",
+      "docQuote": "When plugins mutate shared AST metadata out of lockstep instead of returning fresh values down a waterfall, caching breaks determinism and incremental rebuilds go stale.",
+      "sourceModule": "02-PLUGIN-MICROKERNELS-HOOKS-AND-INVERSION-OF-CONTROL"
+    },
+    {
+      "id": "reify",
+      "term": "reify",
+      "forms": [
+        "reify",
+        "reifies",
+        "reified",
+        "reifying",
+        "reification",
+        "Reify",
+        "Reifying"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/ˈriː.ɪ.faɪ/",
+      "usIpa": "/ˈriː.ə.faɪ/",
+      "enDef": "to turn an abstract rule, execution behavior, or implicit concept into a concrete, first-class data structure that code can inspect, serialize, and transform",
+      "zhDef": "具象化；物化；实体化（将隐式逻辑转化为可检视、可遍历的一等公民数据结构）",
+      "example": "Command-pattern editors reify user edits as serializable transaction objects so undo history and collaborative sync work effortlessly.",
+      "docQuote": "Imperative code traps domain rules inside opaque closures that only a CPU can execute; declarative data reifies your intent into an inspectable tree that ten backends can validate, type-check, optimize, and render in lockstep.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque",
+        "Opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "sealed off from external inspection or static analysis so callers can invoke or pass the value around without seeing its internal structure",
+      "zhDef": "黑盒的；不透明的（内部逻辑无法被外部静态检视或内省的）",
+      "example": "A plain JavaScript predicate function is opaque at runtime: you can call it on a value, but you cannot extract JSON Schema docs from it.",
+      "docQuote": "Imperative code traps domain rules inside opaque closures that only a CPU can execute; declarative data reifies your intent into an inspectable tree that ten backends can validate, type-check, optimize, and render in lockstep.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "in-plain-sight",
+      "term": "in plain sight",
+      "forms": [
+        "in plain sight",
+        "In Plain Sight"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems Architecture & Idioms",
+      "ukIpa": "/ɪn ˌpleɪn ˈsaɪt/",
+      "usIpa": "/ɪn ˌpleɪn ˈsaɪt/",
+      "enDef": "fully visible in everyday use yet going unrecognized because its true nature blends into familiar surroundings",
+      "zhDef": "近在眼前却未被察觉；明摆在眼皮底下",
+      "example": "Regular expression engines are bytecode compilers hiding in plain sight inside every scripting language's standard library.",
+      "docQuote": "Peel back any high-leverage modern library—from Zod and Prisma to JSX and Tailwind—and you will find a three-stage compiler hiding in plain sight.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "forms": [
+        "single source of truth",
+        "sources of truth"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/ˌsɪŋ.ɡəl ˌsɔːs əv ˈtruːθ/",
+      "usIpa": "/ˌsɪŋ.ɡəl ˌsɔːrs əv ˈtruːθ/",
+      "enDef": "the one authoritative schema or data record from which all downstream types, validators, and projections are derived automatically",
+      "zhDef": "唯一事实来源；单一权威数据源（SSOT）",
+      "example": "Using a Zod schema as the single source of truth eliminates drift between runtime request validation, TypeScript types, and form rules.",
+      "docQuote": "Mature library authors escape this trap through reification—turning ephemeral control flow into a canonical data structure (an Abstract Syntax Tree) that serves as an irreducible single source of truth.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariant",
+        "invariants",
+        "Invariant",
+        "Invariants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a structural condition or business constraint that is guaranteed to remain true at every valid boundary or state transition in a program",
+      "zhDef": "不变量；不变式（系统在任意合法状态转换前后都必须严格成立的约束条件）",
+      "example": "Parsing raw JSON into a branded domain type at the edge enforces the invariant that account balances inside core logic are never negative.",
+      "docQuote": "Convert untrusted bytes at your process boundary into narrow domain types once. Downstream functions then enjoy determinism and strong invariant guarantees without defensive typeof litter.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize",
+        "amortizes",
+        "amortized",
+        "amortizing",
+        "Amortize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to pay an expensive setup, compilation, or allocation cost once up front so that its average overhead across millions of subsequent operations becomes negligible",
+      "zhDef": "分摊，摊销（将昂贵的编译或初始化开销前置一次性完成，从而平摊到海量后续请求中）",
+      "example": "Prepared SQL statements amortize query parsing and execution planning across thousands of repeated parameter bindings.",
+      "docQuote": "Mature engines (Ajv, TypeBox, prepared SQL planners) amortize AST cost by compiling trees into flat boolean code once at startup.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky abstraction",
+        "leaky abstractions",
+        "Leaky abstraction"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Compilers, Schemas & ASTs",
+      "ukIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˌliː.ki æbˈstræk.ʃən/",
+      "enDef": "a high-level wrapper that fails to hide the quirks, performance cliffs, or limitations of the underlying system, forcing callers to understand both layers",
+      "zhDef": "抽象泄漏（高层封装未能屏蔽底层细节或性能陷阱，迫使调用者穿透封装排查底层机制）",
+      "example": "Remote procedure calls become a leaky abstraction the moment packet loss and partial network partitions force callers to handle retries.",
+      "docQuote": "Every declarative DSL becomes a leaky abstraction at the 99th percentile.",
+      "sourceModule": "03-DECLARATIVE-SCHEMAS-ASTS-AND-COMPILERS-IN-DISGUISE"
+    },
+    {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "throttle",
+        "throttles",
+        "throttled",
+        "throttling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "to deliberately cap or slow down the rate at which a producer emits requests, events, or data chunks so downstream capacity is not exceeded",
+      "zhDef": "节流；限速（主动压低上游生产或发送速率以匹配下游承载能力）",
+      "example": "When the disk write buffer crosses its high-water mark, the stream controller throttles socket reads until pending blocks flush.",
+      "docQuote": "Every data pipeline obeys an unforgiving conservation law: when an upstream producer emits faster than a downstream consumer drains, the surplus must accumulate in RAM, drop on the floor, or propagate a throttle signal upstream.",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "load-shedding",
+      "term": "load shedding",
+      "forms": [
+        "load shedding",
+        "shed load",
+        "sheds load",
+        "shedding load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ˈləʊd ˌʃed.ɪŋ/",
+      "usIpa": "/ˈloʊd ˌʃed.ɪŋ/",
+      "enDef": "the deliberate dropping or fast rejection of excess traffic when a system approaches saturation so core capacity stays healthy for accepted work",
+      "zhDef": "负载卸载；削峰丢载（过载时主动快速拒绝或丢弃超出容量的数据以保全系统存活）",
+      "example": "Aggressive load shedding at the edge gateway kept p99 checkout latency under 100 milliseconds during the flash-sale surge.",
+      "docQuote": "Switch across the three canonical regimes—or fire a 2× Traffic Surge—to observe heap detonation, bounded load shedding, and smooth pull-credit valve throttling in real time.",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd",
+        "Thundering Herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːd/",
+      "usIpa": "/ˌθʌn.dɚ.ɪŋ ˈhɝːd/",
+      "enDef": "a synchronized surge of clients or workers waking up or retrying simultaneously against an already strained resource, amplifying an outage",
+      "zhDef": "惊群效应（大量客户端或工作线程在同一时刻并发唤醒或重试，瞬间冲垮下游服务）",
+      "example": "Adding randomized exponential backoff with jitter prevents timed-out mobile clients from hammering the API in a thundering herd.",
+      "docQuote": "API admission control & protecting databases from a thundering herd",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "short-lived and transient, safe to overwrite or discard because newer values immediately supersede older ones",
+      "zhDef": "短暂的；瞬态的；朝生暮死的（旧状态一旦过期即可被新值直接覆盖的）",
+      "example": "Live mouse-cursor coordinates are ephemeral telemetry: dropping stale frames preserves real-time responsiveness without losing durable truth.",
+      "docQuote": "Ephemeral UI state, live cursor telemetry, market ticker snapshots",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure",
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "upward feedback resistance from a slow consumer that signals a fast producer to pause emission until buffer space drains",
+      "zhDef": "背压；反压（慢速下游向快速上游回传拥塞信号以抑制发送速率的流控机制）",
+      "example": "Piping a fast NVMe file reader into a slow network socket without backpressure will balloon resident memory until the process crashes.",
+      "docQuote": "When an async service lacks backpressure, even a brief downstream hiccup triggers a metastable collapse that persists long after the root cause heals:",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable",
+        "Metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "appearing stable during normal load yet prone to tip into a self-sustaining failure loop after a transient shock, unable to recover without external intervention",
+      "zhDef": "亚稳态的（常规负载下看似平稳，一旦受短暂扰动便陷入自我强化的雪崩死循环而无法自愈的）",
+      "example": "Unbounded retry queues create metastable distributed systems that keep timing out hours after a brief database lock has cleared.",
+      "docQuote": "When an async service lacks backpressure, even a brief downstream hiccup triggers a metastable collapse that persists long after the root cause heals:",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic",
+        "determinism",
+        "deterministically",
+        "Deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Streams, Queues & Backpressure",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.məˈnɪs.tɪk/",
+      "enDef": "guaranteed to exhibit predictable, bounded behavior and produce identical outputs for a given sequence of inputs without race-driven surprises",
+      "zhDef": "确定性的；可预测且有界的（相同输入必得一致结果、内存与时序受严格约束的）",
+      "example": "Fixed-capacity ring buffers keep memory usage deterministic even when upstream traffic bursts tenfold.",
+      "docQuote": "Financial ledger entries require lossless pull-credit determinism; mouse coordinates and progress bars should overwrite a 1-slot latest-value register to amortize rendering work.",
+      "sourceModule": "04-PUBSUB-OBSERVABLES-STREAMS-AND-BACKPRESSURE"
+    }
+  ]
+}
