@@ -707,6 +707,744 @@
       "example": "A seven-day dunning schedule recovers most expired corporate credit cards without interrupting the customer's production workspace.",
       "docQuote": "Keep your hot request path orthogonal to payment state machines: compile billing events into a signed entitlement snapshot (tier, monthly_tokens, grace_until) that composes directly with Capabilities & Tenant Firewalls and explicit dunning Finite State Machines, applying soft backpressure alerts at 80% quota before hard-capping runaway loops.",
       "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "mystify",
+      "term": "mystify",
+      "forms": [
+        "mystify"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Domain Modeling & Invariants",
+      "ukIpa": "/ˈmɪs.tɪ.faɪ/",
+      "usIpa": "/ˈmɪs.tɪ.faɪ/",
+      "enDef": "to utterly confuse or baffle someone with unfamiliar jargon or surface complexity",
+      "zhDef": "使困惑；使莫名其妙（被陌生行业的表层术语绕晕）",
+      "example": "Once you recognize the six core domain primitives, no new industry vertical can ever mystify you.",
+      "docQuote": "no unfamiliar industry vertical—from ride-hailing dispatch to metered AI inference—can ever mystify you again.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only",
+        "Append-only"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/əˈpend ˌəʊn.li/",
+      "usIpa": "/əˈpend ˌoʊn.li/",
+      "enDef": "allowing new records to be added sequentially while forbidding in-place updates or deletions of historical entries",
+      "zhDef": "只追加不可改的（仅允许顺序写入新记录、严禁原地覆盖或删除历史账目的）",
+      "example": "An append-only ledger preserves full causality so every balance can be audited at any historical point.",
+      "docQuote": "all three reify a conserved quantity governed by an append-only ledger.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "conserved-quantity",
+      "term": "conserved quantity",
+      "forms": [
+        "conserved quantity"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/kənˈsɜːvd ˈkwɒn.tə.ti/",
+      "usIpa": "/kənˈsɝːvd ˈkwɑːn.tə.t̬i/",
+      "enDef": "a measurable resource—such as money, inventory, or token quota—whose total amount can only move between accounts and never appear or vanish",
+      "zhDef": "守恒量（总额只能在不同账户间转移、绝不能凭空产生或凭空消失的业务资源）",
+      "example": "Warehouse stock and prepaid API credits both behave as a conserved quantity governed by double-entry postings.",
+      "docQuote": "all three reify a conserved quantity governed by an append-only ledger.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonical",
+        "Canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Domain Modeling & Invariants",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "representing the fundamental, authoritative, standardized model beneath varied surface implementations",
+      "zhDef": "规范的；权威标准形态的（剥离业务表皮后统一抽象的底层核心范式）",
+      "example": "Canonical domain physics lets engineers apply one proven pattern across dozens of seemingly different products.",
+      "docQuote": "Once you separate ephemeral domain skin from canonical domain physics",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ad-hoc",
+      "term": "ad-hoc",
+      "forms": [
+        "ad-hoc",
+        "Ad-hoc"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Domain Modeling & Invariants",
+      "ukIpa": "/ˌæd ˈhɒk/",
+      "usIpa": "/ˌæd ˈhɑːk/",
+      "enDef": "improvised for one specific edge case without a coherent, generalizable architectural model",
+      "zhDef": "临时拼凑的；就事论事打补丁式的",
+      "example": "Adding ad-hoc boolean flags for every edge case quickly turns a clean workflow into an unmaintainable mess.",
+      "docQuote": "every edge case spawns ad-hoc boolean flags",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "token-bucket",
+      "term": "token bucket",
+      "forms": [
+        "token-bucket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˈtəʊ.kən ˌbʌk.ɪt/",
+      "usIpa": "/ˈtoʊ.kən ˌbʌk.ɪt/",
+      "enDef": "a rate-limiting algorithm that refills capacity tokens at a steady rate and admits requests only when tokens remain",
+      "zhDef": "令牌桶（按固定速率补充额度并平滑控制突发流量的限流准入算法）",
+      "example": "Using an atomic token-bucket gate at the edge protects inference GPUs from sudden burst floods.",
+      "docQuote": "Atomic token-bucket admission and declarative entitlement matrices",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "litmus-test",
+      "term": "litmus test",
+      "forms": [
+        "Litmus Test"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Architectural Metaphors & Idioms",
+      "ukIpa": "/ˈlɪt.məs ˌtest/",
+      "usIpa": "/ˈlɪt.məs ˌtest/",
+      "enDef": "a decisive, quick diagnostic question that reveals whether an architecture is fundamentally sound",
+      "zhDef": "试金石；快速检验准则",
+      "example": "Asking what breaks if the process crashes halfway through line 12 is the ultimate design litmus test.",
+      "docQuote": "The Design Litmus Test",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bespoke",
+      "term": "bespoke",
+      "forms": [
+        "bespoke"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Domain Modeling & Invariants",
+      "ukIpa": "/bɪˈspəʊk/",
+      "usIpa": "/bɪˈspoʊk/",
+      "enDef": "custom-built for one narrow product surface rather than derived from reusable domain primitives",
+      "zhDef": "定制的；专造的（表面看似独一无二、实则底层同构的业务外壳）",
+      "example": "Many features that look like bespoke product inventions reduce to standard state machines and ledgers.",
+      "docQuote": "Surface features masquerade as bespoke inventions, yet every production flow compiles down to the same six orthogonal engines.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "conservation-law",
+      "term": "conservation law",
+      "forms": [
+        "conservation law",
+        "Conservation Laws"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˌkɒn.səˈveɪ.ʃən ˌlɔː/",
+      "usIpa": "/ˌkɑːn.sɚˈveɪ.ʃən ˌlɑː/",
+      "enDef": "an invariant rule stating that the total sum of value across all accounts in a closed ledger remains constant",
+      "zhDef": "守恒定律（封闭账本中所有账户的资金或库存变动代数和必须恒定不变的铁律）",
+      "example": "Every double-entry posting obeys the conservation law by balancing debits and credits to zero.",
+      "docQuote": "Money, loyalty points, API credits, and warehouse stock obey an unforgiving conservation law",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "causality",
+      "term": "causality",
+      "forms": [
+        "causality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/kɔːˈzæl.ə.ti/",
+      "usIpa": "/kɑːˈzæl.ə.t̬i/",
+      "enDef": "the traceable chain of cause and effect showing exactly why and when a balance or state changed",
+      "zhDef": "因果溯源关系（能清晰追踪每一笔余额变动来龙去脉的可审计链条）",
+      "example": "Overwriting a balance column in place destroys causality when auditors investigate a discrepancy.",
+      "docQuote": "it erases causality and invites silent drift",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "amnesia",
+      "term": "amnesia",
+      "forms": [
+        "amnesia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Architectural Metaphors & Idioms",
+      "ukIpa": "/æmˈniː.zi.ə/",
+      "usIpa": "/æmˈniː.ʒə/",
+      "enDef": "complete loss of historical memory—used figuratively for mutable database columns that overwrite past transitions",
+      "zhDef": "失忆症（比喻原地 UPDATE 覆盖数值导致彻底丢失历史演变轨迹的设计缺陷）",
+      "example": "A single mutable balance column suffers from historical amnesia whenever a duplicate webhook arrives.",
+      "docQuote": "suffers from historical amnesia.",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "double-entry-bookkeeping",
+      "term": "double-entry bookkeeping",
+      "forms": [
+        "double-entry bookkeeping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˌdʌb.əlˈen.tri ˈbʊkˌkiː.pɪŋ/",
+      "usIpa": "/ˌdʌb.əlˈen.tri ˈbʊkˌkiː.pɪŋ/",
+      "enDef": "the accounting system in which every value transfer records equal and opposite debit and credit entries summing to zero",
+      "zhDef": "复式记账法（每笔资金流转均同步记录等额反向的借贷分录、确保账目恒平的记账体系）",
+      "example": "Double-entry bookkeeping turns silent balance corruption into an impossible state.",
+      "docQuote": "Venetian merchants solved distributed state corruption with **double-entry bookkeeping**.",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "escrow",
+      "term": "escrow",
+      "forms": [
+        "Escrow",
+        "Escrows"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˈes.krəʊ/",
+      "usIpa": "/ˈes.kroʊ/",
+      "enDef": "a neutral holding account where buyer funds remain frozen until delivery or fulfillment conditions are verified",
+      "zhDef": "第三方担保托管账户（在履约确认前暂存冻结买家资金的中间过渡账户）",
+      "example": "Marketplaces move checkout funds into an escrow account before releasing payouts to sellers.",
+      "docQuote": "Move buyer funds into an **Escrow Hold** account",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargebacks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "a forced reversal of a card payment initiated by the issuing bank after a buyer dispute",
+      "zhDef": "拒付；退单（持卡人发起争议后由发卡行强制发起的资金回退）",
+      "example": "Ledger systems model chargebacks as new reversing transactions rather than deleting the original sale.",
+      "docQuote": "Corrections, chargebacks, and partial refunds are **new compensating transactions**",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "minor-unit",
+      "term": "minor unit",
+      "forms": [
+        "minor units"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˈmaɪ.nər ˈjuː.nɪt/",
+      "usIpa": "/ˈmaɪ.nɚ ˈjuː.nɪt/",
+      "enDef": "the smallest indivisible integer subdivision of a currency, such as cents or micro-dollars, used to avoid floating-point drift",
+      "zhDef": "最小货币整数单位（如分、毫或微美元，用于彻底规避浮点数精度丢失）",
+      "example": "Storing prices in integer minor units prevents rounding pennies from disappearing across thousands of invoices.",
+      "docQuote": "stored in integer minor units",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "lock-contention",
+      "term": "lock contention",
+      "forms": [
+        "lock contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˈlɒk kənˌten.ʃən/",
+      "usIpa": "/ˈlɑːk kənˌten.ʃən/",
+      "enDef": "performance degradation caused when many concurrent transactions compete for exclusive access to the same database row",
+      "zhDef": "锁竞争（大量并发事务争夺同一热点数据库行锁导致的吞吐量暴跌）",
+      "example": "Sharding platform fee accounts into sixty-four buckets eliminates lock contention during flash sales.",
+      "docQuote": "row-level lock contention will grind throughput to a halt.",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "shard",
+      "term": "shard",
+      "forms": [
+        "Shard",
+        "shards",
+        "Sharded"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ʃɑːd/",
+      "usIpa": "/ʃɑːrd/",
+      "enDef": "to horizontally partition a hot account or table across multiple independent buckets to spread write contention",
+      "zhDef": "分片；拆桶（将热点账户或数据表水平拆分为多个独立分片以分散并发写锁压力）",
+      "example": "Shard hot revenue accounts across multiple rows and sum them only when generating reports.",
+      "docQuote": "Shard internal revenue into",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "forms": [
+        "deadlock"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Double-Entry Ledgers & Conservation",
+      "ukIpa": "/ˈded.lɒk/",
+      "usIpa": "/ˈded.lɑːk/",
+      "enDef": "to stall permanently when two transactions each hold a lock the other needs before either can proceed",
+      "zhDef": "发生死锁（两个并发事务互相持有对方所需的锁而永久相互等待）",
+      "example": "Sorting account IDs before acquiring row locks ensures opposing transfers never deadlock.",
+      "docQuote": "so concurrent bidirectional transfers can never deadlock.",
+      "sourceModule": "01-DOUBLE-ENTRY-LEDGERS-WALLETS-POINTS-AND-INVENTORY"
+    },
+    {
+      "id": "transactional-outbox",
+      "term": "transactional outbox",
+      "forms": [
+        "Transactional Outboxes",
+        "Transactional outbox"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/trænˈzæk.ʃən.əl ˈaʊt.bɒks/",
+      "usIpa": "/trænˈzæk.ʃən.əl ˈaʊt.bɑːks/",
+      "enDef": "a pattern that writes domain changes and outbound event records in the same local ACID transaction before an async relay publishes them",
+      "zhDef": "事务性发件箱（将业务表写入与待发事件记录绑定在同一个本地 ACID 事务中，彻底消除双写裂脑）",
+      "example": "Using a transactional outbox guarantees every committed order eventually reaches the message broker.",
+      "docQuote": "Transactional Outboxes, Compensating Sagas, and Idempotency Keys",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "partial-failure",
+      "term": "partial failure",
+      "forms": [
+        "partial failure",
+        "partial failures"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/ˈpɑː.ʃəl ˈfeɪl.jər/",
+      "usIpa": "/ˈpɑːr.ʃəl ˈfeɪl.jɚ/",
+      "enDef": "a distributed-systems condition where some steps or nodes succeed while others fail or time out ambiguously",
+      "zhDef": "部分失败（分布式链路中部分服务已提交而另一些节点超时或失败的撕裂状态）",
+      "example": "Sagas exist specifically to recover cleanly from partial failure across independent microservices.",
+      "docQuote": "distributed networks suffer from **partial failure**.",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "split-brain",
+      "term": "split-brain",
+      "forms": [
+        "split-brain"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/ˈsplɪt ˌbreɪn/",
+      "usIpa": "/ˈsplɪt ˌbreɪn/",
+      "enDef": "a state divergence where two stores or nodes hold conflicting beliefs about whether an action occurred",
+      "zhDef": "脑裂；状态分裂（两个存储或节点对同一笔业务是否发生持有截然相反的认知）",
+      "example": "Publishing to Kafka outside a database transaction creates a split-brain gap if the pod crashes mid-flight.",
+      "docQuote": "Dual-write split-brain + non-idempotent charge",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "deduplicate",
+      "term": "deduplicate",
+      "forms": [
+        "Deduplicate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/diːˈdjuː.plɪ.keɪt/",
+      "usIpa": "/diːˈduː.plɪ.keɪt/",
+      "enDef": "to detect and collapse repeated copies of the same event or request so its side effect runs only once",
+      "zhDef": "去重（识别并拦截重复投递的事件或请求，确保副作用仅执行一次）",
+      "example": "Inserting the provider event ID with ON CONFLICT DO NOTHING lets Postgres deduplicate webhook retries atomically.",
+      "docQuote": "Deduplicate retries atomically before side effects",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "pivot-transaction",
+      "term": "pivot transaction",
+      "forms": [
+        "Pivot Transaction"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/ˈpɪv.ət trænˈzæk.ʃən/",
+      "usIpa": "/ˈpɪv.ət trænˈzæk.ʃən/",
+      "enDef": "the decisive irreversible step in a saga: failures before it trigger backward compensation, while steps after it must roll forward",
+      "zhDef": "枢纽事务（Saga 流程中不可逆转的关键分水岭：此前失败向后补偿，此后失败向前重试完成）",
+      "example": "Once the card charge pivot transaction succeeds, the saga rolls forward through courier dispatch retries.",
+      "docQuote": "Every saga splits around a **Pivot Transaction**",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "Choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "a decentralized coordination style where services react independently to domain events without a central orchestrator",
+      "zhDef": "事件编排（无中心协调器、各服务仅靠订阅并响应领域事件自行推进的去中心化协作模式）",
+      "example": "Event choreography works well for simple analytics side effects, yet complex checkouts benefit from an explicit orchestrator.",
+      "docQuote": "Event Choreography",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "orchestrator",
+      "term": "orchestrator",
+      "forms": [
+        "Orchestrator",
+        "orchestrator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/ˈɔː.kɪ.streɪ.tər/",
+      "usIpa": "/ˈɔːr.kə.streɪ.t̬ɚ/",
+      "enDef": "a central state-machine coordinator that drives multi-step saga commands and triggers backward compensations on failure",
+      "zhDef": "编排协调器（集中掌管状态机进度、按序下发指令并在失败时触发反向补偿的中心调度器）",
+      "example": "The saga orchestrator persists each step transition so it can resume cleanly after a process restart.",
+      "docQuote": "The orchestrator will retry compensation until it succeeds.",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "commute",
+      "term": "commute",
+      "forms": [
+        "Commute",
+        "commute"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Sagas & Idempotency",
+      "ukIpa": "/kəˈmjuːt/",
+      "usIpa": "/kəˈmjuːt/",
+      "enDef": "to yield the exact same final state regardless of the order in which messages or compensations arrive",
+      "zhDef": "满足交换律；顺序无关地收敛",
+      "example": "Pairing cancellation tombstones with idempotent handlers ensures out-of-order messages commute safely.",
+      "docQuote": "Compensations Themselves Must Be Idempotent and Commute",
+      "sourceModule": "02-WORKFLOWS-SAGAS-OUTBOX-AND-WEBHOOK-IDEMPOTENCY"
+    },
+    {
+      "id": "reachability",
+      "term": "reachability",
+      "forms": [
+        "reachability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˌriː.tʃəˈbɪl.ə.ti/",
+      "usIpa": "/ˌriː.tʃəˈbɪl.ə.t̬i/",
+      "enDef": "whether a valid directed path exists in an authorization graph from a user principal to a target resource",
+      "zhDef": "图可达性（在权限关系图中从主体节点出发能否沿合法边路径抵达目标资源的判定）",
+      "example": "ReBAC engines resolve nested folder permissions by checking graph reachability across relation tuples.",
+      "docQuote": "**graph reachability** from a principal",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "principal",
+      "term": "principal",
+      "forms": [
+        "principal",
+        "Principal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˈprɪn.sə.pəl/",
+      "usIpa": "/ˈprɪn.sə.pəl/",
+      "enDef": "an authenticated human user, service account, or AI agent acting as the subject of an authorization check",
+      "zhDef": "主体；身份实体（发起访问请求的人类用户、服务账号或 AI 智能体）",
+      "example": "Every policy decision point evaluates whether a given principal holds a capability on a target resource.",
+      "docQuote": "**graph reachability** from a principal",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "tenant-isolation",
+      "term": "tenant isolation",
+      "forms": [
+        "Tenant Isolation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˈten.ənt ˌaɪ.səˈleɪ.ʃən/",
+      "usIpa": "/ˈten.ənt ˌaɪ.səˈleɪ.ʃən/",
+      "enDef": "hard architectural and storage-level separation guaranteeing one customer organization can never read or mutate another's rows",
+      "zhDef": "多租户隔离（在存储与计算边界强制保证不同租户数据绝不串读越权的硬隔离）",
+      "example": "Database Row-Level Security enforces tenant isolation even when an application query forgets a WHERE clause.",
+      "docQuote": "and **which organization owns the bytes** (Tenant Isolation).",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "causal-consistency",
+      "term": "causal consistency",
+      "forms": [
+        "causal consistency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˈkɔː.zəl kənˈsɪs.tən.si/",
+      "usIpa": "/ˈkɑː.zəl kənˈsɪs.tən.si/",
+      "enDef": "a consistency guarantee ensuring that permission checks always observe prior revocations or edits that causally precede them",
+      "zhDef": "因果一致性（确保权限判定绝不会读到“已撤销授权却尚未同步”的过期副本状态）",
+      "example": "Passing a Zookie token preserves causal consistency so revoked users lose access immediately.",
+      "docQuote": "check Zanzibar tuple reachability at a causal consistency watermark",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "watermark",
+      "term": "watermark",
+      "forms": [
+        "watermark"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˈwɔː.tə.mɑːk/",
+      "usIpa": "/ˈwɑː.t̬ɚ.mɑːrk/",
+      "enDef": "a monotonic logical timestamp or snapshot token marking the minimum freshness level a replica read must satisfy",
+      "zhDef": "水位线（用于约束副本读取至少须追平至某次写入之后的逻辑版本标记）",
+      "example": "Attaching a causal watermark prevents stale read replicas from honoring recently revoked folder permissions.",
+      "docQuote": "Store a causal **Zookie** watermark alongside every mutation to force fresh tuple evaluation.",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "break-glass",
+      "term": "break-glass",
+      "forms": [
+        "Break-Glass"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˈbreɪk ˌɡlɑːs/",
+      "usIpa": "/ˈbreɪk ˌɡlæs/",
+      "enDef": "designating an audited, dual-approved emergency access procedure used only during critical production incidents",
+      "zhDef": "破窗应急的（仅在紧急故障时经双人审批与全量审计方可启用的临时高权限通道）",
+      "example": "Support engineers should use short-lived, dual-approved break-glass tokens instead of permanent superuser roles.",
+      "docQuote": "Audited Break-Glass & Domain Gates",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "impersonation",
+      "term": "impersonation",
+      "forms": [
+        "impersonation",
+        "Impersonation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ɪmˌpɜː.səˈneɪ.ʃən/",
+      "usIpa": "/ɪmˌpɝː.səˈneɪ.ʃən/",
+      "enDef": "the audited capability for an authorized support operator to act temporarily on behalf of a customer to diagnose an issue",
+      "zhDef": "委托扮演；代操作（运维支持人员经授权并留痕后临时以客户视角排查问题的受限机制）",
+      "example": "Delegated support impersonation must emit immutable audit entries recording both the operator and target user.",
+      "docQuote": "Production support escape hatches should issue short-lived, dual-approved impersonation capabilities",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "row-level-security",
+      "term": "row-level security",
+      "forms": [
+        "Row-Level Security"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Capabilities, ReBAC & Tenant Walls",
+      "ukIpa": "/ˌrəʊ ˈlev.əl sɪˈkjʊə.rə.ti/",
+      "usIpa": "/ˌroʊ ˈlev.əl sɪˈkjʊr.ə.t̬i/",
+      "enDef": "a database engine feature that enforces per-row tenant visibility predicates automatically inside SQL execution",
+      "zhDef": "行级安全策略（在数据库引擎层自动拦截跨租户读写、不依赖应用层自觉拼接 WHERE 条件的硬隔离）",
+      "example": "Enabling PostgreSQL Row-Level Security turns the storage engine itself into an unbreakable tenant firewall.",
+      "docQuote": "pin `app.tenant_id` inside PostgreSQL Row-Level Security:",
+      "sourceModule": "03-IDENTITY-CAPABILITIES-RBAC-REBAC-AND-TENANT-WALLS"
+    },
+    {
+      "id": "retroactive",
+      "term": "retroactive",
+      "forms": [
+        "retroactive",
+        "Retroactive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˌret.rəʊˈæk.tɪv/",
+      "usIpa": "/ˌret.roʊˈæk.tɪv/",
+      "enDef": "applying to a period in the past before the adjustment was entered into the system",
+      "zhDef": "可追溯的；追溯生效的（在事后补录并作用于过去某段业务时间区间的）",
+      "example": "Bitemporal ledgers handle retroactive contract amendments without overwriting last month's closed audit snapshot.",
+      "docQuote": "so retroactive adjustments commute cleanly without mutating prior snapshots.",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "backdated",
+      "term": "backdated",
+      "forms": [
+        "backdated",
+        "Backdated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˌbækˈdeɪ.tɪd/",
+      "usIpa": "/ˌbækˈdeɪ.t̬ɪd/",
+      "enDef": "dated earlier than the actual moment it was recorded—common in enterprise contract renewals",
+      "zhDef": "倒签日期的；生效日早于录入日的（如事后补录的月初生效企业合同）",
+      "example": "A backdated enterprise upgrade breaks naive accounting tables that only store a single updated_at timestamp.",
+      "docQuote": "or a backdated enterprise contract silently corrupts last month's closed revenue ledger.",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "grace-period",
+      "term": "grace period",
+      "forms": [
+        "grace-period",
+        "Grace Window"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˈɡreɪs ˌpɪə.ri.əd/",
+      "usIpa": "/ˈɡreɪs ˌpɪr.i.əd/",
+      "enDef": "a temporary buffer window after a failed renewal payment during which service remains active while dunning retries run",
+      "zhDef": "宽限期（续费扣款失败后仍允许正常使用服务、同时后台进行催收重试的缓冲窗口）",
+      "example": "Granting a seven-day grace period prevents transient card declines from knocking paying customers offline.",
+      "docQuote": "Amortize noisy webhook retries behind an explicit grace-period lease",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "brownout",
+      "term": "brownout",
+      "forms": [
+        "brownout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˈbraʊn.aʊt/",
+      "usIpa": "/ˈbraʊn.aʊt/",
+      "enDef": "a partial service degradation characterized by elevated latency, intermittent errors, or reduced capacity rather than total outage",
+      "zhDef": "部分降级；灰度故障（服务未完全宕机但出现高延迟或间歇性超时的半瘫痪状态）",
+      "example": "Decoupling runtime entitlement leases from Stripe protects API availability during a payment-gateway brownout.",
+      "docQuote": "whenever a payment gateway suffers a metastable brownout or webhook thundering herd.",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "entitlement",
+      "term": "entitlement",
+      "forms": [
+        "entitlement",
+        "Entitlement"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ɪnˈtaɪ.təl.mənt/",
+      "usIpa": "/ɪnˈtaɪ.t̬əl.mənt/",
+      "enDef": "the compiled set of features, seat limits, and usage quotas a tenant is permitted to consume under its active plan",
+      "zhDef": "权益配额（根据订阅套餐编译出的租户可用功能、席位数与调用额度快照）",
+      "example": "Compiling billing state into an edge entitlement snapshot keeps hot API requests fast and resilient.",
+      "docQuote": "compile billing events into a signed entitlement snapshot",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "transient",
+        "Transient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Bitemporal Clocks, Proration & Quotas",
+      "ukIpa": "/ˈtræn.zi.ənt/",
+      "usIpa": "/ˈtræn.ʃənt/",
+      "enDef": "temporary and self-resolving after a brief moment, such as a momentary network blip or gateway timeout",
+      "zhDef": "瞬态的；短暂一过性的（稍后即可恢复的临时抖动或超时）",
+      "example": "Explicit grace leases ensure transient issuer timeouts do not immediately lock out production workspaces.",
+      "docQuote": "so transient payment failures never make production APIs grind to a halt.",
+      "sourceModule": "04-TIME-ZONES-BILLING-PRORATION-AND-ENTITLEMENT-GATES"
     }
   ]
 }

@@ -6,7 +6,11 @@
     {
       "id": "cross-out",
       "term": "cross sth out",
-      "forms": ["cross out", "crosses out", "crossed out"],
+      "forms": [
+        "cross out",
+        "crosses out",
+        "crossed out"
+      ],
       "pos": "phrasal verb",
       "cefr": "B1",
       "register": "everyday",
@@ -22,7 +26,9 @@
     {
       "id": "mischievous",
       "term": "mischievous",
-      "forms": ["mischievous"],
+      "forms": [
+        "mischievous"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "everyday",
@@ -38,7 +44,11 @@
     {
       "id": "tamper-with",
       "term": "tamper with sth",
-      "forms": ["Tamper with", "tamper with", "tampered with"],
+      "forms": [
+        "Tamper with",
+        "tamper with",
+        "tampered with"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "security",
@@ -48,13 +58,17 @@
       "enDef": "to secretly alter or mess with data that you are not supposed to change",
       "zhDef": "篡改；私自改动（请求参数或令牌）",
       "example": "Digital signatures immediately detect if anyone tries to tamper with a JWT payload.",
-      "docQuote": "Tamper with the JSON below and test Naive Backend vs Zero-Trust Backend!",
+      "docQuote": "Tamper with the JSON below and test **Naive Backend** vs **Zero-Trust Backend**!",
       "sourceModule": "00-README"
     },
     {
       "id": "look-up",
       "term": "look up sth",
-      "forms": ["looking up", "look up", "looks up"],
+      "forms": [
+        "looking up",
+        "look up",
+        "looks up"
+      ],
       "pos": "phrasal verb",
       "cefr": "B1",
       "register": "everyday",
@@ -70,7 +84,10 @@
     {
       "id": "coat-check",
       "term": "coat-check",
-      "forms": ["coat-check", "Coat-Check"],
+      "forms": [
+        "coat-check",
+        "Coat-Check"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "everyday",
@@ -86,7 +103,9 @@
     {
       "id": "on-its-own-auth",
       "term": "meaningless on its own",
-      "forms": ["meaningless on its own"],
+      "forms": [
+        "meaningless on its own"
+      ],
       "pos": "phrase",
       "cefr": "B2",
       "register": "everyday",
@@ -102,7 +121,10 @@
     {
       "id": "snatch-back",
       "term": "snatch sth back",
-      "forms": ["snatch a valid passport back", "snatch back"],
+      "forms": [
+        "snatch a valid passport back",
+        "snatch back"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "figurative",
@@ -118,7 +140,10 @@
     {
       "id": "run-out",
       "term": "run out",
-      "forms": ["runs out", "run out"],
+      "forms": [
+        "runs out",
+        "run out"
+      ],
       "pos": "phrasal verb",
       "cefr": "B1",
       "register": "everyday",
@@ -134,7 +159,11 @@
     {
       "id": "settle-on",
       "term": "settle on sth",
-      "forms": ["Settled on", "settle on", "settled on"],
+      "forms": [
+        "Settled on",
+        "settle on",
+        "settled on"
+      ],
       "pos": "phrasal verb",
       "cefr": "B2",
       "register": "everyday",
@@ -150,7 +179,10 @@
     {
       "id": "cut-off",
       "term": "cut sb off",
-      "forms": ["cut off", "cuts off"],
+      "forms": [
+        "cut off",
+        "cuts off"
+      ],
       "pos": "phrasal verb",
       "cefr": "B2",
       "register": "everyday",
@@ -166,7 +198,10 @@
     {
       "id": "valet-key",
       "term": "valet key",
-      "forms": ["valet key", "Valet Key"],
+      "forms": [
+        "valet key",
+        "Valet Key"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "figurative",
@@ -182,7 +217,10 @@
     {
       "id": "claim-slip",
       "term": "claim slip",
-      "forms": ["claim slip", "Claim Slip"],
+      "forms": [
+        "claim slip",
+        "Claim Slip"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "everyday",
@@ -198,7 +236,9 @@
     {
       "id": "back-channel",
       "term": "back-channel",
-      "forms": ["back-channel"],
+      "forms": [
+        "back-channel"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "computing",
@@ -214,7 +254,9 @@
     {
       "id": "worthless",
       "term": "worthless",
-      "forms": ["worthless"],
+      "forms": [
+        "worthless"
+      ],
       "pos": "adjective",
       "cefr": "B2",
       "register": "everyday",
@@ -230,7 +272,11 @@
     {
       "id": "padlock",
       "term": "padlock",
-      "forms": ["padlocks", "padlock", "Padlock"],
+      "forms": [
+        "padlocks",
+        "padlock",
+        "Padlock"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "everyday",
@@ -246,7 +292,10 @@
     {
       "id": "immune-to",
       "term": "immune to sth",
-      "forms": ["Immune to", "immune to"],
+      "forms": [
+        "Immune to",
+        "immune to"
+      ],
       "pos": "adjective",
       "cefr": "B2",
       "register": "everyday",
@@ -262,7 +311,10 @@
     {
       "id": "phishing",
       "term": "phishing",
-      "forms": ["Phishing", "phishing"],
+      "forms": [
+        "Phishing",
+        "phishing"
+      ],
       "pos": "noun [U]",
       "cefr": "B2",
       "register": "security",
@@ -278,7 +330,10 @@
     {
       "id": "get-fooled",
       "term": "get fooled",
-      "forms": ["get fooled", "gets fooled"],
+      "forms": [
+        "get fooled",
+        "gets fooled"
+      ],
       "pos": "collocation",
       "cefr": "B2",
       "register": "everyday",
@@ -294,7 +349,11 @@
     {
       "id": "hand-over",
       "term": "hand over sth",
-      "forms": ["hand over", "hands over", "handed over"],
+      "forms": [
+        "hand over",
+        "hands over",
+        "handed over"
+      ],
       "pos": "phrasal verb",
       "cefr": "B2",
       "register": "everyday",
@@ -310,7 +369,11 @@
     {
       "id": "jump-the-fence",
       "term": "jump the fence",
-      "forms": ["jump the fence", "Jumps the Fence", "jumped the fence"],
+      "forms": [
+        "jump the fence",
+        "Jumps the Fence",
+        "jumped the fence"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "figurative",
@@ -326,7 +389,10 @@
     {
       "id": "wear-different-hats",
       "term": "wear different hats",
-      "forms": ["wearing different hats", "wear different hats"],
+      "forms": [
+        "wearing different hats",
+        "wear different hats"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -342,7 +408,10 @@
     {
       "id": "gullible",
       "term": "gullible",
-      "forms": ["Gullible", "gullible"],
+      "forms": [
+        "Gullible",
+        "gullible"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "everyday",
@@ -358,7 +427,10 @@
     {
       "id": "glue-into",
       "term": "glue sth into sth",
-      "forms": ["glue a user's string directly into", "glue user strings into"],
+      "forms": [
+        "glue a user's string directly into",
+        "glue user strings into"
+      ],
       "pos": "verb phrase",
       "cefr": "B2",
       "register": "figurative",
@@ -374,7 +446,10 @@
     {
       "id": "parameterized-query",
       "term": "parameterized query",
-      "forms": ["Parameterized Queries", "parameterized query"],
+      "forms": [
+        "Parameterized Queries",
+        "parameterized query"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "computing",
@@ -390,7 +465,10 @@
     {
       "id": "unbreakable",
       "term": "unbreakable",
-      "forms": ["Unbreakable", "unbreakable"],
+      "forms": [
+        "Unbreakable",
+        "unbreakable"
+      ],
       "pos": "adjective",
       "cefr": "B2",
       "register": "everyday",
@@ -401,6 +479,792 @@
       "zhDef": "牢不可破的；无法被击穿的",
       "example": "Passing parameters out-of-band builds an unbreakable wall between SQL commands and user input.",
       "docQuote": "How You Build an Unbreakable Fence",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "trust-border",
+      "term": "trust border",
+      "forms": [
+        "Trust Border",
+        "server border"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈtrʌst ˌbɔː.dər/",
+      "usIpa": "/ˈtrʌst ˌbɔːr.dɚ/",
+      "enDef": "the boundary between untrusted client inputs and the server environment where identity and rules are enforced",
+      "zhDef": "信任边界（区分不可信客户端请求与可信服务端校验的硬性防线）",
+      "example": "Never enforce pricing or role permissions only in the browser; the server trust border is the only real wall.",
+      "docQuote": "Only the server border is real.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "authentication",
+      "term": "authentication",
+      "forms": [
+        "Authentication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ɔːˌθen.tɪˈkeɪ.ʃən/",
+      "usIpa": "/ɑːˌθen.t̬əˈkeɪ.ʃən/",
+      "enDef": "the process of verifying who a user or client actually is using a session, token, or cryptographic proof",
+      "zhDef": "身份认证（核实“你是谁”的过程，例如验证 Cookie、JWT 或 Passkey 签名）",
+      "example": "Authentication proves who is calling the API, while authorization checks what they are allowed to touch.",
+      "docQuote": "Authentication (Cookie / Token)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "authorization",
+      "term": "authorization",
+      "forms": [
+        "Authorization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌɔː.θə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌɑː.θɚ.əˈzeɪ.ʃən/",
+      "enDef": "the process of checking whether an authenticated caller has permission to read or modify a specific resource",
+      "zhDef": "权限授权（核实“你是否有权操作这行数据或调用此接口”的检查）",
+      "example": "Skipping row-level authorization lets any logged-in user delete another customer's order by guessing its ID.",
+      "docQuote": "Authorization (Owner / Role Check)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "zero-trust",
+      "term": "zero-trust",
+      "forms": [
+        "Zero-Trust"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈzɪə.rəʊ ˌtrʌst/",
+      "usIpa": "/ˈzɪr.oʊ ˌtrʌst/",
+      "enDef": "a security model that refuses to trust any client-supplied price, role, or identity without server-side verification",
+      "zhDef": "零信任的（绝不轻信客户端传来的价格、角色或用户 ID，一切以服务端核实为准）",
+      "example": "A zero-trust checkout endpoint ignores client-submitted prices and looks up the authoritative catalog price in Postgres.",
+      "docQuote": "Tamper with the JSON below and test **Naive Backend** vs **Zero-Trust Backend**!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "skip-the-ui",
+      "term": "skip the UI",
+      "forms": [
+        "skip the UI"
+      ],
+      "pos": "verb phrase",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌskɪp ðə ˌjuːˈaɪ/",
+      "usIpa": "/ˌskɪp ðə ˌjuːˈaɪ/",
+      "enDef": "to bypass the web interface entirely and send raw HTTP requests straight to the backend API",
+      "zhDef": "绕过前端界面（直接用 curl 或脚本向后端接口发请求）",
+      "example": "Hiding a delete button in React means nothing because an attacker can skip the UI and call the endpoint directly.",
+      "docQuote": "or skip the UI completely with",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "verified-session",
+      "term": "verified session",
+      "forms": [
+        "verified session"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈver.ɪ.faɪd ˈseʃ.ən/",
+      "usIpa": "/ˈver.ə.faɪd ˈseʃ.ən/",
+      "enDef": "a server-validated login state from which the authenticated user's identity is safely derived",
+      "zhDef": "经过核验的会话（由服务端校验签名或存储后确认可信的当前登录用户上下文）",
+      "example": "Always read the acting user's ID from the verified session rather than from the JSON request body.",
+      "docQuote": "from the verified session and looking up prices in the database!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "endpoint",
+      "term": "endpoint",
+      "forms": [
+        "endpoint"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈend.pɔɪnt/",
+      "usIpa": "/ˈend.pɔɪnt/",
+      "enDef": "a specific URL route on a backend server that accepts and processes incoming API requests",
+      "zhDef": "接口端点（后端服务器暴露出来接收特定请求的 URL 路由）",
+      "example": "Every administrative endpoint must verify the caller's role on the server.",
+      "docQuote": "endpoint!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "naive-backend",
+      "term": "naive backend",
+      "forms": [
+        "Naive Backend",
+        "Naive server"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/naɪˈiːv ˈbæk.end/",
+      "usIpa": "/naɪˈiːv ˈbæk.end/",
+      "enDef": "a poorly guarded server implementation that blindly trusts prices, roles, or IDs sent by the client",
+      "zhDef": "天真的后端（轻信前端传入金额、权限标记而不做服务端二次核验的脆弱后端）",
+      "example": "A naive backend lets anyone buy a laptop for one cent simply by editing the JSON payload.",
+      "docQuote": "Tamper with the JSON below and test **Naive Backend** vs **Zero-Trust Backend**!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stateless",
+      "term": "stateless",
+      "forms": [
+        "Stateless",
+        "stateless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈsteɪt.ləs/",
+      "usIpa": "/ˈsteɪt.ləs/",
+      "enDef": "verified purely from the token's own cryptographic signature without querying a server session store",
+      "zhDef": "无状态的（服务端无需查库或 Redis，仅凭令牌自身签名即可离线校验）",
+      "example": "A stateless JWT verifies in microseconds but cannot be revoked before it expires without extra state.",
+      "docQuote": "Stateless JWT (Stamped Passport)",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "stateful",
+      "term": "stateful",
+      "forms": [
+        "Stateful"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈsteɪt.fəl/",
+      "usIpa": "/ˈsteɪt.fəl/",
+      "enDef": "backed by persistent server-side storage such as Redis or Postgres so sessions can be inspected or revoked anytime",
+      "zhDef": "有状态的（在服务端数据库或 Redis 中维护会话记录，支持随时作废与踢下线）",
+      "example": "Keeping refresh tokens in a stateful auth database allows instant account lockout.",
+      "docQuote": "Auth DB (Stateful)",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "holographic",
+      "term": "holographic",
+      "forms": [
+        "holographic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Auth Metaphors",
+      "ukIpa": "/ˌhɒl.əˈɡræf.ɪk/",
+      "usIpa": "/ˌhɑː.ləˈɡræf.ɪk/",
+      "enDef": "stamped with an unforgeable security seal—like a passport hologram or HMAC signature—verifiable on the spot",
+      "zhDef": "全息防伪的（如同护照上的全息防伪印章，对应可本地验真的密码学签名）",
+      "example": "Any microservice can check a JWT's holographic signature using only the public key.",
+      "docQuote": "any border guard can verify the holographic signature offline without calling headquarters",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "offline",
+      "term": "offline",
+      "forms": [
+        "offline"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌɒfˈlaɪn/",
+      "usIpa": "/ˌɑːfˈlaɪn/",
+      "enDef": "locally without making a network round-trip to a central database or auth server",
+      "zhDef": "离线地；本地直接地（无需联网回查中心库即可完成校验）",
+      "example": "Edge gateways verify short-lived JWT signatures offline in less than a millisecond.",
+      "docQuote": "any border guard can verify the holographic signature offline without calling headquarters",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "mid-trip",
+      "term": "mid-trip",
+      "forms": [
+        "mid-trip"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/ˌmɪdˈtrɪp/",
+      "usIpa": "/ˌmɪdˈtrɪp/",
+      "enDef": "partway through a journey or active validity window before expiration",
+      "zhDef": "中途；在有效期半道上",
+      "example": "Unlike a database session, a long-lived stateless token cannot be cancelled mid-trip.",
+      "docQuote": "which also means you can't snatch a valid passport back mid-trip!",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "trade-off",
+      "term": "trade off",
+      "forms": [
+        "Trading Off"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/treɪd ˈɒf/",
+      "usIpa": "/treɪd ˈɑːf/",
+      "enDef": "to give up one desirable property—such as instant revocation—in exchange for another, such as zero database lookups",
+      "zhDef": "权衡取舍（用一种优势换取另一种代价）",
+      "example": "Choosing pure stateless JWTs means trading off instant logout for lower database latency.",
+      "docQuote": "## 1. Side-by-Side: What Are You Actually Trading Off?",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "revocable",
+      "term": "revocable",
+      "forms": [
+        "Revocable",
+        "revocable",
+        "unrevoked"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Security & Auth",
+      "ukIpa": "/rɪˈvəʊ.kə.bəl/",
+      "usIpa": "/rɪˈvoʊ.kə.bəl/",
+      "enDef": "capable of being officially cancelled and invalidated immediately before its normal expiration date",
+      "zhDef": "可随时撤销的；可主动吊销的",
+      "example": "Pairing short access tokens with a revocable refresh token gives you both speed and safety.",
+      "docQuote": "Revocable Refresh Token",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "over-engineer",
+      "term": "over-engineer",
+      "forms": [
+        "over-engineer"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌəʊ.vər.en.dʒɪˈnɪər/",
+      "usIpa": "/ˌoʊ.vɚ.en.dʒɪˈnɪr/",
+      "enDef": "to add unnecessary distributed complexity when a simpler, safer mechanism would solve the problem better",
+      "zhDef": "过度设计（在单体应用里硬上复杂分布式方案而徒增隐患）",
+      "example": "A single-backend app does not need to over-engineer auth with stateless JWTs when Redis sessions work better.",
+      "docQuote": "Don't over-engineer JWTs when one fast lookup gives you instant logout and tiny cookies.",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "monolith",
+      "term": "monolith",
+      "forms": [
+        "Monolith"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈmɒn.əl.ɪθ/",
+      "usIpa": "/ˈmɑː.nə.lɪθ/",
+      "enDef": "a single unified backend application serving all routes from one codebase and session store",
+      "zhDef": "单体应用（所有接口由同一个后端进程或统一服务集群处理）",
+      "example": "For a monolith sharing one Redis instance, opaque session cookies are simpler and safer than JWTs.",
+      "docQuote": "One Backend / Monolith?",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "mint",
+      "term": "mint",
+      "forms": [
+        "mint",
+        "minted",
+        "Mint"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Security & Auth",
+      "ukIpa": "/mɪnt/",
+      "usIpa": "/mɪnt/",
+      "enDef": "to sign and issue a fresh cryptographic token or credential",
+      "zhDef": "签发；铸造（生成并签名一个新的访问令牌）",
+      "example": "Only the auth service should hold the private key needed to mint fresh access tokens.",
+      "docQuote": "Never mint a 30-day stateless JWT",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "short-lived",
+      "term": "short-lived",
+      "forms": [
+        "Short-lived",
+        "short-lived"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌʃɔːtˈlɪvd/",
+      "usIpa": "/ˌʃɔːrtˈlɪvd/",
+      "enDef": "designed to expire quickly—typically within minutes—so stolen tokens have minimal impact",
+      "zhDef": "短命的；短有效期的（例如 5 分钟内即过期失效）",
+      "example": "Short-lived access tokens limit the damage window if a token is leaked in logs.",
+      "docQuote": "Short-lived Access JWT",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "compromise",
+      "term": "compromise",
+      "forms": [
+        "Compromise"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/ˈkɒm.prə.maɪz/",
+      "usIpa": "/ˈkɑːm.prə.maɪz/",
+      "enDef": "a practical middle-ground solution that balances competing goals like speed and security",
+      "zhDef": "折中方案；平衡之选",
+      "example": "Using 5-minute JWTs alongside a revocable refresh cookie is the best compromise for microservice architectures.",
+      "docQuote": "Best Compromise:",
+      "sourceModule": "01-SESSIONS-VS-JWTS-COAT-CHECK-TICKET-VS-STAMPED-PASSPORT"
+    },
+    {
+      "id": "behind-the-scenes",
+      "term": "behind the scenes",
+      "forms": [
+        "Behind the scenes"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/bɪˌhaɪnd ðə ˈsiːnz/",
+      "usIpa": "/bɪˌhaɪnd ðə ˈsiːnz/",
+      "enDef": "out of sight of the user, happening privately between backend servers",
+      "zhDef": "在幕后；在用户看不到的后台",
+      "example": "Behind the scenes, your server exchanges the OAuth code for an access token over TLS.",
+      "docQuote": "Behind the scenes, your backend server shows that claim slip",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "consent-screen",
+      "term": "consent screen",
+      "forms": [
+        "Consent Screen"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/kənˈsent ˌskriːn/",
+      "usIpa": "/kənˈsent ˌskriːn/",
+      "enDef": "the permission prompt shown by an identity provider listing exactly which scopes a third-party app requests",
+      "zhDef": "授权同意界面（由 Google 等身份提供方弹出，明确列出第三方应用申请的权限范围）",
+      "example": "Always inspect the OAuth consent screen to make sure a calendar tool is not asking for full email write access.",
+      "docQuote": "2. Consent Screen",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "redirect-dance",
+      "term": "redirect dance",
+      "forms": [
+        "redirect dance"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Auth Metaphors",
+      "ukIpa": "/ˌriː.dəˈrekt ˌdɑːns/",
+      "usIpa": "/ˌriː.dəˈrekt ˌdæns/",
+      "enDef": "the back-and-forth sequence of browser redirects between your app and the OAuth provider",
+      "zhDef": "重定向跳转流程（浏览器在应用与授权服务器之间来回跳转的交互步骤）",
+      "example": "OAuth's two-step redirect dance keeps long-lived access tokens out of browser history.",
+      "docQuote": "Beginners look at OAuth's redirect dance and ask:",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "single-use",
+      "term": "single-use",
+      "forms": [
+        "single-use"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌsɪŋ.ɡəlˈjuːs/",
+      "usIpa": "/ˌsɪŋ.ɡəlˈjuːs/",
+      "enDef": "valid for only one exchange and immediately invalidated after first use",
+      "zhDef": "一次性的（兑换一次后立刻作废）",
+      "example": "An authorization code is single-use so replaying it a second time fails.",
+      "docQuote": "Google redirects your browser back with a short-lived, single-use claim slip",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "peek-at",
+      "term": "peek at sth",
+      "forms": [
+        "peeks at"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/piːk æt/",
+      "usIpa": "/piːk æt/",
+      "enDef": "to take a quick, unauthorized look at something sensitive such as a URL query string",
+      "zhDef": "偷窥；窥视",
+      "example": "Even if a malicious extension peeks at the callback URL, PKCE blocks it from redeeming the code.",
+      "docQuote": "Even if a browser extension peeks at the URL, that code is useless without Meetly's backend secret / PKCE proof!",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "swap-for",
+      "term": "swap sth for sth",
+      "forms": [
+        "Swaps",
+        "swap"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/swɒp fɔːr/",
+      "usIpa": "/swɑːp fɔːr/",
+      "enDef": "to trade one item directly for another",
+      "zhDef": "用……兑换；把……换成",
+      "example": "The backend swaps the temporary authorization code for a scoped access token.",
+      "docQuote": "Backend Swaps Claim Slip for the Valet Keycard!",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "scoped",
+      "term": "scoped",
+      "forms": [
+        "Scoped"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Auth",
+      "ukIpa": "/skəʊpt/",
+      "usIpa": "/skoʊpt/",
+      "enDef": "strictly limited to a narrow set of permitted actions or resources",
+      "zhDef": "限定作用域的；权限受限的",
+      "example": "A scoped OAuth token restricted to calendar.readonly cannot read or delete emails.",
+      "docQuote": "4. Scoped Valet Key!",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "front-desk",
+      "term": "front desk",
+      "forms": [
+        "front desk",
+        "Front Desk"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Auth Metaphors",
+      "ukIpa": "/ˌfrʌnt ˈdesk/",
+      "usIpa": "/ˌfrʌnt ˈdesk/",
+      "enDef": "the central reception counter—used metaphorically for the trusted identity provider checking your credentials",
+      "zhDef": "酒店前台（比喻负责核验身份并发放受限门卡的权威认证中心）",
+      "example": "You only show your real ID at Google's front desk, never to the third-party app.",
+      "docQuote": "Google checks your ID at the front desk",
+      "sourceModule": "02-OAUTH-IS-A-HOTEL-VALET-KEY-NOT-YOUR-PASSWORD"
+    },
+    {
+      "id": "split-in-two",
+      "term": "split sth in two",
+      "forms": [
+        "splits the lock in two"
+      ],
+      "pos": "verb phrase",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/ˌsplɪt ɪn ˈtuː/",
+      "usIpa": "/ˌsplɪt ɪn ˈtuː/",
+      "enDef": "to divide a single shared secret into two separate asymmetric parts",
+      "zhDef": "一分为二（把传统共享密码拆成公钥与私钥两部分）",
+      "example": "Asymmetric cryptography splits the lock in two so servers only ever store the public padlock.",
+      "docQuote": "splits the lock in two:",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "secure-enclave",
+      "term": "secure enclave",
+      "forms": [
+        "Secure Enclave"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/sɪˌkjʊər ˈen.kleɪv/",
+      "usIpa": "/sɪˌkjʊr ˈen.kleɪv/",
+      "enDef": "an isolated hardware security chip inside a phone or laptop that stores private keys and signs challenges without exposing them",
+      "zhDef": "安全隔区（手机或电脑内部隔离存储私钥并完成硬件签名的专用安全芯片）",
+      "example": "Because the private key stays trapped inside the Secure Enclave, malware cannot copy it.",
+      "docQuote": "Your phone's Secure Enclave looks directly at the",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "lookalike",
+      "term": "lookalike",
+      "forms": [
+        "lookalike"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/ˈlʊk.ə.laɪk/",
+      "usIpa": "/ˈlʊk.ə.laɪk/",
+      "enDef": "designed to closely resemble a legitimate website or domain name in order to deceive users",
+      "zhDef": "高仿的；李鬼式的（外观或域名拼写极易混淆的假冒网站）",
+      "example": "Passkeys refuse to sign challenges on lookalike domains because WebAuthn checks the exact origin.",
+      "docQuote": "Humans suck at spotting lookalike domains",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "replay",
+      "term": "replay",
+      "forms": [
+        "replays"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˌriːˈpleɪ/",
+      "usIpa": "/ˌriːˈpleɪ/",
+      "enDef": "to re-submit a captured password, one-time code, or request to impersonate the victim",
+      "zhDef": "重放（将截获的密码或验证码原样提交给真网站以冒充登录）",
+      "example": "If a phishing proxy captures your SMS code, the attacker replays it within milliseconds.",
+      "docQuote": "and the scammer replays them on real",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "hijack",
+      "term": "hijack",
+      "forms": [
+        "Hijacked"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈhaɪ.dʒæk/",
+      "usIpa": "/ˈhaɪ.dʒæk/",
+      "enDef": "to seize unauthorized control of a user account, session, or browser request",
+      "zhDef": "劫持（非法夺取用户账号或会话的控制权）",
+      "example": "Stolen passwords and replayable OTPs are the fastest way accounts get hijacked.",
+      "docQuote": "Account Hijacked!",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "domain-mismatch",
+      "term": "domain mismatch",
+      "forms": [
+        "Domain mismatch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/dəˈmeɪn ˌmɪs.mætʃ/",
+      "usIpa": "/doʊˈmeɪn ˌmɪs.mætʃ/",
+      "enDef": "a discrepancy between the website origin a user is visiting and the origin bound to a cryptographic credential",
+      "zhDef": "域名不匹配（当前访问站点与凭证绑定的真实域名不一致）",
+      "example": "On a phishing site, a domain mismatch stops WebAuthn before any signature is ever produced.",
+      "docQuote": "Domain mismatch!",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "phishing-proof",
+      "term": "phishing-proof",
+      "forms": [
+        "Phishing-Proof"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈfɪʃ.ɪŋ ˌpruːf/",
+      "usIpa": "/ˈfɪʃ.ɪŋ ˌpruːf/",
+      "enDef": "architecturally resistant to fake login pages because credentials are bound to the true origin",
+      "zhDef": "防钓鱼的（因凭证与真实域名强绑定而天然免疫假冒登录页）",
+      "example": "Hardware-backed passkeys provide phishing-proof authentication without memorizing passwords.",
+      "docQuote": "100% Phishing-Proof!",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "reach-for",
+      "term": "reach for sth",
+      "forms": [
+        "reach for"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/riːtʃ fɔːr/",
+      "usIpa": "/riːtʃ fɔːr/",
+      "enDef": "to choose and apply a well-suited tool or pattern as your default solution",
+      "zhDef": "选用；顺手拿起（某种成熟工具或模式）",
+      "example": "Whenever you want zero stealable secrets on the wire, reach for asymmetric public-key signatures.",
+      "docQuote": "reach for a",
+      "sourceModule": "03-PASSKEYS-AND-ASYMMETRIC-LOCKS-OPEN-PADLOCK-SECRET-KEY"
+    },
+    {
+      "id": "untrusted",
+      "term": "untrusted",
+      "forms": [
+        "untrusted",
+        "Untrusted"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Injection Attacks",
+      "ukIpa": "/ʌnˈtrʌs.tɪd/",
+      "usIpa": "/ʌnˈtrʌs.tɪd/",
+      "enDef": "originating from outside your security boundary and therefore potentially malicious or malformed",
+      "zhDef": "不可信的（来自外部用户输入、第三方文件或网页的未验证内容）",
+      "example": "Treat every email body, PDF attachment, and query parameter as untrusted input.",
+      "docQuote": "**letting untrusted user data jump the fence into the instruction seat**!",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "break-out-of",
+      "term": "break out of sth",
+      "forms": [
+        "break out of"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Injection Attacks",
+      "ukIpa": "/ˌbreɪk ˈaʊt əv/",
+      "usIpa": "/ˌbreɪk ˈaʊt əv/",
+      "enDef": "to escape from the intended data container (such as string quotes) into executable command syntax",
+      "zhDef": "逃逸出；突破（从原本的字符串引号边界逃逸出来变成可执行指令）",
+      "example": "An unescaped apostrophe lets user input break out of the SQL string literal.",
+      "docQuote": "break out of the quote and rewrite your SQL command!",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "string-concatenation",
+      "term": "string concatenation",
+      "forms": [
+        "String concatenation",
+        "String Concatenation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Injection Attacks",
+      "ukIpa": "/ˈstrɪŋ kənˌkæt.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˈstrɪŋ kənˌkæt.əˈneɪ.ʃən/",
+      "enDef": "joining raw text fragments together with + or template interpolation—the root cause of SQLi and XSS when used with user input",
+      "zhDef": "字符串拼接（直接用加号或模板字符串拼装指令，是注入漏洞的万恶之源）",
+      "example": "Replacing string concatenation with parameterized queries closes SQL injection bugs permanently.",
+      "docQuote": "String concatenation let",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "sweet-talk",
+      "term": "sweet-talk",
+      "forms": [
+        "sweet-talk"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "everyday",
+      "domain": "Everyday Idioms",
+      "ukIpa": "/ˈswiːt.tɔːk/",
+      "usIpa": "/ˈswiːt.tɑːk/",
+      "enDef": "to persuade or manipulate someone (or an AI model) with deceptive wording into breaking its own rules",
+      "zhDef": "花言巧语哄骗；用话术诱导越权",
+      "example": "Hidden prompt injections inside a webpage can sweet-talk an unguarded agent into exfiltrating secrets.",
+      "docQuote": "Hidden text in a webpage or PDF can sweet-talk the model.",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "defense-in-depth",
+      "term": "defense in depth",
+      "forms": [
+        "Defense in Depth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/dɪˌfens ɪn ˈdepθ/",
+      "usIpa": "/dɪˌfens ɪn ˈdepθ/",
+      "enDef": "layering multiple independent security controls so that if one layer is bypassed, deterministic outer guards still block harm",
+      "zhDef": "纵深防御（叠加多层相互独立的防护机制，防止单点防线失守导致全盘崩溃）",
+      "example": "Prompt instructions alone are never enough; defense in depth requires deterministic tool-permission gates in code.",
+      "docQuote": "2027 Defense in Depth:",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "airtight",
+      "term": "airtight",
+      "forms": [
+        "airtight"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈeə.taɪt/",
+      "usIpa": "/ˈer.taɪt/",
+      "enDef": "completely sealed with zero loopholes or ways for an attacker to slip through",
+      "zhDef": "滴水不漏的；无懈可击的",
+      "example": "Because natural-language prompt fences are never airtight, high-risk tool calls need human approval.",
+      "docQuote": "Because no prompt fence is 100% airtight yet",
+      "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
+    },
+    {
+      "id": "guardrail",
+      "term": "guardrail",
+      "forms": [
+        "guardrails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Auth",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "a hard-coded boundary check or policy gate that prevents an AI agent or service from executing destructive actions",
+      "zhDef": "安全护栏（在代码层硬性约束 AI 代理或系统行为的边界开关）",
+      "example": "Deterministic guardrails outside the LLM block unauthorized outbound emails even when prompts are hijacked.",
+      "docQuote": "guardrails outside the LLM",
       "sourceModule": "04-XSS-CSRF-SQLI-AND-PROMPT-INJECTION-ONE-BUG-FOUR-MASKS"
     }
   ]
