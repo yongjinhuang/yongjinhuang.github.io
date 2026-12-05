@@ -97,6 +97,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   'network-stack-and-protocols': 'Network Stack, QUIC & Packet Debugging',
   'vpn-tunnels-mesh-and-proxy-internals':
     'VPN Internals, WireGuard, Mesh & TUN Proxies',
+  'homelab-self-hosting-and-personal-ai-infra':
+    'Home Lab, Self-Hosting, NAS & Personal AI Infra',
   'appsec-cryptography-and-zero-trust': 'Applied Crypto, AppSec & Zero-Trust',
   'compilers-runtimes-and-memory-models': 'Compilers, GC & Memory Models',
 
@@ -107,6 +109,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   'agentic-coding-workflows-2027': '2027 Agentic Harnesses, Hooks & MCP',
   'software-craft-refactoring-and-reliability':
     'Zero-Downtime Refactoring, DST & RFCs',
+  'production-postmortems-and-legacy-rescue':
+    'Production War Stories, Incident Playbooks & Legacy Rescue',
 
   // Backend, Cloud & Infra
   'database-runtime-internals': 'DB Internals, pgvector & Runtime Perf',
@@ -130,6 +134,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 
   // Product, Frontend & Career
   'career-global-solopreneur': '2027 Career Moat, Global & Solopreneur',
+  'b2b-sales-pricing-distribution-and-geo':
+    'B2B Sales, Pricing, 0→1 Distribution & GEO/AEO',
   frontend: 'Frontend Core',
   'modern-frontend': 'Modern Frontend',
   'ui-ux-design': 'UI/UX & Design Systems',

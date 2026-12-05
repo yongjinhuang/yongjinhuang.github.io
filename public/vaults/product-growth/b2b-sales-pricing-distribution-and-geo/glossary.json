@@ -1,0 +1,1460 @@
+{
+  "category": "b2b-sales-pricing-distribution-and-geo",
+  "title": "B2B Sales, Pricing, Distribution & GEO Glossary",
+  "description": "Cambridge-grade bilingual lexicon of SaaS pricing psychology, enterprise procurement mechanics, outbound distribution, programmatic SEO, and Generative Engine Optimization (GEO/AEO).",
+  "entries": [
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck",
+        "bottlenecks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a point in a system, process, or commercial pipeline where capacity is constrained and overall throughput slows down",
+      "zhDef": "瓶颈（系统或商业流程中限制整体吞吐量的关键卡点）",
+      "example": "InfoSec review queues quickly become the primary bottleneck in enterprise software sales cycles.",
+      "docQuote": "Revenue capture is governed instead by four multiplicative bottlenecks:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rate-limiting-step",
+      "term": "rate-limiting step",
+      "forms": [
+        "rate-limiting step"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌreɪt ˈlɪm.ɪ.tɪŋ step/",
+      "usIpa": "/ˌreɪt ˈlɪm.ɪ.t̬ɪŋ step/",
+      "enDef": "the slowest stage in a multi-step process that determines the maximum speed of the entire system",
+      "zhDef": "限速步骤；决定整体系统上限的最慢环节",
+      "example": "When code generation ceases to be the rate-limiting step, distribution and buyer trust govern growth.",
+      "docQuote": "Applying **Theory of Constraints** (Goldratt) to commercial software reveals an unforgiving conservation law: when code production ceases to be the system's rate-limiting step, adding more engineering hours to unvalidated features does not increase revenue throughput—it accumulates **unsold feature inventory** and permanent maintenance liability.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "decoupled"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˌdiːˈkʌp.əl/",
+      "usIpa": "/ˌdiːˈkʌp.əl/",
+      "enDef": "to separate two things that were previously connected or dependent on each other",
+      "zhDef": "解耦；使……脱离关联",
+      "example": "Decoupling metering logic from payment settlement prevents vendor lock-in as billing rules evolve.",
+      "docQuote": "In reality, technical brilliance decoupled from commercial physics routinely stalls at zero pipeline, 45% gross margins, and 24-month sales deadlocks.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "invert",
+      "term": "invert",
+      "forms": [
+        "inverted",
+        "Inverted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ɪnˈvɜːt/",
+      "usIpa": "/ɪnˈvɝːt/",
+      "enDef": "to turn upside down or reverse the position, order, or relationship of two things",
+      "zhDef": "逆转；倒置（使供需或结构关系完全反转）",
+      "example": "AI coding assistants have inverted the traditional scarcity equation between engineering supply and buyer attention.",
+      "docQuote": "By 2026–2027, agentic software engineering inverted that supply-demand equilibrium.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "feature-parity",
+      "term": "feature parity",
+      "forms": [
+        "Feature Parity"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈfiː.tʃər ˈpær.ə.ti/",
+      "usIpa": "/ˈfiː.tʃɚ ˈper.ə.t̬i/",
+      "enDef": "a state in which competing software products offer roughly equivalent functional capabilities",
+      "zhDef": "功能对等（竞品之间在核心功能集合上趋于一致的状态）",
+      "example": "Once competitors reach feature parity in weeks, brand authority and compliance posture decide the deal.",
+      "docQuote": "Consequently, the **Feature Parity Half-Life** ($\\tau_{1/2}$)—the elapsed time before a novel UI capability or API workflow is cloned by three funded competitors—compressed from ~18 months to **3–6 weeks**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "asymmetric",
+      "term": "asymmetric",
+      "forms": [
+        "asymmetric",
+        "Asymmetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "usIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "enDef": "having two sides, risks, or incentives that are unequal or unbalanced",
+      "zhDef": "不对称的（风险、收益或权责不对等的）",
+      "example": "Enterprise security teams face asymmetric incentives where a single breach outweighs months of productivity gains.",
+      "docQuote": "In a crowded market, purchasing an unproven tool from an unknown vendor carries asymmetric career downside for a VP of Engineering or CISO: if the tool works, they get a polite nod; if it leaks PII or hallucinates financial entries, they lose their job.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unit-economics",
+      "term": "unit economics",
+      "forms": [
+        "unit economics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈjuː.nɪt ˌek.əˈnɒm.ɪks/",
+      "usIpa": "/ˈjuː.nɪt ˌek.əˈnɑː.mɪks/",
+      "enDef": "the direct revenues and costs associated with a business model expressed on a per-customer or per-transaction basis",
+      "zhDef": "单位经济效益（衡量单个客户或单笔交易的直接收入与成本结构）",
+      "example": "Unbounded reasoning loops can destroy AI unit economics even while top-line bookings appear healthy.",
+      "docQuote": "Classic SaaS enjoyed forgiving unit economics because serving an additional tenant on shared multi-tenant Postgres and stateless Go/Node pods cost pennies per month (**80–85% Gross Margin**).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "gross-margin",
+      "term": "gross margin",
+      "forms": [
+        "Gross Margin",
+        "gross margin",
+        "gross margins"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌɡrəʊs ˈmɑː.dʒɪn/",
+      "usIpa": "/ˌɡroʊs ˈmɑːr.dʒɪn/",
+      "enDef": "the percentage of revenue retained after subtracting the direct costs of delivering the product or service",
+      "zhDef": "毛利率（扣除直接交付与算力成本后剩余的收入比例）",
+      "example": "Prompt-prefix caching and small-model routing helped lift their AI gross margin from 48% to 66%.",
+      "docQuote": "Gross Margin ($\\text{GM}$) measures the fraction of recognized revenue left after paying direct delivery costs (cloud compute, LLM API tokens, dedicated GPU reservations, vector storage, observability ingestion directly tied to tenant traffic, payment processing fees, and Tier-1 technical support):",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diurnal",
+      "term": "diurnal",
+      "forms": [
+        "diurnal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/daɪˈɜː.nəl/",
+      "usIpa": "/daɪˈɝː.nəl/",
+      "enDef": "occurring daily or varying over a 24-hour daytime-nighttime cycle",
+      "zhDef": "昼夜周期的；日内波动的",
+      "example": "Enterprise SaaS workloads exhibit sharp diurnal peaks during business hours and near-zero traffic overnight.",
+      "docQuote": "When self-hosting open-weight models on reserved H100/B200 clusters instead of calling serverless APIs, fixed GPU burn becomes sensitive to **cluster utilization ($\\rho_{\\text{GPU}}$)** across diurnal B2B traffic troughs:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "death-spiral",
+      "term": "death spiral",
+      "forms": [
+        "Death Spiral"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˈdeθ ˌspaɪə.rəl/",
+      "usIpa": "/ˈdeθ ˌspaɪ.rəl/",
+      "enDef": "a self-reinforcing downward cycle in which a business or system deteriorates ever faster until it fails",
+      "zhDef": "死亡螺旋（自我强化的恶性下滑循环）",
+      "example": "Flat-rate pricing on heavy AI agents creates a margin death spiral as your best users scale up.",
+      "docQuote": "**The Inverted Power-User Death Spiral**: In classic SaaS, your heaviest power user is your best advocate and highest-margin expansion candidate.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "incinerate",
+      "term": "incinerate",
+      "forms": [
+        "incinerates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ɪnˈsɪn.ər.eɪt/",
+      "usIpa": "/ɪnˈsɪn.ə.reɪt/",
+      "enDef": "to burn completely or consume rapidly and destructively (used figuratively for wasting capital)",
+      "zhDef": "焚毁；烧光（比喻毫无回报地迅速消耗资金）",
+      "example": "Scaling paid acquisition before fixing a 30-month CAC payback simply incinerates venture capital.",
+      "docQuote": "Three equations govern whether your acquisition engine creates enterprise value or incinerates cash:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade",
+      "term": "masquerade as sth",
+      "forms": [
+        "masquerade"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˌmæs.kəˈreɪd/",
+      "usIpa": "/ˌmæs.kəˈreɪd/",
+      "enDef": "to pretend to be something that it is not, often concealing a weaker underlying reality",
+      "zhDef": "伪装成；冒充（掩盖真实本质）",
+      "example": "Unprofitable token pass-through revenue should not be allowed to masquerade as high-margin SaaS growth.",
+      "docQuote": "In 2026–2027 AI SaaS, sophisticated investors look directly at **GM-Adjusted Magic Number** ($\\ge 0.65\\text{--}0.80$ target) so low-margin token resale cannot masquerade as efficient growth.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "flywheel",
+      "term": "flywheel",
+      "forms": [
+        "Flywheel",
+        "flywheel"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈflaɪ.wiːl/",
+      "usIpa": "/ˈflaɪ.wiːl/",
+      "enDef": "a self-reinforcing commercial or operational loop in which outputs from later stages continuously accelerate earlier stages",
+      "zhDef": "飞轮（后期产出持续反哺并加速前期获客与转化的自增强闭环）",
+      "example": "Customer ROI reports feed anonymized benchmarks back into the top of the commercial flywheel.",
+      "docQuote": "Elite technical B2B companies architect a **4-Stage Commercial Flywheel**: a closed-loop state machine where artifacts generated in later stages (verified customer benchmarks, security trust proofs, expansion telemetry, and champion job moves) continuously lower acquisition cost ($-\\Delta \\text{CAC}$) and accelerate velocity in Stage 1.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "impostor-syndrome",
+      "term": "impostor syndrome",
+      "forms": [
+        "Impostor Syndrome",
+        "impostor-syndrome"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ɪmˈpɒs.tər ˌsɪn.drəʊm/",
+      "usIpa": "/ɪmˈpɑː.stɚ ˌsɪn.droʊm/",
+      "enDef": "the persistent psychological doubt of one's own capabilities or product value despite objective competence",
+      "zhDef": "冒充者综合征（因过度了解内部缺陷而低估自身产品商业价值的心理偏差）",
+      "example": "Technical impostor syndrome often leads founders to price enterprise infrastructure like a consumer app.",
+      "docQuote": "Two hidden forces drive this error: (1) **Consumer Anchor Bias** (engineers personally balk at paying USD 20/month for an app, forgetting that a B2B VP routinely signs USD 60,000/year checks if it saves half an FTE), and (2) **Technical Impostor Syndrome** (because you know every hack and `TODO` inside your codebase, you discount its external value by 80%).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "solvent",
+      "term": "solvent",
+      "forms": [
+        "solvent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈsɒl.vənt/",
+      "usIpa": "/ˈsɑːl.vənt/",
+      "enDef": "having enough financial margin or cash flow to sustain operations and pay obligations",
+      "zhDef": "有偿付能力的；财务上可维系的",
+      "example": "An enterprise field sales motion is only solvent above a USD 25,000 annual contract floor.",
+      "docQuote": "Pricing is not just a revenue multiplier—it **determines which distribution channels are mathematically solvent**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "subsidize",
+      "term": "subsidize",
+      "forms": [
+        "subsidize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈsʌb.sɪ.daɪz/",
+      "usIpa": "/ˈsʌb.sə.daɪz/",
+      "enDef": "to pay part of the cost of something so that another user or activity can operate below true cost",
+      "zhDef": "补贴（用低使用率客户的利润弥补高消耗用户的亏损）",
+      "example": "Dormant seats no longer subsidize power users once every workflow triggers expensive inference calls.",
+      "docQuote": "Traditional SaaS enjoyed near-zero marginal cost per additional API request ($\\text{GM} \\approx 80\\%\\text{–}85\\%$), allowing vendors to price lazily by human headcount and subsidize heavy users with dormant seats.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "shelfware",
+      "term": "shelfware",
+      "forms": [
+        "shelfware"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈʃelf.weər/",
+      "usIpa": "/ˈʃelf.wer/",
+      "enDef": "purchased software licenses that remain unused by the organization and are targeted for cancellation at renewal",
+      "zhDef": "束之高阁的软件（已付费购买但实际闲置、续约时极易被砍掉的许可证）",
+      "example": "CFOs aggressively audit SaaS renewals to eliminate shelfware seats that saw zero logins.",
+      "docQuote": "High (shelfware audit at renewal)",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "commoditize",
+      "term": "commoditize",
+      "forms": [
+        "commoditizes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/kəˈmɒd.ɪ.taɪz/",
+      "usIpa": "/kəˈmɑː.də.taɪz/",
+      "enDef": "to reduce a differentiated product into an interchangeable, price-competed commodity",
+      "zhDef": "使商品化；使同质化（丧失差异化溢价能力）",
+      "example": "Passing through raw model token prices commoditizes your platform into a thin API proxy.",
+      "docQuote": "Exposing raw upstream tokens (e.g., \"$0.015 per 1K output tokens\") locks your pricing page to third-party model vendor mechanics and commoditizes your product into a thin API wrapper.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.dəmˈpoʊ.tən.si/",
+      "enDef": "the property of an operation whereby applying it multiple times produces the exact same state change as applying it once",
+      "zhDef": "幂等性（同一操作重试多次与执行一次产生完全相同结果的属性）",
+      "example": "Billing pipelines require strict idempotency keys so network retries never double-deduct customer credits.",
+      "docQuote": "Model credits as an **append-only ledger** paired with idempotency keys and row-level locking on the active grant bucket:",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "value-metric",
+      "term": "value metric",
+      "forms": [
+        "Value Metric",
+        "value metric",
+        "value metrics"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈvæl.juː ˈmet.rɪk/",
+      "usIpa": "/ˈvæl.juː ˈmet.rɪk/",
+      "enDef": "the specific unit of consumption or business output on which a software product's price scales",
+      "zhDef": "价值度量指标（软件定价随客户所获价值同步扩展的核心计费单位）",
+      "example": "Switching the value metric from admin seats to protected employees tripled net revenue retention.",
+      "docQuote": "Your **Value Metric (价值度量指标)**—the exact unit on which your price scales—is the highest-leverage variable in B2B monetization.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonically",
+      "forms": [
+        "monotonically",
+        "monotonicity"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪ.kli/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪ.kli/",
+      "enDef": "changing consistently in one direction without reversing as an input variable increases",
+      "zhDef": "单调地（随输入变量增长始终朝同一方向变化而不出现反转）",
+      "example": "Customer ROI should rise monotonically alongside the billed usage metric.",
+      "docQuote": "As the customer's count of metric $M$ increases, does their realized economic value (revenue generated, labor saved, or risk mitigated) increase monotonically?",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "adversarial",
+      "term": "adversarial",
+      "forms": [
+        "adversarial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌæd.vəˈseə.ri.əl/",
+      "usIpa": "/ˌæd.vɚˈser.i.əl/",
+      "enDef": "involving opposition or conflicting interests between two parties",
+      "zhDef": "对抗性的（引发双方利益冲突或博弈的）",
+      "example": "Charging per raw log gigabyte creates an adversarial incentive for engineers to strip useful telemetry.",
+      "docQuote": "Customers immediately invest engineering sprints to filter out data before sending it to you—turning your value metric into an adversarial tax.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "anchoring",
+      "term": "anchoring",
+      "forms": [
+        "Anchoring"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈæŋ.kər.ɪŋ/",
+      "usIpa": "/ˈæŋ.kɚ.ɪŋ/",
+      "enDef": "a cognitive bias in which an initial reference figure heavily shapes how buyers judge the fairness of subsequent prices",
+      "zhDef": "锚定效应（高价参照系引导买家对目标价格产生合理感知的心理机制）",
+      "example": "Placing a high-tier Enterprise plan beside Pro uses price anchoring to make the middle tier feel affordable.",
+      "docQuote": "**Reference Anchoring (价格锚定)**: Displaying a high-ACV tier (e.g., Business at $\\$799/\\text{month}$ or Enterprise \"Custom from $\\$36\\text{K}/\\text{yr}$\") shifts the buyer's reference point upward, making the target Pro tier ($\\$199/\\text{month}$) feel objectively reasonable.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "decoy",
+      "term": "decoy",
+      "forms": [
+        "Decoy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈdiː.kɔɪ/",
+      "usIpa": "/ˈdiː.kɔɪ/",
+      "enDef": "a pricing option designed to look clearly inferior to an adjacent target tier so buyers gravitate toward the target",
+      "zhDef": "诱饵选项（通过显著劣势衬托目标套餐性价比的定价档位）",
+      "example": "A tightly capped Starter tier acts as a decoy that steers active teams directly into Pro.",
+      "docQuote": "**Asymmetric Dominance / Decoy Positioning (诱饵效应)**: When **Starter** covers only individual/toy usage (`$49/mo`, `2,500 credits`) and **Pro** unlocks frontier models, core team workflows, and $6\\times$ the credit pool (`15,000 credits`) for $\\approx 4.1\\times$ the price (`$199/mo`)—cutting effective unit credit cost by $32\\%$—Pro mathematically dominates Starter for any active team.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "cannibalize",
+      "term": "cannibalize",
+      "forms": [
+        "cannibalizing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈkæn.ɪ.bəl.aɪz/",
+      "usIpa": "/ˈkæn.ə.bəl.aɪz/",
+      "enDef": "to reduce sales or revenue of a higher-margin product by offering an overly generous lower-priced tier",
+      "zhDef": "蚕食（低价套餐因额度过大而吞噬高价套餐的收入）",
+      "example": "An overly generous free tier ends up cannibalizing paid Pro conversions.",
+      "docQuote": "Starter tier is too generous (cannibalizing Pro) or Pro value differentiation is weak.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "entitlement",
+      "term": "entitlement",
+      "forms": [
+        "Entitlement",
+        "entitlement",
+        "Entitlements"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ɪnˈtaɪ.təl.mənt/",
+      "usIpa": "/ɪnˈtaɪ.t̬əl.mənt/",
+      "enDef": "a fine-grained capability, quota, or feature permission granted to a tenant based on its subscription plan and contract overrides",
+      "zhDef": "权限配置；权益额度（租户基于套餐与合同覆写所享有的功能与配额）",
+      "example": "Decoupling capability entitlements from plan names lets sales grant custom trials without code changes.",
+      "docQuote": "Separate **Plan Templates** from **Capability Entitlements** and per-org **Contract Overrides**:",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "inelastic",
+      "term": "inelastic",
+      "forms": [
+        "inelastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "economics",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌɪn.ɪˈlæs.tɪk/",
+      "usIpa": "/ˌɪn.ɪˈlæs.tɪk/",
+      "enDef": "describing demand that changes relatively little when the price of a product increases or decreases",
+      "zhDef": "缺乏弹性的（价格变动对客户购买量影响较小的）",
+      "example": "Mission-critical compliance infrastructure exhibits highly inelastic demand among regulated enterprises.",
+      "docQuote": "If demand is inelastic ($\\lvert \\varepsilon \\rvert = 1.4$), your optimal margin is $1/1.4 \\approx 71\\%$; raising price by $20\\%$ sacrifices far less volume than the revenue gained per retained customer.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "deferred-revenue",
+      "term": "deferred revenue",
+      "forms": [
+        "Deferred Revenue"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/dɪˈfɜːd ˈrev.ən.juː/",
+      "usIpa": "/dɪˈfɝːd ˈrev.ə.nuː/",
+      "enDef": "cash collected upfront for services not yet delivered, recorded as a balance-sheet liability until earned ratably over the contract term",
+      "zhDef": "递延收入（预收但尚未履约交付、需按服务周期分摊确认的负债科目）",
+      "example": "Annual upfront invoices boost operating cash immediately while sitting in deferred revenue under ASC 606.",
+      "docQuote": "You record $\\$24{,}000$ as a **Deferred Revenue (递延收入)** liability on the balance sheet and recognize $\\$2{,}000/\\text{month}$ ratably over 12 months as performance obligations are delivered.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "grandfathering",
+      "term": "grandfathering",
+      "forms": [
+        "Grandfathering",
+        "grandfathering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈɡrænd.fɑː.ðər.ɪŋ/",
+      "usIpa": "/ˈɡrænd.fɑː.ðɚ.ɪŋ/",
+      "enDef": "the practice of exempting existing customers from a price increase or packaging change under legacy terms",
+      "zhDef": "祖父条款豁免（允许老客户永久或限时沿用旧价格方案的做法）",
+      "example": "Indefinite grandfathering saddles billing teams with years of legacy SKU maintenance.",
+      "docQuote": "Indefinite grandfathering accumulated technical debt.",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "sku-sprawl",
+      "term": "SKU sprawl",
+      "forms": [
+        "SKU Sprawl",
+        "zombie SKU"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "operations",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˌes.keɪˈjuː sprɔːl/",
+      "usIpa": "/ˌes.keɪˈjuː sprɔːl/",
+      "enDef": "the uncontrolled proliferation of legacy pricing plans and product codes that creates billing and entitlement debt",
+      "zhDef": "SKU 蔓延（历史遗留计费方案过多导致系统与财务维护复杂度失控）",
+      "example": "Retiring old price IDs after a 90-day migration prevents permanent SKU sprawl.",
+      "docQuote": "Handling legacy accounts poorly triggers either a social-media PR crisis or permanent operational debt (**SKU Sprawl**—maintaining 19 legacy billing plans with bespoke entitlement bugs for five years).",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "merchant-of-record",
+      "term": "Merchant of Record",
+      "forms": [
+        "Merchant of Record"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Commercial Economics & Pricing",
+      "ukIpa": "/ˈmɜː.tʃənt əv ˈrek.ɔːd/",
+      "usIpa": "/ˈmɝː.tʃənt əv ˈrek.ɚd/",
+      "enDef": "a legal entity that acts as the official reseller on customer invoices and assumes responsibility for global tax collection and remittance",
+      "zhDef": "登记商户（代为开具发票并承担全球增值税及税务合规申报责任的法律实体）",
+      "example": "Early-stage SaaS founders often choose a Merchant of Record to avoid registering for VAT in forty countries.",
+      "docQuote": "As soon as you sell cross-border SaaS or hybrid credit plans, you face a fundamental architectural fork: own the payment/tax stack directly (**Stripe Billing + Tax**), outsource legal seller liability to a **Merchant of Record (MoR)**, or assemble a **Composable Enterprise Billing Stack** (dedicated metering engine + Stripe + ERP).",
+      "sourceModule": "01-B2B-PRICING-PACKAGING-AND-VALUE-METRICS"
+    },
+    {
+      "id": "veto",
+      "term": "veto",
+      "forms": [
+        "veto"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈviː.təʊ/",
+      "usIpa": "/ˈviː.toʊ/",
+      "enDef": "an official authority to reject or block a decision or purchase unilaterally",
+      "zhDef": "否决权（单方面阻断采购流程或合同签署的权力）",
+      "example": "In enterprise deals, Legal and InfoSec hold unilateral veto power even when Engineering loves the tool.",
+      "docQuote": "Closing an enterprise B2B software contract ($10k–$250k+ ACV) is not a persuasion exercise—it is a **distributed consensus protocol** across heterogeneous, risk-averse internal nodes (Engineering, InfoSec, Legal, Procurement, and Finance) that have asymmetric incentives and unilateral veto power.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "incumbent",
+      "term": "incumbent",
+      "forms": [
+        "incumbent"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ɪnˈkʌm.bənt/",
+      "usIpa": "/ɪnˈkʌm.bənt/",
+      "enDef": "an existing vendor or system currently deployed and holding an account before a challenger arrives",
+      "zhDef": "现有在位供应商（客户当前正在使用的存量产品或服务商）",
+      "example": "Buyers sometimes run a free POC solely to extract renewal leverage against their incumbent vendor.",
+      "docQuote": "An unguarded 90-day free POC that drags out to 180 days of serialized security and legal review cuts $V_{\\text{sales}}$ by $50\\%$ directly via $L_{\\text{cycle}}$—and collapses $W$ when internal champions rotate, budgets freeze at fiscal quarter boundaries, or prospects use your benchmark numbers to extract a 20% renewal discount from their incumbent vendor.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "delegation-of-authority",
+      "term": "Delegation of Authority",
+      "forms": [
+        "Delegation of Authority"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˌdel.ɪˈɡeɪ.ʃən əv ɔːˈθɒr.ə.ti/",
+      "usIpa": "/ˌdel.əˈɡeɪ.ʃən əv əˈθɔːr.ə.t̬i/",
+      "enDef": "a company's formal governance matrix specifying the maximum contract dollar amount each management level may approve",
+      "zhDef": "授权审批矩阵（规定各级管理者可签批采购金额上限的内部制度）",
+      "example": "Structuring Phase 1 at USD 42,000 kept the contract inside the VP's Delegation of Authority limit.",
+      "docQuote": "Owns the P&L line item, controls **Delegation of Authority (DoA)** signature limits, and balances your request against headcount or competing Q3 initiatives.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "falsifiable",
+      "term": "falsifiable",
+      "forms": [
+        "falsifiable",
+        "Falsifiable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈfɔːl.sɪ.faɪ.ə.bəl/",
+      "usIpa": "/ˈfɑːl.sə.faɪ.ə.bəl/",
+      "enDef": "capable of being objectively tested and proven false by observable evidence or telemetry",
+      "zhDef": "可证伪的（可通过客观数据或实测指标明确验证对错的）",
+      "example": "Replace vague pipeline percentages with falsifiable MEDDPICC exit criteria.",
+      "docQuote": "Never track deals by subjective percentages (\"60% likely to close\")—track them by **falsifiable evidence** across eight mandatory fields.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "compelling-event",
+      "term": "compelling event",
+      "forms": [
+        "Compelling Event"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/kəmˈpel.ɪŋ ɪˈvent/",
+      "usIpa": "/kəmˈpel.ɪŋ ɪˈvent/",
+      "enDef": "an external deadline or business trigger that imposes a concrete financial or operational penalty if a decision is delayed",
+      "zhDef": "紧迫驱动事件（迫使客户必须在特定日期前完成采购落地的硬性时间节点）",
+      "example": "An upcoming legacy contract renewal with a 40% price hike acts as a natural compelling event.",
+      "docQuote": "Acute, budgeted operational/business pain tied to a **Compelling Event**",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "forms": [
+        "Scope Creep"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈskəʊp kriːp/",
+      "usIpa": "/ˈskoʊp kriːp/",
+      "enDef": "the uncontrolled expansion of a pilot or project's requirements after work has begun without corresponding payment or timeline adjustments",
+      "zhDef": "范围蔓延（试点或项目启动后需求不断无偿膨胀的现象）",
+      "example": "Naming explicit non-goals in the POC charter prevents scope creep from turning pre-sales into free consulting.",
+      "docQuote": "1. **Scope Creep as Free Consulting**: The buyer keeps adding edge-case integrations (\"can you also parse our legacy mainframe CSVs?\") because marginal engineering cost to them is $\\$0$.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "moving-goalposts",
+      "term": "move the goalposts",
+      "forms": [
+        "Moving Goalposts"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˌmuːv ðə ˈɡəʊl.pəʊsts/",
+      "usIpa": "/ˌmuːv ðə ˈɡoʊl.poʊsts/",
+      "enDef": "to unfairly change the rules or success criteria while a test or negotiation is already underway",
+      "zhDef": "临时改换门柱；事中抬高标准（在评估过程中不断改变验收条件）",
+      "example": "Signing three binary KPIs upfront stops the buyer from moving the goalposts at Day 30.",
+      "docQuote": "2. **Moving Goalposts**: At Day 30, with no written exit criteria, the team says *\"looks great, let's soak it for another 45 days and show the sister team.\"*",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "tire-kicker",
+      "term": "tire-kicker",
+      "forms": [
+        "Tire-Kicker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈtaɪə ˌkɪk.ər/",
+      "usIpa": "/ˈtaɪr ˌkɪk.ɚ/",
+      "enDef": "a prospective buyer who explores a product out of curiosity with little genuine intent or authority to purchase",
+      "zhDef": "只看不买者；凑热闹的试探型访客",
+      "example": "Requiring a modest credited pilot fee serves as an instant tire-kicker filter.",
+      "docQuote": "- **Instant Tire-Kicker Filter**: Engineers exploring for curiosity refuse to ask their VP for $\\$7{,}500$; teams with genuine pain approve it within a week under discretionary spend.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "mutual-action-plan",
+      "term": "Mutual Action Plan",
+      "forms": [
+        "Mutual Action Plan"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈmjuː.tʃu.əl ˈæk.ʃən plæn/",
+      "usIpa": "/ˈmjuː.tʃu.əl ˈæk.ʃən plæn/",
+      "enDef": "a shared, reverse-engineered project schedule assigning dated milestones to both vendor and buyer ahead of go-live",
+      "zhDef": "共同行动计划（由上线日倒排、明确买卖双方各自责任节点的协同推进表）",
+      "example": "A one-page Mutual Action Plan exposes silent buyer delays within days instead of months.",
+      "docQuote": "A **Mutual Action Plan (MAP)** is a shared, co-owned execution schedule working **backward from the customer's Compelling Event / Go-Live Date ($T_0$)**.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "deflect",
+      "term": "deflect",
+      "forms": [
+        "Deflect",
+        "deflects"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/dɪˈflekt/",
+      "usIpa": "/dɪˈflekt/",
+      "enDef": "to turn aside or prevent an unwanted request or burden (such as bespoke security spreadsheets) through pre-emptive self-serve assets",
+      "zhDef": "挡回；分流化解（用自助材料预先消解定制化安全问卷等繁琐请求）",
+      "example": "A pre-filled CAIQ v4 pack in the Trust Center deflects more than half of custom vendor questionnaires.",
+      "docQuote": "This deflects ~55% of bespoke spreadsheets outright.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "fraudulent-inducement",
+      "term": "fraudulent inducement",
+      "forms": [
+        "fraudulent inducement"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈfrɔː.djə.lənt ɪnˈdjuːs.mənt/",
+      "usIpa": "/ˈfrɑː.dʒə.lənt ɪnˈduːs.mənt/",
+      "enDef": "intentionally misrepresenting material facts to persuade another party to sign a contract, potentially voiding liability caps",
+      "zhDef": "欺诈性诱导（为促成签约而故意虚报关键事实，可能导致责任上限条款失效）",
+      "example": "Checking 'Yes' on an unimplemented encryption control in a security audit risks fraudulent inducement.",
+      "docQuote": "Never answer \"Yes\" aspirationally to a control you do not yet enforce—misrepresenting security posture in a questionnaire constitutes **fraudulent inducement** and voids your Limitation of Liability cap!",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "compensating-control",
+      "term": "compensating control",
+      "forms": [
+        "Compensating Control"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈkɒm.pən.seɪ.tɪŋ kənˈtrəʊl/",
+      "usIpa": "/ˈkɑːm.pən.seɪ.t̬ɪŋ kənˈtroʊl/",
+      "enDef": "an alternative security or operational safeguard that achieves equivalent risk reduction when a standard control is not implemented",
+      "zhDef": "补偿性控制措施（在未采用标准方案时提供同等安全保障的替代机制）",
+      "example": "Row-level security paired with per-tenant KMS keys serves as a strong compensating control for shared databases.",
+      "docQuote": "Instead, answer *\"No — Compensating Control / Roadmap\"* and describe the concrete mitigating control (e.g., *\"No dedicated single-tenant DB per customer; strict PostgreSQL Row-Level Security (RLS) enforced via signed tenant JWT claims + per-tenant KMS key hierarchy\"*).",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "subprocessor",
+      "term": "subprocessor",
+      "forms": [
+        "Subprocessors",
+        "subprocessor",
+        "subprocessors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˌsʌbˈprəʊ.ses.ər/",
+      "usIpa": "/ˌsʌbˈprɑː.ses.ɚ/",
+      "enDef": "a third-party vendor engaged by a data processor to handle or store customer personal data on its behalf",
+      "zhDef": "子处理方（受SaaS服务商委托处理客户数据的第三方云或模型基础设施商）",
+      "example": "Enterprise DPAs require thirty days' advance notice before onboarding a new AI inference subprocessor.",
+      "docQuote": "Your customer is the **Data Controller** (decides *why* and *how* personal data is processed); your SaaS platform is the **Data Processor** (processes data strictly on documented customer instructions); your cloud/infra vendors are **Subprocessors**.",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "order-of-precedence",
+      "term": "Order of Precedence",
+      "forms": [
+        "Order of Precedence"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈɔː.dər əv ˈpres.ɪ.dəns/",
+      "usIpa": "/ˈɔːr.dɚ əv ˈpres.ɪ.dəns/",
+      "enDef": "a contract clause establishing which agreement document overrides the others if their terms conflict",
+      "zhDef": "优先适用顺序条款（规定多份合同文件条款冲突时何者优先的法律规则）",
+      "example": "A clear Order of Precedence ensures negotiated Order Form terms override boilerplate MSA clauses.",
+      "docQuote": "Explicitly define an **Order of Precedence** clause in your MSA so conflicts resolve deterministically:",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "indemnify",
+      "term": "indemnify",
+      "forms": [
+        "indemnifies",
+        "Indemnification",
+        "indemnities"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ɪnˈdem.nɪ.faɪ/",
+      "usIpa": "/ɪnˈdem.nə.faɪ/",
+      "enDef": "to legally promise to compensate and defend another party against specified third-party claims, losses, or damages",
+      "zhDef": "赔偿；提供免责担保（在第三方索赔时承担抗辩与赔付责任）",
+      "example": "Standard SaaS agreements indemnify buyers against third-party IP infringement claims arising from unmodified platform use.",
+      "docQuote": "Vendor indemnifies Buyer for *\"any breach of Agreement, negligence, or regulatory fine\"* (uncapped)",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "working-capital",
+      "term": "working capital",
+      "forms": [
+        "Working Capital",
+        "working capital",
+        "working-capital"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Enterprise Sales & Procurement",
+      "ukIpa": "/ˈwɜː.kɪŋ ˈkæp.ɪ.təl/",
+      "usIpa": "/ˈwɝː.kɪŋ ˈkæp.ə.t̬əl/",
+      "enDef": "the short-term liquid cash available to fund day-to-day operations after accounting for receivables and payables",
+      "zhDef": "营运资金（扣除应收与应付账款后可用于日常经营的短期流动资金）",
+      "example": "Accepting Net-90 payment terms traps working capital inside enterprise accounts-payable queues.",
+      "docQuote": "Conceding Net-90 instead of Net-30 Annual Upfront on a growing B2B book creates a severe **Working Capital Trough** ($\\Delta \\text{WC}$) that can starve a bootstrapped or seed-stage startup despite strong GAAP revenue:",
+      "sourceModule": "02-ENTERPRISE-SALES-POC-BOUNDARIES-AND-PROCUREMENT"
+    },
+    {
+      "id": "veneer",
+      "term": "veneer",
+      "forms": [
+        "veneer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/vəˈnɪər/",
+      "usIpa": "/vəˈnɪr/",
+      "enDef": "a thin superficial layer added to the outside of something that hides its true nature",
+      "zhDef": "表面修饰；浅薄外衣（流于形式的表层包装）",
+      "example": "Growth fails when teams treat distribution as a post-launch marketing veneer rather than core engineering.",
+      "docQuote": "Most engineering-led B2B products fail not because the architecture is brittle, but because the team treats **distribution (分发)** as a post-launch marketing veneer rather than a deterministic systems-engineering problem.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "barbell",
+      "term": "barbell",
+      "forms": [
+        "barbell"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈbɑː.bel/",
+      "usIpa": "/ˈbɑːr.bel/",
+      "enDef": "a portfolio strategy that concentrates effort at two complementary extremes—fast immediate wins and slow compounding assets—while avoiding the weak middle",
+      "zhDef": "杠铃策略（同时押注即时见效通道与长期复利资产的双极配置架构）",
+      "example": "A barbell distribution strategy pairs daily signal outbound with long-term programmatic SEO.",
+      "docQuote": "The engineering solution is a **barbell distribution architecture**: high-velocity signal-based outbound to fund learning and cash flow immediately, wired directly into compounding organic infrastructure built from the exact objections surfaced on live sales calls.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "astroturfing",
+      "term": "astroturfing",
+      "forms": [
+        "Astroturfing",
+        "astroturfing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈæs.trəʊ.tɜː.fɪŋ/",
+      "usIpa": "/ˈæs.troʊ.tɝː.fɪŋ/",
+      "enDef": "the deceptive practice of disguising coordinated vendor promotion as spontaneous grassroots user endorsement",
+      "zhDef": "水军伪造口碑（将厂商营销伪装成真实用户自发推荐的欺骗行为）",
+      "example": "Developer communities aggressively ban accounts caught astroturfing product links in technical threads.",
+      "docQuote": "Astroturfing bans; high free adoption with zero commercial upgrade trigger",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "piggyback",
+      "term": "piggyback on sth",
+      "forms": [
+        "Piggybacking"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈpɪɡ.i.bæk/",
+      "usIpa": "/ˈpɪɡ.i.bæk/",
+      "enDef": "to leverage an existing platform, distribution channel, or budget mechanism to accelerate your own adoption",
+      "zhDef": "借势搭车；依托现有生态（借助云市场或插件市场已有流量与预算完成冷启动）",
+      "example": "Listing on AWS Marketplace lets startups piggyback on customers' pre-approved cloud spend.",
+      "docQuote": "- **Cloud & Workflow Marketplace Piggybacking**:",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "Arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bə.trɑːʒ/",
+      "enDef": "exploiting a structural asymmetry or price/friction gap between two markets or procurement paths for advantage",
+      "zhDef": "套利；机制落差利用（利用不同采购或渠道规则之间的摩擦差获取优势）",
+      "example": "Marketplace private offers create procurement arbitrage by bypassing net-new vendor onboarding.",
+      "docQuote": "- **Budget Drawdown Arbitrage (AWS / GCP / Azure Marketplace)**: Mid-market and enterprise engineering orgs frequently carry multi-million-dollar committed cloud spend contracts (**Enterprise Discount Programs / EDP**).",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "firmographic",
+      "term": "firmographics",
+      "forms": [
+        "firmographics"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˌfɜː.məʊˈɡræf.ɪks/",
+      "usIpa": "/ˌfɝː.moʊˈɡræf.ɪks/",
+      "enDef": "descriptive attributes of a company such as industry, headcount, revenue band, and geographic location",
+      "zhDef": "企业属性画像（行业、员工规模、营收体量等静态企业特征数据）",
+      "example": "Static firmographics tell you who could buy, whereas live DNS changes reveal who is migrating now.",
+      "docQuote": "Never prospect by static firmographics alone (`Industry = SaaS, Headcount = 50-200`).",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "reconnaissance",
+      "term": "reconnaissance",
+      "forms": [
+        "reconnaissance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/rɪˈkɒn.ɪ.səns/",
+      "usIpa": "/rɪˈkɑː.nə.səns/",
+      "enDef": "preliminary investigation or information gathering about a target account's technical stack and pain points before outreach",
+      "zhDef": "侦察；前期技术摸底（外呼前对目标客户技术栈与痛点的细致调研）",
+      "example": "Citing a recent GitHub PR proves genuine technical reconnaissance rather than automated mail-merge spam.",
+      "docQuote": "- **Sentence 1 (Signal Observation)**: Prove you did real technical reconnaissance—not merge-tag fluff.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "to rapidly sort incoming items or messages by urgency and relevance in order to decide what deserves attention",
+      "zhDef": "快速分诊；筛选归类（在极短时间内判断消息重要性并决定去留）",
+      "example": "Busy engineering leaders triage cold emails on mobile in under three seconds.",
+      "docQuote": "Executives and Staff engineers triage their inbox on mobile in **under 3 seconds**.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "deliverability",
+      "term": "deliverability",
+      "forms": [
+        "Deliverability",
+        "deliverability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/dɪˌlɪv.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/dɪˌlɪv.ɚ.əˈbɪl.ə.t̬i/",
+      "enDef": "the probability that an outbound email lands in the recipient's primary inbox rather than being filtered as spam or bounced",
+      "zhDef": "邮件送达率（外呼邮件成功进入收件箱而非垃圾箱的工程能力）",
+      "example": "Strict SPF, DKIM, and DMARC alignment forms the cryptographic foundation of email deliverability.",
+      "docQuote": "Deliverability is not copywriting; it is **cryptographic identity, domain reputation isolation, and SMTP state-machine hygiene**.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "shard",
+      "term": "shard",
+      "forms": [
+        "Shard",
+        "sharded",
+        "Sharding"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ʃɑːd/",
+      "usIpa": "/ʃɑːrd/",
+      "enDef": "to partition volume or data horizontally across multiple independent nodes, domains, or sitemaps",
+      "zhDef": "水平分片（将发送量或索引拆分为多个独立域或分片以分散风险与负载）",
+      "example": "Sharding cold outreach across five warmed mailboxes keeps daily per-inbox volume below spam thresholds.",
+      "docQuote": "Shard outbound volume horizontally across $M$ warmed mailboxes:",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "intentional or random small variation in timing intervals between consecutive operations to avoid uniform bursts",
+      "zhDef": "时间抖动（在连续发送或请求之间加入随机间隔以规避机械化突发特征）",
+      "example": "Adding randomized inter-send jitter prevents mail servers from flagging outbound batches as bot traffic.",
+      "docQuote": "Enforce randomized inter-send jitter ($4\\text{–}11\\text{ minutes}$ between sends per mailbox) exclusively during the recipient's local business hours (08:30–17:00).",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "preemptively",
+      "term": "preemptively",
+      "forms": [
+        "preemptively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/priːˈemp.tɪv.li/",
+      "usIpa": "/priːˈemp.tɪv.li/",
+      "enDef": "done in advance to neutralize an anticipated objection, risk, or failure before it arises",
+      "zhDef": "先发制人地；预先地（在异议出现前主动给出证据化解顾虑）",
+      "example": "Publishing a security diagram below the fold preemptively defuses InfoSec objections.",
+      "docQuote": "Architect dedicated sections below the fold to preemptively defuse every objection in sequence:",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "cartesian-product",
+      "term": "Cartesian product",
+      "forms": [
+        "Cartesian product"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/kɑːˈtiː.ʒən ˈprɒd.ʌkt/",
+      "usIpa": "/kɑːrˈtiː.ʒən ˈprɑː.dʌkt/",
+      "enDef": "the set of all ordered combinations formed by pairing every element of one entity set with every element of another",
+      "zhDef": "笛卡尔积（将多组结构化实体两两组合生成全量页面矩阵的数学方法）",
+      "example": "Programmatic SEO models integration templates as a filtered Cartesian product of source and destination connectors.",
+      "docQuote": "A disciplined pSEO engine models search demand as a **Cartesian product of structured entities** (`Head Term × Modifier`) filtered strictly for commercial intent and non-zero verifiable utility:",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "orphan-page",
+      "term": "orphan page",
+      "forms": [
+        "orphan pages"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈɔː.fən peɪdʒ/",
+      "usIpa": "/ˈɔːr.fən peɪdʒ/",
+      "enDef": "a published web page that has no internal hyperlinks pointing to it from other pages on the same site",
+      "zhDef": "孤儿页面（站内没有任何内部链接指向、仅存在于站点地图中的网页）",
+      "example": "Hub-and-spoke navigation ensures newly generated comparison URLs never become orphan pages.",
+      "docQuote": "Publishing 1,000 programmatic pages that exist only inside `sitemap.xml` guarantees slow discovery and weak ranking—Googlebot treats **orphan pages (孤儿页面)** with zero internal link equity as low-priority inventory.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "index-bloat",
+      "term": "index bloat",
+      "forms": [
+        "Index Bloat"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "operations",
+      "domain": "Distribution & Programmatic SEO",
+      "ukIpa": "/ˈɪn.deks bləʊt/",
+      "usIpa": "/ˈɪn.deks bloʊt/",
+      "enDef": "the accumulation of low-value or duplicate URLs in a search engine's crawl queue that dilutes domain authority and crawl budget",
+      "zhDef": "索引膨胀（大量低价值或重复页面占用抓取预算并稀释整站权重的现象）",
+      "example": "Pruning zero-impression stubs with HTTP 410 cured their index bloat and lifted organic traffic.",
+      "docQuote": "**Index Bloat Pruning Rule (The 70% Indexation Floor)**: Monitor `Indexed Pages / Submitted Sitemap Pages` per template shard in Google Search Console every 30 days.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "irredeemable",
+      "term": "irredeemable",
+      "forms": [
+        "irredeemable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˌɪr.ɪˈdiː.mə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈdiː.mə.bəl/",
+      "enDef": "impossible to fix, salvage, or improve to an acceptable standard",
+      "zhDef": "无可挽救的；无法补救的",
+      "example": "Remove irredeemable thin stubs with HTTP 410 so crawlers focus on high-converting pages.",
+      "docQuote": "Audit zero-impression pages older than 120 days: either enrich them with proprietary data/interactive tools, consolidate weak variants via `301` redirects to the parent hub, or remove irredeemable stubs with HTTP `410 Gone` so crawl budget concentrates on converting winners.",
+      "sourceModule": "03-ZERO-TO-ONE-DISTRIBUTION-AND-PROGRAMMATIC-SEO"
+    },
+    {
+      "id": "discontinuity",
+      "term": "discontinuity",
+      "forms": [
+        "discontinuity"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌdɪs.kɒn.tɪˈnjuː.ə.ti/",
+      "usIpa": "/ˌdɪs.kɑːn.təˈnuː.ə.t̬i/",
+      "enDef": "a sharp break or structural shift in how a system or market operates compared with the preceding era",
+      "zhDef": "结构性断层；范式跃迁（与过往机制彻底不同的剧烈转折）",
+      "example": "Answer engines introduced the largest discovery discontinuity since PageRank replaced web directories.",
+      "docQuote": "Between 2024 and 2027, technical buyer discovery underwent its largest architectural discontinuity since PageRank replaced human-curated web directories.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "long-tail",
+      "term": "long tail",
+      "forms": [
+        "long tail"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌlɒŋ ˈteɪl/",
+      "usIpa": "/ˌlɔːŋ ˈteɪl/",
+      "enDef": "the large number of lesser-known or niche vendors and queries lying outside the top few dominant results",
+      "zhDef": "长尾（处于头部少数主流结果之外的大量小众或细分对象）",
+      "example": "Because AI answer engines shortlist only three vendors, the long tail receives almost zero citations.",
+      "docQuote": "Second, **commercial citation concentration intensifies**: an AI answer engine rarely lists ten vendors; it surfaces two to four canonical candidates and discards the long tail.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "cargo-cult",
+      "term": "cargo-cult",
+      "forms": [
+        "cargo-cult"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Academic & Strategic Idioms",
+      "ukIpa": "/ˈkɑː.ɡəʊ kʌlt/",
+      "usIpa": "/ˈkɑːr.ɡoʊ kʌlt/",
+      "enDef": "to imitate surface rituals of a successful system without understanding the underlying causal mechanism",
+      "zhDef": "盲目效仿（只学表面形式却不理解底层机制的教条主义做法）",
+      "example": "Teams that cargo-cult keyword stuffing actively hurt their ranking inside neural cross-encoders.",
+      "docQuote": "Treating AI search as a black box leads engineering teams to cargo-cult legacy SEO tactics (keyword density stuffing, thin programmatic glossaries, link-wheel guest posts) that actively degrade visibility inside neural rerankers.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "parametric",
+      "term": "parametric",
+      "forms": [
+        "parametric",
+        "Parametric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌpær.əˈmet.rɪk/",
+      "usIpa": "/ˌper.əˈmet.rɪk/",
+      "enDef": "stored directly inside a neural network's trained weights rather than retrieved externally at inference time",
+      "zhDef": "参数化的（固化在模型权重内部而非推理时实时检索的知识）",
+      "example": "Open-source documentation and GitHub stars shape a model's parametric priors during pre-training.",
+      "docQuote": "When a buyer submits a commercial or technical prompt, an answer engine first decides whether its **parametric weights (参数化知识)** suffice or whether the query demands **live web grounding (实时检索增强)**—which triggers automatically for comparative vendor selection, current pricing, recent software versions, benchmarks, and post-cutoff events.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "query-fan-out",
+      "term": "query fan-out",
+      "forms": [
+        "Query Fan-Out",
+        "query fan-out"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˈkwɪə.ri ˈfæn.aʊt/",
+      "usIpa": "/ˈkwɪr.i ˈfæn.aʊt/",
+      "enDef": "an orchestration pattern where an AI search engine decomposes one complex user prompt into multiple parallel sub-queries",
+      "zhDef": "查询扇出（AI搜索引擎将复杂提示词拆解为多个并行子查询以检索多维证据的机制）",
+      "example": "Structured pricing and comparison pages win visibility when query fan-out probes vendor constraints.",
+      "docQuote": "Frontier search orchestration (Google AI Mode, ChatGPT Search, Perplexity Deep Research, Claude Web Search) decomposes a complex prompt into 3–12 parallel sub-queries covering category lists, pricing pages, documentation limits, and Reddit/HN peer sentiment.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "anaphoric",
+      "term": "anaphoric",
+      "forms": [
+        "anaphoric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌæn.əˈfɒr.ɪk/",
+      "usIpa": "/ˌæn.əˈfɔːr.ɪk/",
+      "enDef": "referring back to an entity named earlier in a text using a pronoun such as 'it' or 'this'",
+      "zhDef": "回指的（用代词指代前文实体的，在分块检索中易丢失上下文）",
+      "example": "Avoid opening sections with anaphoric pronouns because RAG chunking detaches paragraphs from headings.",
+      "docQuote": "Explicitly name the subject entity, the mechanism, and the quantitative boundary—never open a section with an anaphoric pronoun (*\"It handles this seamlessly\"*).",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "entailment",
+      "term": "entailment",
+      "forms": [
+        "entailment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ɪnˈteɪl.mənt/",
+      "usIpa": "/ɪnˈteɪl.mənt/",
+      "enDef": "a logical relationship in which a retrieved passage directly supports, answers, or implies the truth of a query",
+      "zhDef": "语义蕴含（检索片段在逻辑上直接支撑或回答查询意图的程度）",
+      "example": "Cross-encoder rerankers score query-passage entailment far more accurately than simple keyword overlap.",
+      "docQuote": "Unlike bi-encoders, cross-encoders directly measure **entailment and information density**: does this 300-token chunk actually answer the sub-query with verifiable facts, or is it 250 words of throat-clearing preamble?",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "reciprocal-rank-fusion",
+      "term": "Reciprocal Rank Fusion",
+      "forms": [
+        "Reciprocal Rank Fusion"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/rɪˈsɪp.rə.kəl ræŋk ˈfjuː.ʒən/",
+      "usIpa": "/rɪˈsɪp.rə.kəl ræŋk ˈfjuː.ʒən/",
+      "enDef": "a rank-aggregation algorithm that combines results from multiple retrieval models by summing the inverse of each item's rank plus a constant",
+      "zhDef": "倒数排名融合（将稀疏词法检索与稠密向量检索结果按排名倒数加权合并的算法）",
+      "example": "Reciprocal Rank Fusion merges BM25 exact matches and dense embeddings without normalizing incompatible scores.",
+      "docQuote": "Because lexical and dense scores live on incompatible scales, pipelines merge candidate lists via **Reciprocal Rank Fusion (RRF)** (Cormack et al., 2009):",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "spoofing",
+      "term": "spoofing",
+      "forms": [
+        "spoofing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˈspuː.fɪŋ/",
+      "usIpa": "/ˈspuː.fɪŋ/",
+      "enDef": "falsifying metadata, timestamps, or network identity headers to deceive automated crawlers or security systems",
+      "zhDef": "伪造；欺骗（篡改时间戳、请求头或元数据以欺骗爬虫或安全校验）",
+      "example": "Auto-bumping article timestamps on every deploy is flagged by search engines as freshness spoofing.",
+      "docQuote": "Validate every emitted JSON-LD payload in CI against `schema-dts` TypeScript types and run a build-time assertion confirming `dateModified` reflects real git commit timestamps (never auto-bumping `dateModified = new Date()` on every deploy, which search engines quickly detect and discount as freshness spoofing).",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "uncorroborated",
+      "term": "uncorroborated",
+      "forms": [
+        "uncorroborated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌʌn.kəˈrɒb.ə.reɪ.tɪd/",
+      "usIpa": "/ˌʌn.kəˈrɑː.bə.reɪ.t̬ɪd/",
+      "enDef": "not supported or confirmed by independent third-party evidence or sources",
+      "zhDef": "未经佐证的；孤证的（缺乏独立第三方证据交叉验证的）",
+      "example": "Answer engines down-rank uncorroborated vendor claims that lack independent GitHub or community proof.",
+      "docQuote": "Answer engines are trained via Reinforcement Learning from Human Feedback (RLHF) and grounded-citation rubrics to **distrust uncorroborated vendor self-promotion**.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "triangulate",
+      "term": "triangulate",
+      "forms": [
+        "triangulate",
+        "triangulation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/traɪˈæŋ.ɡjə.leɪt/",
+      "usIpa": "/traɪˈæŋ.ɡjə.leɪt/",
+      "enDef": "to establish the truth or authority of a claim by cross-checking multiple independent sources",
+      "zhDef": "三角验证（通过多方独立信源交叉印证以确立事实可信度）",
+      "example": "Independent benchmarks, GitHub activity, and practitioner reviews triangulate into high reranker confidence.",
+      "docQuote": "Ten repetitive PR wire syndications on low-trust press-release sites collapse into negligible weight; **one detailed migration postmortem on an independent engineering blog + one candid Hacker News thread + a 4.8/5 G2 profile with 30 verified reviews + an active GitHub repo** triangulate into an ironclad citation signal.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "falsifiability",
+      "term": "falsifiability",
+      "forms": [
+        "Falsifiability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˌfɔːl.sɪ.faɪ.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌfɑːl.sə.faɪ.əˈbɪl.ə.t̬i/",
+      "enDef": "the quality of a claim or benchmark that allows anyone to test it independently and potentially disprove it",
+      "zhDef": "可证伪性（允许外部工程师独立复现并检验真伪的抗造假属性）",
+      "example": "Open-source benchmark harnesses create falsifiability that thin AI wrappers cannot imitate.",
+      "docQuote": "Falsifiability is the ultimate anti-slop filter: an AI wrapper cannot fake a reproducible benchmark repository because the first engineer who runs `make bench-all` will expose the discrepancy publicly.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "blameless",
+      "term": "blameless",
+      "forms": [
+        "blameless",
+        "Blameless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˈbleɪm.ləs/",
+      "usIpa": "/ˈbleɪm.ləs/",
+      "enDef": "focusing on systemic causes and architectural fixes after an incident rather than punishing individuals",
+      "zhDef": "无指责的（事后复盘聚焦系统根因与架构改进而非追究个人过失）",
+      "example": "Publishing blameless postmortems signals operational maturity to skeptical enterprise buyers.",
+      "docQuote": "Following the operational precedent set by Cloudflare, Stripe, Fly.io, and GitHub, publishing thorough, blameless **Root Cause Analyses (RCAs)** after significant production incidents builds disproportionate authority.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast-radius"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the scope and severity of systems, tenants, or revenue impacted by a failure or outage",
+      "zhDef": "爆炸半径（故障或安全事件所波及的系统范围与影响面）",
+      "example": "Isolating per-tenant queues limits the blast radius of a noisy enterprise workload.",
+      "docQuote": "A genuine postmortem—complete with exact failure timelines, flamegraphs, lock-contention traces, blast-radius quantification, and structural architectural fixes—proves two things simultaneously: **(a) you operate at real production scale**, and **(b) your engineering leadership tells the truth under pressure**.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "stochastic",
+      "term": "stochastic",
+      "forms": [
+        "stochastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/stəˈkæs.tɪk/",
+      "usIpa": "/stəˈkæs.tɪk/",
+      "enDef": "involving random probability distributions that cannot be predicted deterministically on a single trial",
+      "zhDef": "随机性的（受概率分布支配、单次运行无法确定复现的）",
+      "example": "Because LLM search responses are stochastic, evaluation harnesses run five or more trials per prompt.",
+      "docQuote": "Because LLM decoding and live search fan-out are stochastic, single-shot checks have massive variance.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    },
+    {
+      "id": "dark-traffic",
+      "term": "dark traffic",
+      "forms": [
+        "Dark AI Traffic",
+        "dark-traffic"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "AI Search & Trust Architecture",
+      "ukIpa": "/ˈdɑːk ˌtræf.ɪk/",
+      "usIpa": "/ˈdɑːrk ˌtræf.ɪk/",
+      "enDef": "high-intent visits originating from AI answers or private channels that appear as direct traffic with no HTTP referrer",
+      "zhDef": "暗流量（源于AI对话或私密社群推荐、但统计中显示为直接访问的高意向流量）",
+      "example": "Self-reported onboarding questions reveal dark traffic generated by zero-click AI shortlists.",
+      "docQuote": "To bridge clickable AI citations and dark-traffic direct visits into actual revenue attribution, combine **immutable first-touch referrer capture** with a single low-friction **\"How did you hear about us?\" (HDYHAU)** onboarding prompt, piped into **PostHog** (or your warehouse) so you can compare **activation, retention, and ACV by acquisition channel**.",
+      "sourceModule": "04-GEO-AEO-AI-SEARCH-AND-TRUST-MOATS"
+    }
+  ]
+}
