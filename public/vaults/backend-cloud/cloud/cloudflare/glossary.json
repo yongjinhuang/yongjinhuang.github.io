@@ -1,0 +1,959 @@
+{
+  "category": "cloud/cloudflare",
+  "title": "Cloudflare Edge Platform Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Cloudflare Workers V8 isolates, Durable Objects, Anycast CDN/DNS, edge security, R2 storage, D1 SQLite, and Queues.",
+  "entries": [
+    {
+      "id": "edge-first",
+      "term": "edge-first",
+      "forms": [
+        "edge-first"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˌedʒ ˈfɜːst/",
+      "usIpa": "/ˌedʒ ˈfɜːrst/",
+      "enDef": "designed so compute, caching, and security execute at distributed network points of presence close to end users rather than centralized regions",
+      "zhDef": "边缘优先的（计算、存储与安全默认在离用户最近的边缘节点执行的）",
+      "example": "An edge-first architecture minimizes round-trip latency for globally distributed API consumers.",
+      "docQuote": "Unlike AWS/GCP/Azure which are data-center-centric clouds, Cloudflare is an **edge-first platform** -- compute, storage, and security run at the network edge, close to users.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "authoritative",
+      "term": "authoritative",
+      "forms": [
+        "authoritative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/ɔːˈθɒr.ɪ.tə.tɪv/",
+      "usIpa": "/əˈθɔːr.ə.teɪ.tɪv/",
+      "enDef": "serving as the original, definitive source of DNS records for a domain rather than caching answers from another server",
+      "zhDef": "权威的（直接持有并解析域名原始记录的 DNS 服务器）",
+      "example": "An authoritative DNS nameserver returns the canonical A and MX records for your domain.",
+      "docQuote": "Fastest authoritative DNS (global Anycast)",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "on-the-fly",
+      "term": "on-the-fly",
+      "forms": [
+        "On-the-fly"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Media & Edge Delivery",
+      "ukIpa": "/ˌɒn.ðəˈflaɪ/",
+      "usIpa": "/ˌɑːn.ðəˈflaɪ/",
+      "enDef": "performed dynamically in real time as a request arrives rather than precomputed ahead of time",
+      "zhDef": "即时动态的；实时按需处理的",
+      "example": "On-the-fly image resizing converts master JPEGs into WebP thumbnails only when first requested.",
+      "docQuote": "On-the-fly image resizing and optimization",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "identity-aware",
+      "term": "identity-aware",
+      "forms": [
+        "Identity-aware",
+        "identity-aware"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/aɪˈden.tə.ti.əˌweər/",
+      "usIpa": "/aɪˈden.tə.ti.əˌwer/",
+      "enDef": "enforcing access policies based on verified user identity, device posture, and session context rather than network location",
+      "zhDef": "身份感知的（基于用户身份与设备上下文而非内网 IP 鉴权的）",
+      "example": "An identity-aware proxy replaces legacy corporate VPNs by authenticating every request to internal admin tools.",
+      "docQuote": "Identity-aware proxy for internal apps",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "cost-trap",
+      "term": "cost trap",
+      "forms": [
+        "cost trap"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˈkɒst træp/",
+      "usIpa": "/ˈkɑːst træp/",
+      "enDef": "a hidden or underestimated usage fee—such as outbound data transfer—that unexpectedly inflates cloud bills at scale",
+      "zhDef": "成本陷阱（在规模扩大后意外暴涨的隐性费用，如出站流量费）",
+      "example": "Cross-region egress charges can become a major cost trap for video-streaming startups.",
+      "docQuote": "2. **Zero egress fees** -- R2 eliminates the biggest cloud cost trap",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "isolate",
+      "term": "isolate",
+      "forms": [
+        "isolates",
+        "Isolates",
+        "isolate",
+        "Isolate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈaɪ.sə.leɪt/",
+      "usIpa": "/ˈaɪ.sə.leɪt/",
+      "enDef": "a lightweight V8 JavaScript execution sandbox with its own isolated heap inside a shared host process",
+      "zhDef": "隔离实例 / Isolate（共享 V8 进程但拥有独立内存堆的轻量沙箱）",
+      "example": "Because V8 isolates start in under five milliseconds, Workers avoid the cold-start penalties of containers.",
+      "docQuote": "Unlike AWS Lambda (which runs in containers in a few regions), Workers use **V8 isolates** -- the same runtime that powers Chrome -- giving them near-zero cold starts and global distribution by default.",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "sandbox",
+      "term": "sandbox",
+      "forms": [
+        "sandbox",
+        "sandboxes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈsænd.bɒks/",
+      "usIpa": "/ˈsænd.bɑːks/",
+      "enDef": "a strictly isolated execution environment that prevents untrusted or multi-tenant code from accessing host resources or other tenants' memory",
+      "zhDef": "沙箱（隔离多租户代码、防止越权访问宿主或他人内存的安全环境）",
+      "example": "Each tenant script runs inside a separate V8 sandbox with strict memory and CPU ceilings.",
+      "docQuote": "V8 sandbox (memory isolation, shared CPU)",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "binding",
+      "term": "binding",
+      "forms": [
+        "binding",
+        "bindings"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈbaɪn.dɪŋ/",
+      "usIpa": "/ˈbaɪn.dɪŋ/",
+      "enDef": "a runtime capability reference injected into a Worker's environment object to connect directly to KV, R2, D1, or Queues",
+      "zhDef": "绑定（注入到 Worker 环境对象中以直连存储或队列的运行时引用）",
+      "example": "Using an R2 binding lets a Worker read objects directly at the edge without signing S3 HTTP requests.",
+      "docQuote": "Workers access services through `env` bindings (like dependency injection):",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "actor",
+      "term": "actor",
+      "forms": [
+        "actor",
+        "actors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈæk.tər/",
+      "usIpa": "/ˈæk.tər/",
+      "enDef": "a single-threaded, addressable stateful unit that encapsulates private state and processes messages sequentially",
+      "zhDef": "Actor（封装私有状态并单线程顺序处理消息的分布式计算单元）",
+      "example": "Modeling each chat room as a Durable Object actor eliminates race conditions when broadcasting messages.",
+      "docQuote": "Each Durable Object is a single-threaded actor with its own storage.",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "yield",
+      "term": "yield",
+      "forms": [
+        "yielded"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/jiːld/",
+      "usIpa": "/jiːld/",
+      "enDef": "to voluntarily suspend execution while awaiting asynchronous I/O so the runtime can schedule other tasks and pause CPU billing",
+      "zhDef": "让出控制权（在异步 I/O 等待期间挂起执行以让出 CPU）",
+      "example": "While awaiting an upstream fetch, the isolate yielded the thread and consumed zero billed CPU milliseconds.",
+      "docQuote": "Async I/O Wait: ' + io + ' ms (Isolate yielded)",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "wall-clock",
+      "term": "wall-clock",
+      "forms": [
+        "wall-clock"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈwɔːl.klɒk/",
+      "usIpa": "/ˈwɑːl.klɑːk/",
+      "enDef": "measuring total elapsed real-world time from start to finish, including idle waits for network or disk I/O",
+      "zhDef": "挂钟时间的（包含所有网络与 I/O 等待在内的总实际耗时）",
+      "example": "Unlike container functions billed on wall-clock duration, Workers charge only for active CPU execution.",
+      "docQuote": "**CPU time vs wall-clock time:** CPU time is the actual time your code executes on the CPU.",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagate"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Edge Storage & Consistency",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to spread asynchronously across distributed nodes or global points of presence after a write",
+      "zhDef": "传播；异步扩散至全球节点",
+      "example": "Updates to Workers KV feature flags typically propagate to all 300+ edge locations within sixty seconds.",
+      "docQuote": "Eventually consistent (writes propagate in <60s globally)",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "subrequest",
+      "term": "subrequest",
+      "forms": [
+        "Subrequests"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈsʌb.rɪˌkwest/",
+      "usIpa": "/ˈsʌb.rɪˌkwest/",
+      "enDef": "an outbound HTTP fetch or service call initiated from inside a serverless handler while processing an incoming request",
+      "zhDef": "子请求（无服务器函数在处理主请求期间向外发起的下游请求）",
+      "example": "Batching database reads into a single query keeps subrequests well below the per-invocation limit.",
+      "docQuote": "Subrequests (fetch)",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "hibernation",
+      "term": "hibernation",
+      "forms": [
+        "Hibernation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˌhaɪ.bəˈneɪ.ʃən/",
+      "usIpa": "/ˌhaɪ.bərˈneɪ.ʃən/",
+      "enDef": "a low-power idle state in which an object is evicted from memory while keeping its WebSocket connections open at the edge",
+      "zhDef": "休眠（释放内存对象但由边缘层代为保持长连接在线的机制）",
+      "example": "WebSocket Hibernation lets a Durable Object hold thousands of idle connections without incurring active duration fees.",
+      "docQuote": "Use Durable Objects with WebSocket Hibernation to broadcast live events to thousands of connected clients.",
+      "sourceModule": "07-QUEUES-PUBSUB"
+    },
+    {
+      "id": "handshake",
+      "term": "handshake",
+      "forms": [
+        "handshake"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Edge Storage & Consistency",
+      "ukIpa": "/ˈhænd.ʃeɪk/",
+      "usIpa": "/ˈhænd.ʃeɪk/",
+      "enDef": "the initial multi-step negotiation between client and server to establish a TCP, TLS, or database session",
+      "zhDef": "握手（建立 TCP/TLS 或数据库连接前的初始化协商过程）",
+      "example": "Hyperdrive keeps warm regional database pools so edge Workers skip the 200 ms TCP and TLS handshake.",
+      "docQuote": "Eliminates TCP/TLS handshake on every request",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "proxy",
+      "term": "proxy",
+      "forms": [
+        "Proxy",
+        "proxy"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "networking",
+      "domain": "Edge Compute Architecture",
+      "ukIpa": "/ˈprɒk.si/",
+      "usIpa": "/ˈprɑːk.si/",
+      "enDef": "to forward an incoming client request onward to an origin server on the client's behalf",
+      "zhDef": "代理转发",
+      "example": "Workers can rewrite authorization headers and proxy uncached API calls straight to the origin.",
+      "docQuote": "// Proxy to origin",
+      "sourceModule": "01-WORKERS"
+    },
+    {
+      "id": "unicast",
+      "term": "unicast",
+      "forms": [
+        "Unicast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/ˈjuː.nɪ.kɑːst/",
+      "usIpa": "/ˈjuː.nɪ.kæst/",
+      "enDef": "traditional one-to-one IP routing where each IP address belongs to a single server or regional cluster",
+      "zhDef": "单播（每个 IP 地址唯一对应单个服务器或区域的传统路由方式）",
+      "example": "Unicast CDNs rely on GeoDNS to return different server IPs per continent rather than announcing one global IP.",
+      "docQuote": "Traditional CDN (Unicast/DNS-based):",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "recursive-resolver",
+      "term": "recursive resolver",
+      "forms": [
+        "recursive resolver"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/rɪˌkɜː.sɪv rɪˈzɒl.vər/",
+      "usIpa": "/rɪˌkɜːr.sɪv rɪˈzɑːl.vər/",
+      "enDef": "a DNS server that accepts client queries and traverses the DNS hierarchy on the client's behalf until it finds the answer",
+      "zhDef": "递归解析器（替客户端逐级查询根域、顶级域直至拿到最终 IP 的 DNS 服务）",
+      "example": "1.1.1.1 acts as a public recursive resolver, caching lookups close to end users for faster browsing.",
+      "docQuote": "Cloudflare is both a **recursive resolver** (1.1.1.1 for consumers) and an **authoritative DNS** service (for your domains).",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "flattening",
+      "term": "flattening",
+      "forms": [
+        "flattening"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/ˈflæt.ən.ɪŋ/",
+      "usIpa": "/ˈflæt.ən.ɪŋ/",
+      "enDef": "resolving a CNAME target behind the scenes and returning its final A/AAAA records at the zone apex to comply with DNS standards",
+      "zhDef": "（CNAME）扁平化（在根域名处后台解析别名并直接返回 A/AAAA 记录）",
+      "example": "CNAME flattening lets you point an apex domain directly to a SaaS provider's dynamic hostname.",
+      "docQuote": "Returns A record for CNAME at zone apex (standards-compliant)",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "zone-apex",
+      "term": "zone apex",
+      "forms": [
+        "zone apex"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/ˈzəʊn ˌeɪ.peks/",
+      "usIpa": "/ˈzoʊn ˌeɪ.peks/",
+      "enDef": "the root domain name of a DNS zone without any subdomain prefix, such as example.com",
+      "zhDef": "区域顶点 / 根域名（不带任何子域前缀的顶级域名，如 example.com）",
+      "example": "Standard DNS RFCs forbid placing a raw CNAME record at the zone apex alongside MX or NS records.",
+      "docQuote": "RFC requires the zone apex (example.com without www) to have an A record, not a CNAME.",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "proxied",
+      "term": "proxied",
+      "forms": [
+        "proxied",
+        "Proxied"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "DNS & Anycast Routing",
+      "ukIpa": "/ˈprɒk.sid/",
+      "usIpa": "/ˈprɑːk.sid/",
+      "enDef": "configured so traffic passes through an edge intermediary for caching, TLS termination, and security filtering rather than going direct",
+      "zhDef": "经代理的（开启小黄云、流量经边缘节点过滤与缓存而非直连源站的）",
+      "example": "Proxied DNS records hide the origin server's real IP address behind Cloudflare's Anycast network.",
+      "docQuote": "Auto (300s when proxied), or custom (60s - 1 day)",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "tiered-cache",
+      "term": "tiered cache",
+      "forms": [
+        "tiered cache",
+        "Tiered Cache"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "CDN Caching",
+      "ukIpa": "/ˌtɪəd ˈkæʃ/",
+      "usIpa": "/ˌtɪrd ˈkæʃ/",
+      "enDef": "a hierarchical CDN topology in which outer edge PoPs check a shared regional upper-tier cache before querying the origin",
+      "zhDef": "分层缓存（边缘节点未命中时先回源至区域上级缓存再回源站的架构）",
+      "example": "Enabling tiered cache prevented hundreds of global edge PoPs from flooding our origin during a product launch.",
+      "docQuote": "With tiered cache: Cache misses at edge PoPs go to a regional \"upper-tier\" cache first.",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "eligible",
+      "term": "eligible",
+      "forms": [
+        "eligible"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "CDN Caching",
+      "ukIpa": "/ˈel.ɪ.dʒə.bəl/",
+      "usIpa": "/ˈel.ə.dʒə.bəl/",
+      "enDef": "meeting the required rules or criteria to qualify for caching or special handling",
+      "zhDef": "符合条件的；有资格的",
+      "example": "HTML documents are not eligible for edge caching by default unless matched by an explicit Cache Rule.",
+      "docQuote": "cf-cache-status: DYNAMIC    -- Not eligible for caching",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "bypass",
+      "term": "bypass",
+      "forms": [
+        "bypassed",
+        "Bypass"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "CDN Caching",
+      "ukIpa": "/ˈbaɪ.pɑːs/",
+      "usIpa": "/ˈbaɪ.pæs/",
+      "enDef": "to skip around a cache or security layer and forward a request directly to the origin",
+      "zhDef": "绕过；跳过（缓存直接回源）",
+      "example": "Requests carrying an authenticated session cookie should bypass the public CDN cache.",
+      "docQuote": "cf-cache-status: BYPASS     -- Explicitly bypassed (Cache Rules or cookie)",
+      "sourceModule": "02-CDN-DNS"
+    },
+    {
+      "id": "scrubbing",
+      "term": "scrubbing",
+      "forms": [
+        "scrubbing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈskrʌb.ɪŋ/",
+      "usIpa": "/ˈskrʌb.ɪŋ/",
+      "enDef": "the real-time inspection and filtering of malicious attack packets from incoming network traffic before forwarding clean requests",
+      "zhDef": "流量清洗（实时剥离恶意攻击报文、仅放行合法流量的过程）",
+      "example": "Always-on DDoS scrubbing absorbed a 4 Tbps SYN flood at the edge without degrading origin latency.",
+      "docQuote": "(L3/L4/L7 always-on unmetered scrubbing)",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "mitigation",
+      "term": "mitigation",
+      "forms": [
+        "mitigation",
+        "Mitigation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˌmɪt.ɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌmɪt.əˈɡeɪ.ʃən/",
+      "enDef": "the reduction or neutralization of the severity and impact of a cyberattack or system failure",
+      "zhDef": "缓解；防护处置（降低攻击或故障影响范围的措施）",
+      "example": "Automated L7 DDoS mitigation blocks HTTP flooders at the nearest PoP before they consume origin CPU.",
+      "docQuote": "every HTTP request to a proxied domain passes through the WAF, DDoS mitigation, and bot detection layers before reaching your origin.",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "amplification",
+      "term": "amplification",
+      "forms": [
+        "amplification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌæm.plə.fəˈkeɪ.ʃən/",
+      "enDef": "an attack technique in which small spoofed requests trigger much larger responses directed at a victim's IP",
+      "zhDef": "（流量）放大攻击（以小报文诱发反射节点向目标回传巨量响应报文）",
+      "example": "Anycast DNS absorbs DNS amplification floods by spreading packet volume across hundreds of global PoPs.",
+      "docQuote": "SYN floods, UDP floods, amplification",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "surge-pricing",
+      "term": "surge pricing",
+      "forms": [
+        "surge pricing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈsɜːdʒ ˌpraɪ.sɪŋ/",
+      "usIpa": "/ˈsɜːrdʒ ˌpraɪ.sɪŋ/",
+      "enDef": "extra bandwidth or request charges triggered by sudden traffic spikes or volumetric attacks",
+      "zhDef": "峰值溢价收费（因突发攻击流量导致的账单暴涨）",
+      "example": "Unmetered protection guarantees zero surge pricing even if an attacker floods your domain for days.",
+      "docQuote": "**Unmetered** -- no surge pricing during attacks (unlike AWS Shield Advanced)",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "compromised",
+      "term": "compromised",
+      "forms": [
+        "compromised"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈkɒm.prə.maɪzd/",
+      "usIpa": "/ˈkɑːm.prə.maɪzd/",
+      "enDef": "exposed, leaked, or breached by unauthorized actors so it can no longer be trusted",
+      "zhDef": "已泄露的；被攻破的",
+      "example": "The WAF flags login attempts submitting compromised credentials found in public breach databases.",
+      "docQuote": "Detects login requests using compromised credentials",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "fingerprinting",
+      "term": "fingerprinting",
+      "forms": [
+        "fingerprinting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈfɪŋ.ɡəˌprɪn.tɪŋ/",
+      "usIpa": "/ˈfɪŋ.ɡərˌprɪn.tɪŋ/",
+      "enDef": "identifying a client's software stack or automation tool by inspecting unique TLS handshake and HTTP/2 frame signatures",
+      "zhDef": "指纹识别（通过 TLS 握手或 HTTP/2 特征识别客户端类型）",
+      "example": "JA3/JA4 TLS fingerprinting distinguishes headless scraper scripts from genuine Chrome browsers.",
+      "docQuote": "Cloudflare assigns each request a bot score (1-99) using ML, browser fingerprinting, and behavioral analysis.",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "heuristics",
+      "term": "heuristics",
+      "forms": [
+        "Heuristics"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/hjʊəˈrɪs.tɪks/",
+      "usIpa": "/hjʊˈrɪs.tɪks/",
+      "enDef": "practical rule-of-thumb checks and pattern indicators used to quickly classify likely bots or anomalies",
+      "zhDef": "启发式规则（基于经验特征快速识别异常或爬虫的判定规则）",
+      "example": "Simple heuristics catch bots that forge User-Agent strings while omitting standard browser headers.",
+      "docQuote": "Known bot patterns, suspicious headers",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "daemon",
+      "term": "daemon",
+      "forms": [
+        "daemon"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈdiː.mən/",
+      "usIpa": "/ˈdiː.mən/",
+      "enDef": "a long-running background system process that handles network tunnels, logging, or service tasks without user interaction",
+      "zhDef": "守护进程（在后台持续运行的系统服务进程）",
+      "example": "The cloudflared daemon opens persistent outbound tunnels so the origin never exposes port 443 publicly.",
+      "docQuote": "The `cloudflared` daemon runs on your origin and makes outbound connections to Cloudflare.",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "outbound",
+      "term": "outbound",
+      "forms": [
+        "outbound"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "networking",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈaʊt.baʊnd/",
+      "usIpa": "/ˈaʊt.baʊnd/",
+      "enDef": "originating from inside a private network and traveling outward toward an external destination",
+      "zhDef": "出站的（由内网主动向外发起连接的）",
+      "example": "Because Tunnel uses outbound-only connections, private servers behind NAT need zero inbound firewall rules.",
+      "docQuote": "No firewall rules needed (all connections are outbound)",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "schema-validation",
+      "term": "schema validation",
+      "forms": [
+        "Schema validation",
+        "schema validation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge Security & Zero Trust",
+      "ukIpa": "/ˈskiː.mə ˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ˈskiː.mə ˌvæl.əˈdeɪ.ʃən/",
+      "enDef": "checking incoming API payloads against a formal specification such as OpenAPI at the edge to reject malformed requests",
+      "zhDef": "模式校验（在边缘按 OpenAPI 规范校验请求结构并拦截非法负载）",
+      "example": "Edge schema validation drops malformed JSON bodies before they waste backend application compute.",
+      "docQuote": "Protect APIs with schema validation, abuse detection, and discovery.",
+      "sourceModule": "03-SECURITY"
+    },
+    {
+      "id": "game-changer",
+      "term": "game-changer",
+      "forms": [
+        "game-changer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˈɡeɪmˌtʃeɪn.dʒər/",
+      "usIpa": "/ˈɡeɪmˌtʃeɪn.dʒər/",
+      "enDef": "an innovation or pricing shift that fundamentally alters industry economics or architectural choices",
+      "zhDef": "颠覆性变革；改变游戏规则的事物",
+      "example": "Eliminating data-transfer egress fees was a game-changer for media-heavy web applications.",
+      "docQuote": "This is a game-changer -- AWS S3 egress fees are often the largest surprise on cloud bills.",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "multipart",
+      "term": "multipart",
+      "forms": [
+        "Multipart",
+        "multipart"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˌmʌl.tiˈpɑːt/",
+      "usIpa": "/ˌmʌl.tiˈpɑːrt/",
+      "enDef": "splitting a large file into smaller independent chunks uploaded concurrently and reassembled on the storage server",
+      "zhDef": "分片（上传）的（将大文件拆分为多块并发上传并合并）",
+      "example": "Multipart upload lets clients resume failed 50 GB transfers without restarting from byte zero.",
+      "docQuote": "For objects larger than 5 GB (or for reliability with large files):",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "presigned",
+      "term": "presigned",
+      "forms": [
+        "Presigned",
+        "presigned"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˌpriːˈsaɪnd/",
+      "usIpa": "/ˌpriːˈsaɪnd/",
+      "enDef": "cryptographically signed in advance with temporary credentials so a client can upload or download directly without IAM keys",
+      "zhDef": "预签名的（预先附带限时签名凭证、允许客户端直传直读的 URL）",
+      "example": "Issuing a presigned PUT URL lets browsers upload avatars straight to R2 without proxying bytes through your API.",
+      "docQuote": "// Upload presigned URL (client can PUT directly)",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "dual-write",
+      "term": "dual-write",
+      "forms": [
+        "dual-write"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˈdjuː.əl raɪt/",
+      "usIpa": "/ˈduː.əl raɪt/",
+      "enDef": "a migration technique that writes every new object or record to both the old and new storage systems simultaneously",
+      "zhDef": "双写（迁移期间同时向新旧两套存储系统写入数据的过渡策略）",
+      "example": "Running a dual-write phase between S3 and R2 ensured zero missing uploads during the storage cutover.",
+      "docQuote": "Set up dual-write (write to both S3 and R2) during migration.",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "cut-over",
+      "term": "cut over",
+      "forms": [
+        "cut over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˌkʌt ˈəʊ.vər/",
+      "usIpa": "/ˌkʌt ˈoʊ.vər/",
+      "enDef": "to switch live production traffic or reads from a legacy system over to a newly migrated replacement",
+      "zhDef": "切换上线；割接（将线上流量从旧系统切至新系统）",
+      "example": "After verifying checksums across ten million migrated objects, the team cut over production reads to R2.",
+      "docQuote": "After verification, cut over reads.",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "incremental",
+      "term": "incremental",
+      "forms": [
+        "incremental"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cloud Storage Economics",
+      "ukIpa": "/ˌɪŋ.krəˈmen.təl/",
+      "usIpa": "/ˌɪŋ.krəˈmen.təl/",
+      "enDef": "happening gradually in small, on-demand steps or deltas rather than as a single bulk transfer",
+      "zhDef": "增量的；渐进按需的",
+      "example": "Sippy performs incremental migration by copying objects from S3 to R2 the first time each asset is requested.",
+      "docQuote": "R2 also supports S3-to-R2 Super Slurper for bulk migration and Sippy for incremental on-demand migration.",
+      "sourceModule": "04-R2-STORAGE"
+    },
+    {
+      "id": "bookmark",
+      "term": "bookmark",
+      "forms": [
+        "bookmark"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "distributed systems",
+      "domain": "Edge SQL & Replication",
+      "ukIpa": "/ˈbʊk.mɑːk/",
+      "usIpa": "/ˈbʊk.mɑːrk/",
+      "enDef": "a monotonic commit sequence token passed between requests so read replicas serve state at least as fresh as the client's last write",
+      "zhDef": "提交书签（用于跨请求传递、保证读副本不落后于此前写入的版本令牌）",
+      "example": "Returning the D1 session bookmark in a response header guarantees read-your-own-writes on the next page load.",
+      "docQuote": "Each session tracks a **commit bookmark** representing the database state sequence number:",
+      "sourceModule": "05-D1-DATABASE"
+    },
+    {
+      "id": "serialized",
+      "term": "serialized",
+      "forms": [
+        "serialized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Edge SQL & Replication",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪzd/",
+      "usIpa": "/ˈsɪr.i.ə.laɪzd/",
+      "enDef": "ordered sequentially one after another through a single writer so concurrent mutations never conflict",
+      "zhDef": "串行化的（按顺序逐一执行以避免并发写入冲突的）",
+      "example": "Because SQLite writes are serialized at a single primary, write-heavy workloads eventually hit throughput limits.",
+      "docQuote": "Writes are strongly consistent and serialized at the single primary.",
+      "sourceModule": "05-D1-DATABASE"
+    },
+    {
+      "id": "type-affinity",
+      "term": "type affinity",
+      "forms": [
+        "Type affinity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Edge SQL & Replication",
+      "ukIpa": "/ˈtaɪp əˌfɪn.ə.ti/",
+      "usIpa": "/ˈtaɪp əˌfɪn.ə.ti/",
+      "enDef": "SQLite's dynamic typing rule where a column declaration recommends a storage class without strictly rejecting other types",
+      "zhDef": "类型亲和性（SQLite 中列类型仅作建议而非强约束的动态类型机制）",
+      "example": "Developers migrating from PostgreSQL are often surprised by SQLite type affinity when strings insert into integer columns.",
+      "docQuote": "**Type affinity** -- SQLite is dynamically typed (columns suggest types but don't enforce)",
+      "sourceModule": "05-D1-DATABASE"
+    },
+    {
+      "id": "round-trip",
+      "term": "round-trip",
+      "forms": [
+        "round-trip"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "networking",
+      "domain": "Edge SQL & Replication",
+      "ukIpa": "/ˈraʊnd.trɪp/",
+      "usIpa": "/ˈraʊnd.trɪp/",
+      "enDef": "the complete network journey of sending a request from client to server and receiving the corresponding response",
+      "zhDef": "往返（请求从客户端发往服务端并收到响应的完整链路）",
+      "example": "Grouping multiple SQL statements with D1 batch executes them atomically in a single network round-trip.",
+      "docQuote": "Multiple queries in one round-trip",
+      "sourceModule": "05-D1-DATABASE"
+    },
+    {
+      "id": "resumable",
+      "term": "resumable",
+      "forms": [
+        "resumable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media & Edge Delivery",
+      "ukIpa": "/rɪˈzjuː.mə.bəl/",
+      "usIpa": "/rɪˈzuː.mə.bəl/",
+      "enDef": "capable of pausing after a network interruption and continuing from the last acknowledged byte offset",
+      "zhDef": "可断点续传的",
+      "example": "Using the tus protocol enables resumable multi-gigabyte video uploads over flaky mobile connections.",
+      "docQuote": "Direct upload, tus (resumable), URL pull",
+      "sourceModule": "06-PAGES-STREAMS"
+    },
+    {
+      "id": "adaptive-bitrate",
+      "term": "adaptive bitrate",
+      "forms": [
+        "adaptive bitrate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media & Edge Delivery",
+      "ukIpa": "/əˌdæp.tɪv ˈbɪt.reɪt/",
+      "usIpa": "/əˌdæp.tɪv ˈbɪt.reɪt/",
+      "enDef": "a video streaming technique that dynamically switches between encoded quality levels to match the viewer's live bandwidth",
+      "zhDef": "自适应码率（根据观众实时带宽自动切换清晰度档位的流媒体技术）",
+      "example": "HLS adaptive bitrate streaming prevents buffering stalls when a commuter's phone drops from 5G to 3G.",
+      "docQuote": "Automatic adaptive bitrate (HLS/DASH)",
+      "sourceModule": "06-PAGES-STREAMS"
+    },
+    {
+      "id": "embeddable",
+      "term": "embeddable",
+      "forms": [
+        "Embeddable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media & Edge Delivery",
+      "ukIpa": "/ɪmˈbed.ə.bəl/",
+      "usIpa": "/ɪmˈbed.ə.bəl/",
+      "enDef": "designed to be dropped directly into an external web page or app via an iframe or SDK component",
+      "zhDef": "可嵌入式的",
+      "example": "Cloudflare Stream provides an embeddable player with built-in analytics and signed-token playback protection.",
+      "docQuote": "Embeddable player (iframe or Stream SDK)",
+      "sourceModule": "06-PAGES-STREAMS"
+    },
+    {
+      "id": "negotiation",
+      "term": "negotiation",
+      "forms": [
+        "negotiation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Media & Edge Delivery",
+      "ukIpa": "/nɪˌɡəʊ.ʃiˈeɪ.ʃən/",
+      "usIpa": "/nɪˌɡoʊ.ʃiˈeɪ.ʃən/",
+      "enDef": "automatic HTTP header inspection in which a server selects the optimal media format or encoding supported by the client",
+      "zhDef": "内容协商（服务端根据客户端请求头自动选择最佳格式）",
+      "example": "Automatic format negotiation serves AVIF to modern browsers and falls back to JPEG for legacy clients.",
+      "docQuote": "WebP, AVIF auto-negotiation",
+      "sourceModule": "06-PAGES-STREAMS"
+    },
+    {
+      "id": "competing-consumers",
+      "term": "competing consumers",
+      "forms": [
+        "competing consumers"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Edge Queues & Async Processing",
+      "ukIpa": "/kəmˌpiː.tɪŋ kənˈsjuː.mərz/",
+      "usIpa": "/kəmˌpiː.tɪŋ kənˈsuː.mərz/",
+      "enDef": "multiple worker instances pulling from the same point-to-point queue so each message is processed by only one worker",
+      "zhDef": "竞争消费者（多个实例共同消费同一队列、每条消息仅由其中一个处理的模式）",
+      "example": "Competing consumers scale throughput horizontally while ensuring each order job runs once per queue.",
+      "docQuote": "Unlike SNS topics where multiple subscribers each get a copy of every message from a single topic, **a single Cloudflare Queue is point-to-point** (competing consumers share a single cursor; each message is processed once per queue, via push-based Worker consumers or pull-based HTTP consumers).",
+      "sourceModule": "07-QUEUES-PUBSUB"
+    },
+    {
+      "id": "visibility-timeout",
+      "term": "visibility timeout",
+      "forms": [
+        "visibility timeout",
+        "Visibility timeout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Edge Queues & Async Processing",
+      "ukIpa": "/ˌvɪz.əˈbɪl.ə.ti ˈtaɪm.aʊt/",
+      "usIpa": "/ˌvɪz.əˈbɪl.ə.ti ˈtaɪm.aʊt/",
+      "enDef": "the duration a leased queue message remains hidden from other consumers while being processed before becoming eligible for retry",
+      "zhDef": "可见性超时（消息被某消费者取走后对其他消费者隐藏的窗口时长）",
+      "example": "Set the visibility timeout longer than your slow PDF-rendering step to avoid duplicate deliveries.",
+      "docQuote": "The message becomes visible again after the visibility timeout and is redelivered.",
+      "sourceModule": "07-QUEUES-PUBSUB"
+    },
+    {
+      "id": "redelivered",
+      "term": "redelivered",
+      "forms": [
+        "redelivered"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "distributed systems",
+      "domain": "Edge Queues & Async Processing",
+      "ukIpa": "/ˌriː.dɪˈlɪv.əd/",
+      "usIpa": "/ˌriː.dɪˈlɪv.ərd/",
+      "enDef": "sent again to a consumer after an earlier processing attempt failed or timed out without acknowledgment",
+      "zhDef": "被重新投递",
+      "example": "If a Worker throws an uncaught exception, unacknowledged messages are redelivered with exponential backoff.",
+      "docQuote": "The message becomes visible again after the visibility timeout and is redelivered.",
+      "sourceModule": "07-QUEUES-PUBSUB"
+    },
+    {
+      "id": "discontinued",
+      "term": "discontinued",
+      "forms": [
+        "discontinued"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Edge Queues & Async Processing",
+      "ukIpa": "/ˌdɪs.kənˈtɪn.juːd/",
+      "usIpa": "/ˌdɪs.kənˈtɪn.juːd/",
+      "enDef": "permanently retired and no longer offered or maintained as a product or beta service",
+      "zhDef": "已停用的；已下线的",
+      "example": "Teams migrating off the discontinued MQTT beta should adopt Cloudflare Queues or Durable Object WebSockets.",
+      "docQuote": "Cloudflare previously ran an experimental MQTT-based **Cloudflare Pub/Sub** private beta, which has been **discontinued**.",
+      "sourceModule": "07-QUEUES-PUBSUB"
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "category": "compilers-runtimes-and-memory-models",
+  "title": "Compilers, Runtimes & Memory Models Glossary",
+  "description": "Cambridge-grade bilingual glossary for hardware memory models, MESI cache coherence, concurrent garbage collection, CPython free-threading, V8 hidden classes, SSA IR, and Pratt parsing.",
+  "entries": [
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "Heterogeneous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "systems architecture",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "Consisting of diverse hardware architectures or components, such as mixing x86-64 and ARM64 servers in one fleet.",
+      "zhDef": "异构的（由多种不同芯片架构或组件构成的）",
+      "example": "Heterogeneous silicon migrations from x86-TSO to ARM64 expose latent lock-free data races.",
+      "docQuote": "Heterogeneous Silicon Migrations (x86-64 to ARM64): Cloud fleets migrating from Intel/AMD (x86-TSO strong memory ordering, 64-byte cache lines) to AWS Graviton4 (ARMv9 weak memory ordering) and Apple Silicon M-series (ARM64 weak memory ordering with 128-byte coherency lines) routinely uncover latent lock-free data races and severe false-sharing regressions that ran \"bug-free\" on x86 for a decade.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monomorphize",
+      "term": "monomorphize",
+      "forms": [
+        "Monomorphized"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compilers",
+      "ukIpa": "/ˌmɒn.əˈmɔː.faɪz/",
+      "usIpa": "/ˌmɑː.nəˈmɔːr.faɪz/",
+      "enDef": "To compile generic functions or types into specialized concrete machine code for each specific type used.",
+      "zhDef": "单态化（编译期为泛型生成针对具体类型的特化代码）",
+      "example": "Rust monomorphizes generic traits into LLVM IR so calls dispatch statically with zero boxing.",
+      "docQuote": "Rust / C++20<br/>(RAII, Borrow Checker, Monomorphized LLVM IR)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "devirtualization",
+      "term": "devirtualization",
+      "forms": [
+        "devirtualization"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compiler optimization",
+      "ukIpa": "/diːˌvɜː.tʃu.ə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/diːˌvɝː.tʃu.ə.ləˈzeɪ.ʃən/",
+      "enDef": "A compiler optimization that replaces an indirect virtual or interface method call with a direct static call or inlined body.",
+      "zhDef": "去虚化（将动态虚函数/接口调用优化为静态直接调用）",
+      "example": "Speculative devirtualization lets a tiered JIT inline hot interface methods after profiling.",
+      "docQuote": "AOT binaries execute at steady-state instruction throughput from invocation $n = 1$, whereas a multi-tier JIT pays an upfront interpretation + profiling + background compilation tax $T_{\\text{warmup}}$ in exchange for speculative optimizations (devirtualization, runtime branch pruning, inline caching) that may outperform conservative AOT when dynamic dispatch dominates.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "performance analysis",
+      "ukIpa": "/ˈæm.ə.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "To spread a large upfront cost (such as JIT warmup) across many subsequent operations until the average cost is small.",
+      "zhDef": "摊销；分摊（将一次性预热开销均摊到大量后续调用中）",
+      "example": "Short-lived serverless functions often exit before they can amortize JIT compilation overhead.",
+      "docQuote": "When $t_{\\text{jit}} < t_{\\text{aot}}$ (for example, C2 or TurboFan folding polymorphic interface chains using live profile feedback), the minimum process lifetime invocation count $N_{\\text{break-even}}$ required to amortize warm-up is:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "deoptimization",
+      "term": "deoptimization",
+      "forms": [
+        "deoptimization"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "JIT compilers",
+      "ukIpa": "/diːˌɒp.tɪ.maɪˈzeɪ.ʃən/",
+      "usIpa": "/diːˌɑːp.tə.məˈzeɪ.ʃən/",
+      "enDef": "The process by which a speculative JIT compiler abandons optimized machine code when a runtime assumption fails and falls back to bytecode interpretation.",
+      "zhDef": "去优化（JIT 运行时假设失效后退回字节码解释执行）",
+      "example": "Unstable JSON field types trigger repeated deoptimization storms in V8 TurboFan.",
+      "docQuote": "Conversely, if a V8 or JVM service experiences frequent deoptimization storms ($k_{\\text{deopt}} \\gg 0$) from unstable JSON schemas, it repeatedly falls back to the interpreter and never reaches $N_{\\text{break-even}}$.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous",
+        "Contiguous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "memory layout",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "Stored adjacently in memory without gaps or indirection pointers.",
+      "zhDef": "连续的（内存中紧邻排列、无指针跳转的）",
+      "example": "Scanning a contiguous slice of structs saturates DRAM bandwidth with zero pointer-chasing stalls.",
+      "docQuote": "Contiguous Array of Structs",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reclamation",
+      "term": "reclamation",
+      "forms": [
+        "Reclamation",
+        "reclamation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "memory management",
+      "ukIpa": "/ˌrek.ləˈmeɪ.ʃən/",
+      "usIpa": "/ˌrek.ləˈmeɪ.ʃən/",
+      "enDef": "The recovery and freeing of unused heap memory by a garbage collector, reference counter, or lifetime destructor.",
+      "zhDef": "内存回收",
+      "example": "Automatic memory reclamation trades CPU barrier overhead or pause latency for developer safety.",
+      "docQuote": "No language runtime can simultaneously maximize unboxed value-layout throughput, unbounded dynamic metaprogramming, and zero-overhead automatic memory reclamation without trading off startup time, heap footprint, or barrier CPU tax.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "prefetcher",
+      "term": "prefetcher",
+      "forms": [
+        "Prefetcher",
+        "prefetcher"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPU microarchitecture",
+      "ukIpa": "/priːˈfetʃ.ər/",
+      "usIpa": "/priːˈfetʃ.ɚ/",
+      "enDef": "A hardware unit that detects sequential memory access patterns and loads upcoming cache lines before instructions request them.",
+      "zhDef": "硬件预取器",
+      "example": "Dependent pointer chasing defeats the CPU stream prefetcher because the next address is unknown until the load finishes.",
+      "docQuote": "Every $64\\text{ B}$ cache line delivers $2$ full structs, and the L2 stream prefetcher hides DRAM latency at $50\\text{+}\\text{ GB/s}$, scanning $10^6$ records in $\\approx 0.65\\text{ ms}$ with zero GC pointer-scan work if Order contains only scalar fields (int64, uint32).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "superscalar",
+      "term": "superscalar",
+      "forms": [
+        "superscalar"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "CPU microarchitecture",
+      "ukIpa": "/ˌsuː.pəˈskeɪ.lər/",
+      "usIpa": "/ˌsuː.pɚˈskeɪ.lɚ/",
+      "enDef": "Capable of dispatching and executing multiple independent instructions per clock cycle across parallel execution units.",
+      "zhDef": "超标量的（单周期多指令并行发射执行的）",
+      "example": "A modern superscalar CPU retires up to eight instructions per cycle while hiding cache miss latency.",
+      "docQuote": "A modern $4.0\\text{ GHz}$ superscalar CPU retires up to $6\\text{--}8$ instructions per $0.25\\text{ ns}$ cycle, while acquiring exclusive ownership of a cache line held by another core across the interconnect fabric takes $35\\text{--}75\\text{ ns}$ ($140\\text{--}300$ cycles).",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "interpose",
+      "term": "interpose",
+      "forms": [
+        "interposes"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "hardware architecture",
+      "ukIpa": "/ˌɪn.təˈpəʊz/",
+      "usIpa": "/ˌɪn.t̬ɚˈpoʊz/",
+      "enDef": "To place or insert a hardware buffer or layer between two communicating components.",
+      "zhDef": "插入；置于两者之间",
+      "example": "Every CPU core interposes a store buffer between its load/store unit and L1 data cache.",
+      "docQuote": "To hide cross-core coherence latency, every physical core interposes two asynchronous hardware structures between its Load/Store Unit (LSU) and its L1 Data Cache (L1d):",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "coherence",
+      "term": "coherence",
+      "forms": [
+        "coherence",
+        "Coherence"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPU microarchitecture",
+      "ukIpa": "/kəʊˈhɪə.rəns/",
+      "usIpa": "/koʊˈhɪr.əns/",
+      "enDef": "The hardware guarantee that all processor cores observe a single consistent serialization order of writes to any one memory location.",
+      "zhDef": "缓存一致性（多核对同一缓存行写顺序的全局一致保证）",
+      "example": "MESI cache coherence applies to a single cache line, whereas memory consistency governs ordering across distinct variables.",
+      "docQuote": "Cache Coherence (MESI/MOESI) guarantees a single-variable invariant: all cores eventually agree on a single total serialization order of writes to one physical cache line, and no write is lost.",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "false-sharing",
+      "term": "false sharing",
+      "forms": [
+        "False Sharing",
+        "false-sharing"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "concurrency & hardware",
+      "ukIpa": "/fɔːls ˈʃeə.rɪŋ/",
+      "usIpa": "/fɑːls ˈʃer.ɪŋ/",
+      "enDef": "A performance degradation in which cores modify independent variables that happen to reside on the same cache line, causing continuous invalidation traffic.",
+      "zhDef": "伪共享（独立变量位于同一缓存行导致的跨核无效化乒乓）",
+      "example": "Padding counters to 128 bytes eliminates false sharing on Apple Silicon M-series cores.",
+      "docQuote": "False Sharing: 64B (x86 / Graviton) vs 128B (Apple Silicon)",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "granule",
+      "term": "granule",
+      "forms": [
+        "granules"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "hardware architecture",
+      "ukIpa": "/ˈɡræn.juːl/",
+      "usIpa": "/ˈɡræn.juːl/",
+      "enDef": "The minimum fixed-size unit of memory or cache managed as a single block by hardware coherence.",
+      "zhDef": "粒度单元（硬件一致性协议管理的最小内存块单位）",
+      "example": "Apple Silicon L2 coherence operates on 128-byte granules rather than 64-byte x86 lines.",
+      "docQuote": "On Apple Silicon (M1 through M4, verifiable via sysctl hw.cachelinesize returning 128) and high-prefetcher POWER/ARM fabrics, L2 cache coherence and hardware spatial prefetchers operate on 128-byte granules!",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "speculative",
+      "term": "speculative",
+      "forms": [
+        "Speculative",
+        "speculative",
+        "speculatively"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPU & JIT",
+      "ukIpa": "/ˈspek.jə.lə.tɪv/",
+      "usIpa": "/ˈspek.jə.lə.t̬ɪv/",
+      "enDef": "Executed ahead of certainty based on predicted branches, types, or memory independence.",
+      "zhDef": "投机性的（基于预测提前执行并在失效时回退的）",
+      "example": "An ARM64 core may speculatively load payload before ready unless an Acquire barrier orders them.",
+      "docQuote": "Speculative store address/data resolution ahead of older cache-missing load.",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "invalidate",
+      "term": "invalidate",
+      "forms": [
+        "invalidate",
+        "invalidated"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cache coherence",
+      "ukIpa": "/ɪnˈvæl.ɪ.deɪt/",
+      "usIpa": "/ɪnˈvæl.ɪ.deɪt/",
+      "enDef": "To mark a cached copy of a memory line as stale so the core must fetch fresh data before reading it again.",
+      "zhDef": "使无效（将其他核心中的缓存副本标记为失效状态）",
+      "example": "A local write to a Shared cache line broadcasts an upgrade request to invalidate peer copies.",
+      "docQuote": "On local Write: must broadcast BusUpgr / RFO to invalidate peers before transitioning S -> M.",
+      "sourceModule": "01-HARDWARE-MEMORY-MODELS-MESI-AND-ATOMICS"
+    },
+    {
+      "id": "mutator",
+      "term": "mutator",
+      "forms": [
+        "mutator",
+        "mutators",
+        "Mutator"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "garbage collection",
+      "ukIpa": "/mjuːˈteɪ.tər/",
+      "usIpa": "/mjuːˈteɪ.t̬ɚ/",
+      "enDef": "In garbage collection theory, the application threads that allocate objects and modify heap pointers concurrently with the collector.",
+      "zhDef": "变更器（并发垃圾回收语境下指代修改堆指针的应用程序线程）",
+      "example": "Concurrent collectors use write or load barriers to stay synchronized with mutator pointer updates.",
+      "docQuote": "Concurrent collectors partition heap and root objects into three conceptual sets while application threads (mutators) continue mutating pointers simultaneously:",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "trilemma",
+      "term": "trilemma",
+      "forms": [
+        "Trilemma"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "systems design",
+      "ukIpa": "/traɪˈlem.ə/",
+      "usIpa": "/traɪˈlem.ə/",
+      "enDef": "A difficult trade-off among three competing desirable properties where improving two constrains the third.",
+      "zhDef": "三难困境",
+      "example": "Every garbage collector balances the trilemma of throughput, pause latency, and memory headroom.",
+      "docQuote": "The Concurrent GC Trilemma & Tricolor Marking Invariants",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "runtime systems",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "A throttling mechanism that slows down producers or allocators when downstream workers or garbage collectors fall behind.",
+      "zhDef": "背压（当后台回收或下游处理滞后时对分配方施加的限速机制）",
+      "example": "Go's Mutator Assist applies direct backpressure to goroutines allocating faster than background marking.",
+      "docQuote": "When mutators allocate faster than background GC workers can scan, Go enforces hard backpressure via Mutator Assists: any goroutine allocating $M$ bytes while the GC is behind schedule is hijacked inline to scan $A_{\\text{ratio}} \\cdot M$ bytes of Grey heap work before mallocgc returns:",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "livelock",
+      "term": "livelock",
+      "forms": [
+        "livelock"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "concurrency",
+      "ukIpa": "/ˈlaɪv.lɒk/",
+      "usIpa": "/ˈlaɪv.lɑːk/",
+      "enDef": "A failure state where threads remain active and consume CPU continuously without making forward progress.",
+      "zhDef": "活锁（线程持续运行却无法推进实际任务的死循环状态）",
+      "example": "Go caps GC assist CPU to prevent total livelock when live heap approaches GOMEMLIMIT.",
+      "docQuote": "GC cycles fire back-to-back continuously; Go caps assist + GC CPU at ~50% (soft limit) to avoid total livelock, causing heap to breach GOMEMLIMIT and trigger a Linux cgroup OOMKilled (exit 137)!",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "coalesce",
+      "term": "coalesce",
+      "forms": [
+        "coalescing"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "memory & GC",
+      "ukIpa": "/ˌkəʊ.əˈles/",
+      "usIpa": "/ˌkoʊ.əˈles/",
+      "enDef": "To merge multiple scattered updates or adjacent items into a single combined unit for efficiency.",
+      "zhDef": "合并；聚并",
+      "example": "Green Tea GC marks bits on an 8 KiB span page, coalescing spatial locality before scanning.",
+      "docQuote": "While the span sits in the FIFO queue, dozens of other pointers into that same 8 KiB page set additional seen bits—coalescing spatial locality before the span is popped!",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "fragmentation",
+      "term": "fragmentation",
+      "forms": [
+        "fragmentation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "memory management",
+      "ukIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "usIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "enDef": "The scattering of free memory into small non-contiguous gaps that cannot easily satisfy larger allocations.",
+      "zhDef": "内存碎片化",
+      "example": "Go bounds heap fragmentation using size-classed mspan segregated lists without relocating live objects.",
+      "docQuote": "Unlike Go's non-moving mark-sweep allocator (which relies on size-class mspan segregated lists to bound fragmentation without relocating objects), JVM's Generational ZGC (-XX:+UseZGC default generational in JDK 23/25) concurrently evacuates and compacts regions across multi-terabyte heaps while keeping STW pauses $< 250\\text{ }\\mu\\text{s}$.",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "evacuate",
+      "term": "evacuate",
+      "forms": [
+        "evacuates"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "garbage collection",
+      "ukIpa": "/ɪˈvæk.ju.eɪt/",
+      "usIpa": "/ɪˈvæk.ju.eɪt/",
+      "enDef": "To copy live objects out of a sparse heap region into a compact target region so the old region can be reclaimed.",
+      "zhDef": "疏散；迁移存活对象以压缩回收旧内存区域",
+      "example": "Generational ZGC concurrently evacuates live objects while self-healing load barriers remap stale references.",
+      "docQuote": "Unlike Go's non-moving mark-sweep allocator (which relies on size-class mspan segregated lists to bound fragmentation without relocating objects), JVM's Generational ZGC (-XX:+UseZGC default generational in JDK 23/25) concurrently evacuates and compacts regions across multi-terabyte heaps while keeping STW pauses $< 250\\text{ }\\mu\\text{s}$.",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "relocate",
+      "term": "relocate",
+      "forms": [
+        "relocated",
+        "relocating"
+      ],
+      "pos": "v.",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "garbage collection",
+      "ukIpa": "/ˌriː.ləʊˈkeɪt/",
+      "usIpa": "/ˌriː.loʊˈkeɪt/",
+      "enDef": "To move an object to a new virtual address during heap compaction.",
+      "zhDef": "重定位；将对象迁移至新内存地址",
+      "example": "When a mutator loads a pointer to a relocated object, ZGC's slow path resolves the forwarding table.",
+      "docQuote": "If holder.ref still points to an old region being relocated (Bad Color), the mutator enters the slow path:",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "dangling",
+      "term": "dangling",
+      "forms": [
+        "DANGLING"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "memory safety",
+      "ukIpa": "/ˈdæŋ.ɡlɪŋ/",
+      "usIpa": "/ˈdæŋ.ɡlɪŋ/",
+      "enDef": "Referring to a pointer that still holds the address of memory that has already been freed.",
+      "zhDef": "悬垂的（仍指向已释放内存的指针）",
+      "example": "Sweeping a live White object leaves a dangling pointer and causes Use-After-Free corruption.",
+      "docQuote": "A.next -> DANGLING PTR!",
+      "sourceModule": "02-GARBAGE-COLLECTION-TRICOLOR-ZGC-AND-GREEN-TEA"
+    },
+    {
+      "id": "biased-refcounting",
+      "term": "biased reference counting",
+      "forms": [
+        "Biased Reference Counting",
+        "Biased Refcounting"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "runtime systems",
+      "ukIpa": "/ˈbaɪ.əst ˈref.ər.əns ˈkaʊn.tɪŋ/",
+      "usIpa": "/ˈbaɪ.əst ˈref.ɚ.əns ˈkaʊn.tɪŋ/",
+      "enDef": "A reference-counting scheme splitting the count into a fast non-atomic field for the owning thread and an atomic field for other threads.",
+      "zhDef": "偏向引用计数（将所有者线程本地计数与跨线程原子计数分离的机制）",
+      "example": "CPython 3.13t uses biased reference counting so single-thread increments avoid atomic bus locks.",
+      "docQuote": "PEP 703 (--disable-gil, shipped as python3.13t and stabilized in python3.14t) combines Biased Reference Counting with PEP 683 Immortal Objects inside a compact 32-byte 64-bit object header:",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "immortal",
+      "term": "immortal",
+      "forms": [
+        "Immortal",
+        "immortal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPython internals",
+      "ukIpa": "/ɪˈmɔː.təl/",
+      "usIpa": "/ɪˈmɔːr.t̬əl/",
+      "enDef": "Never deallocated for the lifetime of the runtime, allowing reference-count updates to be skipped safely.",
+      "zhDef": "永生的（永不回收且跳过引用计数写入的对象）",
+      "example": "Marking None, True, and False as immortal prevents cache-line ping-pong across free-threaded workers.",
+      "docQuote": "PEP 703 (--disable-gil, shipped as python3.13t and stabilized in python3.14t) combines Biased Reference Counting with PEP 683 Immortal Objects inside a compact 32-byte 64-bit object header:",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "quiescent",
+      "term": "quiescent",
+      "forms": [
+        "Quiescent-State-Based"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "lock-free concurrency",
+      "ukIpa": "/kwiˈes.ənt/",
+      "usIpa": "/kwiˈes.ənt/",
+      "enDef": "At a safe point where a thread holds no temporary pointers into retired lock-free data structures.",
+      "zhDef": "静默期的（线程不再持有旧数据结构引用的安全点状态）",
+      "example": "QSBR delays freeing resized dict key buffers until every worker passes an interpreter quiescent state.",
+      "docQuote": "If a concurrent writer resizes d, the old PyDictKeysObject buffer is retired through Quiescent-State-Based Reclamation (QSBR)—delaying physical free until all active threads pass an interpreter safe-point (eval_breaker), preventing Use-After-Free during lock-free probing!",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "stencil",
+      "term": "stencil",
+      "forms": [
+        "Stencil",
+        "stencils"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "JIT compilation",
+      "ukIpa": "/ˈsten.səl/",
+      "usIpa": "/ˈsten.səl/",
+      "enDef": "A pre-compiled native machine-code template with placeholder holes patched at runtime by a copy-and-patch JIT.",
+      "zhDef": "模板片段（预编译好、运行时只需拷贝并回填地址的机器码模板）",
+      "example": "PEP 744 compiles micro-op handlers into binary stencils at build time for ultra-fast JIT emission.",
+      "docQuote": "At CPython build time, Clang/LLVM compiles each C uop handler at -O3 into pre-baked native x86-64 / ARM64 machine-code stencils stored as static unsigned char[] arrays inside the Python binary.",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "monomorphic",
+      "term": "monomorphic",
+      "forms": [
+        "MONOMORPHIC"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "JIT & inline caches",
+      "ukIpa": "/ˌmɒn.əˈmɔː.fɪk/",
+      "usIpa": "/ˌmɑː.nəˈmɔːr.fɪk/",
+      "enDef": "Observing only a single object shape or hidden class at a callsite, enabling direct inlined field access.",
+      "zhDef": "单态的（调用点始终只遇到一种对象形状的）",
+      "example": "Keeping JSON object key order consistent keeps V8 property lookups monomorphic at ~1.1 ns.",
+      "docQuote": "When TurboFan compiles a hot MONOMORPHIC function, it emits speculative CheckMaps and CheckSmi / CheckNumber guards at the top of the machine block and unboxes arithmetic into raw CPU register ops.",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "polymorphic",
+      "term": "polymorphic",
+      "forms": [
+        "POLYMORPHIC",
+        "polymorphic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "JIT & inline caches",
+      "ukIpa": "/ˌpɒl.iˈmɔː.fɪk/",
+      "usIpa": "/ˌpɑː.liˈmɔːr.fɪk/",
+      "enDef": "Handling a small number (typically 2 to 4) of distinct object shapes or types at a single callsite.",
+      "zhDef": "多态的（调用点遇到少数几种不同对象形状的）",
+      "example": "A polymorphic inline cache checks a short linear chain of Map comparisons.",
+      "docQuote": "POLYMORPHIC",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "megamorphic",
+      "term": "megamorphic",
+      "forms": [
+        "Megamorphic",
+        "MEGAMORPHIC"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "JIT & inline caches",
+      "ukIpa": "/ˌmeɡ.əˈmɔː.fɪk/",
+      "usIpa": "/ˌmeɡ.əˈmɔːr.fɪk/",
+      "enDef": "Encountering five or more distinct object shapes at a callsite, forcing fallback to a slower global stub cache.",
+      "zhDef": "超态的（调用点出现过多对象形状导致内联缓存退化的）",
+      "example": "Reversing object property insertion orders pushes hot callsites over the megamorphic cliff.",
+      "docQuote": "JavaScript lacks static struct declarations, yet V8 (Node.js, Deno, Cloudflare Workers) accesses order.price nearly as fast as C++—until dynamic object mutations push callsites off the Megamorphic / Deoptimization Cliff.",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "unbox",
+      "term": "unbox",
+      "forms": [
+        "unboxes"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "JIT compilers",
+      "ukIpa": "/ʌnˈbɒks/",
+      "usIpa": "/ʌnˈbɑːks/",
+      "enDef": "To extract a raw primitive value from a heap wrapper or tagged representation into a CPU register.",
+      "zhDef": "拆箱（将堆包装对象还原为寄存器中的原始数值）",
+      "example": "TurboFan unboxes numeric fields into raw CPU registers once type guards pass.",
+      "docQuote": "When TurboFan compiles a hot MONOMORPHIC function, it emits speculative CheckMaps and CheckSmi / CheckNumber guards at the top of the machine block and unboxes arithmetic into raw CPU register ops.",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "bailout",
+      "term": "bailout",
+      "forms": [
+        "Bailout",
+        "bailout"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "JIT compilers",
+      "ukIpa": "/ˈbeɪl.aʊt/",
+      "usIpa": "/ˈbeɪl.aʊt/",
+      "enDef": "An emergency exit from optimized JIT machine code back to the interpreter when a runtime type or shape guard fails.",
+      "zhDef": "退回（优化代码守卫失败时紧急回退到解释器的过程）",
+      "example": "Receiving a string where a number was expected triggers an eager deoptimization bailout.",
+      "docQuote": "If a single malformed request arrives two hours later with { id: 1, amount: \"50.00\" } (a String instead of a Number) or a novel Map, the CheckMaps/CheckNumber guard traps into an Eager Deoptimization Bailout: V8 discards the native instruction stream mid-function, reconstructs synthetic Ignition interpreter stack frames from side-table metadata (DeoptimizationData), and falls back to bytecode interpretation!",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "interned",
+      "term": "interned",
+      "forms": [
+        "interned"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "runtimes",
+      "ukIpa": "/ɪnˈtɜːnd/",
+      "usIpa": "/ɪnˈtɝːnd/",
+      "enDef": "Stored as a single canonical shared copy in a runtime string or symbol table so equal names share one address.",
+      "zhDef": "驻留的（在符号表中仅保留唯一共享副本的字符串）",
+      "example": "Interned attribute names in CPython 3.14t are marked immortal to eliminate cross-thread refcount contention.",
+      "docQuote": "Singleton constants (None, True, False, small ints, interned identifiers, code objects, static types) initialize ob_ref_local = _Py_IMMORTAL_LOCAL_REFCNT (0xFFFFFFFF).",
+      "sourceModule": "03-PYTHON-FREE-THREADING-JIT-AND-V8-SHAPES"
+    },
+    {
+      "id": "infix",
+      "term": "infix",
+      "forms": [
+        "infix",
+        "infixBp"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "parsers",
+      "ukIpa": "/ˈɪn.fɪks/",
+      "usIpa": "/ˈɪn.fɪks/",
+      "enDef": "Placed between two operands, such as + in a + b.",
+      "zhDef": "中缀的（位于两个操作数之间的运算符）",
+      "example": "Pratt parsing assigns left and right binding powers to every infix operator.",
+      "docQuote": "Vaughan Pratt's Top-Down Operator Precedence replaces that entire call hierarchy with one loop parameterized by min_bp (minimum binding power), assigning each infix operator an asymmetric pair $(lbp, rbp)$:",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "associativity",
+      "term": "associativity",
+      "forms": [
+        "Left-Associative",
+        "Right-Associative"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "compilers & math",
+      "ukIpa": "/əˌsəʊ.ʃi.əˈtɪv.ə.ti/",
+      "usIpa": "/əˌsoʊ.ʃi.əˈtɪv.ə.ti/",
+      "enDef": "The rule determining whether chained operators of equal precedence group from the left or from the right.",
+      "zhDef": "结合性（决定同优先级运算符向左或向右分组的规则）",
+      "example": "Exponentiation uses right-associative binding power so a ^ b ^ c parses as a ^ (b ^ c).",
+      "docQuote": "Right-Associative (a ^ b ^ c $\\to$ a ^ (b ^ c)): Set $lbp > rbp$, e.g. ^ has $(31, 30)$—so expr_bp(30) eagerly consumes chained ^ operators on the right!",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "trivia",
+      "term": "trivia",
+      "forms": [
+        "Trivia"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compilers & CSTs",
+      "ukIpa": "/ˈtrɪv.i.ə/",
+      "usIpa": "/ˈtrɪv.i.ə/",
+      "enDef": "Non-semantic source tokens such as whitespace, newlines, and comments preserved in a lossless Concrete Syntax Tree.",
+      "zhDef": "琐碎词法单元（语法树中保留的空白、换行与注释等非语义字符）",
+      "example": "Incremental CSTs retain 100% lossless trivia so edits reconstruct exact source bytes.",
+      "docQuote": "100% Lossless Trivia: concatenating leaf tokens reproduces exact byte-for-byte source!",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "fault-tolerant",
+      "term": "fault-tolerant",
+      "forms": [
+        "Fault-Tolerant"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "parsers & IDEs",
+      "ukIpa": "/fɔːlt ˈtɒl.ər.ənt/",
+      "usIpa": "/fɑːlt ˈtɑːl.ɚ.ənt/",
+      "enDef": "Able to continue parsing valid surrounding code even when encountering incomplete or broken syntax.",
+      "zhDef": "容错的（遇到局部语法错误仍能继续解析其余代码的）",
+      "example": "IDE language servers rely on fault-tolerant incremental CSTs to power autocomplete mid-keystroke.",
+      "docQuote": "Compiler ASTs vs tree-sitter Incremental Fault-Tolerant CSTs",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "dominance-frontier",
+      "term": "dominance frontier",
+      "forms": [
+        "Dominance Frontier",
+        "Dominance Frontiers"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compiler IR",
+      "ukIpa": "/ˈdɒm.ɪ.nəns frʌnˈtɪər/",
+      "usIpa": "/ˈdɑː.mɪ.nəns frʌnˈtɪr/",
+      "enDef": "The set of CFG merge blocks just beyond where a basic block's dominance ends, marking exact locations for SSA phi-nodes.",
+      "zhDef": "支配边界（CFG 中需要插入 SSA φ 合并节点的精确位置集合）",
+      "example": "Minimal SSA construction inserts phi-nodes at the iterated dominance frontier of variable definitions.",
+      "docQuote": "Exactly at the iterated Dominance Frontier $\\text{DF}(X)$ of blocks that assign $x$:",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "static-single-assignment",
+      "term": "static single assignment",
+      "forms": [
+        "Static Single Assignment"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compiler IR",
+      "ukIpa": "/ˈstæt.ɪk ˈsɪŋ.ɡəl əˈsaɪn.mənt/",
+      "usIpa": "/ˈstæt̬.ɪk ˈsɪŋ.ɡəl əˈsaɪn.mənt/",
+      "enDef": "An intermediate representation form in which every virtual register or variable is assigned at most once.",
+      "zhDef": "静态单赋值（每个虚拟寄存器仅赋值一次的编译器中间表示）",
+      "example": "Lowering ASTs into Static Single Assignment form makes def-use chains explicit for optimization passes.",
+      "docQuote": "Modern compilers (LLVM, Go cmd/compile/internal/ssa, Rust MIR, V8 Maglev, Cranelift) lower ASTs into a Control-Flow Graph (CFG) of Basic Blocks in Static Single Assignment (SSA) form—where every virtual register $v_i$ is assigned at most once.",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "escape-analysis",
+      "term": "escape analysis",
+      "forms": [
+        "Escape Analysis",
+        "Escape-Analysis"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "compiler optimization",
+      "ukIpa": "/ɪˈskeɪp əˈnæl.ə.sɪs/",
+      "usIpa": "/ɪˈskeɪp əˈnæl.ə.sɪs/",
+      "enDef": "A static compiler analysis determining whether an object's lifetime outlives its declaring stack frame and must be heap-allocated.",
+      "zhDef": "逃逸分析（判断变量生命周期是否超出栈帧而需堆分配）",
+      "example": "Go's escape analysis keeps non-escaping structs on the goroutine stack with zero GC overhead.",
+      "docQuote": "Escape Analysis (Stack vs Heap Allocation): In Go (go build -gcflags=\"-m=2\"), the compiler constructs a static pointer connection graph proving whether an allocation's lifetime outlives its stack frame.",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "bounds-check-elimination",
+      "term": "bounds-check elimination",
+      "forms": [
+        "Bounds-Check Elimination"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "compiler optimization",
+      "ukIpa": "/baʊndz tʃek ɪˌlɪm.ɪˈneɪ.ʃən/",
+      "usIpa": "/baʊndz tʃek ɪˌlɪm.əˈneɪ.ʃən/",
+      "enDef": "A compiler pass that removes redundant array or slice index checks once SSA range proofs guarantee safety.",
+      "zhDef": "边界检查消除（利用 SSA 范围证明移除冗余数组越界检查）",
+      "example": "A single early slice length hint enables bounds-check elimination across eight subsequent byte reads.",
+      "docQuote": "Bounds-Check Elimination (BCE): Proves slice index invariants (0 <= i < len(buf)) across SSA range constraints.",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "hoist",
+      "term": "hoist",
+      "forms": [
+        "hoists",
+        "Hoist"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "compilers",
+      "ukIpa": "/hɔɪst/",
+      "usIpa": "/hɔɪst/",
+      "enDef": "To move an invariant computation or check earlier outside a loop or repeated sequence of operations.",
+      "zhDef": "提升；外提（将循环或连续操作中的不变检查提前到外层）",
+      "example": "Placing _ = b[7] at the top of a binary decoder hoists eight bounds checks into one.",
+      "docQuote": "In Go binary parsers, placing a single early bounds hint hoists 8 separate bounds-check branches down to 1:",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "lowering",
+      "term": "lowering",
+      "forms": [
+        "Lowering",
+        "lowering",
+        "lower"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "compilers",
+      "ukIpa": "/ˈləʊ.ər.ɪŋ/",
+      "usIpa": "/ˈloʊ.ɚ.ɪŋ/",
+      "enDef": "The compiler phase of translating high-level syntax trees into simpler, lower-level intermediate representations.",
+      "zhDef": "降级转换（将高层抽象语法树转换为底层中间表示）",
+      "example": "Lowering AST nodes into SSA basic blocks makes control-flow optimizations straightforward.",
+      "docQuote": "Lowering to SSA IR & machine code generation.",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    },
+    {
+      "id": "dataflow",
+      "term": "dataflow",
+      "forms": [
+        "dataflow"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "compiler analysis",
+      "ukIpa": "/ˈdeɪ.tə.fləʊ/",
+      "usIpa": "/ˈdeɪ.t̬ə.floʊ/",
+      "enDef": "The analysis of how values are defined, propagated, and used across paths in a control-flow graph.",
+      "zhDef": "数据流分析",
+      "example": "Explicit SSA def-use edges simplify iterative dataflow analyses into fast graph passes.",
+      "docQuote": "Once IR is in SSA form, def-use chains become explicit edges, turning expensive iterative dataflow analyses into fast graph passes:",
+      "sourceModule": "04-PARSERS-SSA-IR-AND-WASM-COMPONENT-MODEL"
+    }
+  ]
+}

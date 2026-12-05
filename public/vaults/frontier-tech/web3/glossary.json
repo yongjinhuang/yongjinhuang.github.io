@@ -1,0 +1,1046 @@
+{
+  "category": "web3",
+  "title": "Web3 & Smart Contracts Glossary",
+  "description": "Cambridge-grade bilingual lexicon of blockchain consensus, applied cryptography, EVM execution, Solidity patterns, DeFi AMMs, smart contract security, and Layer 2 rollups.",
+  "entries": [
+    {
+      "id": "consensus-protocol",
+      "term": "consensus protocol",
+      "forms": [
+        "consensus protocol",
+        "consensus protocols"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/kənˈsen.səs ˈprəʊ.tə.kɒl/",
+      "usIpa": "/kənˈsen.səs ˈproʊ.t̬ə.kɑːl/",
+      "enDef": "a fault-tolerant distributed algorithm enabling independent nodes to agree on a single canonical ordering of state updates without a central coordinator",
+      "zhDef": "共识协议（使去中心化节点在无中心权威下对状态顺序达成一致的容错算法）",
+      "example": "Proof of Stake replaces energy-intensive mining with economic validator slashing inside the consensus protocol.",
+      "docQuote": "The consensus protocol is what makes agreement possible despite this.",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "byzantine-fault-tolerance",
+      "term": "Byzantine Fault Tolerance",
+      "forms": [
+        "Byzantine Fault Tolerance (BFT)",
+        "Byzantine"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˌbaɪ.zæn.tiːn fɔːlt ˈtɒl.ər.əns/",
+      "usIpa": "/ˌbɪz.ən.tiːn fɑːlt ˈtɑːl.ɚ.əns/",
+      "enDef": "the resilience of a distributed network to reach honest agreement even when up to one-third of participating nodes behave arbitrarily or maliciously",
+      "zhDef": "拜占庭容错（系统在存在任意恶意或故障节点时仍能达成一致的能力）",
+      "example": "Classical Byzantine Fault Tolerance guarantees safety as long as total nodes satisfy n >= 3f + 1.",
+      "docQuote": "This is the **Byzantine Fault Tolerance (BFT)** problem, formally defined by Lamport, Shostak, and Pease in 1982.",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "double-spend",
+      "term": "double-spend",
+      "forms": [
+        "double-spend"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˌdʌb.əl ˈspend/",
+      "usIpa": "/ˌdʌb.əl ˈspend/",
+      "enDef": "the fraudulent attempt to spend the same digital asset twice by broadcasting conflicting transactions to different parts of a network",
+      "zhDef": "双花攻击（试图将同一笔数字资产重复支付给多个接收方的欺诈行为）",
+      "example": "Canonical block ordering prevents double-spend attacks without relying on a central clearing bank.",
+      "docQuote": "Bitcoin's breakthrough was solving double-spend without a central authority by using proof-of-work consensus to establish a single canonical ordering of transactions.",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "canonical-ordering",
+      "term": "canonical ordering",
+      "forms": [
+        "canonical ordering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl ˈɔː.dər.ɪŋ/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl ˈɔːr.dɚ.ɪŋ/",
+      "enDef": "the single, universally accepted linear sequence of transactions recognized by honest nodes as the authoritative ledger history",
+      "zhDef": "规范排序（所有诚实节点共同认可的唯一权威交易顺序）",
+      "example": "Once a block achieves finality, its canonical ordering cannot be reorged without slashing validators.",
+      "docQuote": "Bitcoin's breakthrough was solving double-spend without a central authority by using proof-of-work consensus to establish a single canonical ordering of transactions.",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "tamper-resistance",
+      "term": "tamper resistance",
+      "forms": [
+        "Tamper resistance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈtæm.pər rɪˌzɪs.təns/",
+      "usIpa": "/ˈtæm.pɚ rɪˌzɪs.təns/",
+      "enDef": "the cryptographic property whereby altering any historical record invalidates all subsequent hashes and is immediately detectable",
+      "zhDef": "防篡改性（任何历史修改都会破坏后续哈希链从而被立即发现的特性）",
+      "example": "Hash-linked block headers give blockchains strong tamper resistance against silent retroactive edits.",
+      "docQuote": "**Tamper resistance**: If an attacker changes Transaction 2 in Block 1:",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "merkle-tree",
+      "term": "Merkle tree",
+      "forms": [
+        "Merkle tree",
+        "Merkle trees",
+        "Merkle Trees"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈmɜː.kəl triː/",
+      "usIpa": "/ˈmɝː.kəl triː/",
+      "enDef": "a binary tree of cryptographic hashes where leaf nodes hash individual data items and parent nodes hash concatenated child hashes up to a single root",
+      "zhDef": "默克尔树（通过逐层哈希聚合交易并在根节点实现高效成员证明的二叉树）",
+      "example": "Light clients use a Merkle tree proof of logarithmic size to verify transaction inclusion without full blocks.",
+      "docQuote": "A Merkle tree is a binary tree of hashes that lets you efficiently prove a transaction is included in a block without downloading all transactions.",
+      "sourceModule": "01-BLOCKCHAIN-FUNDAMENTALS"
+    },
+    {
+      "id": "cryptographic-primitive",
+      "term": "cryptographic primitive",
+      "forms": [
+        "cryptographic primitives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˌkrɪp.təˈɡræf.ɪk ˈprɪm.ɪ.tɪv/",
+      "usIpa": "/ˌkrɪp.təˈɡræf.ɪk ˈprɪm.ə.t̬ɪv/",
+      "enDef": "a well-vetted, low-level cryptographic building block—such as a hash function, signature scheme, or commitment—used to construct higher protocols",
+      "zhDef": "密码学原语（用于构建安全协议的底层基础密码学组件，如哈希或签名）",
+      "example": "Never roll custom cryptographic primitives; compose audited hash functions and elliptic curve signatures instead.",
+      "docQuote": "Every wallet address, every transaction signature, every Merkle proof, and every zero-knowledge rollup is built on cryptographic primitives.",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "signature-malleability",
+      "term": "signature malleability",
+      "forms": [
+        "signature malleability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈsɪɡ.nə.tʃər ˌmæl.i.əˈbɪl.ə.ti/",
+      "usIpa": "/ˈsɪɡ.nə.tʃɚ ˌmæl.i.əˈbɪl.ə.t̬i/",
+      "enDef": "a flaw where a valid digital signature can be algebraically transformed into a second distinct valid signature for the same message without the private key",
+      "zhDef": "签名延展性（攻击者无需私钥即可将有效签名改写为同一消息的另一有效签名的漏洞）",
+      "example": "Enforcing low-s ECDSA values prevents signature malleability replay bugs in smart contracts.",
+      "docQuote": "A single misunderstanding about hash collision domains or signature malleability can create a vulnerability worth millions.",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "preimage-resistant",
+      "term": "preimage resistant",
+      "forms": [
+        "PREIMAGE RESISTANT"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈpriː.ɪm.ɪdʒ rɪˌzɪs.tənt/",
+      "usIpa": "/ˈpriː.ɪm.ɪdʒ rɪˌzɪs.tənt/",
+      "enDef": "computationally infeasible to invert, meaning an attacker given only a hash digest cannot recover the original input",
+      "zhDef": "抗源像攻击的（已知哈希输出极难反推出原始输入数据的）",
+      "example": "Commit-reveal auctions rely on hash functions being preimage resistant so bids stay secret before reveal.",
+      "docQuote": "3. PREIMAGE RESISTANT:  Given H(x), cannot find x",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "collision-resistant",
+      "term": "collision resistant",
+      "forms": [
+        "COLLISION RESISTANT"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/kəˈlɪʒ.ən rɪˌzɪs.tənt/",
+      "usIpa": "/kəˈlɪʒ.ən rɪˌzɪs.tənt/",
+      "enDef": "computationally infeasible to find any two distinct inputs that produce the exact same hash output",
+      "zhDef": "抗碰撞的（极难找到两个不同输入却产生相同哈希值的）",
+      "example": "Keccak-256 is collision resistant enough that Ethereum uses 32-byte hashes as unique content identifiers.",
+      "docQuote": "5. COLLISION RESISTANT: Cannot find any x, y where H(x) = H(y)",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "avalanche-effect",
+      "term": "avalanche effect",
+      "forms": [
+        "AVALANCHE EFFECT"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈæv.əl.ɑːntʃ ɪˈfekt/",
+      "usIpa": "/ˈæv.əl.æntʃ ɪˈfekt/",
+      "enDef": "the desirable property of cryptographic hashes and ciphers where flipping a single input bit changes roughly half of the output bits",
+      "zhDef": "雪崩效应（输入微小变动导致输出约半数比特发生不可预测翻转的密码学特性）",
+      "example": "Due to the avalanche effect, incrementing a block nonce by one yields a completely uncorrelated block hash.",
+      "docQuote": "6. AVALANCHE EFFECT:    Changing 1 bit of input changes ~50% of output bits",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "function-selector",
+      "term": "function selector",
+      "forms": [
+        "function selector",
+        "Function selectors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈfʌŋk.ʃən sɪˈlek.tər/",
+      "usIpa": "/ˈfʌŋk.ʃən sɪˈlek.tɚ/",
+      "enDef": "the leading 4-byte Keccak-256 hash prefix of a Solidity function signature used in EVM calldata to dispatch execution",
+      "zhDef": "函数选择器（Solidity函数签名Keccak-256哈希的前4字节，用于EVM调用路由）",
+      "example": "Every ERC-20 transfer call begins with the 4-byte function selector 0xa9059cbb.",
+      "docQuote": "// Compute a function selector",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "zero-knowledge-proof",
+      "term": "zero-knowledge proof",
+      "forms": [
+        "zero-knowledge proofs",
+        "ZERO-KNOWLEDGE PROOFS"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "cryptography",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˌzɪə.rəʊ ˈnɒl.ɪdʒ pruːf/",
+      "usIpa": "/ˌzɪr.oʊ ˈnɑː.lɪdʒ pruːf/",
+      "enDef": "a cryptographic protocol allowing a prover to convince a verifier that a computation or statement is true without revealing the private inputs",
+      "zhDef": "零知识证明（证明者在不泄露秘密输入的前提下向验证者证实陈述为真的密码学协议）",
+      "example": "ZK rollups use zero-knowledge proofs so Ethereum L1 can verify thousands of L2 transactions in one succinct check.",
+      "docQuote": "This chapter covers the cryptographic building blocks that secure the entire Web3 ecosystem: hash functions, elliptic curve cryptography, digital signatures, Merkle proofs, key management, and the conceptual foundations of zero-knowledge proofs.",
+      "sourceModule": "02-CRYPTOGRAPHY-ESSENTIALS"
+    },
+    {
+      "id": "turing-complete",
+      "term": "Turing-complete",
+      "forms": [
+        "Turing-complete"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈtjʊə.rɪŋ kəmˌpliːt/",
+      "usIpa": "/ˈtʊr.ɪŋ kəmˌpliːt/",
+      "enDef": "capable of simulating any computable algorithm given sufficient time and memory, bounded on Ethereum by gas metering",
+      "zhDef": "图灵完备的（在足够时间与存储下可执行任意可计算程序的）",
+      "example": "Embedding a Turing-complete virtual machine forced Ethereum to introduce gas to prevent infinite loops.",
+      "docQuote": "While Bitcoin proved that decentralized value transfer was possible, Ethereum extended that idea by embedding a Turing-complete virtual machine into every node.",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "bytecode",
+      "term": "bytecode",
+      "forms": [
+        "bytecode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈbaɪt.kəʊd/",
+      "usIpa": "/ˈbaɪt.koʊd/",
+      "enDef": "compact low-level machine opcodes compiled from Solidity or Vyper and stored on-chain for execution by the EVM",
+      "zhDef": "字节码（由Solidity等高级语言编译生成并部署在链上供EVM执行的指令集）",
+      "example": "Contract accounts store immutable runtime bytecode whose Keccak-256 hash is recorded in codeHash.",
+      "docQuote": "A contract account is created by deploying bytecode. It has code, storage, and a balance, but no private key.",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "counterfactual-instantiation",
+      "term": "counterfactual instantiation",
+      "forms": [
+        "Counterfactual instantiation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˌkaʊn.təˈfæk.tʃu.əl ɪnˌstæn.ʃiˈeɪ.ʃən/",
+      "usIpa": "/ˌkaʊn.t̬ɚˈfæk.tʃu.əl ɪnˌstæn.ʃiˈeɪ.ʃən/",
+      "enDef": "interacting with or funding a deterministic CREATE2 smart contract address before its bytecode is actually deployed on-chain",
+      "zhDef": "反事实实例化（利用CREATE2在合约尚未真正上链部署前即预先计算并交互其确定地址）",
+      "example": "Smart wallets leverage counterfactual instantiation so users can receive funds before paying gas to deploy their wallet.",
+      "docQuote": "- **Counterfactual instantiation** -- wallets that exist at a known address before deployment",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "incapable of being modified or patched after deployment onto the blockchain",
+      "zhDef": "不可变的（部署上链后无法被修改或打补丁的）",
+      "example": "Because deployed smart contract bytecode is immutable, audits and formal verification are critical before launch.",
+      "docQuote": "If your contract has a bug, it is immutable on-chain forever (unless you designed for upgradeability from the start).",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "adversarial",
+      "term": "adversarial",
+      "forms": [
+        "adversarial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˌæd.vəˈseə.ri.əl/",
+      "usIpa": "/ˌæd.vɚˈser.i.əl/",
+      "enDef": "characterized by untrusted, profit-seeking participants actively probing for exploits or manipulating transaction ordering",
+      "zhDef": "对抗性的（假设环境中存在积极寻找漏洞并逐利攻击的恶意参与者的）",
+      "example": "Public blockchains are an adversarial environment where MEV bots inspect every pending mempool transaction.",
+      "docQuote": "Every design decision in Solidity exists because of the constraints of a decentralized, adversarial, gas-metered execution environment.",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "integer-overflow",
+      "term": "integer overflow",
+      "forms": [
+        "Integer overflow"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈɪn.tɪ.dʒər ˈəʊ.və.fləʊ/",
+      "usIpa": "/ˈɪn.t̬ə.dʒɚ ˈoʊ.vɚ.floʊ/",
+      "enDef": "an arithmetic wraparound error occurring when a calculation exceeds the maximum representable value of a fixed-width integer type",
+      "zhDef": "整数溢出（算术运算结果超出定长整型上限导致数值回绕的错误）",
+      "example": "Prior to Solidity 0.8.0, unchecked integer overflow allowed attackers to mint billions of tokens from underflow.",
+      "docQuote": "Integer overflow was silently wrapping until Solidity 0.8.0 added built-in checked arithmetic.",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "custom-error",
+      "term": "custom error",
+      "forms": [
+        "Custom error",
+        "Custom errors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈkʌs.təm ˈer.ər/",
+      "usIpa": "/ˈkʌs.təm ˈer.ɚ/",
+      "enDef": "a typed Solidity revert declaration encoded as a 4-byte selector plus arguments, avoiding expensive on-chain string storage",
+      "zhDef": "自定义错误（以4字节选择器编码替代字符串报错以节省Gas的Solidity回滚机制）",
+      "example": "Replacing string require messages with a custom error saves deployment bytecode and runtime gas.",
+      "docQuote": "// Custom error — cheaper than string revert messages",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "modifier",
+      "term": "modifier",
+      "forms": [
+        "Modifier",
+        "Modifiers",
+        "modifier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈmɒd.ɪ.faɪ.ər/",
+      "usIpa": "/ˈmɑː.də.faɪ.ɚ/",
+      "enDef": "a reusable Solidity code wrapper placed on function signatures to enforce preconditions such as ownership or reentrancy locks",
+      "zhDef": "函数修饰器（在Solidity函数执行前后复用权限校验或重入锁逻辑的声明）",
+      "example": "Applying the nonReentrant modifier prevents external callbacks from re-entering sensitive withdrawal logic.",
+      "docQuote": "// Modifier — reusable precondition check",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "upgradeability",
+      "term": "upgradeability",
+      "forms": [
+        "upgradeability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ʌpˌɡreɪ.dəˈbɪl.ə.ti/",
+      "usIpa": "/ʌpˌɡreɪ.dəˈbɪl.ə.t̬i/",
+      "enDef": "an architectural pattern—typically using delegatecall proxies—allowing protocol logic to be replaced while preserving on-chain state and address",
+      "zhDef": "可升级性（通过代理模式在不丢失链上状态与合约地址的前提下替换逻辑代码的能力）",
+      "example": "UUPS proxies support upgradeability while keeping deployment gas lower than Transparent Proxies.",
+      "docQuote": "Production DeFi protocols like Uniswap, Aave, and Compound use advanced Solidity patterns extensively — proxy contracts for upgradeability, inline assembly for gas savings, and sophisticated access control for multi-million dollar treasuries.",
+      "sourceModule": "05-SOLIDITY-ADVANCED"
+    },
+    {
+      "id": "inline-assembly",
+      "term": "inline assembly",
+      "forms": [
+        "inline assembly",
+        "Inline Assembly"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈɪn.laɪn əˈsem.bli/",
+      "usIpa": "/ˈɪn.laɪn əˈsem.bli/",
+      "enDef": "low-level Yul code embedded inside a Solidity function to invoke EVM opcodes directly for gas optimization or unexposed operations",
+      "zhDef": "内联汇编（嵌入Solidity函数中直接调用EVM操作码的Yul底层代码）",
+      "example": "Using inline assembly to pack two uint128 values into one storage slot halves SLOAD gas costs.",
+      "docQuote": "Inline assembly gives you direct access to EVM opcodes.",
+      "sourceModule": "05-SOLIDITY-ADVANCED"
+    },
+    {
+      "id": "storage-slot",
+      "term": "storage slot",
+      "forms": [
+        "storage slot",
+        "Storage slots",
+        "storage slots"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈstɔː.rɪdʒ slɒt/",
+      "usIpa": "/ˈstɔːr.ɪdʒ slɑːt/",
+      "enDef": "one of the 2^256 persistent 32-byte words in an Ethereum contract's key-value state trie",
+      "zhDef": "存储槽（以太坊合约持久化状态树中每个占32字节的键值对单元）",
+      "example": "Packing smaller state variables into a single storage slot avoids extra SSTORE gas charges.",
+      "docQuote": "// Read a storage slot directly",
+      "sourceModule": "05-SOLIDITY-ADVANCED"
+    },
+    {
+      "id": "meta-transaction",
+      "term": "meta-transaction",
+      "forms": [
+        "meta-transactions",
+        "META-TRANSACTIONS"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈmet.ə trænˈzæk.ʃən/",
+      "usIpa": "/ˈmet̬.ə trænˈzæk.ʃən/",
+      "enDef": "an off-chain signed user intent submitted on-chain by a third-party relayer who pays the native gas fee",
+      "zhDef": "元交易（用户离线签名意图、由中继器代付Gas并上链执行的交易模式）",
+      "example": "Gasless ERC-2612 permits and meta-transactions let new users swap tokens without holding ETH first.",
+      "docQuote": "This chapter covers the advanced patterns that separate a junior Solidity developer from a senior protocol engineer: inline assembly (Yul), proxy patterns, gas optimization, design patterns, access control, meta-transactions, and low-level EVM interactions.",
+      "sourceModule": "05-SOLIDITY-ADVANCED"
+    },
+    {
+      "id": "interoperability",
+      "term": "interoperability",
+      "forms": [
+        "interoperability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˌɪn.tərˌɒp.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌɪn.t̬ɚˌɑː.pɚ.əˈbɪl.ə.t̬i/",
+      "enDef": "the ability of diverse wallets, exchanges, and smart contracts to interact seamlessly through shared interface standards",
+      "zhDef": "互操作性（不同钱包、交易所与合约基于统一接口标准无缝协作的能力）",
+      "example": "ERC-20 standardized balances and transfers, unlocking ecosystem-wide interoperability across DeFi.",
+      "docQuote": "Token standards are the foundation of interoperability in Web3.",
+      "sourceModule": "07-TOKEN-STANDARDS"
+    },
+    {
+      "id": "fungible",
+      "term": "fungible",
+      "forms": [
+        "fungible",
+        "FUNGIBLE TOKENS"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈfʌn.dʒə.bəl/",
+      "usIpa": "/ˈfʌn.dʒə.bəl/",
+      "enDef": "mutually interchangeable unit for unit with identical value and properties, such as currency or ERC-20 tokens",
+      "zhDef": "同质化的；可互换的（每一单位价值与属性完全相同、可等价替代的）",
+      "example": "Every USDC unit is fungible, whereas each ERC-721 token carries a distinct token ID.",
+      "docQuote": "When every fungible token implements the same interface (ERC-20), wallets, DEXs, lending protocols, and analytics tools can all interact with it without custom integration.",
+      "sourceModule": "07-TOKEN-STANDARDS"
+    },
+    {
+      "id": "composability",
+      "term": "composability",
+      "forms": [
+        "Composability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/kəmˌpəʊ.zəˈbɪl.ə.ti/",
+      "usIpa": "/kəmˌpoʊ.zəˈbɪl.ə.t̬i/",
+      "enDef": "the capacity of permissionless on-chain protocols to plug into one another like building blocks without bespoke integrations",
+      "zhDef": "可组合性（去中心化协议如乐高积木般无需许可即可互相调用组合的特性）",
+      "example": "DeFi composability lets a single transaction borrow from Aave, swap on Uniswap, and deposit into Yearn.",
+      "docQuote": "**Composability** is the superpower of Web3: because all ERC-20 tokens share the same interface, a lending protocol can accept any ERC-20 as collateral without changes.",
+      "sourceModule": "07-TOKEN-STANDARDS"
+    },
+    {
+      "id": "collateral",
+      "term": "collateral",
+      "forms": [
+        "collateral"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/kəˈlæt.ər.əl/",
+      "usIpa": "/kəˈlæt̬.ɚ.əl/",
+      "enDef": "assets locked in a lending smart contract as security against a loan, subject to liquidation if their value drops below a threshold",
+      "zhDef": "抵押品（在借贷协议中质押以担保借款并在价值跌破阈值时被清算的资产）",
+      "example": "Overcollateralized protocols require borrowers to lock $150 of ETH collateral to mint $100 of stablecoins.",
+      "docQuote": "a lending protocol can accept any ERC-20 as collateral without changes.",
+      "sourceModule": "07-TOKEN-STANDARDS"
+    },
+    {
+      "id": "automated-market-maker",
+      "term": "automated market maker",
+      "forms": [
+        "Automated Market Makers (AMMs)",
+        "AMM",
+        "AMMs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈɔː.tə.meɪ.tɪd ˈmɑː.kɪt ˌmeɪ.kər/",
+      "usIpa": "/ˈɑː.t̬ə.meɪ.t̬ɪd ˈmɑːr.kɪt ˌmeɪ.kɚ/",
+      "enDef": "a decentralized exchange smart contract that prices and settles token swaps algorithmically against pooled liquidity reserves rather than an order book",
+      "zhDef": "自动做市商（以流动性资金池和数学曲线替代传统订单簿的去中心化交易协议）",
+      "example": "Uniswap's constant-product automated market maker quotes continuous prices on-chain with zero off-chain matching.",
+      "docQuote": "AMMs replace the order book with a mathematical formula.",
+      "sourceModule": "08-DEFI-PROTOCOLS"
+    },
+    {
+      "id": "slippage",
+      "term": "slippage",
+      "forms": [
+        "Slippage",
+        "slippage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈslɪp.ɪdʒ/",
+      "usIpa": "/ˈslɪp.ɪdʒ/",
+      "enDef": "the percentage difference between the quoted spot price before a trade and the actual execution price caused by pool depth or concurrent trades",
+      "zhDef": "滑点（交易预期价格与实际成交价格之间因池深度或抢跑导致的偏差）",
+      "example": "Setting a tight minAmountOut slippage tolerance protects traders from sandwich attacks.",
+      "docQuote": "Slippage: 1% — larger trades cause more slippage",
+      "sourceModule": "08-DEFI-PROTOCOLS"
+    },
+    {
+      "id": "asymptotic",
+      "term": "asymptotic",
+      "forms": [
+        "asymptotic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˌæs.ɪmpˈtɒt.ɪk/",
+      "usIpa": "/ˌæs.ɪmpˈtɑːt̬.ɪk/",
+      "enDef": "approaching a limiting boundary value ever more closely without ever actually reaching it",
+      "zhDef": "渐近的（无限趋近某极限边界但永远无法触及的）",
+      "example": "Because x * y = k is asymptotic to both axes, a constant-product pool can never be completely drained of a token.",
+      "docQuote": "- The pool can never be fully drained (asymptotic)",
+      "sourceModule": "08-DEFI-PROTOCOLS"
+    },
+    {
+      "id": "total-value-locked",
+      "term": "total value locked",
+      "forms": [
+        "total value locked (TVL)",
+        "TVL"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈtəʊ.təl ˈvæl.juː lɒkt/",
+      "usIpa": "/ˈtoʊ.t̬əl ˈvæl.juː lɑːkt/",
+      "enDef": "the aggregate dollar value of all crypto assets currently deposited in a DeFi protocol's smart contracts",
+      "zhDef": "总锁仓价值（DeFi协议智能合约中当前质押或存入资产的总美元价值）",
+      "example": "Protocol TVL fell sharply after a governance exploit triggered mass liquidity withdrawals.",
+      "docQuote": "DeFi protocols manage over $100B in total value locked (TVL) and process billions in daily volume.",
+      "sourceModule": "08-DEFI-PROTOCOLS"
+    },
+    {
+      "id": "reentrancy",
+      "term": "reentrancy",
+      "forms": [
+        "Reentrancy",
+        "reentrancy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/riːˈen.trən.si/",
+      "usIpa": "/riːˈen.trən.si/",
+      "enDef": "a smart contract vulnerability where an external call transfers control to an untrusted contract that recursively calls back before state is updated",
+      "zhDef": "重入攻击（外部调用在合约更新自身状态前被恶意回调并重复提款的漏洞）",
+      "example": "The 2016 DAO hack exploited reentrancy to drain 3.6 million ETH before balances were zeroed.",
+      "docQuote": "Reentrancy is the most infamous smart contract vulnerability. It occurs when a contract makes an external call before updating its own state, allowing the callee to re-enter the calling function.",
+      "sourceModule": "10-SMART-CONTRACT-SECURITY"
+    },
+    {
+      "id": "exploit",
+      "term": "exploit",
+      "forms": [
+        "exploits"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˈek.splɔɪt/",
+      "usIpa": "/ˈek.splɔɪt/",
+      "enDef": "a crafted transaction sequence or payload that abuses a contract bug to drain funds or subvert protocol invariants",
+      "zhDef": "漏洞利用攻击（构造恶意交易序列利用合约缺陷盗取资金的行为）",
+      "example": "Automated bots scan newly verified contracts for access-control flaws and execute exploits within minutes.",
+      "docQuote": "The total value lost to smart contract exploits exceeds $6 billion.",
+      "sourceModule": "10-SMART-CONTRACT-SECURITY"
+    },
+    {
+      "id": "irreversible",
+      "term": "irreversible",
+      "forms": [
+        "irreversible"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˌɪr.ɪˈvɜː.sə.bəl/",
+      "usIpa": "/ˌɪr.əˈvɝː.sə.bəl/",
+      "enDef": "impossible to undo, roll back, or reverse once finalized on-chain",
+      "zhDef": "不可逆的（一旦上链确认便无法撤销或回滚的）",
+      "example": "Unlike bank wire reversals, on-chain transfers after a smart contract hack are irreversible.",
+      "docQuote": "Traditional software bugs cause inconvenience; smart contract bugs cause irreversible financial loss.",
+      "sourceModule": "10-SMART-CONTRACT-SECURITY"
+    },
+    {
+      "id": "mempool",
+      "term": "mempool",
+      "forms": [
+        "mempool",
+        "Mempool"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˈmem.puːl/",
+      "usIpa": "/ˈmem.puːl/",
+      "enDef": "the node-level waiting area holding broadcast, unconfirmed transactions awaiting selection into a block",
+      "zhDef": "内存池（节点用于暂存已广播但尚未打包进区块的待确认交易的缓冲区）",
+      "example": "Sending swaps through a private RPC bypasses the public mempool and shields users from sandwich bots.",
+      "docQuote": "Attackers monitor the mempool 24/7 with automated bots that can drain vulnerable contracts within minutes of deployment.",
+      "sourceModule": "10-SMART-CONTRACT-SECURITY"
+    },
+    {
+      "id": "hard-fork",
+      "term": "hard fork",
+      "forms": [
+        "hard fork",
+        "Hard forks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈhɑːd fɔːk/",
+      "usIpa": "/ˈhɑːrd fɔːrk/",
+      "enDef": "a backward-incompatible protocol upgrade that permanently splits the chain if nodes fail to adopt the new consensus rules",
+      "zhDef": "硬分叉（不向后兼容的协议升级，未升级节点将与新链永久分叉）",
+      "example": "The Ethereum community executed an irregular hard fork in 2016 to recover funds stolen from The DAO.",
+      "docQuote": "This led to the Ethereum hard fork that created Ethereum Classic.",
+      "sourceModule": "10-SMART-CONTRACT-SECURITY"
+    },
+    {
+      "id": "finality",
+      "term": "finality",
+      "forms": [
+        "Finality",
+        "finality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/faɪˈnæl.ə.ti/",
+      "usIpa": "/faɪˈnæl.ə.t̬i/",
+      "enDef": "the guarantee that a confirmed block or rollup state cannot be reverted without burning a massive economic stake",
+      "zhDef": "最终确定性（区块或状态一旦确认便不可能被回滚的保证）",
+      "example": "ZK rollups achieve fast L1 finality as soon as their validity proof is verified on Ethereum.",
+      "docQuote": "- Fast finality once proof verified on L1",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "blockchain-trilemma",
+      "term": "blockchain trilemma",
+      "forms": [
+        "blockchain trilemma"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "economics",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/ˈblɒk.tʃeɪn traɪˈlem.ə/",
+      "usIpa": "/ˈblɑːk.tʃeɪn traɪˈlem.ə/",
+      "enDef": "the architectural trade-off stating that a base-layer network struggles to maximize decentralization, security, and scalability simultaneously",
+      "zhDef": "区块链不可能三角（公链难以同时兼顾去中心化、安全性与高可扩展性的权衡）",
+      "example": "Layer 2 rollups navigate the blockchain trilemma by offloading execution while keeping data availability on L1.",
+      "docQuote": "The blockchain trilemma forces a choice:",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "sequencer",
+      "term": "sequencer",
+      "forms": [
+        "Sequencer",
+        "sequencer",
+        "SEQUENCER"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/ˈsiː.kwən.sər/",
+      "usIpa": "/ˈsiː.kwən.sɚ/",
+      "enDef": "the Layer 2 node responsible for ordering user transactions, executing them off-chain, and posting compressed batches to Layer 1",
+      "zhDef": "排序器（Layer 2中负责对用户交易排序、链下执行并向L1提交压缩批次的节点）",
+      "example": "Even if a rollup sequencer goes offline, users can still force withdrawals directly through the L1 inbox.",
+      "docQuote": "1. Sequencer executes transactions on L2",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "fraud-proof",
+      "term": "fraud proof",
+      "forms": [
+        "fraud proof",
+        "Fraud proofs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/ˈfrɔːd pruːf/",
+      "usIpa": "/ˈfrɑːd pruːf/",
+      "enDef": "a dispute submission during an optimistic rollup challenge window demonstrating on L1 that a posted L2 state transition is invalid",
+      "zhDef": "欺诈证明（乐观Rollup挑战期内在L1提交以证明某L2状态转换无效的争议证据）",
+      "example": "If a sequencer posts an invalid state root, any watcher can submit a fraud proof and slash the sequencer's bond.",
+      "docQuote": "Optimistic rollups assume all transactions are valid (\"optimistic\") and only check if someone submits a **fraud proof**.",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "slashing",
+      "term": "slash",
+      "forms": [
+        "slashed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/slæʃ/",
+      "usIpa": "/slæʃ/",
+      "enDef": "to confiscate or burn part of a validator's or sequencer's staked collateral as an automated penalty for provable protocol misbehavior",
+      "zhDef": "罚没（对验证者或排序器的作恶行为自动扣除其质押保证金的惩罚机制）",
+      "example": "Equivocating on two conflicting blocks in the same slot causes a validator's 32 ETH stake to be slashed.",
+      "docQuote": "-> If fraud is proven: sequencer's bond is slashed",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "challenge-window",
+      "term": "challenge window",
+      "forms": [
+        "Challenge window",
+        "challenge period"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Layer 2 & Scaling",
+      "ukIpa": "/ˈtʃæl.ɪndʒ ˈwɪn.dəʊ/",
+      "usIpa": "/ˈtʃæl.ɪndʒ ˈwɪn.doʊ/",
+      "enDef": "the fixed waiting period—typically seven days on optimistic rollups—during which anyone may dispute a newly posted state root",
+      "zhDef": "挑战期；争议窗口期（乐观Rollup中允许任何人对已提交状态根发起欺诈证明的等待期）",
+      "example": "Fast bridges let users exit to L1 in minutes instead of waiting out the seven-day challenge window.",
+      "docQuote": "The 7-day challenge period means withdrawals from L2 to L1 take a week.",
+      "sourceModule": "11-LAYER2-AND-SCALING"
+    },
+    {
+      "id": "maximal-extractable-value",
+      "term": "Maximal Extractable Value",
+      "forms": [
+        "MEV (Maximal Extractable Value)",
+        "MEV"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˈmæk.sɪ.məl ɪkˈstræk.tə.bəl ˈvæl.juː/",
+      "usIpa": "/ˈmæk.sə.məl ɪkˈstræk.tə.bəl ˈvæl.juː/",
+      "enDef": "the maximum profit block builders or validators can capture by arbitrarily reordering, inserting, or censoring transactions within a block",
+      "zhDef": "最大可提取价值（区块构建者通过重排、插入或审查交易可获取的额外套利收益）",
+      "example": "DEX arbitrage and lending liquidations represent benign MEV, whereas sandwiching harms retail traders.",
+      "docQuote": "MEV is the profit that block builders/validators can extract by reordering, inserting, or censoring transactions within a block.",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "sandwich-attack",
+      "term": "sandwich attack",
+      "forms": [
+        "Sandwich Attacks",
+        "sandwich attack"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Smart Contract Security",
+      "ukIpa": "/ˈsæn.wɪdʒ əˈtæk/",
+      "usIpa": "/ˈsæn.wɪtʃ əˈtæk/",
+      "enDef": "an MEV front-running and back-running exploit that brackets a victim's pending DEX swap to profit from the induced price movement",
+      "zhDef": "三明治攻击（在受害者交易前后分别插入买单和卖单以榨取滑点利润的MEV攻击）",
+      "example": "Alice lost 0.75% of her swap output to a sandwich attack inside the public mempool.",
+      "docQuote": "Alice lost ~0.75% to the sandwich attack (within her 1% slippage)",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "account-abstraction",
+      "term": "account abstraction",
+      "forms": [
+        "Account Abstraction",
+        "account abstraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/əˈkaʊnt æbˈstræk.ʃən/",
+      "usIpa": "/əˈkaʊnt æbˈstræk.ʃən/",
+      "enDef": "decoupling transaction authorization from single EOA private keys so programmable smart contract wallets can enforce custom validation and gas sponsorship",
+      "zhDef": "账户抽象（将交易验证与单一私钥解耦，使智能合约钱包支持自定义签名与代付Gas的机制）",
+      "example": "ERC-4337 account abstraction enables social recovery, session keys, and ERC-20 gas payments via Paymasters.",
+      "docQuote": "This chapter covers the cutting-edge topics shaping the future of Web3: MEV (the invisible tax on users), account abstraction (making wallets usable), zero-knowledge applications beyond rollups, restaking (EigenLayer), and the modular blockchain thesis.",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "liquidation",
+      "term": "liquidation",
+      "forms": [
+        "Liquidation",
+        "Liquidations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˌlɪk.wɪˈdeɪ.ʃən/",
+      "usIpa": "/ˌlɪk.wəˈdeɪ.ʃən/",
+      "enDef": "the forced sale of an undercollateralized borrower's collateral by external liquidators to repay debt and keep a lending pool solvent",
+      "zhDef": "清算（借款人抵押率跌破阈值时由外部清算人折价拍卖其抵押物以偿还坏账的过程）",
+      "example": "Fast oracle updates ensure timely liquidation during sharp market crashes so lending protocols stay solvent.",
+      "docQuote": "- Liquidation: Keeps lending protocols solvent",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "Arbitrage",
+        "arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bə.trɑːʒ/",
+      "enDef": "simultaneously buying an asset on one venue and selling it on another to capture risk-free price discrepancies and align pool prices",
+      "zhDef": "套利（在不同市场间低买高卖以赚取无风险价差并使DEX价格回归均衡的行为）",
+      "example": "On-chain arbitrage bots keep Uniswap and Curve pool prices synchronized with centralized exchanges.",
+      "docQuote": "- Arbitrage: Equalizes prices across DEXs",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "solvent",
+      "term": "solvent",
+      "forms": [
+        "solvent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Token Standards & DeFi",
+      "ukIpa": "/ˈsɒl.vənt/",
+      "usIpa": "/ˈsɑːl.vənt/",
+      "enDef": "holding sufficient collateral or reserves to cover all outstanding liabilities and user withdrawals",
+      "zhDef": "有偿付能力的；资可抵债的",
+      "example": "Competitive liquidation incentives keep Aave and Compound solvent even during 30% ETH drawdowns.",
+      "docQuote": "- Liquidation: Keeps lending protocols solvent",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "state-transition-function",
+      "term": "state transition function",
+      "forms": [
+        "State Transition Function"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/steɪt trænˈzɪʃ.ən ˈfʌŋk.ʃən/",
+      "usIpa": "/steɪt trænˈzɪʃ.ən ˈfʌŋk.ʃən/",
+      "enDef": "the deterministic rule S' = F(S, T) mapping the prior blockchain world state and a valid transaction to the next state",
+      "zhDef": "状态转移函数（将当前链上全局状态与有效交易确定性映射至下一状态的规则）",
+      "example": "Every Ethereum full node executes the exact same state transition function to verify block validity.",
+      "docQuote": "State Transition Function: S' = F(S, T)",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "deterministic-deployment",
+      "term": "deterministic",
+      "forms": [
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.mɪˈnɪs.tɪk/",
+      "enDef": "producing identical outputs and state roots on every independent validator node given the same inputs",
+      "zhDef": "确定性的（在所有独立验证节点上给定相同输入必然产生完全一致结果的）",
+      "example": "EVM execution must be strictly deterministic, which is why contracts cannot read off-chain randomness directly.",
+      "docQuote": "This means any deterministic program can be deployed once and executed by thousands of independent validators, producing results that all participants can verify without trusting any single party.",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "abi-encoding",
+      "term": "ABI encoding",
+      "forms": [
+        "ABI encoding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˌeɪ.biːˈaɪ ɪnˈkəʊ.dɪŋ/",
+      "usIpa": "/ˌeɪ.biːˈaɪ ɪnˈkoʊ.dɪŋ/",
+      "enDef": "Ethereum's standard 32-byte-aligned binary serialization format for function arguments, return values, and event data",
+      "zhDef": "ABI编码（以太坊用于函数参数、返回值与事件数据的32字节对齐标准二进制序列化格式）",
+      "example": "Off-chain dApps rely on ABI encoding to pack typed function calls into raw calldata hex.",
+      "docQuote": "and finish with the ABI encoding and event log systems that form the interface between on-chain and off-chain worlds.",
+      "sourceModule": "03-ETHEREUM-AND-EVM"
+    },
+    {
+      "id": "gas-metered",
+      "term": "gas-metered",
+      "forms": [
+        "gas-metered"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "EVM & Solidity Internals",
+      "ukIpa": "/ˈɡæs ˌmiː.tərd/",
+      "usIpa": "/ˈɡæs ˌmiː.t̬ɚd/",
+      "enDef": "charging a deterministic computational fee per opcode and storage access to bound execution time and prevent denial-of-service loops",
+      "zhDef": "按Gas计费的（对每条操作码和存储访问计费以限制执行并防拒绝服务攻击的）",
+      "example": "In a gas-metered VM, unbounded loops over dynamic arrays can permanently lock user withdrawals.",
+      "docQuote": "Every design decision in Solidity exists because of the constraints of a decentralized, adversarial, gas-metered execution environment.",
+      "sourceModule": "04-SOLIDITY-BASICS"
+    },
+    {
+      "id": "censor",
+      "term": "censor",
+      "forms": [
+        "censoring"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/ˈsen.sər/",
+      "usIpa": "/ˈsen.sɚ/",
+      "enDef": "to deliberately exclude or delay valid user transactions from inclusion in proposed blocks",
+      "zhDef": "审查；故意扣留（验证者或排序器故意将合法交易排除在区块之外）",
+      "example": "Decentralized proposer-builder separation reduces the risk of any single relay censoring valid transactions.",
+      "docQuote": "MEV is the profit that block builders/validators can extract by reordering, inserting, or censoring transactions within a block.",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    },
+    {
+      "id": "proposer-builder-separation",
+      "term": "Proposer-Builder Separation",
+      "forms": [
+        "Proposer-Builder Separation (PBS)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Consensus & Cryptography",
+      "ukIpa": "/prəˈpəʊ.zər ˈbɪl.dər ˌsep.əˈreɪ.ʃən/",
+      "usIpa": "/prəˈpoʊ.zɚ ˈbɪl.dɚ ˌsep.əˈreɪ.ʃən/",
+      "enDef": "an Ethereum consensus architecture splitting specialized block assembly (builders) from decentralized block selection and signing (proposers)",
+      "zhDef": "提议者-构建者分离（将专业区块打包与去中心化区块提议职责解耦的以太坊架构）",
+      "example": "MEV-Boost implements out-of-protocol Proposer-Builder Separation across roughly 90% of Ethereum validators.",
+      "docQuote": "Proposer-Builder Separation (PBS)",
+      "sourceModule": "12-ADVANCED-TOPICS"
+    }
+  ]
+}

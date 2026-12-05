@@ -1,0 +1,1011 @@
+{
+  "category": "lifestyle",
+  "title": "Lifestyle Content Creation Glossary",
+  "description": "Cambridge-grade bilingual lexicon of camera optics, audio engineering, non-linear editing, color grading, YouTube growth strategy, live streaming, and creator monetization.",
+  "entries": [
+    {
+      "id": "literacy",
+      "term": "literacy",
+      "forms": [
+        "literacy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Creator Mindset & Strategy",
+      "ukIpa": "/ˈlɪt.ər.ə.si/",
+      "usIpa": "/ˈlɪt̬.ɚ.ə.si/",
+      "enDef": "competence or practical knowledge in a specialized technical domain",
+      "zhDef": "素养；专业通识能力",
+      "example": "Technical literacy with codecs and bitrates gives engineers a head start in video production.",
+      "docQuote": "- **Technical literacy** — Codecs, bitrates, color spaces are not scary",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "troubleshoot",
+      "term": "troubleshoot",
+      "forms": [
+        "troubleshoot"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Creator Mindset & Strategy",
+      "ukIpa": "/ˈtrʌb.əl.ʃuːt/",
+      "usIpa": "/ˈtrʌb.əl.ʃuːt/",
+      "enDef": "to systematically trace and fix technical problems in hardware or software",
+      "zhDef": "排查故障；定位并解决问题",
+      "example": "When OBS drops frames mid-stream, stay calm and troubleshoot your bitrate and encoder load.",
+      "docQuote": "- **Problem solving** — When gear breaks or software crashes, you troubleshoot calmly",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "iterate",
+      "term": "iterate",
+      "forms": [
+        "iterate",
+        "Iterating"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Creator Mindset & Strategy",
+      "ukIpa": "/ˈɪt.ər.eɪt/",
+      "usIpa": "/ˈɪt̬.ə.reɪt/",
+      "enDef": "to repeat a creative or engineering cycle, improving small details with each release",
+      "zhDef": "迭代；持续打磨改进",
+      "example": "Ship your first twenty videos imperfectly and iterate on one skill per upload.",
+      "docQuote": "| Perfect code before ship    | Ship imperfect, iterate fast         |",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "prosumer",
+      "term": "prosumer",
+      "forms": [
+        "prosumer"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Camera & Shooting Basics",
+      "ukIpa": "/prəʊˈsjuː.mər/",
+      "usIpa": "/proʊˈsuː.mɚ/",
+      "enDef": "positioned between consumer and professional gear in price, features, and build quality",
+      "zhDef": "准专业级的（介于消费级与专业级之间）",
+      "example": "APS-C mirrorless bodies dominate the prosumer camera tier for solo creators.",
+      "docQuote": "| APS-C           | Enthusiast/prosumer cameras        | Very good | Shallow possible      |",
+      "sourceModule": "01-CAMERA-SHOOTING-BASICS"
+    },
+    {
+      "id": "counter-intuitive",
+      "term": "counter-intuitive",
+      "forms": [
+        "Counter-intuitive",
+        "Counter-intuitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Camera & Shooting Basics",
+      "ukIpa": "/ˌkaʊn.tər.ɪnˈtjuː.ɪ.tɪv/",
+      "usIpa": "/ˌkaʊn.t̬ɚ.ɪnˈtuː.ɪ.t̬ɪv/",
+      "enDef": "contrary to what common sense or intuition would naturally suggest",
+      "zhDef": "反直觉的",
+      "example": "It feels counter-intuitive at first that a smaller f-number means a wider lens opening.",
+      "docQuote": "**Counter-intuitive**: Smaller f-number = larger opening = more light.",
+      "sourceModule": "01-CAMERA-SHOOTING-BASICS"
+    },
+    {
+      "id": "diffraction",
+      "term": "diffraction",
+      "forms": [
+        "diffraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Camera & Shooting Basics",
+      "ukIpa": "/dɪˈfræk.ʃən/",
+      "usIpa": "/dɪˈfræk.ʃən/",
+      "enDef": "the bending of light waves around the edges of a tiny aperture, causing overall image softness",
+      "zhDef": "衍射（小光圈下光线弯曲导致的画质变软）",
+      "example": "Stopping down to f/22 introduces noticeable optical diffraction on high-resolution sensors.",
+      "docQuote": "| f/22        | Minimum  | Maximum                          | Rarely used (diffraction) |",
+      "sourceModule": "01-CAMERA-SHOOTING-BASICS"
+    },
+    {
+      "id": "amplify",
+      "term": "amplify",
+      "forms": [
+        "amplifies"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Camera & Shooting Basics",
+      "ukIpa": "/ˈæm.plɪ.faɪ/",
+      "usIpa": "/ˈæm.plə.faɪ/",
+      "enDef": "to boost the strength or gain of an electrical signal from a sensor or microphone",
+      "zhDef": "放大；增益（信号）",
+      "example": "Raising ISO amplifies the sensor's electrical signal along with its background noise.",
+      "docQuote": "ISO controls how much the sensor amplifies the light signal. Higher ISO = brighter image",
+      "sourceModule": "01-CAMERA-SHOOTING-BASICS"
+    },
+    {
+      "id": "tolerable",
+      "term": "tolerable",
+      "forms": [
+        "tolerable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈtɒl.ər.ə.bəl/",
+      "usIpa": "/ˈtɑː.lɚ.ə.bəl/",
+      "enDef": "barely acceptable or bearable without causing immediate frustration",
+      "zhDef": "尚可忍受的；勉强过得去的",
+      "example": "Viewers find soft video tolerable, but harsh clipped audio drives them away in seconds.",
+      "docQuote": "Audio quality is the single biggest factor in whether viewers stay or leave — bad video",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "mediocre",
+      "term": "mediocre",
+      "forms": [
+        "mediocre"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˌmiː.diˈəʊ.kər/",
+      "usIpa": "/ˌmiː.diˈoʊ.kɚ/",
+      "enDef": "of only ordinary or below-average quality; unremarkable",
+      "zhDef": "平庸的；质量一般的",
+      "example": "You can color-correct mediocre footage, but you cannot rescue distorted room echo.",
+      "docQuote": "Spend **70% of your initial effort** on getting audio right. You can color correct",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "amplitude",
+      "term": "amplitude",
+      "forms": [
+        "Amplitude"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈæm.plɪ.tjuːd/",
+      "usIpa": "/ˈæm.plə.tuːd/",
+      "enDef": "the physical magnitude or loudness of a sound wave",
+      "zhDef": "振幅；响度",
+      "example": "Keep vocal amplitude peaks safely between -12 and -6 dBFS during recording.",
+      "docQuote": "| Volume (Amplitude)          | How loud the recording is — aim for -12 to -6 dB peaks        |",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "proximity",
+      "term": "proximity",
+      "forms": [
+        "Proximity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Audio Engineering",
+      "ukIpa": "/prɒkˈsɪm.ə.ti/",
+      "usIpa": "/prɑːkˈsɪm.ə.t̬i/",
+      "enDef": "nearness in physical distance between a sound source and a microphone",
+      "zhDef": "近距离；邻近度",
+      "example": "Close mic proximity rejects far more room echo than an expensive acoustic panel.",
+      "docQuote": "| Type                | Proximity               | Background Rejection | Visibility         | Price Range |",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "untreated",
+      "term": "untreated",
+      "forms": [
+        "Untreated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ʌnˈtriː.tɪd/",
+      "usIpa": "/ʌnˈtriː.t̬ɪd/",
+      "enDef": "lacking acoustic foam, curtains, or sound-absorbing panels to tame echo",
+      "zhDef": "未做声学吸音处理的（空旷易回声的房间）",
+      "example": "Dynamic microphones outperform condensers in untreated home offices with bare walls.",
+      "docQuote": "| Best for              | Treated rooms, voiceover          | Untreated rooms, noisy environments |",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "cardioid",
+      "term": "cardioid",
+      "forms": [
+        "Cardioid"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈkɑː.di.ɔɪd/",
+      "usIpa": "/ˈkɑːr.di.ɔɪd/",
+      "enDef": "having a heart-shaped pickup pattern that captures sound from the front and rejects sound from behind",
+      "zhDef": "心形指向性的（主要拾取前方声音、抑制后方噪声）",
+      "example": "A cardioid mic aimed at your mouth rejects keyboard clicks coming from behind the capsule.",
+      "docQuote": "| Cardioid                 | Front          | Back and sides    | Solo recording, vlogs |",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "omnidirectional",
+      "term": "omnidirectional",
+      "forms": [
+        "Omnidirectional"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˌɒm.nɪ.daɪˈrek.ʃən.əl/",
+      "usIpa": "/ˌɑːm.nɪ.dɪˈrek.ʃən.əl/",
+      "enDef": "picking up sound equally from every direction around the microphone capsule",
+      "zhDef": "全指向性的",
+      "example": "Lavalier mics are typically omnidirectional so turning your head does not drop your voice.",
+      "docQuote": "| Omnidirectional          | All directions | Nothing           | Ambient, lavalier     |",
+      "sourceModule": "02-AUDIO-FOR-VIDEO"
+    },
+    {
+      "id": "compelling",
+      "term": "compelling",
+      "forms": [
+        "Compelling",
+        "compelling"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Editing & Storytelling",
+      "ukIpa": "/kəmˈpel.ɪŋ/",
+      "usIpa": "/kəmˈpel.ɪŋ/",
+      "enDef": "evoking strong interest, attention, and emotional engagement",
+      "zhDef": "引人入胜的；极具说服力/吸引力的",
+      "example": "Tight pacing and authentic stakes turn raw footage into a compelling story.",
+      "docQuote": "Organizing information in a compelling sequence",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "adjacent",
+      "term": "adjacent",
+      "forms": [
+        "adjacent",
+        "Adjacent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Editing & Storytelling",
+      "ukIpa": "/əˈdʒeɪ.sənt/",
+      "usIpa": "/əˈdʒeɪ.sənt/",
+      "enDef": "next to or immediately bordering another clip or color on a wheel",
+      "zhDef": "相邻的；紧挨着的",
+      "example": "A roll edit shifts the boundary between two adjacent clips without changing total duration.",
+      "docQuote": "| **Roll**          | Adjusting the edit point between two adjacent clips        | Moving a boundary           |",
+      "sourceModule": "03-VIDEO-EDITING-FUNDAMENTALS"
+    },
+    {
+      "id": "liberally",
+      "term": "liberally",
+      "forms": [
+        "liberally"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Editing & Storytelling",
+      "ukIpa": "/ˈlɪb.ər.əl.i/",
+      "usIpa": "/ˈlɪb.ɚ.əl.i/",
+      "enDef": "frequently, generously, and without excessive restraint",
+      "zhDef": "大量地；毫不吝惜地",
+      "example": "Modern YouTube tutorials use jump cuts liberally to remove dead air and filler words.",
+      "docQuote": "> **Jump cuts are the signature of modern YouTube.** They keep pacing tight and energy",
+      "sourceModule": "03-VIDEO-EDITING-FUNDAMENTALS"
+    },
+    {
+      "id": "sparingly",
+      "term": "sparingly",
+      "forms": [
+        "sparingly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Editing & Storytelling",
+      "ukIpa": "/ˈspeə.rɪŋ.li/",
+      "usIpa": "/ˈsper.ɪŋ.li/",
+      "enDef": "in small quantities or only on rare, intentional occasions",
+      "zhDef": "节制地；审慎少量地",
+      "example": "Use flashy transitions sparingly; hard cuts handle 95% of edits cleanly.",
+      "docQuote": "  └─ Add transitions (sparingly)",
+      "sourceModule": "04-VIDEO-EDITING-TOOLS"
+    },
+    {
+      "id": "compositing",
+      "term": "compositing",
+      "forms": [
+        "compositing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Motion Graphics & VFX",
+      "ukIpa": "/kəmˈpɒz.ɪ.tɪŋ/",
+      "usIpa": "/kəmˈpɑː.zɪ.t̬ɪŋ/",
+      "enDef": "combining multiple visual layers, masks, and effects into a single seamless frame",
+      "zhDef": "画面合成（多层素材与特效融合）",
+      "example": "DaVinci Resolve's Fusion page handles node-based VFX and compositing.",
+      "docQuote": "| **Fusion**    | Motion graphics, VFX, compositing          | Learn later                |",
+      "sourceModule": "04-VIDEO-EDITING-TOOLS"
+    },
+    {
+      "id": "stereoscopic",
+      "term": "stereoscopic",
+      "forms": [
+        "Stereoscopic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Editing & Tools",
+      "ukIpa": "/ˌster.i.əˈskɒp.ɪk/",
+      "usIpa": "/ˌster.i.əˈskɑː.pɪk/",
+      "enDef": "producing a three-dimensional depth illusion using dual left/right viewpoints",
+      "zhDef": "立体视觉的；3D 双目视差的",
+      "example": "Stereoscopic 3D grading tools are locked behind the paid Studio tier.",
+      "docQuote": "| Stereoscopic 3D               | No    | Yes                           |",
+      "sourceModule": "04-VIDEO-EDITING-TOOLS"
+    },
+    {
+      "id": "stylize",
+      "term": "stylize",
+      "forms": [
+        "stylize",
+        "Stylized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/ˈstaɪ.laɪz/",
+      "usIpa": "/ˈstaɪ.laɪz/",
+      "enDef": "to give footage a distinctive artistic, emotional, or cinematic color look",
+      "zhDef": "风格化处理；艺术调色",
+      "example": "Always balance white balance first before you stylize colors in the grading stage.",
+      "docQuote": "| **Color grade**     | Correct and stylize colors                           | 10%        |",
+      "sourceModule": "03-VIDEO-EDITING-FUNDAMENTALS"
+    },
+    {
+      "id": "complementary",
+      "term": "complementary",
+      "forms": [
+        "Complementary",
+        "complementary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "usIpa": "/ˌkɑːm.pləˈmen.t̬ɚ.i/",
+      "enDef": "positioned opposite on the color wheel (or pairing together) to create dynamic visual harmony",
+      "zhDef": "互补的；相得益彰的",
+      "example": "Teal shadows paired with warm orange skin tones form a classic complementary palette.",
+      "docQuote": "| Complementary | Two opposite colors        | Dynamic, high contrast | Teal + Orange (blockbusters) |",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "analogous",
+      "term": "analogous",
+      "forms": [
+        "Analogous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/əˈnæl.ə.ɡəs/",
+      "usIpa": "/əˈnæl.ə.ɡəs/",
+      "enDef": "sitting next to each other on the color wheel, producing calm, cohesive harmony",
+      "zhDef": "邻近色的；和谐统一的",
+      "example": "Blue, cyan, and green form an analogous color scheme ideal for nature documentaries.",
+      "docQuote": "| Analogous     | Adjacent colors on wheel   | Harmonious, calm       | Blue + Cyan + Green (nature) |",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "desaturated",
+      "term": "desaturated",
+      "forms": [
+        "Desaturated",
+        "desaturated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/diːˈsætʃ.ə.reɪ.tɪd/",
+      "usIpa": "/diːˈsætʃ.ə.reɪ.t̬ɪd/",
+      "enDef": "having muted, subdued color intensity closer to neutral grey",
+      "zhDef": "低饱和度的；色彩淡雅克制的",
+      "example": "Log profiles look flat and desaturated straight out of the camera before a LUT is applied.",
+      "docQuote": "| Log profile | Flat, desaturated image that preserves detail | More room for grading, requires correction |",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "gritty",
+      "term": "gritty",
+      "forms": [
+        "Gritty"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/ˈɡrɪt.i/",
+      "usIpa": "/ˈɡrɪt̬.i/",
+      "enDef": "raw, realistic, and unpolished in a dramatic or documentary way",
+      "zhDef": "粗粝写实的；硬核纪实的",
+      "example": "Desaturated shadows give urban street footage a gritty documentary mood.",
+      "docQuote": "| Desaturated     | Gritty, serious, documentary     | Drama, war, thriller            |",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "latitude",
+      "term": "latitude",
+      "forms": [
+        "latitude"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/ˈlæt.ɪ.tʃuːd/",
+      "usIpa": "/ˈlæt̬.ə.tuːd/",
+      "enDef": "the degree to which exposure or color can be pushed in post-production without breaking down",
+      "zhDef": "（调色与曝光）宽容度",
+      "example": "Shooting 10-bit Log gives far greater color-grading latitude than 8-bit Rec.709.",
+      "docQuote": "Professional cinema, maximum latitude",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "banding",
+      "term": "banding",
+      "forms": [
+        "banding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Color Grading & Correction",
+      "ukIpa": "/ˈbæn.dɪŋ/",
+      "usIpa": "/ˈbæn.dɪŋ/",
+      "enDef": "visible step-like stripes across smooth color gradients (such as skies) caused by low bit depth",
+      "zhDef": "色彩断层；色阶条纹",
+      "example": "Heavy grading on 8-bit sky footage quickly introduces ugly color banding.",
+      "docQuote": "Visible banding in gradients (sky, shadows)",
+      "sourceModule": "05-COLOR-GRADING-CORRECTION"
+    },
+    {
+      "id": "hierarchy",
+      "term": "hierarchy",
+      "forms": [
+        "HIERARCHY",
+        "Hierarchy"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Motion Graphics & Design",
+      "ukIpa": "/ˈhaɪə.rɑː.ki/",
+      "usIpa": "/ˈhaɪ.rɑːr.ki/",
+      "enDef": "a clear visual ranking of elements by size, weight, and contrast so viewers read in order",
+      "zhDef": "视觉层级；信息主次结构",
+      "example": "Strong typographic hierarchy lets mobile viewers scan titles in half a second.",
+      "docQuote": "READABILITY HIERARCHY:",
+      "sourceModule": "06-MOTION-GRAPHICS-EFFECTS"
+    },
+    {
+      "id": "condensed",
+      "term": "condensed",
+      "forms": [
+        "condensed",
+        "Condensed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Motion Graphics & Design",
+      "ukIpa": "/kənˈdenst/",
+      "usIpa": "/kənˈdenst/",
+      "enDef": "describing a narrow typeface whose characters take up less horizontal width",
+      "zhDef": "窄体字的；紧凑字宽的",
+      "example": "Condensed bold fonts like Bebas Neue fit punchy thumbnail headlines without crowding the face.",
+      "docQuote": "| Bebas Neue       | Tall, condensed       | Fits more text in less space  |",
+      "sourceModule": "07-THUMBNAILS-BRANDING"
+    },
+    {
+      "id": "legibility",
+      "term": "legibility",
+      "forms": [
+        "Legibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Motion Graphics & Design",
+      "ukIpa": "/ˌledʒ.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌledʒ.əˈbɪl.ə.ti/",
+      "enDef": "how easily individual letters and words can be read clearly at a glance, even at small sizes",
+      "zhDef": "易读性；清晰可辨度",
+      "example": "A subtle drop shadow dramatically improves subtitle legibility over bright backgrounds.",
+      "docQuote": "### 4.3 Text Legibility Techniques",
+      "sourceModule": "07-THUMBNAILS-BRANDING"
+    },
+    {
+      "id": "compel",
+      "term": "compel",
+      "forms": [
+        "compel",
+        "compelling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "YouTube Strategy & Branding",
+      "ukIpa": "/kəmˈpel/",
+      "usIpa": "/kəmˈpel/",
+      "enDef": "to create an irresistible urge or strong reason for someone to act",
+      "zhDef": "驱使；促使（观众忍不住点击）",
+      "example": "A great video goes unwatched if its thumbnail and title fail to compel a click.",
+      "docQuote": "nobody will see it if the thumbnail does not compel a click.",
+      "sourceModule": "07-THUMBNAILS-BRANDING"
+    },
+    {
+      "id": "curiosity-gap",
+      "term": "curiosity gap",
+      "forms": [
+        "curiosity gap"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "YouTube Strategy & Branding",
+      "ukIpa": "/ˌkjʊə.riˈɒs.ə.ti ɡæp/",
+      "usIpa": "/ˌkjʊr.iˈɑː.sə.t̬i ɡæp/",
+      "enDef": "the intriguing space between what a viewer sees in a title/thumbnail and what they want to know",
+      "zhDef": "好奇心缺口（制造悬念吸引点击的心理机制）",
+      "example": "Pair a visual before-and-after thumbnail with a title that opens a clear curiosity gap.",
+      "docQuote": "| 15%+      | Outstanding   | Viral-level curiosity gap             |",
+      "sourceModule": "07-THUMBNAILS-BRANDING"
+    },
+    {
+      "id": "clutter",
+      "term": "clutter",
+      "forms": [
+        "clutter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Motion Graphics & Design",
+      "ukIpa": "/ˈklʌt.ər/",
+      "usIpa": "/ˈklʌt̬.ɚ/",
+      "enDef": "an untidy collection of too many visual elements competing for attention",
+      "zhDef": "杂乱；视觉冗余",
+      "example": "Limit thumbnails to three elements and one bold font to eliminate visual clutter.",
+      "docQuote": "| **One font per thumbnail** | Consistency, no visual clutter                       |",
+      "sourceModule": "07-THUMBNAILS-BRANDING"
+    },
+    {
+      "id": "mundane",
+      "term": "mundane",
+      "forms": [
+        "mundane"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/mʌnˈdeɪn/",
+      "usIpa": "/mʌnˈdeɪn/",
+      "enDef": "ordinary, everyday, and seemingly unremarkable",
+      "zhDef": "平凡日常的；琐碎普通的",
+      "example": "Even a mundane Tuesday evening becomes engaging when anchored around a clear narrative thread.",
+      "docQuote": "Even a mundane day needs a narrative thread",
+      "sourceModule": "08-VLOGGING-TECHNIQUES"
+    },
+    {
+      "id": "vulnerability",
+      "term": "vulnerability",
+      "forms": [
+        "vulnerability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ˌvʌl.nər.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌvʌl.nɚ.əˈbɪl.ə.ti/",
+      "enDef": "willingness to share honest struggles, doubts, and unpolished moments rather than only highlights",
+      "zhDef": "坦诚脆弱面；真实流露",
+      "example": "Showing honest vulnerability builds deeper audience trust than a curated highlight reel.",
+      "docQuote": "| \"You're so real\"               | \"You show vulnerability, not just highlights\"   |",
+      "sourceModule": "08-VLOGGING-TECHNIQUES"
+    },
+    {
+      "id": "uncluttered",
+      "term": "uncluttered",
+      "forms": [
+        "uncluttered"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ʌnˈklʌt.əd/",
+      "usIpa": "/ʌnˈklʌt̬.ɚd/",
+      "enDef": "clean, simple, and free of distracting background objects",
+      "zhDef": "整洁干净的；无杂物的",
+      "example": "Keep the wall behind your talking-head desk clean and uncluttered.",
+      "docQuote": "(clean, uncluttered)",
+      "sourceModule": "08-VLOGGING-TECHNIQUES"
+    },
+    {
+      "id": "claustrophobic",
+      "term": "claustrophobic",
+      "forms": [
+        "Claustrophobic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Camera & Shooting Basics",
+      "ukIpa": "/ˌklɔː.strəˈfəʊ.bɪk/",
+      "usIpa": "/ˌklɑː.strəˈfoʊ.bɪk/",
+      "enDef": "feeling uncomfortably cramped or tightly enclosed within frame borders",
+      "zhDef": "局促压抑的（画面过紧让人喘不过气）",
+      "example": "Framing too tightly and slicing off the forehead makes talking-head shots feel claustrophobic.",
+      "docQuote": "  Wasted space, viewer              Comfortable, personal       Claustrophobic",
+      "sourceModule": "08-VLOGGING-TECHNIQUES"
+    },
+    {
+      "id": "monotone",
+      "term": "monotone",
+      "forms": [
+        "Monotone"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ˈmɒn.ə.təʊn/",
+      "usIpa": "/ˈmɑː.nə.toʊn/",
+      "enDef": "spoken in a flat, unchanging pitch and rhythm without vocal energy or variation",
+      "zhDef": "单调平直的（语调毫无起伏）",
+      "example": "Vary your speaking pace and pause before key points so you never sound monotone.",
+      "docQuote": "| Vary your pace                    | Speed up for excitement, slow down for emphasis          | Monotone voice = viewers leave        |",
+      "sourceModule": "08-VLOGGING-TECHNIQUES"
+    },
+    {
+      "id": "impression",
+      "term": "impression",
+      "forms": [
+        "impressions",
+        "Impressions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "YouTube Strategy & Analytics",
+      "ukIpa": "/ɪmˈpreʃ.ən/",
+      "usIpa": "/ɪmˈpreʃ.ən/",
+      "enDef": "a single instance in which a video thumbnail is displayed to a viewer on screen",
+      "zhDef": "曝光量（缩略图在用户屏幕上展示的次数）",
+      "example": "Doubling your CTR doubles views from the exact same number of impressions.",
+      "docQuote": "| **Impressions**                 | How many times thumbnail was shown           | Measures reach                           |",
+      "sourceModule": "09-YOUTUBE-CHANNEL-STRATEGY"
+    },
+    {
+      "id": "plateau",
+      "term": "plateau",
+      "forms": [
+        "Plateaus"
+      ],
+      "pos": "verb [I] / noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "YouTube Strategy & Analytics",
+      "ukIpa": "/ˈplæt.əʊ/",
+      "usIpa": "/plæˈtoʊ/",
+      "enDef": "to reach a stable level and stop growing further",
+      "zhDef": "进入平台期；停滞不再增长",
+      "example": "If retention drops among broader viewers, impressions plateau at the current audience tier.",
+      "docQuote": "Q2 -->|\"No\"| Plateau[\"Reach Plateaus at Current Circle\"]",
+      "sourceModule": "09-YOUTUBE-CHANNEL-STRATEGY"
+    },
+    {
+      "id": "marginal",
+      "term": "marginal",
+      "forms": [
+        "Marginal"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "YouTube Strategy & Analytics",
+      "ukIpa": "/ˈmɑː.dʒɪ.nəl/",
+      "usIpa": "/ˈmɑːr.dʒɪ.nəl/",
+      "enDef": "very small and relatively unimportant in overall impact",
+      "zhDef": "微乎其微的；边缘性的",
+      "example": "Upload hour has only a marginal impact compared to thumbnail click-through rate.",
+      "docQuote": "| \"Posting at specific times matters\"     | Marginal impact; content quality matters far more            |",
+      "sourceModule": "09-YOUTUBE-CHANNEL-STRATEGY"
+    },
+    {
+      "id": "diminishing",
+      "term": "diminishing",
+      "forms": [
+        "diminishing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "YouTube Strategy & Analytics",
+      "ukIpa": "/dɪˈmɪn.ɪ.ʃɪŋ/",
+      "usIpa": "/dɪˈmɪn.ɪ.ʃɪŋ/",
+      "enDef": "gradually becoming smaller, weaker, or less influential over time",
+      "zhDef": "递减的；逐渐减弱的",
+      "example": "Video tags now have diminishing importance compared to titles and transcripts.",
+      "docQuote": "| **Tags** (in video settings)  | Low        | Include 5-10 relevant keywords, diminishing importance |",
+      "sourceModule": "09-YOUTUBE-CHANNEL-STRATEGY"
+    },
+    {
+      "id": "improvisational",
+      "term": "improvisational",
+      "forms": [
+        "Improvisational"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Live Streaming",
+      "ukIpa": "/ˌɪm.prə.vaɪˈzeɪ.ʃən.əl/",
+      "usIpa": "/ˌɪm.prɑː.vəˈzeɪ.ʃən.əl/",
+      "enDef": "relating to speaking or performing spontaneously in real time without a script",
+      "zhDef": "即兴发挥的；临场应变的",
+      "example": "Live streaming rapidly builds improvisational speaking skills and on-camera confidence.",
+      "docQuote": "│  Improvisational skills  │  Memberships               │",
+      "sourceModule": "10-LIVE-STREAMING-SETUP"
+    },
+    {
+      "id": "bandwidth",
+      "term": "bandwidth",
+      "forms": [
+        "bandwidth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Live Streaming",
+      "ukIpa": "/ˈbænd.wɪdθ/",
+      "usIpa": "/ˈbænd.wɪdθ/",
+      "enDef": "the maximum data transfer capacity of a network connection, especially upload speed for streaming",
+      "zhDef": "网络带宽",
+      "example": "Multi-streaming via RTMP multiplies your required upload bandwidth.",
+      "docQuote": "| OBS + multiple RTMP | Free                        | Unlimited                                  | Requires more upload bandwidth |",
+      "sourceModule": "10-LIVE-STREAMING-SETUP"
+    },
+    {
+      "id": "stinger",
+      "term": "stinger",
+      "forms": [
+        "stinger"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Live Streaming",
+      "ukIpa": "/ˈstɪŋ.ər/",
+      "usIpa": "/ˈstɪŋ.ɚ/",
+      "enDef": "a short animated graphic transition with sound that covers the screen while switching OBS scenes",
+      "zhDef": "遮罩过场动画（直播切换场景时的动态特效）",
+      "example": "A clean 0.5-second stinger transition hides the cut between your desk camera and screen share.",
+      "docQuote": "| **Transition**  | Effect when switching scenes          | Fade, cut, stinger                              |",
+      "sourceModule": "10-LIVE-STREAMING-SETUP"
+    },
+    {
+      "id": "rambling",
+      "term": "rambling",
+      "forms": [
+        "Rambling"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ˈræm.blɪŋ/",
+      "usIpa": "/ˈræm.blɪŋ/",
+      "enDef": "talking or writing at length in a confused, unfocused way without clear structure",
+      "zhDef": "漫无边际的啰嗦；缺乏条理的闲扯",
+      "example": "Outlining three narrative beats prevents rambling without turning you into a robot.",
+      "docQuote": "| Taking the viewer on a journey from A to B      | Rambling without structure    |",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "stakes",
+      "term": "stakes",
+      "forms": [
+        "stakes",
+        "stake"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/steɪks/",
+      "usIpa": "/steɪks/",
+      "enDef": "what can be gained or lost in a story, giving the audience a reason to care about the outcome",
+      "zhDef": "利害关系；悬念赌注（让观众关心结果的驱动力）",
+      "example": "Establish the stakes in the first 30 seconds so viewers care whether your experiment succeeds.",
+      "docQuote": "| **Act 1: Setup**      | Introduce the topic, context, stakes | \"I tried learning piano in 30 days\" (show day 1) |",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "open-loop",
+      "term": "open loop",
+      "forms": [
+        "Open Loop",
+        "OPEN LOOP"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ˈəʊ.pən luːp/",
+      "usIpa": "/ˈoʊ.pən luːp/",
+      "enDef": "a storytelling technique that introduces an unanswered question early on to hold viewer attention until the payoff",
+      "zhDef": "开放式悬念闭环（先抛疑问再揭晓答案的留存技巧）",
+      "example": "Teasing the final result in your intro creates an open loop that keeps viewers watching.",
+      "docQuote": "### 2.3 The \"Open Loop\" Technique",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "revelation",
+      "term": "revelation",
+      "forms": [
+        "revelation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/ˌrev.əˈleɪ.ʃən/",
+      "usIpa": "/ˌrev.əˈleɪ.ʃən/",
+      "enDef": "a surprising, illuminating insight or key truth disclosed at the climax of a story",
+      "zhDef": "深刻揭示；豁然开朗的真相",
+      "example": "Build every supporting point toward one memorable revelation at the climax.",
+      "docQuote": "│  The most valuable revelation or moment               │",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "pre-amble",
+      "term": "preamble",
+      "forms": [
+        "pre-ambling"
+      ],
+      "pos": "verb [I] / noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Vlogging & Storytelling",
+      "ukIpa": "/priːˈæm.bəl/",
+      "usIpa": "/ˈpriː.æm.bəl/",
+      "enDef": "to make lengthy introductory remarks before getting to the actual point",
+      "zhDef": "铺垫啰嗦；开场废话连篇",
+      "example": "Cut out thirty seconds of pre-ambling and start right on the hook.",
+      "docQuote": "| Explaining what you are going to say      | Just say it. Stop pre-ambling                       |",
+      "sourceModule": "11-CONTENT-STRATEGY-STORYTELLING"
+    },
+    {
+      "id": "niche",
+      "term": "niche",
+      "forms": [
+        "niche",
+        "Niche"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Monetization & Career",
+      "ukIpa": "/niːʃ/",
+      "usIpa": "/nɪtʃ/",
+      "enDef": "a focused, specialized topic area or audience segment in the creator economy",
+      "zhDef": "垂直细分领域；赛道",
+      "example": "Tech and personal finance niches command 5x higher ad rates than general entertainment.",
+      "docQuote": "Note: Ranges vary enormously by niche. Tech and finance channels",
+      "sourceModule": "12-MONETIZATION-CAREER"
+    },
+    {
+      "id": "demonetization",
+      "term": "demonetization",
+      "forms": [
+        "demonetization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Monetization & Career",
+      "ukIpa": "/diːˌmʌn.ɪ.taɪˈzeɪ.ʃən/",
+      "usIpa": "/diːˌmɑː.nə.təˈzeɪ.ʃən/",
+      "enDef": "the removal of ad-revenue eligibility from a video due to policy or advertiser-friendliness violations",
+      "zhDef": "取消变现资格（黄标/限流停广告）",
+      "example": "Avoid profanity in the first 30 seconds to prevent automated demonetization.",
+      "docQuote": "| Avoid demonetization triggers     | No excessive profanity, violence, or controversial content in first 30 seconds |",
+      "sourceModule": "12-MONETIZATION-CAREER"
+    },
+    {
+      "id": "exclusivity",
+      "term": "exclusivity",
+      "forms": [
+        "Exclusivity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Monetization & Career",
+      "ukIpa": "/ˌek.skluːˈsɪv.ə.ti/",
+      "usIpa": "/ˌek.skluːˈsɪv.ə.t̬i/",
+      "enDef": "a contractual clause barring a creator from promoting competing brands for a set period",
+      "zhDef": "排他性条款（竞品限制期）",
+      "example": "Always charge a 1.5x to 2x premium when a sponsor requests category exclusivity.",
+      "docQuote": "  + Exclusivity (no competitors): multiply by 1.5-2x",
+      "sourceModule": "12-MONETIZATION-CAREER"
+    },
+    {
+      "id": "disclose",
+      "term": "disclose",
+      "forms": [
+        "disclose"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Monetization & Career",
+      "ukIpa": "/dɪˈskləʊz/",
+      "usIpa": "/dɪˈskloʊz/",
+      "enDef": "to openly and transparently inform viewers of a paid sponsorship or financial relationship",
+      "zhDef": "披露；如实声明（商业赞助关系）",
+      "example": "Always disclose paid brand integrations clearly both verbally and in the video settings.",
+      "docQuote": "| Clearly disclose sponsorship (\"Sponsored by...\")  | Legal requirement (FTC) and ethical obligation   |",
+      "sourceModule": "12-MONETIZATION-CAREER"
+    },
+    {
+      "id": "inbound",
+      "term": "inbound",
+      "forms": [
+        "inbound"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Monetization & Career",
+      "ukIpa": "/ˈɪn.baʊnd/",
+      "usIpa": "/ˈɪn.baʊnd/",
+      "enDef": "incoming inquiries or sponsorship offers initiated by brands reaching out to the creator",
+      "zhDef": "主动找上门的（商单/合作邀约）",
+      "example": "Once a channel passes 50K subscribers, inbound sponsorship inquiries become regular.",
+      "docQuote": "| 50K+       | Dedicated sponsorship manager or agency handles inbound                  |",
+      "sourceModule": "12-MONETIZATION-CAREER"
+    }
+  ]
+}

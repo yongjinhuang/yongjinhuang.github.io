@@ -1,0 +1,907 @@
+{
+  "category": "cloud/operations",
+  "title": "Cloud Operations & SRE Glossary",
+  "description": "Cambridge-grade bilingual lexicon of fleet management, configuration drift, observability correlation, blameless postmortems, FinOps, disaster recovery RTO/RPO, and SRE error budgets.",
+  "entries": [
+    {
+      "id": "get-away-without",
+      "term": "get away without sth",
+      "forms": [
+        "get away without"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Operations & Fleet Scale",
+      "ukIpa": "/ˌɡet əˈweɪ wɪðˈaʊt/",
+      "usIpa": "/ˌɡet̬ əˈweɪ wɪðˈaʊt/",
+      "enDef": "to manage to succeed or avoid disaster despite skipping a discipline or safeguard that becomes mandatory at larger scale",
+      "zhDef": "侥幸省去……而不出事（在小规模时勉强蒙混过关）",
+      "example": "A ten-person startup can get away without formal runbooks, whereas a thousand-node fleet cannot.",
+      "docQuote": "The difference is that at small scale you can get away without them. At large scale, you cannot survive without them.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "unpatched",
+      "term": "unpatched",
+      "forms": [
+        "unpatched"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Operations & Fleet Scale",
+      "ukIpa": "/ʌnˈpætʃt/",
+      "usIpa": "/ʌnˈpætʃt/",
+      "enDef": "lacking the latest vendor security fixes or software updates, leaving hosts exposed to known CVEs",
+      "zhDef": "未打补丁的；存在已知漏洞暴露风险的",
+      "example": "An accurate CMDB lets security engineers pinpoint every unpatched host within minutes of a zero-day disclosure.",
+      "docQuote": "- Which are unpatched against CVE-2024-XXXX?",
+      "sourceModule": "01-FLEET-MANAGEMENT"
+    },
+    {
+      "id": "bootstrap",
+      "term": "bootstrap",
+      "forms": [
+        "bootstrap"
+      ],
+      "pos": "noun [U] / verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Operations & Fleet Scale",
+      "ukIpa": "/ˈbuːt.stræp/",
+      "usIpa": "/ˈbuːt.stræp/",
+      "enDef": "the initial self-starting setup phase when a newly launched server installs packages and configures itself before serving traffic",
+      "zhDef": "引导初始化（新实例启动时安装依赖并完成自配置的过程）",
+      "example": "Baking dependencies into a golden AMI reduces instance bootstrap time during autoscaling spikes.",
+      "docQuote": "A golden AMI bakes in everything needed so instances launch ready-to-serve, with zero bootstrap time.",
+      "sourceModule": "01-FLEET-MANAGEMENT"
+    },
+    {
+      "id": "configuration-drift",
+      "term": "configuration drift",
+      "forms": [
+        "Configuration Drift",
+        "Configuration drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Configuration & Infrastructure Hygiene",
+      "ukIpa": "/kənˌfɪɡ.əˈreɪ.ʃən drɪft/",
+      "usIpa": "/kənˌfɪɡ.jəˈreɪ.ʃən drɪft/",
+      "enDef": "the gradual divergence of production servers away from their declared baseline due to ad-hoc SSH edits and uneven patching",
+      "zhDef": "配置漂移（服务器因手工修改或异步补丁逐渐偏离标准基线的现象）",
+      "example": "Continuous Puppet runs detect and remediate configuration drift within thirty minutes.",
+      "docQuote": "Servers that started identical slowly diverge through manual changes, failed deployments, or OS patches applied at different times.",
+      "sourceModule": "02-CONFIGURATION-MANAGEMENT"
+    },
+    {
+      "id": "diverge",
+      "term": "diverge",
+      "forms": [
+        "diverge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Configuration & Infrastructure Hygiene",
+      "ukIpa": "/daɪˈvɜːdʒ/",
+      "usIpa": "/dɪˈvɝːdʒ/",
+      "enDef": "to separate and become progressively different from an original identical state",
+      "zhDef": "偏离；分叉（逐渐与初始一致状态产生差异）",
+      "example": "Without immutable images, identical web nodes quickly diverge in library versions and kernel sysctl settings.",
+      "docQuote": "Servers that started identical slowly diverge through manual changes, failed deployments, or OS patches applied at different times.",
+      "sourceModule": "02-CONFIGURATION-MANAGEMENT"
+    },
+    {
+      "id": "snowflake-server",
+      "term": "snowflake server",
+      "forms": [
+        "Snowflake Servers",
+        "snowflake"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Configuration & Infrastructure Hygiene",
+      "ukIpa": "/ˈsnəʊ.fleɪk ˌsɜː.vər/",
+      "usIpa": "/ˈsnoʊ.fleɪk ˌsɝː.vɚ/",
+      "enDef": "a unique, hand-configured host whose undocumented tweaks make it impossible to reproduce and terrifying to reboot",
+      "zhDef": "雪花服务器（经手工改造、独一无二且无法复现的脆弱主机）",
+      "example": "Replacing snowflake servers with declarative playbooks turns incident recovery into a repeatable fifteen-minute rebuild.",
+      "docQuote": "Hosts configured exclusively through manual SSH sessions. Nobody knows what's on them.",
+      "sourceModule": "02-CONFIGURATION-MANAGEMENT"
+    },
+    {
+      "id": "spot-check",
+      "term": "spot check",
+      "forms": [
+        "spot checks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Configuration & Infrastructure Hygiene",
+      "ukIpa": "/ˈspɒt tʃek/",
+      "usIpa": "/ˈspɑːt tʃek/",
+      "enDef": "a quick, random inspection of a small sample rather than an exhaustive automated audit of the entire fleet",
+      "zhDef": "抽查；随机抽检",
+      "example": "Manual spot checks leave half the fleet unverified, whereas configuration management provides full compliance evidence.",
+      "docQuote": "Prove compliance         Manual spot checks     Automated reports, full",
+      "sourceModule": "02-CONFIGURATION-MANAGEMENT"
+    },
+    {
+      "id": "agentless",
+      "term": "agentless",
+      "forms": [
+        "Agentless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Configuration & Infrastructure Hygiene",
+      "ukIpa": "/ˈeɪ.dʒənt.ləs/",
+      "usIpa": "/ˈeɪ.dʒənt.ləs/",
+      "enDef": "pushing configuration or collecting telemetry over SSH without requiring a persistent background daemon on target hosts",
+      "zhDef": "无代理的（无需在目标主机安装常驻守护进程的）",
+      "example": "Ansible's agentless SSH architecture simplifies onboarding newly provisioned virtual machines.",
+      "docQuote": "ANSIBLE (Agentless, Push)",
+      "sourceModule": "02-CONFIGURATION-MANAGEMENT"
+    },
+    {
+      "id": "ingest",
+      "term": "ingest sth",
+      "forms": [
+        "ingest"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Observability & Telemetry Pipelines",
+      "ukIpa": "/ɪnˈdʒest/",
+      "usIpa": "/ɪnˈdʒest/",
+      "enDef": "to receive, parse, and write incoming streams of metrics, logs, or trace spans into a storage backend",
+      "zhDef": "摄取；接入（接收并写入海量遥测指标或日志流）",
+      "example": "Unbounded label cardinality can make a logging cluster prohibitively expensive to ingest and index.",
+      "docQuote": "At 10K+ hosts, you need all three pillars working together — and they must be cheap to ingest,",
+      "sourceModule": "03-MONITORING-ALERTING"
+    },
+    {
+      "id": "cardinality-explosion",
+      "term": "cardinality explosion",
+      "forms": [
+        "cardinality explosions"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Observability & Telemetry Pipelines",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːr.dəˈnæl.ə.t̬i ɪkˈsploʊ.ʒən/",
+      "enDef": "a runaway surge in active time-series count caused by attaching high-cardinality labels like user IDs or request UUIDs to metrics",
+      "zhDef": "基数爆炸（将用户 ID 等高基数维度打入指标标签导致时间序列数量失控）",
+      "example": "Never put raw request IDs in Prometheus labels, or a single endpoint will trigger a cardinality explosion.",
+      "docQuote": "collection gaps, cardinality explosions, and alert delays.",
+      "sourceModule": "03-MONITORING-ALERTING"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Observability & Telemetry Pipelines",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "small, irregular timing variations in scrape intervals or network packet arrival times",
+      "zhDef": "抖动；时序偏差（采集间隔或网络延迟的不规则波动）",
+      "example": "Spreading Prometheus target offsets avoids synchronized scrape jitter across ten thousand hosts.",
+      "docQuote": "Cons: Firewall traversal issues, scrape interval jitter",
+      "sourceModule": "03-MONITORING-ALERTING"
+    },
+    {
+      "id": "federation",
+      "term": "federation",
+      "forms": [
+        "Federation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability & Telemetry Pipelines",
+      "ukIpa": "/ˌfed.əˈreɪ.ʃən/",
+      "usIpa": "/ˌfed.əˈreɪ.ʃən/",
+      "enDef": "a hierarchical topology in which a global Prometheus server scrapes pre-aggregated metrics from regional shards",
+      "zhDef": "联邦聚合（全局节点分级汇总各区域分片监控指标的架构）",
+      "example": "Hierarchical Prometheus federation keeps global dashboards responsive without centralizing every raw series.",
+      "docQuote": "### Federation topology",
+      "sourceModule": "03-MONITORING-ALERTING"
+    },
+    {
+      "id": "firefighting",
+      "term": "firefighting",
+      "forms": [
+        "firefighting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈfaɪə.faɪ.tɪŋ/",
+      "usIpa": "/ˈfaɪr.faɪ.t̬ɪŋ/",
+      "enDef": "constantly reacting to urgent production outages in panic mode rather than following structured triage and preventive engineering",
+      "zhDef": "救火式运维（疲于应付突发故障而非有序处置与预防）",
+      "example": "Clear incident commander roles separate disciplined mitigation from chaotic midnight firefighting.",
+      "docQuote": "Understanding each phase separates reactive firefighting from disciplined operations.",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "Triage",
+        "triage"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "rapidly assessing an alert's severity, confirming customer impact, and routing the incident to the right responders",
+      "zhDef": "故障定级与分诊（快速确认影响面、定级并指派处置人员）",
+      "example": "Effective triage determines within fifteen minutes whether a SEV1 war room is warranted.",
+      "docQuote": "Confirm real vs. false alarm, assign SEV, open war room",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the total scope of users, regions, or dependent services affected by a failure or bad deployment",
+      "zhDef": "爆炸半径；故障影响范围",
+      "example": "Canary rollouts limit the blast radius of a bad binary to five percent of traffic in a single region.",
+      "docQuote": "| Triage     | Understand blast radius | Confirm real vs. false alarm, assign SEV, open war room | Incident Commander (IC)     |",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "blameless-postmortem",
+      "term": "blameless postmortem",
+      "forms": [
+        "Blameless Postmortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈbleɪm.ləs ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˈbleɪm.ləs ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "a structured incident review focused on systemic and tooling flaws rather than punishing individual engineers",
+      "zhDef": "无指责事后复盘（聚焦系统与流程缺陷而非追究个人责任的复盘）",
+      "example": "A blameless postmortem encourages engineers to share near-misses openly so safeguards get stronger.",
+      "docQuote": "5. Blameless Postmortem",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "cognitive-load",
+      "term": "cognitive load",
+      "forms": [
+        "cognitive load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ləʊd/",
+      "usIpa": "/ˈkɑːɡ.nə.t̬ɪv loʊd/",
+      "enDef": "the mental effort imposed on on-call engineers by noisy alerts, unclear runbooks, and complex undocumented systems",
+      "zhDef": "认知负荷（因告警噪音或系统复杂而给值班人员带来的脑力负担）",
+      "example": "Pruning flaky alerts lowers on-call cognitive load and prevents responder burnout.",
+      "docQuote": "A good on-call rotation balances coverage, fairness, and cognitive load.",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "handoff",
+      "term": "handoff",
+      "forms": [
+        "handoff",
+        "Handoff"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈhænd.ɒf/",
+      "usIpa": "/ˈhænd.ɑːf/",
+      "enDef": "the formal transfer of on-call responsibility, open investigations, and fragile-system context between shifts",
+      "zhDef": "值班交接（将当前异常与上下文正式移交给下一班）",
+      "example": "Follow-the-sun rotations rely on a crisp written handoff at each regional boundary.",
+      "docQuote": "A handoff without ritual leads to dropped context. Always use a structured handoff document.",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "escalation",
+      "term": "escalation",
+      "forms": [
+        "escalation",
+        "ESCALATION"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˌes.kəˈleɪ.ʃən/",
+      "usIpa": "/ˌes.kəˈleɪ.ʃən/",
+      "enDef": "paging subject-matter experts or leadership when an ongoing incident exceeds the primary responder's scope or time budget",
+      "zhDef": "升级通报；向上级或专家团队请求支援",
+      "example": "Clear escalation policies ensure database specialists are paged promptly during storage stalls.",
+      "docQuote": "Full resolution or escalation to extended team",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "burnout",
+      "term": "burnout",
+      "forms": [
+        "Burnout"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Incident Response & Postmortems",
+      "ukIpa": "/ˈbɜːn.aʊt/",
+      "usIpa": "/ˈbɝːn.aʊt/",
+      "enDef": "chronic physical and mental exhaustion caused by excessive night pages and unsustainable operational toil",
+      "zhDef": "职业倦怠；过度疲劳耗竭",
+      "example": "Capping night pages per shift is essential for long-term on-call burnout prevention.",
+      "docQuote": "### Burnout Prevention",
+      "sourceModule": "04-INCIDENT-MANAGEMENT"
+    },
+    {
+      "id": "canary",
+      "term": "canary",
+      "forms": [
+        "Canary",
+        "canary"
+      ],
+      "pos": "noun [C] / modifier",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CI/CD & Progressive Delivery",
+      "ukIpa": "/kəˈneə.ri/",
+      "usIpa": "/kəˈner.i/",
+      "enDef": "a progressive deployment technique that routes a small fraction of live production traffic to a new release to validate metrics before full rollout",
+      "zhDef": "金丝雀发布；灰度发布（先切入少量生产流量验证再全量推进）",
+      "example": "Automated canary analysis compares p99 latency and 5xx rates between baseline and candidate pods.",
+      "docQuote": "Route 5% of real production traffic to new version",
+      "sourceModule": "05-CICD-PIPELINES"
+    },
+    {
+      "id": "smoke-test",
+      "term": "smoke test",
+      "forms": [
+        "Smoke tests",
+        "smoke tests"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "CI/CD & Progressive Delivery",
+      "ukIpa": "/ˈsməʊk test/",
+      "usIpa": "/ˈsmoʊk test/",
+      "enDef": "a fast, lightweight sanity check verifying that a newly deployed service boots and answers basic health probes",
+      "zhDef": "冒烟测试（部署后验证服务核心链路能否正常响应的快速检查）",
+      "example": "Staging pipelines run smoke tests immediately after kubectl rollout status succeeds.",
+      "docQuote": "Smoke tests: is the service responding?",
+      "sourceModule": "05-CICD-PIPELINES"
+    },
+    {
+      "id": "progressive-rollout",
+      "term": "progressive rollout",
+      "forms": [
+        "Progressive rollout"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CI/CD & Progressive Delivery",
+      "ukIpa": "/prəˈɡres.ɪv ˈrəʊl.aʊt/",
+      "usIpa": "/prəˈɡres.ɪv ˈroʊl.aʊt/",
+      "enDef": "gradually shifting production traffic across waves or regions while gating each step on automated health checks",
+      "zhDef": "渐进式发布（分批次、按指标门禁逐步扩大流量比例）",
+      "example": "A progressive rollout with automated rollback protects multi-region services from silent regressions.",
+      "docQuote": "Progressive rollout (rolling, blue-green, or full canary)",
+      "sourceModule": "05-CICD-PIPELINES"
+    },
+    {
+      "id": "under-provisioning",
+      "term": "under-provisioning",
+      "forms": [
+        "Under-Provisioning",
+        "Under-provisioning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Capacity Planning & Right-Sizing",
+      "ukIpa": "/ˌʌn.dər.prəˈvɪʒ.ən.ɪŋ/",
+      "usIpa": "/ˌʌn.dɚ.prəˈvɪʒ.ən.ɪŋ/",
+      "enDef": "allocating insufficient compute or connection capacity to handle peak demand, causing latency spikes and cascading timeouts",
+      "zhDef": "容量配置不足（资源预留不够导致高峰期延迟飙升与雪崩）",
+      "example": "Under-provisioning database connection pools turned a Black Friday surge into widespread 503 errors.",
+      "docQuote": "Under-provisioning means your system cannot handle traffic.",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "right-sizing",
+      "term": "right-sizing",
+      "forms": [
+        "right-sizing",
+        "Right-Sizing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Capacity Planning & Right-Sizing",
+      "ukIpa": "/ˈraɪt ˌsaɪ.zɪŋ/",
+      "usIpa": "/ˈraɪt ˌsaɪ.zɪŋ/",
+      "enDef": "matching instance types and resource quotas to actual observed utilization while preserving safe burst headroom",
+      "zhDef": "规格调优；合理配额（按实际负载匹配最经济且留有余量的实例规格）",
+      "example": "Right-sizing idle m5.2xlarge nodes down to m5.large saved seventy-five percent on annual compute spend.",
+      "docQuote": "With right-sizing to m5.large (25% of m5.2xlarge capacity):",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom",
+        "Headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Capacity Planning & Right-Sizing",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "deliberately reserved spare capacity above steady-state utilization to absorb traffic bursts and node failovers safely",
+      "zhDef": "安全余量；容量裕度（预留用于应对突发流量与节点故障的缓冲空间）",
+      "example": "Targeting forty to seventy percent CPU utilization preserves enough headroom for sudden marketing spikes.",
+      "docQuote": "Capacity planning is not about 100% utilization. It is about **headroom management**:",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "cascading-failure",
+      "term": "cascading failure",
+      "forms": [
+        "Cascading failures"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Capacity Planning & Right-Sizing",
+      "ukIpa": "/kæˈskeɪ.dɪŋ ˈfeɪl.jər/",
+      "usIpa": "/kæˈskeɪ.dɪŋ ˈfeɪl.jɚ/",
+      "enDef": "a chain-reaction outage in which one saturated service causes upstream retries and timeouts that overwhelm healthy neighbors",
+      "zhDef": "级联故障；雪崩效应",
+      "example": "Bounded timeouts and circuit breakers stop a slow cache shard from triggering cascading failures.",
+      "docQuote": "- **Cascading failures**: One overloaded service causes downstream timeouts",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "saturation",
+      "term": "saturation",
+      "forms": [
+        "saturation",
+        "SATURATION"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Capacity Planning & Right-Sizing",
+      "ukIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "enDef": "the state in which a resource such as CPU, memory, or a DB connection pool reaches full capacity and begins queuing or dropping work",
+      "zhDef": "饱和度（资源达到极限并开始排队或拒接请求的状态）",
+      "example": "Monitoring connection-pool saturation gives an early warning before API latency degrades.",
+      "docQuote": "| DB Connections | 60-70%             | 85%           | Connection pool saturation |",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "retransmit",
+      "term": "retransmit",
+      "forms": [
+        "retransmit"
+      ],
+      "pos": "noun [U] / verb [I/T]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking Operations & DNS",
+      "ukIpa": "/ˌriː.trænzˈmɪt/",
+      "usIpa": "/ˌriː.trænzˈmɪt/",
+      "enDef": "resending lost or unacknowledged TCP segments over a congested network link",
+      "zhDef": "重传（网络拥塞丢包后重新发送数据包）",
+      "example": "Keeping NIC utilization below sixty percent helps avoid tail-latency spikes from TCP retransmits.",
+      "docQuote": "| Network        | 50-60%             | 75%           | TCP retransmit avoidance   |",
+      "sourceModule": "06-CAPACITY-PLANNING"
+    },
+    {
+      "id": "weighted-routing",
+      "term": "weighted routing",
+      "forms": [
+        "Weighted Routing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking Operations & DNS",
+      "ukIpa": "/ˈweɪ.tɪd ˈruː.tɪŋ/",
+      "usIpa": "/ˈweɪ.t̬ɪd ˈraʊ.t̬ɪŋ/",
+      "enDef": "splitting DNS or load-balancer traffic across multiple endpoints in configured percentage proportions",
+      "zhDef": "加权路由（按设定权重比例将流量分发至不同后端集群）",
+      "example": "DNS weighted routing shifted ten percent of API traffic to the new region during validation.",
+      "docQuote": "### Weighted Routing — Canary Deployment",
+      "sourceModule": "07-NETWORKING-OPS"
+    },
+    {
+      "id": "active-passive",
+      "term": "active-passive",
+      "forms": [
+        "Active-passive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Networking Operations & DNS",
+      "ukIpa": "/ˌæk.tɪv ˈpæs.ɪv/",
+      "usIpa": "/ˌæk.tɪv ˈpæs.ɪv/",
+      "enDef": "a high-availability topology where one primary site serves all traffic while a secondary site remains idle until health checks trigger failover",
+      "zhDef": "主备模式（主站点承载全部流量、备站点在故障切换时接管）",
+      "example": "DNS failover policies implement simple active-passive disaster recovery across two regions.",
+      "docQuote": "| Failover     | Active-passive HA setup                    | Yes      | Low  |",
+      "sourceModule": "07-NETWORKING-OPS"
+    },
+    {
+      "id": "soak",
+      "term": "soak",
+      "forms": [
+        "soak",
+        "Soak"
+      ],
+      "pos": "noun [C] / verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security Operations & Patching",
+      "ukIpa": "/səʊk/",
+      "usIpa": "/soʊk/",
+      "enDef": "leaving a newly patched or canary cohort running under real production load for an observation window to catch slow-burn regressions",
+      "zhDef": "浸泡观察期（在扩大发布前让灰度节点在真实负载下持续运行验证）",
+      "example": "Wave 1 canary hosts undergo a twenty-four-hour soak before patching expands to ten percent of the fleet.",
+      "docQuote": "Soak: 24 hours",
+      "sourceModule": "08-SECURITY-OPS"
+    },
+    {
+      "id": "unsustainable",
+      "term": "unsustainable",
+      "forms": [
+        "unsustainable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Security Operations & Patching",
+      "ukIpa": "/ˌʌn.səˈsteɪ.nə.bəl/",
+      "usIpa": "/ˌʌn.səˈsteɪ.nə.bəl/",
+      "enDef": "incapable of being maintained at scale without causing operational burnout or security gaps",
+      "zhDef": "不可持续的；难以长期维系的",
+      "example": "Manual SSH patching becomes operationally unsustainable once a fleet grows beyond a few dozen hosts.",
+      "docQuote": "Ad-hoc patching is operationally unsustainable.",
+      "sourceModule": "08-SECURITY-OPS"
+    },
+    {
+      "id": "straggler",
+      "term": "straggler",
+      "forms": [
+        "Stragglers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Security Operations & Patching",
+      "ukIpa": "/ˈstræɡ.lər/",
+      "usIpa": "/ˈstræɡ.lɚ/",
+      "enDef": "a remaining outlier host or task that lags behind automated waves and requires manual follow-up",
+      "zhDef": "掉队节点；遗留长尾主机",
+      "example": "Wave 5 handles patched stragglers that were skipped due to maintenance locks.",
+      "docQuote": "Wave 5: Stragglers (manual)      ── Exceptions, skip-listed",
+      "sourceModule": "08-SECURITY-OPS"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargeback",
+        "Chargebacks"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "FinOps & Cost Governance",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "an internal accounting model that bills each engineering team or business unit for the exact cloud resources they consume",
+      "zhDef": "成本分摊回冲（按标签将云账单精确归集至各业务团队）",
+      "example": "Mandatory cost-center tags enable accurate monthly chargebacks across product teams.",
+      "docQuote": "- Tagging &amp; team chargeback",
+      "sourceModule": "09-COST-OPTIMIZATION"
+    },
+    {
+      "id": "unit-economics",
+      "term": "unit economics",
+      "forms": [
+        "Unit economics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "FinOps & Cost Governance",
+      "ukIpa": "/ˌjuː.nɪt ˌek.əˈnɒm.ɪks/",
+      "usIpa": "/ˌjuː.nɪt ˌek.əˈnɑː.mɪks/",
+      "enDef": "measuring cloud infrastructure cost normalized per business unit such as cost per million API requests or per active customer",
+      "zhDef": "单位经济效益（如每百万请求或每活跃用户的云成本）",
+      "example": "Tracking unit economics reveals whether an architecture scales profitably as user traffic doubles.",
+      "docQuote": "- Unit economics ($/request)",
+      "sourceModule": "09-COST-OPTIMIZATION"
+    },
+    {
+      "id": "underestimated",
+      "term": "underestimated",
+      "forms": [
+        "underestimated"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "FinOps & Cost Governance",
+      "ukIpa": "/ˌʌn.dərˈes.tɪ.meɪ.tɪd/",
+      "usIpa": "/ˌʌn.dɚˈes.tə.meɪ.t̬ɪd/",
+      "enDef": "judged to be smaller or cheaper than it turns out to be in production reality",
+      "zhDef": "被低估的",
+      "example": "Cross-AZ data transfer is the most frequently underestimated line item on microservices cloud bills.",
+      "docQuote": "Data transfer is the most underestimated cost category.",
+      "sourceModule": "09-COST-OPTIMIZATION"
+    },
+    {
+      "id": "break-even",
+      "term": "break-even",
+      "forms": [
+        "Break-Even",
+        "BREAK-EVEN"
+      ],
+      "pos": "noun [U] / modifier",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "FinOps & Cost Governance",
+      "ukIpa": "/ˌbreɪk ˈiː.vən/",
+      "usIpa": "/ˌbreɪk ˈiː.vən/",
+      "enDef": "the utilization threshold at which discounted Reserved Instances or Savings Plans become cheaper than On-Demand pricing",
+      "zhDef": "盈亏平衡点（预留实例折扣与按需付费持平的利用率临界点）",
+      "example": "A one-year Savings Plan reaches break-even around sixty-two percent steady utilization.",
+      "docQuote": "### Commitment Levels and Break-Even",
+      "sourceModule": "09-COST-OPTIMIZATION"
+    },
+    {
+      "id": "recovery-point-objective",
+      "term": "recovery point objective (RPO)",
+      "forms": [
+        "Recovery Point Objective",
+        "RPO"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Disaster Recovery & Resilience",
+      "ukIpa": "/rɪˈkʌv.ər.i pɔɪnt əbˈdʒek.tɪv/",
+      "usIpa": "/rɪˈkʌv.ɚ.i pɔɪnt əbˈdʒek.tɪv/",
+      "enDef": "the maximum acceptable age of restored data—defining how much recent data loss an organization can tolerate during a disaster",
+      "zhDef": "恢复点目标（灾难发生时业务可容忍的最大数据丢失时间窗口）",
+      "example": "Continuous WAL archiving lowers database RPO from twenty-four hours to under five minutes.",
+      "docQuote": "| **RPO** (Recovery Point Objective)   | Max acceptable data loss                   | How old can restored data be?      | Data integrity, compliance  |",
+      "sourceModule": "10-DISASTER-RECOVERY"
+    },
+    {
+      "id": "recovery-time-objective",
+      "term": "recovery time objective (RTO)",
+      "forms": [
+        "Recovery Time Objective",
+        "RTO"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Disaster Recovery & Resilience",
+      "ukIpa": "/rɪˈkʌv.ər.i taɪm əbˈdʒek.tɪv/",
+      "usIpa": "/rɪˈkʌv.ɚ.i taɪm əbˈdʒek.tɪv/",
+      "enDef": "the maximum acceptable duration of service downtime from disaster onset until production traffic is restored",
+      "zhDef": "恢复时间目标（从故障发生到服务恢复可用的最大可容忍停机时长）",
+      "example": "Achieving a sub-minute RTO requires active-active multi-region routing rather than cold backups.",
+      "docQuote": "| **RTO** (Recovery Time Objective)    | Max acceptable downtime                    | How fast must service be restored? | Revenue loss, SLA penalties |",
+      "sourceModule": "10-DISASTER-RECOVERY"
+    },
+    {
+      "id": "existential-threat",
+      "term": "existential threat",
+      "forms": [
+        "Existential threat"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Disaster Recovery & Resilience",
+      "ukIpa": "/ˌeɡ.zɪˈsten.ʃəl θret/",
+      "usIpa": "/ˌeɡ.zɪˈsten.ʃəl θret/",
+      "enDef": "a catastrophic outage or data-loss event severe enough to threaten the survival of the entire business",
+      "zhDef": "生死存亡级威胁（足以危及企业生存的灾难性中断）",
+      "example": "Exceeding Maximum Tolerable Downtime turns a technical outage into an existential threat.",
+      "docQuote": "| **MTD** (Maximum Tolerable Downtime) | Absolute maximum outage                    | Beyond this = business failure     | Existential threat          |",
+      "sourceModule": "10-DISASTER-RECOVERY"
+    },
+    {
+      "id": "pilot-light",
+      "term": "pilot light",
+      "forms": [
+        "Pilot Light"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Disaster Recovery & Resilience",
+      "ukIpa": "/ˈpaɪ.lət laɪt/",
+      "usIpa": "/ˈpaɪ.lət laɪt/",
+      "enDef": "a cost-efficient DR strategy that keeps only critical data replicas running continuously in a secondary region and spins up compute on failover",
+      "zhDef": "指示灯灾备模式（备区仅常驻核心数据库副本，切换时再拉起计算层）",
+      "example": "A pilot light topology balances moderate RTO against much lower idle standby bills.",
+      "docQuote": "Pilot Light        ●",
+      "sourceModule": "10-DISASTER-RECOVERY"
+    },
+    {
+      "id": "tabletop-exercise",
+      "term": "tabletop exercise",
+      "forms": [
+        "Tabletop exercise"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Disaster Recovery & Resilience",
+      "ukIpa": "/ˈteɪ.bəl.tɒp ˈek.sə.saɪz/",
+      "usIpa": "/ˈteɪ.bəl.tɑːp ˈek.sɚ.saɪz/",
+      "enDef": "a discussion-based simulation where engineers walk through a hypothetical outage scenario step by step without disrupting live traffic",
+      "zhDef": "桌面推演（不触动生产流量的故障应急流程口头演练）",
+      "example": "Monthly tabletop exercises uncover missing runbook permissions before a real regional outage hits.",
+      "docQuote": "| Tabletop exercise          | Monthly            | 2 hours     | None         | Low       |",
+      "sourceModule": "10-DISASTER-RECOVERY"
+    },
+    {
+      "id": "toil",
+      "term": "toil",
+      "forms": [
+        "toil",
+        "Toil"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/tɔɪl/",
+      "usIpa": "/tɔɪl/",
+      "enDef": "manual, repetitive, automatable operational work devoid of enduring engineering value that scales linearly with service growth",
+      "zhDef": "运维琐事（重复、手工、可自动化且随规模线性增长的事务性工作）",
+      "example": "Google SRE caps manual toil at fifty percent so engineers retain time for reliability automation.",
+      "docQuote": "3. **Eliminate toil** — No more than 50% ops work; rest is project/engineering",
+      "sourceModule": "11-SRE-PRACTICES"
+    },
+    {
+      "id": "error-budget",
+      "term": "error budget",
+      "forms": [
+        "Error Budget",
+        "error budget"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/ˈer.ər ˌbʌdʒ.ɪt/",
+      "usIpa": "/ˈer.ɚ ˌbʌdʒ.ɪt/",
+      "enDef": "the allowable quota of unreliability (100% minus the SLO target) that teams may spend on risky launches and experiments",
+      "zhDef": "错误预算（SLO 允许的容错额度，用于平衡发布速度与稳定性）",
+      "example": "When a service exhausts its monthly error budget, feature launches pause in favor of reliability fixes.",
+      "docQuote": "Tighter internal reliability target &amp; error budget (e.g., 99.95% availability)",
+      "sourceModule": "11-SRE-PRACTICES"
+    },
+    {
+      "id": "prescriptive",
+      "term": "prescriptive",
+      "forms": [
+        "Prescriptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/prɪˈskrɪp.tɪv/",
+      "usIpa": "/prɪˈskrɪp.tɪv/",
+      "enDef": "defining concrete, rule-based practices and quantitative targets rather than broad cultural ideals",
+      "zhDef": "规范性的；明确指令式的",
+      "example": "SRE provides a prescriptive engineering methodology with concrete SLIs, SLOs, and error budgets.",
+      "docQuote": "│  Cultural           Prescriptive         Product-driven     │",
+      "sourceModule": "11-SRE-PRACTICES"
+    },
+    {
+      "id": "mutually-exclusive",
+      "term": "mutually exclusive",
+      "forms": [
+        "mutually exclusive"
+      ],
+      "pos": "adjective phrase",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "usIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "enDef": "unable to coexist or be adopted simultaneously",
+      "zhDef": "互斥的；不能同时并存的",
+      "example": "DevOps culture and SRE practices are complementary rather than mutually exclusive.",
+      "docQuote": "They are not mutually exclusive.",
+      "sourceModule": "11-SRE-PRACTICES"
+    },
+    {
+      "id": "symptom-based",
+      "term": "symptom-based",
+      "forms": [
+        "Symptom-based"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/ˈsɪmp.təm beɪst/",
+      "usIpa": "/ˈsɪmp.təm beɪst/",
+      "enDef": "triggering alerts on user-visible failures (such as elevated 5xx rates or latency) rather than noisy internal causes like CPU spikes",
+      "zhDef": "基于症状的（针对用户可感知的故障而非内部表征触发告警）",
+      "example": "Symptom-based alerting pages engineers only when error budgets burn, not on harmless transient CPU bursts.",
+      "docQuote": "4. **Monitor deliberately** — Symptom-based alerting, not cause-based",
+      "sourceModule": "11-SRE-PRACTICES"
+    },
+    {
+      "id": "user-centric",
+      "term": "user-centric",
+      "forms": [
+        "User-centric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "SRE Practices & Error Budgets",
+      "ukIpa": "/ˌjuː.zə ˈsen.trɪk/",
+      "usIpa": "/ˌjuː.zɚ ˈsen.trɪk/",
+      "enDef": "measuring reliability from the end user's experience rather than raw server utilization metrics",
+      "zhDef": "以用户为中心的",
+      "example": "A user-centric SLI tracks whether checkout requests complete within two hundred milliseconds.",
+      "docQuote": "| User-centric      | \"Requests served < 200ms\" | \"CPU < 70%\"       |",
+      "sourceModule": "11-SRE-PRACTICES"
+    }
+  ]
+}

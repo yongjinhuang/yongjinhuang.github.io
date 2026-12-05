@@ -1,0 +1,1014 @@
+{
+  "category": "personal-vlog-editing",
+  "title": "Personal Vlog & Life Archive Glossary",
+  "description": "Cambridge-grade bilingual lexicon of personal documentary storytelling, high-velocity NLE editing, Log color pipelines, and 30-year 3-2-1 media archiving.",
+  "entries": [
+    {
+      "id": "exhausting-performance",
+      "term": "exhausting",
+      "forms": [
+        "exhausting"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Creator Philosophy & Sustainability",
+      "ukIpa": "/ɪɡˈzɔː.stɪŋ/",
+      "usIpa": "/ɪɡˈzɑː.stɪŋ/",
+      "enDef": "making you feel extremely tired physically or mentally",
+      "zhDef": "令人筋疲力尽的；耗费心力的",
+      "example": "Treating every weekend like a commercial shoot turns personal vlogging into an exhausting chore.",
+      "docQuote": "Personal life vlogging has an unfortunate reputation because commercial YouTube culture turned the word \"vlog\" into an exhausting performance: talking loudly into a wide-angle lens in public, staging fake morning routines, obsessing over click-through rates, and spending 20 hours every weekend editing a 10-minute video.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unsearchable",
+      "term": "unsearchable",
+      "forms": [
+        "unsearchable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ʌnˈsɜː.tʃə.bəl/",
+      "usIpa": "/ʌnˈsɝː.tʃə.bəl/",
+      "enDef": "impossible to locate or query systematically due to lack of structure or metadata",
+      "zhDef": "无法检索的；杂乱无章难以查找的",
+      "example": "Unlabeled folders quickly turn years of memories into an unsearchable digital junk drawer.",
+      "docQuote": "The camera collects dust in a drawer, and five years of their thirties pass with nothing left behind except scattered, unsearchable phone photos of receipts and lunch plates.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "archivist",
+      "term": "archivist",
+      "forms": [
+        "archivists"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Creator Philosophy & Sustainability",
+      "ukIpa": "/ˈɑː.kɪ.vɪst/",
+      "usIpa": "/ˈɑːr.kə.vɪst/",
+      "enDef": "a person who collects, organizes, and preserves historical records or personal memories for long-term keeping",
+      "zhDef": "档案管理员；记忆归档者",
+      "example": "Personal life archivists optimize for emotional recall rather than algorithmic views.",
+      "docQuote": "Personal life archivists optimize for **emotional recall per unit of life disruption**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "disruption",
+      "term": "disruption",
+      "forms": [
+        "disruption"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Creator Philosophy & Sustainability",
+      "ukIpa": "/dɪsˈrʌp.ʃən/",
+      "usIpa": "/dɪsˈrʌp.ʃən/",
+      "enDef": "an interruption that disturbs the normal, natural flow of an activity or moment",
+      "zhDef": "干扰；打断（正常生活节奏）",
+      "example": "A pocket camera lets you document a family dinner with minimal social disruption.",
+      "docQuote": "Personal life archivists optimize for **emotional recall per unit of life disruption**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "footprint",
+      "term": "footprint",
+      "forms": [
+        "Footprint",
+        "footprint"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈfʊt.prɪnt/",
+      "usIpa": "/ˈfʊt.prɪnt/",
+      "enDef": "the amount of space, time, or resources consumed by a process or stored data",
+      "zhDef": "占用空间；时间/资源足迹",
+      "example": "Shooting 10-bit HEVC keeps your storage footprint small without sacrificing grading latitude.",
+      "docQuote": "| **Shooting Footprint** | 2 to 4 hours of staging, retakes, lighting setup | Under 15 minutes of cumulative recording per day |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diegetic",
+      "term": "diegetic",
+      "forms": [
+        "Diegetic",
+        "diegetic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˌdaɪ.əˈdʒet.ɪk/",
+      "usIpa": "/ˌdaɪ.əˈdʒet.ɪk/",
+      "enDef": "occurring within the actual world of the film's scene (such as sizzling oil or rain), rather than added as background music",
+      "zhDef": "画内音的；叙事空间内真实发生的（非后期配乐的现场声）",
+      "example": "Rich diegetic sounds like kettle whistles and footsteps make silent vlogs deeply immersive.",
+      "docQuote": "Ambient diegetic sound is the star—oil sizzling in a carbon-steel wok, rain tapping the balcony, pages turning, ceramics clinking—paired with a subtle acoustic piano or lo-fi instrumental bed at `-26 dBFS`.",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "backlog",
+      "term": "backlog",
+      "forms": [
+        "backlog",
+        "Backlog"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/ˈbæk.lɒɡ/",
+      "usIpa": "/ˈbæk.lɑːɡ/",
+      "enDef": "an accumulation of uncompleted work or unedited footage waiting to be processed",
+      "zhDef": "积压；待处理堆积（未剪辑的素材库）",
+      "example": "A huge backlog of unedited trip footage often discourages creators from filming new weekends.",
+      "docQuote": "Friction at any single stage causes a backlog of unedited SD cards, which creates psychological guilt, which stops you from picking up the camera next weekend.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "taxonomy",
+      "term": "taxonomy",
+      "forms": [
+        "Taxonomy",
+        "taxonomy"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/tækˈsɒn.ə.mi/",
+      "usIpa": "/tækˈsɑː.nə.mi/",
+      "enDef": "a systematic, hierarchical scheme for classifying and naming files or objects",
+      "zhDef": "分类体系；命名规范",
+      "example": "An ISO-dated folder taxonomy guarantees you can find any trip clip thirty years later.",
+      "docQuote": "Post-shoot SD card and iPhone SSD ingest checklists, bit-rate storage math, and a future-proof `YYYY/YYYY-MM-DD_Event` folder taxonomy.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "indistinguishable",
+      "term": "indistinguishable",
+      "forms": [
+        "indistinguishable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Codec & Image Engineering",
+      "ukIpa": "/ˌɪn.dɪˈstɪŋ.ɡwɪ.ʃə.bəl/",
+      "usIpa": "/ˌɪn.dɪˈstɪŋ.ɡwɪ.ʃə.bəl/",
+      "enDef": "impossible to tell apart from another thing in appearance or quality",
+      "zhDef": "难以区分的；肉眼无异的",
+      "example": "In a Rec.709 export, 10-bit HEVC Log is virtually indistinguishable from bulky ProRes files.",
+      "docQuote": "Avoid shooting uncompressed Apple ProRes 422 HQ for casual vlogging unless connected to an external SSD for a specific short project—a single 60-minute ProRes 422 HQ stream consumes roughly `790 GB`, whereas 10-bit HEVC Log or D-Log M consumes ~`40 to 55 GB/hr` with virtually indistinguishable Rec.709 grading latitude for personal films.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "spiral",
+      "term": "spiral",
+      "forms": [
+        "Spiral"
+      ],
+      "pos": "noun [C] / verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/ˈspaɪ.rəl/",
+      "usIpa": "/ˈspaɪ.rəl/",
+      "enDef": "a continuous, worsening cycle of problems that feed into one another",
+      "zhDef": "恶性循环；螺旋式滑坡",
+      "example": "Letting raw cards pile up triggers a guilt spiral that stalls your creative habit.",
+      "docQuote": "### Failure Mode 1: The \"Unedited SD Card Backlog\" Spiral",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "Decouple",
+        "decouple"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate two linked processes so that one can proceed independently of the other",
+      "zhDef": "解耦；将……分离（使两个步骤互不阻塞）",
+      "example": "Decouple safe media backup from creative editing so you never risk losing unedited clips.",
+      "docQuote": "**Decouple Ingest from Editing**: Offload and back up footage on the night you return (15 minutes).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tedious",
+      "term": "tedious",
+      "forms": [
+        "tedious"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈtiː.di.əs/",
+      "usIpa": "/ˈtiː.di.əs/",
+      "enDef": "boring, repetitive, and lasting too long",
+      "zhDef": "冗长乏味的；单调沉闷的",
+      "example": "Unstructured chronological clips feel tedious even to the person who filmed them.",
+      "docQuote": "Why do raw camera-roll dumps feel tedious even to the person who lived them?",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "relatable",
+      "term": "relatable",
+      "forms": [
+        "relatable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/rɪˈleɪ.tə.bəl/",
+      "usIpa": "/rɪˈleɪ.t̬ə.bəl/",
+      "enDef": "easy to understand, identify with, and feel emotional connection toward",
+      "zhDef": "能引起共鸣的；有代入感的",
+      "example": "Cooking a quiet meal after an exhausting work week makes for a deeply relatable story arc.",
+      "docQuote": "Ordinary adult life is full of quiet, deeply relatable arcs when framed around a single **Micro-Intention**:",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "itinerary",
+      "term": "itinerary",
+      "forms": [
+        "itinerary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Travel & Storytelling",
+      "ukIpa": "/aɪˈtɪn.ər.ər.i/",
+      "usIpa": "/aɪˈtɪn.ə.rer.i/",
+      "enDef": "a detailed plan or schedule of a journey, listing places and times",
+      "zhDef": "行程表；旅行计划",
+      "example": "Wandering a rainy neighborhood with no rigid itinerary often yields the best candid footage.",
+      "docQuote": "\"Walking 15 kilometers across rainy Osaka with only a 50mm-equivalent lens and no itinerary.\"",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "archetype",
+      "term": "archetype",
+      "forms": [
+        "Archetypes",
+        "Archetype",
+        "archetypes",
+        "archetype"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈɑː.kɪ.taɪp/",
+      "usIpa": "/ˈɑːr.kə.taɪp/",
+      "enDef": "a classic, recurring structural model or original pattern that serves as a template",
+      "zhDef": "原型；经典模板类型",
+      "example": "Choosing one of three proven vlog archetypes before leaving home removes creative hesitation.",
+      "docQuote": "Instead of reinventing your format every weekend, pick **one** of these three proven archetypes before leaving the house (or opening the kitchen cabinet).",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "riff-off",
+      "term": "riff off sth",
+      "forms": [
+        "riff off"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/rɪf ɒf/",
+      "usIpa": "/rɪf ɔːf/",
+      "enDef": "to improvise freely and naturally, using an existing note or idea as a starting point",
+      "zhDef": "借题发挥；基于……即兴自然地展开讲述",
+      "example": "Riff off a raw voice memo rather than reading a stiff, over-rehearsed script.",
+      "docQuote": "Read or riff off that exact memo for your voiceover instead of writing stiff essay prose.",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "monologue",
+      "term": "monologue",
+      "forms": [
+        "monologue"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈmɒn.ə.lɒɡ/",
+      "usIpa": "/ˈmɑː.nə.lɑːɡ/",
+      "enDef": "a spoken or written expression of a single person's inner thoughts",
+      "zhDef": "独白；内心自白",
+      "example": "Sparse lower-third subtitles can convey inner monologue without breaking the quiet mood.",
+      "docQuote": "Sparse, poetic lower-third subtitles (1 to 2 sentences every 15–20 seconds) sharing inner monologue: *\"32 feels strangely quieter than 25. Lately I actually look forward to Friday nights at home.\"*",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "chronological",
+      "term": "chronological",
+      "forms": [
+        "chronological",
+        "chronologically"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˌkrɒn.əˈlɒdʒ.ɪ.kəl/",
+      "usIpa": "/ˌkrɑː.nəˈlɑː.dʒɪ.kəl/",
+      "enDef": "arranged strictly in the order in which events happened in time",
+      "zhDef": "按时间先后顺序的（流水账式的）",
+      "example": "Thematic chapters feel far more cinematic than a strict chronological diary of every meal.",
+      "docQuote": "The #1 mistake in travel vlogging is **chronological exhaustion**: *\"Good morning guys, it's Day 3, we're getting breakfast, now we're on the metro, now we're at a temple, now we're getting lunch...\"*",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "tactile",
+      "term": "tactile",
+      "forms": [
+        "Tactile"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈtæk.taɪl/",
+      "usIpa": "/ˈtæk.təl/",
+      "enDef": "having a rich, physical sensory quality that makes viewers almost feel the texture or sound",
+      "zhDef": "富有触感质感的；身临其境的",
+      "example": "Recording a knife slicing scallions up close adds tactile texture to cooking scenes.",
+      "docQuote": "Tactile knife/wok ASMR (`-18 dB`) + music",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "discontinuity",
+      "term": "discontinuity",
+      "forms": [
+        "discontinuities"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Editing & Pacing",
+      "ukIpa": "/ˌdɪs.kɒn.tɪˈnjuː.ə.ti/",
+      "usIpa": "/ˌdɪs.kɑːn.təˈnuː.ə.ti/",
+      "enDef": "a break or lack of smooth spatial or temporal connection between consecutive shots",
+      "zhDef": "不连贯；跳切感（时空衔接断裂）",
+      "example": "Cutting to a tight close-up of hands hides spatial discontinuities between takes.",
+      "docQuote": "Because Shot 1 (tight hands) and Shot 2 (tight face) hide spatial discontinuities, you can compress a **25-minute cooking process into a tight, rhythmic 18-second sequence** using five 3.5-second cuts, backed by continuous sizzling audio underneath.",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "chaotic",
+      "term": "chaotic",
+      "forms": [
+        "chaotic"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Camera Craft",
+      "ukIpa": "/keɪˈɒt.ɪk/",
+      "usIpa": "/keɪˈɑː.t̬ɪk/",
+      "enDef": "in a state of complete confusion and lack of order or control",
+      "zhDef": "混乱的；杂乱无章的",
+      "example": "Waving a camera around the room produces chaotic footage that is unusable in the edit.",
+      "docQuote": "Almost none of that chaotic motion is usable in an edit.",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "punctuation",
+      "term": "punctuation",
+      "forms": [
+        "punctuation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Camera Craft",
+      "ukIpa": "/ˌpʌŋk.tʃuˈeɪ.ʃən/",
+      "usIpa": "/ˌpʌŋk.tʃuˈeɪ.ʃən/",
+      "enDef": "a deliberate visual pause, accent, or motion used to mark rhythm and emphasis in a film",
+      "zhDef": "（镜头语言中的）节奏标点；视觉顿挫",
+      "example": "Use slow push-ins sparingly as emotional punctuation rather than moving on every clip.",
+      "docQuote": "Reserve camera movement for deliberate emotional punctuation, using one axis at a time:",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "foley",
+      "term": "foley",
+      "forms": [
+        "foley",
+        "Foley"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈfəʊ.li/",
+      "usIpa": "/ˈfoʊ.li/",
+      "enDef": "everyday sound effects (footsteps, clinking cups, sizzling pans) recorded to enhance realism",
+      "zhDef": "拟音；日常环境音效",
+      "example": "Keep natural kitchen foley tucked softly under your voiceover to preserve realism.",
+      "docQuote": "For crisp ASMR cooking/coffee/unboxing foley without buying studio mics, bring the Osmo Pocket 3 or clipped **DJI Mic 2** (with furry wind muff attached outdoors) within **20 to 30 cm** of the action—never across the room.",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "pensive",
+      "term": "pensive",
+      "forms": [
+        "pensive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈpen.sɪv/",
+      "usIpa": "/ˈpen.sɪv/",
+      "enDef": "engaged in deep, quiet, slightly wistful thought",
+      "zhDef": "沉思的；若有所思的",
+      "example": "Looking slightly off-axis works well when sharing pensive evening reflections.",
+      "docQuote": "Look straight into the **physical gimbal camera lens** (or look 15 degrees off-axis as if reflecting to an interviewer when recording pensive thoughts)—never down at the tiny 2-inch OLED preview screen!",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "improvise",
+      "term": "improvise",
+      "forms": [
+        "improvise"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈɪm.prə.vaɪz/",
+      "usIpa": "/ˈɪm.prə.vaɪz/",
+      "enDef": "to speak or perform spontaneously without prior scripting or preparation",
+      "zhDef": "即兴发挥；临场口述",
+      "example": "If you find it hard to improvise thoughts on the street, record a voice memo at home instead.",
+      "docQuote": "If you struggle to improvise spoken thoughts on the street, shoot **100% silent B-roll** during the day and record a 2-minute voice memo in a quiet bedroom before sleep answering any one of these three prompts:",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "connective-tissue",
+      "term": "connective tissue",
+      "forms": [
+        "connective tissue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Editing & Pacing",
+      "ukIpa": "/kəˈnek.tɪv ˈtɪʃ.uː/",
+      "usIpa": "/kəˈnek.tɪv ˈtɪʃ.uː/",
+      "enDef": "short transitional shots (doors, shoes, transit) that link major scenes smoothly together",
+      "zhDef": "结缔组织；（影片中衔接场景的）过渡镜头",
+      "example": "Four-second clips of stepping onto a train serve as essential connective tissue in travel films.",
+      "docQuote": "Only filming destinations, zero connective tissue",
+      "sourceModule": "01-VLOG-STORYTELLING-AND-SHOOTING-HABITS"
+    },
+    {
+      "id": "thrash",
+      "term": "thrash",
+      "forms": [
+        "thrash"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/θræʃ/",
+      "usIpa": "/θræʃ/",
+      "enDef": "wasted effort and severe slowdown caused by rapidly switching between unrelated tasks",
+      "zhDef": "抖动内耗（因频繁切换任务导致效率崩溃）",
+      "example": "Mixing color grading with rough assembly creates context-switching thrash.",
+      "docQuote": "When an engineer opens an NLE (Non-Linear Editor) with 180 unorganized clips and tries to simultaneously cull bad takes, hunt for background music, tweak color curves on Clip #2, animate titles, and adjust audio levels, context-switching thrash turns a 6-minute video into a **16-hour ordeal**.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "ordeal",
+      "term": "ordeal",
+      "forms": [
+        "ordeal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/ɔːˈdiːl/",
+      "usIpa": "/ɔːrˈdiːl/",
+      "enDef": "a very unpleasant, exhausting, and prolonged experience",
+      "zhDef": "煎熬；苦差事",
+      "example": "Without a clear pipeline, editing a weekend trip turns into a 16-hour ordeal.",
+      "docQuote": "When an engineer opens an NLE (Non-Linear Editor) with 180 unorganized clips and tries to simultaneously cull bad takes, hunt for background music, tweak color curves on Clip #2, animate titles, and adjust audio levels, context-switching thrash turns a 6-minute video into a **16-hour ordeal**.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "tribalism",
+      "term": "tribalism",
+      "forms": [
+        "tribalism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/ˈtraɪ.bəl.ɪ.zəm/",
+      "usIpa": "/ˈtraɪ.bəl.ɪ.zəm/",
+      "enDef": "blind loyalty to a particular tool, group, or brand over objective engineering merits",
+      "zhDef": "门户之见；盲目站队（工具党派偏见）",
+      "example": "Choose your video editor based on turnaround speed and portability rather than tribalism.",
+      "docQuote": "Do not pick an NLE out of tribalism.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "pragmatic",
+      "term": "pragmatic",
+      "forms": [
+        "Pragmatic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Workflow & Productivity",
+      "ukIpa": "/præɡˈmæt.ɪk/",
+      "usIpa": "/præɡˈmæt̬.ɪk/",
+      "enDef": "dealing with things sensibly and realistically based on practical outcomes rather than dogma",
+      "zhDef": "务实的；讲究实效的",
+      "example": "A pragmatic editing setup pairs DaVinci Resolve for color with automated captioning tools when needed.",
+      "docQuote": "### The Pragmatic Engineer's Recommendation",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "ruthless",
+      "term": "ruthless",
+      "forms": [
+        "Ruthless",
+        "Ruthlessness"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Editing & Pacing",
+      "ukIpa": "/ˈruːθ.ləs/",
+      "usIpa": "/ˈruːθ.ləs/",
+      "enDef": "showing no hesitation or sentimentality when cutting weak or redundant material",
+      "zhDef": "毫不留情的；果断狠心的（删减多余素材）",
+      "example": "Be ruthless during your first stringout pass and cut 70% of the raw duration.",
+      "docQuote": "### Stage 1: Project Setup & The Ruthless Selects Stringout (Minutes 0–20)",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "crescendo",
+      "term": "crescendo",
+      "forms": [
+        "Crescendo"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/krɪˈʃen.dəʊ/",
+      "usIpa": "/krəˈʃen.doʊ/",
+      "enDef": "a gradual increase in musical intensity, volume, or emotional climax",
+      "zhDef": "渐强；情绪高潮推升",
+      "example": "Save crescendo orchestral tracks for major travel vistas or year-end films.",
+      "docQuote": "`04_Crescendo_Cinematic` (travel vistas, year-end climaxes)",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "numb",
+      "term": "numb",
+      "forms": [
+        "numbs"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/nʌm/",
+      "usIpa": "/nʌm/",
+      "enDef": "to dull the senses or reduce emotional responsiveness through continuous overstimulation",
+      "zhDef": "使麻木；使审美/听觉疲劳",
+      "example": "Playing non-stop background music for ten minutes numbs the viewer's ear.",
+      "docQuote": "Wall-to-wall music from `0:00` to `6:00` numbs the ear.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "linger",
+      "term": "linger",
+      "forms": [
+        "lingers"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Editing & Pacing",
+      "ukIpa": "/ˈlɪŋ.ɡər/",
+      "usIpa": "/ˈlɪŋ.ɡɚ/",
+      "enDef": "to stay or remain audible/present slightly longer than expected before fading away",
+      "zhDef": "萦绕；延续停留（L-cut 声画错位延续）",
+      "example": "In an L-cut, the speaker's final sentence lingers over a quiet sunset cutaway.",
+      "docQuote": "Current clip's audio lingers **under** next video shot",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "sterile",
+      "term": "sterile",
+      "forms": [
+        "sterile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈster.aɪl/",
+      "usIpa": "/ˈster.əl/",
+      "enDef": "lacking warmth, life, texture, or authentic atmosphere",
+      "zhDef": "干瘪死板的；缺乏生活气息的",
+      "example": "Completely muting street and kitchen B-roll makes a film feel sterile and artificial.",
+      "docQuote": "Silent B-roll looks sterile and disconnected.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "restrained",
+      "term": "restrained",
+      "forms": [
+        "restrained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Design & Typography",
+      "ukIpa": "/rɪˈstreɪnd/",
+      "usIpa": "/rɪˈstreɪnd/",
+      "enDef": "controlled, understated, and free from excessive decoration or flashiness",
+      "zhDef": "克制的；内敛优雅的",
+      "example": "Restrained editorial typography ages gracefully compared to neon pop-up captions.",
+      "docQuote": "Adopt a **restrained magazine-editorial type system** saved as reusable presets:",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "nuance",
+      "term": "nuance",
+      "forms": [
+        "Nuance"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Color Science",
+      "ukIpa": "/ˈnjuː.ɑːns/",
+      "usIpa": "/ˈnuː.ɑːns/",
+      "enDef": "a subtle distinction or technical detail that makes a significant difference in outcome",
+      "zhDef": "微妙差异；关键细节",
+      "example": "Knowing the gamut nuance between D-Log and D-Log M prevents oversaturated skin tones.",
+      "docQuote": "**Critical Engineering Nuance**: DJI's **D-Log M** on the Pocket 3 is *not* cinema Inspire/Ronin `D-Gamut / D-Log`—it is a custom flat curve inside a modified Rec.709 gamut.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "upstream",
+      "term": "upstream",
+      "forms": [
+        "upstream"
+      ],
+      "pos": "adverb / adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Color Science",
+      "ukIpa": "/ˌʌpˈstriːm/",
+      "usIpa": "/ˌʌpˈstriːm/",
+      "enDef": "at an earlier stage in a signal-processing or node pipeline before later transforms run",
+      "zhDef": "上游的（在信号/节点管线前级处理的）",
+      "example": "Adjust exposure upstream of the LUT node so bright highlights are not clipped prematurely.",
+      "docQuote": "Pulling down overexposed sky highlights *upstream* in Node 01 recovers rich cloud detail cleanly before the Rec.709 curve compresses the dynamic range.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "cheesy",
+      "term": "cheesy",
+      "forms": [
+        "Cheesy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˈtʃiː.zi/",
+      "usIpa": "/ˈtʃiː.zi/",
+      "enDef": "cheap, tasteless, or overly dramatic in a clichéd way",
+      "zhDef": "俗气的；廉价做作的",
+      "example": "Skip cheesy whoosh sound effects in favor of natural low-pass music transitions.",
+      "docQuote": "#### Four Subtle Sound-Design Recipes (Zero Cheesy \"Whoosh\" Spam)",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "stutter",
+      "term": "stutter",
+      "forms": [
+        "stutters",
+        "stutter"
+      ],
+      "pos": "verb [I] / noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "NLE Performance",
+      "ukIpa": "/ˈstʌt.ər/",
+      "usIpa": "/ˈstʌt̬.ɚ/",
+      "enDef": "to play back unevenly with brief pauses or dropped frames",
+      "zhDef": "卡顿；掉帧停顿",
+      "example": "Drop timeline proxy resolution to Half if playback stutters after stacking color nodes.",
+      "docQuote": "If timeline scrubbing ever stutters after stacking color nodes or titles:",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "sincerity",
+      "term": "sincerity",
+      "forms": [
+        "sincerity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/sɪnˈser.ə.ti/",
+      "usIpa": "/sɪnˈser.ə.t̬i/",
+      "enDef": "the quality of being honest, genuine, and free from artificial performance",
+      "zhDef": "真诚；真情实感",
+      "example": "Over-editing with cartoon sound effects destroys the quiet sincerity of a personal film.",
+      "docQuote": "Adding cartoon *whooshes*, *pops*, *camera shutters*, and *bell dings* every 4 seconds destroys emotional sincerity.",
+      "sourceModule": "02-FAST-VIDEO-EDITING-WORKFLOW"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "Opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "difficult or impossible to inspect directly because internal files are hidden inside a proprietary wrapper",
+      "zhDef": "不透明的；黑盒封装的",
+      "example": "Plain dated folders outlast opaque proprietary photo-library databases.",
+      "docQuote": "**Opaque Database Lock-In**: Footage from your DJI Osmo Pocket 3, DJI Mic 2 `.wav` backups, LUTs, and DaVinci Resolve timelines do not live cleanly inside Apple's `Photos Library.photoslibrary` package.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "evict",
+      "term": "evict",
+      "forms": [
+        "evicts",
+        "Eviction"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ɪˈvɪkt/",
+      "usIpa": "/ɪˈvɪkt/",
+      "enDef": "to automatically remove locally cached files from disk to free up storage space",
+      "zhDef": "驱逐卸载（将本地原片移至云端以腾出空间）",
+      "example": "Cloud sync clients silently evict large video originals right when you need them offline.",
+      "docQuote": "\"Optimize Mac Storage\" silently evicts heavy `4K` `.mov` originals to the cloud, forcing painful re-downloads mid-edit.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagates"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to transmit or replicate a change or deletion automatically across connected nodes or devices",
+      "zhDef": "传播；同步扩散（误删操作）",
+      "example": "Cloud sync faithfully propagates accidental deletions to every connected laptop.",
+      "docQuote": "Delete a folder accidentally on one synced laptop and cloud sync faithfully propagates that deletion everywhere within seconds.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "Immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "unable to be modified, overwritten, or deleted once created",
+      "zhDef": "不可变的；只读防篡改的",
+      "example": "Read-only ZFS snapshots provide an immutable safety layer against accidental deletion.",
+      "docQuote": "**1 Immutable / Versioned Layer**: Read-only Btrfs/ZFS snapshots so accidental `rm -rf` or ransomware cannot wipe historical files.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "bit-rot",
+      "term": "bit rot",
+      "forms": [
+        "bit-rot-scrubbed",
+        "bit rot"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈbɪt rɒt/",
+      "usIpa": "/ˈbɪt rɑːt/",
+      "enDef": "the gradual, silent corruption of stored digital data over time due to magnetic decay or hardware faults",
+      "zhDef": "比特衰减；静默数据损坏",
+      "example": "Monthly Btrfs checksum scrubs detect and repair silent bit rot automatically.",
+      "docQuote": "Schedule an **automated monthly Data Scrub** at 3:00 AM on the 1st of every month so silent cosmic-ray/magnetic bit rot is detected and healed automatically from parity blocks.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "pristine",
+      "term": "pristine",
+      "forms": [
+        "pristine"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Codec & Image Engineering",
+      "ukIpa": "/ˈprɪs.tiːn/",
+      "usIpa": "/ˈprɪs.tiːn/",
+      "enDef": "in spotless, original, unspoiled condition with zero visible compression artifacts",
+      "zhDef": "原始无瑕的；极高保真的",
+      "example": "A 45 Mbps 10-bit HEVC master preserves pristine image fidelity at a fraction of ProRes size.",
+      "docQuote": "Tiny permanent footprint with pristine visual fidelity",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of data loss or damage caused if a single component fails",
+      "zhDef": "爆炸半径；故障影响范围",
+      "example": "Splitting footage across two 256 GB cards halves the blast radius of a card failure.",
+      "docQuote": "Buy two `256 GB` cards rather than one giant `1 TB` card to halve blast radius if a card ever fails.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "proprietary",
+      "term": "proprietary",
+      "forms": [
+        "Proprietary",
+        "proprietary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/prəˈpraɪ.ə.tər.i/",
+      "usIpa": "/prəˈpraɪ.ə.ter.i/",
+      "enDef": "owned and controlled exclusively by one company, often locking data into vendor-specific formats",
+      "zhDef": "专有的；闭源绑定的",
+      "example": "Avoid storing 30-year family archives inside proprietary catalog databases.",
+      "docQuote": "Proprietary catalog databases (`Lightroom`, `Final Cut Bundles`, cloud albums) come and go every decade.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "retrospective",
+      "term": "retrospective",
+      "forms": [
+        "retrospective"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Storytelling & Sound Design",
+      "ukIpa": "/ˌret.rəˈspek.tɪv/",
+      "usIpa": "/ˌret.rəˈspek.tɪv/",
+      "enDef": "a film or exhibition looking back over events and milestones across a span of years",
+      "zhDef": "回顾片；年度/人生回顾集锦",
+      "example": "A textless clean master cuts effortlessly into a 40th-birthday retrospective.",
+      "docQuote": "Twenty years from now, it cuts effortlessly into any future retrospective.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "parity",
+      "term": "parity",
+      "forms": [
+        "Parity",
+        "parity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈpær.ə.ti/",
+      "usIpa": "/ˈper.ə.t̬i/",
+      "enDef": "redundant error-checking data stored across RAID drives so a failed disk can be mathematically reconstructed",
+      "zhDef": "奇偶校验（RAID 阵列容错重建数据）",
+      "example": "Never let utility power drop during a RAID parity rebuild.",
+      "docQuote": "Sudden brownouts during RAID parity writes are the #1 killer of home arrays.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "brownout",
+      "term": "brownout",
+      "forms": [
+        "brownouts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/ˈbraʊn.aʊt/",
+      "usIpa": "/ˈbraʊn.aʊt/",
+      "enDef": "a temporary drop in electrical voltage or brief power interruption",
+      "zhDef": "电压骤降；短时断电",
+      "example": "An $80 UPS protects your home NAS from sudden summer brownouts.",
+      "docQuote": "Sudden brownouts during RAID parity writes are the #1 killer of home arrays.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "agnostic",
+      "term": "agnostic",
+      "forms": [
+        "vendor-agnostic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/æɡˈnɒs.tɪk/",
+      "usIpa": "/æɡˈnɑː.stɪk/",
+      "enDef": "not tied to or dependent on a single manufacturer, platform, or software ecosystem",
+      "zhDef": "与平台/厂商无关的；跨平台通用的",
+      "example": "Open-source tools like restic give you vendor-agnostic encrypted backups.",
+      "docQuote": "If you prefer open-source, vendor-agnostic encryption over proprietary NAS GUI apps, **`restic`** encrypts (`AES-256` + `Poly1305`), deduplicates, and snapshots your `LifeArchive` to Backblaze B2 or S3-compatible object storage with cryptographic verification:",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "degrade",
+      "term": "degrade",
+      "forms": [
+        "Degraded",
+        "degraded"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/dɪˈɡreɪd/",
+      "usIpa": "/dɪˈɡreɪd/",
+      "enDef": "to enter a reduced-redundancy state after one drive in a RAID array fails",
+      "zhDef": "降级（阵列失去冗余容错能力）",
+      "example": "Avoid heavy video edits while your NAS pool is in a degraded state.",
+      "docQuote": "Do not pull the *wrong* healthy drive; do not run heavy video edits off the degraded pool",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    },
+    {
+      "id": "resilient",
+      "term": "resilient",
+      "forms": [
+        "resilient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Creator Philosophy & Sustainability",
+      "ukIpa": "/rɪˈzɪl.i.ənt/",
+      "usIpa": "/rɪˈzɪl.jənt/",
+      "enDef": "able to withstand or recover quickly from hardware failures, busy sprints, or disruptions",
+      "zhDef": "有韧性的；抗故障的",
+      "example": "A 3-2-1 backup workflow makes your personal memory archive resilient across decades.",
+      "docQuote": "With capture habits from [01-VLOG-STORYTELLING-AND-SHOOTING-HABITS.md](01-VLOG-STORYTELLING-AND-SHOOTING-HABITS.md), the 2-hour editing assembly line from [02-FAST-VIDEO-EDITING-WORKFLOW.md](02-FAST-VIDEO-EDITING-WORKFLOW.md), and the 3-2-1 vault architecture in this guide, your entire personal filmmaking workflow from [00-README.md](00-README.md) is complete, resilient, and built to last decades.",
+      "sourceModule": "03-MEDIA-MANAGEMENT-NAS-AND-LIFE-ARCHIVE"
+    }
+  ]
+}

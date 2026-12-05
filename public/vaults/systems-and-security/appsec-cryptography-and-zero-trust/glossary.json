@@ -1,0 +1,854 @@
+{
+  "category": "appsec-cryptography-and-zero-trust",
+  "title": "AppSec, Cryptography & Zero-Trust Glossary",
+  "description": "Cambridge-grade bilingual glossary for applied cryptography, cloud KMS envelope encryption, OAuth 2.1, Passkeys, Zanzibar ReBAC, SSRF, TOCTOU races, and SLSA supply-chain security.",
+  "entries": [
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "Ephemeral"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cloud security",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "Lasting for only a very short time; used of short-lived compute workloads, keys, or credentials.",
+      "zhDef": "短暂的；临时的（如短生命周期容器或密钥）",
+      "example": "Ephemeral Kubernetes pods rotate IP addresses every few minutes, making static firewall allowlists obsolete.",
+      "docQuote": "Ephemeral Multi-Cloud & Serverless Compute: Kubernetes pods, Firecracker microVMs, and edge workers churn IP addresses every few minutes, invalidating static IP allowlists and stateful firewall rules.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "confused-deputy",
+      "term": "confused deputy",
+      "forms": [
+        "Confused Deputy"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "application security",
+      "ukIpa": "/kənˈfjuːzd ˈdep.jə.ti/",
+      "usIpa": "/kənˈfjuːzd ˈdep.jə.ti/",
+      "enDef": "A security vulnerability in which an unprivileged attacker tricks a more privileged program or agent into misusing its authority.",
+      "zhDef": "混淆代理人（被诱骗滥用高权限的程序或智能体）",
+      "example": "Forwarding a user's root token to an AI agent creates a confused deputy risk under indirect prompt injection.",
+      "docQuote": "Forwarding a user's full OAuth session token—or attaching a shared admin service account—to an LLM Agent creates a Confused Deputy: indirect prompt injection inside a summarized email or GitHub issue tricks the agent into invoking high-privilege tools (POST /billing/wire, DELETE /prod/cluster).",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "lateral-movement",
+      "term": "lateral movement",
+      "forms": [
+        "Lateral Movement",
+        "lateral movement"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cybersecurity",
+      "ukIpa": "/ˈlæt.ər.əl ˈmuːv.mənt/",
+      "usIpa": "/ˈlæt̬.ɚ.əl ˈmuːv.mənt/",
+      "enDef": "Techniques attackers use after gaining initial access to pivot deeper across internal hosts, services, and credentials.",
+      "zhDef": "横向移动（攻击者在内网系统间扩散权限的行为）",
+      "example": "Per-request mTLS and scope-narrowed tokens sever lateral movement even if one ingress pod is compromised.",
+      "docQuote": "API-First Lateral Movement: Over 80% of modern cloud breaches chain an unprivileged ingress foothold—such as Server-Side Request Forgery (SSRF) against 169.254.169.254 or a stolen CI/CD OIDC token—into cross-service privilege escalation, averaging USD 4.88M to USD 25M+ in blast-radius cost.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast-radius"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "security architecture",
+      "ukIpa": "/blɑːst ˈreɪ.di.əs/",
+      "usIpa": "/blæst ˈreɪ.di.əs/",
+      "enDef": "The maximum scope of data, services, or infrastructure that can be damaged if a single component or credential is compromised.",
+      "zhDef": "爆炸半径（单点失陷后可能波及的最大影响范围）",
+      "example": "Per-tenant EncryptionContext AAD shrinks the blast radius of a leaked KMS ciphertext.",
+      "docQuote": "API-First Lateral Movement: Over 80% of modern cloud breaches chain an unprivileged ingress foothold—such as Server-Side Request Forgery (SSRF) against 169.254.169.254 or a stolen CI/CD OIDC token—into cross-service privilege escalation, averaging USD 4.88M to USD 25M+ in blast-radius cost.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "repudiation",
+      "term": "repudiation",
+      "forms": [
+        "Repudiation"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "threat modeling",
+      "ukIpa": "/rɪˌpjuː.diˈeɪ.ʃən/",
+      "usIpa": "/rɪˌpjuː.diˈeɪ.ʃən/",
+      "enDef": "The ability of an actor to deny having performed an action or transaction due to missing cryptographic audit proof.",
+      "zhDef": "抵赖；不可追溯性（STRIDE 威胁模型中的 R 项）",
+      "example": "Append-only transparency logs and actor claim chaining prevent repudiation by compromised agents.",
+      "docQuote": "R — Repudiation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "spoofing",
+      "term": "spoofing",
+      "forms": [
+        "Spoofing"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "threat modeling",
+      "ukIpa": "/ˈspuː.fɪŋ/",
+      "usIpa": "/ˈspuː.fɪŋ/",
+      "enDef": "Falsifying an identity, credential, or network origin to impersonate a legitimate user or service.",
+      "zhDef": "欺骗；身份伪造（STRIDE 威胁模型中的 S 项）",
+      "example": "Origin-bound WebAuthn passkeys defeat credential spoofing and reverse-proxy phishing.",
+      "docQuote": "S — Spoofing",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "exfiltrate",
+      "term": "exfiltrate",
+      "forms": [
+        "Exfiltrate"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "cybersecurity",
+      "ukIpa": "/eksˈfɪl.treɪt/",
+      "usIpa": "/eksˈfɪl.treɪt/",
+      "enDef": "To covertly extract and transfer sensitive data out of a protected system or network.",
+      "zhDef": "窃取并渗出（数据）",
+      "example": "An attack tree models every path an adversary could take to exfiltrate decrypted customer PII.",
+      "docQuote": "Bruce Schneier's Attack Trees model an adversary's goal (e.g., Exfiltrate Decrypted Customer PII) as a root node decomposed into OR gates (any single exploit succeeds) and AND gates (every sub-goal must succeed simultaneously).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "exfiltration",
+      "term": "exfiltration",
+      "forms": [
+        "exfiltration"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "cybersecurity",
+      "ukIpa": "/ˌeks.fɪlˈtreɪ.ʃən/",
+      "usIpa": "/ˌeks.fɪlˈtreɪ.ʃən/",
+      "enDef": "The unauthorized extraction and removal of data from a compromised environment.",
+      "zhDef": "数据渗出；窃密外传",
+      "example": "Compromising a wildcard IAM role can lead to total data exfiltration across buckets.",
+      "docQuote": "Because a single IAM role holds raw S3 + KMS wildcard decrypt, compromising any node yields total data exfiltration.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariant",
+        "invariants"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "systems security",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "A property or condition that must remain true across every valid execution state or request.",
+      "zhDef": "不变量（系统在任何状态下都必须维持的约束条件）",
+      "example": "Zero-trust architecture enforces a per-request cryptographic invariant regardless of network location.",
+      "docQuote": "Zero-Trust Architecture (NIST SP 800-207) replaces implicit network trust with a strict per-request cryptographic invariant: every RPC—whether ingress from the public internet or east-west between two pods on the same host—must carry cryptographic proof of workload/user identity, sender possession, explicit audience/scope narrowing, and fine-grained resource authorization.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "padding-oracle",
+      "term": "padding oracle",
+      "forms": [
+        "padding oracles"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "cryptanalysis",
+      "ukIpa": "/ˈpæd.ɪŋ ˈɒr.ə.kəl/",
+      "usIpa": "/ˈpæd.ɪŋ ˈɔːr.ə.kəl/",
+      "enDef": "A cryptographic flaw where an endpoint leaks whether decrypted ciphertext has valid padding, enabling byte-by-byte plaintext recovery.",
+      "zhDef": "填充预言机（通过密文填充报错信息逐字节破解明文的漏洞）",
+      "example": "Verifying an AEAD tag before decryption eliminates padding oracle attacks completely.",
+      "docQuote": "Every historical protocol catastrophe—SSL 3.0 POODLE, TLS CBC Vaudenay padding oracles, XML Encryption adaptive chosen-ciphertext attacks, and JWT kid SQL/path-traversal exploits—violated this exact ordering by decrypting, decompressing, or parsing untrusted header fields prior to constant-time MAC verification.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "nonce",
+      "term": "nonce",
+      "forms": [
+        "nonce",
+        "nonces",
+        "Nonce"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/nɒns/",
+      "usIpa": "/nɑːns/",
+      "enDef": "A number used only once with a given key to ensure unique keystreams and prevent replay or XOR keystream recovery.",
+      "zhDef": "一次性随机数（仅使用一次的加密初始化向量）",
+      "example": "Reusing an AES-256-GCM nonce under the same key destroys both confidentiality and tag integrity.",
+      "docQuote": "Crucially, Open must return $\\perp$ without exposing a single byte of $P$ if $T$ fails constant-time verification.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "ciphertext",
+      "term": "ciphertext",
+      "forms": [
+        "ciphertext",
+        "ciphertexts",
+        "Ciphertext"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/ˈsaɪ.fə.tekst/",
+      "usIpa": "/ˈsaɪ.fɚ.tekst/",
+      "enDef": "Encrypted data produced by applying a cipher to plaintext.",
+      "zhDef": "密文",
+      "example": "XORing two ciphertexts encrypted with the same stream key cancels the keystream and exposes both plaintexts.",
+      "docQuote": "XORing the ciphertexts eliminates $\\text{AES}_K(N \\parallel \\text{ctr}_i)$ completely:",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "plaintext",
+      "term": "plaintext",
+      "forms": [
+        "plaintext",
+        "Plaintext"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/ˈpleɪn.tekst/",
+      "usIpa": "/ˈpleɪn.tekst/",
+      "enDef": "Unencrypted, readable data before encryption or after successful decryption.",
+      "zhDef": "明文",
+      "example": "An AEAD Open call must reject tampered input without exposing a single byte of plaintext.",
+      "docQuote": "where $K$ is a 256-bit key, $N$ is a public nonce (Number Used Once), $A$ is unencrypted Additional Authenticated Data (AAD) (e.g., tenant_id, packet headers), $P$ is plaintext, $C$ is ciphertext, and $T$ is a 128-bit authentication tag.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "univariate",
+      "term": "univariate",
+      "forms": [
+        "univariate"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "mathematics & cryptography",
+      "ukIpa": "/ˌjuː.nɪˈveə.ri.ət/",
+      "usIpa": "/ˌjuː.nɪˈver.i.ət/",
+      "enDef": "Involving or depending on a single variable or unknown quantity.",
+      "zhDef": "单变量的；一元的",
+      "example": "Nonce reuse turns GHASH tag recovery into factoring a univariate polynomial over GF(2^128).",
+      "docQuote": "Because all $X_{1,j}, X_{2,j}$ and $T_1 \\oplus T_2$ are public ciphertext/AAD blocks, the attacker factors this univariate polynomial over $\\text{GF}(2^{128})$ via Cantor-Zassenhaus root finding in milliseconds, recovers $H$, and forges valid tags for arbitrary tampered messages forever.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "malleability",
+      "term": "malleability",
+      "forms": [
+        "malleability"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/ˌmæl.i.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌmæl.i.əˈbɪl.ə.ti/",
+      "enDef": "A property allowing an attacker to transform a valid ciphertext or signature into another valid one without knowing the secret key.",
+      "zhDef": "可延展性（无需私钥即可篡改有效密文或签名的缺陷）",
+      "example": "Ed25519 enforces canonical S < L verification to prevent signature malleability.",
+      "docQuote": "Ed25519 removes the RNG from signing completely, deriving $r = \\text{SHA512}(\\text{prefix} \\parallel M) \\bmod L$ deterministically from the secret key hash prefix and the message itself, while enforcing canonical $S < L$ verification to prevent signature malleability.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic",
+        "deterministically",
+        "Deterministic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.mɪˈnɪs.tɪk/",
+      "enDef": "Producing the exact same output for a given input without relying on random number generation.",
+      "zhDef": "确定性的（不依赖随机数的）",
+      "example": "Ed25519 derives its signing scalar deterministically to eliminate ECDSA nonce-reuse leaks.",
+      "docQuote": "TLS 1.3 with deterministic sequence counters + hardware AES-NI / ARMv8 Crypto.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "envelope-encryption",
+      "term": "envelope encryption",
+      "forms": [
+        "Envelope Encryption"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cloud KMS",
+      "ukIpa": "/ˈen.və.ləʊp ɪnˈkrɪp.ʃən/",
+      "usIpa": "/ˈen.və.loʊp ɪnˈkrɪp.ʃən/",
+      "enDef": "A pattern that encrypts bulk data locally with a fast Data Encryption Key and wraps that DEK under a KMS-protected Key Encryption Key.",
+      "zhDef": "信封加密（本地用 DEK 加密数据，再用 KMS KEK 加密 DEK）",
+      "example": "Envelope encryption enables multi-gigabyte S3 encryption while keeping root keys inside an HSM.",
+      "docQuote": "Envelope Encryption solves throughput and key rotation simultaneously via a three-tier key hierarchy:",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "zeroize",
+      "term": "zeroize",
+      "forms": [
+        "Zeroize"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "systems security",
+      "ukIpa": "/ˈzɪə.rəʊ.aɪz/",
+      "usIpa": "/ˈzɪr.oʊ.aɪz/",
+      "enDef": "To overwrite sensitive cryptographic keys or secrets in memory with zeros immediately after use so they cannot leak via core dumps.",
+      "zhDef": "清零（将内存中的敏感密钥覆写为零以防残留泄露）",
+      "example": "Always zeroize plaintext DEKs in RAM before returning from a sealing function.",
+      "docQuote": "Zeroize raw 32-byte DEK in RAM before return!",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "tamper-reactive",
+      "term": "tamper-reactive",
+      "forms": [
+        "tamper-reactive"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "hardware security",
+      "ukIpa": "/ˈtæm.pər riˈæk.tɪv/",
+      "usIpa": "/ˈtæm.pɚ riˈæk.tɪv/",
+      "enDef": "Designed to detect physical intrusion and immediately erase internal secret keys.",
+      "zhDef": "防篡改响应的（检测到物理拆解即自动擦除密钥的）",
+      "example": "FIPS 140-3 Level 3 HSMs seal root keys inside tamper-reactive silicon.",
+      "docQuote": "HSM Root Key: Non-exportable hardware secret sealed inside FIPS 140-3 Level 3 tamper-reactive silicon.",
+      "sourceModule": "01-APPLIED-CRYPTOGRAPHY-AND-KMS-ENVELOPE"
+    },
+    {
+      "id": "sender-constrained",
+      "term": "sender-constrained",
+      "forms": [
+        "Sender-Constrained",
+        "sender-constrained"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "identity & OAuth",
+      "ukIpa": "/ˈsen.dər kənˈstreɪnd/",
+      "usIpa": "/ˈsen.dɚ kənˈstreɪnd/",
+      "enDef": "Cryptographically bound to a specific client's private key so a stolen token cannot be replayed by another party.",
+      "zhDef": "发送方受限的（与客户端私钥强绑定以防盗用重放的）",
+      "example": "OAuth mTLS and DPoP upgrade bearer tokens into sender-constrained credentials.",
+      "docQuote": "Zero-trust APIs replace bearer tokens with sender-constrained tokens whose cnf (Confirmation, RFC 7800) claim cryptographically binds the token to a non-exportable client private key:",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "proof-of-possession",
+      "term": "proof-of-possession",
+      "forms": [
+        "Proof-of-Possession",
+        "proof-of-possession"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "identity & OAuth",
+      "ukIpa": "/pruːf əv pəˈzeʃ.ən/",
+      "usIpa": "/pruːf əv pəˈzeʃ.ən/",
+      "enDef": "Cryptographic evidence signed on each request proving the caller actually holds the private key bound to a token.",
+      "zhDef": "持有证明（每次请求附带私钥签名以证实密钥持有权）",
+      "example": "RFC 9449 DPoP requires a fresh proof-of-possession JWT on every HTTP request.",
+      "docQuote": "Eliminating Bearer Replay with Proof-of-Possession (DPoP & mTLS)",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "thumbprint",
+      "term": "thumbprint",
+      "forms": [
+        "thumbprint"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cryptography",
+      "ukIpa": "/ˈθʌm.prɪnt/",
+      "usIpa": "/ˈθʌm.prɪnt/",
+      "enDef": "A canonical cryptographic hash (RFC 7638) uniquely identifying a JSON Web Key.",
+      "zhDef": "密钥指纹（JWK 公钥的规范化哈希摘要）",
+      "example": "The server checks that the DPoP key's SHA-256 thumbprint matches the access token's cnf.jkt claim.",
+      "docQuote": "2. Verify DPoP Proof JWS using embedded public key & match RFC 7638 thumbprint",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "origin-binding",
+      "term": "origin binding",
+      "forms": [
+        "origin binding"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "WebAuthn & FIDO2",
+      "ukIpa": "/ˈɒr.ɪ.dʒɪn ˈbaɪn.dɪŋ/",
+      "usIpa": "/ˈɔːr.ə.dʒɪn ˈbaɪn.dɪŋ/",
+      "enDef": "Cryptographically signing the browser's exact TLS origin into an authentication assertion so phishing proxies fail automatically.",
+      "zhDef": "源绑定（将浏览器真实 TLS 源域签入认证凭据以防钓鱼）",
+      "example": "WebAuthn passkeys enforce hardware-backed origin binding against Adversary-in-the-Middle proxies.",
+      "docQuote": "FIDO2 Passkeys (WebAuthn origin binding), SPIFFE/SPIRE X.509 mTLS, RFC 9449 DPoP proof-of-possession.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "provenance",
+      "term": "provenance",
+      "forms": [
+        "provenance"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "identity & supply chain",
+      "ukIpa": "/ˈprɒv.ən.əns/",
+      "usIpa": "/ˈprɑː.və.nəns/",
+      "enDef": "Verifiable record of the origin, custody, and chain of actors behind a token, artifact, or build.",
+      "zhDef": "溯源信息；可验证的来源与流转链路",
+      "example": "RFC 8693 embeds an immutable actor provenance chain inside delegated agent tokens.",
+      "docQuote": "Output: A fresh, short-lived (ttl = 180s) JWT with pinned downstream audience (aud: \"svc://jira-reader\"), strictly intersected scopes (scope: \"issues:read\"), and an immutable actor provenance chain (act: { \"sub\": \"spiffe://prod/agent/triage-v2\" }) for audit attribution and per-agent policy enforcement.",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "downscoping",
+      "term": "downscoping",
+      "forms": [
+        "downscoping"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "authorization",
+      "ukIpa": "/ˈdaʊn.skəʊ.pɪŋ/",
+      "usIpa": "/ˈdaʊn.skoʊ.pɪŋ/",
+      "enDef": "Restricting a delegated credential to a narrower set of permissions and audiences than the original caller held.",
+      "zhDef": "权限降级收缩（仅授予下游最小必要权限与受众）",
+      "example": "On-Behalf-Of scope downscoping prevents a triage agent from calling financial wire endpoints.",
+      "docQuote": "RFC 8693 On-Behalf-Of scope downscoping, Zanzibar Zookie-consistent ReBAC, atomic conditional SQL UPDATE.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "causal-consistency",
+      "term": "causal consistency",
+      "forms": [
+        "Causal Consistency",
+        "causal consistency"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "distributed authorization",
+      "ukIpa": "/ˈkɔː.zəl kənˈsɪs.tən.si/",
+      "usIpa": "/ˈkɑː.zəl kənˈsɪs.tən.si/",
+      "enDef": "A consistency guarantee ensuring reads reflect all causally preceding writes, such as an ACL revocation before document creation.",
+      "zhDef": "因果一致性（确保读取能观测到此前已发生的权限变更）",
+      "example": "Zanzibar uses Zookie watermarks to enforce causal consistency without sacrificing cache speed.",
+      "docQuote": "Zanzibar solves this by returning an opaque causal consistency token (Zookie encoding Spanner TrueTime or Postgres WAL LSN 9042) whenever doc:mna-q4 or its ACLs are written, stored alongside the document row.",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "combinatorial",
+      "term": "combinatorial",
+      "forms": [
+        "combinatorially"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "authorization & mathematics",
+      "ukIpa": "/ˌkɒm.bɪ.nəˈtɔː.ri.əl/",
+      "usIpa": "/ˌkɑːm.bə.nəˈtɔːr.i.əl/",
+      "enDef": "Growing rapidly as combinations of roles, resources, and relationships multiply.",
+      "zhDef": "组合爆炸式的",
+      "example": "Coarse RBAC roles explode combinatorially across millions of shared folders and teams.",
+      "docQuote": "Coarse RBAC (role = \"editor\") explodes combinatorially across millions of shared documents, folders, organizations, and AI agent sandboxes.",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "watermark",
+      "term": "watermark",
+      "forms": [
+        "Watermarks",
+        "watermark"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "distributed systems",
+      "ukIpa": "/ˈwɔː.tə.mɑːk/",
+      "usIpa": "/ˈwɑː.t̬ɚ.mɑːrk/",
+      "enDef": "A monotonic timestamp or log sequence token marking the minimum freshness point required for a read.",
+      "zhDef": "水位线（标识读取所需最低数据新鲜度的单调令牌）",
+      "example": "Passing a Zookie watermark forces stale edge replicas to refresh revoked permissions.",
+      "docQuote": "Causal Consistency via Zookie Watermarks",
+      "sourceModule": "02-MODERN-IDENTITY-OAUTH21-PASSKEYS-AND-ZANZIBAR"
+    },
+    {
+      "id": "link-local",
+      "term": "link-local",
+      "forms": [
+        "link-local",
+        "Link-Local"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cloud networking",
+      "ukIpa": "/lɪŋk ˈləʊ.kəl/",
+      "usIpa": "/lɪŋk ˈloʊ.kəl/",
+      "enDef": "Referring to non-routable IP addresses (such as 169.254.0.0/16) restricted to a single host or network segment.",
+      "zhDef": "链路本地的（仅限本机或单跳链路访问的 IP 网段）",
+      "example": "Cloud metadata services sit on link-local addresses that SSRF defenses must block.",
+      "docQuote": "In cloud-native environments, Server-Side Request Forgery (SSRF) inside webhook validators, headless PDF renderers, or multimodal AI URL fetchers routinely escalates a single unauthenticated GET into full cloud-account compromise by targeting link-local control planes:",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "dns-rebinding",
+      "term": "DNS rebinding",
+      "forms": [
+        "DNS Rebinding",
+        "DNS-Rebinding"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "application security",
+      "ukIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "usIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "enDef": "An attack in which a domain with a zero TTL first resolves to a public IP during validation and then resolves to a private IP at connection time.",
+      "zhDef": "DNS 重绑定（利用极短 TTL 在校验后将域名切换为内网 IP 的攻击）",
+      "example": "Inspecting the resolved IP inside Dialer.Control defeats DNS rebinding TOCTOU races.",
+      "docQuote": "Why Pre-Fetch DNS Allowlists Fail: DNS Rebinding TOCTOU",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "canonicalize",
+      "term": "canonicalize",
+      "forms": [
+        "canonicalized"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "systems security",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl.aɪz/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl.aɪz/",
+      "enDef": "To convert data or addresses into a single standard, unambiguous representation before validation.",
+      "zhDef": "规范化（将多种等价编码统一为唯一标准形式）",
+      "example": "Unmap() canonicalizes IPv4-mapped IPv6 addresses so ::ffff:169.254.169.254 cannot bypass CIDR filters.",
+      "docQuote": "The only sound defense validates the canonicalized netip.Addr.Unmap() address inside the OS socket connect() hook (net.Dialer.Control in Go) so DNS resolves exactly once.",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "Idempotency",
+        "idempotency"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "distributed systems",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "The property ensuring that repeating the same operation with the same key produces the same side effect as executing it once.",
+      "zhDef": "幂等性",
+      "example": "A transactional Idempotency-Key ledger prevents duplicate charges during client retry storms.",
+      "docQuote": "Financial TOCTOU Double-Spend Races & Idempotency Ledgers",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "solvency",
+      "term": "solvency",
+      "forms": [
+        "Solvency",
+        "SOLVENCY"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "financial systems",
+      "ukIpa": "/ˈsɒl.vən.si/",
+      "usIpa": "/ˈsɑːl.vən.si/",
+      "enDef": "The state of maintaining non-negative balances and sufficient funds to meet all obligations.",
+      "zhDef": "偿付能力；账面非负不变性",
+      "example": "Atomic conditional SQL updates plus CHECK constraints preserve wallet solvency under parallel bursts.",
+      "docQuote": "Enforcing the Solvency Invariant Under Arbitrary Concurrency",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "disburse",
+      "term": "disburse",
+      "forms": [
+        "Disburses"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "financial systems",
+      "ukIpa": "/dɪsˈbɜːs/",
+      "usIpa": "/dɪsˈbɝːs/",
+      "enDef": "To pay out money from a fund or account.",
+      "zhDef": "支付；拨付",
+      "example": "An unprotected read-then-write balance check disburses five times the wallet's balance under concurrent requests.",
+      "docQuote": "UPDATE wallets SET balance_cents = 0 WHERE wallet_id = 'w_01'; -- Disburses 5 x USD 100 = USD 500!",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "parameterization",
+      "term": "parameterization",
+      "forms": [
+        "Parameterization"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "application security",
+      "ukIpa": "/pəˌræm.ɪ.tə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/pəˌræm.ə.t̬ɚ.əˈzeɪ.ʃən/",
+      "enDef": "Separating SQL or command syntax from user-supplied values via typed bind parameters rather than string interpolation.",
+      "zhDef": "参数化（将语法树与用户输入数据严格分离的防注入机制）",
+      "example": "AST-level parameterization makes SQL injection structurally impossible.",
+      "docQuote": "BOLA Defense-in-Depth & AST Parameterization",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "predicate",
+      "term": "predicate",
+      "forms": [
+        "predicate"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "databases",
+      "ukIpa": "/ˈpred.ɪ.kət/",
+      "usIpa": "/ˈpred.ɪ.kət/",
+      "enDef": "A boolean condition in a query or update statement that filters which rows match.",
+      "zhDef": "谓词（查询或更新语句中的布尔过滤条件）",
+      "example": "PostgreSQL re-evaluates the balance >= amount predicate after acquiring a row lock.",
+      "docQuote": "Blocks negative balances even if a future code path omits the WHERE predicate.",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "octal",
+      "term": "octal",
+      "forms": [
+        "octal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "computing",
+      "ukIpa": "/ˈɒk.təl/",
+      "usIpa": "/ˈɑːk.təl/",
+      "enDef": "Relating to a base-8 number system using digits 0 through 7.",
+      "zhDef": "八进制的",
+      "example": "Naive regex SSRF filters often miss octal dotted-quad IP encodings.",
+      "docQuote": "Attackers also bypass naive string regexes using IPv4-mapped IPv6 (http://[::ffff:169.254.169.254]/), 32-bit decimal integers (http://2852039166/), octal dotted quads (http://0251.0376.0251.0376/), or HTTP 302 open redirects.",
+      "sourceModule": "03-CLOUD-SSRF-RACE-CONDITIONS-AND-INJECTION-DEFENSE"
+    },
+    {
+      "id": "dependency-confusion",
+      "term": "dependency confusion",
+      "forms": [
+        "Dependency Confusion"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "supply-chain security",
+      "ukIpa": "/dɪˈpen.dən.si kənˈfjuː.ʒən/",
+      "usIpa": "/dɪˈpen.dən.si kənˈfjuː.ʒən/",
+      "enDef": "A supply-chain attack where a package manager pulls a malicious higher-version public package matching an internal package name.",
+      "zhDef": "依赖混淆攻击（利用公私仓库同名包高版本号劫持构建）",
+      "example": "Blocking upstream lookups for internal package prefixes stops dependency confusion.",
+      "docQuote": "Dependency Confusion",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "hermetic",
+      "term": "hermetic",
+      "forms": [
+        "hermetic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "build security",
+      "ukIpa": "/hɜːˈmet.ɪk/",
+      "usIpa": "/hɝːˈmet̬.ɪk/",
+      "enDef": "Completely sealed and isolated from external network access, ambient host state, or signing keys during build execution.",
+      "zhDef": "密闭隔离的（构建过程与外部网络及签名密钥完全隔离的）",
+      "example": "SLSA Build Level 3 runs user build scripts inside a hermetic sandbox isolated from provenance keys.",
+      "docQuote": "While SLSA Build L1/L2 generate signed in-toto provenance (https://slsa.dev/provenance/v1), SLSA Build L3 enforces isolated, ephemeral control-plane signing: user build scripts (npm run build, cargo build) execute inside a hermetic sandbox that cannot read or influence the provenance signing key held by the CI orchestrator—preventing a compromised compiler plugin from forging provenance.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable",
+        "Immutable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "supply-chain security",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "Unchangeable once created; used of content-addressed commit SHAs and OCI image digests.",
+      "zhDef": "不可变的（如不可篡改的 Git 提交 SHA 或镜像摘要）",
+      "example": "Pinning third-party GitHub Actions to an immutable 40-character commit SHA prevents tag hijacking.",
+      "docQuote": "Pin every third-party action to an immutable 40-character Git commit SHA (@a5b38f...) enforced via Dependabot/Renovate + org-wide Actions allowlists.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "mutable",
+      "term": "mutable",
+      "forms": [
+        "Mutable",
+        "mutable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "supply-chain security",
+      "ukIpa": "/ˈmjuː.tə.bəl/",
+      "usIpa": "/ˈmjuː.t̬ə.bəl/",
+      "enDef": "Capable of being overwritten or reassigned after publication, such as :latest container tags or branch pointers.",
+      "zhDef": "可变的（如可被覆盖指向新镜像的 :latest 标签）",
+      "example": "Deploying by mutable :latest tags allows an attacker to swap in a backdoored container silently.",
+      "docQuote": "Attacker overwrites mutable :latest or :v1.2 container tag in ECR/GHCR with an unsigned backdoored image.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "transparency logs",
+      "ukIpa": "/əˈpend ˌəʊn.li/",
+      "usIpa": "/əˈpend ˌoʊn.li/",
+      "enDef": "Permitting new records to be added while prohibiting modification or deletion of existing entries.",
+      "zhDef": "仅追加的（不可修改或删除历史记录的）",
+      "example": "Rekor stores keyless artifact signatures inside an append-only Merkle transparency log.",
+      "docQuote": "cosign signs the OCI image digest (sha256:...), records (ArtifactHash, Signature, X.509 Cert) into Rekor—an append-only RFC 6962 Merkle Tree transparency log that returns a cryptographically signed timestamp (IntegratedTime $t_{\\text{rekor}}$) and inclusion proof—and immediately wipes the private key from RAM.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "backdate",
+      "term": "backdate",
+      "forms": [
+        "backdate"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cryptography & audit",
+      "ukIpa": "/ˌbækˈdeɪt/",
+      "usIpa": "/ˌbækˈdeɪt/",
+      "enDef": "To assign an earlier timestamp to a signature or record than when it was actually created.",
+      "zhDef": "倒签日期；伪造更早时间戳",
+      "example": "Rekor's Merkle inclusion proof guarantees an attacker cannot backdate a signature to an expired certificate window.",
+      "docQuote": "Because Rekor's Merkle log is append-only and audited globally, an attacker cannot backdate a signature or sign an image outside a genuine CI run without immediate public detection.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "attestation",
+      "term": "attestation",
+      "forms": [
+        "attestors"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "supply-chain security",
+      "ukIpa": "/ˌæt.esˈteɪ.ʃən/",
+      "usIpa": "/ˌæt̬.esˈteɪ.ʃən/",
+      "enDef": "A cryptographically signed statement verifying metadata or provenance about a software artifact.",
+      "zhDef": "证明；构建来源签名声明",
+      "example": "Kubernetes admission controllers verify keyless Cosign attestations before scheduling production pods.",
+      "docQuote": "attestors:",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "revocation",
+      "term": "revocation",
+      "forms": [
+        "revocation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "identity & secrets",
+      "ukIpa": "/ˌrev.əˈkeɪ.ʃən/",
+      "usIpa": "/ˌrev.əˈkeɪ.ʃən/",
+      "enDef": "The formal invalidation of a token, certificate, or dynamic credential lease before its natural expiration.",
+      "zhDef": "吊销；废止凭据",
+      "example": "Dynamic Vault database leases support instant tree revocation if a pod is compromised.",
+      "docQuote": "Compromised pod credentials expire automatically or revoke in milliseconds via lease-ID tree revocation.",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    },
+    {
+      "id": "wildcard",
+      "term": "wildcard",
+      "forms": [
+        "Wildcard"
+      ],
+      "pos": "n.",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "access control",
+      "ukIpa": "/ˈwaɪld.kɑːd/",
+      "usIpa": "/ˈwaɪld.kɑːrd/",
+      "enDef": "A pattern character such as * that matches any string, often dangerous when used in IAM trust policies.",
+      "zhDef": "通配符（权限策略中过宽匹配任意资源的符号）",
+      "example": "A wildcard sub claim in an OIDC trust policy lets untrusted fork pull requests assume production IAM roles.",
+      "docQuote": "The Wildcard sub OIDC Takeover Trap",
+      "sourceModule": "04-SUPPLY-CHAIN-SLSA-OIDC-AND-SECRETS-GOVERNANCE"
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "category": "mathematics-for-engineers",
+  "title": "Mathematics for Engineers Glossary",
+  "description": "Cambridge-grade bilingual lexicon of linear algebra, vector spaces, multivariable optimization, Shannon information theory, and Bayesian decision math.",
+  "entries": [
+    {
+      "id": "commoditize",
+      "term": "commoditize",
+      "forms": [
+        "commoditized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Leverage",
+      "ukIpa": "/kəˈmɒd.ɪ.taɪz/",
+      "usIpa": "/kəˈmɑː.dɪ.taɪz/",
+      "enDef": "to turn a once-scarce skill or product into a widely available, interchangeable, low-margin commodity",
+      "zhDef": "使商品化；使同质化廉价化",
+      "example": "As AI agents commoditize syntax memorization, mathematical modeling becomes a durable engineering moat.",
+      "docQuote": "Yet in the era of AI coding agents, syntax memorization and CRUD boilerplate have been commoditized, while mathematical modeling intuition has become one of the highest-leverage moats in software architecture:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "anisotropic",
+      "term": "anisotropic",
+      "forms": [
+        "anisotropic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Embeddings & Geometry",
+      "ukIpa": "/ˌæn.aɪ.səˈtrɒp.ɪk/",
+      "usIpa": "/ˌæn.aɪ.səˈtrɑː.pɪk/",
+      "enDef": "having properties or directional distributions that vary unevenly with direction rather than spreading uniformly around a sphere",
+      "zhDef": "各向异性的（在不同方向上分布或性质不均匀的）",
+      "example": "When language embeddings collapse into an anisotropic cone, unrelated chunks still score high cosine similarity.",
+      "docQuote": "Any developer can call an embedding API and store vectors in `pgvector`; an engineer with Linear Algebra intuition immediately diagnoses why chunking 4,000-token documents collapses cosine similarity into an anisotropic cone, or why LoRA rank $r = 16$ captures fine-tuning deltas in 0.1% of the memory.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "saturation",
+      "term": "saturation",
+      "forms": [
+        "saturation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optimization & Deep Learning",
+      "ukIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "enDef": "the regime in which an activation function or softmax curve flattens out so large input changes produce almost zero gradient",
+      "zhDef": "饱和（激活函数或 Softmax 进入平坦区导致梯度消失的状态）",
+      "example": "Scaling attention logits by 1/sqrt(d_k) prevents softmax saturation during early training.",
+      "docQuote": "Any developer can import PyTorch or tune a retry timeout; an engineer with Calculus & Information Theory intuition understands why $\\sqrt{d_k}$ prevents attention gradient saturation, why cross-entropy loss directly measures wasted compression bits, and why `zstd` cannot compress encrypted payloads below Shannon entropy.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "epistemic",
+      "term": "epistemic",
+      "forms": [
+        "Epistemic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Probability & Inference",
+      "ukIpa": "/ˌep.ɪˈstiː.mɪk/",
+      "usIpa": "/ˌep.ɪˈstiː.mɪk/",
+      "enDef": "relating to knowledge, uncertainty, and the rational updating of beliefs based on evidence",
+      "zhDef": "认知的；信念更新的",
+      "example": "Bayesian inference provides a rigorous mathematical framework for epistemic updating under noisy telemetry.",
+      "docQuote": "Epistemic Updating & Tail Geometry: Revising beliefs under noisy evidence and surviving fat-tailed power laws",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "underflow",
+      "term": "underflow",
+      "forms": [
+        "underflow",
+        "underflows"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Numerical Computing",
+      "ukIpa": "/ˈʌn.də.fləʊ/",
+      "usIpa": "/ˈʌn.dɚ.floʊ/",
+      "enDef": "an arithmetic condition in which a computed floating-point number is smaller than the minimum representable positive value and rounds to zero",
+      "zhDef": "下溢（浮点数绝对值过小低于最小可表示正数而归零）",
+      "example": "Multiplying hundreds of small probabilities causes immediate floating-point underflow unless converted to log-space.",
+      "docQuote": "In production code, multiplying 500 token probabilities of $0.05$ each computes $0.05^{500} \\approx 3 \\times 10^{-651}$, which silently underflows 64-bit IEEE-754 floating point (`min normal` $\\approx 2.2 \\times 10^{-308}$) directly to `0.0`.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "isomorphism",
+      "term": "isomorphism",
+      "forms": [
+        "isomorphism"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Pure & Applied Math",
+      "ukIpa": "/ˌaɪ.səˈmɔː.fɪ.zəm/",
+      "usIpa": "/ˌaɪ.səˈmɔːr.fɪ.zəm/",
+      "enDef": "a structure-preserving bijection between two mathematical domains that translates operations in one cleanly into operations in the other",
+      "zhDef": "同构（保持代数结构不变的双向映射）",
+      "example": "The logarithm serves as an isomorphism turning multiplicative probability chains into additive sums.",
+      "docQuote": "Whenever you see $\\log$ inside Likelihoods, Shannon Entropy, Cross-Entropy, or the Kelly Criterion, remember: $\\log$ is the isomorphism that converts multiplicative compounding worlds into additive linear worlds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "foreshortening",
+      "term": "foreshortening",
+      "forms": [
+        "foreshortening"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "3D Graphics & Geometry",
+      "ukIpa": "/fɔːˈʃɔː.tən.ɪŋ/",
+      "usIpa": "/fɔːrˈʃɔːr.tən.ɪŋ/",
+      "enDef": "the perspective effect in which an object appears compressed or smaller along the line of sight as its distance from the camera increases",
+      "zhDef": "透视缩短（物体随景深增大而在视野中按比例缩小的效应）",
+      "example": "Dividing projected x and y coordinates by depth w produces realistic perspective foreshortening in 3D shaders.",
+      "docQuote": "Now rotation, scaling, camera translation, and perspective depth foreshortening (dividing $x, y$ by depth $z$ after setting $w = z$) fuse into a single $4 \\times 4$ Model-View-Projection (`MVP`) matrix multiplied across millions of GPU vertices in parallel!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trapdoor",
+      "term": "trapdoor",
+      "forms": [
+        "trapdoors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cryptography",
+      "ukIpa": "/ˈtræp.dɔːr/",
+      "usIpa": "/ˈtræp.dɔːr/",
+      "enDef": "a mathematical one-way function that is trivial to compute in the forward direction yet computationally infeasible to invert without secret information",
+      "zhDef": "陷门函数（正向极易计算但无密钥极难逆向破解的单向数学结构）",
+      "example": "Quantum algorithms break classical RSA and elliptic-curve trapdoors, motivating lattice-based cryptography.",
+      "docQuote": "Classical TLS (`RSA`, `ECDH`) relies on number-theoretic trapdoors (factoring $p \\times q$ or elliptic-curve discrete logarithms), which Peter Shor's quantum Fourier algorithm breaks in polynomial time.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unconstrained",
+      "term": "unconstrained",
+      "forms": [
+        "unconstrained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optimization & Modeling",
+      "ukIpa": "/ˌʌn.kənˈstreɪnd/",
+      "usIpa": "/ˌʌn.kənˈstreɪnd/",
+      "enDef": "not restricted to a bounded range or normalization condition, free to take any real value",
+      "zhDef": "无约束的（不受归一化或边界条件限制的）",
+      "example": "Softmax maps unconstrained real-valued logits onto a valid probability simplex.",
+      "docQuote": "Exponentiating and normalizing via Softmax turns unconstrained geometry into a valid probability simplex ($p_i > 0, \\sum_i p_i = 1$):",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "purgatory",
+      "term": "purgatory",
+      "forms": [
+        "Purgatory"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Learning Strategy",
+      "ukIpa": "/ˈpɜː.ɡə.tər.i/",
+      "usIpa": "/ˈpɝː.ɡə.tɔːr.i/",
+      "enDef": "a state of prolonged frustration, tedium, or unproductive struggle before achieving progress",
+      "zhDef": "炼狱；漫长枯燥的煎熬期",
+      "example": "Anchoring geometric pictures before reading formal proofs keeps engineers out of textbook purgatory.",
+      "docQuote": "6. How to Re-Learn Math Without Falling Into Textbook Purgatory",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "degenerate",
+      "term": "degenerate",
+      "forms": [
+        "Degenerate"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Mathematics & Testing",
+      "ukIpa": "/dɪˈdʒen.ər.ət/",
+      "usIpa": "/dɪˈdʒen.ɚ.ət/",
+      "enDef": "representing an extreme, collapsed, or trivial boundary case in which a mathematical object loses its usual complexity",
+      "zhDef": "退化的（极端或边界条件下简化失去一般性的）",
+      "example": "Checking degenerate cases such as zero vectors or uniform distributions immediately exposes formula bugs.",
+      "docQuote": "3. Test Degenerate & Extreme Boundary Cases:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "collinear",
+      "term": "collinear",
+      "forms": [
+        "collinear"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Linear Algebra",
+      "ukIpa": "/kəˈlɪn.i.ər/",
+      "usIpa": "/koʊˈlɪn.i.ɚ/",
+      "enDef": "lying along the same straight line or linearly dependent subspace so one feature is a redundant linear combination of others",
+      "zhDef": "共线的；线性相关的",
+      "example": "Collinear input columns make ordinary least-squares matrix inversion numerically singular.",
+      "docQuote": "Rank deficiency is collinear features blowing up regression weights; high Hessian condition number is training loss NaN/oscillation; fat-tailed Pareto distributions are retry storms taking down a cluster despite low CPU averages; base-rate neglect is pager fatigue from noisy alerts.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "associative",
+      "term": "associative",
+      "forms": [
+        "associative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Linear Algebra",
+      "ukIpa": "/əˈsəʊ.si.ə.tɪv/",
+      "usIpa": "/əˈsoʊ.ʃi.eɪ.t̬ɪv/",
+      "enDef": "having the property that regrouping parentheses in a chain of operations leaves the final result unchanged: (AB)C = A(BC)",
+      "zhDef": "结合律的（改变括号分组顺序不改变最终结果的）",
+      "example": "Because matrix multiplication is associative, grouping B(Ax) instead of (BA)x slashes LoRA compute.",
+      "docQuote": "Anything you can add ($\\mathbf{u} + \\mathbf{v}$) and scale ($c\\mathbf{v}$) while obeying associative and distributive laws—including polynomials, audio waveforms, and quantum states.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "hyperplane",
+      "term": "hyperplane",
+      "forms": [
+        "hyperplane"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Geometry & Machine Learning",
+      "ukIpa": "/ˈhaɪ.pə.pleɪn/",
+      "usIpa": "/ˈhaɪ.pɚ.pleɪn/",
+      "enDef": "a flat subspace whose dimension is one less than the ambient space in which it sits",
+      "zhDef": "超平面（比所在高维空间少一维的平坦子空间）",
+      "example": "A linear classifier separates two classes in embedding space using a decision hyperplane.",
+      "docQuote": "In machine learning, if feature column $3$ equals $2 \\times \\text{col}_1 + 0.5 \\times \\text{col}_2$ (for example, storing `price_usd`, `tax_usd`, and `total_usd`), your feature matrix is linearly dependent (collinear), collapsing space onto a lower-dimensional hyperplane and blowing up naive linear regression inverses $(\\mathbf{X}^\\top \\mathbf{X})^{-1}$.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "sparsity",
+      "term": "sparsity",
+      "forms": [
+        "sparsity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Linear Algebra & ML",
+      "ukIpa": "/ˈspɑː.sə.ti/",
+      "usIpa": "/ˈspɑːr.sə.t̬i/",
+      "enDef": "the property of a vector or matrix in which most entries are zero, leaving only a small active subset",
+      "zhDef": "稀疏性（向量或矩阵中绝大多数元素为零的特性）",
+      "example": "L1 regularization promotes weight sparsity by pushing uninformative parameters to exact zero.",
+      "docQuote": "Engineers choose different norms depending on whether they want sparsity, rotational invariance, or worst-case bounds:",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "non-commutativity",
+      "term": "non-commutativity",
+      "forms": [
+        "Non-Commutativity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Linear Algebra",
+      "ukIpa": "/ˌnɒn.kəˌmjuː.təˈtɪv.ə.ti/",
+      "usIpa": "/ˌnɑːn.kəˌmjuː.t̬əˈtɪv.ə.t̬i/",
+      "enDef": "the property that changing the order of two operations produces different results (AB != BA)",
+      "zhDef": "不可交换性（运算顺序调换导致结果不同的性质）",
+      "example": "3D rotations exhibit non-commutativity, so camera transform matrices must be multiplied in strict order.",
+      "docQuote": "1. Why $\\mathbf{A}\\mathbf{B} \\neq \\mathbf{B}\\mathbf{A}$ (Non-Commutativity): Hold your phone face-up.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "determinant",
+      "term": "determinant",
+      "forms": [
+        "Determinant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Linear Algebra",
+      "ukIpa": "/dɪˈtɜː.mɪ.nənt/",
+      "usIpa": "/dɪˈtɝː.mɪ.nənt/",
+      "enDef": "the scalar value of a square matrix that measures the signed factor by which the linear map scales n-dimensional volume",
+      "zhDef": "行列式（衡量线性变换对空间体积缩放倍率与定向翻转的标量）",
+      "example": "A zero determinant indicates that a matrix squashes space flat and cannot be inverted.",
+      "docQuote": "Determinant $\\det(\\mathbf{M})$: The signed factor by which a transformation scales $n$-dimensional volume (area in 2D, volume in 3D).",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "annihilate",
+      "term": "annihilate",
+      "forms": [
+        "annihilated"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Linear Algebra",
+      "ukIpa": "/əˈnaɪ.ə.leɪt/",
+      "usIpa": "/əˈnaɪ.ə.leɪt/",
+      "enDef": "to map a non-zero vector completely to the zero vector under a linear transformation",
+      "zhDef": "零化；彻底湮灭（线性映射将非零向量压缩为零向量）",
+      "example": "Vectors in a matrix's null space are annihilated to zero, making the transformation lossy.",
+      "docQuote": "Null Space (Kernel): The set of non-zero input vectors $\\mathbf{v}$ that get completely annihilated to $\\mathbf{0}$ ($\\mathbf{M}\\mathbf{v} = \\mathbf{0}$)—the exact blind spot of the linear transformation.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Calculus & Metrics",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "consistently increasing or decreasing without reversing direction across its domain",
+      "zhDef": "单调的（全程只增不减或只减不增的）",
+      "example": "Because squared L2 distance is monotonic with cosine distance on unit vectors, both yield identical top-k rankings.",
+      "docQuote": "Because $2(1 - \\cos\\theta)$ is strictly monotonic decreasing with $\\cos\\theta$, Inner Product, Cosine Similarity, and Euclidean L2 produce the EXACT same top-$k$ neighbor ranking on unit-normalized vectors—except Inner Product skips two square-root divisions per comparison!",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "centroid",
+      "term": "centroid",
+      "forms": [
+        "centroid"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Vector Search & Clustering",
+      "ukIpa": "/ˈsen.trɔɪd/",
+      "usIpa": "/ˈsen.trɔɪd/",
+      "enDef": "the arithmetic mean position or geometric center of a set of vectors in space",
+      "zhDef": "质心；中心向量",
+      "example": "Mean-pooling an entire 3,000-word document collapses distinct topics into one blurry centroid.",
+      "docQuote": "Embedding a 3,000-word runbook averages dozens of distinct sub-topics into one blurry centroid vector ($\\frac{1}{N}\\sum \\mathbf{v}_i$) that sits halfway between everything and matches nothing sharply.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "superposition",
+      "term": "superposition",
+      "forms": [
+        "superposition"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Mechanistic Interpretability",
+      "ukIpa": "/ˌsuː.pə.pəˈzɪʃ.ən/",
+      "usIpa": "/ˌsuː.pɚ.pəˈzɪʃ.ən/",
+      "enDef": "the packing of more sparse, nearly orthogonal features into a neural layer than it has dimensions",
+      "zhDef": "叠加态表示（神经网络在有限维度中利用近似正交方向编码远超维度数的特征）",
+      "example": "High-dimensional spaces support exponentially many nearly orthogonal vectors, enabling feature superposition in LLMs.",
+      "docQuote": "Neural networks exploit this to pack tens of thousands of sparse features into $d$ neurons via superposition.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "eigenvector",
+      "term": "eigenvector",
+      "forms": [
+        "Eigenvectors",
+        "eigenvector"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Linear Algebra",
+      "ukIpa": "/ˈaɪ.ɡənˌvek.tər/",
+      "usIpa": "/ˈaɪ.ɡənˌvek.tɚ/",
+      "enDef": "a non-zero vector whose direction remains invariant under a linear transformation, changing only by a scalar eigenvalue factor",
+      "zhDef": "特征向量（在线性变换下方向不变、仅发生比例缩放的非零向量）",
+      "example": "PageRank's steady-state web authority vector is the dominant eigenvector of the link transition matrix.",
+      "docQuote": "An eigenvector $\\mathbf{v} \\neq \\mathbf{0}$ is a special axis that refuses to rotate—it only gets stretched or flipped by a scalar eigenvalue $\\lambda$:",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "bilinear",
+      "term": "bilinear",
+      "forms": [
+        "bilinear"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Attention & Linear Algebra",
+      "ukIpa": "/baɪˈlɪn.i.ər/",
+      "usIpa": "/baɪˈlɪn.i.ɚ/",
+      "enDef": "linear in each of two separate vector arguments independently, allowing asymmetric interactions such as x^T M y",
+      "zhDef": "双线性的（对两个输入向量各自保持线性的）",
+      "example": "Separate query and key projections create an asymmetric bilinear form in Transformer attention.",
+      "docQuote": "Projecting $\\mathbf{q}_i = \\mathbf{W}_Q^\\top \\mathbf{x}_i$ and $\\mathbf{k}_j = \\mathbf{W}_K^\\top \\mathbf{x}_j$ computes bilinear form $\\mathbf{x}_i^\\top (\\mathbf{W}_Q \\mathbf{W}_K^\\top) \\mathbf{x}_j$, breaking symmetry completely.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "permutation-invariant",
+      "term": "permutation-invariant",
+      "forms": [
+        "permutation-invariant"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˌpɜː.mjʊˈteɪ.ʃən ɪnˈveə.ri.ənt/",
+      "usIpa": "/ˌpɝː.mjʊˈteɪ.ʃən ɪnˈver.i.ənt/",
+      "enDef": "producing the exact same output regardless of the ordering of input elements",
+      "zhDef": "置换不变的（输入元素顺序打乱不影响输出的）",
+      "example": "Without positional encodings like RoPE, pure dot-product self-attention is permutation-invariant.",
+      "docQuote": "Raw dot-product attention is permutation-invariant—without position encoding, `\"dog bites man\"` and `\"man bites dog\"` produce the exact same attention scores!",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "broadcasting",
+      "term": "broadcasting",
+      "forms": [
+        "broadcasting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Array & Tensor Computing",
+      "ukIpa": "/ˈbrɔːd.kɑːs.tɪŋ/",
+      "usIpa": "/ˈbrɑːd.kæs.tɪŋ/",
+      "enDef": "the automatic expansion of smaller tensor dimensions to match larger compatible shapes during elementwise operations",
+      "zhDef": "广播机制（张量运算时自动对齐并扩展较小维度的规则）",
+      "example": "Annotating tensor shapes explicitly catches silent broadcasting bugs before they corrupt loss values.",
+      "docQuote": "Roughly 80% of linear algebra bugs are silent unintended broadcasting or transposed axes.",
+      "sourceModule": "01-LINEAR-ALGEBRA-VECTORS-AND-EMBEDDINGS"
+    },
+    {
+      "id": "tractable",
+      "term": "tractable",
+      "forms": [
+        "Tractable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Algorithms & Optimization",
+      "ukIpa": "/ˈtræk.tə.bəl/",
+      "usIpa": "/ˈtræk.tə.bəl/",
+      "enDef": "feasible to compute or solve within practical time and memory budgets",
+      "zhDef": "易处理的；计算上可行的",
+      "example": "First-order gradients are tractable in billion-parameter networks, whereas dense Hessians are not.",
+      "docQuote": "Tractable! 1 backward pass $\\approx 2\\times$ forward pass",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "curvature",
+      "term": "curvature",
+      "forms": [
+        "curvature"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Optimization Landscapes",
+      "ukIpa": "/ˈkɜː.və.tʃər/",
+      "usIpa": "/ˈkɝː.və.tʃɚ/",
+      "enDef": "the rate at which a curve or loss surface bends, captured by second-order derivatives",
+      "zhDef": "曲率（二阶导数所刻画的曲面弯曲程度）",
+      "example": "The Hessian matrix encodes local curvature across every parameter direction.",
+      "docQuote": "Local curvature ($H_{ij} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}$): distinguishes bowls, flat plateaus, and saddle points",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "saddle-point",
+      "term": "saddle point",
+      "forms": [
+        "saddle points"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Multivariable Calculus",
+      "ukIpa": "/ˈsæd.əl ˌpɔɪnt/",
+      "usIpa": "/ˈsæd.əl ˌpɔɪnt/",
+      "enDef": "a stationary point where the gradient is zero that curves upward along some axes and downward along others",
+      "zhDef": "鞍点（梯度为零但在不同方向上凹凸相反的驻点）",
+      "example": "In high-dimensional neural loss surfaces, zero-gradient points are almost always saddle points rather than local minima.",
+      "docQuote": "Local curvature ($H_{ij} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}$): distinguishes bowls, flat plateaus, and saddle points",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "finite-differences",
+      "term": "finite differences",
+      "forms": [
+        "Finite Differences"
+      ],
+      "pos": "noun [pl.]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Numerical Differentiation",
+      "ukIpa": "/ˈfaɪ.naɪt ˈdɪf.ər.ən.sɪz/",
+      "usIpa": "/ˈfaɪ.naɪt ˈdɪf.ɚ.ən.sɪz/",
+      "enDef": "a numerical approximation of derivatives obtained by perturbing each input by a small step epsilon and measuring output change",
+      "zhDef": "有限差分（通过微小扰动输入并测量输出变化来近似导数的方法）",
+      "example": "Finite differences provide an indispensable unit-test sanity check for verifying analytical gradients.",
+      "docQuote": "Why not estimate the gradient the obvious software-testing way—perturbing one weight at a time by $\\epsilon = 10^{-5}$ (Finite Differences)?",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "unimpeded",
+      "term": "unimpeded",
+      "forms": [
+        "Unimpeded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Deep Learning Architecture",
+      "ukIpa": "/ˌʌn.ɪmˈpiː.dɪd/",
+      "usIpa": "/ˌʌn.ɪmˈpiː.dɪd/",
+      "enDef": "able to flow or proceed freely without obstruction or attenuation",
+      "zhDef": "畅通无阻的；无衰减通过的",
+      "example": "Residual skip connections create an unimpeded gradient highway straight back to early transformer layers.",
+      "docQuote": "Highway: 1.0 * dL/dy<br/>Unimpeded Gradient",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "ill-conditioned",
+      "term": "ill-conditioned",
+      "forms": [
+        "ill-conditioned"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Numerical Optimization",
+      "ukIpa": "/ˌɪl.kənˈdɪʃ.ənd/",
+      "usIpa": "/ˌɪl.kənˈdɪʃ.ənd/",
+      "enDef": "having wildly different curvatures or singular values across axes (high condition number), causing instability or slow convergence",
+      "zhDef": "病态条件的（不同方向曲率悬殊、条件数极大的）",
+      "example": "AdamW navigates ill-conditioned ravines smoothly by normalizing step sizes per coordinate.",
+      "docQuote": "Because high-dimensional loss landscapes are ill-conditioned narrow canyons, not round cereal bowls.",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "Decouples"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optimization & Systems",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate two mechanisms or variables so each can operate independently without distorting the other",
+      "zhDef": "解耦（将两个机制分离以免相互干扰）",
+      "example": "AdamW decouples weight decay from adaptive gradient scaling to improve generalization.",
+      "docQuote": "Decouples weight shrinkage ($\\lambda$) from adaptive gradient normalization",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "truncate",
+      "term": "truncate",
+      "forms": [
+        "truncates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Numerical Analysis",
+      "ukIpa": "/trʌŋˈkeɪt/",
+      "usIpa": "/ˈtrʌŋ.keɪt/",
+      "enDef": "to cut off higher-order terms or trailing digits after a chosen point",
+      "zhDef": "截断（舍去高阶项或尾部数字）",
+      "example": "Forward Euler integration truncates the Taylor series after the first derivative, causing energy drift.",
+      "docQuote": "Forward Euler integration (`pos += vel * dt`) truncates Taylor at $O(\\Delta t)$, leaking energy so orbiting planets spiral outward!",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "surprisal",
+      "term": "surprisal",
+      "forms": [
+        "Surprisal",
+        "surprisal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Information Theory",
+      "ukIpa": "/səˈpraɪ.zəl/",
+      "usIpa": "/sɚˈpraɪ.zəl/",
+      "enDef": "the information content of an observed event, defined as -log2 P(x) bits",
+      "zhDef": "惊奇度；自信息量（-log2 P(x) 比特）",
+      "example": "Rare events carry high surprisal, whereas deterministic outcomes carry zero bits of surprise.",
+      "docQuote": "Assign prefix-free Huffman codes matching each symbol's exact surprisal length: `OK -> 0` ($1\\text{ bit}$), `WARN -> 10` ($2\\text{ bits}$), `RETRY -> 110` ($3\\text{ bits}$), `FATAL -> 111` ($3\\text{ bits}$).",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "perplexity",
+      "term": "perplexity",
+      "forms": [
+        "Perplexity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Language Modeling",
+      "ukIpa": "/pəˈplek.sə.ti/",
+      "usIpa": "/pɚˈplek.sə.t̬i/",
+      "enDef": "two raised to the power of cross-entropy, measuring a language model's effective branching uncertainty per token",
+      "zhDef": "困惑度（交叉熵的指数，衡量语言模型每词元的等效分支不确定性）",
+      "example": "A perplexity of 12 means the model is as uncertain at each step as rolling a fair 12-sided die.",
+      "docQuote": "Perplexity $\\text{PPL}(P, Q)$",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "kl-divergence",
+      "term": "KL divergence",
+      "forms": [
+        "KL Divergence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Information Theory",
+      "ukIpa": "/ˌkeɪˈel daɪˈvɜː.dʒəns/",
+      "usIpa": "/ˌkeɪˈel daɪˈvɝː.dʒəns/",
+      "enDef": "the asymmetric measure of extra bits wasted when encoding draws from true distribution P using an approximate distribution Q",
+      "zhDef": "KL 散度；相对熵（用近似分布 Q 编码真实分布 P 时额外浪费的比特数）",
+      "example": "Minimizing cross-entropy during training is mathematically equivalent to driving KL divergence toward zero.",
+      "docQuote": "1. Minimizing Cross-Entropy Equals Minimizing KL Divergence:",
+      "sourceModule": "02-CALCULUS-OPTIMIZATION-AND-INFORMATION-THEORY"
+    },
+    {
+      "id": "stochastic",
+      "term": "stochastic",
+      "forms": [
+        "stochastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Probability & Queuing",
+      "ukIpa": "/stəˈkæs.tɪk/",
+      "usIpa": "/stoʊˈkæs.tɪk/",
+      "enDef": "involving random variables or probabilistic processes that cannot be predicted deterministically",
+      "zhDef": "随机的；受概率过程支配的",
+      "example": "Production traffic arrives as a stochastic process with bursts that cause nonlinear queue delays.",
+      "docQuote": "Software engineers spend all day inside deterministic compilers where `2 + 2 == 4` every time, yet deploy systems and make career/capital bets inside a stochastic world governed by conditional probabilities, fat-tailed cascades, and selection biases.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "asymptomatic",
+      "term": "asymptomatic",
+      "forms": [
+        "asymptomatic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Bayesian Screening",
+      "ukIpa": "/ˌeɪ.sɪmp.təˈmæt.ɪk/",
+      "usIpa": "/ˌeɪ.sɪmp.t̬əˈmæt̬.ɪk/",
+      "enDef": "showing no outward symptoms of a condition or disease",
+      "zhDef": "无症状的",
+      "example": "Screening asymptomatic low-risk populations produces many false positives unless prior base rates are respected.",
+      "docQuote": "Suppose you take a routine screening test for a serious condition that affects $1$ in $1,000$ asymptomatic 32-year-olds ($P(H) = 0.001$):",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "swamp",
+      "term": "swamp",
+      "forms": [
+        "swamped"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Bayesian Inference",
+      "ukIpa": "/swɒmp/",
+      "usIpa": "/swɑːmp/",
+      "enDef": "to overwhelm or outweigh another signal completely by sheer volume or magnitude",
+      "zhDef": "淹没；压倒（某信号被压倒性数量或基率所掩盖）",
+      "example": "A rare 1-in-1,000 base rate swamped the 99%-accurate test, leaving 91% of positives false.",
+      "docQuote": "The rare base rate ($1 : 999$) swamped a single $99\\times$ test.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "preferential-attachment",
+      "term": "preferential attachment",
+      "forms": [
+        "Preferential attachment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Network & Power-Law Dynamics",
+      "ukIpa": "/ˌpref.ərˈen.ʃəl əˈtætʃ.mənt/",
+      "usIpa": "/ˌpref.ɚˈen.ʃəl əˈtætʃ.mənt/",
+      "enDef": "a generative process in which new links or resources accrue disproportionately to nodes that already hold the most",
+      "zhDef": "优先连接；马太效应（资源倾向于流向已占据优势节点的机制）",
+      "example": "Preferential attachment explains why open-source stars and SaaS market shares follow fat-tailed Pareto distributions.",
+      "docQuote": "Preferential attachment / self-reinforcing cascades (\"rich get richer\", queuing retry avalanches)",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "hyperbolically",
+      "term": "hyperbolically",
+      "forms": [
+        "hyperbolically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Queueing Theory",
+      "ukIpa": "/ˌhaɪ.pəˈbɒl.ɪk.li/",
+      "usIpa": "/ˌhaɪ.pɚˈbɑː.lɪk.li/",
+      "enDef": "growing along a 1/(1 - rho) hyperbola that shoots toward infinity as utilization approaches 100%",
+      "zhDef": "呈双曲线式急剧地（逼近饱和点时呈 1/(1-ρ) 爆炸式增长）",
+      "example": "Queue wait times explode hyperbolically once server utilization climbs past 85 percent.",
+      "docQuote": "When arrivals or service times have random variance ($c_a^2, c_s^2 > 0$) and server utilization is $\\rho = \\lambda / \\mu \\in [0, 1)$, expected queue wait time explodes hyperbolically as $\\rho \\to 1$:",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "diverge",
+      "term": "diverge",
+      "forms": [
+        "diverges"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Ergodicity & Analysis",
+      "ukIpa": "/daɪˈvɜːdʒ/",
+      "usIpa": "/daɪˈvɝːdʒ/",
+      "enDef": "to separate progressively and move away from one another or from a finite limit",
+      "zhDef": "发散；出现显著分歧",
+      "example": "In multiplicative games with zero-wealth traps, time average diverges sharply from ensemble average.",
+      "docQuote": "Whenever a game is multiplicative over time and contains an absorbing barrier (zero capital, career reputation destruction, burnout health collapse, production data deletion), time average diverges violently from ensemble average—a property physicists call non-ergodicity.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "gut-wrenching",
+      "term": "gut-wrenching",
+      "forms": [
+        "gut-wrenching"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Risk Psychology",
+      "ukIpa": "/ˈɡʌtˌren.tʃɪŋ/",
+      "usIpa": "/ˈɡʌtˌren.tʃɪŋ/",
+      "enDef": "extremely distressing or nerve-racking to endure emotionally",
+      "zhDef": "令人揪心的；极其煎熬的",
+      "example": "Full-Kelly sizing maximizes long-run growth at the cost of gut-wrenching 50% interim drawdowns.",
+      "docQuote": "Theoretical maximum compounding, but endures gut-wrenching $50\\%+$ temporary drawdowns",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "stratify",
+      "term": "stratify",
+      "forms": [
+        "Stratify",
+        "stratifying"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Causal Inference",
+      "ukIpa": "/ˈstræt.ɪ.faɪ/",
+      "usIpa": "/ˈstræt̬.ə.faɪ/",
+      "enDef": "to partition a dataset into homogeneous subgroups by a confounding variable before comparing metrics",
+      "zhDef": "分层（按混杂变量将数据划分为同质子群后再作比较）",
+      "example": "Always stratify conversion metrics by device type and traffic source to avoid Simpson's paradox.",
+      "docQuote": "Stratify metrics by causal confounders (device, region, tenant tier) before aggregating",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "confounding-variable",
+      "term": "confounding variable",
+      "forms": [
+        "confounding variable"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Statistics & Causal Inference",
+      "ukIpa": "/kənˈfaʊn.dɪŋ ˈveə.ri.ə.bəl/",
+      "usIpa": "/kənˈfaʊn.dɪŋ ˈver.i.ə.bəl/",
+      "enDef": "a hidden or unadjusted third factor that influences both the treatment assignment and the measured outcome, creating spurious correlations",
+      "zhDef": "混杂变量（同时影响分组与结果从而扭曲因果关系的第三变量）",
+      "example": "Traffic difficulty acted as a confounding variable that made a better search engine look worse in aggregate.",
+      "docQuote": "Here `Platform Difficulty` is a confounding variable.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Statistics & Systems",
+      "ukIpa": "/ˌhet.ər.əʊˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "composed of diverse, non-uniform elements or subgroups with different baseline distributions",
+      "zhDef": "异质的；各组成部分性质不同的",
+      "example": "Aggregating latency across heterogeneous mobile and desktop tiers masks real per-segment improvements.",
+      "docQuote": "Never aggregate conversion, latency, or mortality rates across heterogeneous tiers without stratifying by causal confounders.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "cargo-cult",
+      "term": "cargo-cult",
+      "forms": [
+        "cargo-cult"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Engineering Culture",
+      "ukIpa": "/ˈkɑː.ɡəʊ ˌkʌlt/",
+      "usIpa": "/ˈkɑːr.ɡoʊ ˌkʌlt/",
+      "enDef": "imitating the superficial rituals or processes of success without understanding the underlying causal mechanism",
+      "zhDef": "货物崇拜式的（盲目模仿表面仪式而不明因果机制的）",
+      "example": "Mistaking regression to the mean for proof that a new status meeting fixed latency is pure cargo-cult thinking.",
+      "docQuote": "Management declares the spreadsheet a triumph and keeps it forever—pure cargo-cult superstition caused by regression to the mean.",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    },
+    {
+      "id": "regression-to-the-mean",
+      "term": "regression to the mean",
+      "forms": [
+        "Regression to the Mean",
+        "regression to the mean"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Statistics",
+      "ukIpa": "/rɪˈɡreʃ.ən tə ðə ˈmiːn/",
+      "usIpa": "/rɪˈɡreʃ.ən tə ðə ˈmiːn/",
+      "enDef": "the statistical tendency for an extreme random outlier measurement to be followed by a measurement closer to the long-run average",
+      "zhDef": "均值回归（极端随机异常值之后的观测天然向均值靠拢的统计现象）",
+      "example": "Without an untreated control group, regression to the mean makes any post-outage ritual look magically effective.",
+      "docQuote": "4. Regression to the Mean",
+      "sourceModule": "03-PROBABILITY-BAYES-AND-REAL-LIFE-DECISIONS"
+    }
+  ]
+}

@@ -1,0 +1,1039 @@
+{
+  "category": "embedded-iot",
+  "title": "Embedded Systems & IoT Glossary",
+  "description": "Cambridge-grade bilingual lexicon of microcontroller architecture, bare-metal firmware, serial buses, RTOS concurrency, IoT messaging, TinyML, and safety-critical embedded Linux.",
+  "entries": [
+    {
+      "id": "microcontroller",
+      "term": "microcontroller",
+      "forms": [
+        "microcontroller",
+        "microcontrollers",
+        "MCU"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˌmaɪ.krəʊ.kənˈtrəʊ.lər/",
+      "usIpa": "/ˌmaɪ.kroʊ.kənˈtroʊ.lər/",
+      "enDef": "a compact integrated circuit containing a processor core, memory, and programmable input/output peripherals on a single chip",
+      "zhDef": "微控制器；单片机（集成处理器核心、片上存储与外设的单芯片系统）",
+      "example": "A microcontroller trades raw clock speed for deterministic real-time control and microwatt sleep modes.",
+      "docQuote": "A microcontroller is a microprocessor plus memory plus peripherals, all\non one die.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "bare-metal",
+      "term": "bare-metal",
+      "forms": [
+        "bare-metal",
+        "Bare-metal"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˌbeəˈmet.əl/",
+      "usIpa": "/ˌberˈmet̬.əl/",
+      "enDef": "executing directly on physical hardware without an intervening operating system or hypervisor layer",
+      "zhDef": "裸机的（无操作系统直接运行在硬件上的）",
+      "example": "Bare-metal firmware must initialize the stack pointer and clock tree before calling main().",
+      "docQuote": "Bare-metal programming means writing firmware that runs directly on hardware with no\noperating system.",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "peripheral",
+      "term": "peripheral",
+      "forms": [
+        "peripheral",
+        "peripherals",
+        "Peripherals"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/pəˈrɪf.ər.əl/",
+      "usIpa": "/pəˈrɪf.ər.əl/",
+      "enDef": "an auxiliary hardware module—either on-chip or external—such as a timer, UART, ADC, or GPIO controller that interfaces with the CPU",
+      "zhDef": "外设；外围设备（如定时器、串口、模数转换器等硬件模块）",
+      "example": "Each on-chip peripheral exposes a dedicated block of special function registers at a fixed base address.",
+      "docQuote": "Each peripheral (GPIO, UART,\nTimer) has a block of SFRs controlling its behavior.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic",
+        "Deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.mɪˈnɪs.tɪk/",
+      "enDef": "producing predictable, repeatable timing and outputs with bounded worst-case latency across every execution",
+      "zhDef": "确定性的（具有可预测、有界最坏延迟的）",
+      "example": "Motor control loops require deterministic interrupt response times measured in microseconds.",
+      "docQuote": "A Real-Time Operating System (RTOS) solves these problems by providing deterministic multitasking on resource-constrained hardware.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "non-volatile",
+      "term": "non-volatile",
+      "forms": [
+        "non-volatile",
+        "Non-volatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˌnɒnˈvɒl.ə.taɪl/",
+      "usIpa": "/ˌnɑːnˈvɑː.lə.t̬əl/",
+      "enDef": "retaining stored data and program instructions even when electrical power is removed",
+      "zhDef": "非易失性的（断电后仍能保存数据的）",
+      "example": "Firmware images reside in non-volatile Flash memory while runtime variables live in SRAM.",
+      "docQuote": "Microcontrollers use a mix of volatile and non-volatile memories, each with different\nspeeds, sizes, and endurance characteristics.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "endurance",
+      "term": "endurance",
+      "forms": [
+        "endurance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ɪnˈdjʊə.rəns/",
+      "usIpa": "/ɪnˈdʊr.əns/",
+      "enDef": "the maximum number of program/erase cycles a non-volatile memory cell or sector can withstand before degrading",
+      "zhDef": "擦写寿命；耐久度（非易失性存储器可承受的擦写次数上限）",
+      "example": "Wear leveling distributes log writes across sectors so no single Flash page exceeds its write endurance.",
+      "docQuote": "Write endurance: typically 10,000 cycles per sector.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "instruction-set-architecture",
+      "term": "instruction set architecture",
+      "forms": [
+        "Instruction Set Architecture",
+        "ISA"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ɪnˈstrʌk.ʃən set ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ɪnˈstrʌk.ʃən set ˈɑːr.kə.tek.tʃɚ/",
+      "enDef": "the abstract interface between hardware and software defining supported instructions, registers, addressing modes, and memory model",
+      "zhDef": "指令集架构（定义处理器指令、寄存器与寻址模式的软硬件接口）",
+      "example": "Because RISC-V is an open-source ISA, silicon vendors can build custom extensions without paying royalties.",
+      "docQuote": "An open-source Instruction Set Architecture (ISA). Unlike ARM, there are no license fees.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "volatile-qualifier",
+      "term": "volatile",
+      "forms": [
+        "volatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈvɒl.ə.taɪl/",
+      "usIpa": "/ˈvɑː.lə.t̬əl/",
+      "enDef": "in C/C++, a type qualifier warning the compiler that a memory location may change asynchronously outside the current execution flow",
+      "zhDef": "易变的（C/C++关键字，禁止编译器优化或缓存硬件寄存器的读写）",
+      "example": "Omitting volatile on a status register pointer allows the optimizer to hoist the read out of the polling loop.",
+      "docQuote": "The `volatile` keyword is essential -- it tells the compiler the value at this address\ncan change outside the program's control (hardware can modify it).",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "read-modify-write",
+      "term": "read-modify-write",
+      "forms": [
+        "read-modify-write"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˌriːd ˈmɒd.ɪ.faɪ raɪt/",
+      "usIpa": "/ˌriːd ˈmɑː.də.faɪ raɪt/",
+      "enDef": "a three-step sequence that loads a register, alters specific bits, and stores the result back, creating a race window if interrupted",
+      "zhDef": "读-改-写操作（先读取再修改位最后写回，在中断并发下易引发竞态）",
+      "example": "Using the atomic BSRR register avoids a read-modify-write race condition when toggling pins from an ISR.",
+      "docQuote": "Writing to ODR is a read-modify-write operation: read current value, change one bit,\nwrite back.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "atomic",
+      "term": "atomic",
+      "forms": [
+        "atomic",
+        "atomically",
+        "Atomic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/əˈtɒm.ɪk/",
+      "usIpa": "/əˈtɑː.mɪk/",
+      "enDef": "completing in a single indivisible hardware or software operation that cannot be preempted or observed half-finished",
+      "zhDef": "原子的（不可分割、不会被中断打断的）",
+      "example": "Writing to the bit set/reset register updates a single GPIO pin atomically without touching neighboring pins.",
+      "docQuote": "BSRR is a write-only register that atomically sets or resets\nindividual bits -- no read-modify-write needed.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "phase-locked-loop",
+      "term": "phase-locked loop",
+      "forms": [
+        "Phase-Locked Loop",
+        "PLL"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/feɪz lɒkt ˈluːp/",
+      "usIpa": "/feɪz lɑːkt ˈluːp/",
+      "enDef": "a closed-loop frequency control circuit that multiplies and locks an internal oscillator to a reference crystal clock",
+      "zhDef": "锁相环（将参考晶振频率倍频并锁定输出高频时钟的电路）",
+      "example": "We configure the PLL to multiply an 8 MHz external crystal up to a 168 MHz system clock.",
+      "docQuote": "The PLL multiplies a source clock to produce higher frequencies.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "vector-table",
+      "term": "vector table",
+      "forms": [
+        "vector table",
+        "Vector Table"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈvek.tər ˈteɪ.bəl/",
+      "usIpa": "/ˈvek.tɚ ˈteɪ.bəl/",
+      "enDef": "a contiguous table of initial stack pointer and exception-handler addresses placed at the base of Flash memory",
+      "zhDef": "中断向量表（存放初始栈指针与各类异常/中断入口地址的指针数组）",
+      "example": "On reset, the Cortex-M core reads the first two words of the vector table to load MSP and PC.",
+      "docQuote": "The vector table is an array of function pointers stored at the beginning of Flash. It\ntells the CPU where to jump for each exception and interrupt.",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "firmware",
+      "term": "firmware",
+      "forms": [
+        "firmware"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈfɜːm.weər/",
+      "usIpa": "/ˈfɝːm.wer/",
+      "enDef": "low-level software permanently programmed into a device's non-volatile memory to control its hardware directly",
+      "zhDef": "固件（烧录在非易失性存储器中直接控制硬件的底层软件）",
+      "example": "The bootloader verifies the cryptographic signature of the new firmware image before jumping to it.",
+      "docQuote": "This chapter equips you with the knowledge to write,\nlink, and debug firmware from the reset vector to a running application.",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "startup-sequence",
+      "term": "startup sequence",
+      "forms": [
+        "startup sequence"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈstɑːt.ʌp ˈsiː.kwəns/",
+      "usIpa": "/ˈstɑːrt̬.ʌp ˈsiː.kwəns/",
+      "enDef": "the deterministic chain of hardware and low-level initialization steps executed between power-on reset and application entry",
+      "zhDef": "启动序列（从上电复位到进入主程序前的硬件与内存初始化流程）",
+      "example": "Understanding the startup sequence helps diagnose crashes that occur before main() is ever reached.",
+      "docQuote": "When power is applied to a Cortex-M microcontroller, the hardware performs a fixed\nsequence before any of your code runs.",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "zero-fill",
+      "term": "zero-fill",
+      "forms": [
+        "zero-fill",
+        "Zero-fill",
+        "zero-filled"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈzɪə.rəʊ fɪl/",
+      "usIpa": "/ˈzɪr.oʊ fɪl/",
+      "enDef": "to overwrite a region of memory with zero bytes during initialization",
+      "zhDef": "清零；零填充（在启动阶段将未初始化数据段内存置零）",
+      "example": "Reset_Handler must zero-fill the .bss section in SRAM to satisfy the C standard.",
+      "docQuote": "The\nstartup code must zero-fill the .bss section in SRAM to satisfy this guarantee.",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "memory-mapped-io",
+      "term": "memory-mapped I/O",
+      "forms": [
+        "Memory-Mapped I/O",
+        "Memory-mapped I/O"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈmem.ər.i mæpt ˌaɪˈəʊ/",
+      "usIpa": "/ˈmem.ɚ.i mæpt ˌaɪˈoʊ/",
+      "enDef": "an addressing scheme where peripheral control registers share the same address space as RAM and are accessed via normal loads and stores",
+      "zhDef": "内存映射I/O（外设寄存器与内存共用统一地址空间的寻址机制）",
+      "example": "With memory-mapped I/O, toggling an LED is just a pointer dereference to a peripheral address.",
+      "docQuote": "There is no special I/O instruction -- you use the same `load` and `store`\ninstructions used for RAM.",
+      "sourceModule": "01-MICROCONTROLLER-FUNDAMENTALS"
+    },
+    {
+      "id": "polling",
+      "term": "polling",
+      "forms": [
+        "polling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Microcontrollers & Bare-Metal",
+      "ukIpa": "/ˈpəʊ.lɪŋ/",
+      "usIpa": "/ˈpoʊ.lɪŋ/",
+      "enDef": "repeatedly reading a status flag or hardware pin in a loop until a condition becomes true",
+      "zhDef": "轮询（在循环中反复检查硬件状态标志直至就绪）",
+      "example": "Tight polling wastes CPU cycles and battery power compared to sleeping until an interrupt fires.",
+      "docQuote": "Consider reading a GPIO input register in a polling loop:",
+      "sourceModule": "02-BARE-METAL-PROGRAMMING"
+    },
+    {
+      "id": "asynchronous",
+      "term": "asynchronous",
+      "forms": [
+        "asynchronous",
+        "Asynchronous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/eɪˈsɪŋ.krə.nəs/",
+      "usIpa": "/eɪˈsɪŋ.krə.nəs/",
+      "enDef": "operating without a shared clock signal, relying instead on agreed timing and framing bits to synchronize data",
+      "zhDef": "异步的（不共享时钟线、依靠约定波特率与起止位同步的）",
+      "example": "UART is an asynchronous serial protocol requiring both endpoints to match their baud rates within a few percent.",
+      "docQuote": "Two devices communicate over two wires (TX and RX)\nwith no shared clock -- hence \"asynchronous.\"",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "baud-rate",
+      "term": "baud rate",
+      "forms": [
+        "baud rate",
+        "Baud Rate",
+        "baud"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˈbɔːd reɪt/",
+      "usIpa": "/ˈbɑːd reɪt/",
+      "enDef": "the rate at which signal transitions or symbols are transmitted per second over a serial link",
+      "zhDef": "波特率（串行通信中每秒传输的符号或码元速率）",
+      "example": "At a baud rate of 115,200, each UART bit lasts approximately 8.68 microseconds.",
+      "docQuote": "Both sides must agree on the baud rate\nbefore communication begins.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "framing-error",
+      "term": "framing error",
+      "forms": [
+        "framing errors",
+        "framing error"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "telecommunications",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˈfreɪ.mɪŋ ˈer.ər/",
+      "usIpa": "/ˈfreɪ.mɪŋ ˈer.ɚ/",
+      "enDef": "a serial reception fault occurring when the expected stop bit is not detected at the proper bit interval due to clock drift or noise",
+      "zhDef": "帧错误（因时钟漂移或噪声导致未在预期时刻检测到停止位的通信错误）",
+      "example": "An uncalibrated internal RC oscillator drifting beyond 4% often triggers UART framing errors.",
+      "docQuote": "If the clocks differ by more than about 3-5%, bits will be\nsampled at the wrong time, causing framing errors.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "parity-bit",
+      "term": "parity bit",
+      "forms": [
+        "Parity Bit",
+        "parity bit"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˈpær.ə.ti bɪt/",
+      "usIpa": "/ˈper.ə.t̬i bɪt/",
+      "enDef": "an extra bit appended to a data word to make the total count of one-bits either even or odd for single-bit error detection",
+      "zhDef": "奇偶校验位（附加在数据位后用于检测单比特错误的冗余位）",
+      "example": "Most modern microcontroller debug consoles use 8N1 framing with no parity bit.",
+      "docQuote": "Parity detects single-bit errors but cannot correct them. For robust communication, use\nchecksums or CRC in the application protocol.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "differential",
+      "term": "differential",
+      "forms": [
+        "differential",
+        "Differential"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˌdɪf.əˈren.ʃəl/",
+      "usIpa": "/ˌdɪf.əˈren.ʃəl/",
+      "enDef": "transmitting a signal as the voltage difference between two complementary wires to reject common-mode electromagnetic noise",
+      "zhDef": "差分的（通过两条互补信号线的电压差传输以抑制共模噪声的）",
+      "example": "RS-485 uses differential signaling to achieve reliable communication over 1,200-meter factory runs.",
+      "docQuote": "RS-485: 0-1200 m, industrial bus, multi-drop, differential (noise immune)",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "full-duplex",
+      "term": "full-duplex",
+      "forms": [
+        "full-duplex",
+        "Full-Duplex"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˌfʊl ˈdjuː.pleks/",
+      "usIpa": "/ˌfʊl ˈduː.pleks/",
+      "enDef": "capable of transmitting and receiving data simultaneously in both directions over separate signal lines",
+      "zhDef": "全双工的（可同时双向收发数据的）",
+      "example": "Because SPI uses separate MOSI and MISO lines, every clock cycle performs a full-duplex byte exchange.",
+      "docQuote": "SPI is inherently full-duplex: the master sends one byte on MOSI while simultaneously\nreceiving one byte on MISO.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "half-duplex",
+      "term": "half-duplex",
+      "forms": [
+        "half-duplex"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˌhɑːf ˈdjuː.pleks/",
+      "usIpa": "/ˌhæf ˈduː.pleks/",
+      "enDef": "supporting bidirectional communication over a shared wire, but only in one direction at a time",
+      "zhDef": "半双工的（支持双向通信但同一时刻只能单向传输的）",
+      "example": "I2C is a half-duplex bus because master and slave share the single SDA data line.",
+      "docQuote": "I2C is a two-wire, synchronous, half-duplex, multi-master bus.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "pull-up-resistor",
+      "term": "pull-up resistor",
+      "forms": [
+        "pull-up resistors",
+        "Pull-up"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Serial Buses & Peripherals",
+      "ukIpa": "/ˈpʊl ʌp rɪˈzɪs.tər/",
+      "usIpa": "/ˈpʊl ʌp rɪˈzɪs.tɚ/",
+      "enDef": "a resistor connecting a signal line to the positive supply rail so the line defaults to logic HIGH when no open-drain driver pulls it low",
+      "zhDef": "上拉电阻（将总线默认拉至高电平以配合开漏输出的电阻）",
+      "example": "Without external pull-up resistors on SDA and SCL, an I2C bus cannot return to logic high.",
+      "docQuote": "It uses only two lines\n(SDA and SCL) with pull-up resistors, making it ideal for connecting many low-speed\nperipherals with minimal wiring.",
+      "sourceModule": "03-SERIAL-PROTOCOLS"
+    },
+    {
+      "id": "ubiquitous",
+      "term": "ubiquitous",
+      "forms": [
+        "ubiquitous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/juːˈbɪk.wɪ.təs/",
+      "usIpa": "/juːˈbɪk.wə.t̬əs/",
+      "enDef": "present, appearing, or found everywhere across an environment or industry",
+      "zhDef": "无处不在的；普及的",
+      "example": "WiFi has become so ubiquitous in commercial buildings that many IoT sensors connect without dedicated gateways.",
+      "docQuote": "WiFi (IEEE 802.11) is ubiquitous. Nearly every home and office has a WiFi access point.",
+      "sourceModule": "04-WIRELESS-AND-NETWORKING"
+    },
+    {
+      "id": "throughput",
+      "term": "throughput",
+      "forms": [
+        "throughput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈθruː.pʊt/",
+      "usIpa": "/ˈθruː.pʊt/",
+      "enDef": "the actual rate of useful data successfully delivered over a communication channel or processed by a system per unit time",
+      "zhDef": "吞吐量（单位时间内实际成功传输或处理的数据量）",
+      "example": "BLE trades peak throughput for ultra-low radio power consumption compared to 802.11 WiFi.",
+      "docQuote": "For IoT devices that operate within range of existing infrastructure, WiFi offers high throughput (tens of Mbps), mature security (WPA2/WPA3), and direct IP connectivity",
+      "sourceModule": "04-WIRELESS-AND-NETWORKING"
+    },
+    {
+      "id": "captive-portal",
+      "term": "captive portal",
+      "forms": [
+        "captive portal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈkæp.tɪv ˈpɔː.təl/",
+      "usIpa": "/ˈkæp.tɪv ˈpɔːr.t̬əl/",
+      "enDef": "a temporary web page served by an access point to intercept initial connections for WiFi provisioning or authentication",
+      "zhDef": "强制门户（设备在AP模式下用于配网或认证的拦截网页）",
+      "example": "During first-time setup, the smart plug boots into AP mode and serves a captive portal for entering home WiFi credentials.",
+      "docQuote": "Useful for initial configuration (captive portal) or local-only communication when no router is available.",
+      "sourceModule": "04-WIRELESS-AND-NETWORKING"
+    },
+    {
+      "id": "provisioning",
+      "term": "advertising",
+      "forms": [
+        "advertising",
+        "Advertising"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "telecommunications",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈæd.və.taɪ.zɪŋ/",
+      "usIpa": "/ˈæd.vɚ.taɪ.zɪŋ/",
+      "enDef": "in Bluetooth Low Energy, the periodic broadcasting of discovery packets on dedicated radio channels so central devices can detect a peripheral",
+      "zhDef": "广播（低功耗蓝牙外设在专用信道周期性发送发现数据包的过程）",
+      "example": "Increasing the BLE advertising interval from 100 ms to 1 second dramatically extends coin-cell battery life.",
+      "docQuote": "Advertising packets are broadcast on three dedicated channels (37, 38, 39) to minimize collision with data channels.",
+      "sourceModule": "04-WIRELESS-AND-NETWORKING"
+    },
+    {
+      "id": "pairing",
+      "term": "pairing",
+      "forms": [
+        "pairing",
+        "Pairing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈpeə.rɪŋ/",
+      "usIpa": "/ˈper.ɪŋ/",
+      "enDef": "the cryptographic exchange between two wireless devices to authenticate identity and establish encrypted link keys",
+      "zhDef": "配对（两个无线设备间交换密钥并建立加密信任链的过程）",
+      "example": "Numeric comparison pairing protects against man-in-the-middle attacks when both devices have displays.",
+      "docQuote": "Pairing establishes a secure bond between devices.",
+      "sourceModule": "04-WIRELESS-AND-NETWORKING"
+    },
+    {
+      "id": "superloop",
+      "term": "superloop",
+      "forms": [
+        "superloop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ˈsuː.pər.luːp/",
+      "usIpa": "/ˈsuː.pɚ.luːp/",
+      "enDef": "a bare-metal firmware architecture built around a single infinite while(1) loop that polls peripherals and runs tasks sequentially",
+      "zhDef": "超级循环（裸机固件中按顺序轮询外设并执行任务的单一无限主循环架构）",
+      "example": "Once network calls introduce variable blocking, a superloop suffers from severe latency coupling across unrelated features.",
+      "docQuote": "A bare-metal embedded program typically runs a single infinite loop -- the \"superloop\" -- polling peripherals and executing tasks sequentially.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "unwieldy",
+      "term": "unwieldy",
+      "forms": [
+        "unwieldy"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ʌnˈwiːl.di/",
+      "usIpa": "/ʌnˈwiːl.di/",
+      "enDef": "difficult to manage, maintain, or coordinate effectively because of growing size or structural complexity",
+      "zhDef": "笨拙难管的；臃肿失控的",
+      "example": "Without task isolation, a single-threaded firmware codebase quickly becomes unwieldy as new sensors are added.",
+      "docQuote": "This works for simple systems, but as complexity grows, the superloop becomes unwieldy.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "preemptive",
+      "term": "preemptive",
+      "forms": [
+        "preemptive",
+        "Preemptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/priˈemp.tɪv/",
+      "usIpa": "/priˈemp.tɪv/",
+      "enDef": "capable of forcibly interrupting a lower-priority running task so a higher-priority ready task can execute immediately",
+      "zhDef": "抢占式的（允许高优先级任务立即打断低优先级任务执行的）",
+      "example": "A preemptive scheduler guarantees that an urgent safety alarm task runs within one tick or ISR exit.",
+      "docQuote": "FreeRTOS uses a **priority-based preemptive scheduler**. The highest-priority ready task always runs.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "undesirable variation in the period or latency of a periodic task, interrupt, or clock signal",
+      "zhDef": "抖动（周期性任务或信号在时间间隔上的不稳定偏差）",
+      "example": "Variable-duration cloud uploads inside a superloop introduce unacceptable timing jitter into PID control loops.",
+      "docQuote": "The loop period varies with execution path, making precise periodic tasks difficult.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "context-switch",
+      "term": "context switch",
+      "forms": [
+        "context switch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ˈkɒn.tekst swɪtʃ/",
+      "usIpa": "/ˈkɑːn.tekst swɪtʃ/",
+      "enDef": "the kernel operation of saving the CPU registers and stack state of the current task and restoring those of the next scheduled task",
+      "zhDef": "上下文切换（内核保存当前任务寄存器与栈状态并恢复下一任务状态的过程）",
+      "example": "On Cortex-M, FreeRTOS uses the PendSV exception to perform a clean context switch after all ISRs finish.",
+      "docQuote": "Triggers a context switch if a higher-priority task became ready",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "time-slicing",
+      "term": "time-slicing",
+      "forms": [
+        "time-sliced",
+        "Time Slicing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ˈtaɪm ˌslaɪ.sɪŋ/",
+      "usIpa": "/ˈtaɪm ˌslaɪ.sɪŋ/",
+      "enDef": "sharing CPU execution time equally among multiple ready tasks of the same priority in fixed round-robin intervals",
+      "zhDef": "时间片轮转（同优先级就绪任务按固定时间片轮流共享CPU的调度方式）",
+      "example": "With time-slicing enabled, two equal-priority worker tasks alternate at each RTOS tick.",
+      "docQuote": "If two tasks share the same priority, they are time-sliced (round-robin) if `configUSE_TIME_SLICING` is enabled.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "binary-semaphore",
+      "term": "binary semaphore",
+      "forms": [
+        "binary semaphore",
+        "binary semaphores"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/ˈbaɪ.nər.i ˈsem.ə.fɔːr/",
+      "usIpa": "/ˈbaɪ.nə.ri ˈsem.ə.fɔːr/",
+      "enDef": "a synchronization primitive with two states—taken or given—commonly used to wake a deferred task from an interrupt handler",
+      "zhDef": "二值信号量（仅含0/1两种状态、常用于中断向任务发信号的同步原语）",
+      "example": "The GPIO interrupt gives a binary semaphore so the heavy debouncing logic can run in task context.",
+      "docQuote": "A binary semaphore is a signaling mechanism with two states: taken (0) and given (1). It is commonly used for ISR-to-task signaling:",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "priority-inversion",
+      "term": "priority inversion",
+      "forms": [
+        "priority inversion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/praɪˈɒr.ə.ti ɪnˈvɜː.ʒən/",
+      "usIpa": "/praɪˈɔːr.ə.t̬i ɪnˈvɝː.ʒən/",
+      "enDef": "a scheduling hazard in which a high-priority task is indirectly blocked by medium-priority tasks because a low-priority task holds a needed lock",
+      "zhDef": "优先级反转（高优先级任务因等待低优先级任务持有的锁而被中优先级任务间接阻塞的现象）",
+      "example": "Priority inheritance on FreeRTOS mutexes mitigates unbounded priority inversion on shared buses.",
+      "docQuote": "Binary semaphores lack priority inheritance and can cause priority inversion.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "priority-inheritance",
+      "term": "priority inheritance",
+      "forms": [
+        "priority inheritance",
+        "Priority Inheritance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "RTOS & Concurrency",
+      "ukIpa": "/praɪˈɒr.ə.ti ɪnˈher.ɪ.təns/",
+      "usIpa": "/praɪˈɔːr.ə.t̬i ɪnˈher.ɪ.t̬əns/",
+      "enDef": "a mutex protocol that temporarily elevates a lock-holding task's priority to match the highest-priority task waiting on that mutex",
+      "zhDef": "优先级继承（临时将持锁低优先级任务提升至等待者最高优先级以防反转的机制）",
+      "example": "Always guard shared I2C transactions with a mutex so priority inheritance prevents bus starvation.",
+      "docQuote": "If a low-priority task holds a mutex and a high-priority task tries to take it, the low-priority task is temporarily boosted to the high-priority level to prevent priority inversion.",
+      "sourceModule": "05-RTOS-FUNDAMENTALS"
+    },
+    {
+      "id": "publish-subscribe",
+      "term": "publish-subscribe",
+      "forms": [
+        "publish-subscribe"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈpʌb.lɪʃ səbˈskraɪb/",
+      "usIpa": "/ˈpʌb.lɪʃ səbˈskraɪb/",
+      "enDef": "a decoupled messaging pattern in which senders publish to named topics through a broker without knowing the identity of subscribers",
+      "zhDef": "发布-订阅的（发送方与接收方通过代理和主题解耦的消息通信模式）",
+      "example": "MQTT's publish-subscribe model lets thousands of edge sensors report telemetry without hardcoding backend IPs.",
+      "docQuote": "Designed by IBM in 1999 for satellite links, it is lightweight, publish-subscribe, and built for unreliable networks.",
+      "sourceModule": "06-IoT-PROTOCOLS-AND-CLOUD"
+    },
+    {
+      "id": "retained-message",
+      "term": "retained message",
+      "forms": [
+        "retained message",
+        "Retained Messages"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/rɪˈteɪnd ˈmes.ɪdʒ/",
+      "usIpa": "/rɪˈteɪnd ˈmes.ɪdʒ/",
+      "enDef": "the most recent message stored by an MQTT broker for a topic and immediately pushed to any newly connected subscriber",
+      "zhDef": "保留消息（MQTT代理为特定主题持久保存并在新订阅者接入时立即下发的最新消息）",
+      "example": "Publishing device online status as a retained message ensures dashboards show current state immediately upon load.",
+      "docQuote": "A retained message is stored by the broker and delivered immediately to any new subscriber. Only the last retained message per topic is kept.",
+      "sourceModule": "06-IoT-PROTOCOLS-AND-CLOUD"
+    },
+    {
+      "id": "datagram",
+      "term": "datagram",
+      "forms": [
+        "datagram"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈdeɪ.tə.ɡræm/",
+      "usIpa": "/ˈdeɪ.t̬ə.ɡræm/",
+      "enDef": "a self-contained, independent packet of data routed over a connectionless network such as UDP without delivery guarantees",
+      "zhDef": "数据报（无连接网络如UDP中独立传输的自包含数据包）",
+      "example": "CoAP uses block-wise transfers when a firmware chunk exceeds the maximum UDP datagram size.",
+      "docQuote": "CoAP payloads are limited by UDP datagram size. Block transfer options (Block1, Block2) enable transfer of large payloads in chunks, useful for firmware updates over CoAP.",
+      "sourceModule": "06-IoT-PROTOCOLS-AND-CLOUD"
+    },
+    {
+      "id": "serialization",
+      "term": "serialization",
+      "forms": [
+        "serialization",
+        "Serialization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˌsɪə.ri.ə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌsɪr.i.ə.ləˈzeɪ.ʃən/",
+      "enDef": "the process of encoding structured in-memory data into a compact byte stream or text format for transmission or storage",
+      "zhDef": "序列化（将内存数据结构编码为适合传输或存储的字节流或文本格式）",
+      "example": "Choosing CBOR or Protocol Buffers over JSON for serialization cuts cellular IoT payload size in half.",
+      "docQuote": "On constrained devices, every byte matters. The serialization format affects bandwidth, parsing complexity, and memory usage.",
+      "sourceModule": "06-IoT-PROTOCOLS-AND-CLOUD"
+    },
+    {
+      "id": "inference",
+      "term": "inference",
+      "forms": [
+        "inference"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈɪn.fər.əns/",
+      "usIpa": "/ˈɪn.fɚ.əns/",
+      "enDef": "executing a trained machine learning model on live input data to produce predictions or classifications",
+      "zhDef": "推理（在边缘或云端运行已训练好的机器学习模型以生成预测结果）",
+      "example": "Running INT8 inference locally on the MCU keeps wake-word audio private and eliminates cloud latency.",
+      "docQuote": "TinyML refers to running machine learning inference on microcontrollers operating at milliwatt power budgets.",
+      "sourceModule": "07-EDGE-COMPUTING"
+    },
+    {
+      "id": "quantization",
+      "term": "quantization",
+      "forms": [
+        "quantization",
+        "Quantization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˌkwɒn.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌkwɑːn.t̬əˈzeɪ.ʃən/",
+      "enDef": "the compression technique of mapping 32-bit floating-point neural network weights and activations to lower-precision integers such as INT8",
+      "zhDef": "量化（将浮点模型权重与激活值映射为INT8等低精度整数以缩小体积并加速推理）",
+      "example": "Post-training INT8 quantization shrinks a 400 KB model down to 100 KB with less than 1% accuracy loss.",
+      "docQuote": "Convert floating-point weights (32-bit) to lower precision:",
+      "sourceModule": "07-EDGE-COMPUTING"
+    },
+    {
+      "id": "pruning",
+      "term": "pruning",
+      "forms": [
+        "pruning",
+        "Pruning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/ˈpruː.nɪŋ/",
+      "usIpa": "/ˈpruː.nɪŋ/",
+      "enDef": "the removal of low-magnitude or redundant neural network weights to reduce model footprint and multiply-accumulate operations",
+      "zhDef": "剪枝（移除神经网络中贡献微弱的冗余权重以压缩模型）",
+      "example": "Magnitude-based pruning removed 80% of near-zero weights before exporting the TinyML model.",
+      "docQuote": "Remove weights that contribute little to accuracy:",
+      "sourceModule": "07-EDGE-COMPUTING"
+    },
+    {
+      "id": "anomaly-detection",
+      "term": "anomaly detection",
+      "forms": [
+        "anomaly detection",
+        "Anomaly Detection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IoT Networking & Edge",
+      "ukIpa": "/əˈnɒm.ə.li dɪˈtek.ʃən/",
+      "usIpa": "/əˈnɑː.mə.li dɪˈtek.ʃən/",
+      "enDef": "identifying sensor readings or behavioral patterns that deviate significantly from a learned baseline of normal operation",
+      "zhDef": "异常检测（识别显著偏离正常基线的传感器读数或设备状态）",
+      "example": "An autoencoder trained on healthy motor vibration flags bearing wear via high reconstruction error in anomaly detection.",
+      "docQuote": "Detect abnormal vibration patterns in industrial motors using accelerometer data.",
+      "sourceModule": "07-EDGE-COMPUTING"
+    },
+    {
+      "id": "cross-compilation",
+      "term": "cross-compilation",
+      "forms": [
+        "cross-compilation",
+        "Cross-Compilation",
+        "Cross-compile"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ˌkrɒs ˌkɒm.pɪˈleɪ.ʃən/",
+      "usIpa": "/ˌkrɑːs ˌkɑːm.pəˈleɪ.ʃən/",
+      "enDef": "compiling executable binaries on a host workstation whose CPU architecture differs from the target embedded board",
+      "zhDef": "交叉编译（在宿主机架构上编译生成目标嵌入式架构可执行文件的过程）",
+      "example": "Using an x86_64 build server for cross-compilation builds an ARM Linux kernel in minutes instead of hours.",
+      "docQuote": "Cross-compilation builds binaries on a host machine (x86_64 desktop) that run on a different target architecture (ARM, MIPS, RISC-V).",
+      "sourceModule": "08-EMBEDDED-LINUX"
+    },
+    {
+      "id": "bootloader",
+      "term": "bootloader",
+      "forms": [
+        "bootloader",
+        "Bootloader",
+        "Bootloaders"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ˈbuːtˌləʊ.dər/",
+      "usIpa": "/ˈbuːtˌloʊ.dɚ/",
+      "enDef": "a small initialization program that sets up DRAM, clocks, and storage before loading and starting the main operating system or firmware",
+      "zhDef": "引导加载程序（初始化硬件并加载主操作系统或固件的启动程序）",
+      "example": "U-Boot serves as the stage-2 bootloader that loads the Linux kernel and device tree blob into DRAM.",
+      "docQuote": "Stage 2: U-Boot (Universal Bootloader)",
+      "sourceModule": "08-EMBEDDED-LINUX"
+    },
+    {
+      "id": "device-tree",
+      "term": "device tree",
+      "forms": [
+        "Device Tree",
+        "Device Trees"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/dɪˈvaɪs triː/",
+      "usIpa": "/dɪˈvaɪs triː/",
+      "enDef": "a declarative data structure compiled into a .dtb binary that describes a board's hardware topology to the Linux kernel",
+      "zhDef": "设备树（向Linux内核描述板级硬件拓扑与外设资源的声明式数据结构）",
+      "example": "Enabling an extra SPI bus on a Raspberry Pi only requires compiling a device tree overlay rather than rebuilding the kernel.",
+      "docQuote": "Loads Linux Kernel (zImage/Image) + Device Tree Blob (.dtb) into DRAM",
+      "sourceModule": "08-EMBEDDED-LINUX"
+    },
+    {
+      "id": "co-design",
+      "term": "co-design",
+      "forms": [
+        "co-design",
+        "Co-Design"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ˈkəʊ dɪˌzaɪn/",
+      "usIpa": "/ˈkoʊ dɪˌzaɪn/",
+      "enDef": "the concurrent engineering of hardware schematics and firmware architecture so electrical and software trade-offs are resolved together",
+      "zhDef": "软硬件协同设计（硬件与固件团队同步权衡器件选型与系统架构的过程）",
+      "example": "Early hardware-software co-design caught a pin-mux conflict before the four-layer PCB went to fabrication.",
+      "docQuote": "Shipping a reliable, safe, certifiable embedded product requires mastery of hardware-software co-design, regulatory compliance, security hardening, manufacturing processes, and functional safety standards.",
+      "sourceModule": "09-PRODUCTION-AND-SAFETY"
+    },
+    {
+      "id": "decoupling-capacitor",
+      "term": "decoupling capacitor",
+      "forms": [
+        "decoupling caps",
+        "Decoupling Capacitors"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/diːˈkʌp.lɪŋ kəˈpæs.ɪ.tər/",
+      "usIpa": "/diːˈkʌp.lɪŋ kəˈpæs.ə.t̬ɚ/",
+      "enDef": "a small capacitor placed directly beside an IC's power pins to shunt high-frequency switching noise and supply transient current spikes",
+      "zhDef": "去耦电容（紧邻芯片电源引脚放置以滤除高频开关噪声并稳压的电容）",
+      "example": "Long PCB traces between an MCU and its 100 nF decoupling capacitor add parasitic inductance that degrades bypass performance.",
+      "docQuote": "Every IC power pin needs a 100 nF ceramic capacitor placed as close as possible to the pin.",
+      "sourceModule": "09-PRODUCTION-AND-SAFETY"
+    },
+    {
+      "id": "signal-integrity",
+      "term": "signal integrity",
+      "forms": [
+        "Signal Integrity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ˈsɪɡ.nəl ɪnˈteɡ.rə.ti/",
+      "usIpa": "/ˈsɪɡ.nəl ɪnˈteɡ.rə.t̬i/",
+      "enDef": "the electrical quality of a signal waveform as it propagates along PCB traces without distortion, reflection, or crosstalk",
+      "zhDef": "信号完整性（高速信号在PCB走线中不失真、不反射传输的电气质量）",
+      "example": "Routing differential USB pairs over a split ground plane ruins signal integrity and fails EMI testing.",
+      "docQuote": "Avoid vias in high-frequency signal paths; they add parasitic capacitance and inductance.",
+      "sourceModule": "09-PRODUCTION-AND-SAFETY"
+    },
+    {
+      "id": "root-of-trust",
+      "term": "root of trust",
+      "forms": [
+        "root of trust",
+        "Root of Trust"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ruːt əv trʌst/",
+      "usIpa": "/ruːt əv trʌst/",
+      "enDef": "an immutable hardware anchor—such as eFuses, TrustZone, or a Secure Element—from which all cryptographic verification and secure boot originate",
+      "zhDef": "信任根（不可篡改的硬件安全基石，用于密钥存储与安全启动验证）",
+      "example": "Storing the root public key hash in one-time programmable eFuses establishes a hardware root of trust.",
+      "docQuote": "A hardware root of trust provides tamper-resistant key storage and cryptographic operations:",
+      "sourceModule": "09-PRODUCTION-AND-SAFETY"
+    },
+    {
+      "id": "tamper-resistant",
+      "term": "tamper-resistant",
+      "forms": [
+        "tamper-resistant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Embedded Linux & Safety",
+      "ukIpa": "/ˈtæm.pər rɪˌzɪs.tənt/",
+      "usIpa": "/ˈtæm.pɚ rɪˌzɪs.tənt/",
+      "enDef": "physically or cryptographically engineered to resist unauthorized probing, extraction, or modification",
+      "zhDef": "防篡改的；抗物理攻击的",
+      "example": "Dedicated secure elements keep private ECDSA keys inside tamper-resistant silicon.",
+      "docQuote": "A hardware root of trust provides tamper-resistant key storage and cryptographic operations:",
+      "sourceModule": "09-PRODUCTION-AND-SAFETY"
+    }
+  ]
+}

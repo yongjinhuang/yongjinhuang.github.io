@@ -1,0 +1,1080 @@
+{
+  "category": "modern-frontend",
+  "title": "Modern Frontend 2026 Glossary",
+  "description": "Cambridge-grade bilingual lexicon of React Server Components, fine-grained signals reactivity, edge rendering and partial prerendering, View Transitions and modern CSS APIs, WebAssembly interop, and Rust-based frontend tooling.",
+  "entries": [
+    {
+      "id": "level-up",
+      "term": "level up",
+      "forms": [
+        "level you up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/ˈlev.əl ʌp/",
+      "usIpa": "/ˈlev.əl ʌp/",
+      "enDef": "to advance to a higher tier of skill, mastery, or technical capability through deliberate practice or study",
+      "zhDef": "升级；提升（技能水平、技术深度或工程能力）",
+      "example": "Understanding browser rendering internals will quickly level up your ability to diagnose layout thrashing.",
+      "docQuote": "If you already have solid fundamentals (React, JavaScript, CSS, TypeScript, performance, testing), these guides will level you up on the cutting-edge topics that senior and staff-level interviews now routinely cover.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "underpin",
+      "term": "underpin",
+      "forms": [
+        "underpins",
+        "underpin"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/ˌʌn.dəˈpɪn/",
+      "usIpa": "/ˌʌn.dɚˈpɪn/",
+      "enDef": "to give structural support, strength, or a solid foundation to a system, theory, or practice",
+      "zhDef": "支撑；构成……的基础（为系统或架构提供底层支柱）",
+      "example": "Strict structural typing underpins the confidence teams have when refactoring large monorepos.",
+      "docQuote": "**TypeScript** -- the type system that underpins modern frontend",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "paradigm-shift",
+      "term": "paradigm shift",
+      "forms": [
+        "paradigm shift"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/ˈpær.ə.daɪm ʃɪft/",
+      "usIpa": "/ˈper.ə.daɪm ʃɪft/",
+      "enDef": "a fundamental change in the underlying assumptions, mental model, and methodology of a discipline",
+      "zhDef": "范式转移（底层思维模型与技术架构的根本性变革）",
+      "example": "Moving from imperative DOM manipulation to declarative component trees was a major paradigm shift in web engineering.",
+      "docQuote": "**02: Signals & Reactivity** -- the paradigm shift beyond useState/useReducer",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "overkill",
+      "term": "overkill",
+      "forms": [
+        "overkill"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/ˈəʊ.və.kɪl/",
+      "usIpa": "/ˈoʊ.vɚ.kɪl/",
+      "enDef": "excessive effort, complexity, or engineering machinery far beyond what the problem actually requires",
+      "zhDef": "过度设计；杀鸡用牛刀（超出实际需求的冗余复杂度）",
+      "example": "Introducing Module Federation for a three-person team is architectural overkill.",
+      "docQuote": "Can you articulate when WebAssembly is appropriate vs when it is overkill?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "progressive-enhancement",
+      "term": "progressive enhancement",
+      "forms": [
+        "progressive enhancement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/prəˈɡres.ɪv ɪnˈhɑːns.mənt/",
+      "usIpa": "/prəˈɡres.ɪv ɪnˈhæns.mənt/",
+      "enDef": "a web design strategy that delivers core content and functionality using baseline HTML first and layers richer CSS and JavaScript behavior only when supported",
+      "zhDef": "渐进增强（先保证基础 HTML 可用，再按浏览器能力叠加交互与动效）",
+      "example": "Using native form actions ensures progressive enhancement because submissions still succeed before JavaScript hydrates.",
+      "docQuote": "Do you understand how server components enable progressive enhancement?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "degrade-gracefully",
+      "term": "degrade gracefully",
+      "forms": [
+        "degrade gracefully"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/dɪˈɡreɪd ˈɡreɪs.fəl.i/",
+      "usIpa": "/dɪˈɡreɪd ˈɡreɪs.fəl.i/",
+      "enDef": "to continue operating in a reduced yet functional and safe manner when certain features, network conditions, or dependencies fail",
+      "zhDef": "优雅降级（在网络受限或特性不支持时仍保持核心功能可用）",
+      "example": "View transitions should degrade gracefully to instant route swaps on browsers that do not implement the API.",
+      "docQuote": "Can you design UIs that degrade gracefully on slow connections?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "differentiate",
+      "term": "differentiate",
+      "forms": [
+        "differentiates",
+        "differentiate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architectural Reasoning & Idioms",
+      "ukIpa": "/ˌdɪf.əˈren.ʃi.eɪt/",
+      "usIpa": "/ˌdɪf.əˈren.ʃi.eɪt/",
+      "enDef": "to distinguish or set apart a candidate, system, or approach from others by a recognizable quality",
+      "zhDef": "区分；使脱颖而出（凸显差异化能力）",
+      "example": "Deep fluency in browser rendering pipelines differentiates staff engineers from framework-only developers.",
+      "docQuote": "04 (View Transitions) and 05 (WebAssembly) show deep platform knowledge that differentiates you at staff level.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "serialize",
+      "term": "serialize",
+      "forms": [
+        "serialized",
+        "serialize",
+        "serialization"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪz/",
+      "usIpa": "/ˈsɪr.i.ə.laɪz/",
+      "enDef": "to convert an in-memory data structure or component tree into a linear byte or text format for transmission or storage",
+      "zhDef": "序列化（将内存中的对象或组件树转换为可传输的线性格式）",
+      "example": "You cannot pass class instances across the server-client boundary because React must serialize every prop.",
+      "docQuote": "They introduce a new rendering model where components execute on the server, send serialized UI to the client, and never ship their JavaScript to the browser.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "hydration",
+      "term": "hydration",
+      "forms": [
+        "hydration",
+        "hydrate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/haɪˈdreɪ.ʃən/",
+      "usIpa": "/haɪˈdreɪ.ʃən/",
+      "enDef": "the client-side process of attaching event listeners and state to server-rendered static HTML so it becomes interactive",
+      "zhDef": "水合（在客户端为服务端渲染的静态 HTML 绑定事件与状态使其可交互）",
+      "example": "Shipping zero JavaScript for static sections drastically reduces main-thread work during hydration.",
+      "docQuote": "Even with SSR, the component code is sent to the client and re-executed (hydration).",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "having an internal implementation that is hidden or inaccessible to the caller, which treats the value as a black box",
+      "zhDef": "不透明的；黑盒式的（调用方无需也无法感知其内部实现）",
+      "example": "A client wrapper treats server-rendered children as opaque slots without bundling their dependencies.",
+      "docQuote": "The client component receives them as opaque React elements -- it does not need to re-execute their code.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "complementary",
+      "term": "complementary",
+      "forms": [
+        "complementary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "usIpa": "/ˌkɑːm.pləˈmen.tɚ.i/",
+      "enDef": "combining in such a way as to enhance or complete each other's capabilities rather than competing",
+      "zhDef": "互补的；相辅相成的",
+      "example": "Edge caching and streaming Suspense boundaries are complementary techniques for lowering perceived latency.",
+      "docQuote": "**Key insight:** RSC is not a replacement for SSR -- they are complementary.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "colocate",
+      "term": "colocate",
+      "forms": [
+        "colocated",
+        "colocate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/ˌkəʊ.ləʊˈkeɪt/",
+      "usIpa": "/ˌkoʊ.loʊˈkeɪt/",
+      "enDef": "to place related code, data queries, or mutations together in the same module or directory for cohesion",
+      "zhDef": "就近放置；同置（将相关逻辑、数据请求与组件放在同一处以提升内聚性）",
+      "example": "Teams often colocate Server Actions alongside the route components that invoke them.",
+      "docQuote": "Compared to API routes: Server Actions are colocated with your component code (better DX), they automatically handle serialization/deserialization, they integrate with React's transition system for optimistic updates, and they support progressive enhancement.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "reconcile",
+      "term": "reconcile",
+      "forms": [
+        "reconciles",
+        "reconcile",
+        "reconciliation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/ˈrek.ən.saɪl/",
+      "usIpa": "/ˈrek.ən.saɪl/",
+      "enDef": "to compare and harmonize two versions of a UI tree so updates apply cleanly without discarding preserved state",
+      "zhDef": "协调；调和（比对新旧 UI 树并增量同步变更以保留状态）",
+      "example": "During soft navigation, React reconciles the incoming RSC payload with the live client tree.",
+      "docQuote": "React reconciles the new RSC payload with the existing client-side tree, preserving client component state when possible.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "heuristic",
+      "term": "heuristic",
+      "forms": [
+        "heuristic"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/hjʊəˈrɪs.tɪk/",
+      "usIpa": "/hjʊˈrɪs.tɪk/",
+      "enDef": "a practical rule of thumb or experience-based guideline used to make quick, effective decisions",
+      "zhDef": "启发式规则；经验法则（用于快速决策的实用准则）",
+      "example": "A reliable heuristic for bundle auditing is checking whether any heavy parser accidentally crossed into a client file.",
+      "docQuote": "A practical heuristic: if you grep the component for `useState`, `useEffect`, `onClick`, or `onChange` and find nothing, it should probably be a server component.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "deduplication",
+      "term": "deduplication",
+      "forms": [
+        "deduplication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/diːˌdjuː.plɪˈkeɪ.ʃən/",
+      "usIpa": "/diːˌduː.pləˈkeɪ.ʃən/",
+      "enDef": "the elimination of redundant copies of data or repeated identical requests within a single execution pass",
+      "zhDef": "去重（在单次渲染或请求周期内消除重复的数据获取或副本）",
+      "example": "Request-scoped deduplication ensures that calling getCurrentUser in three nested components triggers only one query.",
+      "docQuote": "Data cached with `fetch` uses time-based or on-demand revalidation, but direct database queries need `unstable_cache` or the `cache()` function for deduplication.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "revalidation",
+      "term": "revalidation",
+      "forms": [
+        "revalidation",
+        "revalidate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rendering & Server Architecture",
+      "ukIpa": "/ˌriː.væl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ˌriː.væl.əˈdeɪ.ʃən/",
+      "enDef": "the process of refreshing or invalidating cached data or pages after a time interval or mutation event",
+      "zhDef": "重新验证；缓存刷新（按时间或按需使缓存失效并更新）",
+      "example": "Tag-based revalidation lets a mutation purge only the affected product pages from the cache.",
+      "docQuote": "Data cached with `fetch` uses time-based or on-demand revalidation, but direct database queries need `unstable_cache` or the `cache()` function for deduplication.",
+      "sourceModule": "01-REACT-SERVER-COMPONENTS"
+    },
+    {
+      "id": "fine-grained",
+      "term": "fine-grained",
+      "forms": [
+        "fine-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˌfaɪnˈɡreɪnd/",
+      "usIpa": "/ˌfaɪnˈɡreɪnd/",
+      "enDef": "operating at a very small, precise level of granularity rather than in coarse, whole-component batches",
+      "zhDef": "细粒度的（精确到单个依赖或 DOM 节点的更新粒度）",
+      "example": "Fine-grained reactivity updates a single text node without re-running the surrounding component function.",
+      "docQuote": "You do not need to be a Solid.js expert to ace these questions -- but you need to understand the tradeoffs between virtual DOM diffing and fine-grained reactivity.",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "primitive",
+      "term": "primitive",
+      "forms": [
+        "primitive",
+        "primitives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈprɪm.ɪ.tɪv/",
+      "usIpa": "/ˈprɪm.ə.tɪv/",
+      "enDef": "a fundamental, indivisible building block upon which higher-level abstractions and frameworks are constructed",
+      "zhDef": "原语（构建上层抽象与框架的基础不可再分单元）",
+      "example": "Standardizing signals as a language primitive allows different UI libraries to share reactive state.",
+      "docQuote": "A signal is a reactive primitive that holds a value and automatically notifies its dependents when that value changes.",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "memoize",
+      "term": "memoize",
+      "forms": [
+        "memoized",
+        "memoize",
+        "memoization"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈmem.əʊ.aɪz/",
+      "usIpa": "/ˈmem.oʊ.aɪz/",
+      "enDef": "to cache the return value of a pure computation or component render keyed by its inputs so repeated calls are skipped",
+      "zhDef": "记忆化（缓存纯计算或组件渲染结果以跳过输入未变时的重复执行）",
+      "example": "The React Compiler automatically memoizes expensive derived lists so developers avoid manual dependency arrays.",
+      "docQuote": "All child components re-execute (unless memoized)",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "opt-in",
+      "term": "opt-in",
+      "forms": [
+        "opt-in"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈɒpt.ɪn/",
+      "usIpa": "/ˈɑːpt.ɪn/",
+      "enDef": "requiring explicit developer action or configuration to enable rather than being active by default",
+      "zhDef": "需显式启用的；非默认的（需要开发者主动选择开启的）",
+      "example": "Manual memoization is an opt-in optimization that adds boilerplate to every callback.",
+      "docQuote": "These are opt-in optimizations that add complexity",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "retrofit",
+      "term": "retrofit",
+      "forms": [
+        "retrofit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈret.rəʊ.fɪt/",
+      "usIpa": "/ˈret.roʊ.fɪt/",
+      "enDef": "to add a new capability or architectural mechanism to an existing system that was not originally designed for it",
+      "zhDef": "改造升级；向后适配（为既有架构加装原本未设计的新机制）",
+      "example": "Retrofitting fine-grained signals onto a zone-based framework requires careful compatibility bridges.",
+      "docQuote": "Angular signals are interesting because they retrofit fine-grained reactivity onto an existing framework.",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "coexist",
+      "term": "coexist",
+      "forms": [
+        "coexist",
+        "coexistence"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˌkəʊ.ɪɡˈzɪst/",
+      "usIpa": "/ˌkoʊ.ɪɡˈzɪst/",
+      "enDef": "to operate side by side within the same runtime or codebase without conflicting",
+      "zhDef": "共存（在同一运行时或代码库中互不冲突地并行工作）",
+      "example": "In Angular, synchronous signals and asynchronous RxJS Observables coexist for different state needs.",
+      "docQuote": "Preact added signals as a first-class addon, demonstrating that signals can coexist with a virtual DOM:",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "interoperability",
+      "term": "interoperability",
+      "forms": [
+        "interoperability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˌɪn.tər.ɒp.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌɪn.tɚ.ɑː.pɚ.əˈbɪl.ə.ti/",
+      "enDef": "the ability of distinct frameworks, tools, or systems to exchange data and work together seamlessly",
+      "zhDef": "互操作性（不同框架或系统之间无缝协同与共享状态的能力）",
+      "example": "A standard TC39 signal primitive would unlock cross-framework state interoperability in micro-frontends.",
+      "docQuote": "The motivation: every framework has reimplemented signals with slightly different APIs, and a standard primitive would enable interoperability.",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "glitch-free",
+      "term": "glitch-free",
+      "forms": [
+        "glitch-free"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈɡlɪtʃ friː/",
+      "usIpa": "/ˈɡlɪtʃ friː/",
+      "enDef": "guaranteeing that derived computations never observe transient, inconsistent intermediate states during a reactive update",
+      "zhDef": "无毛刺的（确保派生计算在响应式更新过程中不会观测到短暂的中间不一致状态）",
+      "example": "Topological sorting of the dependency graph keeps computed values glitch-free when multiple inputs change.",
+      "docQuote": "It focuses on the core reactive graph: creating writable signals, deriving computed values, and ensuring glitch-free updates (no subscriber sees an intermediate, inconsistent state).",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagate"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reactivity & State Graphs",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to spread or transmit a state change, signal, or event through a graph or component hierarchy",
+      "zhDef": "传播；扩散（状态变更或信号在依赖图或组件树中传递）",
+      "example": "Fine-grained updates do not propagate to sibling branches that never read the modified signal.",
+      "docQuote": "A signal update in a deeply nested component does not propagate upward or sideways",
+      "sourceModule": "02-SIGNALS-REACTIVITY"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "short-lived and stateless, existing only for the duration of a single invocation or request",
+      "zhDef": "短暂的；无持久状态的（随请求创建并在执行后销毁的）",
+      "example": "Because serverless functions are ephemeral, database connection pools cannot rely on long-lived local memory.",
+      "docQuote": "Serverless functions (AWS Lambda, Vercel Serverless Functions) are ephemeral compute instances that spin up on demand and scale to zero.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "sporadic",
+      "term": "sporadic",
+      "forms": [
+        "sporadic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/spəˈræd.ɪk/",
+      "usIpa": "/spəˈræd.ɪk/",
+      "enDef": "occurring at irregular, infrequent intervals rather than as steady continuous traffic",
+      "zhDef": "零星的；偶发的（非持续稳定的间歇性流量）",
+      "example": "Pay-per-invocation serverless billing excels for internal admin tools with sporadic traffic.",
+      "docQuote": "They are cost-effective for sporadic traffic but add latency from cold starts and geographic distance.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "isolate",
+      "term": "isolate",
+      "forms": [
+        "isolates",
+        "isolate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ˈaɪ.sə.lət/",
+      "usIpa": "/ˈaɪ.sə.lət/",
+      "enDef": "a lightweight, sandboxed V8 execution context with its own heap that boots in milliseconds without a full container",
+      "zhDef": "隔离实例（V8 引擎中轻量、毫秒级启动的沙箱执行上下文）",
+      "example": "Cloudflare Workers run hundreds of tenant isolates inside a single V8 process with sub-5ms startup.",
+      "docQuote": "Edge functions run on V8 isolates at CDN points of presence worldwide (100-300+ locations).",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "prerender",
+      "term": "prerender",
+      "forms": [
+        "prerendered",
+        "prerender"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ˌpriːˈren.dər/",
+      "usIpa": "/ˌpriːˈren.dɚ/",
+      "enDef": "to generate static HTML for a page or shell at build time before any user request arrives",
+      "zhDef": "预渲染（在构建阶段提前生成静态 HTML 外壳或页面）",
+      "example": "With Partial Prerendering, the static product header is prerendered while live inventory streams in.",
+      "docQuote": "The static parts of a page (header, navigation, layout, product images) are prerendered at build time and served instantly from the CDN.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "eventual consistency",
+      "forms": [
+        "Eventual consistency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ɪˈven.tʃu.əl kənˈsɪs.tən.si/",
+      "usIpa": "/ɪˈven.tʃu.əl kənˈsɪs.tən.si/",
+      "enDef": "a distributed systems guarantee that all replicas will converge to the same state over time if no new writes occur",
+      "zhDef": "最终一致性（分布式副本在停止写入后经过一段时间收敛至一致状态）",
+      "example": "Feature flags stored in edge KV can tolerate eventual consistency, whereas financial ledgers cannot.",
+      "docQuote": "Eventual consistency means a user might write data and not see it immediately if the next request hits a different replica.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "replica",
+      "term": "replica",
+      "forms": [
+        "replicas",
+        "replica"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ˈrep.lɪ.kə/",
+      "usIpa": "/ˈrep.lɪ.kə/",
+      "enDef": "a synchronized copy of a database or dataset hosted in another region or edge location to serve low-latency reads",
+      "zhDef": "副本（部署在各区域以加速就近读取的数据拷贝）",
+      "example": "Routing read queries to the nearest SQLite replica cuts query round-trips below 10 milliseconds.",
+      "docQuote": "Reading from edge replicas is fast, but writes must propagate to all replicas.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "incremental",
+      "term": "incremental",
+      "forms": [
+        "incrementally",
+        "incremental"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ˌɪŋ.krɪˈmen.təl/",
+      "usIpa": "/ˌɪŋ.krəˈmen.təl/",
+      "enDef": "occurring in small, successive chunks or steps rather than all at once",
+      "zhDef": "增量的；分步的（逐块或分阶段进行的）",
+      "example": "Streaming SSR delivers HTML incrementally so users can read the header while slow analytics load.",
+      "docQuote": "React's `renderToPipeableStream` (Node.js) or `renderToReadableStream` (Edge/Web) produce a stream that the server writes to incrementally.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "latency",
+      "term": "latency",
+      "forms": [
+        "latency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Edge & Distributed Computing",
+      "ukIpa": "/ˈleɪ.tən.si/",
+      "usIpa": "/ˈleɪ.tən.si/",
+      "enDef": "the time delay between initiating a network or compute request and receiving the first or complete response",
+      "zhDef": "延迟（从发起请求到收到响应之间的时间开销）",
+      "example": "Deploying auth middleware to edge PoPs eliminates transoceanic round-trip latency.",
+      "docQuote": "This means lower latency, faster time to first byte (TTFB), and architectures that were impossible five years ago.",
+      "sourceModule": "03-EDGE-RENDERING"
+    },
+    {
+      "id": "snapshot",
+      "term": "snapshot",
+      "forms": [
+        "snapshots",
+        "snapshot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/ˈsnæp.ʃɒt/",
+      "usIpa": "/ˈsnæp.ʃɑːt/",
+      "enDef": "a captured bitmap or frozen representation of a UI or state at a specific instant in time",
+      "zhDef": "快照（在特定时刻捕获的界面位图或状态副本）",
+      "example": "The browser composites the old and new view-transition snapshots into pseudo-elements for smooth cross-fading.",
+      "docQuote": "The View Transitions API enables smooth animated transitions between DOM states. It works by capturing a screenshot of the current state, updating the DOM, capturing the new state, and animating between the two snapshots.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "morph",
+      "term": "morph",
+      "forms": [
+        "morphs",
+        "morph",
+        "morphing"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/mɔːf/",
+      "usIpa": "/mɔːrf/",
+      "enDef": "to smoothly interpolate an element's position, dimensions, and appearance from one visual state into another",
+      "zhDef": "形变过渡（将元素的尺寸、位置与外观平滑插值变换为另一状态）",
+      "example": "Matching view-transition-name values lets a thumbnail morph seamlessly into a full-bleed hero image.",
+      "docQuote": "When the transition runs, the browser automatically morphs the hero image from its position/size on page 1 to its position/size on page 2.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.tɪv/",
+      "enDef": "describing what outcome or state should exist rather than imperatively coding step-by-step instructions",
+      "zhDef": "声明式的（描述目标状态而非逐行编写命令式执行步骤）",
+      "example": "The Popover API provides declarative light-dismiss behavior using pure HTML attributes.",
+      "docQuote": "They are also more declarative -- you define the animation in CSS and the browser handles the synchronization.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "jank",
+      "term": "jank",
+      "forms": [
+        "jank"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/dʒæŋk/",
+      "usIpa": "/dʒæŋk/",
+      "enDef": "visible stuttering or dropped frames during UI scrolling or animation caused by main-thread congestion",
+      "zhDef": "卡顿；掉帧（因主线程阻塞导致的滚动或动画不流畅）",
+      "example": "Moving parallax calculations off JavaScript scroll listeners onto CSS animation-timeline eliminates scroll jank.",
+      "docQuote": "JavaScript scroll handlers run on the main thread and can cause jank.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "compositor",
+      "term": "compositor",
+      "forms": [
+        "compositor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/kəmˈpɒz.ɪ.tər/",
+      "usIpa": "/kəmˈpɑː.zə.tɚ/",
+      "enDef": "the browser subsystem and dedicated thread that combines painted layers and executes transform/opacity animations off the main thread",
+      "zhDef": "合成器（浏览器中负责图层合成并脱离主线程运行变换与透明度动画的模块）",
+      "example": "Sticking to transform and opacity ensures animations stay on the compositor thread at 60fps.",
+      "docQuote": "Scroll-driven animations are handled by the compositor thread, running at 60fps even when the main thread is busy.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "overflow",
+      "term": "overflow",
+      "forms": [
+        "overflows",
+        "overflow"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/ˌəʊ.vəˈfləʊ/",
+      "usIpa": "/ˌoʊ.vɚˈfloʊ/",
+      "enDef": "to extend beyond the boundaries of a containing element or viewport",
+      "zhDef": "溢出（超出容器或视口边界）",
+      "example": "Anchor fallbacks automatically flip a tooltip above the button when it overflows the bottom of the viewport.",
+      "docQuote": "The CSS Anchor Positioning API uses `position-try-fallbacks` for repositioning when the preferred position overflows.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "fallback",
+      "term": "fallback",
+      "forms": [
+        "fallbacks",
+        "fallback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/ˈfɔːl.bæk/",
+      "usIpa": "/ˈfɑːl.bæk/",
+      "enDef": "an alternative mechanism, position, or UI state used automatically when the primary option fails or is unsupported",
+      "zhDef": "回退方案；兜底（主方案不可用或溢出时自动启用的替代机制）",
+      "example": "Every Suspense boundary requires a lightweight skeleton fallback to render while async data streams in.",
+      "docQuote": "Without fallbacks, tooltips and dropdowns may be clipped by the viewport edge.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "stacking-context",
+      "term": "stacking context",
+      "forms": [
+        "stacking context"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Browser APIs & Motion",
+      "ukIpa": "/ˈstæk.ɪŋ ˈkɒn.tekst/",
+      "usIpa": "/ˈstæk.ɪŋ ˈkɑːn.tekst/",
+      "enDef": "a three-dimensional conceptualization of HTML elements along the z-axis that scopes z-index ordering within a subtree",
+      "zhDef": "层叠上下文（CSS 中决定元素沿 z 轴前后遮挡关系的作用域）",
+      "example": "Rendering native popovers in the browser top layer avoids painful z-index and stacking context collisions.",
+      "docQuote": "The result is less JavaScript, fewer bugs (especially around stacking context and focus management), and better accessibility out of the box.",
+      "sourceModule": "04-VIEW-TRANSITIONS"
+    },
+    {
+      "id": "sandboxed",
+      "term": "sandboxed",
+      "forms": [
+        "sandboxed",
+        "sandbox"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ˈsænd.bɒkst/",
+      "usIpa": "/ˈsænd.bɑːkst/",
+      "enDef": "isolated inside a restricted security boundary that prevents unauthorized access to host memory, files, or OS resources",
+      "zhDef": "沙箱化的（运行在受限安全边界内、禁止越权访问宿主资源的）",
+      "example": "Plugins compiled to WASI run in a sandboxed environment with explicit capability grants.",
+      "docQuote": "It runs in a sandboxed virtual machine inside the browser (or server, via WASI).",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "Deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.məˈnɪs.tɪk/",
+      "enDef": "producing consistent, predictable execution timing and outputs without random pauses such as garbage collection",
+      "zhDef": "确定性的（执行耗时与行为高度可预测、无 GC 随机停顿的）",
+      "example": "Real-time audio synthesis benefits from Rust-compiled WASM because of its deterministic latency profile.",
+      "docQuote": "**Deterministic:** No garbage collector pauses, predictable performance",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "instantiate",
+      "term": "instantiate",
+      "forms": [
+        "instantiated",
+        "instantiate",
+        "instantiation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ɪnˈstæn.ʃi.eɪt/",
+      "usIpa": "/ɪnˈstæn.ʃi.eɪt/",
+      "enDef": "to create a live, executable runtime instance from a compiled WebAssembly module or class definition",
+      "zhDef": "实例化（从已编译模块创建可执行的运行时实例）",
+      "example": "Using instantiateStreaming lets the browser compile and instantiate a WASM binary as bytes arrive.",
+      "docQuote": "The WASM module must be downloaded, compiled, and instantiated before it can execute.",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "interop",
+      "term": "interop",
+      "forms": [
+        "interop"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ˈɪn.tər.ɒp/",
+      "usIpa": "/ˈɪn.tɚ.ɑːp/",
+      "enDef": "short for interoperability; the boundary mechanism and cost of calling between two distinct runtimes or languages",
+      "zhDef": "互操作开销；跨语言调用边界（如 JS 与 WASM 之间的通信与数据转换）",
+      "example": "Calling a trivial WASM function inside a tight loop is often slower than pure JS due to interop overhead.",
+      "docQuote": "Simple application logic: the overhead of JS-WASM interop negates performance gains",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "forming an unbroken, adjacent sequence of memory addresses without gaps",
+      "zhDef": "连续的（内存地址紧邻且无间断的）",
+      "example": "WASM linear memory is exposed to JavaScript as a single contiguous ArrayBuffer.",
+      "docQuote": "WASM uses a linear memory model -- a contiguous, resizable array of bytes (`WebAssembly.Memory`).",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ˈæm.ɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread a fixed one-time cost over a large batch of operations so the per-item cost becomes negligible",
+      "zhDef": "均摊（将固定开销分摊到批量操作中以降低单次成本）",
+      "example": "Batching 10,000 pixel transforms into one WASM call amortizes the JS-to-WASM boundary cost.",
+      "docQuote": "Strategies include: writing data directly into WASM memory before calling the function, using `SharedArrayBuffer` for zero-copy access from Web Workers, and batching operations to amortize the interop overhead.",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "overhead",
+      "term": "overhead",
+      "forms": [
+        "overhead"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ˈəʊ.və.hed/",
+      "usIpa": "/ˈoʊ.vɚ.hed/",
+      "enDef": "extra CPU time, memory, or network cost required to manage an abstraction rather than doing the core work",
+      "zhDef": "开销；额外损耗（维持抽象或跨边界通信所消耗的额外资源）",
+      "example": "UTF-8 string encoding adds significant overhead when passing large text payloads into WASM.",
+      "docQuote": "The crossover point is roughly when computation takes more than 1ms -- below that, the JS-WASM call overhead dominates.",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "codec",
+      "term": "codec",
+      "forms": [
+        "codecs",
+        "codec"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebAssembly & Systems Interop",
+      "ukIpa": "/ˈkəʊ.dek/",
+      "usIpa": "/ˈkoʊ.dek/",
+      "enDef": "a software or hardware component that encodes and decodes a digital audio or video stream",
+      "zhDef": "编解码器（用于压缩与解压音视频流的程序或算法）",
+      "example": "FFmpeg compiled to WASM lets browser apps run H.264 video codecs entirely client-side.",
+      "docQuote": "It executes at near-native speed, making it practical to run compute-heavy workloads that JavaScript cannot handle efficiently: image processing, video codecs, cryptography, physics simulations, database engines, and entire applications ported from C/C++/Rust.",
+      "sourceModule": "05-WEBASSEMBLY"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "the slowest component or stage in a pipeline that constrains the throughput of the entire system",
+      "zhDef": "瓶颈（制约整体吞吐或构建速度的最慢环节）",
+      "example": "Single-threaded ESLint runs often become the primary bottleneck in CI pull-request checks.",
+      "docQuote": "As projects grew to thousands of files, these tools became the bottleneck in development workflows -- slow cold starts, slow HMR, slow CI pipelines.",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference or mismatch between two results, environments, or outputs that ought to agree",
+      "zhDef": "差异；不一致（开发与生产环境或两套工具输出之间的不匹配）",
+      "example": "Unifying dev and prod around Rolldown eliminates subtle module-resolution discrepancies.",
+      "docQuote": "No more \"works in dev but breaks in prod\" bundler discrepancies",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "tree-shaking",
+      "term": "tree-shaking",
+      "forms": [
+        "tree-shaking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˈtriː ˌʃeɪ.kɪŋ/",
+      "usIpa": "/ˈtriː ˌʃeɪ.kɪŋ/",
+      "enDef": "a static dead-code elimination pass in module bundlers that removes unused ES module exports from the final bundle",
+      "zhDef": "摇树优化（打包器通过静态分析剔除未被导入的死代码）",
+      "example": "Effective tree-shaking requires shipping ES modules with sideEffects marked accurately in package.json.",
+      "docQuote": "Rolldown is written in Rust and handles bundling, tree-shaking, and code splitting at native speed",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "drop-in-replacement",
+      "term": "drop-in replacement",
+      "forms": [
+        "drop-in replacement"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˈdrɒp.ɪn rɪˈpleɪs.mənt/",
+      "usIpa": "/ˈdrɑːp.ɪn rɪˈpleɪs.mənt/",
+      "enDef": "a component or tool that can substitute for an existing one with little or no modification to surrounding configuration",
+      "zhDef": "即插即用替代品（无需大改现有配置即可直接替换的工具）",
+      "example": "Because rspack mirrors webpack's plugin API, it serves as a practical drop-in replacement for legacy apps.",
+      "docQuote": "rspack is a drop-in replacement for most webpack configurations.",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "transpilation",
+      "term": "transpilation",
+      "forms": [
+        "transpilation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˌtræn.spɪˈleɪ.ʃən/",
+      "usIpa": "/ˌtræn.spəˈleɪ.ʃən/",
+      "enDef": "source-to-source compilation that converts modern syntax (such as TypeScript or future CSS) into browser-compatible code",
+      "zhDef": "转译（将现代语法或 TypeScript 源码转换为目标运行环境兼容的代码）",
+      "example": "Lightning CSS performs syntax transpilation and vendor prefixing in a single Rust pass.",
+      "docQuote": "Browser target transpilation (like Autoprefixer but faster)",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "phantom-dependency",
+      "term": "phantom dependency",
+      "forms": [
+        "phantom dependencies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˈfæn.təm dɪˈpen.dən.si/",
+      "usIpa": "/ˈfæn.təm dɪˈpen.dən.si/",
+      "enDef": "a package imported by code even though it is not declared in that package's own package.json, exposed only by flat hoisting",
+      "zhDef": "幽灵依赖（未在自身 package.json 声明却因扁平化提升而意外可被导入的包）",
+      "example": "Switching to pnpm immediately surfaced three phantom dependencies hidden by npm's flat node_modules.",
+      "docQuote": "Packages can only access their declared dependencies (no phantom dependencies)",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "hoisting",
+      "term": "hoisting",
+      "forms": [
+        "hoisting",
+        "hoist"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˈhɔɪ.stɪŋ/",
+      "usIpa": "/ˈhɔɪ.stɪŋ/",
+      "enDef": "lifting shared transitive dependencies to a root node_modules directory to avoid duplicating packages across workspaces",
+      "zhDef": "依赖提升（将共享依赖提升至根目录以减少重复安装）",
+      "example": "Aggressive hoisting saves disk space in monorepos but can mask undeclared imports.",
+      "docQuote": "pnpm workspaces would handle dependency hoisting and linking.",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "orchestration",
+      "term": "orchestration",
+      "forms": [
+        "orchestration",
+        "orchestrate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ˌɔː.kɪˈstreɪ.ʃən/",
+      "usIpa": "/ˌɔːr.kəˈstreɪ.ʃən/",
+      "enDef": "automated coordination, dependency ordering, and parallel execution of build, test, and lint tasks across packages",
+      "zhDef": "编排（按依赖图自动调度并并行执行多包构建与测试任务）",
+      "example": "Turborepo handles task orchestration so shared UI libraries always compile before the web app.",
+      "docQuote": "I would use pnpm for package management (strict dependency resolution, disk-efficient), Turborepo for task orchestration (simple config, good caching), Vite for building applications, and Biome for formatting and linting.",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    },
+    {
+      "id": "invalidation",
+      "term": "invalidation",
+      "forms": [
+        "invalidation",
+        "invalidate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tooling & Compilers",
+      "ukIpa": "/ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ɪnˌvæl.əˈdeɪ.ʃən/",
+      "enDef": "marking cached artifacts or build outputs as stale so they are recomputed when inputs or environment variables change",
+      "zhDef": "缓存失效（当输入或环境变量变更时将旧缓存标记为过期并触发重建）",
+      "example": "Missing an API_URL in globalDependencies causes false cache hits instead of proper cache invalidation.",
+      "docQuote": "**Monorepo cache invalidation.** Both Turborepo and Nx cache task results by hashing inputs.",
+      "sourceModule": "06-NEXT-GEN-TOOLING"
+    }
+  ]
+}

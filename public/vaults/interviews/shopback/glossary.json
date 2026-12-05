@@ -1,0 +1,1109 @@
+{
+  "category": "shopback",
+  "title": "ShopBack Interview Prep Glossary",
+  "description": "Cambridge-grade bilingual lexicon of affiliate attribution, cashback ledgers, multi-tenant isolation, flash-sale traffic shaping, and behavioral leadership vocabulary for ShopBack interviews.",
+  "entries": [
+    {
+      "id": "cashback",
+      "term": "cashback",
+      "forms": [
+        "cashback",
+        "Cashback"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "commerce",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/ˈkæʃ.bæk/",
+      "usIpa": "/ˈkæʃ.bæk/",
+      "enDef": "a loyalty incentive in which a percentage of a customer's purchase price is returned to them after the transaction is verified",
+      "zhDef": "返现（用户完成合资格消费后按比例返还的现金奖励）",
+      "example": "ShopBack shares a portion of its affiliate commission with shoppers as cashback once the merchant confirms the order.",
+      "docQuote": "ShopBack keeps a cut and passes the rest as **cashback** to the user",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "affiliate-link",
+      "term": "affiliate link",
+      "forms": [
+        "affiliate link",
+        "affiliate links"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "commerce",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/əˈfɪl.i.ət lɪŋk/",
+      "usIpa": "/əˈfɪl.i.ət lɪŋk/",
+      "enDef": "a specially tagged URL that tracks referrals from a publisher platform to a merchant so commissions can be attributed accurately",
+      "zhDef": "联盟追踪链接（用于记录渠道引流并归因交易佣金的带参 URL）",
+      "example": "Every outbound click appends a unique click_id to the affiliate link so purchases can be matched back to the user.",
+      "docQuote": "2. User gets redirected to merchant partner via affiliate link",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "referral-commission",
+      "term": "referral commission",
+      "forms": [
+        "referral commission",
+        "commission"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "commerce",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/rɪˈfɜː.rəl kəˈmɪʃ.ən/",
+      "usIpa": "/rɪˈfɝː.əl kəˈmɪʃ.ən/",
+      "enDef": "a fee paid by a merchant to a partner platform for driving a completed sale or qualified customer action",
+      "zhDef": "推荐佣金（商家向引流平台支付的成交分成费用）",
+      "example": "Referral commissions vary widely across verticals, from 1% on electronics to over 10% on fashion.",
+      "docQuote": "3. Merchant pays ShopBack a referral commission on purchase",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "attribution",
+      "term": "attribution",
+      "forms": [
+        "attribution",
+        "Attribution",
+        "attributions"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "usIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "enDef": "the process of determining which prior user interaction or click was responsible for a subsequent conversion or purchase",
+      "zhDef": "归因（将最终购买行为精确匹配回原始点击或渠道的过程）",
+      "example": "Accurate purchase attribution ensures users receive their earned cashback even when third-party cookies are blocked.",
+      "docQuote": "- Accurately tracking which ShopBack click led to which purchase",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "server-to-server",
+      "term": "Server-to-Server (S2S)",
+      "forms": [
+        "Server-to-Server (S2S)",
+        "S2S",
+        "Server-to-server"
+      ],
+      "pos": "adjective / noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/ˈsɜː.və tə ˈsɜː.vər/",
+      "usIpa": "/ˈsɝː.vɚ tə ˈsɝː.vɚ/",
+      "enDef": "a direct backend-to-backend integration pattern that transmits conversion events without relying on browser cookies or client scripts",
+      "zhDef": "服务器到服务器直连（S2S，不依赖浏览器 Cookie 的后端直接回调模式）",
+      "example": "Migrating from browser pixels to S2S postbacks eliminated tracking loss caused by Intelligent Tracking Prevention.",
+      "docQuote": "- S2S tracking as solution for cookie-less attribution",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "postback",
+      "term": "postback",
+      "forms": [
+        "Postback",
+        "postback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/ˈpəʊst.bæk/",
+      "usIpa": "/ˈpoʊst.bæk/",
+      "enDef": "an HTTP webhook or callback sent from a merchant or ad network server to notify a tracking platform of a completed conversion",
+      "zhDef": "回传通知（商家服务器向追踪平台发送的转化确认回调）",
+      "example": "When an order is placed, the merchant fires an S2S postback containing the click_id and commission amount.",
+      "docQuote": "#### Method A: Server-to-Server (S2S) Postback",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "cookie-deprecation",
+      "term": "third-party cookie deprecation",
+      "forms": [
+        "third-party cookie deprecation",
+        "Cookie-based",
+        "cookie-less"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Affiliate & Cashback Mechanics",
+      "ukIpa": "/ˌθɜːd ˈpɑː.ti ˈkʊk.i ˌdep.rɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌθɝːd ˈpɑːr.t̬i ˈkʊk.i ˌdep.rəˈkeɪ.ʃən/",
+      "enDef": "the industry-wide phase-out of cross-site tracking cookies by modern web browsers to strengthen user privacy",
+      "zhDef": "第三方 Cookie 弃用（浏览器逐步淘汰跨站追踪 Cookie 的隐私变革）",
+      "example": "Third-party cookie deprecation forced affiliate platforms to adopt deterministic click_id parameters in redirect URLs.",
+      "docQuote": "- Handling browser privacy changes (ITP, third-party cookie deprecation)",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "canary-deployment",
+      "term": "canary deployment",
+      "forms": [
+        "Canary deployments",
+        "Canary strategy",
+        "canary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/kəˈneə.ri dɪˈplɔɪ.mənt/",
+      "usIpa": "/kəˈner.i dɪˈplɔɪ.mənt/",
+      "enDef": "a progressive rollout technique that routes a small percentage of live traffic to a new release to verify stability before full rollout",
+      "zhDef": "金丝雀发布 / 灰度发布（先向极小比例流量放行新版本以验证稳定性）",
+      "example": "We used a 5% canary deployment in Singapore to catch memory regressions before rolling out to all 13 markets.",
+      "docQuote": "- Canary deployments for safe rollouts",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "feature-flag",
+      "term": "feature flag",
+      "forms": [
+        "Feature flags",
+        "feature flags",
+        "Feature flag"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˈfiː.tʃər flæɡ/",
+      "usIpa": "/ˈfiː.tʃɚ flæɡ/",
+      "enDef": "a runtime configuration switch that enables or disables software functionality without deploying new code",
+      "zhDef": "功能开关（无需重新部署即可动态启用或关闭功能的配置开关）",
+      "example": "Feature flags let product teams enable flash deals in Malaysia while keeping them dark in Thailand.",
+      "docQuote": "- Feature flags for gradual releases",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "blue-green-deployment",
+      "term": "blue/green deployment",
+      "forms": [
+        "Blue/green"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˌbluː ˈɡriːn dɪˈplɔɪ.mənt/",
+      "usIpa": "/ˌbluː ˈɡriːn dɪˈplɔɪ.mənt/",
+      "enDef": "a release strategy maintaining two identical production environments so traffic can switch atomically with instant rollback",
+      "zhDef": "蓝绿部署（维护两套等价生产环境以实现零停机切换与秒级回滚）",
+      "example": "Payment and ledger services rely on blue/green deployments so any bad release can be reverted within seconds.",
+      "docQuote": "- **Blue/green**: Zero-downtime deployments for critical services",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "rollback",
+      "term": "rollback",
+      "forms": [
+        "Rollback",
+        "rollback"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˈrəʊl.bæk/",
+      "usIpa": "/ˈroʊl.bæk/",
+      "enDef": "the automated or manual restoration of a system or database to a previous known-good version after a failure",
+      "zhDef": "回滚（在发布异常时将系统恢复至上一稳定版本的操作）",
+      "example": "Automated rollback triggers whenever p99 latency or HTTP 5xx error rates exceed the canary threshold.",
+      "docQuote": "- **Rollback**: Automated rollback on error rate spike",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "elastic-scaling",
+      "term": "elastic scaling",
+      "forms": [
+        "Elastic scaling",
+        "auto-scaled",
+        "Auto-scale"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ɪˈlæs.tɪk ˈskeɪ.lɪŋ/",
+      "usIpa": "/ɪˈlæs.tɪk ˈskeɪ.lɪŋ/",
+      "enDef": "the ability of infrastructure to automatically expand or shrink compute capacity in response to real-time traffic demand",
+      "zhDef": "弹性伸缩（根据实时流量自动扩容或缩容计算资源的能力）",
+      "example": "Elastic scaling lets the deals API absorb 10x traffic surges during Singles' Day without permanent over-provisioning.",
+      "docQuote": "- Elastic scaling requirements",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "gamified",
+      "term": "gamified",
+      "forms": [
+        "Gamified"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "product",
+      "domain": "Product & Commerce",
+      "ukIpa": "/ˈɡeɪ.mɪ.faɪd/",
+      "usIpa": "/ˈɡeɪ.mɪ.faɪd/",
+      "enDef": "incorporating game-design elements such as challenges, streaks, or points into a non-game product to boost user engagement",
+      "zhDef": "游戏化的（将挑战、积分等游戏机制融入产品以提升留存与活跃）",
+      "example": "Gamified shopping challenges encourage users to open the app daily even when they are not making a major purchase.",
+      "docQuote": "- Gamified rewards and engagement features",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "time-zone-aware",
+      "term": "timezone-aware",
+      "forms": [
+        "Timezone-aware",
+        "timezone-aware"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˈtaɪm.zəʊn əˈweər/",
+      "usIpa": "/ˈtaɪm.zoʊn əˈwer/",
+      "enDef": "designed to store, schedule, and interpret timestamps with explicit time-zone offsets rather than assuming a single local clock",
+      "zhDef": "时区感知的（在存储、调度与展示中显式处理多时区差异的）",
+      "example": "Timezone-aware deal scheduling ensures a midnight flash sale launches at 00:00 local time in both Jakarta and Seoul.",
+      "docQuote": "- Timezone-aware deal scheduling",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "brute-force",
+      "term": "brute force",
+      "forms": [
+        "Brute force"
+      ],
+      "pos": "noun / adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Coding & Algorithms",
+      "ukIpa": "/ˌbruːt ˈfɔːs/",
+      "usIpa": "/ˌbruːt ˈfɔːrs/",
+      "enDef": "a straightforward problem-solving approach that exhaustively checks all candidates without algorithmic optimization",
+      "zhDef": "暴力解法（不经优化地穷举所有可能解的直观算法思路）",
+      "example": "Stating the brute force solution first establishes correctness before you optimize time complexity with a hash map.",
+      "docQuote": "- **Start simple**: Brute force first, then optimize",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "edge-case",
+      "term": "edge case",
+      "forms": [
+        "edge cases",
+        "Edge cases"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Coding & Algorithms",
+      "ukIpa": "/ˈedʒ keɪs/",
+      "usIpa": "/ˈedʒ keɪs/",
+      "enDef": "an extreme, boundary, or unusual input condition that occurs at the limits of normal operating parameters",
+      "zhDef": "边界情况 / 极端用例（发生在正常参数极限处的特殊输入条件）",
+      "example": "Always test edge cases like empty arrays, duplicate values, and odd sums before declaring your code complete.",
+      "docQuote": "- **Ask clarifications**: Input size? Edge cases? Can I use built-in methods?",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "permutation",
+      "term": "permutation",
+      "forms": [
+        "permutation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Coding & Algorithms",
+      "ukIpa": "/ˌpɜː.mjuːˈteɪ.ʃən/",
+      "usIpa": "/ˌpɝː.mjuːˈteɪ.ʃən/",
+      "enDef": "a specific ordered arrangement of all elements in a finite set",
+      "zhDef": "排列（集合中元素的特定有序组合）",
+      "example": "The Fisher-Yates algorithm produces every possible permutation of an array with equal probability.",
+      "docQuote": "**Key Insight**: Fisher-Yates shuffle guarantees uniform random permutation in O(n).",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "trade-off",
+      "term": "trade-off",
+      "forms": [
+        "trade-offs",
+        "Trade-offs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "System Design & Architecture",
+      "ukIpa": "/ˈtreɪd.ɒf/",
+      "usIpa": "/ˈtreɪd.ɑːf/",
+      "enDef": "a balance achieved between two desirable but competing qualities where gaining more of one requires sacrificing some of the other",
+      "zhDef": "权衡取舍（在相互冲突的目标之间寻求平衡，有得必有失）",
+      "example": "A strong system design answer explicitly articulates the trade-offs between strong consistency and low read latency.",
+      "docQuote": "- **Focus**: Architecture, trade-offs, scalability at ShopBack's scale",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottlenecks",
+        "Bottlenecks",
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "System Design & Architecture",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a single component or stage in a pipeline whose limited capacity constrains the overall throughput of the entire system",
+      "zhDef": "瓶颈（限制整个系统整体吞吐量或性能的最薄弱环节）",
+      "example": "Profiling revealed that synchronous database writes during click redirects were the primary throughput bottleneck.",
+      "docQuote": "- Discuss alternatives you considered",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "single-point-of-failure",
+      "term": "single point of failure",
+      "forms": [
+        "Single points of failure"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˌsɪŋ.ɡəl pɔɪnt əv ˈfeɪl.jər/",
+      "usIpa": "/ˌsɪŋ.ɡəl pɔɪnt əv ˈfeɪl.jɚ/",
+      "enDef": "any component in an architecture whose failure causes the entire system to stop working",
+      "zhDef": "单点故障（SPOF，一旦失效就会导致整个系统瘫痪的关键组件）",
+      "example": "Running a single un-replicated Redis instance for flash-sale locks introduces a single point of failure.",
+      "docQuote": "- Single points of failure",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "dead-letter-queue",
+      "term": "dead letter queue (DLQ)",
+      "forms": [
+        "Dead letter queues (DLQ)",
+        "Dead Letter Queue",
+        "DLQ"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˌded ˈlet.ər kjuː/",
+      "usIpa": "/ˌded ˈlet̬.ɚ kjuː/",
+      "enDef": "a specialized message queue that stores events that failed processing after exhausting retries so they can be inspected or replayed later",
+      "zhDef": "死信队列（DLQ，存放多次重试仍处理失败的消息以便排查或重放的队列）",
+      "example": "Poison-pill conversion events are routed to a dead letter queue so they do not block healthy messages behind them.",
+      "docQuote": "- Dead letter queues (DLQ)",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "circuit breaker",
+      "forms": [
+        "Circuit breakers",
+        "Circuit breaker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˈsɜː.kɪt ˌbreɪ.kər/",
+      "usIpa": "/ˈsɝː.kɪt ˌbreɪ.kɚ/",
+      "enDef": "a resilience pattern that automatically halts requests to a failing downstream dependency to prevent cascading outages",
+      "zhDef": "熔断器（当下游服务持续故障时自动切断请求以防雪崩的保护机制）",
+      "example": "A circuit breaker on the recommendation API degrades gracefully to trending deals during traffic spikes.",
+      "docQuote": "- Circuit breakers",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "replay",
+      "term": "replay",
+      "forms": [
+        "replay"
+      ],
+      "pos": "noun / verb",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˈriː.pleɪ/",
+      "usIpa": "/ˈriː.pleɪ/",
+      "enDef": "to re-ingest or re-execute previously recorded events from a log or dead letter queue after fixing a downstream bug",
+      "zhDef": "重放（修复问题后重新消费或执行历史事件流的过程）",
+      "example": "Once the merchant parser bug was patched, engineers triggered a manual replay of the 1,200 events in the DLQ.",
+      "docQuote": "- Manual replay mechanisms",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "invalidation",
+      "term": "invalidation",
+      "forms": [
+        "invalidation",
+        "Invalidator"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "enDef": "the process of marking or purging stale cached entries or authentication sessions so fresh data is fetched or re-authenticated",
+      "zhDef": "失效 / 淘汰（使过期缓存或会话凭证失效以确保数据新鲜度或安全性）",
+      "example": "Event-driven cache invalidation ensures updated cashback rates appear on the deals page within 30 seconds.",
+      "docQuote": "- Session invalidation strategies",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "event-sourcing",
+      "term": "event sourcing",
+      "forms": [
+        "Event Sourcing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ɪˈvent ˈsɔː.sɪŋ/",
+      "usIpa": "/ɪˈvent ˈsɔːr.sɪŋ/",
+      "enDef": "an architectural pattern that persists every state mutation as an immutable append-only sequence of domain events rather than overwriting rows",
+      "zhDef": "事件溯源（将所有状态变更以不可变事件序列持久化，并由事件推导当前状态）",
+      "example": "Event sourcing provides a complete audit trail for financial cashback balances from pending to paid.",
+      "docQuote": "- **Event Sourcing**: Store events as the source of truth, derive state",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "cqrs",
+      "term": "CQRS",
+      "forms": [
+        "CQRS"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "usIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "enDef": "Command Query Responsibility Segregation: separating write models from read models so each path can scale and evolve independently",
+      "zhDef": "命令查询职责分离（将写模型与读模型拆分为独立存储与扩展路径的架构模式）",
+      "example": "Using CQRS, cashback writes go to Aurora PostgreSQL while user status reads hit denormalized Redis projections.",
+      "docQuote": "- **CQRS**: Separate read and write models for different scaling needs",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "saga-pattern",
+      "term": "Saga pattern",
+      "forms": [
+        "Saga Pattern",
+        "Saga pattern"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˈsɑː.ɡə ˌpæt.ən/",
+      "usIpa": "/ˈsɑː.ɡə ˌpæt̬.ɚn/",
+      "enDef": "a distributed transaction pattern that coordinates a sequence of local service transactions using compensating actions if any step fails",
+      "zhDef": "Saga 模式（通过一系列本地事务与补偿事务协调跨服务分布式业务流程的模式）",
+      "example": "Cashback settlement uses the Saga pattern with compensating transactions to claw back rewards on cancelled orders.",
+      "docQuote": "- **Saga Pattern**: Coordinate multi-service transactions (click → purchase → cashback)",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "Idempotency",
+        "idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property of an operation whereby applying it multiple times with the same key produces the exact same outcome as applying it once",
+      "zhDef": "幂等性（同一操作重复执行多次与执行一次产生完全相同结果的特性）",
+      "example": "Enforcing idempotency via a unique (merchant_id, order_id) constraint prevents duplicate cashback payouts on retries.",
+      "docQuote": "- **Idempotency**: Ensure duplicate events don't cause double cashback",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "observability",
+      "term": "observability",
+      "forms": [
+        "observability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+      "usIpa": "/əbˌzɝː.vəˈbɪl.ə.ti/",
+      "enDef": "the degree to which a system's internal state can be inferred from external telemetry such as logs, metrics, and distributed traces",
+      "zhDef": "可观测性（通过日志、指标与链路追踪洞察分布式系统内部状态的能力）",
+      "example": "Strong observability across Kafka consumers alerts engineers immediately when DLQ depth rises above 1,000.",
+      "docQuote": "- Monitoring and observability",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "latency",
+      "term": "latency",
+      "forms": [
+        "latency",
+        "Latency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ˈleɪ.tən.si/",
+      "usIpa": "/ˈleɪ.tən.si/",
+      "enDef": "the time delay between a client issuing a request and receiving the first byte or complete response",
+      "zhDef": "延迟（从客户端发起请求到收到响应之间的耗时）",
+      "example": "Click tracking must keep redirect latency under 50ms so shoppers do not notice any slowdown before reaching the merchant.",
+      "docQuote": "- **Latency**: Click tracking < 50ms (must not slow down redirect)",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "throughput",
+      "term": "throughput",
+      "forms": [
+        "throughput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ˈθruː.pʊt/",
+      "usIpa": "/ˈθruː.pʊt/",
+      "enDef": "the volume of requests, messages, or transactions a system can process per unit of time",
+      "zhDef": "吞吐量（系统在单位时间内能够处理的请求或事务数量）",
+      "example": "Moving click persistence off the synchronous HTTP path dramatically increased redirect throughput.",
+      "docQuote": "| DAU                     | ~5-10M (estimated from 55M total) | High read throughput            |",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "durability",
+      "term": "durability",
+      "forms": [
+        "Durability",
+        "durability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Consistency",
+      "ukIpa": "/ˌdjʊə.rəˈbɪl.ə.ti/",
+      "usIpa": "/ˌdʊr.əˈbɪl.ə.ti/",
+      "enDef": "the guarantee that once a transaction is committed, its data will survive crashes, power loss, and hardware failures",
+      "zhDef": "持久性（交易一旦提交，其数据在系统崩溃或硬件故障下也不会丢失的保证）",
+      "example": "Financial cashback ledgers require strict durability with zero tolerance for dropped events.",
+      "docQuote": "- **Durability**: Zero data loss on financial transactions",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "read-replica",
+      "term": "read replica",
+      "forms": [
+        "read replicas",
+        "Read replicas",
+        "replicas"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Consistency",
+      "ukIpa": "/riːd ˈrep.lɪ.kə/",
+      "usIpa": "/riːd ˈrep.lɪ.kə/",
+      "enDef": "an asynchronously updated copy of a primary database dedicated to serving read-only queries and offloading traffic",
+      "zhDef": "只读副本（从主库异步同步数据、专门分担查询流量的数据库副本）",
+      "example": "Routing cashback history queries to regional read replicas keeps the primary Aurora writer uncongested.",
+      "docQuote": "- **Solution**: Write to primary DB, read from replicas. Cache active cashback in Redis.",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "exactly-once-semantics",
+      "term": "exactly-once semantics",
+      "forms": [
+        "exactly-once semantics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ɪɡˌzækt.li ˈwʌns sɪˈmæn.tɪks/",
+      "usIpa": "/ɪɡˌzækt.li ˈwʌns səˈmæn.tɪks/",
+      "enDef": "a stream-processing guarantee ensuring each message affects the final state as if it were processed once and only once",
+      "zhDef": "精确一次语义（流处理中保证每条消息对最终状态只生效一次的投递与处理保证）",
+      "example": "Combining Kafka transactional consumers with database unique keys achieves effective exactly-once semantics.",
+      "docQuote": "- Kafka consumer uses exactly-once semantics where possible",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "exponential-backoff",
+      "term": "exponential backoff",
+      "forms": [
+        "exponential backoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɒf/",
+      "usIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɑːf/",
+      "enDef": "a retry algorithm that multiplies the wait interval between consecutive failed attempts to avoid overwhelming a recovering service",
+      "zhDef": "指数退避（每次重试失败后按指数级延长等待时间以避免压垮下游的重试策略）",
+      "example": "Attribution workers retry transient database timeouts with exponential backoff before parking failures in the DLQ.",
+      "docQuote": "- Attribution: Retry with exponential backoff, DLQ for manual review",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "compensating-transaction",
+      "term": "compensating transaction",
+      "forms": [
+        "compensating transactions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˈkɒm.pən.seɪ.tɪŋ trænˈzæk.ʃən/",
+      "usIpa": "/ˈkɑːm.pən.seɪ.t̬ɪŋ trænˈzæk.ʃən/",
+      "enDef": "an explicit undo operation executed in a distributed workflow to semantically reverse the effect of an earlier committed step",
+      "zhDef": "补偿事务（在分布式流程后续失败时用于逻辑撤销先前已提交步骤的逆向操作）",
+      "example": "If a merchant cancels an order after cashback is provisionally credited, a compensating transaction reverses the ledger entry.",
+      "docQuote": "- Cashback calculation: Saga pattern with compensating transactions",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "fire-and-forget",
+      "term": "fire-and-forget",
+      "forms": [
+        "Fire-and-forget"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˈfaɪər ənd fəˈɡet/",
+      "usIpa": "/ˈfaɪr ənd fɚˈɡet/",
+      "enDef": "an asynchronous invocation style where the caller dispatches a message or task without waiting for a confirmation response",
+      "zhDef": "发后即忘（调用方发出异步消息后不等待处理结果即刻返回的模式）",
+      "example": "Click redirects use fire-and-forget publishing with local buffering so users reach the merchant site immediately.",
+      "docQuote": "- Click tracking: Fire-and-forget to Kafka (buffered locally if Kafka down)",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "cache-hit",
+      "term": "cache hit",
+      "forms": [
+        "cache hit"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/kæʃ hɪt/",
+      "usIpa": "/kæʃ hɪt/",
+      "enDef": "an event in which requested data is found in the fast cache layer, avoiding a slower database query",
+      "zhDef": "缓存命中（请求的数据直接在高速缓存中找到而无需回源查询数据库）",
+      "example": "During Black Friday, a 98% cache hit ratio on Redis keeps deal listing latency well under 50ms.",
+      "docQuote": "    Cache -->|\"Yes (cache hit)\"| Resp[\"Return Cached Response\"]",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "cache-miss",
+      "term": "cache miss",
+      "forms": [
+        "cache miss"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/kæʃ mɪs/",
+      "usIpa": "/kæʃ mɪs/",
+      "enDef": "an event in which requested data is absent from the cache, requiring a fallback read from the backing database",
+      "zhDef": "缓存未命中（缓存中不存在目标数据，需回源读取数据库并回填）",
+      "example": "Pre-warming Redis one hour before a flash sale minimizes cache misses at launch.",
+      "docQuote": "    Cache -->|\"No (cache miss)\"| DB[(\"Database\")]",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "Race Condition"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a concurrency bug where system correctness depends on the uncontrolled timing or interleaving of parallel operations",
+      "zhDef": "竞态条件（多个并发操作因执行时序不可控而导致数据错乱的并发缺陷）",
+      "example": "Wrapping the inventory check and decrement inside a Redis Lua script eliminates race conditions during flash sales.",
+      "docQuote": "**Race Condition Prevention:**",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "atomic-counter",
+      "term": "atomic counter",
+      "forms": [
+        "Atomic Counter"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/əˈtɒm.ɪk ˈkaʊn.tər/",
+      "usIpa": "/əˈtɑː.mɪk ˈkaʊn.t̬ɚ/",
+      "enDef": "a numeric counter updated in a single indivisible operation so concurrent threads never observe partial updates or oversell",
+      "zhDef": "原子计数器（通过不可分割的单步操作增减计数，防止高并发超卖）",
+      "example": "Flash-sale claims rely on an atomic counter in Redis before asynchronously persisting the reservation to PostgreSQL.",
+      "docQuote": "**Atomic Counter in Redis:**",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "pre-warm",
+      "term": "pre-warm",
+      "forms": [
+        "Pre-warm"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˌpriːˈwɔːm/",
+      "usIpa": "/ˌpriːˈwɔːrm/",
+      "enDef": "to proactively populate caches or initialize compute instances before an anticipated traffic surge hits",
+      "zhDef": "预热（在大促流量洪峰到来前预先加载热点缓存或启动计算实例）",
+      "example": "Operations teams pre-warm CDN and Redis caches an hour ahead of the 11.11 midnight countdown.",
+      "docQuote": "        S1[\"1. Pre-warm caches 1 hour before event\"]",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "traffic-shaping",
+      "term": "traffic shaping",
+      "forms": [
+        "Traffic Shaping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ˈtræf.ɪk ˌʃeɪ.pɪŋ/",
+      "usIpa": "/ˈtræf.ɪk ˌʃeɪ.pɪŋ/",
+      "enDef": "techniques that regulate, stagger, or queue incoming user requests to smooth out sudden bursts and protect backend capacity",
+      "zhDef": "流量整形（通过错峰、限流或排队等手段平抑突发流量以保护后端）",
+      "example": "Staggered sale start times and virtual waiting rooms are effective traffic shaping tools for flash promotions.",
+      "docQuote": "### Traffic Shaping",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "staggered-start",
+      "term": "staggered start",
+      "forms": [
+        "Staggered start"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operational",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ˈstæɡ.əd stɑːt/",
+      "usIpa": "/ˈstæɡ.ɚd stɑːrt/",
+      "enDef": "launching events or rollouts in offset time intervals across segments rather than all at once to avoid synchronized load spikes",
+      "zhDef": "错峰启动（分时段、分品类依次开放活动以避免瞬时并发洪峰）",
+      "example": "Using a staggered start across electronics, fashion, and travel spreads peak claim QPS over thirty minutes.",
+      "docQuote": "- **Staggered start**: Different categories start at different times",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "multi-tenant",
+      "term": "multi-tenant",
+      "forms": [
+        "Multi-Tenant",
+        "multi-tenant",
+        "multi-tenancy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˌmʌl.tiˈten.ənt/",
+      "usIpa": "/ˌmʌl.tiˈten.ənt/",
+      "enDef": "an architecture in which a single shared software instance and infrastructure serve multiple logically isolated customers or markets",
+      "zhDef": "多租户的（单套共享代码与基础设施同时服务多个逻辑隔离市场或客户的架构）",
+      "example": "Consolidating 11 country stacks into a multi-tenant platform cut new-market launch time from months to days.",
+      "docQuote": "> ShopBack is actively migrating from per-market stacks to a multi-tenant architecture. This was a major BREW (Better Engineering Weeks) initiative.",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "noisy-neighbor",
+      "term": "noisy neighbor",
+      "forms": [
+        "Noisy neighbor",
+        "Noisy Neighbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˈnɔɪ.zi ˈneɪ.bər/",
+      "usIpa": "/ˈnɔɪ.zi ˈneɪ.bɚ/",
+      "enDef": "a tenant in a shared multi-tenant environment whose heavy resource consumption degrades performance for other co-located tenants",
+      "zhDef": "噪声邻居（共享多租户环境中因自身高负载而挤占资源、拖慢其他租户的现象）",
+      "example": "Per-tenant rate limits and dedicated connection quotas prevent noisy neighbor effects during Singapore's 11.11 surge.",
+      "docQuote": "- **Noisy neighbor prevention**: One market's spike doesn't affect others",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "data-residency",
+      "term": "data residency",
+      "forms": [
+        "Data residency",
+        "data residency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˈdeɪ.tə ˈrez.ɪ.dən.si/",
+      "usIpa": "/ˈdeɪ.t̬ə ˈrez.ɪ.dən.si/",
+      "enDef": "the legal or regulatory requirement that user and transaction data be physically stored and processed within a specific country or region",
+      "zhDef": "数据驻留（法规要求特定市场的数据必须物理存储于本地国家或区域内的合规要求）",
+      "example": "Because Indonesia and Korea enforce strict data residency rules, ShopBack uses a hybrid tenancy model with regional schemas.",
+      "docQuote": "- **Data residency**: Some markets require in-region data storage",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "fault-isolation",
+      "term": "fault isolation",
+      "forms": [
+        "fault isolation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/fɔːlt ˌaɪ.səˈleɪ.ʃən/",
+      "usIpa": "/fɔːlt ˌaɪ.səˈleɪ.ʃən/",
+      "enDef": "architectural boundaries that contain a failure within one tenant, shard, or service so it cannot propagate to others",
+      "zhDef": "故障隔离（将故障限制在单一租户或服务边界内、防止波及全局的设计）",
+      "example": "Market-level fault isolation ensures a misconfigured merchant rule in one country never takes down checkout elsewhere.",
+      "docQuote": "- **Availability**: Market-level fault isolation",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "row-level-security",
+      "term": "Row-Level Security (RLS)",
+      "forms": [
+        "Row-Level Security",
+        "Row-level security",
+        "RLS"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˌrəʊ ˈlev.əl sɪˈkjʊə.rə.ti/",
+      "usIpa": "/ˌroʊ ˈlev.əl sɪˈkjʊr.ə.t̬i/",
+      "enDef": "a database security feature that enforces per-row access policies automatically based on the active tenant or session context",
+      "zhDef": "行级安全策略（RLS，数据库层根据当前租户上下文自动过滤行访问权限的机制）",
+      "example": "Using PostgreSQL Row-Level Security with SET LOCAL guarantees tenant isolation even across pooled connections.",
+      "docQuote": "-- Row-Level Security for tenant isolation",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "connection-pooling",
+      "term": "Connection Pooling",
+      "forms": [
+        "Connection Pooling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Consistency",
+      "ukIpa": "/kəˈnek.ʃən ˈpuː.lɪŋ/",
+      "usIpa": "/kəˈnek.ʃən ˈpuː.lɪŋ/",
+      "enDef": "maintaining a cache of reusable database connections so applications avoid the latency of opening a new TCP/TLS session per query",
+      "zhDef": "连接池（复用已建立的数据库连接以降低频繁建连开销的机制）",
+      "example": "Allocating per-market quotas inside PgBouncer connection pooling prevents one market from exhausting DB connections.",
+      "docQuote": "**Database Connection Pooling:**",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "cutover",
+      "term": "cutover",
+      "forms": [
+        "Cutover",
+        "cutover"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operational",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˈkʌt.əʊ.vər/",
+      "usIpa": "/ˈkʌt.oʊ.vɚ/",
+      "enDef": "the final transition step in a migration when live traffic and writes are switched permanently from the legacy system to the new one",
+      "zhDef": "割接 / 正式切换（迁移过程中将生产流量与写入正式切向新系统的最终阶段）",
+      "example": "Before the DNS cutover, engineers ran dual-writes for two weeks to verify zero data drift between stacks.",
+      "docQuote": "### Phase 3: Full Cutover",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "decommission",
+      "term": "decommission",
+      "forms": [
+        "Decommission"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "operational",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˌdiː.kəˈmɪʃ.ən/",
+      "usIpa": "/ˌdiː.kəˈmɪʃ.ən/",
+      "enDef": "to formally shut down, dismantle, and retire legacy infrastructure or services after migration is complete",
+      "zhDef": "下线 / 退役（在迁移完成且观察期结束后正式关停并拆除旧系统资源）",
+      "example": "After keeping the legacy per-market stack on 30-day standby, the platform team could safely decommission it.",
+      "docQuote": "Month 9+:   Decommission old stacks",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "feature-parity",
+      "term": "feature parity",
+      "forms": [
+        "Feature parity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "product",
+      "domain": "Multi-Market Engineering",
+      "ukIpa": "/ˈfiː.tʃər ˈpær.ə.ti/",
+      "usIpa": "/ˈfiː.tʃɚ ˈper.ə.t̬i/",
+      "enDef": "the state in which different markets, platforms, or versions offer an equivalent set of capabilities",
+      "zhDef": "功能对等（不同市场或版本之间保持一致功能覆盖度的状态）",
+      "example": "Moving to a single multi-tenant codebase gave all 13 markets rapid feature parity controlled by feature flags.",
+      "docQuote": "| Inconsistent features      | Feature parity with flags |",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "siloed",
+      "term": "siloed",
+      "forms": [
+        "Siloed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Engineering Culture & Leadership",
+      "ukIpa": "/ˈsaɪ.ləʊd/",
+      "usIpa": "/ˈsaɪ.loʊd/",
+      "enDef": "operating in isolation from other teams or systems, without sharing knowledge, tooling, or infrastructure",
+      "zhDef": "孤岛化的（各团队或系统各自为战、缺乏共享与协同的）",
+      "example": "Maintaining 11 separate country stacks created siloed teams that duplicated basic observability work.",
+      "docQuote": "| Siloed teams               | Shared platform team      |",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage"
+      ],
+      "pos": "noun [U] / verb",
+      "cefr": "C1",
+      "register": "operational",
+      "domain": "Engineering Culture & Leadership",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "the rapid initial assessment and prioritization of an incident or bug to mitigate user impact before deep root-cause debugging",
+      "zhDef": "故障分诊 / 应急定级（事故发生时优先评估影响并止血的快速响应过程）",
+      "example": "During a SEV-1 outage, clear triage and status updates matter more than immediately finding the root cause.",
+      "docQuote": "- Your immediate response (triage, communication)",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "post-mortem",
+      "term": "post-mortem",
+      "forms": [
+        "Post-mortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operational",
+      "domain": "Engineering Culture & Leadership",
+      "ukIpa": "/ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "a blameless retrospective analysis conducted after a production incident to document root causes and preventive action items",
+      "zhDef": "事后复盘（生产事故恢复后进行的无指责根因分析与改进项沉淀）",
+      "example": "Our post-mortem led to adding an automated DLQ depth alert so stuck messages are caught within five minutes.",
+      "docQuote": "- Post-mortem and prevention measures",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "tech-debt",
+      "term": "tech debt",
+      "forms": [
+        "Tech debt",
+        "tech debt"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Engineering Culture & Leadership",
+      "ukIpa": "/tek det/",
+      "usIpa": "/tek det/",
+      "enDef": "the implied future engineering cost of choosing an expedient, suboptimal implementation over a cleaner long-term design",
+      "zhDef": "技术债（为追求短期交付速度而采用权宜方案所累积的后续重构成本）",
+      "example": "Dedicated BREW sprints give engineers structured time to pay down high-interest tech debt across teams.",
+      "docQuote": "- Tech debt tracking and scheduled repayment",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "scrappy",
+      "term": "scrappy",
+      "forms": [
+        "Scrappy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Engineering Culture & Leadership",
+      "ukIpa": "/ˈskræp.i/",
+      "usIpa": "/ˈskræp.i/",
+      "enDef": "resourceful, pragmatic, and willing to ship lean solutions quickly despite limited resources or ambiguity",
+      "zhDef": "务实拼搏的（在资源有限或高度不确定性下仍能灵活高效推进落地的）",
+      "example": "ShopBack's 'Move Fast, Stay Scrappy' value rewards engineers who prototype quickly rather than over-engineering.",
+      "docQuote": "2. **Move Fast, Stay Scrappy** - Startup mentality despite scale",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Scalability & Traffic",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "spare capacity reserved above normal operating load to absorb unexpected traffic spikes safely",
+      "zhDef": "容量冗余 / 余量（在常规负载之上预留以应对突发流量峰值的缓冲容量）",
+      "example": "Sharing a single multi-tenant compute pool eliminates the need to maintain separate peak headroom for 11 stacks.",
+      "docQuote": "- Each service needed resource headroom for its own traffic spikes",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    }
+  ]
+}

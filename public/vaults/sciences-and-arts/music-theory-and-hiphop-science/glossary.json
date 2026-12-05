@@ -1,0 +1,827 @@
+{
+  "category": "music-theory-and-hiphop-science",
+  "title": "Music Theory & Hip-Hop Science Glossary",
+  "description": "Cambridge-grade bilingual lexicon of acoustic psychoacoustics, 12-tone harmony, micro-timing groove, 808 sub-bass physics, and hip-hop sampling and flow.",
+  "entries": [
+    {
+      "id": "psychoacoustics",
+      "term": "psychoacoustics",
+      "forms": [
+        "Psychoacoustics",
+        "psychoacoustics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Acoustics & Perception",
+      "ukIpa": "/ˌsaɪ.kəʊ.əˈkuː.stɪks/",
+      "usIpa": "/ˌsaɪ.koʊ.əˈkuː.stɪks/",
+      "enDef": "the scientific study of how human ears and brains perceive sound waves, pitch, loudness, and missing fundamentals",
+      "zhDef": "心理声学（研究人耳与大脑如何感知声波、音高与响度的学科）",
+      "example": "Understanding psychoacoustics explains why harmonic saturation makes 45 Hz basslines audible on tiny phone speakers.",
+      "docQuote": "1. The Acoustic Signal Layer (Physics & Psychoacoustics):",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "semitone",
+      "term": "semitone",
+      "forms": [
+        "semitone",
+        "semitones"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Pitch & Harmony",
+      "ukIpa": "/ˈsem.i.təʊn/",
+      "usIpa": "/ˈsem.i.toʊn/",
+      "enDef": "the smallest standard pitch step in twelve-tone equal temperament, equal to a frequency ratio of 2^(1/12)",
+      "zhDef": "半音（十二平均律中相邻两个音之间的最小音高间距）",
+      "example": "Every semitone upward multiplies fundamental frequency by roughly 5.946 percent.",
+      "docQuote": "Modern instruments quantize each $2\\times$ frequency octave into 12 logarithmically equal semitone buckets (`0` through `11`, modulo `12`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "Jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Rhythm & Micro-Timing",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "small intentional or random timing deviations away from a rigid clock grid",
+      "zhDef": "微时序抖动（偏离死板节拍网格的毫秒级偏移）",
+      "example": "Musical groove relies on structured micro-timing jitter rather than robotic zero-millisecond quantization.",
+      "docQuote": "3. The Rhythm & Groove Layer (Discrete Step Grids + Micro-Timing Jitter):",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "multiplexing",
+      "term": "multiplexing",
+      "forms": [
+        "Multiplexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Mixing & Signal Processing",
+      "ukIpa": "/ˈmʌl.tɪ.plek.sɪŋ/",
+      "usIpa": "/ˈmʌl.tə.plek.sɪŋ/",
+      "enDef": "combining multiple independent signals onto a single shared transmission medium without destructive interference",
+      "zhDef": "多路复用（将多路信号在有限频带或信道中共存传输的技术）",
+      "example": "Clean mixing is frequency-band multiplexing across the 20 Hz to 20 kHz stereo spectrum.",
+      "docQuote": "4. The Spectral Arrangement & Phonetic Flow Layer (Multiplexing & Prosody):",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "consonance",
+      "term": "consonance",
+      "forms": [
+        "consonance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Harmony & Psychoacoustics",
+      "ukIpa": "/ˈkɒn.sə.nəns/",
+      "usIpa": "/ˈkɑːn.sə.nəns/",
+      "enDef": "the smooth, stable, resolved quality of two or more pitches whose frequency ratios align without harsh acoustic beating",
+      "zhDef": "协和（频率比简单、泛音对齐、听感稳定和谐的状态）",
+      "example": "A perfect fifth exhibits strong consonance because its 3:2 ratio aligns upper harmonics cleanly.",
+      "docQuote": "Controls consonance (`+7` smooth fifth) vs. sharp friction (`+1` or `+6` tritone)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "timbre",
+      "term": "timbre",
+      "forms": [
+        "Timbre"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Acoustics",
+      "ukIpa": "/ˈtæm.bər/",
+      "usIpa": "/ˈtæm.bɚ/",
+      "enDef": "the characteristic tone color of an instrument or voice determined by its harmonic overtone spectrum and attack transient",
+      "zhDef": "音色（由泛音分布与起音瞬态决定的声音质感特征）",
+      "example": "Even at the exact same 440 Hz pitch, a Fender Rhodes and a brass horn have unmistakable timbre.",
+      "docQuote": "Why a dusty Rhodes piano, brass horn, and synth playing `440 Hz` feel distinct",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "visceral",
+      "term": "visceral",
+      "forms": [
+        "visceral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Sound Experience",
+      "ukIpa": "/ˈvɪs.ər.əl/",
+      "usIpa": "/ˈvɪs.ɚ.əl/",
+      "enDef": "felt deeply in the body or gut on an instinctive physical level rather than purely intellectually",
+      "zhDef": "发自肺腑的；身体深处强烈感受到的",
+      "example": "A tuned 45 Hz 808 sub-bass delivers visceral chest pressure in a club sound system.",
+      "docQuote": "Delivers visceral chest pressure on club subs while remaining audible on phone speakers",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unquantized",
+      "term": "unquantized",
+      "forms": [
+        "Unquantized",
+        "unquantized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Rhythm & Production",
+      "ukIpa": "/ʌnˈkwɒn.taɪzd/",
+      "usIpa": "/ʌnˈkwɑːn.t̬aɪzd/",
+      "enDef": "recorded or played freely without snapping note timings onto exact mathematical grid subdivisions",
+      "zhDef": "未量化的（保留自然人工微时差、不强行对齐节拍网格的）",
+      "example": "Unquantized micro-timing gives J Dilla's drum grooves their signature loose, head-nodding sway.",
+      "docQuote": "Unquantized Micro-Timing (\"Dilla Time\"): Proving that intentionally decoupling kick, snare, and hi-hat by $10\\text{ to }30\\text{ ms}$ off a quantized grid creates deeper physical groove than mathematical perfection.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "subdivision",
+      "term": "subdivision",
+      "forms": [
+        "Subdivision"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Rhythm Theory",
+      "ukIpa": "/ˌsʌb.dɪˈvɪʒ.ən/",
+      "usIpa": "/ˌsʌb.dɪˈvɪʒ.ən/",
+      "enDef": "the splitting of a main musical beat into smaller equal parts such as eighth notes, sixteenths, or triplets",
+      "zhDef": "节奏细分（将主拍均分为八分、十六分或三连音等更小单元）",
+      "example": "Trap hi-hats rapidly switch between straight eighth-note subdivisions and crisp 1/16T triplet rolls.",
+      "docQuote": "Half-Time Trap & Drill Subdivision: Running the project clock at `140 BPM` so the snare hits at a slow, heavy `70 BPM` half-time stride while hi-hats subdivide into `1/16T` triplets, `1/32` rolls, and `3+3+2` tresillo bounces.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diffract",
+      "term": "diffract",
+      "forms": [
+        "diffracts"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Wave Physics",
+      "ukIpa": "/dɪˈfrækt/",
+      "usIpa": "/dɪˈfrækt/",
+      "enDef": "to bend and spread around obstacles or through openings whose size is smaller than or comparable to the wave's wavelength",
+      "zhDef": "衍射（波绕过障碍物继续传播的现象）",
+      "example": "With a nearly 7-meter wavelength, 50 Hz sub-bass diffracts easily around doors and apartment walls.",
+      "docQuote": "Drywall and apartment doors are thin fractions of a wavelength, so `50 Hz` diffracts right around obstacles and passes through walls effortlessly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "aliasing",
+      "term": "aliasing",
+      "forms": [
+        "aliasing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Digital Signal Processing",
+      "ukIpa": "/ˈeɪ.li.ə.sɪŋ/",
+      "usIpa": "/ˈeɪ.li.ə.sɪŋ/",
+      "enDef": "the distortion or frequency foldback created when a signal contains frequencies above half the digital sampling rate (the Nyquist limit)",
+      "zhDef": "混叠（高于奈奎斯特频率的高频信号折叠回低频产生的失真）",
+      "example": "Pitching down vinyl samples inside the 26 kHz SP-1200 introduced gritty aliasing harmonics loved by 90s producers.",
+      "docQuote": "To save precious RAM, Pete Rock, Marley Marl, and RZA recorded 45 RPM or 33 RPM vinyl sped up to `+8` on the turntable, then pitched it *down* inside the SP-1200—injecting crunchy aliasing harmonics and gritty 90s East Coast warmth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monophonic",
+      "term": "monophonic",
+      "forms": [
+        "monophonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Synthesizers & Samplers",
+      "ukIpa": "/ˌmɒn.əʊˈfɒn.ɪk/",
+      "usIpa": "/ˌmɑː.noʊˈfɑː.nɪk/",
+      "enDef": "capable of sounding only one note or voice at a time, cutting off the previous note as soon as a new one triggers",
+      "zhDef": "单音复音限制的（同一时刻仅允许一个声部发声）",
+      "example": "Keeping 808 basslines strictly monophonic prevents overlapping sub-bass tails from turning into mud.",
+      "docQuote": "Choke groups (`Cut Self` in FL Studio; `Choke Group 1` in Ableton Drum Rack) replicate single-voice monophonic mute channels on vintage samplers so consecutive sample chops never bleed into muddy chord collisions.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dissonance",
+      "term": "dissonance",
+      "forms": [
+        "Dissonance",
+        "dissonance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Harmony & Psychoacoustics",
+      "ukIpa": "/ˈdɪs.ə.nəns/",
+      "usIpa": "/ˈdɪs.ə.nəns/",
+      "enDef": "acoustic roughness and harmonic tension caused when closely spaced frequencies fall inside the same cochlear critical band",
+      "zhDef": "不协和（频率相近引起听觉粗糙感与和声张力的状态）",
+      "example": "Great chord progressions balance smooth consonance with controlled dissonance that begs to resolve.",
+      "docQuote": "Consonance vs. Dissonance as Cochlear Signal Interference",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "overtone",
+      "term": "overtone",
+      "forms": [
+        "overtone",
+        "Overtones"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Acoustics",
+      "ukIpa": "/ˈəʊ.və.təʊn/",
+      "usIpa": "/ˈoʊ.vɚ.toʊn/",
+      "enDef": "any resonant frequency higher than the fundamental pitch produced simultaneously by a vibrating string or air column",
+      "zhDef": "泛音（基频之上同时振动的整数倍共振频率）",
+      "example": "Major triads mirror the 4th, 5th, and 6th frequencies of the natural harmonic overtone series.",
+      "docQuote": "The Harmonic Overtone Series: Nature's Built-In Chord",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "transposition",
+      "term": "transposition",
+      "forms": [
+        "transposition"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "12-TET & Harmony",
+      "ukIpa": "/ˌtræn.spəˈzɪʃ.ən/",
+      "usIpa": "/ˌtræn.spəˈzɪʃ.ən/",
+      "enDef": "the shifting of every note in a melody or chord progression up or down by the same constant number of semitones",
+      "zhDef": "移调（将整段旋律或和弦按固定半音数整体平移）",
+      "example": "Twelve-tone equal temperament grants perfect transposition invariance across all twelve keys.",
+      "docQuote": "To achieve transposition invariance—where any song, sample, or chord progression can be shifted up or down by any number of semitones without breaking—engineers sought an integer $N$ that slices the $2\\times$ octave into $N$ logarithmically equal steps ($r = 2^{1/N}$) such that some step $m$ closely hits the pure Perfect Fifth ($3/2 = 1.5$):",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "ergonomically",
+      "term": "ergonomically",
+      "forms": [
+        "ergonomically"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Instrument Design",
+      "ukIpa": "/ˌɜː.ɡəˈnɒm.ɪk.li/",
+      "usIpa": "/ˌɝː.ɡəˈnɑː.mɪk.li/",
+      "enDef": "in a manner suited to comfortable and practical human physical reach and movement",
+      "zhDef": "符合人体工学地；便于实际演奏操作地",
+      "example": "A 53-tone octave offers purer fifths mathematically yet is ergonomically impossible on a standard keyboard.",
+      "docQuote": "(The next noticeably better denominator is $N = 53$ keys per octave—ergonomically unplayable on a piano!)",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "chromaticism",
+      "term": "chromaticism",
+      "forms": [
+        "chromaticism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Harmony",
+      "ukIpa": "/krəʊˈmæt.ɪ.sɪ.zəm/",
+      "usIpa": "/kroʊˈmæt̬.ə.sɪ.zəm/",
+      "enDef": "the use of pitches outside the main diatonic scale, moving by adjacent single-semitone steps",
+      "zhDef": "半音化（引入调外半音阶梯进行的和声技法）",
+      "example": "Unconstrained chromaticism weakens tonal gravity, whereas targeted chromatic passing notes add jazz flavor.",
+      "docQuote": "Playing all 12 notes randomly (*chromaticism*) destroys tonal gravity.",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "coprime",
+      "term": "coprime",
+      "forms": [
+        "coprime"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Modular Arithmetic",
+      "ukIpa": "/ˌkəʊˈpraɪm/",
+      "usIpa": "/ˌkoʊˈpraɪm/",
+      "enDef": "describing two integers whose greatest common divisor is 1, enabling a cyclic step to visit all elements of a ring",
+      "zhDef": "互质的（最大公约数为 1，因而步长可遍历整个模环的）",
+      "example": "Because 7 and 12 are coprime, stepping up by perfect fifths generates all twelve musical keys before repeating.",
+      "docQuote": "Because in modular arithmetic $\\mathbb{Z}_{12}$, the only non-trivial step size coprime to `12` ($\\gcd(k, 12) = 1$, besides $\\pm 1$ chromatic steps) is $k = 7$ (Perfect Fifth up) and its inverse $k = 5 \\equiv -7 \\pmod{12}$ (Perfect Fourth up / Fifth down)!",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "bittersweet",
+      "term": "bittersweet",
+      "forms": [
+        "bittersweet"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Musical Emotion",
+      "ukIpa": "/ˌbɪt.əˈswiːt/",
+      "usIpa": "/ˌbɪt̬.ɚˈswiːt/",
+      "enDef": "evoking a mixture of warm happiness and wistful sadness at the same time",
+      "zhDef": "苦乐参半的；既温暖又带点惆怅的",
+      "example": "Major 7th chords create a bittersweet, nostalgic glow prized in lo-fi and neo-soul beats.",
+      "docQuote": "Lush, bittersweet floating beauty (`1` semitone below octave); lo-fi & `Maj7` magic",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "voice-leading",
+      "term": "voice leading",
+      "forms": [
+        "Voice Leading"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Harmony & Arranging",
+      "ukIpa": "/ˈvɔɪs ˌliː.dɪŋ/",
+      "usIpa": "/ˈvɔɪs ˌliː.dɪŋ/",
+      "enDef": "the smooth horizontal movement of individual notes between consecutive chords to minimize semitone jumps",
+      "zhDef": "声部进行（和弦切换时各声部音符以最小半音距平滑过渡的编配法）",
+      "example": "Clean rootless voice leading makes a ii-V-I Rhodes progression glide like liquid silk.",
+      "docQuote": "5.2 Smooth Voice Leading & Rootless Voicings (Minimizing $L_1$ Semitone Distance)",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "swagger",
+      "term": "swagger",
+      "forms": [
+        "swagger"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Groove & Vibe",
+      "ukIpa": "/ˈswæɡ.ər/",
+      "usIpa": "/ˈswæɡ.ɚ/",
+      "enDef": "confident, effortless, stylish coolness projected through rhythm or musical phrasing",
+      "zhDef": "酷劲；自信从容的律动风范",
+      "example": "A chromatic tritone substitution slides the bass smoothly downward with unmistakable neo-soul swagger.",
+      "docQuote": "Now your progression becomes `Dm9 -> Db9 -> Cmaj9`: the bass slides chromatically down by 1 semitone (`D -> Db -> C`) with irresistible neo-soul swagger.",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "forms": [
+        "Cadence"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Harmony & Flow",
+      "ukIpa": "/ˈkeɪ.dəns/",
+      "usIpa": "/ˈkeɪ.dəns/",
+      "enDef": "a harmonic resolution formula or rhythmic flow pattern that shapes phrase tension and closure",
+      "zhDef": "终止式；说唱韵律流",
+      "example": "Borrowing a minor iv chord creates a deeply nostalgic plagal cadence back to the major tonic.",
+      "docQuote": "2. Modal Interchange / The Minor Plagal Cadence (`IVmaj7 -> ivm7 -> Imaj7`, e.g., `Fmaj7 -> Fm7 -> Cmaj7`):",
+      "sourceModule": "01-SOUND-FREQUENCIES-SCALES-AND-CHORDS"
+    },
+    {
+      "id": "backbeat",
+      "term": "backbeat",
+      "forms": [
+        "backbeat"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Rhythm & Groove",
+      "ukIpa": "/ˈbæk.biːt/",
+      "usIpa": "/ˈbæk.biːt/",
+      "enDef": "the heavy accent placed on beats 2 and 4 of a 4/4 bar, typically struck on a snare drum or handclap",
+      "zhDef": "反拍重音（4/4拍中落在第2、4拍的军鼓或拍手重音）",
+      "example": "Locking a crisp snare onto the backbeat turns a stiff march into a kinetic head-nodding groove.",
+      "docQuote": "Black American gospel, blues, jazz, R&B, funk, rock, and hip-hop flipped gravity upside down by locking a loud, cracking backbeat snare or handclap onto Beats `2` and `4` (indices `4` and `12` of `0..15`):",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "syncopated",
+      "term": "syncopated",
+      "forms": [
+        "syncopated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Rhythm Theory",
+      "ukIpa": "/ˈsɪŋ.kə.peɪ.tɪd/",
+      "usIpa": "/ˈsɪŋ.kə.peɪ.t̬ɪd/",
+      "enDef": "displacing rhythmic accents onto weak off-beat subdivisions while leaving expected strong beats unaccented",
+      "zhDef": "切分的（将重音转移到弱拍或反拍上的）",
+      "example": "Syncopated kick hits on 3-and pull the listener forward into the next snare crack.",
+      "docQuote": "Around Beat `3` (`2-a`, `3`, or `3-&`), the Kick Drum is now liberated from marching rigidly on `3`—it can jump onto syncopated off-beats (`syncopation` = stressing weak off-beat slots while leaving strong beats empty!), surprising the ear before Beat `4` (Snare Crack) catches you cleanly!",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "propulsion",
+      "term": "propulsion",
+      "forms": [
+        "propulsion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Rhythm & Energy",
+      "ukIpa": "/prəˈpʌl.ʃən/",
+      "usIpa": "/prəˈpʌl.ʃən/",
+      "enDef": "the driving forward momentum that keeps a groove moving energetically",
+      "zhDef": "推进力；向前的律动驱力",
+      "example": "A steady four-on-the-floor kick creates hypnotic dancefloor propulsion at 124 BPM.",
+      "docQuote": "Continuous hypnotic dancefloor propulsion",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "polyrhythm",
+      "term": "polyrhythm",
+      "forms": [
+        "polyrhythm"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Rhythm Theory",
+      "ukIpa": "/ˈpɒl.i.rɪð.əm/",
+      "usIpa": "/ˈpɑː.li.rɪð.əm/",
+      "enDef": "the simultaneous layering of two or more contrasting rhythmic groupings whose cycles realign only after multiple beats",
+      "zhDef": "复合节奏（不同拍组周期在同一小节内交错叠加的节奏）",
+      "example": "UK Drill's 3+3+2 hi-hat pattern embeds an Afro-Cuban polyrhythm over a 4/4 half-time grid.",
+      "docQuote": "Instead of steady `+2` eighth-note hi-hats (`0, 2, 4, 6`), Drill accents step offsets `+3, +3, +2` (`slots 0, 3, 6` in the first half-bar, repeating `8, 11, 14` in the second half-bar)—an ancient Afro-Cuban / dancehall polyrhythm (`3 + 3 + 2 = 8`) wired into dark London hi-hats!",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "lurching",
+      "term": "lurching",
+      "forms": [
+        "lurching"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Groove & Feel",
+      "ukIpa": "/ˈlɜː.tʃɪŋ/",
+      "usIpa": "/ˈlɝː.tʃɪŋ/",
+      "enDef": "moving with a sudden, off-balance, staggering forward pitch that creates urgency",
+      "zhDef": "前倾摇晃的；失衡突进式的",
+      "example": "Delaying the second-bar snare creates a lurching adrenaline rush underneath sliding 808s.",
+      "docQuote": "While Trap anchors snares reliably on Beat `3` of both bars, Drill frequently delays the second snare to slot `10` (`3-&`) or slot `12` (`Beat 4`), creating a lurching, off-balance adrenaline rush beneath pitch-gliding 808s.",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Audio Mixing",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "the safety margin in decibels between a signal's peak level and the maximum 0 dBFS digital clipping ceiling",
+      "zhDef": "动态余量（信号峰值距离 0 dBFS 削波上限之间的安全空间）",
+      "example": "High-passing non-bass tracks preserves precious sub-bass headroom in the final master.",
+      "docQuote": "A nearly pure low-frequency wave carrying `70%+` of the track's total electrical voltage/headroom.",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "portamento",
+      "term": "portamento",
+      "forms": [
+        "Portamento"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Synthesizers & 808s",
+      "ukIpa": "/ˌpɔː.təˈmen.təʊ/",
+      "usIpa": "/ˌpɔːr.t̬əˈmen.t̬oʊ/",
+      "enDef": "a smooth, continuous pitch glide from one musical note to the next rather than a discrete step jump",
+      "zhDef": "滑音（音高从一个音平滑过渡到另一个音的合成器效果）",
+      "example": "Setting 70 ms of monophonic portamento produces the signature Drill 808 octave swoop.",
+      "docQuote": "Enabling `50 to 90 ms` Portamento/Glide slides pitch smoothly when notes overlap—creating the signature UK Drill octave swoop!",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "Transient",
+        "transient"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Audio & Drum Design",
+      "ukIpa": "/ˈtræn.zi.ənt/",
+      "usIpa": "/ˈtræn.ʒənt/",
+      "enDef": "the brief, high-energy initial attack burst (0-15 ms) at the very start of a percussive or plucked sound",
+      "zhDef": "瞬态（打击乐或拨弦发声最初几毫秒的高能起音脉冲）",
+      "example": "Slowing a compressor's attack to 30 ms lets the kick and snare transients punch through intact.",
+      "docQuote": "1. Attack Transient (\"Click / Crack\")",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "flam",
+      "term": "flam",
+      "forms": [
+        "flam"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Drumming & Micro-Timing",
+      "ukIpa": "/flæm/",
+      "usIpa": "/flæm/",
+      "enDef": "a percussive double-stroke effect in which a quiet grace note strikes milliseconds before the main accented hit",
+      "zhDef": "装饰双击（主击前数毫秒先触发一声轻击以加厚音头的鼓法）",
+      "example": "Layering a rimshot 8 ms ahead of a delayed snare creates a crunchy, human flam.",
+      "docQuote": "When your brain predicts a snare on Beat `2` at `666.7 ms` and the snare arrives `24 ms` late at `691 ms` (sometimes layered with an early `-8 ms` rimshot or finger-snap creating a crunchy *flam*), your motor cortex leans forward into that tiny vacuum—making the snare hit feel twice as heavy without turning up the volume!",
+      "sourceModule": "02-RHYTHM-GROOVE-SWING-AND-DRUM-PROGRAMMING"
+    },
+    {
+      "id": "disassemble",
+      "term": "disassemble",
+      "forms": [
+        "disassembling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Sampling & Reverse Engineering",
+      "ukIpa": "/ˌdɪs.əˈsem.bəl/",
+      "usIpa": "/ˌdɪs.əˈsem.bəl/",
+      "enDef": "to take apart an existing structure or recording into its modular components in order to inspect or recombine them",
+      "zhDef": "拆解；反汇编",
+      "example": "Flipping a soul record resembles disassembling a binary into basic blocks and re-linking them.",
+      "docQuote": "To an engineer who has actually sat in front of an MPC or DAW with a raw 1973 soul vinyl rip, sample flipping is constraint-driven signal reconstruction—more akin to disassembling a compiled binary into basic blocks and re-linking them into a brand-new program.",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "subterranean",
+      "term": "subterranean",
+      "forms": [
+        "Subterranean"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Sonic Atmosphere",
+      "ukIpa": "/ˌsʌb.təˈreɪ.ni.ən/",
+      "usIpa": "/ˌsʌb.təˈreɪ.ni.ən/",
+      "enDef": "deep, dark, brooding, and underground in mood or sonic register",
+      "zhDef": "地下深沉的；阴郁厚重的",
+      "example": "Pitching jazz piano samples down four semitones gives boom-bap beats a cold subterranean grit.",
+      "docQuote": "Pitched-Down Subterranean Grit ($\\alpha < 1$, Havoc / DJ Screw / Alchemist):",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "cavernous",
+      "term": "cavernous",
+      "forms": [
+        "cavernous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Acoustic Space",
+      "ukIpa": "/ˈkæv.ə.nəs/",
+      "usIpa": "/ˈkæv.ɚ.nəs/",
+      "enDef": "sounding vast, hollow, and darkly echoing like a huge underground cave",
+      "zhDef": "空旷深邃的；如巨穴回响般的",
+      "example": "Slowing down a sample stretches its room reverb into a cavernous atmosphere.",
+      "docQuote": "Pitching a sample down `-3` to `-7` semitones ($\\alpha = 2^{-4/12} \\approx 0.7937$) stretches transients, darkens room reverb into cavernous fog, and lowers bright jazz pianos into menacing minor registers.",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "formant",
+      "term": "formant",
+      "forms": [
+        "formants",
+        "formant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Speech & DSP",
+      "ukIpa": "/ˈfɔː.mənt/",
+      "usIpa": "/ˈfɔːr.mənt/",
+      "enDef": "a resonant frequency peak of the human vocal tract that determines vowel identity and perceived vocal timbre",
+      "zhDef": "共振峰（决定元音音色与声道体型感的频率峰值）",
+      "example": "Modern phase vocoders preserve vocal formants so pitch-shifted singers do not sound like chipmunks.",
+      "docQuote": "Automatically, the sluggish ballad tempo accelerates to $79 \\times 1.3348 \\approx 105.5\\text{ BPM}$, AND the human vocal tract resonances (formants, normally anchored around `500 Hz` and `1,500 Hz` regardless of sung note) shift upward by $+33.5\\%$, creating Kanye West's *Through the Wire*—urgent, nostalgic, high-voltage soul!",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "assonance",
+      "term": "assonance",
+      "forms": [
+        "Assonance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Poetics & Rap Flow",
+      "ukIpa": "/ˈæs.ə.nəns/",
+      "usIpa": "/ˈæs.ə.nəns/",
+      "enDef": "the repetition of identical or similar vowel sounds across neighboring syllables regardless of differing consonants",
+      "zhDef": "元音押韵（忽略辅音差异、连续复用相同元音共振峰的押韵技法）",
+      "example": "Dense multi-syllabic assonance lets elite MCs chain four-syllable internal rhymes across multiple bars.",
+      "docQuote": "Notice how English words with totally different consonants (`p, t, k, s, m`) still rhyme powerfully in audio whenever their vowel formants match (Assonance).",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "plosive",
+      "term": "plosive",
+      "forms": [
+        "plosive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Phonetics & Rap Cadence",
+      "ukIpa": "/ˈpləʊ.sɪv/",
+      "usIpa": "/ˈploʊ.sɪv/",
+      "enDef": "relating to stop consonants (p, b, t, d, k, g) formed by blocking airflow completely and releasing it in a sharp percussive burst",
+      "zhDef": "爆破音的（p/b/t/d/k/g 等短促喷气成音的辅音）",
+      "example": "Hard plosive consonants act like crisp snare and hi-hat transients inside a rap verse.",
+      "docQuote": "Every stressed and unstressed vowel (`[EH]`, `[UH]`, `[OH]`) fires like a recurring pitched tom-tom hit while hard plosive consonants (`p, b, t, d, k, g`) act as hi-hat and snare transients!",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "enjambment",
+      "term": "enjambment",
+      "forms": [
+        "Enjambment",
+        "enjambment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Prosody & Rap Flow",
+      "ukIpa": "/ɪnˈdʒæm.mənt/",
+      "usIpa": "/ɪnˈdʒæm.mənt/",
+      "enDef": "carrying a syntactic or rhyming phrase continuously past the end of a bar line without pausing",
+      "zhDef": "跨行连读（诗句或说唱乐句跨越小节线而不停顿的技法）",
+      "example": "Bar-line enjambment prevents predictable nursery-rhyme phrasing by landing punchlines on Beat 1-and of the next bar.",
+      "docQuote": "Rather than stopping at the bar boundary after Beat `4`, the MC spills the rhyme phrase across the bar line (*enjambment*), landing the final punch-word on `Beat 1-&` (`slot 02`) or `Beat 2` (`slot 04`, right on the Snare!) of Bar 2, pauses for a dramatic breath on `2 e &`, and launches the next multi-syllabic burst from an unexpected off-beat (`3-a`)!",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "polymetric",
+      "term": "polymetric",
+      "forms": [
+        "Polymetric",
+        "polymetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Rhythm & Flow",
+      "ukIpa": "/ˌpɒl.iˈmet.rɪk/",
+      "usIpa": "/ˌpɑː.liˈmet.rɪk/",
+      "enDef": "employing phrases of a different beat length or grouping against the underlying bar meter",
+      "zhDef": "多节拍并行的（人声或乐句拍长与底层小节拍号错位叠加的）",
+      "example": "Kendrick Lamar shifts effortlessly into polymetric 3-against-4 phrasing mid-verse.",
+      "docQuote": "Within a single 16-bar verse (*DNA.*, *Rigamortus*, *Alright*, *Momma*), Kendrick shifts clock subdivisions like a manual transmission—moving from sparse `8th`-note syncopation to breathless `16th`-note double-time sprints to `3-against-4` polymetric phrases, while dynamically modulating nasal resonance, pitch height, and rasp to voice distinct internal characters.",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "attenuate",
+      "term": "attenuate",
+      "forms": [
+        "attenuates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Acoustics & Mixing",
+      "ukIpa": "/əˈten.ju.eɪt/",
+      "usIpa": "/əˈten.ju.eɪt/",
+      "enDef": "to reduce the amplitude, intensity, or high-frequency brightness of a signal over distance or via filtering",
+      "zhDef": "衰减（降低信号振幅或高频亮度）",
+      "example": "Air naturally attenuates high frequencies over distance, making rolled-off pads sound farther back in the mix.",
+      "docQuote": "Air naturally attenuates high frequencies over distance.",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "masking",
+      "term": "masking",
+      "forms": [
+        "masking",
+        "Masking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Psychoacoustics & Mixing",
+      "ukIpa": "/ˈmɑːs.kɪŋ/",
+      "usIpa": "/ˈmæs.kɪŋ/",
+      "enDef": "the psychoacoustic phenomenon where one loud sound in a frequency band hides or blurs another quieter sound in the same band",
+      "zhDef": "掩蔽效应（同一频段内强信号遮盖弱信号清晰度的听觉现象）",
+      "example": "Carving a -2.5 dB EQ pocket at 2.5 kHz on the sample bus eliminates vocal masking.",
+      "docQuote": "*Bug*: Loud sample horns drown out lyrics (*masking*).",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "sibilance",
+      "term": "sibilance",
+      "forms": [
+        "Sibilance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Vocal Mixing",
+      "ukIpa": "/ˈsɪb.ɪ.ləns/",
+      "usIpa": "/ˈsɪb.ə.ləns/",
+      "enDef": "harsh, hissing high-frequency energy (5-8 kHz) produced by 's', 'sh', and 't' consonants in close-miked vocals",
+      "zhDef": "齿音过重（近距离人声录音中 5-8 kHz 频段刺耳的嘶嘶声）",
+      "example": "A dynamic de-esser tames vocal sibilance without dulling the airy shimmer above 10 kHz.",
+      "docQuote": "Crispness & Sibilance",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "crest-factor",
+      "term": "crest factor",
+      "forms": [
+        "Crest Factor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Mastering & Dynamics",
+      "ukIpa": "/ˈkrest ˌfæk.tər/",
+      "usIpa": "/ˈkrest ˌfæk.tɚ/",
+      "enDef": "the ratio between a waveform's instantaneous peak amplitude and its root-mean-square (RMS) average power",
+      "zhDef": "波峰因数（波形瞬时峰值与均方根平均响度之比）",
+      "example": "Over-limiting a master crushes its crest factor, robbing kick and snare drums of punch.",
+      "docQuote": "Crushing a hip-hop beat with a brickwall limiter to `-5 LUFS` flattens the `Crest Factor` (peak-to-RMS ratio), squashing kick and snare transients into lifeless distortion—and streaming normalization turns the track *down* by `-9 dB` anyway!",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "ear-fatigue",
+      "term": "ear fatigue",
+      "forms": [
+        "ear fatigue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Arranging & Production",
+      "ukIpa": "/ˈɪər fəˌtiːɡ/",
+      "usIpa": "/ˈɪr fəˌtiːɡ/",
+      "enDef": "listener tiredness or boredom caused by repetitive static loops or harsh, unvaried high-frequency energy",
+      "zhDef": "听觉疲劳（因循环单调或刺耳高频持续刺激导致的听觉倦怠）",
+      "example": "Dropping out the 808 for two bars at the start of Verse 2 resets attention and prevents ear fatigue.",
+      "docQuote": "Introduce a subtle `B-chop` sample variation or octave-shifted melody in Bars `9-12` to defeat ear fatigue",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    },
+    {
+      "id": "coda",
+      "term": "coda",
+      "forms": [
+        "coda"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Song Structure",
+      "ukIpa": "/ˈkəʊ.də/",
+      "usIpa": "/ˈkoʊ.də/",
+      "enDef": "a concluding musical passage that brings a piece or track to a contrasting or reflective close",
+      "zhDef": "尾声（乐曲末尾用于收束或情绪转折的结束段落）",
+      "example": "Stripping the drums away lets a warm Rhodes soul coda close the track naturally.",
+      "docQuote": "Strip drums away; engage half-speed (`0.5x`) underwater filter or switch to a contrasting soul coda",
+      "sourceModule": "03-HIPHOP-SAMPLING-FLOW-AND-ACTIVE-LISTENING"
+    }
+  ]
+}

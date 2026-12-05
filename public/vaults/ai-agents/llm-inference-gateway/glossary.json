@@ -1,0 +1,884 @@
+{
+  "category": "llm-inference-gateway",
+  "title": "LLM Inference & AI Gateway Glossary",
+  "description": "Cambridge-grade bilingual lexicon of GPU serving physics, KV cache paging, quantization, speculative decoding, SSE streaming gateways, and FinOps token economics.",
+  "entries": [
+    {
+      "id": "table-stakes",
+      "term": "table stakes",
+      "forms": [
+        "table stakes"
+      ],
+      "pos": "noun [pl]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/ˈteɪ.bəl steɪks/",
+      "usIpa": "/ˈteɪ.bəl steɪks/",
+      "enDef": "the minimum baseline capability required merely to compete in a market or domain, offering no differentiation on its own",
+      "zhDef": "基本门槛；入局标配（不再构成差异化优势的最低基础能力）",
+      "example": "Basic prompt templates are table stakes in 2027; real competitive leverage lies in low-latency GPU serving.",
+      "docQuote": "By 2027, basic agent orchestration is table stakes: coding assistants generate CRUD wrappers, basic LangGraph loops, and naive RAG pipelines in minutes.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "moat",
+      "term": "moat",
+      "forms": [
+        "moat"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/məʊt/",
+      "usIpa": "/moʊt/",
+      "enDef": "a durable technical or economic advantage that competitors find difficult to replicate",
+      "zhDef": "护城河（难以被对手轻易复制的深层技术或成本优势）",
+      "example": "Mastering KV-cache routing and token FinOps creates a lasting engineering moat.",
+      "docQuote": "The real bottleneck—and the highest-leverage career moat for backend and platform engineers—has shifted decisively downward into **AI Data Plane Engineering, GPU Inference Systems, and Token FinOps**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cascading-outage",
+      "term": "cascading",
+      "forms": [
+        "Cascading",
+        "cascading"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/kæˈskeɪ.dɪŋ/",
+      "usIpa": "/kæˈskeɪ.dɪŋ/",
+      "enDef": "triggering a chain reaction of failures across downstream components or fallback tiers",
+      "zhDef": "级联的；连锁反应的（局部拥塞或超时迅速波及整条链路引发雪崩的）",
+      "example": "Missing pre-flight token reservation can trigger cascading 429 outages across every tenant.",
+      "docQuote": "2. **Gateway Cascading Outages**: Standard HTTP proxies (vanilla NGINX, Envoy, or naive FastAPI wrappers) drop long-lived Server-Sent Events (SSE) streams, fail to propagate client disconnects to upstream GPUs, or get throttled globally by `429 RateLimitError` bursts due to missing pre-flight token reservation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "runaway",
+      "term": "runaway",
+      "forms": [
+        "Runaway"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/ˈrʌn.ə.weɪ/",
+      "usIpa": "/ˈrʌn.ə.weɪ/",
+      "enDef": "growing or escalating rapidly out of control without effective cost or resource caps",
+      "zhDef": "失控飙升的（缺乏限流或缓存约束而呈指数级暴涨的）",
+      "example": "Uncached multi-turn tool loops cause runaway token bills within days of launch.",
+      "docQuote": "3. **Runaway Unit Economics**: Uncached quadratic agent loops ($O(N^2)$ input token growth over $N$ tool turns) and flat frontier-model routing turn a projected USD 8,000 monthly bill into USD 140,000 per month—killing product gross margins before launch.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "a flow-control signal or resistance applied when a downstream consumer or GPU pool cannot keep up with incoming request rates",
+      "zhDef": "背压（下游处理能力饱和时向上游传导的限流与减速反馈机制）",
+      "example": "Proper backpressure sheds excess burst traffic to cloud APIs before GPU queues stall.",
+      "docQuote": "Mastering how state, backpressure, and token accounting flow across these layers is what distinguishes an AI Platform Architect from an application developer.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diurnal",
+      "term": "diurnal",
+      "forms": [
+        "diurnal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/daɪˈɜː.nəl/",
+      "usIpa": "/daɪˈɝː.nəl/",
+      "enDef": "varying cyclically over a 24-hour day-and-night period, such as daytime traffic peaks versus overnight troughs",
+      "zhDef": "昼夜周期性的（随 24 小时白昼高峰与夜间低谷规律波动的）",
+      "example": "Self-hosted GPU clusters often sit underutilized during overnight diurnal troughs.",
+      "docQuote": "Where $u_{\\text{diurnal}} \\in [0.20, 0.85]$ is your real 24-hour average cluster utilization (accounting for night/weekend troughs and headroom reserved for traffic spikes).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "break-even",
+      "term": "break-even",
+      "forms": [
+        "Break-Even",
+        "break-even"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "economics",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/ˌbreɪk ˈiː.vən/",
+      "usIpa": "/ˌbreɪk ˈiː.vən/",
+      "enDef": "the utilization or volume threshold at which self-hosted infrastructure costs exactly equal managed API spend",
+      "zhDef": "盈亏平衡点（自建算力与按量调用云端 API 总成本恰好持平的利用率拐点）",
+      "example": "A utilization-adjusted break-even model shows when dedicated H200 nodes beat serverless APIs.",
+      "docQuote": "### Worked Break-Even Comparison (70B-Class Dense / MoE Open-Weight vs Managed Tier)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "goodput",
+      "term": "goodput",
+      "forms": [
+        "Goodput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˈɡʊd.pʊt/",
+      "usIpa": "/ˈɡʊd.pʊt/",
+      "enDef": "the sustainable throughput of requests or tokens that simultaneously satisfy all latency SLAs rather than raw un-bounded output",
+      "zhDef": "有效吞吐量（在严格满足 TTFT 与 ITL 延迟 SLA 前提下可稳定承载的真实吞吐）",
+      "example": "Cranking batch size too high raises raw tokens per second while collapsing SLO goodput to zero.",
+      "docQuote": "5. **SLO Goodput (The Ultimate Metric)**: Maximum sustainable requests/second (or output tok/s) where **$\\ge 95\\%$ of requests simultaneously satisfy both the TTFT SLA and the TPOT/ITL SLA**.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "saturate",
+      "term": "saturate",
+      "forms": [
+        "saturated",
+        "saturate",
+        "saturates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˈsætʃ.ər.eɪt/",
+      "usIpa": "/ˈsætʃ.ə.reɪt/",
+      "enDef": "to load a hardware resource—such as Tensor Cores or memory bandwidth—to 100% of its sustainable capacity",
+      "zhDef": "打满；使饱和（将算力或显存带宽推至极限利用率）",
+      "example": "Continuous batching keeps H100 Tensor Cores saturated without stalling active streams.",
+      "docQuote": "To saturate H100 BF16 Tensor Cores during decode, you need $M \\ge 295$ concurrent tokens per step—achieved either by **Continuous Batching** ($B \\approx 256+$ concurrent users) or **Speculative Decoding** (verifying $\\gamma+1$ tokens per user per step).",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "pareto-frontier",
+      "term": "Pareto frontier",
+      "forms": [
+        "Pareto frontier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Economics & Strategy",
+      "ukIpa": "/pəˈreɪ.təʊ frʌnˈtɪər/",
+      "usIpa": "/pəˈreɪ.t̬oʊ frʌnˈtɪr/",
+      "enDef": "the optimal trade-off curve along which accuracy cannot be improved without increasing cost or latency",
+      "zhDef": "帕累托前沿（在不牺牲延迟或成本的前提下无法进一步提升精度的最优权衡边界）",
+      "example": "Sweeping reasoning effort levels maps the exact accuracy-versus-cost Pareto frontier for your workload.",
+      "docQuote": "- Run a systematic `output_config.effort` sweep (`low`, `medium`, `high`, `xhigh`) on a 30-case golden evaluation set and plot the accuracy-vs-cost Pareto frontier.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "autoregressive",
+      "term": "autoregressive",
+      "forms": [
+        "Autoregressive",
+        "autoregressive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˌɔː.təʊ.rɪˈɡres.ɪv/",
+      "usIpa": "/ˌɑː.t̬oʊ.rɪˈɡres.ɪv/",
+      "enDef": "generating each new token sequentially conditioned on all previously generated tokens",
+      "zhDef": "自回归的（逐个按序生成 token 且每一步都依赖先前已生成结果的）",
+      "example": "Because autoregressive decoding is strictly sequential, single-user generation is bottlenecked by HBM bandwidth.",
+      "docQuote": "Autoregressive Transformer inference executes in two distinct phases for every request.",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "arithmetic-intensity",
+      "term": "arithmetic intensity",
+      "forms": [
+        "Arithmetic Intensity",
+        "Arithmetic intensity",
+        "arithmetic intensity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˌær.ɪθˈmet.ɪk ɪnˈten.sə.ti/",
+      "usIpa": "/ˌer.ɪθˈmet̬.ɪk ɪnˈten.sə.t̬i/",
+      "enDef": "the ratio of floating-point operations performed per byte of memory transferred from high-bandwidth memory",
+      "zhDef": "算术强度（每从显存搬运一字节数据所执行的浮点运算次数，决定内核受限于算力还是带宽）",
+      "example": "Single-user decode has an arithmetic intensity near 1 FLOP/byte, leaving Tensor Cores over 99% idle.",
+      "docQuote": "The **Roofline Model** quantifies exactly when a kernel transitions from memory-bandwidth-bound to compute-bound. Define **Arithmetic Intensity** $I$ as:",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "ridge-point",
+      "term": "ridge point",
+      "forms": [
+        "Ridge Point",
+        "ridge point"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˈrɪdʒ pɔɪnt/",
+      "usIpa": "/ˈrɪdʒ pɔɪnt/",
+      "enDef": "the critical arithmetic intensity threshold on a Roofline chart where a hardware accelerator shifts from memory-bound to compute-bound",
+      "zhDef": "拐点；屋脊点（Roofline 模型中硬件从显存带宽受限转为算力受限的临界算术强度）",
+      "example": "Speculative decoding stops helping once batch size pushes arithmetic intensity past the GPU ridge point.",
+      "docQuote": "Every GPU has a hardware **Ridge Point** $I_{\\text{ridge}}$ determined by dividing peak Tensor Core throughput by peak HBM bandwidth:",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous",
+        "non-contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "occupying a single unbroken sequence of adjacent addresses in physical memory",
+      "zhDef": "连续的（在物理显存中占据一整段无缝相邻地址空间的）",
+      "example": "PagedAttention eliminates the need to pre-allocate contiguous KV tensors for worst-case sequence lengths.",
+      "docQuote": "Before vLLM (Kwon et al., SOSP 2023), serving engines pre-allocated a contiguous tensor `[max_seq_len, n_kv_heads, head_dim]` per request because standard CUDA attention kernels required contiguous memory pointers.",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "fragmentation",
+      "term": "fragmentation",
+      "forms": [
+        "Fragmentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "usIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "enDef": "the wasting of memory capacity when free space is broken into small unusable gaps or over-reserved slabs",
+      "zhDef": "内存碎片化（显存被切割为无法复用的零散空隙或过度预留块造成的空间浪费）",
+      "example": "Paging KV blocks into 16-token chunks reduces external fragmentation to zero.",
+      "docQuote": "- **External Fragmentation**: Variable-sized contiguous slabs leaving unallocatable gaps in HBM.",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "piggyback",
+      "term": "piggyback",
+      "forms": [
+        "piggyback"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˈpɪɡ.i.bæk/",
+      "usIpa": "/ˈpɪɡ.i.bæk/",
+      "enDef": "to ride along on an existing operation or memory transfer at almost zero extra marginal cost",
+      "zhDef": "搭便车（顺带利用既定操作已加载的权重流，以近乎零额外开销完成计算）",
+      "example": "Under chunked prefill, active decode tokens piggyback onto the weights already streamed for the prefill chunk.",
+      "docQuote": "- The prefill chunk stays fast, while the 64 memory-bound decode tokens piggyback onto the weight loads that the prefill GEMM already streamed from HBM!",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "radix-tree",
+      "term": "radix tree",
+      "forms": [
+        "Radix Tree",
+        "Radix tree"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˈreɪ.dɪks triː/",
+      "usIpa": "/ˈreɪ.dɪks triː/",
+      "enDef": "a space-optimized prefix tree whose edges store variable-length token sequences for fast longest-prefix KV cache matching",
+      "zhDef": "基数树（边上压缩存储变长 token 序列、用于高效匹配最长共享前缀 KV 缓存的树形结构）",
+      "example": "SGLang indexes retained KV blocks in a radix tree so multi-turn agents reuse shared prefixes automatically.",
+      "docQuote": "Instead of discarding KV blocks as soon as a request finishes or tracking flat hashes, SGLang maintains a **Radix Tree** (compact prefix tree) in CPU control memory that indexes paged KV tensors retained in GPU HBM:",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "Eviction",
+        "evicts"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "the removal of cached blocks or active sequences from GPU memory to free space for new allocations",
+      "zhDef": "驱逐；淘汰（当显存打满时按策略移除旧缓存块以腾出空间）",
+      "example": "An LRU leaf-first eviction policy preserves shared system prompt trunks at the root of the tree.",
+      "docQuote": "- When HBM fills up, an **LRU Leaf-First Eviction Policy** evicts unreferenced (`ref_count == 0`) leaf nodes first, preserving shared trunk prefixes (`System + Tools`) at the root of the tree automatically!",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "disaggregated",
+      "term": "disaggregated",
+      "forms": [
+        "Disaggregated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/ˌdɪsˈæɡ.rɪ.ɡeɪ.tɪd/",
+      "usIpa": "/ˌdɪsˈæɡ.rə.ɡeɪ.t̬ɪd/",
+      "enDef": "decoupled into specialized, independently scaled worker pools—such as separating prefill GPUs from decode GPUs",
+      "zhDef": "解耦分离的（将预填充与解码阶段拆分至独立异构 GPU 池分别扩缩容的）",
+      "example": "Disaggregated serving prevents long codebase prefills from stalling interactive decode users.",
+      "docQuote": "Disaggregated serving splits the cluster into dedicated **Prefill Workers ($P$)** and **Decode Workers ($D$)** connected via **RDMA (InfiniBand / RoCEv2 at 400-800 Gbps)** or multi-node NVLink using transfer libraries like **Mooncake Transfer Engine** or **NIXL**:",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "preemption",
+      "term": "preemption",
+      "forms": [
+        "Preemption",
+        "preemptions"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU Serving & KV Cache",
+      "ukIpa": "/priːˈemp.ʃən/",
+      "usIpa": "/priːˈemp.ʃən/",
+      "enDef": "forcibly interrupting an active request and reclaiming its KV cache blocks when GPU memory reaches 100%",
+      "zhDef": "抢占（显存耗尽时强行中断活跃请求并回收其 KV 缓存，后续需重新计算）",
+      "example": "A spike in KV preemptions signals that max-num-seqs is set higher than HBM capacity can sustain.",
+      "docQuote": "1. **KV Preemption / Recomputation Storms (`vllm:num_preemptions_total` spiking)**",
+      "sourceModule": "01-KV-CACHE-PAGEDATTENTION-VLLM-SGLANG"
+    },
+    {
+      "id": "quantization",
+      "term": "quantization",
+      "forms": [
+        "Quantization",
+        "quantization",
+        "quantize",
+        "quantized",
+        "unquantized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˌkwɒn.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌkwɑːn.t̬əˈzeɪ.ʃən/",
+      "enDef": "compressing high-precision model weights or activations into narrower numerical formats such as FP8 or INT4",
+      "zhDef": "量化（将高精度权重或激活值压缩至 FP8、INT4 等低比特表示以节省显存并提速）",
+      "example": "Dynamic FP8 quantization halves weight memory while retaining over 99.5% of BF16 benchmark accuracy.",
+      "docQuote": "**Quantization** and **Speculative Decoding** are the two primary mathematical levers used in production to push past dense BF16 hardware ceilings—but choosing the wrong quantization scheme or enabling speculative decoding at the wrong concurrency level will actively *degrade* server throughput or corrupt reasoning accuracy.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "dequantize",
+      "term": "dequantize",
+      "forms": [
+        "dequantize",
+        "dequantization",
+        "dequantized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/diːˈkwɒn.taɪz/",
+      "usIpa": "/diːˈkwɑːn.t̬aɪz/",
+      "enDef": "to unpack low-bit integer weights back into 16-bit floating-point values inside SRAM registers right before matrix multiplication",
+      "zhDef": "反量化（在寄存器内将压缩存储的低比特权重即时还原为 16 位浮点参与计算）",
+      "example": "Marlin kernels dequantize 4-bit weights on the fly inside registers to minimize HBM traffic.",
+      "docQuote": "During the forward pass, fused CUDA kernels (such as **Marlin**) stream the 4-bit weights from HBM into SRAM registers, **dequantize them on-the-fly back to FP16/BF16**, and execute the matrix multiplication on **16-bit Tensor Cores**.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "outlier",
+      "term": "outlier",
+      "forms": [
+        "outlier",
+        "outliers",
+        "Outliers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˈaʊt.laɪ.ər/",
+      "usIpa": "/ˈaʊt.laɪ.ɚ/",
+      "enDef": "an activation channel or weight value whose magnitude is orders of magnitude larger than neighboring channels, distorting uniform scaling",
+      "zhDef": "离群值；异常峰值（幅值远超其余通道、易撑大统一量化步长并压扁常规数值的极端值）",
+      "example": "A single emergent activation outlier can crush 99% of normal INT8 channels down to zero.",
+      "docQuote": "Xiao et al. discovered **systematic emergent activation outliers**: in specific fixed feature channels $j$, activation magnitudes $|X_{:, j}|$ routinely reach $50\\text{--}100\\times$ larger than all other channels across *every* token.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "salient",
+      "term": "salient",
+      "forms": [
+        "salient",
+        "non-salient"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˈseɪ.li.ənt/",
+      "usIpa": "/ˈseɪ.li.ənt/",
+      "enDef": "most prominent or critical to preserving model accuracy, such as the top 1% of weight channels multiplied by large activations",
+      "zhDef": "显著的；关键的（对保持模型推理精度起决定性作用的少数权重通道）",
+      "example": "AWQ protects salient weight channels by scaling them up before uniform 4-bit rounding.",
+      "docQuote": "Keeping just the top **0.1% to 1% salient weight channels** (those multiplied by the largest activation channels) in FP16 preserves almost all model quality—but mixed-precision FP16+INT4 inside one matrix ruins GPU memory coalescing!",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "coalescing",
+      "term": "coalescing",
+      "forms": [
+        "coalescing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˌkəʊ.əˈles.ɪŋ/",
+      "usIpa": "/ˌkoʊ.əˈles.ɪŋ/",
+      "enDef": "combining parallel GPU thread memory accesses into single aligned wide transactions for peak bandwidth",
+      "zhDef": "内存合并访问（将线程束的分散访存合并为单次对齐的宽事务以发挥显存带宽极限）",
+      "example": "Mixing FP16 and INT4 columns inside one tensor breaks GPU memory coalescing.",
+      "docQuote": "but mixed-precision FP16+INT4 inside one matrix ruins GPU memory coalescing!",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "clipping",
+      "term": "clipping",
+      "forms": [
+        "clipping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˈklɪp.ɪŋ/",
+      "usIpa": "/ˈklɪp.ɪŋ/",
+      "enDef": "clamping values that exceed a quantized grid's maximum representable range, causing saturation distortion",
+      "zhDef": "截断失真；饱和裁剪（超出量化表示范围的数值被强行截平导致的精度损失）",
+      "example": "Per-channel scaling avoids clipping while keeping rounding error small on normal weights.",
+      "docQuote": "while non-salient channels comfortably absorb the slight range expansion without clipping.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "lossless",
+      "term": "lossless",
+      "forms": [
+        "lossless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/ˈlɒs.ləs/",
+      "usIpa": "/ˈlɑːs.ləs/",
+      "enDef": "preserving the exact mathematical output distribution with zero approximation error",
+      "zhDef": "无损的（在数学上严格保持与原模型完全一致的输出概率分布的）",
+      "example": "Speculative decoding with modified rejection sampling is provably lossless at any temperature.",
+      "docQuote": "**Speculative Decoding** exploits this unused compute slack via a **Guess-and-Verify** protocol that is **mathematically lossless** (provably identical token distribution to standard autoregressive decoding, even at `temperature > 0`).",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "slack",
+      "term": "slack",
+      "forms": [
+        "slack"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/slæk/",
+      "usIpa": "/slæk/",
+      "enDef": "unused spare capacity in compute units while a kernel is waiting on memory bandwidth",
+      "zhDef": "算力余量；空闲间隙（内核受限于显存带宽时计算单元尚未被占满的冗余算力）",
+      "example": "Verifying five draft tokens in one pass fills the idle compute slack of low-batch decode.",
+      "docQuote": "Those extra 16 verification FLOPs sit completely inside idle memory-bandwidth slack, giving a **2.5x speedup**.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "rejection-sampling",
+      "term": "rejection sampling",
+      "forms": [
+        "Rejection Sampling",
+        "rejection sampling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/rɪˈdʒek.ʃən ˈsɑːm.plɪŋ/",
+      "usIpa": "/rɪˈdʒek.ʃən ˈsæm.plɪŋ/",
+      "enDef": "a probabilistic verification step that accepts or resamples draft tokens according to target-to-draft probability ratios",
+      "zhDef": "拒绝采样（依据目标模型与草稿模型概率比值决定接受或重采样修正候选 token 的算法）",
+      "example": "Mismatched temperatures between draft and target models break speculative rejection sampling.",
+      "docQuote": "Speculative rejection sampling requires $q_i(x)$ and $p_i(x)$ to have identical temperature/top-p transformations applied before computing $p_i(x) / q_i(x)$; mismatched sampling wrappers break lossless convergence and collapse acceptance rate $\\alpha$.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "perplexity",
+      "term": "perplexity",
+      "forms": [
+        "perplexity",
+        "Perplexity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Quantization & Speculation",
+      "ukIpa": "/pəˈplek.sə.ti/",
+      "usIpa": "/pɚˈplek.sə.t̬i/",
+      "enDef": "a standard language-modeling metric measuring how uncertain a model is when predicting the next token on a held-out corpus",
+      "zhDef": "困惑度（衡量语言模型预测下一个 token 不确定性的经典指标，越低表示拟合越好）",
+      "example": "WikiText perplexity alone often misses quantization regressions in structured JSON tool calling.",
+      "docQuote": "- **Evaluating Quantization Only on WikiText Perplexity**: A bad INT4 quantization frequently changes perplexity by only `0.15` while dropping multi-step tool-JSON schema validity or SWE-bench coding pass rates by **8% to 14%**.",
+      "sourceModule": "02-QUANTIZATION-SPECULATIVE-DECODING"
+    },
+    {
+      "id": "lossy",
+      "term": "lossy",
+      "forms": [
+        "lossy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈlɒs.i/",
+      "usIpa": "/ˈlɑː.si/",
+      "enDef": "discarding metadata, signatures, or structural fidelity during translation between incompatible schemas",
+      "zhDef": "有损的（在协议转换过程中丢失思考签名、缓存断点等关键元数据的）",
+      "example": "Routing Anthropic Messages through a lossy legacy completions shim strips thinking signatures.",
+      "docQuote": "Translating naively via lossy legacy `chat/completions` shims strips critical capabilities (`thinking` signatures, `cache_control` breakpoints, server-side compaction blocks, and `stop_details` refusal metadata).",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "swallow",
+      "term": "swallow",
+      "forms": [
+        "swallow"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈswɒl.əʊ/",
+      "usIpa": "/ˈswɑː.loʊ/",
+      "enDef": "to buffer or silently absorb streaming chunks without flushing them immediately to the client",
+      "zhDef": "吞没；缓冲滞留（代理层未禁用缓冲而把流式 token 积压在内部不立即下发）",
+      "example": "Reverse-proxy response buffers swallow SSE deltas unless X-Accel-Buffering is disabled.",
+      "docQuote": "Put them in front of LLM traffic and they fail immediately: connections hold open for 30 to 300 seconds, proxy response buffers swallow SSE token streams, TCP idle timeouts sever adaptive-thinking pauses, RPM rate limiters miss 120K-token context bombs, and aborted client tabs leave zombie GPU generations burning thousands of dollars.",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "sever",
+      "term": "sever",
+      "forms": [
+        "sever"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈsev.ər/",
+      "usIpa": "/ˈsev.ɚ/",
+      "enDef": "to abruptly cut off or terminate an active network connection or stream",
+      "zhDef": "切断（强行中断处于静默思考期的长连接）",
+      "example": "Corporate load balancers sever idle TCP connections after 60 seconds unless SSE keepalive comments are sent.",
+      "docQuote": "TCP idle timeouts sever adaptive-thinking pauses,",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering-herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈθʌn.dər.ɪŋ hɜːd/",
+      "usIpa": "/ˈθʌn.dɚ.ɪŋ hɝːd/",
+      "enDef": "a sudden simultaneous burst of concurrent requests overwhelming a shared quota or backend before accounting catches up",
+      "zhDef": "惊群效应（大量并发请求在同一瞬间涌入并击穿配额或后端限流防线）",
+      "example": "Post-stream token deduction leaves a thundering-herd race window at t=0.",
+      "docQuote": "For LLMs, deducting only *after* a 45-second stream finishes creates a fatal **thundering-herd TOCTOU vulnerability**: a runaway agent loop can fire 200 concurrent requests at $t=0$ while recorded spend is still `0`, blowing past your tenant quota and exhausting your organization's upstream provider TPM ceiling!",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "overdraft",
+      "term": "overdraft",
+      "forms": [
+        "overdraft",
+        "overdrafts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈəʊ.və.drɑːft/",
+      "usIpa": "/ˈoʊ.vɚ.dræft/",
+      "enDef": "a temporary negative token-bucket balance incurred when actual generated tokens exceed the pre-reserved estimate",
+      "zhDef": "透支（实际输出 token 超出预扣额度时在令牌桶中记入的临时负余额）",
+      "example": "Reconciling the overdraft after stream completion pauses the tenant briefly on the next turn without killing the active response.",
+      "docQuote": "If $\\Delta < 0$ (a huge 30K generation exceeded $P_{90}$), **deduct the overdraft** $|\\Delta|$ from the bucket (allowing temporary negative balance so that tenant pauses briefly on the *next* request without killing the in-flight response).",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "reconciliation",
+      "term": "reconciliation",
+      "forms": [
+        "Reconciliation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən/",
+      "usIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən/",
+      "enDef": "settling the difference between an initial pre-flight token reservation and the actual metered usage after a stream ends",
+      "zhDef": "核销对账；多退少补（在流式响应结束后按实际消耗对预扣配额进行退补结算）",
+      "example": "Running two-phase reservation and post-stream reconciliation prevents both quota overruns and wasted headroom.",
+      "docQuote": "### Solution: Atomic Two-Phase Reservation & Post-Stream Reconciliation",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "hedged-request",
+      "term": "hedge",
+      "forms": [
+        "Hedged",
+        "Hedge",
+        "hedged"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/hedʒ/",
+      "usIpa": "/hedʒ/",
+      "enDef": "to dispatch a backup request to a secondary provider if the primary fails to return its first byte before a strict deadline",
+      "zhDef": "对冲请求（当主链路在首字超时前未响应时立即向备用节点发起备份请求以削减长尾延迟）",
+      "example": "Only hedge LLM requests before the first content delta flushes downstream.",
+      "docQuote": "### Rule 1: Only Hedge or Retry *Before* the First Downstream Event Flushes",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "sticky-affinity",
+      "term": "sticky",
+      "forms": [
+        "sticky"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/ˈstɪk.i/",
+      "usIpa": "/ˈstɪk.i/",
+      "enDef": "consistently routing a session or tenant to the same primary provider or worker pod to keep caches warm",
+      "zhDef": "粘性的；亲和路由的（将同一会话持续固定路由到同一主节点以最大化缓存命中率）",
+      "example": "Sticky primary affinity avoids paying cold cache-write surcharges across backup clouds.",
+      "docQuote": "so use **sticky primary affinity** (`Primary -> Backup`) rather than splitting 50/50 round-robin across two clouds!",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "leak",
+      "term": "leak",
+      "forms": [
+        "leak"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "architecture",
+      "domain": "Gateway & Resilience",
+      "ukIpa": "/liːk/",
+      "usIpa": "/liːk/",
+      "enDef": "to expose internal provider quirks, model prefixes, or schema differences across an abstraction boundary",
+      "zhDef": "泄漏（将底层云厂商的差异化细节暴露给上层业务代码，破坏抽象一致性）",
+      "example": "Normalize Bedrock model IDs inside the gateway adapter so provider quirks never leak to product teams.",
+      "docQuote": "When failing over a Claude request across clouds, normalize these subtle provider differences inside your gateway adapter—never leak them to application teams:",
+      "sourceModule": "03-ENTERPRISE-LLM-GATEWAY-ARCHITECTURE"
+    },
+    {
+      "id": "surcharge",
+      "term": "surcharge",
+      "forms": [
+        "surcharge"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ˈsɜː.tʃɑːdʒ/",
+      "usIpa": "/ˈsɝː.tʃɑːrdʒ/",
+      "enDef": "an extra fee added on top of the base token price, such as the 25% premium for writing a prompt cache entry",
+      "zhDef": "附加费（在基础输入单价之外额外收取的缓存写入溢价）",
+      "example": "Invalidating the prompt prefix on every turn forces you to pay a 25% cache-write surcharge repeatedly.",
+      "docQuote": "Placing `cache_control` markers without ordering your prompt from *most immutable* to *most volatile* accomplishes nothing except paying a **25% cache-write surcharge** on every request!",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "breakpoint",
+      "term": "breakpoint",
+      "forms": [
+        "Breakpoint",
+        "breakpoint",
+        "breakpoints"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ˈbreɪk.pɔɪnt/",
+      "usIpa": "/ˈbreɪk.pɔɪnt/",
+      "enDef": "an explicit cache_control boundary marking the end of an immutable prefix block for prompt caching",
+      "zhDef": "缓存断点（通过 cache_control 显式划定的不可变提示词前缀结束边界）",
+      "example": "Placing a cache breakpoint at the end of the system prompt shares that prefix across every user in the workspace.",
+      "docQuote": "Put an explicit `{\"type\": \"ephemeral\"}` breakpoint on the final block of `system`—this caches `tools + system` across **every user and every conversation** in that workspace!",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "interpolate",
+      "term": "interpolate",
+      "forms": [
+        "interpolate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ɪnˈtɜː.pə.leɪt/",
+      "usIpa": "/ɪnˈtɝː.pə.leɪt/",
+      "enDef": "to insert dynamic variables such as timestamps or session IDs directly into a static prompt template",
+      "zhDef": "插值（将动态变量或当前时间戳直接嵌入静态提示词模板中）",
+      "example": "Never interpolate datetime.now() into the top-level system prompt or you will bust the prefix cache.",
+      "docQuote": "- Never interpolate timestamps (`datetime.now()`), user names, feature flags, or session UUIDs into top-level `system`.",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "cascading-routing",
+      "term": "cascading",
+      "forms": [
+        "cascading",
+        "Cascading",
+        "cascades"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/kæˈskeɪ.dɪŋ/",
+      "usIpa": "/kæˈskeɪ.dɪŋ/",
+      "enDef": "routing tasks across effort tiers or specialized subagent models to balance quality and cost",
+      "zhDef": "级联路由（按任务复杂度动态分级调度不同推理深度或模型层级的策略）",
+      "example": "Effort cascading cuts thinking token spend by half without breaking session-level prompt caches.",
+      "docQuote": "prefix-stable prompt caching, semantic cascading, and OpenTelemetry `gen_ai.*` cost ledgers",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference or mismatch between two accounting metrics that ought to agree",
+      "zhDef": "差异；账目不一致（两个本应一致的计量口径之间出现的偏差）",
+      "example": "Reconciling the discrepancy between SDK input tokens and API cache-read tokens fixed our FinOps dashboard.",
+      "docQuote": "This discrepancy causes more broken FinOps dashboards in 2027 than any other bug:",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargebacks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "internal accounting that bills shared cloud or inference costs back to the specific business unit or tenant that consumed them",
+      "zhDef": "内部成本分摊；回溯计费（将共享平台算力消耗精确归集并分摊至对应租户或业务部门）",
+      "example": "Accurate OpenTelemetry baggage tags enable automated monthly token chargebacks per cost center.",
+      "docQuote": "*(Note: Always verify live regional/partner rates on Amazon Bedrock and Vertex AI before computing dollar chargebacks; first-party cache reads also do **not** count against standard input-token rate limits on current Claude models.)*",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "attribution",
+      "term": "attribution",
+      "forms": [
+        "Attribution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "usIpa": "/ˌæt.rəˈbjuː.ʃən/",
+      "enDef": "the process of tracing and assigning every dollar of token spend to a specific tenant, feature, and agent workflow",
+      "zhDef": "成本归因（将每笔推理费用精确追踪并归属到具体租户、功能与工作流）",
+      "example": "FinOps attribution rollup queries reveal which background workflows burn the most uncached tokens.",
+      "docQuote": "### Production ClickHouse / PostgreSQL FinOps Attribution Rollup Query",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    },
+    {
+      "id": "waterfall",
+      "term": "waterfall",
+      "forms": [
+        "Waterfall",
+        "waterfall"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Prompt Caching & FinOps",
+      "ukIpa": "/ˈwɔː.tə.fɔːl/",
+      "usIpa": "/ˈwɑː.t̬ɚ.fɑːl/",
+      "enDef": "a sequential step-by-step cost breakdown showing how each optimization incrementally reduces total spend",
+      "zhDef": "瀑布图；阶梯递减账单（按优化顺序逐项展示成本削减幅度的量化拆解）",
+      "example": "The 30-day optimization waterfall demonstrates a 76% drop in monthly inference spend.",
+      "docQuote": "Below is a representative enterprise waterfall starting from a **USD 100,000 / month** unoptimized multi-agent deployment (running 100% uncached `claude-opus-5-5` at `high` effort across interactive copilots, MCP tool loops, and nightly analytics):",
+      "sourceModule": "04-SEMANTIC-ROUTING-PROMPT-CACHING-FINOPS"
+    }
+  ]
+}

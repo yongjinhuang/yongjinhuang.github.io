@@ -1,0 +1,1115 @@
+{
+  "category": "cpu-gpu-programming",
+  "title": "CPU & GPU Programming Glossary",
+  "description": "Cambridge-grade bilingual lexicon of computer architecture, SIMD and cache optimization, CUDA and GPU execution models, parallel algorithms, and heterogeneous hardware engineering.",
+  "entries": [
+    {
+      "id": "exploit",
+      "term": "exploit",
+      "forms": [
+        "exploits",
+        "exploit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Performance Engineering",
+      "ukIpa": "/ɪkˈsplɔɪt/",
+      "usIpa": "/ɪkˈsplɔɪt/",
+      "enDef": "to use a hardware capability, architectural feature, or resource to full advantage in order to achieve maximum performance",
+      "zhDef": "充分利用；发挥（硬件特性或资源的效能）",
+      "example": "Loop vectorization allows the compiler to exploit wide SIMD registers on modern x86 processors.",
+      "docQuote": "understanding how to write code that fully exploits hardware is one of the most valuable skills in software engineering.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "squeeze",
+      "term": "squeeze",
+      "forms": [
+        "squeezes",
+        "squeeze"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Performance Engineering",
+      "ukIpa": "/skwiːz/",
+      "usIpa": "/skwiːz/",
+      "enDef": "to extract the highest possible performance or efficiency out of limited hardware resources through careful optimization",
+      "zhDef": "压榨出；充分挖掘（硬件的极限性能）",
+      "example": "Hand-tuned assembly kernels can squeeze the last ten percent of throughput out of a memory-bound loop.",
+      "docQuote": "This guide takes you from having zero hardware programming experience to understanding and writing production-grade parallel code that squeezes every ounce of performance from modern processors.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "prefetching",
+      "term": "prefetching",
+      "forms": [
+        "prefetching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˌpriːˈfetʃ.ɪŋ/",
+      "usIpa": "/ˌpriːˈfetʃ.ɪŋ/",
+      "enDef": "a hardware or software technique that predicts upcoming memory accesses and loads data into cache before the processor requests it",
+      "zhDef": "预取（提前将数据加载到缓存以掩盖内存延迟的技术）",
+      "example": "Sequential array traversal enables hardware prefetching to hide DRAM latency effectively.",
+      "docQuote": "**Why** certain access patterns are 100x faster than others (cache lines, prefetching)",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "toolchain",
+      "term": "toolchain",
+      "forms": [
+        "toolchain",
+        "Toolchains"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Systems Tooling & Engineering",
+      "ukIpa": "/ˈtuːl.tʃeɪn/",
+      "usIpa": "/ˈtuːl.tʃeɪn/",
+      "enDef": "a coordinated set of compilers, linkers, debuggers, and build utilities used to produce executable software",
+      "zhDef": "工具链（编译器、链接器、调试器等配套开发工具集）",
+      "example": "Configuring the CUDA toolchain with CMake ensures both host C++ and device kernels compile cleanly.",
+      "docQuote": "Master the toolchain and build portfolio projects.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "systems",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.təl.nek/",
+      "enDef": "the slowest component or stage in a computing system that limits the overall throughput of the entire pipeline",
+      "zhDef": "瓶颈（限制系统整体吞吐量的最慢环节）",
+      "example": "Profiling revealed that PCIe host-to-device transfers were the primary bottleneck in the inference pipeline.",
+      "docQuote": "memory speed is called the \"memory wall\" and is the #1 performance bottleneck in modern",
+      "sourceModule": "01-COMPUTER-ARCHITECTURE"
+    },
+    {
+      "id": "mitigate",
+      "term": "mitigate",
+      "forms": [
+        "mitigate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˈmɪt.ɪ.ɡeɪt/",
+      "usIpa": "/ˈmɪt.ə.ɡeɪt/",
+      "enDef": "to reduce the severity, impact, or performance penalty of an architectural limitation or hardware hazard",
+      "zhDef": "缓解；减轻（架构限制或性能惩罚的影响）",
+      "example": "Split L1 instruction and data caches help mitigate the von Neumann bus contention.",
+      "docQuote": "Modern CPUs mitigate this with:",
+      "sourceModule": "01-COMPUTER-ARCHITECTURE"
+    },
+    {
+      "id": "out-of-order",
+      "term": "out-of-order",
+      "forms": [
+        "Out-of-order",
+        "out-of-order"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˌaʊt.əvˈɔː.dər/",
+      "usIpa": "/ˌaʊt.əvˈɔːr.dɚ/",
+      "enDef": "describing a processor execution model that dispatches independent instructions as soon as their operands are ready rather than strictly in program order",
+      "zhDef": "乱序的（按操作数就绪情况而非严格程序顺序执行指令的）",
+      "example": "An out-of-order core can execute independent arithmetic instructions while waiting on a stalled cache miss.",
+      "docQuote": "Out-of-order (OoO) CPUs detect which instructions are independent and execute them as soon",
+      "sourceModule": "01-COMPUTER-ARCHITECTURE"
+    },
+    {
+      "id": "retire",
+      "term": "retire",
+      "forms": [
+        "retire"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/rɪˈtaɪər/",
+      "usIpa": "/rɪˈtaɪr/",
+      "enDef": "to commit the architectural results of a completed instruction in program order from the reorder buffer",
+      "zhDef": "退役；提交（按程序顺序提交已完成指令的架构状态）",
+      "example": "Although instructions execute speculatively, they only retire once all preceding branches are resolved.",
+      "docQuote": "Even though instructions execute out of order, they must _retire_ (commit their results) in",
+      "sourceModule": "01-COMPUTER-ARCHITECTURE"
+    },
+    {
+      "id": "cache-line",
+      "term": "cache line",
+      "forms": [
+        "cache line",
+        "cache lines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˈkæʃ laɪn/",
+      "usIpa": "/ˈkæʃ laɪn/",
+      "enDef": "the fixed-size contiguous block of memory, typically 64 bytes on x86 CPUs, transferred as a single unit between main memory and cache",
+      "zhDef": "缓存行（主存与缓存之间数据传输的基本固定大小单元）",
+      "example": "Padding each thread's counter to a 64-byte cache line eliminates coherence traffic across cores.",
+      "docQuote": "Accessing addresses near each other is fast because they share a cache line.",
+      "sourceModule": "02-CPU-OPTIMIZATION"
+    },
+    {
+      "id": "spatial-locality",
+      "term": "spatial locality",
+      "forms": [
+        "spatial locality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˈspeɪ.ʃəl ləʊˈkæl.ə.ti/",
+      "usIpa": "/ˈspeɪ.ʃəl loʊˈkæl.ə.ti/",
+      "enDef": "the tendency of a program to access memory locations whose addresses are physically close to recently accessed addresses",
+      "zhDef": "空间局部性（程序倾向于访问与近期访问地址相邻的内存位置的性质）",
+      "example": "Switching from an array of structures to a structure of arrays greatly improves spatial locality.",
+      "docQuote": "Now accessing all x's is a sequential scan -- perfect spatial locality",
+      "sourceModule": "02-CPU-OPTIMIZATION"
+    },
+    {
+      "id": "false-sharing",
+      "term": "false sharing",
+      "forms": [
+        "False sharing",
+        "false sharing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/fɔːls ˈʃeə.rɪŋ/",
+      "usIpa": "/fɔːls ˈʃer.ɪŋ/",
+      "enDef": "a performance-degrading phenomenon where multiple CPU cores modify independent variables that happen to occupy the same cache line, triggering repeated invalidations",
+      "zhDef": "伪共享（多核并发修改同一缓存行中不同独立变量导致的缓存一致性抖动）",
+      "example": "False sharing turned a four-thread counter benchmark into a serialized coherence bottleneck.",
+      "docQuote": "**False sharing** occurs when two threads write to different variables that happen to reside",
+      "sourceModule": "02-CPU-OPTIMIZATION"
+    },
+    {
+      "id": "cache-miss",
+      "term": "cache miss",
+      "forms": [
+        "cache miss",
+        "cache misses"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CPU Architecture & Caching",
+      "ukIpa": "/ˈkæʃ mɪs/",
+      "usIpa": "/ˈkæʃ mɪs/",
+      "enDef": "an event in which requested data is not found in a CPU cache level and must be fetched from a slower level or main memory",
+      "zhDef": "缓存未命中（所需数据不在当前缓存中而必须从下级存储读取的事件）",
+      "example": "Column-major traversal of a large C matrix triggers a cache miss on almost every iteration.",
+      "docQuote": "A cache miss to main memory costs **~100 ns** while an L1 hit costs **~1 ns**.",
+      "sourceModule": "02-CPU-OPTIMIZATION"
+    },
+    {
+      "id": "embarrassingly-parallel",
+      "term": "embarrassingly parallel",
+      "forms": [
+        "embarrassingly parallel"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ɪmˈbær.ə.sɪŋ.li ˈpær.ə.lel/",
+      "usIpa": "/ɪmˈber.ə.sɪŋ.li ˈper.ə.lel/",
+      "enDef": "describing a computational workload that can be divided into completely independent tasks requiring little or no inter-thread communication",
+      "zhDef": "易并行的；天然可并行的（任务间几乎无需通信即可拆分并发执行的）",
+      "example": "Pixel-wise image filtering is embarrassingly parallel and maps directly onto thousands of GPU threads.",
+      "docQuote": "Notice the pattern: vertex processing applies the same math to every vertex, and fragment shading applies the same math to every pixel. This is **embarrassingly parallel**.",
+      "sourceModule": "03-GPU-ARCHITECTURE"
+    },
+    {
+      "id": "transistor-budget",
+      "term": "transistor budget",
+      "forms": [
+        "transistor budget"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/trænˈzɪs.tər ˈbʌdʒ.ɪt/",
+      "usIpa": "/trænˈzɪs.tɚ ˈbʌdʒ.ɪt/",
+      "enDef": "the finite number of transistors available on a silicon die that architects allocate across compute units, caches, and control logic",
+      "zhDef": "晶体管预算（芯片裸片上可分配给计算单元、缓存与控制逻辑的晶体管总量）",
+      "example": "GPUs spend most of their transistor budget on arithmetic units rather than complex branch predictors.",
+      "docQuote": "By removing all of that complexity, you free up transistor budget for more execution units.",
+      "sourceModule": "03-GPU-ARCHITECTURE"
+    },
+    {
+      "id": "warp",
+      "term": "warp",
+      "forms": [
+        "warp",
+        "warps"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/wɔːp/",
+      "usIpa": "/wɔːrp/",
+      "enDef": "the fundamental scheduling unit on NVIDIA GPUs consisting of 32 threads that execute the same instruction in lockstep",
+      "zhDef": "线程束（NVIDIA GPU 中以锁步方式同指令执行的 32 个线程调度单元）",
+      "example": "Choosing a block size that is a multiple of 32 ensures every warp is fully populated.",
+      "docQuote": "A **warp** is a group of 32 threads that execute in lockstep on a single SM. The warp is the fundamental unit of execution scheduling:",
+      "sourceModule": "03-GPU-ARCHITECTURE"
+    },
+    {
+      "id": "latency-hiding",
+      "term": "latency hiding",
+      "forms": [
+        "latency hiding",
+        "Latency hiding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈleɪ.tən.si ˈhaɪ.dɪŋ/",
+      "usIpa": "/ˈleɪ.tən.si ˈhaɪ.dɪŋ/",
+      "enDef": "the technique of masking memory access stalls by zero-overhead switching to other ready warps resident on the same streaming multiprocessor",
+      "zhDef": "延迟隐藏（通过零开销切换至其他就绪线程束来掩盖访存等待的技术）",
+      "example": "High warp occupancy gives the scheduler enough ready work to achieve effective latency hiding.",
+      "docQuote": "This is called **latency hiding through occupancy**.",
+      "sourceModule": "03-GPU-ARCHITECTURE"
+    },
+    {
+      "id": "orchestrate",
+      "term": "orchestrate",
+      "forms": [
+        "orchestrates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈɔː.kɪ.streɪt/",
+      "usIpa": "/ˈɔːr.kə.streɪt/",
+      "enDef": "to coordinate and sequence memory allocations, data transfers, and kernel launches across host and device components",
+      "zhDef": "编排；协调调度（在主机与设备之间统筹内存分配、传输与核函数启动）",
+      "example": "The host CPU orchestrates multi-stream execution while the GPU performs the heavy matrix math.",
+      "docQuote": "The CPU (host) orchestrates: it allocates GPU memory, copies data to the GPU, launches parallel functions called **kernels**, and copies results back.",
+      "sourceModule": "04-CUDA-FUNDAMENTALS"
+    },
+    {
+      "id": "kernel",
+      "term": "kernel",
+      "forms": [
+        "kernel",
+        "kernels"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈkɜː.nəl/",
+      "usIpa": "/ˈkɝː.nəl/",
+      "enDef": "a parallel function compiled to run on a GPU device across a grid of thousands of concurrent threads",
+      "zhDef": "核函数（在 GPU 设备上由海量并发线程执行的并行函数）",
+      "example": "Each CUDA kernel launch specifies the grid and block dimensions for the target workload.",
+      "docQuote": "The GPU (device) executes the kernel across thousands of threads simultaneously.",
+      "sourceModule": "04-CUDA-FUNDAMENTALS"
+    },
+    {
+      "id": "qualifier",
+      "term": "qualifier",
+      "forms": [
+        "qualifiers",
+        "qualifier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈkwɒl.ɪ.faɪ.ər/",
+      "usIpa": "/ˈkwɑː.lə.faɪ.ɚ/",
+      "enDef": "a language keyword attached to a function or variable declaration that specifies its execution space, visibility, or memory location",
+      "zhDef": "限定符（用于指定函数执行空间或变量存储属性的关键字）",
+      "example": "Marking a helper function with both __host__ and __device__ qualifiers lets it compile for CPU and GPU.",
+      "docQuote": "CUDA extends C/C++ with three function qualifiers that control where a function runs and where it can be called from:",
+      "sourceModule": "04-CUDA-FUNDAMENTALS"
+    },
+    {
+      "id": "grid",
+      "term": "grid",
+      "forms": [
+        "grid",
+        "grids"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ɡrɪd/",
+      "usIpa": "/ɡrɪd/",
+      "enDef": "the top-level 1D, 2D, or 3D array of thread blocks launched by a single CUDA kernel invocation",
+      "zhDef": "线程网格（单次 CUDA 核函数启动所创建的线程块多维集合）",
+      "example": "A 2D grid of 16x16 thread blocks maps naturally onto the rows and columns of an output matrix.",
+      "docQuote": "This creates a **grid** of thread **blocks**:",
+      "sourceModule": "04-CUDA-FUNDAMENTALS"
+    },
+    {
+      "id": "shared-memory",
+      "term": "shared memory",
+      "forms": [
+        "Shared memory",
+        "shared memory"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/ʃeəd ˈmem.ər.i/",
+      "usIpa": "/ʃerd ˈmem.ɚ.i/",
+      "enDef": "a fast, programmer-managed on-chip SRAM memory space private to a streaming multiprocessor and shared by all threads in a block",
+      "zhDef": "共享内存（位于流式多处理器片上、由线程块内所有线程共享的高速 SRAM）",
+      "example": "Caching matrix tiles in shared memory cuts global DRAM traffic by an order of magnitude.",
+      "docQuote": "Shared memory is an on-chip SRAM that is private to each Streaming Multiprocessor (SM).",
+      "sourceModule": "05-CUDA-ADVANCED"
+    },
+    {
+      "id": "bank-conflict",
+      "term": "bank conflict",
+      "forms": [
+        "bank conflict",
+        "bank conflicts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/bæŋk ˈkɒn.flɪkt/",
+      "usIpa": "/bæŋk ˈkɑːn.flɪkt/",
+      "enDef": "a contention event in GPU shared memory where multiple threads in the same warp access distinct addresses within the same memory bank simultaneously",
+      "zhDef": "存储体冲突（同一线程束内多个线程同时访问共享内存同一存储体不同地址引起的串行化）",
+      "example": "Adding one column of padding to a 32x32 shared memory tile eliminates 32-way bank conflicts.",
+      "docQuote": "A **bank conflict** occurs when two or more threads in the same warp access different rows of the same bank in the same cycle. The hardware serializes the accesses.",
+      "sourceModule": "05-CUDA-ADVANCED"
+    },
+    {
+      "id": "serialize",
+      "term": "serialize",
+      "forms": [
+        "serializes",
+        "serialized",
+        "serialize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪz/",
+      "usIpa": "/ˈsɪr.i.ə.laɪz/",
+      "enDef": "to force parallel hardware operations to execute one after another sequentially due to contention or branch divergence",
+      "zhDef": "串行化（因冲突或分支发散迫使并行操作逐个顺序执行）",
+      "example": "Heavy atomic contention on a single global counter will serialize thousands of concurrent threads.",
+      "docQuote": "The hardware serializes the accesses.",
+      "sourceModule": "05-CUDA-ADVANCED"
+    },
+    {
+      "id": "stream",
+      "term": "stream",
+      "forms": [
+        "stream",
+        "streams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/striːm/",
+      "usIpa": "/striːm/",
+      "enDef": "an ordered queue of GPU operations such as memory copies and kernel launches that execute sequentially within the stream and concurrently across streams",
+      "zhDef": "CUDA 流（内部按序执行、流间可并发重叠的 GPU 操作队列）",
+      "example": "Splitting a batch across four CUDA streams lets DMA transfers overlap with kernel compute.",
+      "docQuote": "A CUDA **stream** is a sequence of operations (kernel launches, memory copies, etc.) that execute in order. Operations in different streams can execute concurrently, enabling overlap of computation and data transfer.",
+      "sourceModule": "05-CUDA-ADVANCED"
+    },
+    {
+      "id": "internalize",
+      "term": "internalize",
+      "forms": [
+        "internalize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/ɪnˈtɜː.nəl.aɪz/",
+      "usIpa": "/ɪnˈtɝː.nəl.aɪz/",
+      "enDef": "to master a foundational concept or pattern so thoroughly that it becomes intuitive when designing new solutions",
+      "zhDef": "内化；融会贯通（将核心算法模式彻底掌握并灵活运用）",
+      "example": "Once you internalize parallel reduction and scan, designing custom GPU kernels becomes much easier.",
+      "docQuote": "Every serious CUDA programmer must internalize these patterns because they compose into nearly every real-world GPU application.",
+      "sourceModule": "06-PARALLEL-ALGORITHMS"
+    },
+    {
+      "id": "associative",
+      "term": "associative",
+      "forms": [
+        "associative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/əˈsəʊ.si.ə.tɪv/",
+      "usIpa": "/əˈsoʊ.si.eɪ.tɪv/",
+      "enDef": "describing a binary operation whose grouping of operands does not affect the final result, enabling tree-based parallel execution",
+      "zhDef": "满足结合律的（运算分组方式不影响结果、从而支持树状并行归约的）",
+      "example": "Because integer addition is associative, a parallel reduction can combine pairs in any tree order.",
+      "docQuote": "The key insight: addition is associative. We can pair up elements and reduce in a tree.",
+      "sourceModule": "06-PARALLEL-ALGORITHMS"
+    },
+    {
+      "id": "warp-divergence",
+      "term": "warp divergence",
+      "forms": [
+        "warp divergence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/wɔːp daɪˈvɜː.dʒəns/",
+      "usIpa": "/wɔːrp dɪˈvɝː.dʒəns/",
+      "enDef": "a condition in SIMT execution where threads within the same warp take different conditional branches, forcing the hardware to execute each path serially",
+      "zhDef": "线程束发散（同一线程束内线程走不同条件分支导致硬件串行执行各路径的现象）",
+      "example": "Sequential addressing in shared-memory reduction avoids warp divergence during early tree levels.",
+      "docQuote": "The `tid % (2*s)` check causes warp divergence. In step 1, only even-numbered threads are active.",
+      "sourceModule": "06-PARALLEL-ALGORITHMS"
+    },
+    {
+      "id": "work-efficient",
+      "term": "work-efficient",
+      "forms": [
+        "work-efficient"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/wɜːk ɪˈfɪʃ.ənt/",
+      "usIpa": "/wɝːk ɪˈfɪʃ.ənt/",
+      "enDef": "describing a parallel algorithm whose total number of operations matches the asymptotic work complexity of the best sequential algorithm",
+      "zhDef": "工作高效的（总操作数与最优串行算法渐近复杂度相当的）",
+      "example": "Blelloch's two-phase scan is work-efficient because it performs O(N) additions rather than O(N log N).",
+      "docQuote": "Not work-efficient, but simple and has few steps",
+      "sourceModule": "06-PARALLEL-ALGORITHMS"
+    },
+    {
+      "id": "memory-bound",
+      "term": "memory-bound",
+      "forms": [
+        "memory-bound"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/ˈmem.ər.i baʊnd/",
+      "usIpa": "/ˈmem.ɚ.i baʊnd/",
+      "enDef": "describing a kernel or workload whose execution speed is limited by memory bandwidth rather than arithmetic compute throughput",
+      "zhDef": "访存受限的（执行速度受制于内存带宽而非算力峰值的）",
+      "example": "Vector addition is strictly memory-bound because each element undergoes only one floating-point operation.",
+      "docQuote": "Most GPU kernels are **memory-bound**, not compute-bound.",
+      "sourceModule": "07-MEMORY-OPTIMIZATION"
+    },
+    {
+      "id": "starve",
+      "term": "starve",
+      "forms": [
+        "starving",
+        "starve"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/stɑːv/",
+      "usIpa": "/stɑːrv/",
+      "enDef": "to sit idle without enough incoming data or work to keep execution units productively busy",
+      "zhDef": "饥饿；空等（因数据或任务供给不足而处于闲置等待状态）",
+      "example": "Without shared memory reuse, tensor units starve while waiting for weights from HBM.",
+      "docQuote": "If your kernel does fewer than 18 FLOPs per byte loaded, the compute units are **starving** -- sitting idle, waiting for data.",
+      "sourceModule": "07-MEMORY-OPTIMIZATION"
+    },
+    {
+      "id": "coalesce",
+      "term": "coalesce",
+      "forms": [
+        "coalesces",
+        "coalesced",
+        "coalescing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/ˌkəʊ.əˈles/",
+      "usIpa": "/ˌkoʊ.əˈles/",
+      "enDef": "to combine multiple adjacent memory requests from threads in a warp into the minimum number of wide hardware transactions",
+      "zhDef": "合并（将线程束内相邻访存请求合并为尽可能少的宽内存事务）",
+      "example": "Arranging particle coordinates as a structure of arrays lets the memory controller coalesce warp reads.",
+      "docQuote": "When 32 threads in a warp simultaneously access global memory, the hardware **coalesces** those requests into as few memory transactions as possible.",
+      "sourceModule": "07-MEMORY-OPTIMIZATION"
+    },
+    {
+      "id": "tiling",
+      "term": "tiling",
+      "forms": [
+        "Tiling",
+        "tiling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Hierarchy & Coalescing",
+      "ukIpa": "/ˈtaɪ.lɪŋ/",
+      "usIpa": "/ˈtaɪ.lɪŋ/",
+      "enDef": "an optimization technique that partitions large matrices or arrays into small blocks that fit in fast on-chip cache or shared memory",
+      "zhDef": "分块（将大型矩阵或数组划分为可驻留片上缓存或共享内存的子块进行计算）",
+      "example": "Shared-memory tiling turns strided column reads into coalesced loads followed by fast on-chip reuse.",
+      "docQuote": "Tiling is the fundamental technique for converting non-coalesced global memory access into coalesced access + shared memory access.",
+      "sourceModule": "07-MEMORY-OPTIMIZATION"
+    },
+    {
+      "id": "transformative",
+      "term": "transformative",
+      "forms": [
+        "transformative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/trænsˈfɔː.mə.tɪv/",
+      "usIpa": "/trænsˈfɔːr.mə.tɪv/",
+      "enDef": "causing a fundamental and dramatic improvement in scale, capability, or performance",
+      "zhDef": "变革性的；带来质的飞跃的",
+      "example": "High-bandwidth NVLink interconnects have had a transformative effect on large-scale model training.",
+      "docQuote": "A single GPU is fast. Multiple GPUs working together can be transformative.",
+      "sourceModule": "08-MULTI-GPU-HPC"
+    },
+    {
+      "id": "peer-to-peer",
+      "term": "peer-to-peer",
+      "forms": [
+        "Peer-to-Peer",
+        "P2P"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/ˌpɪə.təˈpɪər/",
+      "usIpa": "/ˌpɪr.təˈpɪr/",
+      "enDef": "describing direct communication or memory access between two GPU devices without staging data through host CPU memory",
+      "zhDef": "点对点的；GPU 直连的（无需经由主机内存中转而直接跨卡访问的）",
+      "example": "Enabling peer-to-peer access allows a kernel on GPU 0 to read buffers on GPU 1 over NVLink.",
+      "docQuote": "### 1.3 Peer-to-Peer (P2P) Access",
+      "sourceModule": "08-MULTI-GPU-HPC"
+    },
+    {
+      "id": "collective",
+      "term": "collective",
+      "forms": [
+        "collective"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/kəˈlek.tɪv/",
+      "usIpa": "/kəˈlek.tɪv/",
+      "enDef": "a coordinated communication primitive such as AllReduce or AllGather that involves all participating processes or GPUs in a communicator",
+      "zhDef": "集合通信操作（如 AllReduce、AllGather 等需全体设备协同参与的通信原语）",
+      "example": "NCCL implements ring and tree algorithms for multi-GPU collectives like AllReduce.",
+      "docQuote": "NCCL (pronounced \"Nickel\") provides optimized collective operations that automatically exploit NVLink, NVSwitch, PCIe, and InfiniBand.",
+      "sourceModule": "08-MULTI-GPU-HPC"
+    },
+    {
+      "id": "interconnect",
+      "term": "interconnect",
+      "forms": [
+        "interconnects",
+        "Interconnect"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/ˌɪn.tə.kəˈnekt/",
+      "usIpa": "/ˌɪn.tɚ.kəˈnekt/",
+      "enDef": "the physical high-speed bus or switching fabric linking multiple processors, GPUs, or compute nodes",
+      "zhDef": "互连总线；高速互连网络（连接多处理器或计算节点的物理链路）",
+      "example": "NVSwitch interconnects provide full bisection bandwidth across all eight GPUs in a node.",
+      "docQuote": "We cover the CUDA multi-GPU API, NVIDIA's NCCL communication library, MPI integration, GPU-Direct technologies, NVLink/NVSwitch interconnects, SLURM job scheduling, cloud GPU clusters, distributed deep learning frameworks, communication-compute overlap strategies, and topology-aware programming.",
+      "sourceModule": "08-MULTI-GPU-HPC"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "composed of diverse types of processing architectures, such as CPUs, GPUs, and FPGAs, working together in one system",
+      "zhDef": "异构的（由 CPU、GPU、FPGA 等不同架构计算单元协同构成的）",
+      "example": "SYCL enables developers to target heterogeneous platforms from a single C++ codebase.",
+      "docQuote": "The tension in heterogeneous computing is always **portability vs. performance vs. programmer productivity**.",
+      "sourceModule": "09-HETEROGENEOUS-COMPUTING"
+    },
+    {
+      "id": "vendor-neutral",
+      "term": "vendor-neutral",
+      "forms": [
+        "vendor-neutral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˈven.dər ˈnjuː.trəl/",
+      "usIpa": "/ˈven.dɚ ˈnuː.trəl/",
+      "enDef": "not tied to a single hardware manufacturer's proprietary ecosystem, allowing software to run across competing devices",
+      "zhDef": "跨厂商的；中立于硬件供应商的（不绑定单一厂商专有生态的）",
+      "example": "OpenCL and Vulkan Compute offer vendor-neutral alternatives to proprietary CUDA code.",
+      "docQuote": "It was the first serious attempt at a vendor-neutral GPU compute API.",
+      "sourceModule": "09-HETEROGENEOUS-COMPUTING"
+    },
+    {
+      "id": "analogous",
+      "term": "analogous",
+      "forms": [
+        "analogous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/əˈnæl.ə.ɡəs/",
+      "usIpa": "/əˈnæl.ə.ɡəs/",
+      "enDef": "comparable or corresponding in function or structure to another concept in a different architecture or API",
+      "zhDef": "类似的；相对应的（不同架构或接口中功能对等的）",
+      "example": "An OpenCL work-group is directly analogous to a CUDA thread block.",
+      "docQuote": "PE = Processing Element (analogous to a CUDA core)",
+      "sourceModule": "09-HETEROGENEOUS-COMPUTING"
+    },
+    {
+      "id": "work-item",
+      "term": "work-item",
+      "forms": [
+        "work-items",
+        "Work-item"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˈwɜːk ˌaɪ.təm/",
+      "usIpa": "/ˈwɝːk ˌaɪ.təm/",
+      "enDef": "the smallest unit of parallel execution in OpenCL, equivalent to a single thread in CUDA",
+      "zhDef": "工作项（OpenCL 中的最小并行执行单元，对应 CUDA 中的单个线程）",
+      "example": "Each work-item queries its global ID to determine which array element to process.",
+      "docQuote": "- Accessible by all work-items",
+      "sourceModule": "09-HETEROGENEOUS-COMPUTING"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "describing a data structure or handle whose internal layout is hidden from user code and manipulated only through library APIs",
+      "zhDef": "不透明的；封装隐藏的（内部布局对调用者不可见、仅通过接口操作的数据结构）",
+      "example": "WMMA fragments are opaque types whose element-to-thread mapping may vary across GPU generations.",
+      "docQuote": "The API works with **fragments** -- opaque data structures that represent portions of matrices distributed across a warp.",
+      "sourceModule": "10-DEEP-LEARNING-HARDWARE"
+    },
+    {
+      "id": "cooperatively",
+      "term": "cooperatively",
+      "forms": [
+        "cooperatively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/kəʊˈɒp.ər.ə.tɪv.li/",
+      "usIpa": "/koʊˈɑː.pɚ.ə.tɪv.li/",
+      "enDef": "working together in a coordinated way across multiple threads to accomplish a single hardware operation",
+      "zhDef": "协同地；协作地（多线程配合共同完成同一硬件操作）",
+      "example": "All 32 threads in a warp load matrix tiles cooperatively into registers for Tensor Core MMA.",
+      "docQuote": "Tensor Cores operate cooperatively across an entire **warp** (32 threads).",
+      "sourceModule": "10-DEEP-LEARNING-HARDWARE"
+    },
+    {
+      "id": "materialize",
+      "term": "materialize",
+      "forms": [
+        "materialize",
+        "Materialized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/məˈtɪə.ri.ə.laɪz/",
+      "usIpa": "/məˈtɪr.i.ə.laɪz/",
+      "enDef": "to allocate and write out an intermediate tensor or data structure explicitly into main device memory",
+      "zhDef": "物化；显式落盘（将中间张量实际分配并写入显存）",
+      "example": "Fusing softmax with matrix multiplication avoids materializing huge attention score matrices in HBM.",
+      "docQuote": "FlashAttention (Dao et al., 2022) reformulates attention to **never materialize the N x N attention matrix** in HBM.",
+      "sourceModule": "10-DEEP-LEARNING-HARDWARE"
+    },
+    {
+      "id": "fusion",
+      "term": "fusion",
+      "forms": [
+        "fusions",
+        "Fused"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/ˈfjuː.ʒən/",
+      "usIpa": "/ˈfjuː.ʒən/",
+      "enDef": "the compiler or kernel optimization of combining multiple sequential operations into a single kernel pass to eliminate intermediate memory round-trips",
+      "zhDef": "算子融合（将多个连续操作合并为单次核函数执行以减少显存往返）",
+      "example": "Kernel fusion of residual addition and LayerNorm halves the memory bandwidth required per transformer layer.",
+      "docQuote": "This is one of the most impactful fusions in transformer inference:",
+      "sourceModule": "10-DEEP-LEARNING-HARDWARE"
+    },
+    {
+      "id": "anti-pattern",
+      "term": "anti-pattern",
+      "forms": [
+        "ANTI-PATTERN"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/ˈæn.ti ˌpæt.ən/",
+      "usIpa": "/ˈæn.t̬i ˌpæt̬.ɚn/",
+      "enDef": "a common engineering practice that appears attractive at first but routinely leads to wasted effort or worse performance",
+      "zhDef": "反模式（看似合理实则导致低效或负收益的常见错误实践）",
+      "example": "Unrolling cold loops before running a profiler is a classic optimization anti-pattern.",
+      "docQuote": "THE OPTIMIZATION ANTI-PATTERN",
+      "sourceModule": "11-PROFILING-DEBUGGING"
+    },
+    {
+      "id": "degrade",
+      "term": "degrade",
+      "forms": [
+        "degrade"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/dɪˈɡreɪd/",
+      "usIpa": "/dɪˈɡreɪd/",
+      "enDef": "to reduce the quality, maintainability, or speed of a software system",
+      "zhDef": "降低；使恶化（降低系统性能或代码质量）",
+      "example": "Excessive register usage can degrade occupancy and slow down memory-bound kernels.",
+      "docQuote": "Worse, it may actively degrade the codebase by adding complexity with no performance benefit.",
+      "sourceModule": "11-PROFILING-DEBUGGING"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "conflict caused when multiple threads or processes compete simultaneously for the same hardware resource, lock, or memory address",
+      "zhDef": "竞争；争用（多线程同时争夺同一锁、总线或硬件资源）",
+      "example": "Microbenchmarks often miss cache contention caused by neighboring threads in production.",
+      "docQuote": "- No contention from other threads or processes (unrealistic)",
+      "sourceModule": "11-PROFILING-DEBUGGING"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "Race conditions",
+        "RACE CONDITION"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a concurrency bug in which the correctness of a program depends on the unpredictable relative timing of multiple threads accessing shared state",
+      "zhDef": "竞态条件（程序结果依赖于多线程访问共享状态的不可预测时序的并发缺陷）",
+      "example": "Running compute-sanitizer with racecheck catches missing __syncthreads() barriers in shared memory.",
+      "docQuote": "Race conditions in CUDA are subtle because they may only manifest on certain hardware or under certain occupancy conditions.",
+      "sourceModule": "11-PROFILING-DEBUGGING"
+    },
+    {
+      "id": "reconfigurable",
+      "term": "reconfigurable",
+      "forms": [
+        "reconfigurable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˌriː.kənˈfɪɡ.ər.ə.bəl/",
+      "usIpa": "/ˌriː.kənˈfɪɡ.jɚ.ə.bəl/",
+      "enDef": "capable of having its internal hardware logic and routing connections reprogrammed after manufacturing",
+      "zhDef": "可重配置的（出厂后仍可重新编程改变内部电路连接与逻辑的）",
+      "example": "FPGAs implement custom streaming pipelines directly in reconfigurable logic fabric.",
+      "docQuote": "Unlike a CPU that executes instructions sequentially, or a GPU that runs thousands of threads, an FPGA implements your algorithm as **actual digital circuits** -- custom datapaths wired together in reconfigurable fabric.",
+      "sourceModule": "12-FPGA-CUSTOM-HARDWARE"
+    },
+    {
+      "id": "fabric",
+      "term": "fabric",
+      "forms": [
+        "fabric"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˈfæb.rɪk/",
+      "usIpa": "/ˈfæb.rɪk/",
+      "enDef": "the underlying programmable grid of logic blocks, lookup tables, and routing interconnects inside an FPGA",
+      "zhDef": "逻辑织构；底层硬件阵列（FPGA 内部可编程逻辑块与互连布线的物理结构）",
+      "example": "Synthesizing a 4-bit multiplier directly in LUT fabric saves dedicated DSP slices.",
+      "docQuote": "FPGAs let you design custom circuits that execute your algorithm directly in silicon fabric, with no instruction fetch, no decode, no overhead.",
+      "sourceModule": "12-FPGA-CUSTOM-HARDWARE"
+    },
+    {
+      "id": "datapath",
+      "term": "datapath",
+      "forms": [
+        "datapaths"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˈdeɪ.tə.pɑːθ/",
+      "usIpa": "/ˈdeɪ.t̬ə.pæθ/",
+      "enDef": "the hardware network of arithmetic units, registers, and buses through which data flows and is transformed in a digital circuit",
+      "zhDef": "数据通路（数字电路中执行数据流转与运算的硬件路径）",
+      "example": "High-level synthesis maps C++ loops into deeply pipelined hardware datapaths.",
+      "docQuote": "custom datapaths wired together in reconfigurable fabric.",
+      "sourceModule": "12-FPGA-CUSTOM-HARDWARE"
+    },
+    {
+      "id": "combinational",
+      "term": "combinational",
+      "forms": [
+        "Combinational"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Heterogeneous & Custom Hardware",
+      "ukIpa": "/ˌkɒm.bɪˈneɪ.ʃən.əl/",
+      "usIpa": "/ˌkɑːm.bəˈneɪ.ʃən.əl/",
+      "enDef": "describing digital logic whose outputs depend solely on the current inputs with no stored state or clock edge",
+      "zhDef": "组合逻辑的（输出仅取决于当前输入、不含时钟存储状态的）",
+      "example": "A finite state machine separates clocked state registers from combinational next-state logic.",
+      "docQuote": "// Combinational: next state logic",
+      "sourceModule": "12-FPGA-CUSTOM-HARDWARE"
+    },
+    {
+      "id": "wield",
+      "term": "wield",
+      "forms": [
+        "wield"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Systems Tooling & Engineering",
+      "ukIpa": "/wiːld/",
+      "usIpa": "/wiːld/",
+      "enDef": "to use a tool, instrument, or technical skill effectively and with mastery",
+      "zhDef": "熟练运用；驾驭（工具或技术能力）",
+      "example": "Engineers who wield perf and Nsight Compute effectively diagnose bottlenecks in minutes.",
+      "docQuote": "You can understand every algorithm in this guide, but if you cannot wield the tools effectively, you will be slow.",
+      "sourceModule": "13-TOOLS-LANGUAGES"
+    },
+    {
+      "id": "lingua-franca",
+      "term": "lingua franca",
+      "forms": [
+        "lingua franca"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Systems Tooling & Engineering",
+      "ukIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "usIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "enDef": "a common language or interface universally adopted for communication across different systems or communities",
+      "zhDef": "通用语；通用标准（跨系统、跨社区普遍采用的公共语言或接口）",
+      "example": "The C ABI serves as the lingua franca for calling native GPU libraries from Python and Rust.",
+      "docQuote": "C is the lingua franca of systems programming.",
+      "sourceModule": "13-TOOLS-LANGUAGES"
+    },
+    {
+      "id": "dereference",
+      "term": "dereference",
+      "forms": [
+        "dereference"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Systems Tooling & Engineering",
+      "ukIpa": "/ˌdiːˈref.ər.əns/",
+      "usIpa": "/ˌdiːˈref.ɚ.əns/",
+      "enDef": "to access the value stored at the memory address held by a pointer",
+      "zhDef": "解引用（读取指针所指向内存地址中的实际值）",
+      "example": "Attempting to dereference a device pointer on the host CPU causes an immediate segmentation fault.",
+      "docQuote": "printf(\"Value: %d\\n\", *ptr);           /* dereference: read value at address */",
+      "sourceModule": "13-TOOLS-LANGUAGES"
+    },
+    {
+      "id": "expression-template",
+      "term": "expression template",
+      "forms": [
+        "Expression templates"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Systems Tooling & Engineering",
+      "ukIpa": "/ɪkˈspreʃ.ən ˈtem.pleɪt/",
+      "usIpa": "/ɪkˈspreʃ.ən ˈtem.plət/",
+      "enDef": "a C++ compile-time metaprogramming pattern that builds lazy evaluation trees for arithmetic expressions to fuse loops and avoid temporary allocations",
+      "zhDef": "表达式模板（在编译期构造延迟求值树以融合循环并消除临时对象的 C++ 模板技术）",
+      "example": "Linear algebra libraries use expression templates to evaluate chained vector sums in a single pass.",
+      "docQuote": "// Expression templates fuse the operations into one loop.",
+      "sourceModule": "13-TOOLS-LANGUAGES"
+    },
+    {
+      "id": "roofline-model",
+      "term": "roofline model",
+      "forms": [
+        "roofline model"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/ˈruːf.laɪn ˈmɒd.əl/",
+      "usIpa": "/ˈruːf.laɪn ˈmɑː.dəl/",
+      "enDef": "an analytical performance chart plotting attainable FLOPS against arithmetic intensity to show whether a kernel is memory-bound or compute-bound",
+      "zhDef": "屋顶线模型（以算术强度为横轴、可达算力为纵轴的性能瓶颈分析模型）",
+      "example": "Nsight Compute's roofline model immediately shows when a kernel hits the HBM bandwidth ceiling.",
+      "docQuote": "8. **Q: What is the roofline model?**",
+      "sourceModule": "14-PROJECTS-CAREER"
+    },
+    {
+      "id": "arithmetic-intensity",
+      "term": "arithmetic intensity",
+      "forms": [
+        "arithmetic intensity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Deep Learning Hardware & Profiling",
+      "ukIpa": "/ˌær.ɪθˈmet.ɪk ɪnˈten.sə.ti/",
+      "usIpa": "/ˌer.ɪθˈmet̬.ɪk ɪnˈten.sə.t̬i/",
+      "enDef": "the ratio of floating-point operations performed to total bytes transferred between memory and the processor (FLOPs per byte)",
+      "zhDef": "算术强度（每字节访存数据所执行的浮点运算次数）",
+      "example": "Matrix multiplication achieves high arithmetic intensity by reusing each loaded tile across many multiply-adds.",
+      "docQuote": "A: A visual model that plots achievable performance (FLOPS) vs arithmetic intensity (FLOPS/byte).",
+      "sourceModule": "14-PROJECTS-CAREER"
+    },
+    {
+      "id": "occupancy",
+      "term": "occupancy",
+      "forms": [
+        "Occupancy",
+        "occupancy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "GPU & CUDA Execution",
+      "ukIpa": "/ˈɒk.jə.pən.si/",
+      "usIpa": "/ˈɑː.kjə.pən.si/",
+      "enDef": "the ratio of active warps resident on a streaming multiprocessor to the maximum number of warps the hardware can support",
+      "zhDef": "占用率（流式多处理器上当前常驻活跃线程束与硬件上限的比值）",
+      "example": "Reducing per-thread register count from 64 to 32 doubled SM occupancy on the target GPU.",
+      "docQuote": "Limiting factor: registers and threads (8 blocks). Occupancy: 8 _ 256 / 2048 = 100%.",
+      "sourceModule": "14-PROJECTS-CAREER"
+    },
+    {
+      "id": "preemption",
+      "term": "preemption",
+      "forms": [
+        "preemption"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Parallel Algorithms & HPC",
+      "ukIpa": "/priˈemp.ʃən/",
+      "usIpa": "/priˈemp.ʃən/",
+      "enDef": "the act of temporarily interrupting a running task or kernel so a higher-priority workload can use the processor",
+      "zhDef": "抢占（临时中断正在运行的任务以将处理器让渡给高优先级任务的调度机制）",
+      "example": "Cluster job schedulers rely on preemption to give interactive debugging jobs immediate GPU access.",
+      "docQuote": "Key topics: Resource allocation (GPU memory, compute), preemption, gang scheduling, topology-aware placement, fair-share scheduling, memory oversubscription with MIG.",
+      "sourceModule": "14-PROJECTS-CAREER"
+    }
+  ]
+}

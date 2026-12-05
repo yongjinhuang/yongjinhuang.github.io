@@ -1,0 +1,1069 @@
+{
+  "category": "cloud/aws",
+  "title": "AWS Cloud Architecture & Operations Glossary",
+  "description": "Cambridge-grade bilingual lexicon of AWS IAM, VPC networking, compute, serverless, storage, databases, messaging, observability, security, and IaC best practices.",
+  "entries": [
+    {
+      "id": "least-privilege",
+      "term": "least privilege",
+      "forms": [
+        "Least privilege",
+        "Least Privilege"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "IAM & Access Control",
+      "ukIpa": "/liːst ˈprɪv.əl.ɪdʒ/",
+      "usIpa": "/liːst ˈprɪv.əl.ɪdʒ/",
+      "enDef": "the security principle of granting each user, role, or service only the minimum permissions strictly required to perform its task",
+      "zhDef": "最小权限原则（仅授予主体完成任务所需的最低限度权限）",
+      "example": "Enforcing least privilege means replacing wildcard Actions with explicit resource-scoped IAM policies.",
+      "docQuote": "**Rule 5: Least privilege everywhere.** Every service, every role, every user gets the minimum permissions needed. No `*` wildcards in production.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "principal",
+      "term": "principal",
+      "forms": [
+        "Principal",
+        "principals"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "IAM & Access Control",
+      "ukIpa": "/ˈprɪn.sə.pəl/",
+      "usIpa": "/ˈprɪn.sə.pəl/",
+      "enDef": "an authenticated entity (such as an IAM user, role, AWS service, or federated identity) that makes a request to AWS APIs",
+      "zhDef": "主体（在 IAM 中发起 API 请求的已认证身份实体，如用户、角色或服务）",
+      "example": "Resource-based policies require a Principal field to specify which external account or service is granted access.",
+      "docQuote": "it defines which principals can perform which actions on which resources, under what conditions.",
+      "sourceModule": "01-IAM"
+    },
+    {
+      "id": "implicit-deny",
+      "term": "implicit deny",
+      "forms": [
+        "implicit deny"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "IAM & Access Control",
+      "ukIpa": "/ɪmˈplɪs.ɪt dɪˈnaɪ/",
+      "usIpa": "/ɪmˈplɪs.ɪt dɪˈnaɪ/",
+      "enDef": "IAM's default evaluation outcome whereby any request not matched by an explicit Allow is automatically rejected",
+      "zhDef": "隐式拒绝（IAM 默认拒绝一切未被显式 Allow 匹配的请求）",
+      "example": "Because IAM starts at default implicit deny, a brand-new user with no attached policies cannot view any AWS resource.",
+      "docQuote": "IAM starts every request at **default implicit deny** and evaluates applicable policies in strict order:",
+      "sourceModule": "01-IAM"
+    },
+    {
+      "id": "guardrail",
+      "term": "guardrail",
+      "forms": [
+        "guardrails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "IAM & Access Control",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "an organization-wide preventive boundary, such as an SCP, that caps what member accounts are allowed to do",
+      "zhDef": "安全护栏（在组织层级限制成员账号最高操作边界的预防性策略）",
+      "example": "Service Control Policies act as account-level guardrails that block unapproved AWS regions even for local admins.",
+      "docQuote": "SCPs are guardrails at the AWS Organizations level. They restrict what any account in the organization can do, even if the account's IAM policies allow it.",
+      "sourceModule": "01-IAM"
+    },
+    {
+      "id": "cidr-block",
+      "term": "CIDR block",
+      "forms": [
+        "CIDR block",
+        "CIDR blocks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "VPC & Networking",
+      "ukIpa": "/ˈsaɪ.dər blɒk/",
+      "usIpa": "/ˈsaɪ.dər blɑːk/",
+      "enDef": "a contiguous range of IP addresses expressed in Classless Inter-Domain Routing slash notation, such as 10.0.0.0/16",
+      "zhDef": "CIDR 网段（采用无类别域间路由斜杠记法表示的连续 IP 地址范围）",
+      "example": "Avoid overlapping CIDR blocks across VPCs if you ever plan to connect them via VPC peering or Transit Gateway.",
+      "docQuote": "When you create a VPC, you assign it a **CIDR block** (Classless Inter-Domain Routing) -- the range of private IP addresses available to your resources.",
+      "sourceModule": "02-VPC"
+    },
+    {
+      "id": "stateful",
+      "term": "stateful",
+      "forms": [
+        "stateful",
+        "Stateful"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "VPC & Networking",
+      "ukIpa": "/ˈsteɪt.fəl/",
+      "usIpa": "/ˈsteɪt.fəl/",
+      "enDef": "tracking active connections so return traffic for an allowed inbound or outbound flow is automatically permitted",
+      "zhDef": "有状态的（自动跟踪连接并放行已允许流量的回程响应报文）",
+      "example": "Security groups are stateful firewalls attached to ENIs, so you do not need separate outbound rules for HTTP responses.",
+      "docQuote": "Security groups are **stateful** firewalls attached at the **instance level** (ENI).",
+      "sourceModule": "02-VPC"
+    },
+    {
+      "id": "stateless",
+      "term": "stateless",
+      "forms": [
+        "stateless",
+        "Stateless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "VPC & Networking",
+      "ukIpa": "/ˈsteɪt.ləs/",
+      "usIpa": "/ˈsteɪt.ləs/",
+      "enDef": "evaluating every inbound and outbound packet independently without remembering prior connection state",
+      "zhDef": "无状态的（对进出子网的每个数据包独立匹配规则，不记忆连接状态）",
+      "example": "Because NACLs are stateless, forgetting to allow outbound ephemeral ports breaks return TCP traffic.",
+      "docQuote": "NACLs are **stateless** firewalls attached at the **subnet level**.",
+      "sourceModule": "02-VPC"
+    },
+    {
+      "id": "transitive",
+      "term": "transitive",
+      "forms": [
+        "transitive",
+        "Transitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "VPC & Networking",
+      "ukIpa": "/ˈtræn.sə.tɪv/",
+      "usIpa": "/ˈtræn.zə.t̬ɪv/",
+      "enDef": "allowing network traffic to hop indirectly from VPC A to VPC C by passing through an intermediate VPC B",
+      "zhDef": "可传递的（允许流量经由中间节点间接路由至第三方的）",
+      "example": "Standard VPC peering is not transitive, whereas Transit Gateway provides transitive hub-and-spoke routing.",
+      "docQuote": "Not transitive: if A peers with B and B peers with C, A cannot talk to C through B",
+      "sourceModule": "02-VPC"
+    },
+    {
+      "id": "ephemeral-ports",
+      "term": "ephemeral ports",
+      "forms": [
+        "ephemeral ports"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "VPC & Networking",
+      "ukIpa": "/ɪˈfem.ər.əl pɔːts/",
+      "usIpa": "/ɪˈfem.ər.əl pɔːrts/",
+      "enDef": "short-lived client-side TCP/UDP port numbers (typically 1024-65535) dynamically assigned for outbound connections and return traffic",
+      "zhDef": "临时端口（客户端发起连接时动态分配的 1024-65535 端口范围）",
+      "example": "Stateless NACL rules must explicitly permit return traffic on ephemeral ports 1024-65535.",
+      "docQuote": "Because NACLs are **stateless**, you must allow return traffic on ephemeral ports (1024-65535).",
+      "sourceModule": "02-VPC"
+    },
+    {
+      "id": "burstable",
+      "term": "burstable",
+      "forms": [
+        "Burstable",
+        "burstable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EC2 & Compute",
+      "ukIpa": "/ˈbɜː.stə.bəl/",
+      "usIpa": "/ˈbɜːr.stə.bəl/",
+      "enDef": "describing a compute instance class that operates at a low baseline CPU utilization and accumulates credits to spike temporarily",
+      "zhDef": "可突增的（日常低基线运行、积攒积分并在峰值时短时突破基线的实例）",
+      "example": "Burstable T-series instances are great for dev boxes but get throttled if sustained production traffic drains CPU credits.",
+      "docQuote": "### 3.2 The T-Series (Burstable)",
+      "sourceModule": "03-EC2"
+    },
+    {
+      "id": "golden-ami",
+      "term": "golden AMI",
+      "forms": [
+        "golden AMI"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "EC2 & Compute",
+      "ukIpa": "/ˈɡəʊl.dən ˌeɪ.emˈaɪ/",
+      "usIpa": "/ˈɡoʊl.dən ˌeɪ.emˈaɪ/",
+      "enDef": "a pre-baked, hardened machine image containing the OS, runtime dependencies, and application binaries for fast, consistent launches",
+      "zhDef": "黄金镜像（预置好系统补丁、依赖库与应用代码的标准化 AMI 模板）",
+      "example": "Using the golden AMI pattern lets Auto Scaling Groups boot new instances in seconds without brittle user-data installs.",
+      "docQuote": "Bake your application and dependencies into a custom AMI (\"golden AMI\" pattern).",
+      "sourceModule": "03-EC2"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "EC2 & Compute",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a component or resource limit that constrains the overall throughput or latency of a system",
+      "zhDef": "瓶颈（制约系统整体吞吐或响应速度的关键限制环节）",
+      "example": "Attaching a high-IOPS io2 volume to a small EC2 instance creates an instance-bandwidth bottleneck.",
+      "docQuote": "A small instance might bottleneck your fast io2 volume.",
+      "sourceModule": "03-EC2"
+    },
+    {
+      "id": "durability",
+      "term": "durability",
+      "forms": [
+        "durability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "S3 & Object Storage",
+      "ukIpa": "/ˌdjʊə.rəˈbɪl.ə.ti/",
+      "usIpa": "/ˌdʊr.əˈbɪl.ə.ti/",
+      "enDef": "the probability that stored objects remain intact and uncorrupted over a given period without data loss",
+      "zhDef": "持久性（数据长期保存不丢失、不损坏的可靠性指标）",
+      "example": "Amazon S3 Standard provides 11 nines (99.999999999%) of annual object durability across multiple AZs.",
+      "docQuote": "S3 offers 11 nines (99.999999999%) of durability, scales to exabytes, and serves as the backbone for data lakes, static hosting, backups, and log archives across AWS.",
+      "sourceModule": "04-S3"
+    },
+    {
+      "id": "delete-marker",
+      "term": "delete marker",
+      "forms": [
+        "delete marker",
+        "delete markers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "S3 & Object Storage",
+      "ukIpa": "/dɪˈliːt ˌmɑː.kər/",
+      "usIpa": "/dɪˈliːt ˌmɑːr.kər/",
+      "enDef": "a zero-byte placeholder version inserted in a versioned S3 bucket to hide a deleted object while preserving prior versions",
+      "zhDef": "删除标记（开启版本控制的 S3 桶中用于逻辑隐藏对象而非物理销毁的占位标记）",
+      "example": "In a versioned bucket, deleting an object without a version ID simply adds a delete marker.",
+      "docQuote": "Deleting a versioned object adds a **delete marker** (the object is not actually removed)",
+      "sourceModule": "04-S3"
+    },
+    {
+      "id": "pre-signed-url",
+      "term": "pre-signed URL",
+      "forms": [
+        "pre-signed URL",
+        "Pre-Signed URLs",
+        "presigned URLs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "S3 & Object Storage",
+      "ukIpa": "/ˌpriːˈsaɪnd ˌjuː.ɑːrˈel/",
+      "usIpa": "/ˌpriːˈsaɪnd ˌjuː.ɑːrˈel/",
+      "enDef": "a time-limited URL signed with IAM credentials that grants temporary read or upload access to a private S3 object",
+      "zhDef": "预签名 URL（附带时效与 IAM 签名、无需公开存储桶即可临时访问私有对象的链接）",
+      "example": "Generate a pre-signed URL expiring in 3600 seconds so clients can download invoices directly from private S3.",
+      "docQuote": "Generate temporary URLs that grant time-limited access to private objects without changing bucket policies.",
+      "sourceModule": "04-S3"
+    },
+    {
+      "id": "undifferentiated-heavy-lifting",
+      "term": "undifferentiated heavy lifting",
+      "forms": [
+        "undifferentiated heavy lifting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "RDS & Aurora",
+      "ukIpa": "/ˌʌn.dɪf.əˈren.ʃi.eɪ.tɪd ˌhev.i ˈlɪf.tɪŋ/",
+      "usIpa": "/ˌʌn.dɪf.əˈren.ʃi.eɪ.tɪd ˌhev.i ˈlɪf.tɪŋ/",
+      "enDef": "routine infrastructure toil—such as patching, backups, and hardware provisioning—that adds no unique business value",
+      "zhDef": "无差异化的繁重底层运维（不产生业务差异化价值的补丁、备份与硬件维护）",
+      "example": "Managed services like RDS absorb the undifferentiated heavy lifting of database patching and failover.",
+      "docQuote": "RDS (Relational Database Service) is a managed service that handles the undifferentiated heavy lifting of running relational databases: provisioning, patching, backups, failover, and replication.",
+      "sourceModule": "05-RDS-AURORA"
+    },
+    {
+      "id": "quorum",
+      "term": "quorum",
+      "forms": [
+        "Quorum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "RDS & Aurora",
+      "ukIpa": "/ˈkwɔː.rəm/",
+      "usIpa": "/ˈkwɔːr.əm/",
+      "enDef": "the minimum number of distributed storage nodes that must acknowledge a write or read for the operation to succeed",
+      "zhDef": "法定人数（分布式存储中读写操作必须获得确认的最少副本数）",
+      "example": "Aurora commits writes using a 4-of-6 write quorum across three Availability Zones.",
+      "docQuote": "Writer[\"Aurora Writer Instance\"] -->|\"4/6 Write Quorum\"| AZ1",
+      "sourceModule": "05-RDS-AURORA"
+    },
+    {
+      "id": "point-in-time-recovery",
+      "term": "point-in-time recovery",
+      "forms": [
+        "Point-in-Time Recovery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RDS & Aurora",
+      "ukIpa": "/ˌpɔɪnt.ɪnˈtaɪm rɪˈkʌv.ər.i/",
+      "usIpa": "/ˌpɔɪnt.ɪnˈtaɪm rɪˈkʌv.ər.i/",
+      "enDef": "restoring a database to any specific second within its automated backup retention window by replaying transaction logs",
+      "zhDef": "时间点恢复（将数据库回溯恢复至备份保留期内任意精确秒数状态的能力）",
+      "example": "After an accidental DROP TABLE, point-in-time recovery restores a new DB instance to one second before the mistake.",
+      "docQuote": "### Point-in-Time Recovery (PITR)",
+      "sourceModule": "05-RDS-AURORA"
+    },
+    {
+      "id": "connection-pooling",
+      "term": "connection pooling",
+      "forms": [
+        "Connection pooling",
+        "connection pooling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RDS & Aurora",
+      "ukIpa": "/kəˈnek.ʃən ˌpuː.lɪŋ/",
+      "usIpa": "/kəˈnek.ʃən ˌpuː.lɪŋ/",
+      "enDef": "maintaining and reusing a shared pool of open database connections across many short-lived compute invocations",
+      "zhDef": "连接池复用（在多请求间复用已建立的数据库连接以避免频繁建连耗尽资源）",
+      "example": "RDS Proxy provides connection pooling so bursts of concurrent Lambda invocations do not exhaust Postgres max_connections.",
+      "docQuote": "**Connection pooling**: Reuses database connections. Critical for Lambda (each invocation opens a new connection)",
+      "sourceModule": "05-RDS-AURORA"
+    },
+    {
+      "id": "hot-partition",
+      "term": "hot partition",
+      "forms": [
+        "hot partition",
+        "hot partitions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DynamoDB",
+      "ukIpa": "/hɒt pɑːˈtɪʃ.ən/",
+      "usIpa": "/hɑːt pɑːrˈtɪʃ.ən/",
+      "enDef": "a physical storage shard receiving disproportionate read or write traffic due to skewed partition keys, causing throttling",
+      "zhDef": "热点分区（因分区键倾斜导致单分片流量过载而触发限流的现象）",
+      "example": "Choosing a low-cardinality status flag as a DynamoDB partition key creates a hot partition.",
+      "docQuote": "Get it wrong and you will hit hot partitions and need to redesign.",
+      "sourceModule": "06-DYNAMODB"
+    },
+    {
+      "id": "strongly-consistent",
+      "term": "strongly consistent",
+      "forms": [
+        "strongly consistent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DynamoDB",
+      "ukIpa": "/ˈstrɒŋ.li kənˈsɪs.tənt/",
+      "usIpa": "/ˈstrɑːŋ.li kənˈsɪs.tənt/",
+      "enDef": "guaranteeing that a read returns the most recent successful write, at double the RCU cost of an eventually consistent read",
+      "zhDef": "强一致的（确保读取必定返回最新已写入结果，消耗双倍 RCU）",
+      "example": "DynamoDB Global Secondary Indexes only support eventually consistent reads, never strongly consistent reads.",
+      "docQuote": "You cannot do strongly consistent reads on a GSI. If you need consistency, query the base table.",
+      "sourceModule": "06-DYNAMODB"
+    },
+    {
+      "id": "single-table-design",
+      "term": "single-table design",
+      "forms": [
+        "Single-Table Design"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "DynamoDB",
+      "ukIpa": "/ˌsɪŋ.ɡəlˈteɪ.bəl dɪˈzaɪn/",
+      "usIpa": "/ˌsɪŋ.ɡəlˈteɪ.bəl dɪˈzaɪn/",
+      "enDef": "a DynamoDB modeling pattern that stores heterogeneous entity types in one table using overloaded PK/SK prefixes to avoid joins",
+      "zhDef": "单表设计（将多种实体存入同一张 DynamoDB 表并通过复合主键实现单次查询聚合）",
+      "example": "With single-table design, a single Query on PK=CUSTOMER#c-100 fetches both the profile and all order records.",
+      "docQuote": "## Single-Table Design",
+      "sourceModule": "06-DYNAMODB"
+    },
+    {
+      "id": "cold-start",
+      "term": "cold start",
+      "forms": [
+        "cold start",
+        "cold starts",
+        "Cold Starts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serverless & Lambda",
+      "ukIpa": "/ˈkəʊld stɑːt/",
+      "usIpa": "/ˈkoʊld stɑːrt/",
+      "enDef": "the initialization latency incurred when Lambda provisions a fresh execution environment, loads the runtime, and runs init code",
+      "zhDef": "冷启动（Lambda 首次或扩容创建新执行环境、加载运行时并初始化代码的延迟）",
+      "example": "Provisioned concurrency eliminates cold starts for latency-sensitive API endpoints.",
+      "docQuote": "A cold start occurs when Lambda creates a new execution environment. This includes downloading your code, starting the runtime, and running initialization code.",
+      "sourceModule": "07-LAMBDA"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Serverless & Lambda",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.dəmˈpoʊ.tənt/",
+      "enDef": "producing the same final state whether an event or operation is executed once or retried multiple times",
+      "zhDef": "幂等的（同一消息或操作重复执行多次与执行一次产生完全相同结果的）",
+      "example": "Because SQS Standard queues and EventBridge provide at-least-once delivery, consumers must be idempotent.",
+      "docQuote": "Async invocations and stream polling can deliver duplicates. Design handlers to be idempotent.",
+      "sourceModule": "07-LAMBDA"
+    },
+    {
+      "id": "orchestrator",
+      "term": "orchestrator",
+      "forms": [
+        "orchestrator",
+        "Orchestrator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Containers & Orchestration",
+      "ukIpa": "/ˈɔː.kɪ.streɪ.tər/",
+      "usIpa": "/ˈɔːr.kɪ.streɪ.tər/",
+      "enDef": "a control plane that automates scheduling, scaling, health replacement, and networking of containers across compute capacity",
+      "zhDef": "编排器（自动化调度、扩缩容与自愈容器集群的控制平面）",
+      "example": "ECS is AWS's native container orchestrator, whereas EKS provides a managed Kubernetes control plane.",
+      "docQuote": "ECS (Elastic Container Service) is AWS's proprietary orchestrator.",
+      "sourceModule": "08-ECS-EKS"
+    },
+    {
+      "id": "throttling",
+      "term": "throttling",
+      "forms": [
+        "throttling",
+        "Throttling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "API Gateway & Edge",
+      "ukIpa": "/ˈθrɒt.lɪŋ/",
+      "usIpa": "/ˈθrɑːt.lɪŋ/",
+      "enDef": "deliberately rejecting or rate-limiting excess API requests (typically with HTTP 429) to protect downstream capacity",
+      "zhDef": "限流 / 节流（在超出速率阈值时拒绝多余请求以保护后端稳定性）",
+      "example": "API Gateway enforces account-level and stage-level throttling, returning HTTP 429 when burst limits are exceeded.",
+      "docQuote": "Docker Hub rate limits anonymous and free pulls (100/200 per 6 hours).",
+      "sourceModule": "08-ECS-EKS"
+    },
+    {
+      "id": "authorizer",
+      "term": "authorizer",
+      "forms": [
+        "authorizer",
+        "authorizers",
+        "Authorizer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "API Gateway & Edge",
+      "ukIpa": "/ˈɔː.θə.raɪ.zər/",
+      "usIpa": "/ˈɔː.θə.raɪ.zər/",
+      "enDef": "a gatekeeper component in API Gateway (such as Cognito JWT validation or a custom Lambda) that verifies caller tokens before invoking backends",
+      "zhDef": "授权器（API Gateway 中在请求到达后端前校验令牌并返回 IAM 策略的鉴权组件）",
+      "example": "Caching Lambda authorizer policy responses for 300 seconds avoids invoking the auth function on every API call.",
+      "docQuote": "Authorization results can be cached (TTL 0-3600 seconds) to avoid invoking the authorizer on every request.",
+      "sourceModule": "09-API-GATEWAY"
+    },
+    {
+      "id": "preflight",
+      "term": "preflight",
+      "forms": [
+        "preflight"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "API Gateway & Edge",
+      "ukIpa": "/ˈpriː.flaɪt/",
+      "usIpa": "/ˈpriː.flaɪt/",
+      "enDef": "an automatic browser OPTIONS request sent before a cross-origin API call to verify allowed methods and headers",
+      "zhDef": "预检请求（浏览器在跨域请求前自动发送的 OPTIONS 权限探测请求）",
+      "example": "Unlike REST APIs, HTTP APIs handle CORS preflight OPTIONS responses with a single configuration block.",
+      "docQuote": "1. Add an `OPTIONS` method to each resource (preflight)",
+      "sourceModule": "09-API-GATEWAY"
+    },
+    {
+      "id": "tls-termination",
+      "term": "TLS termination",
+      "forms": [
+        "TLS termination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Load Balancing",
+      "ukIpa": "/ˌtiː.elˈes ˌtɜː.mɪˈneɪ.ʃən/",
+      "usIpa": "/ˌtiː.elˈes ˌtɜːr.mɪˈneɪ.ʃən/",
+      "enDef": "decrypting incoming HTTPS traffic at the load balancer using ACM certificates so backend targets avoid TLS handshake overhead",
+      "zhDef": "TLS 终结（在负载均衡器处解密 HTTPS 流量以卸载后端加密计算开销）",
+      "example": "Both ALB and NLB support TLS termination with AWS Certificate Manager certificates and SNI.",
+      "docQuote": "Both ALB and NLB support TLS termination at the load balancer using certificates from AWS Certificate Manager (ACM).",
+      "sourceModule": "10-ALB-NLB"
+    },
+    {
+      "id": "connection-draining",
+      "term": "connection draining",
+      "forms": [
+        "Connection Draining"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Load Balancing",
+      "ukIpa": "/kəˈnek.ʃən ˌdreɪ.nɪŋ/",
+      "usIpa": "/kəˈnek.ʃən ˌdreɪ.nɪŋ/",
+      "enDef": "stopping new requests to a deregistering target while allowing existing in-flight requests to finish cleanly",
+      "zhDef": "连接排空（停止向待下线实例派发新请求，同时等待在途请求处理完毕）",
+      "example": "Lowering the ALB deregistration delay speeds up rolling ECS deployments once connection draining finishes.",
+      "docQuote": "## Connection Draining / Deregistration Delay",
+      "sourceModule": "10-ALB-NLB"
+    },
+    {
+      "id": "zone-apex",
+      "term": "zone apex",
+      "forms": [
+        "Zone apex",
+        "zone apex"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Route 53 & DNS",
+      "ukIpa": "/zəʊn ˈeɪ.peks/",
+      "usIpa": "/zoʊn ˈeɪ.peks/",
+      "enDef": "the root or naked domain name without any subdomain prefix (such as example.com), where DNS RFC forbids CNAME records",
+      "zhDef": "区域顶点 / 根域名（不带子域前缀的裸域，按 DNS 规范不能直接配置 CNAME）",
+      "example": "Use a Route 53 Alias record instead of a CNAME when pointing your zone apex directly to CloudFront or an ALB.",
+      "docQuote": "DNS RFC prohibits CNAME records at the zone apex (e.g., `example.com`). Use an Alias record instead.",
+      "sourceModule": "11-ROUTE53"
+    },
+    {
+      "id": "propagation-delay",
+      "term": "propagation delay",
+      "forms": [
+        "Propagation delay"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Route 53 & DNS",
+      "ukIpa": "/ˌprɒp.əˈɡeɪ.ʃən dɪˈleɪ/",
+      "usIpa": "/ˌprɑː.pəˈɡeɪ.ʃən dɪˈleɪ/",
+      "enDef": "the time required for DNS record updates or CDN invalidations to replicate globally and expire from downstream caches",
+      "zhDef": "传播延迟（DNS 变更或 CDN 刷新同步至全球节点并待缓存过期的时间）",
+      "example": "Lower your Route 53 TTL to 60 seconds days ahead of a cutover to minimize DNS propagation delay.",
+      "docQuote": "**Propagation delay.** Changes to Route 53 records typically propagate within 60 seconds, but client-side DNS caching (respecting TTL) means users may see old records longer.",
+      "sourceModule": "11-ROUTE53"
+    },
+    {
+      "id": "cache-invalidation",
+      "term": "cache invalidation",
+      "forms": [
+        "Cache Invalidation",
+        "Cache invalidation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CloudFront & CDN",
+      "ukIpa": "/kæʃ ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/kæʃ ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "enDef": "actively purging cached objects from CDN edge locations before their TTL naturally expires",
+      "zhDef": "缓存失效 / 刷新（在 TTL 到期前主动从 CDN 边缘节点清除旧对象）",
+      "example": "Using content-hashed asset filenames is faster and cheaper than running frequent CloudFront cache invalidations.",
+      "docQuote": "**Cache invalidation is not instant.** Invalidation typically takes 1-5 minutes to propagate to all edge locations.",
+      "sourceModule": "12-CLOUDFRONT"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "decouple",
+        "decouples"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Messaging & Events",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate producers from consumers via a queue or event bus so neither depends on the other's availability or speed",
+      "zhDef": "解耦（通过消息队列或事件总线隔离上下游，消除同步强依赖）",
+      "example": "Placing an SQS queue between API handlers and workers decouples request intake from heavy background processing.",
+      "docQuote": "Amazon SQS (Simple Queue Service) is a fully managed message queue that decouples producers from consumers.",
+      "sourceModule": "13-SQS-SNS"
+    },
+    {
+      "id": "visibility-timeout",
+      "term": "visibility timeout",
+      "forms": [
+        "Visibility Timeout",
+        "visibility timeout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Events",
+      "ukIpa": "/ˌvɪz.əˈbɪl.ə.ti ˈtaɪm.aʊt/",
+      "usIpa": "/ˌvɪz.əˈbɪl.ə.ti ˈtaɪm.aʊt/",
+      "enDef": "the period after a consumer receives an SQS message during which it remains hidden from other consumers before reappearing",
+      "zhDef": "可见性超时（SQS 消息被拉取后对其他消费者临时隐藏的保护窗口）",
+      "example": "Set the SQS visibility timeout to at least six times your average worker processing time to avoid duplicate work.",
+      "docQuote": "When a consumer receives a message, it becomes invisible to other consumers for the duration of the visibility timeout.",
+      "sourceModule": "13-SQS-SNS"
+    },
+    {
+      "id": "dead-letter-queue",
+      "term": "dead-letter queue",
+      "forms": [
+        "Dead-letter queue",
+        "Dead-Letter Queues"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Events",
+      "ukIpa": "/ˌdedˈlet.ər kjuː/",
+      "usIpa": "/ˌdedˈlet̬.ər kjuː/",
+      "enDef": "a secondary queue that isolates poison-pill messages after repeated consumer processing failures exceed maxReceiveCount",
+      "zhDef": "死信队列（接收多次重试失败的异常消息以便后续排查与重放的队列）",
+      "example": "Always attach CloudWatch alarms to your dead-letter queue so failed orders never sit unnoticed.",
+      "docQuote": "Messages that fail processing repeatedly get moved to a DLQ after exceeding `maxReceiveCount`.",
+      "sourceModule": "13-SQS-SNS"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "fan-out",
+        "Fan-Out",
+        "Fan-out"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Messaging & Events",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "a messaging pattern where a single published event is replicated simultaneously to multiple independent downstream queues or subscribers",
+      "zhDef": "扇出（单条消息发布后同时分发给多个独立下游订阅者并行处理的模式）",
+      "example": "The SNS-to-SQS fan-out pattern lets billing, analytics, and email services process OrderPlaced independently.",
+      "docQuote": "The most common pattern in AWS messaging. Publish once to an SNS topic, and multiple SQS queues each receive a copy.",
+      "sourceModule": "13-SQS-SNS"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "Choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Messaging & Events",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "an event-driven coordination style where decoupled services react autonomously to domain events without a central controller",
+      "zhDef": "编舞式协作（各服务独立订阅事件并自主响应、无中心协调器的事件驱动模式）",
+      "example": "EventBridge excels at cross-domain choreography, while Step Functions handles intra-domain orchestration.",
+      "docQuote": "**Choreography** (EventBridge): OrderPlaced event published. Inventory service, payment service, notification service each react independently.",
+      "sourceModule": "14-EVENTBRIDGE"
+    },
+    {
+      "id": "shard",
+      "term": "shard",
+      "forms": [
+        "shard",
+        "shards",
+        "Shards"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Kinesis & Streaming",
+      "ukIpa": "/ʃɑːd/",
+      "usIpa": "/ʃɑːrd/",
+      "enDef": "an ordered sequence of data records representing one unit of ingestion (1 MB/s) and read (2 MB/s) capacity in a Kinesis stream",
+      "zhDef": "分片（Kinesis 数据流中提供 1 MB/s 写入与 2 MB/s 读取的基本吞吐单元）",
+      "example": "Splitting a hot Kinesis shard doubles ingestion capacity for that partition key hash range.",
+      "docQuote": "A shard is the unit of capacity in a Kinesis stream.",
+      "sourceModule": "15-KINESIS"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd",
+        "Thundering herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "ElastiCache & Caching",
+      "ukIpa": "/ˈθʌn.dər.ɪŋ hɜːd/",
+      "usIpa": "/ˈθʌn.dər.ɪŋ hɜːrd/",
+      "enDef": "a sudden stampede of concurrent requests hitting the origin database simultaneously when a hot cache key expires",
+      "zhDef": "惊群效应 / 缓存雪崩（热点缓存同时失效导致海量请求瞬间击穿直达数据库）",
+      "example": "Adding random jitter to ElastiCache TTLs prevents synchronized expirations and thundering herd spikes.",
+      "docQuote": "**Thundering herd / cache stampede:** Popular key expires, hundreds of requests hit DB simultaneously.",
+      "sourceModule": "16-ELASTICACHE"
+    },
+    {
+      "id": "eviction-policy",
+      "term": "eviction policy",
+      "forms": [
+        "Eviction policy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "ElastiCache & Caching",
+      "ukIpa": "/ɪˈvɪk.ʃən ˌpɒl.ə.si/",
+      "usIpa": "/ɪˈvɪk.ʃən ˌpɑː.lə.si/",
+      "enDef": "the rule governing which cached keys are removed when an in-memory store reaches its maxmemory limit",
+      "zhDef": "淘汰策略（内存缓存达到上限时决定优先驱逐哪些键的规则，如 LRU）",
+      "example": "Switch ElastiCache's eviction policy from noeviction to allkeys-lru so writes do not fail with OOM.",
+      "docQuote": "**Eviction policy:** Default is `noeviction` -- writes fail with OOM when memory is full. Set `volatile-lru` or `allkeys-lru` for caching workloads.",
+      "sourceModule": "16-ELASTICACHE"
+    },
+    {
+      "id": "alarm-flapping",
+      "term": "alarm flapping",
+      "forms": [
+        "Alarm flapping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability",
+      "ukIpa": "/əˈlɑːm ˌflæp.ɪŋ/",
+      "usIpa": "/əˈlɑːrm ˌflæp.ɪŋ/",
+      "enDef": "an alert repeatedly oscillating between ALARM and OK states due to noisy metrics or overly sensitive evaluation windows",
+      "zhDef": "告警抖动（因阈值过窄或采样周期过短导致告警在触发与恢复间频繁震荡）",
+      "example": "Requiring 3 out of 5 consecutive breaching periods eliminates CloudWatch alarm flapping.",
+      "docQuote": "**Alarm flapping:** Increase evaluation period (3 of 5 instead of 1 of 1). Use composite alarms.",
+      "sourceModule": "17-CLOUDWATCH"
+    },
+    {
+      "id": "audit-trail",
+      "term": "audit trail",
+      "forms": [
+        "audit trail",
+        "audit trails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Observability",
+      "ukIpa": "/ˈɔː.dɪt treɪl/",
+      "usIpa": "/ˈɔː.dɪt treɪl/",
+      "enDef": "an immutable chronological record of who invoked which API operations, when, and from what source IP",
+      "zhDef": "审计追踪（不可篡改的 API 操作记录，明确何人何时从何处执行了何种变更）",
+      "example": "CloudTrail provides an organization-wide audit trail of every control-plane API call.",
+      "docQuote": "| **[CloudTrail](17-CLOUDWATCH.md)**   | Audit log of every API call in your account |",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "drift-detection",
+      "term": "drift detection",
+      "forms": [
+        "Drift Detection",
+        "Drift detection",
+        "drift detection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IaC & CloudFormation",
+      "ukIpa": "/drɪft dɪˈtek.ʃən/",
+      "usIpa": "/drɪft dɪˈtek.ʃən/",
+      "enDef": "comparing live deployed cloud resources against their declared IaC templates to uncover out-of-band manual changes",
+      "zhDef": "漂移检测（比对线上实际资源与 IaC 声明模板以发现手动改动偏差）",
+      "example": "Running nightly drift detection catches manual console hotfixes before they break the next deployment.",
+      "docQuote": "Detect when actual resource configuration has drifted from the template definition.",
+      "sourceModule": "18-CLOUDFORMATION-CDK"
+    },
+    {
+      "id": "change-set",
+      "term": "change set",
+      "forms": [
+        "Change Sets",
+        "change set"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IaC & CloudFormation",
+      "ukIpa": "/ˈtʃeɪndʒ set/",
+      "usIpa": "/ˈtʃeɪndʒ set/",
+      "enDef": "a preview summary of the exact creations, modifications, and resource replacements CloudFormation will perform before executing",
+      "zhDef": "变更集（CloudFormation 在实际执行前生成的资源增删改与重建预览清单）",
+      "example": "Always inspect a CloudFormation change set before executing to ensure no stateful database will be replaced.",
+      "docQuote": "Preview what CloudFormation will modify before applying changes. This is critical for production stacks.",
+      "sourceModule": "18-CLOUDFORMATION-CDK"
+    },
+    {
+      "id": "envelope-encryption",
+      "term": "envelope encryption",
+      "forms": [
+        "Envelope Encryption",
+        "envelope encryption"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "KMS & Secrets",
+      "ukIpa": "/ˈen.və.ləʊp ɪnˈkrɪp.ʃən/",
+      "usIpa": "/ˈen.və.loʊp ɪnˈkrɪp.ʃən/",
+      "enDef": "encrypting large payloads locally with a fast plaintext data key, then encrypting that data key with a KMS master key",
+      "zhDef": "信封加密（用本地数据密钥加密大数据，再用 KMS 主密钥加密该数据密钥的两级加密）",
+      "example": "Because KMS Encrypt has a 4 KB payload limit, S3 and EBS rely on envelope encryption via GenerateDataKey.",
+      "docQuote": "Envelope encryption is how you encrypt data larger than 4 KB with KMS. KMS generates a **data key**, you encrypt your data locally with that key, then KMS encrypts the data key itself.",
+      "sourceModule": "19-KMS-SECRETS"
+    },
+    {
+      "id": "federated",
+      "term": "federated",
+      "forms": [
+        "Federated",
+        "federated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Cognito & Identity",
+      "ukIpa": "/ˈfed.ər.eɪ.tɪd/",
+      "usIpa": "/ˈfed.ə.reɪ.t̬ɪd/",
+      "enDef": "authenticating users through an external identity provider (OIDC, SAML, or social login) and exchanging tokens for cloud credentials",
+      "zhDef": "联合身份的（通过外部身份提供商认证并换取云端临时凭证的）",
+      "example": "Cognito Identity Pools provide federated identities that swap OIDC JWTs for short-lived AWS STS credentials.",
+      "docQuote": "Identity Pools (Federated Identities, which exchange tokens for temporary AWS credentials).",
+      "sourceModule": "20-COGNITO"
+    },
+    {
+      "id": "credential-stuffing",
+      "term": "credential stuffing",
+      "forms": [
+        "Credential stuffing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "WAF & Shield",
+      "ukIpa": "/krɪˈden.ʃəl ˌstʌf.ɪŋ/",
+      "usIpa": "/krɪˈden.ʃəl ˌstʌf.ɪŋ/",
+      "enDef": "automated login attacks that replay username-password pairs leaked from other breaches against a target application",
+      "zhDef": "撞库攻击（利用其他网站泄露的账号密码列表自动化批量尝试登录）",
+      "example": "AWS WAF Account Takeover Prevention mitigates credential stuffing attacks on login endpoints.",
+      "docQuote": "| Account Takeover Prevention (ATP)        | 50  | Credential stuffing, brute force on login     |",
+      "sourceModule": "21-WAF-SHIELD"
+    },
+    {
+      "id": "false-positive",
+      "term": "false positive",
+      "forms": [
+        "false positives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "WAF & Shield",
+      "ukIpa": "/ˌfɔːls ˈpɒz.ə.tɪv/",
+      "usIpa": "/ˌfɑːls ˈpɑː.zə.t̬ɪv/",
+      "enDef": "a benign, legitimate request mistakenly flagged or blocked as malicious by a firewall rule",
+      "zhDef": "误报（将正常合法流量错误判定为攻击并拦截的情况）",
+      "example": "Roll out new WAF managed rule groups in COUNT mode first to spot false positives before switching to BLOCK.",
+      "docQuote": "Use `ExcludedRules` to override specific rules that generate false positives. Start with rules in COUNT mode to observe before enforcing.",
+      "sourceModule": "21-WAF-SHIELD"
+    },
+    {
+      "id": "compensating-transaction",
+      "term": "compensating transaction",
+      "forms": [
+        "Compensating Transactions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Step Functions",
+      "ukIpa": "/ˈkɒm.pən.seɪ.tɪŋ trænˈzæk.ʃən/",
+      "usIpa": "/ˈkɑːm.pən.seɪ.tɪŋ trænˈzæk.ʃən/",
+      "enDef": "an explicit undo action in a distributed Saga workflow that semantically reverses an earlier committed step after a downstream failure",
+      "zhDef": "补偿事务（分布式 Saga 流程中在后续步骤失败时用于逆向冲正前序操作）",
+      "example": "If payment authorization fails after inventory reservation, Step Functions runs a compensating transaction to release stock.",
+      "docQuote": "### 7.1 Saga Pattern (Compensating Transactions)",
+      "sourceModule": "22-STEP-FUNCTIONS"
+    },
+    {
+      "id": "canary-deployment",
+      "term": "canary deployment",
+      "forms": [
+        "canary deployments",
+        "Canary deployment"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CI/CD & CodePipeline",
+      "ukIpa": "/ˈkeə.nər.i dɪˈplɔɪ.mənt/",
+      "usIpa": "/ˈke.ner.i dɪˈplɔɪ.mənt/",
+      "enDef": "a progressive rollout strategy that shifts a small percentage of live traffic to a new version and monitors health before full promotion",
+      "zhDef": "金丝雀发布 / 灰度发布（先切分小比例线上流量验证新版本，确认无误后再全量）",
+      "example": "CodeDeploy's Canary10Percent5Minutes shifts 10% of Lambda traffic for five minutes before routing 100%.",
+      "docQuote": "Route a percentage of traffic to a new deployment for gradual rollout (REST API only).",
+      "sourceModule": "09-API-GATEWAY"
+    },
+    {
+      "id": "bastion-host",
+      "term": "bastion host",
+      "forms": [
+        "bastion hosts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Systems Manager",
+      "ukIpa": "/ˈbæs.ti.ən həʊst/",
+      "usIpa": "/ˈbæs.tʃən hoʊst/",
+      "enDef": "a hardened jump server in a public subnet historically used to SSH into private-subnet instances",
+      "zhDef": "跳板机 / 堡垒机（置于公有子网中用于中转登录私有子网实例的服务器）",
+      "example": "SSM Session Manager eliminates bastion hosts and open port 22 rules by tunneling shells over outbound HTTPS.",
+      "docQuote": "Session Manager provides shell access to EC2 instances without SSH keys, open inbound ports, or bastion hosts.",
+      "sourceModule": "24-SYSTEMS-MANAGER"
+    },
+    {
+      "id": "deliverability",
+      "term": "deliverability",
+      "forms": [
+        "deliverability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SES & Messaging",
+      "ukIpa": "/dɪˌlɪv.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/dɪˌlɪv.ər.əˈbɪl.ə.t̬i/",
+      "enDef": "the likelihood that sent emails pass authentication checks and land in recipients' primary inboxes rather than spam folders",
+      "zhDef": "（邮件）送达率（邮件通过认证并成功进入收件箱而非垃圾箱的概率）",
+      "example": "Configuring DKIM, SPF, and DMARC together is essential for high production SES deliverability.",
+      "docQuote": "**All three are required for good deliverability.** Without them, emails land in spam.",
+      "sourceModule": "25-SES"
+    },
+    {
+      "id": "columnar",
+      "term": "columnar",
+      "forms": [
+        "columnar",
+        "Columnar"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Redshift & Analytics",
+      "ukIpa": "/kəˈlʌm.nər/",
+      "usIpa": "/kəˈlʌm.nər/",
+      "enDef": "storing table data contiguously by column rather than by row so analytical queries read only referenced fields",
+      "zhDef": "列式存储的（按列而非按行连续存储数据，大幅减少分析查询 I/O）",
+      "example": "Redshift's columnar storage lets aggregate queries scan billions of prices without touching unused text columns.",
+      "docQuote": "Under the hood, Redshift stores data in columns rather than rows, which dramatically reduces I/O for analytical queries that scan a small number of columns across billions of rows.",
+      "sourceModule": "26-REDSHIFT"
+    },
+    {
+      "id": "skew",
+      "term": "skew",
+      "forms": [
+        "skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Redshift & Analytics",
+      "ukIpa": "/skjuː/",
+      "usIpa": "/skjuː/",
+      "enDef": "uneven data distribution across compute nodes or slices caused by a low-cardinality distribution key",
+      "zhDef": "数据倾斜（因分布键基数过低导致各计算节点存储或负载严重不均）",
+      "example": "Check svv_table_info for high skew_rows values that force one Redshift slice to do all the work.",
+      "docQuote": "A low-cardinality DISTKEY puts most data on one node, making queries sequential.",
+      "sourceModule": "26-REDSHIFT"
+    },
+    {
+      "id": "clickops",
+      "term": "ClickOps",
+      "forms": [
+        "ClickOps"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "slang",
+      "domain": "IaC Best Practices",
+      "ukIpa": "/ˈklɪk.ɒps/",
+      "usIpa": "/ˈklɪk.ɑːps/",
+      "enDef": "manually provisioning or editing cloud infrastructure through the web console rather than version-controlled IaC templates",
+      "zhDef": "控制台点选运维（通过网页控制台手动修改线上配置而非使用 IaC 代码的反模式）",
+      "example": "Eliminating ClickOps ensures every security group change goes through Git peer review and terraform plan.",
+      "docQuote": "Manual console changes (ClickOps) create undocumented, unreproducible infrastructure.",
+      "sourceModule": "27-IAC-BEST-PRACTICES"
+    },
+    {
+      "id": "state-locking",
+      "term": "state locking",
+      "forms": [
+        "state locking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "IaC Best Practices",
+      "ukIpa": "/steɪt ˈlɒk.ɪŋ/",
+      "usIpa": "/steɪt ˈlɑː.kɪŋ/",
+      "enDef": "acquiring a distributed lock on remote Terraform state during plan/apply to prevent concurrent runs from corrupting state",
+      "zhDef": "状态锁（在执行变更期间锁定远端状态文件以防止并发修改导致损坏）",
+      "example": "Terraform 1.10+ supports native S3 state locking with use_lockfile = true, removing the DynamoDB table requirement.",
+      "docQuote": "Never use local state. Configure remote state with state locking from day one.",
+      "sourceModule": "27-IAC-BEST-PRACTICES"
+    }
+  ]
+}

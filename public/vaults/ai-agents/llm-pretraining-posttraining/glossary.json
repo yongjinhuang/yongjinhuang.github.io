@@ -1,0 +1,905 @@
+{
+  "category": "llm-pretraining-posttraining",
+  "title": "LLM Pretraining & Post-Training Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Transformer representation geometry, 4D distributed training physics, FP8 mixed-precision scaling, RLVR reasoning post-training, and native multimodal fusion.",
+  "entries": [
+    {
+      "id": "dictate",
+      "term": "dictate",
+      "forms": [
+        "dictated"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Training & Lifecycle",
+      "ukIpa": "/dɪkˈteɪt/",
+      "usIpa": "/ˈdɪk.teɪt/",
+      "enDef": "to determine or govern downstream constraints decisively from an earlier stage",
+      "zhDef": "决定；支配（从上游架构设计阶段即从根本上限定下游系统的物理约束）",
+      "example": "KV-cache compression ratios during serving are dictated upstream by whether the base model uses GQA or MLA.",
+      "docQuote": "Yet every serving invariant in 2027 is dictated upstream during **model creation**: why DeepSeek-V3/R1 compresses KV caches by $93\\%$ via Multi-Head Latent Attention (MLA), why FP8 checkpoints require $1 \\times 128$ tile scaling rather than naive per-tensor scalars, why reasoning models emit $12\\text{K}$ self-verification tokens via Clip-Higher GRPO, and how native Omni-models stream duplex speech in $< 200\\text{ ms}$ without an ASR-to-TTS cascade.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monolithic",
+      "term": "monolithic",
+      "forms": [
+        "monolithic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Training & Lifecycle",
+      "ukIpa": "/ˌmɒn.əˈlɪθ.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈlɪθ.ɪk/",
+      "enDef": "executed as a single uniform, unbroken block without distinct stages or specialized regimes",
+      "zhDef": "单一整块的；铁板一块的（未分阶段演进、一以贯之的粗放式训练流程）",
+      "example": "Frontier labs replaced monolithic pretraining runs with multi-stage curriculum annealing.",
+      "docQuote": "Modern frontier models are no longer produced by a single monolithic pretraining run followed by lightweight RLHF.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "curation",
+      "term": "curation",
+      "forms": [
+        "Curation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/kjʊəˈreɪ.ʃən/",
+      "usIpa": "/kjʊrˈeɪ.ʃən/",
+      "enDef": "the deliberate selection, deduplication, filtering, and re-weighting of training corpora",
+      "zhDef": "数据策展；精选清洗（对海量语料进行去重、质量分级与配比调控的系统工程）",
+      "example": "Petabyte data curation removes web boilerplate and boosts STEM reasoning density.",
+      "docQuote": "<doc-step title=\"Stage 1 — Petabyte Curation & Synthetic Annealing Pools\">",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "annealing",
+      "term": "annealing",
+      "forms": [
+        "Annealing",
+        "annealing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/əˈniː.lɪŋ/",
+      "usIpa": "/əˈniː.lɪŋ/",
+      "enDef": "gradually decaying the learning rate during the final pretraining phase while shifting the data mix to high-quality math, code, and long-context packs",
+      "zhDef": "退火（在预训练末期快速降低学习率并切换至高纯度数学与代码语料以精炼能力）",
+      "example": "Cooldown annealing over the final 10% of tokens yields dramatic gains on reasoning benchmarks.",
+      "docQuote": "<doc-step title=\"Stage 3 — Long-Context Mid-Training & Cooldown Annealing\">",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "instill",
+      "term": "instill",
+      "forms": [
+        "instills"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ɪnˈstɪl/",
+      "usIpa": "/ɪnˈstɪl/",
+      "enDef": "to implant a formatting habit, delimiter convention, or reasoning structure firmly into a model's behavior",
+      "zhDef": "灌输；塑造（通过示范微调将规范格式与思维链冷启动习惯牢固植入模型）",
+      "example": "Cold-start SFT instills clean thinking delimiters before reinforcement learning begins.",
+      "docQuote": "Packed, masked supervised fine-tuning (`assistant`-only loss masks) instills canonical chat delimiters, deterministic tool-call schemas, and clean `<think>...</think>` cold-start trajectories (~$10\\text{K}\\text{--}500\\text{K}$ curated traces) before large-scale reinforcement learning.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backtracking",
+      "term": "backtracking",
+      "forms": [
+        "backtracking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˈbæk.træk.ɪŋ/",
+      "usIpa": "/ˈbæk.træk.ɪŋ/",
+      "enDef": "recognizing a dead-end reasoning path mid-generation and reversing to test an alternative hypothesis",
+      "zhDef": "回溯纠偏（在长链推理中主动发现错误路径并退回重新探索替代方案）",
+      "example": "RLVR encourages spontaneous backtracking when an intermediate algebraic check fails.",
+      "docQuote": "On-policy rollout groups interact with deterministic sandboxes (compilers, unit tests, symbolic math verifiers) optimized via **DAPO / Dr. GRPO** to induce self-correction, backtracking, and test-time scaling, followed by general rubric/constitutional RLHF for tone and open-ended helpfulness.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "interleave",
+      "term": "interleave",
+      "forms": [
+        "interleave",
+        "interleaving"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˌɪn.təˈliːv/",
+      "usIpa": "/ˌɪn.t̬ɚˈliːv/",
+      "enDef": "to alternate or mix tokens from different modalities—such as text, image patches, and audio frames—inside one unified sequence",
+      "zhDef": "交错排列（将文本、视觉块与音频帧在同一输入序列中交替混排处理）",
+      "example": "Early-fusion Omni models interleave audio and text tokens within a single shared attention stream.",
+      "docQuote": "frontier architectures interleave **2D/M-RoPE native-resolution visual patches**, **12.5 Hz RVQ semantic+acoustic audio tokens**, and **Transfusion / Mixture-of-Transformers (MoT)** continuous flow-matching latents inside one unified sequence.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "overtraining",
+      "term": "overtraining",
+      "forms": [
+        "Overtraining",
+        "overtraining"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˌəʊ.vəˈtreɪ.nɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈtreɪ.nɪŋ/",
+      "enDef": "training a smaller model on far more tokens than Chinchilla compute-optimality prescribes in order to minimize lifetime inference cost",
+      "zhDef": "过训练（为换取推理阶段更低部署成本而用远超 Chinchilla 最优比例的海量 token 训练小模型）",
+      "example": "Inference-optimal overtraining pushes token-to-parameter ratios past 500x for compact serving models.",
+      "docQuote": "pushes optimal model size $N^*$ dramatically smaller and optimal token multiplier $D_{\\text{train}} / N^*$ into the **$150\\times \\text{ to } 2{,}000\\times$ overtraining regime**:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "distillation",
+      "term": "distillation",
+      "forms": [
+        "distillation",
+        "distilled"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˌdɪs.tɪˈleɪ.ʃən/",
+      "usIpa": "/ˌdɪs.təˈleɪ.ʃən/",
+      "enDef": "transferring knowledge from a large teacher model to a compact student model by matching output logits or hidden states",
+      "zhDef": "蒸馏（令小尺寸学生模型拟合大尺寸教师模型的输出分布或隐状态以迁移能力）",
+      "example": "Logit distillation extends capability gains for sub-10B models once raw web text hits diminishing returns.",
+      "docQuote": "Sub-10B models in 2027 therefore switch from raw cross-entropy overtraining to **logit/hidden-state distillation + RLVR** once $D$ crosses $15\\text{T}\\text{--}25\\text{T}$ tokens.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "out-of-vocabulary",
+      "term": "out-of-vocabulary",
+      "forms": [
+        "out-of-vocabulary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˌaʊt əv vəˈkæb.jə.lər.i/",
+      "usIpa": "/ˌaʊt̬ əv voʊˈkæb.jə.ler.i/",
+      "enDef": "referring to an unseen character or word that cannot be represented by a tokenizer's fixed dictionary",
+      "zhDef": "词表外的（无法被分词器词典覆盖而只能退化为未知占位符的）",
+      "example": "Byte-level BPE starts with all 256 UTF-8 bytes so out-of-vocabulary tokens never occur.",
+      "docQuote": "Modern frontier tokenizers use **Byte-Level BPE** initialized with all $256$ raw UTF-8 bytes (guaranteeing zero `<unk>` out-of-vocabulary fallbacks)",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "fertility",
+      "term": "fertility",
+      "forms": [
+        "fertility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/fɜːˈtɪl.ə.ti/",
+      "usIpa": "/fɝːˈtɪl.ə.t̬i/",
+      "enDef": "the average number of tokens produced per word or byte sequence by a tokenizer",
+      "zhDef": "分词膨胀率；繁殖率（分词器将单位文本或单词切分出的平均 token 数量，越低越省上下文）",
+      "example": "A 150k-entry vocabulary sharply reduces token fertility on CJK languages and JSON payloads.",
+      "docQuote": "Expanding vocabulary size $V$ from $32{,}000$ (2023 era) to **$128{,}256\\text{--}256{,}000$** cuts byte-per-token fertility on multilingual text, JSON schemas, and source code by $25\\text{--}40\\%$, but introduces two memory bottlenecks:",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "materialization",
+      "term": "materialization",
+      "forms": [
+        "Materialization",
+        "Materializing",
+        "materialized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/məˌtɪə.ri.ə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/məˌtɪr.i.ə.ləˈzeɪ.ʃən/",
+      "enDef": "explicitly allocating and writing an entire intermediate tensor into GPU HBM rather than computing it in fused SRAM tiles",
+      "zhDef": "物化；显式落存（将庞大中间张量完整写入高带宽显存而非在片上 SRAM 中在线融合计算）",
+      "example": "Cut Cross-Entropy avoids FP32 logit materialization, saving nearly 20 GB of HBM per batch.",
+      "docQuote": "2. **The FP32 Logit Materialization Spike**: Materializing logits $Z = H W_{\\text{unembed}}^\\top \\in \\mathbb{R}^{B \\times S \\times V}$ in FP32 for numerically stable softmax consumes $4 \\cdot B \\cdot S \\cdot V$ bytes ($B=2, S=8{,}192, V=152{,}064 \\implies \\mathbf{9.96\\text{ GB}}$ for a single tensor, plus another $9.96\\text{ GB}$ for $\\nabla Z$).",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "unattenuated",
+      "term": "unattenuated",
+      "forms": [
+        "unattenuated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˌʌn.əˈten.ju.eɪ.tɪd/",
+      "usIpa": "/ˌʌn.əˈten.ju.eɪ.t̬ɪd/",
+      "enDef": "not weakened, rescaled, or dampened along a residual gradient highway",
+      "zhDef": "未衰减的（主干残差通路保持恒等直连而不被归一化层削弱梯度的）",
+      "example": "Pre-RMSNorm keeps an unattenuated identity residual stream from layer 0 to the final block.",
+      "docQuote": "Frontier architectures place **RMSNorm** prior to both Attention and FFN blocks, preserving an unattenuated identity residual stream $h_L = h_0 + \\sum_{l=1}^L f_l(\\text{RMSNorm}(h_{l-1}))$:",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "oscillate",
+      "term": "oscillate",
+      "forms": [
+        "oscillates"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˈɒs.ɪ.leɪt/",
+      "usIpa": "/ˈɑː.sə.leɪt/",
+      "enDef": "to rotate or vary periodically with a characteristic wavelength across embedding dimensions",
+      "zhDef": "周期振荡（旋转位置编码各频率子空间随维度索引呈不同波长周期变化）",
+      "example": "High-frequency RoPE subspaces oscillate rapidly to resolve adjacent token offsets.",
+      "docQuote": "Each subspace $j$ oscillates with wavelength $\\lambda_j = \\frac{2\\pi}{\\theta_j} = 2\\pi b^{2j/d_h}$.",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "entropy",
+      "term": "entropy",
+      "forms": [
+        "entropy",
+        "Entropy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˈen.trə.pi/",
+      "usIpa": "/ˈen.trə.pi/",
+      "enDef": "a measure of uncertainty or diversity in a probability distribution, such as attention weights or policy token choices",
+      "zhDef": "熵（衡量注意力权重或策略采样分布不确定性与探索多样性的信息论指标）",
+      "example": "Pre-scaling query-key logits keeps attention softmax entropy stable across 128K context windows.",
+      "docQuote": "coupled with query/key pre-scaling $\\sqrt{1/t} = 0.1 \\ln(s) + 1$ so attention softmax entropy stays invariant as $S$ scales from $8\\text{K}$ to $128\\text{K}\\text{--}1\\text{M}$.",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "low-rank",
+      "term": "low-rank",
+      "forms": [
+        "low-rank"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˈləʊ ræŋk/",
+      "usIpa": "/ˈloʊ ræŋk/",
+      "enDef": "compressed into a lower-dimensional latent subspace whose dimension is much smaller than the full projection width",
+      "zhDef": "低秩的（将高维键值对投影压缩进极窄共享隐空间以大幅削减显存占用的）",
+      "example": "MLA projects activations into a 512-dimensional low-rank latent vector instead of caching full heads.",
+      "docQuote": "**Multi-Head Latent Attention (MLA)** (DeepSeek-V2/V3) projects $h_t \\in \\mathbb{R}^d$ into a shared low-rank latent vector $c_t^{KV} \\in \\mathbb{R}^{d_c}$ ($d_c = 512 \\ll n_h d_h = 16{,}384$):",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "decoupled",
+      "term": "decoupled",
+      "forms": [
+        "Decoupled"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/diːˈkʌp.əld/",
+      "usIpa": "/diːˈkʌp.əld/",
+      "enDef": "separated into independent pathways so one operation no longer blocks optimization of another",
+      "zhDef": "解耦的（将位置旋转分量与内容隐向量拆分为独立支路，从而支持离线权重吸收）",
+      "example": "Decoupled RoPE keys allow MLA to fold content projection matrices offline.",
+      "docQuote": "**Why RoPE Must Be Decoupled**: If RoPE $R_{t-j}$ were applied directly to $k_t^C$, then $q_t^\\top k_j = c_t^{Q\\top} \\big(W^{UQ\\top} R_{t-j} W^{UK}\\big) c_j^{KV}$ would contain the distance-varying matrix $R_{t-j}$ sandwiched between $W^{UQ}$ and $W^{UK}$, preventing offline weight folding and forcing full `[B, S, n_h, d_h]` decompression during decode!",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "straggler",
+      "term": "straggler",
+      "forms": [
+        "stragglers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ˈstræɡ.lər/",
+      "usIpa": "/ˈstræɡ.lɚ/",
+      "enDef": "a lagging GPU or overloaded MoE expert that finishes late and forces all peer ranks to stall at synchronization barriers",
+      "zhDef": "慢节点；掉队者（因负载不均而滞后完成、拖慢全体并行 GPU 同步等待的卡或专家）",
+      "example": "Bias-only load balancing eliminates All-to-All stragglers without injecting noisy auxiliary gradients.",
+      "docQuote": "whereas small $\\alpha$ causes expert collapse and All-to-All GPU stragglers.",
+      "sourceModule": "01-TRANSFORMER-ARCHITECTURE-ROPE-MLA-AND-MOE"
+    },
+    {
+      "id": "deduplication",
+      "term": "deduplication",
+      "forms": [
+        "deduplication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˌdiː.djuː.plɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌdiː.duː.plɪˈkeɪ.ʃən/",
+      "enDef": "identifying and clustering near-identical web documents or code forks across petabytes of training data",
+      "zhDef": "去重（在 PB 级语料中剔除重复网页模板与代码克隆以防止模型死记硬背）",
+      "example": "MinHash LSH deduplication catches near-duplicate GitHub forks that exact SHA-256 hashes miss.",
+      "docQuote": "Raw CommonCrawl petabytes undergo URL/boilerplate stripping, exact substring + global **MinHash LSH** deduplication, FastText/BERT quality-tier filtering, and domain re-weighting—augmented by trillions of verifier-checked synthetic STEM, theorem-proving, and repository-level code trajectories.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "repetitive, low-information template text such as navigation headers, cookie banners, or mirrored license blocks",
+      "zhDef": "样板文本；模板废话（网页导航栏、版权声明等高度重复且缺乏语义价值的套话）",
+      "example": "Fuzzy LSH matching prevents mirrored HTML boilerplate from triggering memorization spikes.",
+      "docQuote": "Exact SHA-256 line/document hashes miss mirrored boilerplate, scraped templates, and slightly reformatted GitHub forks—causing memorization spikes and brittle double-descent loss plateaus.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "plateau",
+      "term": "plateau",
+      "forms": [
+        "plateaus"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˈplæt.əʊ/",
+      "usIpa": "/plætˈoʊ/",
+      "enDef": "a flat region on a training loss curve where validation error stops improving despite additional compute",
+      "zhDef": "平台期（损失曲线停止下降、进入停滞的平坦区间）",
+      "example": "Cleaning duplicate templates eliminates spurious double-descent loss plateaus.",
+      "docQuote": "Exact SHA-256 line/document hashes miss mirrored boilerplate, scraped templates, and slightly reformatted GitHub forks—causing memorization spikes and brittle double-descent loss plateaus.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "hoard",
+      "term": "hoard",
+      "forms": [
+        "hoarding"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/hɔːd/",
+      "usIpa": "/hɔːrd/",
+      "enDef": "to accumulate and hold excessive live activation tensors in GPU memory before releasing them during backward passes",
+      "zhDef": "囤积（在反向传播释放前长时间滞留大量激活张量导致首卡显存吃紧）",
+      "example": "1F1B scheduling avoids hoarding all forward micro-batch activations on Stage 0 like GPipe does.",
+      "docQuote": "**GPipe** executes all $M$ forward micro-batches before any backward pass, yielding bubble fraction $\\frac{P - 1}{M + P - 1}$ while hoarding **$M$ micro-batches** of live activations on Stage 0.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "bubble",
+      "term": "bubble",
+      "forms": [
+        "bubble",
+        "bubbles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/ˈbʌb.əl/",
+      "usIpa": "/ˈbʌb.əl/",
+      "enDef": "idle pipeline waiting time during which GPUs sit unused while waiting for upstream or downstream stages",
+      "zhDef": "流水线气泡（分布式流水线并行中 GPU 因等待上下游阶段而产生的空转闲置时间）",
+      "example": "Bidirectional DualPipe cuts pipeline bubbles in half while hiding AllToAll communication.",
+      "docQuote": "so cross-node MoE `AllToAll` communication hides completely behind concurrent MLP/Attention GEMMs—cutting bubbles to $\\frac{P/2 - 1}{M + P/2 - 1}$ at the cost of $2\\times$ parameter copies (negligible across large EP/PP pools).",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "orthogonalize",
+      "term": "orthogonalize",
+      "forms": [
+        "orthogonalizing",
+        "semi-orthogonal"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl.aɪz/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl.aɪz/",
+      "enDef": "to transform a momentum matrix toward its nearest semi-orthogonal factor so all singular directions receive balanced updates",
+      "zhDef": "正交化（将梯度动量矩阵投影至半正交空间，使各奇异方向均衡更新）",
+      "example": "Never apply Muon's orthogonalizing step to sparse token embedding lookup tables.",
+      "docQuote": "orthogonalizing `[V, d]` corrupts rare token rows.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "diverge",
+      "term": "diverge",
+      "forms": [
+        "diverges",
+        "divergence"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/daɪˈvɜːdʒ/",
+      "usIpa": "/dɪˈvɝːdʒ/",
+      "enDef": "to blow up numerically or lose training stability as loss spikes toward infinity or NaN",
+      "zhDef": "发散；训练崩溃（数值溢出导致损失函数剧烈飙升或出现 NaN）",
+      "example": "Coarse per-tensor FP8 scaling often diverges when SwiGLU channels spike.",
+      "docQuote": "Naive per-tensor delayed-scaling FP8 diverges on large MoEs due to channel-wise SwiGLU outliers and Hopper's `WGMMA` Tensor Core instruction accumulating FP8 products with only $13$ mantissa bits before rounding.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "mantissa",
+      "term": "mantissa",
+      "forms": [
+        "mantissa"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/mænˈtɪs.ə/",
+      "usIpa": "/mænˈtɪs.ə/",
+      "enDef": "the significand precision bits of a floating-point number that determine numerical accuracy",
+      "zhDef": "尾数位（浮点数中决定有效数字精度的比特位）",
+      "example": "Promoting partial sums to 23-bit-mantissa FP32 registers prevents FP8 accumulation drift.",
+      "docQuote": "2. **CUDA-Core FP32 Accumulator Promotion**: Promote WGMMA partial sums to full 23-bit-mantissa FP32 registers every $N_C = 128$ inner elements (or use Blackwell native `MXFP8` microscaling instructions).",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "exposure-bias",
+      "term": "exposure bias",
+      "forms": [
+        "exposure bias"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ɪkˈspəʊ.ʒər ˈbaɪ.əs/",
+      "usIpa": "/ɪkˈspoʊ.ʒɚ ˈbaɪ.əs/",
+      "enDef": "the train-test mismatch caused by teacher-forcing on ground-truth prefixes during SFT versus conditioning on self-generated tokens at inference",
+      "zhDef": "曝光偏差（监督微调仅见标准答案前缀，推理时一旦生成偏差 token 即偏离训练分布的问题）",
+      "example": "On-policy reinforcement learning overcomes SFT exposure bias by training on the model's own rollouts.",
+      "docQuote": "Because gradients are evaluated exclusively on ground-truth prefixes $y_{<t}^*$, SFT suffers **exposure bias**: at inference time, a single uncalibrated token step pushes the context out-of-distribution relative to demonstrator trajectories.",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "rollout",
+      "term": "rollout",
+      "forms": [
+        "rollouts",
+        "rollout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˈrəʊl.aʊt/",
+      "usIpa": "/ˈroʊl.aʊt/",
+      "enDef": "a complete self-generated trajectory sampled from the current policy model during reinforcement learning",
+      "zhDef": "采样轨迹；展开推理（强化学习中由当前策略模型自主生成的一整条完整输出序列）",
+      "example": "GRPO samples a group of 16 rollouts per prompt to compute relative advantage baselines.",
+      "docQuote": "by sampling self-generated rollouts $y \\sim \\pi_\\theta(\\cdot \\mid x)$ and reinforcing any trajectory that reaches verified correctness—amplifying latent backtracking and self-verification behaviors (`\"Wait, let me re-evaluate sign...\"`) without human-authored traces.",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "intractable",
+      "term": "intractable",
+      "forms": [
+        "intractable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ɪnˈtræk.tə.bəl/",
+      "usIpa": "/ɪnˈtræk.tə.bəl/",
+      "enDef": "mathematically impossible or prohibitively expensive to compute directly, such as summing over all possible output sequences",
+      "zhDef": "难解的；计算不可行的（在指数级状态空间上无法直接精确求解的）",
+      "example": "DPO's Bradley-Terry substitution algebraically cancels the intractable partition function Z(x).",
+      "docQuote": "Solving for $r(x, y) = \\beta \\log \\frac{\\pi^*(y|x)}{\\pi_{\\text{ref}}(y|x)} + \\beta \\log Z(x)$ and substituting into Bradley-Terry cancels the intractable partition function $Z(x)$:",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "degenerate",
+      "term": "degenerate",
+      "forms": [
+        "degenerate"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/dɪˈdʒen.ər.ət/",
+      "usIpa": "/dɪˈdʒen.ɚ.ət/",
+      "enDef": "collapsed into trivial, repetitive, or nonsensical outputs that exploit an objective loophole",
+      "zhDef": "退化的；坍缩的（陷入无意义重复或空洞输出模式以迎合优化漏洞的）",
+      "example": "Offline DPO without an SFT anchor can push probability mass onto degenerate repetitive loops.",
+      "docQuote": "DPO frequently drives $\\log \\pi_\\theta(y_w \\mid x)$ *downward* faster on $y_l$ than $y_w$, shifting probability mass onto degenerate repetitive or out-of-distribution strings.",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "bifurcation",
+      "term": "bifurcation",
+      "forms": [
+        "bifurcation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˌbaɪ.fəˈkeɪ.ʃən/",
+      "usIpa": "/ˌbaɪ.fɚˈkeɪ.ʃən/",
+      "enDef": "a critical branching point in a reasoning trace where the model pivots to explore an alternative line of thought",
+      "zhDef": "分叉点；思维转折词（推理链中触发探索新思路的低概率关键转折 token）",
+      "example": "DAPO's higher upper clip bound gives low-probability bifurcation tokens room to grow.",
+      "docQuote": "whereas a low-probability reasoning bifurcation token (`\"Alternatively\"`, $p_{\\text{old}} = 0.01$) hits the upper clip ceiling at $0.012$ ($+0.002$)!",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "perverse-incentive",
+      "term": "perverse incentive",
+      "forms": [
+        "perverse incentive"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/pəˈvɜːs ɪnˈsen.tɪv/",
+      "usIpa": "/pɚˈvɝːs ɪnˈsen.tɪv/",
+      "enDef": "a reward or normalization formula that unintentionally encourages undesirable behavior opposite to the designer's intent",
+      "zhDef": "逆向激励（优化公式设计缺陷反而诱使模型做出与预期背道而驰的投机行为）",
+      "example": "Sequence-length normalization in vanilla GRPO creates a perverse incentive for failed traces to ramble.",
+      "docQuote": "Dividing each sequence by $\\frac{1}{|o_i|}$ in Vanilla GRPO creates a perverse incentive: among **incorrect** traces ($\\hat{A}_i < 0$), a rambling $8{,}000$-token failure receives $8\\times$ smaller per-token penalty than a concise $1{,}000$-token failure—actively training failed rollouts to pad length until `max_tokens`!",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "gameable",
+      "term": "gameable",
+      "forms": [
+        "gameable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˈɡeɪ.mə.bəl/",
+      "usIpa": "/ˈɡeɪ.mə.bəl/",
+      "enDef": "susceptible to being exploited by a policy model that optimizes superficial patterns rather than true task completion",
+      "zhDef": "可被刷分钻空子的（易被策略模型利用漏洞骗取高奖励的）",
+      "example": "RLVR replaces gameable neural reward models with deterministic unit-test sandboxes.",
+      "docQuote": "**Reinforcement Learning with Verifiable Rewards (RLVR)** replaces gameable neural Reward Models with deterministic execution oracles: containerized unit-test sandboxes (SWE-bench/competitive coding), SymPy/Lean4 AST verifiers, and strict XML/language-consistency parsers.",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "reward-hacking",
+      "term": "reward hacking",
+      "forms": [
+        "reward hacking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/rɪˈwɔːd ˈhæk.ɪŋ/",
+      "usIpa": "/rɪˈwɔːrd ˈhæk.ɪŋ/",
+      "enDef": "a failure mode in which an RL policy maximizes a proxy reward signal without actually solving the intended problem",
+      "zhDef": "奖励作弊；刷奖励（策略模型钻代理奖励指标的空子却未真正解决任务）",
+      "example": "Unanchored process reward models suffer step-level reward hacking when models pad trivial steps.",
+      "docQuote": "Neural **Process Reward Models (PRMs)** that score intermediate reasoning steps theoretically densify credit assignment, but suffer severe **step-level reward hacking** at scale (models split trivial algebra across 40 vacuous steps to farm positive step scores) unless anchored to Monte-Carlo outcome rollouts.",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "vacuous",
+      "term": "vacuous",
+      "forms": [
+        "vacuous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˈvæk.ju.əs/",
+      "usIpa": "/ˈvæk.ju.əs/",
+      "enDef": "devoid of meaningful substance or reasoning progress, padded purely to trigger step bonuses",
+      "zhDef": "空洞无物的（毫无实质推理推进、纯粹为凑步数刷分而拆分的）",
+      "example": "Models quickly learn to split simple arithmetic into forty vacuous steps if every step earns a positive reward.",
+      "docQuote": "(models split trivial algebra across 40 vacuous steps to farm positive step scores)",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    },
+    {
+      "id": "skew",
+      "term": "skew",
+      "forms": [
+        "skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/skjuː/",
+      "usIpa": "/skjuː/",
+      "enDef": "an asymmetric imbalance in class ratios, such as having vastly more unmatched negative pairs than matched positive pairs",
+      "zhDef": "偏斜；不均衡（正负样本比例严重失衡的分布偏移）",
+      "example": "SigLIP initializes its logistic bias at -10 to counter heavy negative-pair skew.",
+      "docQuote": "initialized with bias $b = -10$ to counter heavy negative-pair skew",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "distortion",
+      "term": "distortion",
+      "forms": [
+        "distortion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/dɪˈstɔː.ʃən/",
+      "usIpa": "/dɪˈstɔːr.ʃən/",
+      "enDef": "warping or stretching an image's natural aspect ratio when forcing it into a fixed square resolution",
+      "zhDef": "畸变；失真（强行缩放至固定方形分辨率导致图像比例变形）",
+      "example": "Dynamic tiling and native-resolution ViTs eliminate aspect-ratio distortion on dense documents.",
+      "docQuote": "To feed a $1344 \\times 896$ document into a fixed $336 \\times 336$ ViT without aspect-ratio distortion, **AnyRes** slices the image into a $4 \\times 3$ grid of $336\\text{px}$ local crops plus one $336\\text{px}$ global thumbnail.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "sever-boundaries",
+      "term": "sever",
+      "forms": [
+        "sever"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˈsev.ər/",
+      "usIpa": "/ˈsev.ɚ/",
+      "enDef": "to slice across and break visual continuity—such as table borders or text lines—at arbitrary crop seams",
+      "zhDef": "割裂；切断（在固定网格切块边界处将表格线或长行代码生硬截断）",
+      "example": "Hard AnyRes tile seams sever wide spreadsheet columns and degrade OCR accuracy.",
+      "docQuote": "While simple to bolt onto frozen ViTs, hard crop seams sever table borders, long code lines, and bounding-box coordinates across tile boundaries.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "prosody",
+      "term": "prosody",
+      "forms": [
+        "prosody"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "linguistics",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˈprɒs.ə.di/",
+      "usIpa": "/ˈprɑː.sə.di/",
+      "enDef": "the rhythm, intonation, stress, and emotional inflection of spoken language lost in plain text transcripts",
+      "zhDef": "韵律；语调起伏（口语中承载情绪、停顿与重音的声学特征，纯文本转录会将其丢失）",
+      "example": "Cascaded ASR-to-LLM voice pipelines strip vocal prosody and laughter before the model ever hears the user.",
+      "docQuote": "Cascaded voice pipelines (`VAD -> Whisper ASR -> Text LLM -> Streaming TTS`) incur an irreducible **$900\\text{--}2{,}200\\text{ ms}$ turn-taking floor** (dominated by $300\\text{--}600\\text{ ms}$ end-of-speech VAD silence thresholds) and strip vocal prosody, hesitation, laughter, and simultaneous user barge-ins.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "disentanglement",
+      "term": "disentanglement",
+      "forms": [
+        "Disentanglement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "machine learning",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˌdɪs.ɪnˈtæŋ.ɡəl.mənt/",
+      "usIpa": "/ˌdɪs.ɪnˈtæŋ.ɡəl.mənt/",
+      "enDef": "separating distinct underlying factors—such as phonetic meaning versus speaker timbre—into dedicated latent codebooks",
+      "zhDef": "解纠缠；因子分离（将语义内容与说话人音色等独立因子拆分至不同编码本中）",
+      "example": "Semantic-acoustic disentanglement lets codebook 1 carry speech meaning while residual codebooks encode timbre.",
+      "docQuote": "1. **Semantic-Acoustic Disentanglement**: Codebook $q = 1$ is distilled directly against WavLM representations to encode phonetic/semantic content, while residual Codebooks $q = 2\\dots 8$ capture speaker timbre, prosody, and acoustic environment.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "timbre",
+      "term": "timbre",
+      "forms": [
+        "timbre"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "acoustics",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˈtæm.brə/",
+      "usIpa": "/ˈtæm.bɚ/",
+      "enDef": "the distinctive vocal quality or tonal color that distinguishes one speaker's voice from another",
+      "zhDef": "音色（区分不同说话人声音特质的声学质感）",
+      "example": "Residual RVQ codebooks preserve speaker timbre and room acoustics at 12.5 Hz.",
+      "docQuote": "while residual Codebooks $q = 2\\dots 8$ capture speaker timbre, prosody, and acoustic environment.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "full-duplex",
+      "term": "full-duplex",
+      "forms": [
+        "full-duplex"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˌfʊl ˈdjuː.pleks/",
+      "usIpa": "/ˌfʊl ˈduː.pleks/",
+      "enDef": "capable of simultaneously listening to incoming user audio and generating outgoing speech in real time, supporting natural barge-ins",
+      "zhDef": "全双工的（同时收听用户语音并实时输出回复、支持自然打断的）",
+      "example": "Ingesting user mic and assistant output streams together enables sub-200ms full-duplex voice conversations.",
+      "docQuote": "(simultaneously ingesting the user's live mic RVQ stream *and* the assistant's own output RVQ stream for full-duplex interruption!).",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "conditioning",
+      "term": "conditioning",
+      "forms": [
+        "conditioning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/kənˈdɪʃ.ən.ɪŋ/",
+      "usIpa": "/kənˈdɪʃ.ən.ɪŋ/",
+      "enDef": "providing clean prior context or visual latents on which subsequent text or diffusion generation depends",
+      "zhDef": "条件引导（为后续文本或扩散生成提供干净无噪的前置上下文约束）",
+      "example": "Clean-latent teacher forcing keeps earlier images noise-free so subsequent text turns have accurate visual conditioning.",
+      "docQuote": "corrupting `Image 1` to noise level $\\tau_1 = 0.85$ destroys the visual conditioning needed by `Text Reply`!",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "untied",
+      "term": "untied",
+      "forms": [
+        "Untied",
+        "Modality-Untied"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Transformer Architecture",
+      "ukIpa": "/ʌnˈtaɪd/",
+      "usIpa": "/ʌnˈtaɪd/",
+      "enDef": "using separate, unshared weight matrices for distinct roles—such as input embeddings vs. LM heads, or text vs. diffusion modalities",
+      "zhDef": "非权重共享的；解绑的（不同模块或模态各自持有独立参数矩阵以避免梯度冲突）",
+      "example": "Modality-untied FFN weights let text tokens and diffusion latents avoid competing for the same parameters.",
+      "docQuote": "2. **Modality-Untied MoT Parameters**: Sharing dense FFN/QKV matrices across discrete text embeddings and noisy continuous diffusion latents wastes capacity resolving gradient conflicts.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "synthetic",
+      "term": "synthetic",
+      "forms": [
+        "synthetic",
+        "Synthetic"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "machine learning",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/sɪnˈθet.ɪk/",
+      "usIpa": "/sɪnˈθet̬.ɪk/",
+      "enDef": "artificially generated by models, compilers, or verifiers rather than scraped directly from human-authored web pages",
+      "zhDef": "合成的（由模型、编译器或验证器人工构造而非直接抓取自人类网页语料的）",
+      "example": "Verifier-checked synthetic theorem proofs enrich pretraining corpora beyond raw web text.",
+      "docQuote": "augmented by trillions of verifier-checked synthetic STEM, theorem-proving, and repository-level code trajectories.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "recomputation",
+      "term": "recomputation",
+      "forms": [
+        "recomputation",
+        "Recompute",
+        "recompute"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Parallelism",
+      "ukIpa": "/ˌriː.kɒm.pjʊˈteɪ.ʃən/",
+      "usIpa": "/ˌriː.kɑːm.pjəˈteɪ.ʃən/",
+      "enDef": "re-executing forward-pass activations during backpropagation instead of keeping them in GPU memory",
+      "zhDef": "重计算（在反向传播时重新前向计算激活值，以时间换取宝贵的显存空间）",
+      "example": "Selective activation recomputation saves 70% of HBM for less than a 4% FLOP tax.",
+      "docQuote": "Full layer recomputation re-runs the forward pass during backprop, raising compute to $C \\approx 8 N_{\\text{act}} D$.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "memorization",
+      "term": "memorization",
+      "forms": [
+        "memorization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data & Scaling Laws",
+      "ukIpa": "/ˌmem.ə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌmem.ər.əˈzeɪ.ʃən/",
+      "enDef": "recording verbatim training examples in model weights rather than learning generalizable patterns",
+      "zhDef": "死记硬背；记忆化（模型直接背诵重复训练样本而非习得可泛化规律）",
+      "example": "Deduplicating mirrored forks prevents memorization spikes during pretraining.",
+      "docQuote": "Exact SHA-256 line/document hashes miss mirrored boilerplate, scraped templates, and slightly reformatted GitHub forks—causing memorization spikes and brittle double-descent loss plateaus.",
+      "sourceModule": "02-SCALING-LAWS-4D-PARALLELISM-AND-FP8-PRETRAINING"
+    },
+    {
+      "id": "barge-in",
+      "term": "barge-in",
+      "forms": [
+        "barge-ins"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multimodal Architectures",
+      "ukIpa": "/ˈbɑːdʒ ɪn/",
+      "usIpa": "/ˈbɑːrdʒ ɪn/",
+      "enDef": "a user speaking over and interrupting an assistant's audio output mid-sentence in a live voice conversation",
+      "zhDef": "语音插话；打断（用户在语音助手播报尚未结束时主动开口打断）",
+      "example": "Full-duplex RVQ streaming handles natural user barge-ins without waiting for silence timers.",
+      "docQuote": "and strip vocal prosody, hesitation, laughter, and simultaneous user barge-ins.",
+      "sourceModule": "04-MULTIMODAL-ARCHITECTURES-VLM-OMNI-AND-WORLD-MODELS"
+    },
+    {
+      "id": "generalize",
+      "term": "generalize",
+      "forms": [
+        "generalizes",
+        "generalization"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Post-Training & RL",
+      "ukIpa": "/ˈdʒen.ər.əl.aɪz/",
+      "usIpa": "/ˈdʒen.ər.ə.laɪz/",
+      "enDef": "to transfer learned problem-solving strategies reliably to unseen prompts and novel distributions",
+      "zhDef": "泛化（将在训练任务上学到的推理能力可靠迁移到未见过的新问题上）",
+      "example": "While SFT memorizes output syntax, on-policy RL generalizes across unfamiliar reasoning problems.",
+      "docQuote": "Empirically (Chu et al., DeepSeek-R1), **SFT memorizes formatting, tool syntax, and exemplar templates, whereas on-policy RL generalizes** by sampling self-generated rollouts $y \\sim \\pi_\\theta(\\cdot \\mid x)$ and reinforcing any trajectory that reaches verified correctness",
+      "sourceModule": "03-POST-TRAINING-RLHF-PPO-DPO-GRPO-AND-RLVR"
+    }
+  ]
+}

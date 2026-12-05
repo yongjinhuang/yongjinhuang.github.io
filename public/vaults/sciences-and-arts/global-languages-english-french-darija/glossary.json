@@ -1,0 +1,856 @@
+{
+  "category": "global-languages-english-french-darija",
+  "title": "Global Languages: English, French & Darija Glossary",
+  "description": "Cambridge-grade bilingual lexicon of second-language acquisition, English prosody and reduction, French phonetics and cognates, and Moroccan Darija cultural pragmatics.",
+  "entries": [
+    {
+      "id": "polyglot",
+      "term": "polyglot",
+      "forms": [
+        "Polyglot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Language Acquisition",
+      "ukIpa": "/ˈpɒl.i.ɡlɒt/",
+      "usIpa": "/ˈpɑː.li.ɡlɑːt/",
+      "enDef": "a person who knows and is able to speak or use several languages comfortably",
+      "zhDef": "通晓多种语言的人；多语者",
+      "example": "A practical polyglot focuses on high-frequency spoken chunks rather than memorizing isolated dictionary lists.",
+      "docQuote": "# The Polyglot Engineer Playbook: Acquiring English, French & Darija in 20 Minutes a Day",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "prosodic",
+      "term": "prosodic",
+      "forms": [
+        "Prosodic",
+        "prosodic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Phonetics & Prosody",
+      "ukIpa": "/prəˈsɒd.ɪk/",
+      "usIpa": "/prəˈsɑː.dɪk/",
+      "enDef": "relating to the rhythm, stress, pitch contour, and melody of natural spoken language",
+      "zhDef": "韵律的；语调与重音节奏的",
+      "example": "Prosodic shadowing trains your ear and mouth to match native pitch curves before grammar analysis kicks in.",
+      "docQuote": "High-context Comprehensible Input (`i + 1`), Prosodic Shadowing, and Spaced Islands",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "top-heavy",
+      "term": "top-heavy",
+      "forms": [
+        "top-heavy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Corpus Linguistics",
+      "ukIpa": "/ˌtɒpˈhev.i/",
+      "usIpa": "/ˌtɑːpˈhev.i/",
+      "enDef": "disproportionately concentrated at the upper or highest-frequency end of a distribution",
+      "zhDef": "头重脚轻的；高度集中于头部高频区的",
+      "example": "Because word frequencies obey Zipf's law, everyday speech is remarkably top-heavy.",
+      "docQuote": "Because of this steep power law, spoken daily conversation is extraordinarily top-heavy:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "poise",
+      "term": "poise",
+      "forms": [
+        "poise"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Social Fluency",
+      "ukIpa": "/pɔɪz/",
+      "usIpa": "/pɔɪz/",
+      "enDef": "calm, self-assured composure and gracefulness in social or unfamiliar situations",
+      "zhDef": "从容；泰然自若的风度",
+      "example": "Mastering basic French politeness frames lets you navigate cafés and trains in Rabat with poise.",
+      "docQuote": "40%+ lexical overlap already pre-installed via English; lets you navigate Europe and urban Morocco independently with poise",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cognate",
+      "term": "cognate",
+      "forms": [
+        "cognate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Historical Linguistics",
+      "ukIpa": "/ˈkɒɡ.neɪt/",
+      "usIpa": "/ˈkɑːɡ.neɪt/",
+      "enDef": "a word in one language that shares a common etymological origin and similar form/meaning with a word in another language",
+      "zhDef": "同源词（词源相同、拼写与语义相近的跨语言词汇）",
+      "example": "English speakers already recognize thousands of French words because of shared Latin-Norman cognates.",
+      "docQuote": "That code-switching architecture is a massive gift for a beginner: whenever a Darija noun slips your mind mid-sentence, plugging in the French word (or an English-French cognate pronounced the French way) works 100% naturally in Rabat!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "code-switching",
+      "term": "code-switching",
+      "forms": [
+        "code-switching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Sociolinguistics",
+      "ukIpa": "/ˈkəʊd ˌswɪtʃ.ɪŋ/",
+      "usIpa": "/ˈkoʊd ˌswɪtʃ.ɪŋ/",
+      "enDef": "the practice of alternating seamlessly between two or more languages or dialects within a single conversation or sentence",
+      "zhDef": "语码转换（在同一句话或对话中自然切换混用多种语言）",
+      "example": "Urban Moroccan speakers practice fluid Darija-French code-switching in everyday café banter.",
+      "docQuote": "That code-switching architecture is a massive gift for a beginner: whenever a Darija noun slips your mind mid-sentence, plugging in the French word (or an English-French cognate pronounced the French way) works 100% naturally in Rabat!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "charismatic",
+      "term": "charismatic",
+      "forms": [
+        "charismatic"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Speaking & Delivery",
+      "ukIpa": "/ˌkær.ɪzˈmæt.ɪk/",
+      "usIpa": "/ˌker.ɪzˈmæt̬.ɪk/",
+      "enDef": "possessing warm personal charm and expressive energy that naturally draws people's attention",
+      "zhDef": "富有魅力的；有感染力的",
+      "example": "Shadowing charismatic podcast hosts helps you absorb natural pitch variation and warmth.",
+      "docQuote": "Pick 30 to 45 seconds of warm, charismatic native audio.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "intonation",
+      "term": "intonation",
+      "forms": [
+        "intonation",
+        "Intonation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "academic",
+      "domain": "Phonetics & Prosody",
+      "ukIpa": "/ˌɪn.təˈneɪ.ʃən/",
+      "usIpa": "/ˌɪn.təˈneɪ.ʃən/",
+      "enDef": "the rise and fall of voice pitch across a phrase or sentence that conveys attitude, emotion, and grammatical focus",
+      "zhDef": "语调（句子层面语音高低起伏的旋律曲线）",
+      "example": "Flat intonation can make a polite English request sound unintentionally abrupt.",
+      "docQuote": "What causes native listeners to squint or feel subtle tension is broken rhythm and flat intonation (stressing every syllable equally like a telegraph machine).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "retroflex",
+      "term": "retroflex",
+      "forms": [
+        "retroflex"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Articulatory Phonetics",
+      "ukIpa": "/ˈret.rəʊ.fleks/",
+      "usIpa": "/ˈret.roʊ.fleks/",
+      "enDef": "articulated with the tip of the tongue curled slightly upward and back toward the hard palate",
+      "zhDef": "卷舌的（舌尖略微向硬腭后上方卷曲发音的）",
+      "example": "Mandarin features retroflex consonants like zh, ch, and sh that do not appear in standard French.",
+      "docQuote": "Mid-mouth crisp consonants; open vowels; retroflex `zh/ch/sh/r`",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pharyngeal",
+      "term": "pharyngeal",
+      "forms": [
+        "pharyngeal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Articulatory Phonetics",
+      "ukIpa": "/ˌfær.ɪnˈdʒiː.əl/",
+      "usIpa": "/ˌfer.ɪnˈdʒiː.əl/",
+      "enDef": "produced by constricting or engaging the pharynx in the back of the throat, as in Arabic 'ayn and ha'",
+      "zhDef": "咽音的（在咽喉深处收紧共鸣发音的）",
+      "example": "Relaxing the throat helps learners produce Moroccan Darija's deep pharyngeal consonants naturally.",
+      "docQuote": "Deep pharyngeal warmth (`3` ع, `7` ح, `9` ق) paired with crisp front consonants & French vowels",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "orthographic",
+      "term": "orthographic",
+      "forms": [
+        "orthographic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Linguistics & Reading",
+      "ukIpa": "/ˌɔː.θəˈɡræf.ɪk/",
+      "usIpa": "/ˌɔːr.θəˈɡræf.ɪk/",
+      "enDef": "relating to the conventional spelling system and written letter boundaries of a language",
+      "zhDef": "正字法的；书面拼写形式的",
+      "example": "Relying purely on orthographic boundaries makes fast connected speech sound like an unparsed blur.",
+      "docQuote": "Your brain indexed orthographic word boundaries instead of connected-speech liaison/reduction rules (`whatcha`, `les_amis`, `ma-fhemt-ch`)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "articulatory",
+      "term": "articulatory",
+      "forms": [
+        "articulatory"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Phonetics",
+      "ukIpa": "/ɑːˈtɪk.jʊ.lə.tər.i/",
+      "usIpa": "/ɑːrˈtɪk.jə.lə.tɔːr.i/",
+      "enDef": "relating to the physical positioning and movement of the lips, tongue, jaw, and vocal tract during speech",
+      "zhDef": "发音器官运动的；构音的",
+      "example": "Adopting the target language's articulatory setting reduces jaw fatigue and improves vowel clarity.",
+      "docQuote": "Using L1 tongue tension instead of target articulatory setting (lip rounding in French; relaxed open pharynx in Darija)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "staccato",
+      "term": "staccato",
+      "forms": [
+        "staccato"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Speech Rhythm",
+      "ukIpa": "/stəˈkɑː.təʊ/",
+      "usIpa": "/stəˈkɑː.t̬oʊ/",
+      "enDef": "spoken with short, disconnected, equally stressed beats rather than smooth connected flow",
+      "zhDef": "断奏式的；一字一顿生硬断开的",
+      "example": "Dropping unstressed vowels into schwa eliminates staccato rhythm in casual spoken English.",
+      "docQuote": "Target Profile: Mandarin-native engineers who already communicate clearly in technical meetings, design docs, and interviews, yet want to upgrade their off-the-clock spoken English—transforming staccato, textbook-correct sentences into warm, rhythmic, witty, emotionally nuanced speech at cafés, bars, dinner tables, and in close relationships.",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "isochronous",
+      "term": "isochronous",
+      "forms": [
+        "Isochronous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Prosody & Timing",
+      "ukIpa": "/aɪˈsɒk.rə.nəs/",
+      "usIpa": "/aɪˈsɑː.krə.nəs/",
+      "enDef": "occurring at equal, regular intervals of time",
+      "zhDef": "等时的（以相等时间间隔重复出现的）",
+      "example": "English places stressed content words on roughly isochronous beats while compressing function words in between.",
+      "docQuote": "Mandarin Is Syllable-Timed (Isochronous Syllables): Every character occupies roughly the same acoustic duration ($\\Delta t \\approx 180\\text{ to }220\\text{ ms}$) and carries a distinct vowel and lexical tone: `我` · `今` · `天` · `下` · `班` · `想` · `去` · `喝` · `一` · `杯` (`10 syllables = 10 crisp beats`).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "schwa",
+      "term": "schwa",
+      "forms": [
+        "Schwa",
+        "schwa"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "English Phonetics",
+      "ukIpa": "/ʃwɑː/",
+      "usIpa": "/ʃwɑː/",
+      "enDef": "the mid-central, unstressed neutral vowel sound /ə/ produced with a completely relaxed tongue and jaw",
+      "zhDef": "央元音（非重读音节中嘴唇与舌位完全放松的弱化元音 /ə/）",
+      "example": "Function words like 'to', 'for', and 'of' collapse into a brief schwa in natural fast speech.",
+      "docQuote": "To make space for stressed content beats, native English collapses unstressed vowels into the Schwa (`/ə/`)—the laziest, shortest sound the human vocal tract can produce (mouth barely open, tongue completely relaxed at neutral center, `40 to 60 ms`: *\"uh\"*).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "palatalization",
+      "term": "palatalization",
+      "forms": [
+        "Palatalization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Connected Speech",
+      "ukIpa": "/ˌpæl.ə.təl.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌpæl.ə.t̬əl.əˈzeɪ.ʃən/",
+      "enDef": "a phonological assimilation in which a consonant shifts toward the hard palate before a palatal glide, turning 'did you' into 'didja'",
+      "zhDef": "腭化（辅音受后续音素影响向硬腭靠拢而发生音变，如 did you 变为 didja）",
+      "example": "Palatalization turns 'what are you' into 'whatcha' in relaxed American conversation.",
+      "docQuote": "4. `you` + `t/d` Palatalization",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "subtext",
+      "term": "subtext",
+      "forms": [
+        "Subtext"
+      ],
+      "pos": "noun [U/S]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Pragmatics & Tone",
+      "ukIpa": "/ˈsʌb.tekst/",
+      "usIpa": "/ˈsʌb.tekst/",
+      "enDef": "an underlying, implicit meaning or attitude conveyed by stress and tone rather than stated literally in words",
+      "zhDef": "潜台词；言外之意",
+      "example": "Shifting pitch stress onto a different word in the same sentence completely alters its emotional subtext.",
+      "docQuote": "Contrastive Pitch Stress: How Moving One Pitch Peak Rewrites Subtext",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "imperative",
+      "term": "imperative",
+      "forms": [
+        "imperatives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Grammar & Politeness",
+      "ukIpa": "/ɪmˈper.ə.tɪv/",
+      "usIpa": "/ɪmˈper.ə.t̬ɪv/",
+      "enDef": "a grammatical verb form used to issue a direct command or instruction without a modal softener",
+      "zhDef": "祈使句（不加委婉缓冲词的直接命令句式）",
+      "example": "Replacing bare imperatives with past-modal questions instantly makes requests sound warmer.",
+      "docQuote": "When you translate `给我拿一下菜单吧` or `我不太想去` straight into English words, those softening particles evaporate—leaving behind bare imperatives (`\"Give me the menu\"`) or blunt rejections (`\"I don't want to go\"`).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "hedge",
+      "term": "hedge",
+      "forms": [
+        "Hedges"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Pragmatics & Politeness",
+      "ukIpa": "/hedʒ/",
+      "usIpa": "/hedʒ/",
+      "enDef": "a mitigating word or phrase such as 'kinda', 'a bit', or 'honestly' used to soften a statement or reduce social bluntness",
+      "zhDef": "缓和语；模糊限制语（用于软化语气、留出心理余地的词）",
+      "example": "Conversational hedges give the listener psychological breathing room during casual disagreement.",
+      "docQuote": "Past-Modal Cushions & Conversational Hedges: Shifting `can -> could`, `will -> would`, and sprinkling softeners (`actually`, `honestly`, `kinda`, `a bit`, `by any chance`, `no worries if not`) gives the other person psychological breathing room.",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "phatic-communion",
+      "term": "phatic communion",
+      "forms": [
+        "Phatic Communion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Pragmatics & Social Talk",
+      "ukIpa": "/ˌfæt.ɪk kəˈmjuː.nɪ.ən/",
+      "usIpa": "/ˌfæt̬.ɪk kəˈmjuː.njən/",
+      "enDef": "casual speech used primarily to establish social warmth, rapport, and mutual presence rather than to transmit factual data",
+      "zhDef": "寒暄交际（旨在建立社交安全感与情感连接而非传递信息的语言互动）",
+      "example": "Small talk functions as phatic communion—a social handshake signaling warmth and presence.",
+      "docQuote": "Linguists call small talk Phatic Communion—its job is not exchanging facts; it is a TCP 3-way handshake establishing *\"I am relaxed, warm, safe, and genuinely present with you.\"*",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "backchannel",
+      "term": "backchannel",
+      "forms": [
+        "Backchanneling"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Conversational Analysis",
+      "ukIpa": "/ˈbækˌtʃæn.əl/",
+      "usIpa": "/ˈbækˌtʃæn.əl/",
+      "enDef": "a brief verbal cue such as 'no way!' or 'fair enough' given by a listener to show active attention and empathy",
+      "zhDef": "反馈信号；捧哏回应（倾听者发出以示专注与共情的简短回应）",
+      "example": "Warm backchannels reassure a storyteller that you are engaged rather than silently grading them.",
+      "docQuote": "4. Effortless Small Talk, Active Backchanneling & Playful Humor",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "commiseration",
+      "term": "commiseration",
+      "forms": [
+        "Commiseration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Empathy & Conversation",
+      "ukIpa": "/kəˌmɪz.əˈreɪ.ʃən/",
+      "usIpa": "/kəˌmɪz.əˈreɪ.ʃən/",
+      "enDef": "the expression of sympathy and shared sorrow with someone experiencing a frustrating or painful event",
+      "zhDef": "慰问；同情共鸣",
+      "example": "A quick phrase of commiseration like 'Ugh, brutal' builds instant rapport when a friend recounts a tough week.",
+      "docQuote": "Empathy / Commiseration",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "understatement",
+      "term": "understatement",
+      "forms": [
+        "Understatement"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Humor & Rhetoric",
+      "ukIpa": "/ˈʌn.dəˌsteɪt.mənt/",
+      "usIpa": "/ˈʌn.dɚˌsteɪt.mənt/",
+      "enDef": "the deliberate presentation of something chaotic or extreme as much smaller or milder than it really is, often for dry humor",
+      "zhDef": "轻描淡写；低调陈述（常用于制造冷幽默的修辞）",
+      "example": "Calling a torrential downpour 'lovely beach weather' is a classic English understatement.",
+      "docQuote": "Calm Understatement & Contrast: Describing something chaotic in deadpan mild words (`\"Yeah, deploying on Friday at 5 PM was... slightly optimistic on my part\"`, or looking at pouring rain: `\"Lovely beach weather today\"`).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "deadpan",
+      "term": "deadpan",
+      "forms": [
+        "deadpan"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Humor & Delivery",
+      "ukIpa": "/ˈded.pæn/",
+      "usIpa": "/ˈded.pæn/",
+      "enDef": "deliberately impassive, calm, and expressionless when delivering a witty or absurd remark",
+      "zhDef": "面无表情的；一本正经讲冷笑话的",
+      "example": "Delivering mild understatement in a deadpan tone makes everyday self-roasts effortlessly funny.",
+      "docQuote": "Calm Understatement & Contrast: Describing something chaotic in deadpan mild words (`\"Yeah, deploying on Friday at 5 PM was... slightly optimistic on my part\"`, or looking at pouring rain: `\"Lovely beach weather today\"`).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "self-deprecation",
+      "term": "self-deprecation",
+      "forms": [
+        "Self-Deprecation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Social Warmth & Humor",
+      "ukIpa": "/ˌself.dep.rəˈkeɪ.ʃən/",
+      "usIpa": "/ˌself.dep.rəˈkeɪ.ʃən/",
+      "enDef": "lighthearted modesty or gentle poking fun at one's own quirks or minor mistakes to put others at ease",
+      "zhDef": "自嘲（温和幽默地调侃自身小缺点以拉近距离）",
+      "example": "Playful self-deprecation about your beginner French relaxes everyone at the dinner table.",
+      "docQuote": "Confident Self-Deprecation (Never Insecure Apologizing): Poking light fun at a relatable human quirk (`\"My French currently peaks at ordering two croissants and hoping nobody asks a follow-up question\"`).",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "latinate",
+      "term": "Latinate",
+      "forms": [
+        "Latinate"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "English Lexicon",
+      "ukIpa": "/ˈlæt.ɪ.neɪt/",
+      "usIpa": "/ˈlæt̬.ən.eɪt/",
+      "enDef": "derived from Latin or French, often sounding more formal or technical than everyday Anglo-Saxon phrasal verbs",
+      "zhDef": "拉丁语源的（较正式书面、偏学术技术风的词汇）",
+      "example": "Swapping formal Latinate verbs like 'postpone' for phrasal verbs like 'push back' warms up dinner conversation.",
+      "docQuote": "Engineers read technical docs all day (`investigate`, `postpone`, `tolerate`, `comprehend`, `accumulate`), so those formal Latinate verbs slip into casual speech and sound slightly academic.",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "patronizing",
+      "term": "patronizing",
+      "forms": [
+        "patronizing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Cross-Cultural Pragmatics",
+      "ukIpa": "/ˈpæt.rə.naɪ.zɪŋ/",
+      "usIpa": "/ˈpeɪ.trə.naɪ.zɪŋ/",
+      "enDef": "treating someone in a condescending way as if they were inferior or a child, even when trying to be kind",
+      "zhDef": "居高临下的；像长辈训导晚辈一样的",
+      "example": "Translating 'You worked very hard!' literally into English can sound unintentionally patronizing to a peer.",
+      "docQuote": "Certain warm Mandarin instincts sound unintentionally strange or patronizing when translated word-for-word.",
+      "sourceModule": "01-NATURAL-SPOKEN-ENGLISH-BEYOND-WORK"
+    },
+    {
+      "id": "digraph",
+      "term": "digraph",
+      "forms": [
+        "Digraph"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Orthography & Phonetics",
+      "ukIpa": "/ˈdaɪ.ɡrɑːf/",
+      "usIpa": "/ˈdaɪ.ɡræf/",
+      "enDef": "a pair of written letters representing a single speech sound, such as French 'ou', 'ch', or 'gn'",
+      "zhDef": "二合字母（两个字母组合表示单一音素的拼写形式）",
+      "example": "French vowel digraphs like 'eau' and 'ou' map deterministically to single pure vowel sounds.",
+      "docQuote": "Rule 2: Deterministic Vowel & Consonant Digraph Table (With Your Mandarin Superpower!)",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "circumflex",
+      "term": "circumflex",
+      "forms": [
+        "Circumflex"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "French Orthography",
+      "ukIpa": "/ˈsɜː.kəm.fleks/",
+      "usIpa": "/ˈsɝː.kəm.fleks/",
+      "enDef": "the chevron-shaped diacritic mark (^) placed over a French vowel, often marking a historically deleted 's' preserved in English",
+      "zhDef": "扬抑符（法语元音上的 ^ 符号，常对应英语保留的古法语 s）",
+      "example": "Recognizing the circumflex in 'forêt' and 'hôpital' immediately links them to English 'forest' and 'hospital'.",
+      "docQuote": "8. Circumflex `^` = Deleted `s`",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "elision",
+      "term": "elision",
+      "forms": [
+        "Elision"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "French Phonology",
+      "ukIpa": "/ɪˈlɪʒ.ən/",
+      "usIpa": "/ɪˈlɪʒ.ən/",
+      "enDef": "the omission of a final unstressed vowel before a following vowel-initial word, as in 'je aime' becoming 'j'aime'",
+      "zhDef": "省音（法语中词尾元音遇到元音开头词时省略并用撇号连接）",
+      "example": "Elision prevents awkward vowel collisions in French phrases like 'l'ami' and 'c'est'.",
+      "docQuote": "Elision: `je / le / la / de / ne / que` drop their vowel before another vowel: `je aime` -> `j'aime`; `le ami` -> `l'ami`; `ce est` -> `c'est`.",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "liaison",
+      "term": "liaison",
+      "forms": [
+        "Liaison"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "French Phonology",
+      "ukIpa": "/liˈeɪ.zɒn/",
+      "usIpa": "/liˈeɪ.zɑːn/",
+      "enDef": "the pronunciation of a normally silent final consonant when the next word begins with a vowel, linking words smoothly",
+      "zhDef": "联诵（法语中原本不发音的词尾辅音在元音开头词前重新发音连读）",
+      "example": "Mandatory liaison turns 'vous avez' into a single smooth flow pronounced 'voo-za-vay'.",
+      "docQuote": "Liaison: Normally silent `-s / -x` wakes up as `/z/` before a vowel (`les_amis` -> `lay-za-mee`; `vous_avez` -> `voo-za-vay`; `deux_euros` -> `duh-zuh-ro`), and `-n` links across (`un_ami` -> `uh-na-mee`).",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "conjugation",
+      "term": "conjugation",
+      "forms": [
+        "conjugation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Grammar",
+      "ukIpa": "/ˌkɒn.dʒʊˈɡeɪ.ʃən/",
+      "usIpa": "/ˌkɑːn.dʒəˈɡeɪ.ʃən/",
+      "enDef": "the systematic variation of a verb's form to express tense, mood, person, and number",
+      "zhDef": "动词变位（动词随人称、时态与语气发生词形变化的规则）",
+      "example": "Six Lego verb frames let beginners speak naturally without memorizing forty conjugation tables.",
+      "docQuote": "Master these 6 starter frames + any base dictionary verb (`manger` = eat, `prendre` = take/order, `partir` = leave, `voir` = see, `payer` = pay, `aller` = go), and you bypass months of conjugation drills:",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "vigesimal",
+      "term": "vigesimal",
+      "forms": [
+        "Vigesimal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Number Systems & Linguistics",
+      "ukIpa": "/vaɪˈdʒes.ɪ.məl/",
+      "usIpa": "/vaɪˈdʒes.ə.məl/",
+      "enDef": "based on the number twenty rather than ten, as seen in French 'quatre-vingts' (four twenties)",
+      "zhDef": "二十进制的（以20为基数的计数法）",
+      "example": "French numbers above sixty-nine preserve a Celtic vigesimal counting system.",
+      "docQuote": "The Celtic Vigesimal Quirk (`70, 80, 90`): French switches to `base-20` arithmetic at `70`!",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "ailment",
+      "term": "ailment",
+      "forms": [
+        "ailments"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Everyday Travel & Health",
+      "ukIpa": "/ˈeɪl.mənt/",
+      "usIpa": "/ˈeɪl.mənt/",
+      "enDef": "a minor or chronic physical illness or discomfort",
+      "zhDef": "小病；轻微不适",
+      "example": "French and Moroccan pharmacists are trained to advise travelers on minor ailments.",
+      "docQuote": "*Moroccan & French pharmacists are clinical pros—ask the green-cross `Pharmacie` first for minor ailments!*",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "forms": [
+        "cadence"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Speech & Prosody",
+      "ukIpa": "/ˈkeɪ.dəns/",
+      "usIpa": "/ˈkeɪ.dəns/",
+      "enDef": "the characteristic rhythmic flow, modulation, and rise-and-fall of a speaker's voice",
+      "zhDef": "抑扬顿挫；说话的节奏韵律",
+      "example": "Listening to B1 podcasts trains your ear to catch clear French cadence before tackling fast street slang.",
+      "docQuote": "Watch half an episode of *Easy French* (street interviews with dual FR/EN subtitles) or listen to *InnerFrench* podcast (clear, intelligent topics spoken at comfortable `B1` cadence).",
+      "sourceModule": "02-PRACTICAL-FRENCH-FOUNDATIONS-FOR-ENGINEERS"
+    },
+    {
+      "id": "substrate",
+      "term": "substrate",
+      "forms": [
+        "Substrate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Historical Linguistics",
+      "ukIpa": "/ˈsʌb.streɪt/",
+      "usIpa": "/ˈsʌb.streɪt/",
+      "enDef": "an underlying indigenous language layer that shapes the grammar, rhythm, and vocabulary of a later dominant language",
+      "zhDef": "底层语言（影响后续通用语语法与节奏的原住民语言基底）",
+      "example": "Amazigh acts as a structural substrate beneath Moroccan Darija's negation and possessive grammar.",
+      "docQuote": "2. Amazigh (Berber / Tamazight) Structural Substrate:",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "loanword",
+      "term": "loanword",
+      "forms": [
+        "Loanwords"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Lexicology",
+      "ukIpa": "/ˈləʊn.wɜːd/",
+      "usIpa": "/ˈloʊn.wɝːd/",
+      "enDef": "a word adopted directly from one language into another with little or no translation",
+      "zhDef": "外来借词",
+      "example": "Everyday Darija effortlessly incorporates French and Spanish loanwords for modern household objects.",
+      "docQuote": "3. French (& Spanish) Everyday Loanwords:",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "uvular",
+      "term": "uvular",
+      "forms": [
+        "uvular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Articulatory Phonetics",
+      "ukIpa": "/ˈjuː.vjʊ.lər/",
+      "usIpa": "/ˈjuː.vjə.lɚ/",
+      "enDef": "articulated with the back of the tongue raised against or near the uvula at the rear of the soft palate",
+      "zhDef": "小舌音的（舌根靠近小舌处发出的辅音）",
+      "example": "Darija 'qaf' (9) is a crisp uvular stop produced deeper in the throat than an English 'k'.",
+      "docQuote": "During the early SMS era before Arabic smartphone keyboards existed, North African engineers and students mapped 6 throat/uvular Arabic letters that don't exist in Latin script onto numerals that visually resemble the mirrored Arabic letter shapes.",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "glottal",
+      "term": "glottal",
+      "forms": [
+        "glottal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Articulatory Phonetics",
+      "ukIpa": "/ˈɡlɒt.əl/",
+      "usIpa": "/ˈɡlɑː.t̬əl/",
+      "enDef": "produced at the glottis by briefly closing or constricting the vocal folds, as in the catch in 'uh-oh'",
+      "zhDef": "声门音的（通过声门短暂闭合或摩擦发出的音）",
+      "example": "The Arabizi numeral 2 represents a brief glottal stop similar to the middle break in 'uh-oh'.",
+      "docQuote": "Clean glottal pause right in the middle of English `\"uh-oh\"`",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "velar",
+      "term": "velar",
+      "forms": [
+        "velar"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Articulatory Phonetics",
+      "ukIpa": "/ˈviː.lər/",
+      "usIpa": "/ˈviː.lɚ/",
+      "enDef": "articulated with the back of the tongue touching or approaching the soft palate (velum)",
+      "zhDef": "软腭音的（舌后部抵近或接触软腭发出的音）",
+      "example": "The Darija consonant 'kh' (5) is an unvoiced velar fricative similar to German 'Bach'.",
+      "docQuote": "Unvoiced velar friction at the soft palate—like German *Bach* or a firmer Mandarin `喝 hē`!",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "inflectional",
+      "term": "inflectional",
+      "forms": [
+        "inflectional"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Morphology & Grammar",
+      "ukIpa": "/ɪnˈflek.ʃən.əl/",
+      "usIpa": "/ɪnˈflek.ʃən.əl/",
+      "enDef": "relating to changes in the form or ending of a word to indicate grammatical case, tense, number, or gender",
+      "zhDef": "屈折变化的（通过词形词尾变化表达语法格、时态或性的）",
+      "example": "Darija eliminates much of the complex inflectional case machinery found in Classical Arabic.",
+      "docQuote": "Darija strips away nearly all the intimidating inflectional complexity of Classical Arabic.",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "reciprocal",
+      "term": "reciprocal",
+      "forms": [
+        "Reciprocal"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cultural Pragmatics",
+      "ukIpa": "/rɪˈsɪp.rə.kəl/",
+      "usIpa": "/rɪˈsɪp.rə.kəl/",
+      "enDef": "given, felt, or returned mutually between two people in balanced exchange",
+      "zhDef": "互惠的；相互往来的",
+      "example": "Moroccan table greetings operate as reciprocal blessing pairs rather than one-way thank-yous.",
+      "docQuote": "Reciprocal blessing pairs (*Bssa7a -> Allah y3tik ssa7a*, *Allah y7fdek*, *Barakallahu fik*)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "volley",
+      "term": "volley",
+      "forms": [
+        "Volley"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Conversational Rhythm",
+      "ukIpa": "/ˈvɒl.i/",
+      "usIpa": "/ˈvɑː.li/",
+      "enDef": "a quick, well-timed return response in a back-and-forth exchange, like returning a tennis shot",
+      "zhDef": "快速回击；对答如流的回应",
+      "example": "Answering 'Bssa7a!' with 'Allah y3tik ssa7a!' is the quintessential Moroccan conversational return volley.",
+      "docQuote": "Exact Matching Reply (`The Return Volley`)",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "adoration",
+      "term": "adoration",
+      "forms": [
+        "adoration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Relationships & Warmth",
+      "ukIpa": "/ˌæd.əˈreɪ.ʃən/",
+      "usIpa": "/ˌæd.əˈreɪ.ʃən/",
+      "enDef": "deep love, tender affection, and warm devotion toward a cherished person",
+      "zhDef": "爱慕；深切的疼爱",
+      "example": "Calling a partner 'kbida dyali' expresses deep Moroccan tenderness and adoration.",
+      "docQuote": "`Kbida dyali` (`kbee-da dya-lee`): *\"My little liver\"* — the ultimate Moroccan term of adoration for a partner or cherished loved one!",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "caramelized",
+      "term": "caramelized",
+      "forms": [
+        "caramelized"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Culinary Culture",
+      "ukIpa": "/ˈkær.ə.mə.laɪzd/",
+      "usIpa": "/ˈker.ə.mə.laɪzd/",
+      "enDef": "slowly cooked until natural sugars turn rich golden-brown and deeply sweet",
+      "zhDef": "焦糖化的（慢炖至天然糖分呈金黄香甜的）",
+      "example": "In a shared tagine, the host often nudges caramelized onions and tender meat toward the guest.",
+      "docQuote": "A shared tagine or Friday *couscous* platter isn't a free-for-all across the dish—eat respectfully from the wedge directly in front of you, while the host places prime pieces of meat or caramelized onion toward you!",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "empty-handed",
+      "term": "empty-handed",
+      "forms": [
+        "empty-handed"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Etiquette",
+      "ukIpa": "/ˌemp.tiˈhæn.dɪd/",
+      "usIpa": "/ˌemp.tiˈhæn.dɪd/",
+      "enDef": "arriving at a home or gathering without bringing a gift or contribution",
+      "zhDef": "空手而来的",
+      "example": "Never arrive empty-handed at a Moroccan family dinner; stop by a bakery for pastries first.",
+      "docQuote": "Know the cultural word `7chouma` (`h-shoo-ma` = shameful / socially awkward / bad manners—like showing up empty-handed to a family home; always bring pastries from a *pâtisserie* or fruit when visiting!).",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    },
+    {
+      "id": "street-smarts",
+      "term": "street smarts",
+      "forms": [
+        "street smarts"
+      ],
+      "pos": "noun [pl.]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Everyday Navigation",
+      "ukIpa": "/ˈstriːt smɑːts/",
+      "usIpa": "/ˈstriːt smɑːrts/",
+      "enDef": "practical, street-level awareness and experience needed to handle everyday markets and city life smoothly",
+      "zhDef": "街头生活智慧；接地气的实战经验",
+      "example": "Asking whether a price is in dirhams or ryals shows immediate Rabat street smarts.",
+      "docQuote": "Whenever a number sounds suspiciously huge, smile and clarify: `\"B d-derhem wlla b r-ryal?\"` *(In dirhams or in ryals?)*—vendors will respect your street smarts immediately!",
+      "sourceModule": "03-CONVERSATIONAL-MOROCCAN-DARIJA-WARMTH"
+    }
+  ]
+}

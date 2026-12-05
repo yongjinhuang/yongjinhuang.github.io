@@ -1,0 +1,1169 @@
+{
+  "category": "staff-leadership",
+  "title": "Staff+ Engineering Leadership Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Staff+ technical strategy, influencing without authority, organizational system thinking, mentoring, and cross-team execution.",
+  "entries": [
+    {
+      "id": "individual-contributor",
+      "term": "individual contributor",
+      "forms": [
+        "Individual contributor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Engineering Levels & Scope",
+      "ukIpa": "/ˌɪn.dɪˈvɪdʒ.u.əl kənˈtrɪb.jʊ.tər/",
+      "usIpa": "/ˌɪn.dəˈvɪdʒ.u.əl kənˈtrɪb.jə.t̬ɚ/",
+      "enDef": "an engineer or specialist who delivers technical work directly rather than managing a team of direct reports",
+      "zhDef": "独立贡献者（不带直接下属、专注于技术产出的工程师，简称 IC）",
+      "example": "Advancing as a senior individual contributor requires multiplying the output of multiple teams rather than just writing more code.",
+      "docQuote": "Individual contributor interviews at L3-L4 focus on **can you write code and solve problems**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "multiply",
+      "term": "multiply",
+      "forms": [
+        "multiply",
+        "multipliers"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Engineering Levels & Scope",
+      "ukIpa": "/ˈmʌl.tɪ.plaɪ/",
+      "usIpa": "/ˈmʌl.tə.plaɪ/",
+      "enDef": "to increase the effectiveness, output, or impact of an organization many times over through leverage rather than solo effort",
+      "zhDef": "成倍放大；使（组织产出）倍增",
+      "example": "A Staff engineer's primary job is to multiply the velocity of neighboring teams by removing shared bottlenecks.",
+      "docQuote": "Staff+ interviews shift the focus to **can you multiply the output of an entire organization**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trade-off",
+      "term": "trade-off",
+      "forms": [
+        "trade-off",
+        "trade-offs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˈtreɪd.ɒf/",
+      "usIpa": "/ˈtreɪd.ɑːf/",
+      "enDef": "a balanced compromise in which you accept a disadvantage in one area in order to gain an advantage in another",
+      "zhDef": "权衡；取舍（为获得某方面收益而接受另一方面的代价）",
+      "example": "Every caching layer introduces a trade-off between read latency and data freshness.",
+      "docQuote": "Make sound trade-off decisions.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ambiguous",
+      "term": "ambiguous",
+      "forms": [
+        "ambiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/æmˈbɪɡ.ju.əs/",
+      "usIpa": "/æmˈbɪɡ.ju.əs/",
+      "enDef": "open to more than one interpretation; not clearly defined or bounded in scope",
+      "zhDef": "模糊的；边界不明确的；有歧义的",
+      "example": "Staff engineers thrive when handed an ambiguous business goal and asked to turn it into a concrete roadmap.",
+      "docQuote": "Break down ambiguous requirements into tasks.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cross-cutting",
+      "term": "cross-cutting",
+      "forms": [
+        "cross-cutting"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˌkrɒsˈkʌt.ɪŋ/",
+      "usIpa": "/ˌkrɑːsˈkʌt̬.ɪŋ/",
+      "enDef": "affecting or spanning multiple separate teams, services, or architectural layers simultaneously",
+      "zhDef": "横切的；跨团队（或跨系统边界）的",
+      "example": "Authentication and distributed tracing are classic cross-cutting concerns that belong in a shared platform.",
+      "docQuote": "Define architecture for cross-cutting systems.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "technical-debt",
+      "term": "technical debt",
+      "forms": [
+        "technical debt",
+        "tech debt"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˈtek.nɪ.kəl det/",
+      "usIpa": "/ˈtek.nɪ.kəl det/",
+      "enDef": "the implied future cost of rework caused by choosing an expedient or short-term engineering solution instead of a cleaner design",
+      "zhDef": "技术债（因追求短期交付而积累的后期重构与维护成本）",
+      "example": "We allocated twenty percent of each quarter to paying down high-interest technical debt in the billing pipeline.",
+      "docQuote": "Identify and resolve org-wide technical debt.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "consensus",
+      "term": "consensus",
+      "forms": [
+        "consensus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/kənˈsen.səs/",
+      "usIpa": "/kənˈsen.səs/",
+      "enDef": "a generally accepted opinion or decision reached by a group after discussion and compromise",
+      "zhDef": "共识；一致意见",
+      "example": "Building consensus across four autonomous teams required addressing each lead's reliability concerns in advance.",
+      "docQuote": "Build consensus among senior engineers with competing priorities.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stakeholder",
+      "term": "stakeholder",
+      "forms": [
+        "stakeholders",
+        "stakeholder"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈsteɪkˌhəʊl.dər/",
+      "usIpa": "/ˈsteɪkˌhoʊl.dɚ/",
+      "enDef": "a person, team, or group that has a vested interest in the outcome of a project or technical decision",
+      "zhDef": "利益相关方；干系人",
+      "example": "Aligning product and legal stakeholders early prevented a costly redesign right before launch.",
+      "docQuote": "Translate technical decisions for non-technical stakeholders.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "buy-in",
+      "term": "buy-in",
+      "forms": [
+        "buy-in"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈbaɪ.ɪn/",
+      "usIpa": "/ˈbaɪ.ɪn/",
+      "enDef": "genuine agreement and willingness from others to support and adopt a proposed plan or decision",
+      "zhDef": "认可；支持；达成买单意愿",
+      "example": "Securing buy-in from the three tech leads before the architecture review made the final approval effortless.",
+      "docQuote": "I proposed a unified platform, got buy-in from three tech leads, and led the migration that saved the org 6 months of duplicated effort.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "autonomy",
+      "term": "autonomy",
+      "forms": [
+        "autonomy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Organizational Design",
+      "ukIpa": "/ɔːˈtɒn.ə.mi/",
+      "usIpa": "/ɑːˈtɑː.nə.mi/",
+      "enDef": "the freedom and independence of a team or individual to make their own decisions and govern their own work",
+      "zhDef": "自主权；自治权",
+      "example": "Platform teams must strike a balance between enforcing global standards and preserving product team autonomy.",
+      "docQuote": "Two of the teams were initially resistant because they valued autonomy, so I structured the platform to allow team-specific configuration while standardizing the operational layer.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "failure-mode",
+      "term": "failure mode",
+      "forms": [
+        "failure mode"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈfeɪ.ljər məʊd/",
+      "usIpa": "/ˈfeɪl.jɚ moʊd/",
+      "enDef": "a specific manner or pattern in which a system, process, or interview answer breaks down or fails to meet expectations",
+      "zhDef": "故障模式；失效模式",
+      "example": "Before shipping the new queue consumer, we documented every failure mode including poison pills and downstream timeouts.",
+      "docQuote": "The most common failure mode. You describe implementing a system when the interviewer wants to hear how you **decided what to build, got alignment, and enabled others to execute**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "alignment",
+      "term": "alignment",
+      "forms": [
+        "alignment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/əˈlaɪn.mənt/",
+      "usIpa": "/əˈlaɪn.mənt/",
+      "enDef": "a state of shared understanding and coordinated agreement among teams working toward a common goal",
+      "zhDef": "对齐；协调一致",
+      "example": "Without early alignment on success metrics, two teams may build incompatible interfaces.",
+      "docQuote": "The most common failure mode. You describe implementing a system when the interviewer wants to hear how you **decided what to build, got alignment, and enabled others to execute**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "eviction"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Systems Architecture",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "the automated removal of cached items from memory according to a policy such as LRU or TTL when capacity or lifetime limits are reached",
+      "zhDef": "驱逐；淘汰（缓存达到容量上限或过期时移除条目）",
+      "example": "Aggressive cache eviction during peak traffic caused a stampede against the primary database.",
+      "docQuote": "I designed a caching layer using Redis with TTL-based eviction and wrote the client library.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "horizon",
+      "term": "horizon",
+      "forms": [
+        "horizon"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/həˈraɪ.zən/",
+      "usIpa": "/həˈraɪ.zən/",
+      "enDef": "the furthest point in future time over which a plan, forecast, or strategy is designed to apply",
+      "zhDef": "规划视野；时间跨度（如三年技术演进周期）",
+      "example": "A Staff engineer plans infrastructure investments on a two-to-three-year horizon rather than sprint by sprint.",
+      "docQuote": "**Set a technical vision** that aligns with business goals over a 1-3 year horizon",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "principled",
+      "term": "principled",
+      "forms": [
+        "principled"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˈprɪn.sə.pəld/",
+      "usIpa": "/ˈprɪn.sə.pəld/",
+      "enDef": "guided by explicit, consistent rules and objective criteria rather than personal bias or passing trends",
+      "zhDef": "有原则的；基于明确准则的",
+      "example": "She led a principled database evaluation comparing operational maturity, tail latency, and hiring availability.",
+      "docQuote": "**Evaluate technology choices** using principled frameworks rather than hype or familiarity",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "build-vs-buy",
+      "term": "build vs buy",
+      "forms": [
+        "build vs buy",
+        "Buy vs build"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/bɪld ˈvɜː.səs baɪ/",
+      "usIpa": "/bɪld ˈvɝː.səs baɪ/",
+      "enDef": "the strategic evaluation of whether to develop a software capability in-house or purchase a third-party or managed solution",
+      "zhDef": "自研与采购权衡（评估自行开发还是采用第三方商业/托管方案）",
+      "example": "Our build vs buy analysis showed that billing compliance was non-differentiating, so we adopted Stripe.",
+      "docQuote": "**Make build vs buy decisions** with clear reasoning",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "institutional-knowledge",
+      "term": "institutional knowledge",
+      "forms": [
+        "institutional knowledge"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "corporate",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˌɪn.stɪˈtjuː.ʃən.əl ˈnɒl.ɪdʒ/",
+      "usIpa": "/ˌɪn.stəˈtuː.ʃən.əl ˈnɑː.lɪdʒ/",
+      "enDef": "the accumulated understanding, rationale, and historical context held collectively by an organization and its documents",
+      "zhDef": "组织记忆；机构沉淀知识",
+      "example": "Recording ADRs ensures institutional knowledge survives even when founding engineers leave the team.",
+      "docQuote": "**Create Architecture Decision Records (ADRs)** that preserve institutional knowledge",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "superseded",
+      "term": "superseded",
+      "forms": [
+        "Superseded"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˌsuː.pəˈsiː.dɪd/",
+      "usIpa": "/ˌsuː.pɚˈsiː.dɪd/",
+      "enDef": "replaced by a newer, more authoritative document, standard, or architecture decision",
+      "zhDef": "已取代的；已废弃更新的（常见于 RFC/ADR 状态）",
+      "example": "We marked the 2022 authentication RFC as Superseded once the zero-trust gateway proposal was accepted.",
+      "docQuote": "**Status:** Draft | In Review | Accepted | Rejected | Superseded",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "mitigation",
+      "term": "mitigation",
+      "forms": [
+        "Mitigation",
+        "mitigation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Execution & Risk Management",
+      "ukIpa": "/ˌmɪt.ɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌmɪt̬.əˈɡeɪ.ʃən/",
+      "enDef": "an action or safeguard designed to reduce the severity, likelihood, or impact of an identified risk",
+      "zhDef": "缓解措施；风险缓释方案",
+      "example": "Each accepted architectural risk in the RFC must be paired with a concrete mitigation and owner.",
+      "docQuote": "| Trade-off     | Accepted Risk         | Mitigation         |",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "rollback",
+      "term": "rollback",
+      "forms": [
+        "rollback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Execution & Risk Management",
+      "ukIpa": "/ˈrəʊl.bæk/",
+      "usIpa": "/ˈroʊl.bæk/",
+      "enDef": "the process of reverting a system, deployment, or database migration back to a previous known-good state",
+      "zhDef": "回滚（将系统或变更恢复到上一个稳定版本）",
+      "example": "Before starting a dual-write migration, verify that your rollback procedure works without data loss.",
+      "docQuote": "Phases, rollback strategy, feature flags.",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "feature-flag",
+      "term": "feature flag",
+      "forms": [
+        "feature flags"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Execution & Risk Management",
+      "ukIpa": "/ˈfiː.tʃər flæɡ/",
+      "usIpa": "/ˈfiː.tʃɚ flæɡ/",
+      "enDef": "a runtime configuration switch that enables or disables a software capability without deploying new code",
+      "zhDef": "功能开关（无需重新部署即可动态控制功能启停的配置机制）",
+      "example": "Using feature flags allowed us to roll out the new checkout flow to one percent of traffic first.",
+      "docQuote": "Phases, rollback strategy, feature flags.",
+      "sourceModule": "01-TECHNICAL-STRATEGY"
+    },
+    {
+      "id": "mandate",
+      "term": "mandate",
+      "forms": [
+        "mandate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/mænˈdeɪt/",
+      "usIpa": "/ˈmæn.deɪt/",
+      "enDef": "to officially order or require teams to adopt a rule, tool, or process by virtue of authority",
+      "zhDef": "强制要求；下令推行",
+      "example": "Because Staff engineers lack direct reporting authority, they cannot mandate adoption and must earn it through value.",
+      "docQuote": "You cannot mandate adoption.",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "coalition",
+      "term": "coalition",
+      "forms": [
+        "coalitions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˌkəʊ.əˈlɪʃ.ən/",
+      "usIpa": "/ˌkoʊ.əˈlɪʃ.ən/",
+      "enDef": "a temporary or strategic alliance of different teams or leaders working together to advance a shared initiative",
+      "zhDef": "联盟；跨团队阵营",
+      "example": "She built a coalition of product leads and SREs before pitching the reliability initiative to the VP.",
+      "docQuote": "You must persuade, build coalitions, and sometimes compromise -- all while maintaining strong technical conviction.",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "escalate",
+      "term": "escalate",
+      "forms": [
+        "escalating"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈes.kə.leɪt/",
+      "usIpa": "/ˈes.kə.leɪt/",
+      "enDef": "to refer an unresolved disagreement or urgent issue upward to higher management for arbitration",
+      "zhDef": "升级（将争议或问题提交给更高层级裁决）",
+      "example": "Instead of escalating prematurely, we wrote a shared decision matrix that resolved the deadlock between both teams.",
+      "docQuote": "**Navigate disagreements** productively without escalating or capitulating",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "capitulate",
+      "term": "capitulate",
+      "forms": [
+        "capitulating"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/kəˈpɪtʃ.ə.leɪt/",
+      "usIpa": "/kəˈpɪtʃ.ə.leɪt/",
+      "enDef": "to stop resisting and surrender to another party's position, often at the expense of technical quality",
+      "zhDef": "屈服；让步妥协",
+      "example": "Good technical leadership means compromising on non-essentials without capitulating on core invariants.",
+      "docQuote": "**Navigate disagreements** productively without escalating or capitulating",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "manage-up",
+      "term": "manage up",
+      "forms": [
+        "Manage up",
+        "Managing Up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈmæn.ɪdʒ ʌp/",
+      "usIpa": "/ˈmæn.ɪdʒ ʌp/",
+      "enDef": "to proactively communicate and frame information for senior leadership in terms of business outcomes and strategic priorities",
+      "zhDef": "向上管理（以管理层关心的业务结果和战略视角有效沟通）",
+      "example": "To manage up effectively, translate database latency numbers into checkout conversion impact.",
+      "docQuote": "**Manage up** by framing technical decisions in terms leadership cares about",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "disagree-and-commit",
+      "term": "disagree and commit",
+      "forms": [
+        "disagree and commit"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˌdɪs.əˈɡriː ənd kəˈmɪt/",
+      "usIpa": "/ˌdɪs.əˈɡriː ənd kəˈmɪt/",
+      "enDef": "to voice an honest objection during debate, and once a final decision is made against your view, support its execution wholeheartedly",
+      "zhDef": "保留意见但全力执行（充分表达异议后，一旦拍板便全心投入落地）",
+      "example": "Even though I preferred a monolith initially, I chose to disagree and commit so our teams could ship the service split on schedule.",
+      "docQuote": "**Apply \"disagree and commit\"** when the decision goes against your recommendation",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "credibility",
+      "term": "credibility",
+      "forms": [
+        "credibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˌkred.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌkred.əˈbɪl.ə.ti/",
+      "enDef": "the quality of being trusted and respected by peers because of demonstrated judgment and past execution",
+      "zhDef": "公信力；技术威信",
+      "example": "Delivering the painful migration smoothly earned her the credibility needed to reshape the org's API standards.",
+      "docQuote": "Influences team-level decisions through technical credibility.",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "benchmark",
+      "term": "benchmark",
+      "forms": [
+        "Benchmark"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/ˈbentʃ.mɑːk/",
+      "usIpa": "/ˈbentʃ.mɑːrk/",
+      "enDef": "to measure and compare the performance of competing systems against a standardized workload or baseline",
+      "zhDef": "进行基准测试；对标测评",
+      "example": "We decided to benchmark both Kafka and Pulsar under realistic peak-hour message sizes before choosing.",
+      "docQuote": "Benchmark alternatives with real workloads, not theoretical analysis",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "proof-of-concept",
+      "term": "proof-of-concept",
+      "forms": [
+        "proof-of-concept"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˌpruːf əv ˈkɒn.sept/",
+      "usIpa": "/ˌpruːf əv ˈkɑːn.sept/",
+      "enDef": "a small, time-limited prototype built to verify that an architectural idea or integration works in practice",
+      "zhDef": "概念验证（简称 PoC，用于验证方案可行性的最小原型）",
+      "example": "A two-day proof-of-concept settled the debate over whether gRPC streaming worked behind our corporate proxy.",
+      "docQuote": "Build a minimal proof-of-concept before the debate, not after",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "skeptic",
+      "term": "skeptic",
+      "forms": [
+        "skeptics"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈskep.tɪk/",
+      "usIpa": "/ˈskep.tɪk/",
+      "enDef": "a stakeholder or engineer who doubts the value, feasibility, or safety of a proposed change",
+      "zhDef": "持怀疑态度者；质疑者",
+      "example": "Inviting the loudest skeptics to the live demo turned their objections into concrete design improvements.",
+      "docQuote": "Demonstrate it in a live session where skeptics can ask questions",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "advocate",
+      "term": "advocate",
+      "forms": [
+        "advocates"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Influence & Alignment",
+      "ukIpa": "/ˈæd.və.kət/",
+      "usIpa": "/ˈæd.və.kət/",
+      "enDef": "a person who actively supports and speaks in favor of a proposal or technical direction",
+      "zhDef": "倡导者；支持者",
+      "example": "Early 1:1 conversations converted hesitant leads into vocal advocates during the RFC review.",
+      "docQuote": "When you present, they are already advocates rather than skeptics.",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "reversible",
+      "term": "reversible",
+      "forms": [
+        "reversible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Technical Strategy & Architecture",
+      "ukIpa": "/rɪˈvɜː.sə.bəl/",
+      "usIpa": "/rɪˈvɝː.sə.bəl/",
+      "enDef": "capable of being undone or rolled back without permanent damage or prohibitive cost",
+      "zhDef": "可逆的（双向门决策，出错后可低成本撤回）",
+      "example": "Treat reversible two-way-door decisions lightly so teams can move fast, and reserve heavy review for irreversible bets.",
+      "docQuote": "Large, scary changes get rejected. Small, reversible steps get approved.",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "pilot",
+      "term": "pilot",
+      "forms": [
+        "pilot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "corporate",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˈpaɪ.lət/",
+      "usIpa": "/ˈpaɪ.lət/",
+      "enDef": "a small-scale, controlled trial run of a new system or process before committing to a full-scale rollout",
+      "zhDef": "试点项目；小范围试运行",
+      "example": "We ran a thirty-day pilot with one non-critical service before rolling out the new deployment pipeline org-wide.",
+      "docQuote": "Propose a pilot or proof-of-concept rather than a full migration",
+      "sourceModule": "02-INFLUENCING-WITHOUT-AUTHORITY"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottlenecks",
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "System Thinking & Operations",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a single constrained component, process, or team that limits the overall throughput of an entire system or organization",
+      "zhDef": "瓶颈（制约整体吞吐或交付速度的关键环节）",
+      "example": "Centralized schema reviews became an organizational bottleneck that delayed every product launch by a week.",
+      "docQuote": "Staff+ engineers are expected to identify bottlenecks that no single team owns, make trade-offs that span organizational boundaries, and design solutions that optimize for the whole, not just their part.",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "upstream-downstream",
+      "term": "upstream / downstream",
+      "forms": [
+        "upstream/downstream"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "System Thinking & Operations",
+      "ukIpa": "/ˌʌpˈstriːm ˈdaʊn.striːm/",
+      "usIpa": "/ˌʌpˈstriːm ˈdaʊn.striːm/",
+      "enDef": "referring respectively to systems or teams that produce inputs a service depends on, versus those that consume its outputs",
+      "zhDef": "上游/下游（依赖链中提供输入的服务方与消费输出的服务方）",
+      "example": "Before changing the event schema, map every upstream producer and downstream analytics consumer.",
+      "docQuote": "Identifies upstream/downstream dependencies.",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "outage",
+      "term": "outage",
+      "forms": [
+        "outages"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈaʊ.tɪdʒ/",
+      "usIpa": "/ˈaʊ.t̬ɪdʒ/",
+      "enDef": "a period during which a service, network, or infrastructure component is unavailable or fails to function",
+      "zhDef": "宕机；服务中断",
+      "example": "Proactive capacity planning prevented holiday traffic spikes from turning into customer-facing outages.",
+      "docQuote": "**Plan capacity** ahead of demand, not in response to outages",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "postmortem",
+      "term": "postmortem",
+      "forms": [
+        "postmortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "a structured, blameless review conducted after an incident to uncover root causes and systemic preventions",
+      "zhDef": "事后复盘（故障发生后的无指责根因分析与改进机制）",
+      "example": "A blameless postmortem focuses on missing guardrails in tooling rather than blaming the on-call engineer.",
+      "docQuote": "**Drive incident management and postmortem culture** that produces systemic improvement",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "error-budget",
+      "term": "error budget",
+      "forms": [
+        "error budgets"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈer.ər ˈbʌdʒ.ɪt/",
+      "usIpa": "/ˈer.ɚ ˈbʌdʒ.ɪt/",
+      "enDef": "the maximum allowable amount of unreliability or downtime derived from an SLO before feature launches pause for reliability work",
+      "zhDef": "错误预算（根据 SLO 算出的允许故障/不可用额度，用于平衡迭代速度与稳定性）",
+      "example": "Once the payments service exhausted its monthly error budget, the team froze new features to fix flaky retries.",
+      "docQuote": "**Define and manage SLOs, SLIs, and error budgets** that balance reliability with velocity",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "observability",
+      "term": "observability",
+      "forms": [
+        "Observability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+      "usIpa": "/əbˌzɝː.vəˈbɪl.ə.ti/",
+      "enDef": "the degree to which a system's internal state can be inferred from its external telemetry such as logs, metrics, and traces",
+      "zhDef": "可观测性（通过日志、指标、链路追踪等外部信号洞察系统内部状态的能力）",
+      "example": "Investing in distributed observability cut our mean time to resolution from two hours to twelve minutes.",
+      "docQuote": "Compute / Storage / Networking / Observability",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "throughput",
+      "term": "throughput",
+      "forms": [
+        "throughput"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "System Thinking & Operations",
+      "ukIpa": "/ˈθruː.pʊt/",
+      "usIpa": "/ˈθruː.pʊt/",
+      "enDef": "the rate at which a system or engineering organization processes work or delivers completed output over time",
+      "zhDef": "吞吐量（系统或组织在单位时间内处理任务的总量）",
+      "example": "Optimizing local coding speed does not raise organizational throughput if code reviews sit idle for three days.",
+      "docQuote": "Every engineering organization has one (or a few) constraints that limit overall throughput.",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "firefighting",
+      "term": "firefighting",
+      "forms": [
+        "firefighting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈfaɪəˌfaɪ.tɪŋ/",
+      "usIpa": "/ˈfaɪrˌfaɪ.t̬ɪŋ/",
+      "enDef": "spending time reactively putting out urgent production crises rather than addressing their underlying systemic causes",
+      "zhDef": "救火（被动应对突发线上故障而非解决根本问题）",
+      "example": "Without automated canary rollbacks, on-call engineers stay trapped in constant firefighting.",
+      "docQuote": "Underinvestment in reliability, no error budgets, reactive firefighting",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "System Thinking & Operations",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "competition among multiple processes, threads, or teams for the same limited shared resource",
+      "zhDef": "资源竞争；争用",
+      "example": "Shared staging environments suffered from severe contention whenever two teams ran load tests simultaneously.",
+      "docQuote": "Manual provisioning, shared environments with contention",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "point-solution",
+      "term": "point solution",
+      "forms": [
+        "point solution"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "corporate",
+      "domain": "System Thinking & Operations",
+      "ukIpa": "/pɔɪnt səˈluː.ʃən/",
+      "usIpa": "/pɔɪnt səˈluː.ʃən/",
+      "enDef": "a narrow fix built for one isolated symptom or team rather than addressing the broader systemic problem",
+      "zhDef": "单点方案；局部权宜之计",
+      "example": "Adding another retry loop was a point solution; the real fix was introducing idempotency keys across the API.",
+      "docQuote": "**I proposed...** (a systemic fix, not a point solution)",
+      "sourceModule": "03-SYSTEM-THINKING"
+    },
+    {
+      "id": "amplify",
+      "term": "amplify",
+      "forms": [
+        "amplify"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˈæm.plɪ.faɪ/",
+      "usIpa": "/ˈæm.plɪ.faɪ/",
+      "enDef": "to increase the reach, effectiveness, and growth of the engineers around you",
+      "zhDef": "放大；增强（周围工程师的能力与影响力）",
+      "example": "Great Staff engineers amplify their teammates by pairing on hard problems and writing clear design templates.",
+      "docQuote": "At Staff+ levels, your impact is measured not just by what you build but by how much you amplify the people around you.",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "gatekeeping",
+      "term": "gatekeeping",
+      "forms": [
+        "gatekeeping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "corporate",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˈɡeɪtˌkiː.pɪŋ/",
+      "usIpa": "/ˈɡeɪtˌkiː.pɪŋ/",
+      "enDef": "controlling or restricting access and approvals in a rigid, obstructive way rather than enabling and teaching others",
+      "zhDef": "设卡把关；守门式审查（过度阻拦而非赋能）",
+      "example": "Distinguishing blocking defects from non-blocking suggestions turns code review from gatekeeping into mentorship.",
+      "docQuote": "**Use code review as a teaching tool**, not a gatekeeping mechanism",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "sponsorship",
+      "term": "sponsorship",
+      "forms": [
+        "sponsorship"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˈspɒn.sə.ʃɪp/",
+      "usIpa": "/ˈspɑːn.sɚ.ʃɪp/",
+      "enDef": "actively advocating for a colleague's advancement and putting them forward for high-visibility projects and promotions",
+      "zhDef": "举荐；职业赞助（在关键场合为他人争取高可见度机会与晋升）",
+      "example": "Mentorship gives advice behind closed doors, whereas sponsorship puts someone's name forward when opportunities arise.",
+      "docQuote": "**Distinguish between sponsorship and mentorship** and practice both",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "psychological-safety",
+      "term": "psychological safety",
+      "forms": [
+        "psychological safety"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "corporate",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˌsaɪ.kəˈlɒdʒ.ɪ.kəl ˈseɪf.ti/",
+      "usIpa": "/ˌsaɪ.kəˈlɑː.dʒɪ.kəl ˈseɪf.ti/",
+      "enDef": "a shared team climate in which people feel safe to speak up, admit mistakes, and ask questions without fear of humiliation",
+      "zhDef": "心理安全感（团队成员敢于坦诚质疑、承认错误而不怕被惩罚的氛围）",
+      "example": "Publicly shaming someone in a design review destroys psychological safety for the entire room.",
+      "docQuote": "**Create psychological safety** so engineers take risks and learn from failure",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "underperformer",
+      "term": "underperformer",
+      "forms": [
+        "underperformers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˌʌn.də.pəˈfɔː.mər/",
+      "usIpa": "/ˌʌn.dɚ.pɚˈfɔːr.mɚ/",
+      "enDef": "a team member whose output or collaboration consistently falls short of the expectations for their level",
+      "zhDef": "绩效不达标者；表现欠佳的成员",
+      "example": "Addressing underperformers with clear, timely SBI feedback gives them a fair chance to course-correct.",
+      "docQuote": "**Handle underperformers** with clarity and compassion",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "actionable",
+      "term": "actionable",
+      "forms": [
+        "actionable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˈæk.ʃən.ə.bəl/",
+      "usIpa": "/ˈæk.ʃən.ə.bəl/",
+      "enDef": "specific and concrete enough to be acted upon immediately to change behavior or fix a problem",
+      "zhDef": "可落地的；有明确行动指向的",
+      "example": "Vague praise feels nice, but actionable feedback tells an engineer exactly which habit to repeat.",
+      "docQuote": "SBI (Situation-Behavior-Impact) is the most effective model for giving feedback that is specific, actionable, and non-threatening.",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "guard-clause",
+      "term": "guard clause",
+      "forms": [
+        "guard clause"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ɡɑːd klɔːz/",
+      "usIpa": "/ɡɑːrd klɔːz/",
+      "enDef": "an early conditional check at the start of a function that returns or throws immediately on invalid input to avoid deep nesting",
+      "zhDef": "卫语句（在函数开头提前校验并退出以减少嵌套的条件分支）",
+      "example": "Adding a guard clause for null payloads made the handler far easier to read and test.",
+      "docQuote": "Consider adding a guard clause -- here is an example from our codebase: [link]",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "refactor",
+      "term": "refactor",
+      "forms": [
+        "refactored"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Mentoring & People Development",
+      "ukIpa": "/ˌriːˈfæk.tər/",
+      "usIpa": "/ˌriːˈfæk.tɚ/",
+      "enDef": "to restructure existing source code to improve readability and maintainability without altering its external behavior",
+      "zhDef": "重构（在不改变外部行为的前提下优化代码内部结构）",
+      "example": "We refactored the monolithic parser into three pure functions so each stage could be unit-tested.",
+      "docQuote": "\"This needs to be refactored\"",
+      "sourceModule": "04-MENTORING-GROWING-ENGINEERS"
+    },
+    {
+      "id": "tractable",
+      "term": "tractable",
+      "forms": [
+        "tractable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˈtræk.tə.bəl/",
+      "usIpa": "/ˈtræk.tə.bəl/",
+      "enDef": "easy to manage, reason about, and solve because a large problem has been decomposed into bounded pieces",
+      "zhDef": "易处理的；可驾驭的；可拆解推进的",
+      "example": "Separating data backfill from live traffic cutover turned a daunting migration into tractable milestones.",
+      "docQuote": "**Break down ambiguous problems** into tractable workstreams",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "workstream",
+      "term": "workstream",
+      "forms": [
+        "workstreams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˈwɜːk.striːm/",
+      "usIpa": "/ˈwɝːk.striːm/",
+      "enDef": "a distinct, parallel track of related tasks within a larger cross-team program",
+      "zhDef": "工作流；并行子项目线",
+      "example": "We split the multi-region launch into three independent workstreams with weekly dependency syncs.",
+      "docQuote": "**Coordinate parallel workstreams** across teams",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "big-bang",
+      "term": "big-bang",
+      "forms": [
+        "big-bang",
+        "Big-bang"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˌbɪɡˈbæŋ/",
+      "usIpa": "/ˌbɪɡˈbæŋ/",
+      "enDef": "attempting to ship or cut over an entire large system all at once rather than in incremental stages",
+      "zhDef": "大爆炸式的；一次性全量切换的",
+      "example": "Big-bang releases concentrate months of integration risk into a single weekend.",
+      "docQuote": "**Scope projects** to deliver incremental value, not big-bang releases",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "unblock",
+      "term": "unblock",
+      "forms": [
+        "Unblock",
+        "Unblocks"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ʌnˈblɒk/",
+      "usIpa": "/ʌnˈblɑːk/",
+      "enDef": "to remove technical, organizational, or decision-making obstacles that prevent other engineers from making progress",
+      "zhDef": "疏通阻塞；扫清障碍",
+      "example": "A Staff engineer often creates the highest leverage simply by unblocking three stalled teams in an afternoon.",
+      "docQuote": "**Unblock others** as a primary function of your role",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "de-risk",
+      "term": "de-risk",
+      "forms": [
+        "de-risked"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Execution & Risk Management",
+      "ukIpa": "/ˌdiːˈrɪsk/",
+      "usIpa": "/ˌdiːˈrɪsk/",
+      "enDef": "to reduce uncertainty or potential failure in a project early by validating critical assumptions first",
+      "zhDef": "降低风险；提前排雷",
+      "example": "Running a shadow traffic replay in week two de-risked the hardest part of the database migration.",
+      "docQuote": "Never cut below the Walking Skeleton -- if you cannot ship end-to-end, you have not de-risked the architecture.",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "walking-skeleton",
+      "term": "walking skeleton",
+      "forms": [
+        "Walking Skeleton"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˈwɔː.kɪŋ ˈskel.ɪ.tən/",
+      "usIpa": "/ˈwɑː.kɪŋ ˈskel.ə.tən/",
+      "enDef": "the thinnest possible end-to-end working implementation of a system that exercises all architectural boundaries",
+      "zhDef": "行走骨架（打通端到端全链路、验证架构集成点的最薄可运行版本）",
+      "example": "Shipping a walking skeleton in the first ten days proved our auth, gateway, and storage layers worked together.",
+      "docQuote": "Never cut below the Walking Skeleton -- if you cannot ship end-to-end, you have not de-risked the architecture.",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "timeboxed",
+      "term": "timeboxed",
+      "forms": [
+        "Timeboxed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˈtaɪm.bɒkst/",
+      "usIpa": "/ˈtaɪm.bɑːkst/",
+      "enDef": "strictly limited to a fixed, predetermined duration to prevent open-ended exploration",
+      "zhDef": "限定时间盒的（严格限定周期以防无限期探索）",
+      "example": "We ran a timeboxed one-week spike to test whether WebAssembly met our browser latency budget.",
+      "docQuote": "| **Timeboxed spike**       | Highest-risk element is unclear                      | Spend 1 week building a proof-of-concept for the riskiest part. Learn before committing.         |",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "environment-drift",
+      "term": "environment drift",
+      "forms": [
+        "environment drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ɪnˈvaɪ.rən.mənt drɪft/",
+      "usIpa": "/ɪnˈvaɪ.rən.mənt drɪft/",
+      "enDef": "the gradual divergence in configuration, dependencies, or state between staging, testing, and production environments",
+      "zhDef": "环境漂移（测试、预发与生产环境配置逐渐不一致的现象）",
+      "example": "Reproducible containers eliminated the environment drift that used to break deploys every Friday.",
+      "docQuote": "'Flaky tests (40%), environment drift (35%), deploy script races (25%)'",
+      "sourceModule": "05-EXECUTION-DELIVERY"
+    },
+    {
+      "id": "holistic",
+      "term": "holistic",
+      "forms": [
+        "Holistic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Formats & Assessment",
+      "ukIpa": "/həˈlɪs.tɪk/",
+      "usIpa": "/hoʊˈlɪs.tɪk/",
+      "enDef": "evaluating a candidate or system as an interconnected whole rather than judging isolated parts separately",
+      "zhDef": "全局性的；整体视角的",
+      "example": "The hiring committee conducts a holistic review across coding, architecture, and leadership signals.",
+      "docQuote": "Holistic assessment. Fills gaps from other rounds.",
+      "sourceModule": "06-INTERVIEW-FORMATS"
+    },
+    {
+      "id": "bar-raiser",
+      "term": "bar raiser",
+      "forms": [
+        "Bar Raiser"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Interview Formats & Assessment",
+      "ukIpa": "/bɑː ˈreɪ.zər/",
+      "usIpa": "/bɑːr ˈreɪ.zɚ/",
+      "enDef": "an independent, calibrated interviewer from outside the hiring team tasked with upholding company-wide hiring standards",
+      "zhDef": "抬杠官；标准把关人（独立于招聘团队、负责守住公司人才标准的面试官）",
+      "example": "The Bar Raiser probed deeper into cross-team conflict because earlier rounds had focused mostly on architecture.",
+      "docQuote": "\"Bar Raiser\" round from a different org.",
+      "sourceModule": "06-INTERVIEW-FORMATS"
+    },
+    {
+      "id": "probing",
+      "term": "probing",
+      "forms": [
+        "probing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Formats & Assessment",
+      "ukIpa": "/ˈprəʊ.bɪŋ/",
+      "usIpa": "/ˈproʊ.bɪŋ/",
+      "enDef": "asking incisive, follow-up questions designed to test the true depth of someone's knowledge and reasoning",
+      "zhDef": "深入探究的；追问到底的",
+      "example": "Expect probing questions about why you rejected alternative designs and what failed after launch.",
+      "docQuote": "The interviewer asks probing questions about your design decisions, trade-offs, and lessons learned.",
+      "sourceModule": "06-INTERVIEW-FORMATS"
+    },
+    {
+      "id": "runbook",
+      "term": "runbook",
+      "forms": [
+        "runbooks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈrʌn.bʊk/",
+      "usIpa": "/ˈrʌn.bʊk/",
+      "enDef": "a documented, step-by-step operational guide for diagnosing and resolving recurring production alerts or incidents",
+      "zhDef": "运维手册；应急操作指南",
+      "example": "Every new alert must link to an up-to-date runbook so any on-call engineer can mitigate it at 3 a.m.",
+      "docQuote": "Core to the design (SLOs, on-call, runbooks)",
+      "sourceModule": "06-INTERVIEW-FORMATS"
+    }
+  ]
+}

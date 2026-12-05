@@ -1,0 +1,1147 @@
+{
+  "category": "ai-staff-interview-prep",
+  "title": "AI Staff Interview Prep Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Staff+ AI platform architecture, LLM gateway backpressure, prefix-cache economics, HITL guardrails, and executive compensation negotiation.",
+  "entries": [
+    {
+      "id": "synthesize",
+      "term": "synthesize",
+      "forms": [
+        "synthesizes",
+        "synthesizing",
+        "synthesize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈsɪn.θə.saɪz/",
+      "usIpa": "/ˈsɪn.θə.saɪz/",
+      "enDef": "to combine separate ideas, experiences, or data points into a coherent, unified whole",
+      "zhDef": "综合；整合（将分散的经历或观点提炼为统一的体系）",
+      "example": "A Staff candidate must synthesize years of disparate backend projects into one clear architectural thesis.",
+      "docQuote": "Rather than treating career transitions across backend, distributed FinTech, cloud-native SaaS, and multi-agent infrastructure as separate chapters, this playbook synthesizes a 9+ year polyglot engineering trajectory into a single high-leverage Staff narrative.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "polyglot",
+      "term": "polyglot",
+      "forms": [
+        "polyglot",
+        "Polyglot"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈpɒl.ɪ.ɡlɒt/",
+      "usIpa": "/ˈpɑː.li.ɡlɑːt/",
+      "enDef": "knowing, using, or written in several different programming languages or natural languages",
+      "zhDef": "多语言的；掌握多种编程语言的",
+      "example": "Our polyglot platform team writes control-plane services in Python and low-latency proxies in Go.",
+      "docQuote": "A common trap for experienced engineers who have worked across Java, Python, Golang, and TypeScript in five companies is narrating their resume chronologically like a laundry list",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "standardized, repetitive sections of code or text that are reused across many contexts with little or no change",
+      "zhDef": "样板代码；千篇一律的常规代码",
+      "example": "Consolidating telemetry into a shared SDK eliminated hundreds of lines of boilerplate across microservices.",
+      "docQuote": "In 2027, foundation models write boilerplate CRUD services in seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "recalibrate",
+      "term": "recalibrate",
+      "forms": [
+        "recalibrated"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˌriːˈkæl.ɪ.breɪt/",
+      "usIpa": "/ˌriːˈkæl.ə.breɪt/",
+      "enDef": "to adjust a standard, instrument, or evaluation criterion to reflect new conditions or requirements",
+      "zhDef": "重新校准；重新调整（评估标准或方向）",
+      "example": "Engineering leadership recalibrated the promotion rubric to reward cross-team platform adoption.",
+      "docQuote": "Hiring committees at Foreign MNCs, frontier AI labs, and global tech hubs have recalibrated L6+ rubrics around stateful non-deterministic systems, token unit economics, multi-agent safety boundaries, and cross-team platform leverage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "LLM Gateways & Streaming",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "a flow-control mechanism in which a slow downstream consumer signals an upstream producer to pause or slow data emission so buffers do not overflow",
+      "zhDef": "背压（下游消费缓慢时向上游传递减速信号以防内存溢出的流控机制）",
+      "example": "Without bounded backpressure, a stalled mobile client can cause the streaming gateway to OOM.",
+      "docQuote": "Async streaming state machines, bounded backpressure queues, retry/fallback middleware, multi-file codebase debugging",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "down-level",
+      "term": "down-level",
+      "forms": [
+        "Down-Level",
+        "down-level"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˈdaʊnˌlev.əl/",
+      "usIpa": "/ˈdaʊnˌlev.əl/",
+      "enDef": "to hire or evaluate a candidate at a lower seniority grade than the one they originally interviewed for",
+      "zhDef": "降级录用；定级下调",
+      "example": "Focusing only on coding details without discussing org-wide trade-offs often triggers a down-level to Senior.",
+      "docQuote": "What Separates L6 Pass from L5 Down-Level",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "exfiltrate",
+      "term": "exfiltrate",
+      "forms": [
+        "exfiltrate",
+        "exfiltrating"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/eksˈfɪl.treɪt/",
+      "usIpa": "/eksˈfɪl.treɪt/",
+      "enDef": "to covertly and unauthorizedly transfer sensitive data out of a protected computer system or network",
+      "zhDef": "秘密窃取并外传（数据）；数据渗出",
+      "example": "Egress domain allowlists prevent prompt-injected agents from exfiltrating repository secrets to external servers.",
+      "docQuote": "Proving how a compromised or prompt-injected agent cannot exfiltrate sibling workspace data or raw credentials",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unit-economics",
+      "term": "unit economics",
+      "forms": [
+        "unit economics"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "AI Economics & FinOps",
+      "ukIpa": "/ˈjuː.nɪt ˌek.əˈnɒm.ɪks/",
+      "usIpa": "/ˈjuː.nɪt ˌiː.kəˈnɑː.mɪks/",
+      "enDef": "the direct revenues and variable costs associated with a single fundamental unit of a business or workload",
+      "zhDef": "单位经济效益（单次任务或单个用户的成本与收益模型）",
+      "example": "Tracking cost per resolved support ticket gives a much clearer view of AI unit economics than raw token counts.",
+      "docQuote": "Tying observability directly to unit economics (cost per completed task, not cost per API call) and automated quality gates",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck",
+        "bottlenecks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.təl.nek/",
+      "enDef": "a point of congestion in a system or process that limits overall throughput or slows progress",
+      "zhDef": "瓶颈；阻塞点",
+      "example": "Holding database connections open during external HTTP calls quickly became our primary scalability bottleneck.",
+      "docQuote": "Showing how your platform primitive eliminated duplicated effort across 3+ engineering teams without becoming a bottleneck",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "laundry-list",
+      "term": "laundry list",
+      "forms": [
+        "laundry list"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈlɔːn.dri lɪst/",
+      "usIpa": "/ˈlɑːn.dri lɪst/",
+      "enDef": "a long, tedious, and unorganized enumeration of items or accomplishments without a unifying theme",
+      "zhDef": "流水账式的冗长清单",
+      "example": "Instead of reciting a laundry list of frameworks, explain the architectural problem each system solved.",
+      "docQuote": "A common trap for experienced engineers who have worked across Java, Python, Golang, and TypeScript in five companies is narrating their resume chronologically like a laundry list",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ergonomics",
+      "term": "ergonomics",
+      "forms": [
+        "ergonomics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˌɜː.ɡəˈnɒm.ɪks/",
+      "usIpa": "/ˌɝː.ɡəˈnɑː.mɪks/",
+      "enDef": "the degree to which a tool, API, or SDK is intuitive, low-friction, and pleasant for developers to use",
+      "zhDef": "人机工程学；（延伸指 API/SDK 的）开发体验与易用性",
+      "example": "Good SDK ergonomics drive voluntary adoption across product teams without top-down mandates.",
+      "docQuote": "Modern AI platforms fail not because engineers cannot call an LLM endpoint, but because they lack distributed database discipline, financial ledger rigor, async worker orchestration, and developer SDK ergonomics",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "starvation",
+      "term": "starvation",
+      "forms": [
+        "starvation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/stɑːˈveɪ.ʃən/",
+      "usIpa": "/stɑːrˈveɪ.ʃən/",
+      "enDef": "a condition in which a process or tenant is perpetually denied access to shared resources such as CPU, locks, or database connections",
+      "zhDef": "资源饥饿（进程或租户长期无法获取所需系统资源）",
+      "example": "Long-running streaming queries caused connection-pool starvation for all short transactional endpoints.",
+      "docQuote": "Proves battle-tested mastery of Little's Law, connection-pool starvation, and financial correctness—the exact discipline needed to keep 45s LLM SSE streams from exhausting PostgreSQL pools",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "idempotency",
+        "Idempotency",
+        "idempotent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property of an operation whereby executing it multiple times with the same key produces the same state as executing it once",
+      "zhDef": "幂等性（同一操作重复执行多次与执行一次结果完全一致的性质）",
+      "example": "Deterministic idempotency keys ensure that payment webhook retries never double-credit a user's wallet.",
+      "docQuote": "Proves ability to tame flaky real-world I/O boundaries via idempotency, state machines, and zero-downtime schema migration",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "culmination",
+      "term": "culmination",
+      "forms": [
+        "culmination"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˌkʌl.mɪˈneɪ.ʃən/",
+      "usIpa": "/ˌkʌl.məˈneɪ.ʃən/",
+      "enDef": "the highest point, climax, or final outcome of a long series of developments or efforts",
+      "zhDef": "顶点；集大成之作；最终成果",
+      "example": "Architecting the enterprise AI gateway was the culmination of nine years of distributed systems work.",
+      "docQuote": "The culmination thesis: operating at Staff scope across SDK (apple-fuyao-sdk), gateway data plane, governance control plane, observability, and operator console",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cardinality",
+      "term": "cardinality",
+      "forms": [
+        "cardinality",
+        "high-cardinality",
+        "low-cardinality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Observability & Telemetry",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti/",
+      "usIpa": "/ˌkɑːr.dəˈnæl.ə.ti/",
+      "enDef": "the number of distinct values in a dataset or metric label dimension, which directly impacts index and time-series memory cost",
+      "zhDef": "基数（数据列或指标标签中不同取值的数量）",
+      "example": "Attaching raw user IDs as Prometheus labels creates unbounded cardinality and crashes the TSDB.",
+      "docQuote": "emit structured EMF logs so high-cardinality actor_id stays queryable without exploding metric time-series",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "strangler-fig",
+      "term": "strangler fig",
+      "forms": [
+        "Strangler-fig",
+        "Strangler"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˈstræŋ.ɡlər fɪɡ/",
+      "usIpa": "/ˈstræŋ.ɡlɚ fɪɡ/",
+      "enDef": "an incremental migration pattern where new components gradually replace legacy functionality route by route until the old system can be retired",
+      "zhDef": "绞杀者模式（逐路由渐进替换旧系统直至完全下线的零停机重构模式）",
+      "example": "We used a strangler-fig migration to move the console onto TanStack Query without freezing feature work.",
+      "docQuote": "Strangler-fig route-by-route cutover backed by OpenAPI contract codegen, keyset cursor pagination, and shadow verification",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast-radius",
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the scope and severity of systems, tenants, or users affected when a failure or security breach occurs",
+      "zhDef": "爆炸半径（故障或安全事件发生时波及的影响范围）",
+      "example": "Cell-based sharding limits the blast radius of a bad config push to a single tenant cohort.",
+      "docQuote": "Frame technical choices in engineering-months saved, incident blast-radius reduction, and unit margin protection",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "the careful planning and sequencing of steps, interactions, or explanations so they flow smoothly",
+      "zhDef": "编排；精心设计的步骤顺序",
+      "example": "A clear whiteboard choreography keeps a 60-minute architecture deep-dive focused on invariants rather than trivia.",
+      "docQuote": "This guide provides the complete whiteboard choreography, production implementation patterns, mathematical proofs, and adversarial Q&A defense for Fuyao",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "in-flight",
+      "term": "in-flight",
+      "forms": [
+        "in-flight"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "LLM Gateways & Streaming",
+      "ukIpa": "/ˌɪnˈflaɪt/",
+      "usIpa": "/ˌɪnˈflaɪt/",
+      "enDef": "currently in progress, in transit, or actively executing and not yet completed",
+      "zhDef": "正在进行的；在途的（尚未完成的请求或流）",
+      "example": "Graceful shutdown waits for in-flight streaming responses to finish before terminating the pod.",
+      "docQuote": "Second, terminationGracePeriodSeconds is set to 120 seconds (exceeding our p99 agent turn duration) so in-flight streams complete naturally.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and easily broken when assumptions change or unexpected edge cases arise",
+      "zhDef": "脆弱的；易出故障的",
+      "example": "Regex-based SQL filters are brittle because comments or CTEs easily bypass naive string matching.",
+      "docQuote": "Rather than overwriting blobs destructively or inventing brittle filename suffixes (report_v2_final.json), Fuyao enables native S3 Bucket Versioning.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonically",
+        "canonicalized",
+        "canonical",
+        "Canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "reduced to a single standard, authoritative, and unambiguous representation",
+      "zhDef": "规范的；标准化的（消除等价歧义的唯一表示）",
+      "example": "Sorting tool schemas canonically ensures identical JSON payloads produce the same prefix-cache hash.",
+      "docQuote": "FuyaoChatModel canonically sorts tool schemas by name before serialization so dictionary iteration order differences never bust upstream prefix caches.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Platform Engineering",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "intentionally hiding internal structure or implementation details so callers treat the value as an atomic token",
+      "zhDef": "不透明的；封装内部细节的（如不透明游标或令牌）",
+      "example": "Returning an opaque Base64 cursor prevents clients from coupling to internal database column types.",
+      "docQuote": "Fuyao encodes an opaque URL-safe Base64 cursor base64(created_at_ns + \":\" + uuid) backed by a composite index",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "tampering",
+      "term": "tampering",
+      "forms": [
+        "tampering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/ˈtæm.pər.ɪŋ/",
+      "usIpa": "/ˈtæm.pɚ.ɪŋ/",
+      "enDef": "unauthorized alteration or manipulation of parameters, payloads, or system state",
+      "zhDef": "篡改；恶意改动",
+      "example": "Binding workspace identity from a signed JWT eliminates parameter tampering on tool arguments.",
+      "docQuote": "Prevents parameter tampering (?workspace_id=other) when agents synthesize tool calls",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "confused-deputy",
+      "term": "confused deputy",
+      "forms": [
+        "Confused Deputy",
+        "confused-deputy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/kənˈfjuːzd ˈdep.jʊ.ti/",
+      "usIpa": "/kənˈfjuːzd ˈdep.jə.t̬i/",
+      "enDef": "a security vulnerability in which a privileged service is tricked by a less-privileged caller into misusing its authority",
+      "zhDef": "混淆代理人漏洞（高权限服务被低权限调用方诱导越权执行操作）",
+      "example": "Intersection RBAC defeats the confused-deputy attack by capping execution at the caller's own permissions.",
+      "docQuote": "Even with AST validation, a Confused Deputy attack occurs if the Copilot executes under a privileged platform service account on behalf of a read-only viewer.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "privilege-escalation",
+      "term": "privilege escalation",
+      "forms": [
+        "privilege-escalation",
+        "privilege escalation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "usIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "enDef": "the act of exploiting a flaw or design gap to gain higher access rights than intended",
+      "zhDef": "权限提升；越权提权",
+      "example": "Letting an LLM emit raw GRANT statements opens a direct privilege-escalation vector.",
+      "docQuote": "Allowing an LLM to directly execute SQL DDL or mutate RBAC tables is a critical privilege-escalation vulnerability.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "toctou",
+      "term": "TOCTOU (Time-of-Check to Time-of-Use)",
+      "forms": [
+        "TOCTOU",
+        "Time-of-Check to Time-of-Use"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/ˈtɒk.tuː/",
+      "usIpa": "/ˈtɑːk.tuː/",
+      "enDef": "a race condition where a system checks a resource or permission state before an action, but the state changes before the action executes",
+      "zhDef": "检查时与使用时竞态漏洞（TOCTOU）",
+      "example": "Optimistic version locks prevent TOCTOU drift when an operator reviews a diff for several minutes.",
+      "docQuote": "preventing Time-of-Check to Time-of-Use / TOCTOU drift if another admin modified RBAC while the operator was reviewing the diff",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "footgun",
+      "term": "footgun",
+      "forms": [
+        "footgun"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈfʊt.ɡʌn/",
+      "usIpa": "/ˈfʊt.ɡʌn/",
+      "enDef": "a subtle design feature or API trap that makes it dangerously easy for engineers to cause severe bugs themselves",
+      "zhDef": "自伤陷阱（极易误用并引发严重故障的设计暗坑）",
+      "example": "Using session-level SET statements behind a transaction pooler is a classic PostgreSQL footgun.",
+      "docQuote": "Great catch—that's a classic production footgun. Under PgBouncer session pooling, SET variables leak across requests if not reset",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "adversarial",
+      "term": "adversarial",
+      "forms": [
+        "adversarial",
+        "Adversarial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/ˌæd.vəˈseə.ri.əl/",
+      "usIpa": "/ˌæd.vɚˈser.i.əl/",
+      "enDef": "designed to probe, attack, or exploit weaknesses in a system, model, or argument",
+      "zhDef": "对抗性的；恶意试探的",
+      "example": "Every pull request runs an adversarial fuzz suite of 200 prompt-injection payloads against the AST guard.",
+      "docQuote": "Deterministic Guardrail Fuzz Suite feeding 200+ adversarial SQLi/prompt-injection/cross-tenant payloads into our AST & RBAC validators on every PR",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "mechanical-sympathy",
+      "term": "mechanical sympathy",
+      "forms": [
+        "mechanical sympathy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/məˈkæn.ɪ.kəl ˈsɪm.pə.θi/",
+      "usIpa": "/məˈkæn.ɪ.kəl ˈsɪm.pə.θi/",
+      "enDef": "designing software in harmony with the underlying hardware, runtime memory model, and OS characteristics for peak efficiency",
+      "zhDef": "硬件亲和性；贴合底层运行时与硬件特性的设计理念",
+      "example": "Moving raw SSE byte pumping to Go while keeping AST validation in Python demonstrates mechanical sympathy.",
+      "docQuote": "matching each runtime to its exact mechanical sympathy.",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "inadvertently",
+      "term": "inadvertently",
+      "forms": [
+        "inadvertently"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˌɪn.ədˈvɜː.tənt.li/",
+      "usIpa": "/ˌɪn.ədˈvɝː.tənt.li/",
+      "enDef": "without intention; accidentally or through oversight",
+      "zhDef": "无意中；疏忽地",
+      "example": "Interpolating a live timestamp into the system prompt inadvertently invalidated the entire prefix cache.",
+      "docQuote": "Early in Fuyao Studio Copilot, we injected dynamic registry metadata into the system prompt for simplicity, which inadvertently invalidated upstream prompt caches as workspace sizes grew.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "bloat",
+      "term": "bloat",
+      "forms": [
+        "bloats",
+        "bloat"
+      ],
+      "pos": "verb [T] / noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/bləʊt/",
+      "usIpa": "/bloʊt/",
+      "enDef": "to cause a database, file, or memory footprint to swell excessively and degrade performance",
+      "zhDef": "膨胀；使（WAL、表空间或内存）过度臃肿",
+      "example": "Storing multi-megabyte JSON artifacts inline bloats WAL streams and slows down vacuuming.",
+      "docQuote": "At high multi-agent revision rates (tens of MBs per agent workflow), TOAST bloats WAL replication streams, slows VACUUM, and spikes buffer-cache eviction",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "decommission",
+      "term": "decommission",
+      "forms": [
+        "Decommissioning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˌdiː.kəˈmɪʃ.ən/",
+      "usIpa": "/ˌdiː.kəˈmɪʃ.ən/",
+      "enDef": "to formally shut down, dismantle, and remove a legacy service, store, or piece of infrastructure from production",
+      "zhDef": "下线；退役（正式停用并移除旧系统或组件）",
+      "example": "Phase 4 completed the decommissioning of legacy Redux server-cache reducers.",
+      "docQuote": "Phase 4 — Legacy Store Decommissioning & CI Bundle Gates: Removed legacy server-state reducers",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "lasting for a very short time; transient and not persisted across sessions",
+      "zhDef": "短暂的；临时的（不持久化的）",
+      "example": "Split-pane widths and active diff tabs belong in ephemeral client state rather than a remote database.",
+      "docQuote": "retaining thin client-only Zustand/React state strictly for ephemeral UI layout (split-pane widths, active diff tabs).",
+      "sourceModule": "01-FUYAO-GATEWAY-MULTI-AGENT-DEFENSE"
+    },
+    {
+      "id": "overcommit",
+      "term": "overcommit",
+      "forms": [
+        "overcommit"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˌəʊ.və.kəˈmɪt/",
+      "usIpa": "/ˌoʊ.vɚ.kəˈmɪt/",
+      "enDef": "to allocate more virtual compute or memory resources to tenants than physically exist, relying on statistical non-simultaneous peak usage",
+      "zhDef": "超卖；超额分配（利用错峰特性分配超过物理上限的虚拟资源）",
+      "example": "Because coding agents spend 90% of wall time waiting on LLM tokens, 4x CPU overcommit is safe.",
+      "docQuote": "With 4x CPU overcommit and hard cgroup memory caps (4 GB/VM)",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "noisy-neighbor",
+      "term": "noisy neighbor",
+      "forms": [
+        "noisy-neighbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈnɔɪ.zi ˈneɪ.bər/",
+      "usIpa": "/ˈnɔɪ.zi ˈneɪ.bɚ/",
+      "enDef": "a tenant in a multi-tenant system whose bursty resource consumption degrades performance for co-located tenants",
+      "zhDef": "吵闹邻居（多租户环境中抢占共享资源并影响其他租户的租户）",
+      "example": "Per-workspace token buckets and cgroup limits eliminate noisy-neighbor latency spikes.",
+      "docQuote": "zero noisy-neighbor cross-tenant starvation",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "orphan",
+      "term": "orphan",
+      "forms": [
+        "orphan"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI Economics & FinOps",
+      "ukIpa": "/ˈɔː.fən/",
+      "usIpa": "/ˈɔːr.fən/",
+      "enDef": "describing a lock, reservation, or process whose owning parent crashed or disconnected without cleaning it up",
+      "zhDef": "孤儿的（因父进程崩溃而无人认领的锁、预留额度或进程）",
+      "example": "A 5-minute TTL automatically expires orphan token reservations if a gateway pod crashes mid-stream.",
+      "docQuote": "Verify both hierarchical rate limits (Org TPM/RPM and Workspace TPM/RPM) AND available_balance >= reserve_usd, decrementing available_balance atomically with a 5-minute orphan lease TTL.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "thrashing",
+      "term": "thrashing",
+      "forms": [
+        "thrashing"
+      ],
+      "pos": "noun [U] / verb",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "LLM Gateways & Streaming",
+      "ukIpa": "/ˈθræʃ.ɪŋ/",
+      "usIpa": "/ˈθræʃ.ɪŋ/",
+      "enDef": "excessive resource churn—such as cache evictions or context switches—that leaves almost no capacity for useful work",
+      "zhDef": "抖动；颠簸（缓存频繁失效或连接切换导致有效吞吐骤降）",
+      "example": "Random round-robin routing scatters identical prefixes across GPUs, causing severe KV-cache thrashing.",
+      "docQuote": "Random round-robin scatters identical system prompts across all replicas, thrashing GPU HBM caches.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "spill-over",
+      "term": "spill over",
+      "forms": [
+        "spill over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "LLM Gateways & Streaming",
+      "ukIpa": "/ˌspɪl ˈəʊ.vər/",
+      "usIpa": "/ˌspɪl ˈoʊ.vɚ/",
+      "enDef": "to overflow from a primary container, queue, or route into a secondary backup one",
+      "zhDef": "溢出；分流至备用路径",
+      "example": "When the primary vLLM shard hits capacity, requests spill over to the next consistent-hash slot.",
+      "docQuote": "spill over deterministically to the secondary ring slot or secondary cloud (Anthropic API -> Bedrock Mantle), stripping incompatible beta flags automatically when crossing provider boundaries.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "provenance",
+      "term": "provenance",
+      "forms": [
+        "provenance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "RAG & Agent Memory",
+      "ukIpa": "/ˈprɒv.ən.əns/",
+      "usIpa": "/ˈprɑː.vən.əns/",
+      "enDef": "the documented origin, lineage, and chain of custody of a piece of data, artifact, or citation",
+      "zhDef": "溯源；出处与血缘关系",
+      "example": "Enterprise RAG requires exact page-level citation provenance so reviewers can verify every claim.",
+      "docQuote": "citation provenance down to exact PDF page / char span; zero hallucinated stale memory poisoning.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "prohibitively",
+      "term": "prohibitively",
+      "forms": [
+        "prohibitively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "AI Economics & FinOps",
+      "ukIpa": "/prəˈhɪb.ɪ.tɪv.li/",
+      "usIpa": "/proʊˈhɪb.ə.t̬ɪv.li/",
+      "enDef": "to a degree so high or costly that it makes an option impossible or impractical to adopt",
+      "zhDef": "高得令人望而却步地；贵到无法承受地",
+      "example": "Keeping 6 TB of uncompressed FP32 HNSW vectors in RAM is prohibitively expensive at billion-chunk scale.",
+      "docQuote": "DRAM—prohibitively expensive!",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "transitive",
+      "term": "transitive",
+      "forms": [
+        "transitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Multi-Agent Security & Guardrails",
+      "ukIpa": "/ˈtræn.zə.tɪv/",
+      "usIpa": "/ˈtræn.zə.t̬ɪv/",
+      "enDef": "extending indirectly through intermediate links or nested group memberships",
+      "zhDef": "传递性的（通过嵌套层级间接继承的权限或关系）",
+      "example": "Resolving transitive Okta group memberships ahead of vector search ensures pre-filter ACL accuracy.",
+      "docQuote": "Resolve the caller's transitive AD/Okta group list from Redis",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "supersede",
+      "term": "supersede",
+      "forms": [
+        "supersede"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "RAG & Agent Memory",
+      "ukIpa": "/ˌsuː.pəˈsiːd/",
+      "usIpa": "/ˌsuː.pɚˈsiːd/",
+      "enDef": "to replace something older or less up-to-date while optionally preserving its historical record",
+      "zhDef": "取代；替代（旧版本或旧事实）",
+      "example": "Bi-temporal memory models supersede outdated facts by closing their valid_until timestamp instead of deleting rows.",
+      "docQuote": "Contradictory updates supersede old facts via valid_until = now() rather than deleting history (bi-temporal modeling)",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "indirection",
+      "term": "indirection",
+      "forms": [
+        "indirection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "usIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "enDef": "the technique of referencing a resource or policy through an intermediate pointer or lookup layer rather than hardcoding it inline",
+      "zhDef": "间接寻址；解耦中间层",
+      "example": "Adding an ACL indirection table lets permissions update in milliseconds without re-embedding document chunks.",
+      "docQuote": "Decoupled doc-ACL bitmap join / metadata update | Embedding ACLs without indirection",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "rehydrate",
+      "term": "rehydrate",
+      "forms": [
+        "Rehydrate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˌriːˈhaɪ.dreɪt/",
+      "usIpa": "/ˌriːˈhaɪ.dreɪt/",
+      "enDef": "to restore a suspended or serialized object or workflow checkpoint back into active executable memory",
+      "zhDef": "反序列化恢复；重新激活（将持久化检查点恢复为运行态）",
+      "example": "Once the human approves the diff, a stateless worker rehydrates the checkpoint and resumes the agent loop.",
+      "docQuote": "Rehydrate Checkpoint -> Assemble Single User Message (tool_result_1, tool_result_2)",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "ambiguous",
+      "term": "ambiguous",
+      "forms": [
+        "ambiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/æmˈbɪɡ.ju.əs/",
+      "usIpa": "/æmˈbɪɡ.ju.əs/",
+      "enDef": "open to more than one interpretation or leaving an outcome uncertain",
+      "zhDef": "模棱两可的；状态不确定的",
+      "example": "A network timeout leaves the payment side effect ambiguous unless paired with an idempotency key.",
+      "docQuote": "Network timeouts between Tool Executor and Stripe/ERP leave side effects ambiguous.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancy",
+        "discrepancies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "AI Economics & FinOps",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference between two figures, records, or accounts that should agree",
+      "zhDef": "差异；账目不符",
+      "example": "Two-phase credit reservation kept billing discrepancies below 0.01% against upstream provider invoices.",
+      "docQuote": "billing discrepancy vs. upstream provider invoices.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "stale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RAG & Agent Memory",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "out of date and no longer reflecting the current authoritative state",
+      "zhDef": "陈旧的；过期的（缓存或数据未反映最新状态）",
+      "example": "SSE cache invalidation ensures operators never act on stale RBAC policies.",
+      "docQuote": "citation provenance down to exact PDF page / char span; zero hallucinated stale memory poisoning.",
+      "sourceModule": "02-AI-SYSTEM-DESIGN-ROUNDS-2027"
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "forms": [
+        "deadlocked",
+        "deadlock"
+      ],
+      "pos": "verb [I/T] / noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈded.lɒk/",
+      "usIpa": "/ˈded.lɑːk/",
+      "enDef": "a standoff in which two sides cannot reach agreement or two processes wait indefinitely for each other",
+      "zhDef": "僵局；死锁",
+      "example": "Prototyping a concrete AST guardrail broke the deadlock between product velocity and security.",
+      "docQuote": "When senior engineers deadlock between velocity and safety, prose arguments rarely win—a deterministic threat-model matrix paired with an executable guardrail prototype breaks the stalemate immediately.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "stalemate",
+      "term": "stalemate",
+      "forms": [
+        "stalemate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈsteɪl.meɪt/",
+      "usIpa": "/ˈsteɪl.meɪt/",
+      "enDef": "a situation in which neither side in a dispute can make progress or win an advantage",
+      "zhDef": "僵持局面；胶着状态",
+      "example": "Walking both leads through 50 adversarial test cases resolved the months-long stalemate in one meeting.",
+      "docQuote": "a deterministic threat-model matrix paired with an executable guardrail prototype breaks the stalemate immediately.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "watered-down",
+      "term": "watered-down",
+      "forms": [
+        "watered-down"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˌwɔː.tədˈdaʊn/",
+      "usIpa": "/ˌwɑː.t̬ɚdˈdaʊn/",
+      "enDef": "weakened or made less effective by removing bold or controversial features to satisfy everyone",
+      "zhDef": "被稀释的；折中妥协后失去威力的",
+      "example": "Rather than shipping a watered-down read-only bot, we built a deterministic dry-run approval gate.",
+      "docQuote": "Instead of picking a watered-down compromise, I wrote a concise RFC reframing the problem: non-deterministic intent synthesis is safe if and only if execution is gated by deterministic verification and cryptographic human sign-off.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "band-aid",
+      "term": "band-aid",
+      "forms": [
+        "band-aid"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈbænd.eɪd/",
+      "usIpa": "/ˈbænd.eɪd/",
+      "enDef": "a temporary, superficial fix that masks symptoms without resolving the underlying root cause",
+      "zhDef": "权宜之计；治标不治本的临时修补",
+      "example": "Throwing bigger database hardware at a transaction-leak bug is an expensive band-aid.",
+      "docQuote": "Rather than vertically scaling database hardware as a band-aid, I led a root-cause profiling investigation across Python/Django, Go services, and MySQL/PostgreSQL internals",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "coalesce",
+      "term": "coalesce",
+      "forms": [
+        "coalesced"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˌkəʊ.əˈles/",
+      "usIpa": "/ˌkoʊ.əˈles/",
+      "enDef": "to combine separate items, writes, or streams into a single unified batch or structure",
+      "zhDef": "合并；聚合（将零散写入合并为批量操作）",
+      "example": "Coalescing row-by-row inserts into a single batch cut database round-trips by 80%.",
+      "docQuote": "I redesigned the billing write path to pre-validate outside transactions, coalesced batch inserts, eliminated N+1 ORM lookups via covering composite indexes",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "parity",
+      "term": "parity",
+      "forms": [
+        "parity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distributed Systems & Storage",
+      "ukIpa": "/ˈpær.ə.ti/",
+      "usIpa": "/ˈpær.ə.t̬i/",
+      "enDef": "the state of being equal or equivalent in value, capability, or numerical output",
+      "zhDef": "对等；一致（功能或金额上的完全等价）",
+      "example": "Shadow traffic verification proved 100% cent-for-cent financial parity before cutover.",
+      "docQuote": "We rolled out the refactored hot path behind shadow traffic comparison and canary percentages to guarantee 100% cent-for-cent financial parity.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "afterthought",
+      "term": "afterthought",
+      "forms": [
+        "afterthoughts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Platform Engineering",
+      "ukIpa": "/ˈɑːf.tə.θɔːt/",
+      "usIpa": "/ˈæf.tɚ.θɔːt/",
+      "enDef": "something considered or added later as secondary, rather than designed in from the start",
+      "zhDef": "事后补充；次要的后续考虑",
+      "example": "In commercial AI SaaS, token ledgering cannot be treated as a back-office afterthought.",
+      "docQuote": "In commercial AI products, billing state machines and async job idempotency are first-class product features, not back-office afterthoughts.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "toil",
+      "term": "toil",
+      "forms": [
+        "toil"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Platform Engineering",
+      "ukIpa": "/tɔɪl/",
+      "usIpa": "/tɔɪl/",
+      "enDef": "manual, repetitive, automatable operational work that scales linearly with service growth and adds no enduring value",
+      "zhDef": "运维琐事；重复性低价值人工操作",
+      "example": "Automated dead-letter reconciliation jobs cut on-call toil for a lean engineering team.",
+      "docQuote": "Standardized Helm/Orbit CD deployment pipelines and dead-letter reconciliation jobs allowed small engineering headcount to operate multi-service K8s infrastructure with minimal on-call toil.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "humblebrag",
+      "term": "humblebrag",
+      "forms": [
+        "humblebrag"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˈhʌm.bəl.bræɡ/",
+      "usIpa": "/ˈhʌm.bəl.bræɡ/",
+      "enDef": "an ostensibly modest or self-critical remark whose real purpose is to draw attention to an achievement",
+      "zhDef": "凡尔赛；假谦虚真炫耀",
+      "example": "When asked about a past mistake, avoid a fake humblebrag and analyze a real architectural trade-off.",
+      "docQuote": "Pick a real technical trade-off, never a fake humblebrag (\"I worked too hard\").",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "candor",
+      "term": "candor",
+      "forms": [
+        "candor"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Staff Leadership & Narrative",
+      "ukIpa": "/ˈkæn.dər/",
+      "usIpa": "/ˈkæn.dɚ/",
+      "enDef": "the quality of being open, honest, and straightforward, especially about flaws or hard trade-offs",
+      "zhDef": "坦诚；直言不讳",
+      "example": "Claiming a large codebase has zero tech debt signals low engineering candor.",
+      "docQuote": "Vague answers or \"we don't really have tech debt\"—signals either low candor or siloed IC scope",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bə.trɑːʒ/",
+      "enDef": "taking advantage of a price, tax, or cost differential between two markets or geographies",
+      "zhDef": "套利；跨地区薪酬与生活成本差优势",
+      "example": "Remote Staff roles paid in USD offer substantial geographic arbitrage for engineers in lower-cost hubs.",
+      "docQuote": "Geographic arbitrage + async ownership; scrutinize runway (>24 months cash) and liquid base vs. illiquid early-stage options",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "deflect",
+      "term": "deflect",
+      "forms": [
+        "Deflect",
+        "deflection"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/dɪˈflekt/",
+      "usIpa": "/dɪˈflekt/",
+      "enDef": "to turn aside or politely avoid answering a premature or anchoring question",
+      "zhDef": "巧妙回避；婉拒（早期薪酬试探）",
+      "example": "Deflect exact salary questions during the initial recruiter screen until your Staff level is calibrated.",
+      "docQuote": "Use the deflection scripts in Module 03 during recruiter screens so your leveling performance in the onsite loop—not your prior base salary—sets the compensation band.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clawback",
+      "term": "clawback",
+      "forms": [
+        "Clawback",
+        "clawback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˈklɔː.bæk/",
+      "usIpa": "/ˈklɑː.bæk/",
+      "enDef": "a contractual provision requiring an employee to repay a sign-on bonus or grant if they leave before a specified period",
+      "zhDef": "追回条款（提前离职时按约定退还签约奖金的条款）",
+      "example": "Always negotiate a monthly pro-rated sign-on clawback rather than a 100% one-year cliff.",
+      "docQuote": "Ensure sign-on clawback is pro-rated monthly over 12 months (never a 100% cliff clawback at month 11) and waived in the event of involuntary layoff/role elimination.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "pro-rated",
+      "term": "pro-rated",
+      "forms": [
+        "pro-rated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˌprəʊˈreɪ.tɪd/",
+      "usIpa": "/ˌproʊˈreɪ.t̬ɪd/",
+      "enDef": "calculated proportionally according to the exact fraction of a time period or quota completed",
+      "zhDef": "按比例折算的",
+      "example": "A pro-rated bonus ensures you only repay the unearned months of a sign-on grant.",
+      "docQuote": "Ensure sign-on clawback is pro-rated monthly over 12 months (never a 100% cliff clawback at month 11) and waived in the event of involuntary layoff/role elimination.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    },
+    {
+      "id": "carve-out",
+      "term": "carve-out",
+      "forms": [
+        "Carve-Out"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Staff Leadership & Negotiation",
+      "ukIpa": "/ˈkɑːv.aʊt/",
+      "usIpa": "/ˈkɑːrv.aʊt/",
+      "enDef": "an explicit contractual exception that excludes specific prior work or assets from a broader IP assignment clause",
+      "zhDef": "豁免条款；知识产权例外剥离声明",
+      "example": "File an IP carve-out for your personal open-source projects on the Prior Inventions Exhibit before day one.",
+      "docQuote": "IP & Personal Open-Source Carve-Out: Ensure your personal GitHub portfolio (yongjinhuang.github.io) and prior open-source repositories are listed on the Prior Inventions Disclosure Exhibit before day one.",
+      "sourceModule": "03-STAFF-BEHAVIORAL-AND-COMPENSATION-NEGOTIATION"
+    }
+  ]
+}

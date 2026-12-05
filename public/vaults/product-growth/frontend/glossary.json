@@ -1,0 +1,1162 @@
+{
+  "category": "frontend",
+  "title": "Frontend Engineering Glossary",
+  "description": "Cambridge-grade bilingual lexicon of frontend architecture, React concurrent rendering, browser internals, web performance, TypeScript type theory, and security defenses.",
+  "entries": [
+    {
+      "id": "blind-spot",
+      "term": "blind spot",
+      "forms": [
+        "blind spots"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Interview & Engineering Craft",
+      "ukIpa": "/ˈblaɪnd spɒt/",
+      "usIpa": "/ˈblaɪnd spɑːt/",
+      "enDef": "an area of knowledge, judgment, or technical skill where a person lacks awareness or competence despite being strong elsewhere",
+      "zhDef": "盲区；知识死角（在整体能力较强的情况下被忽略的薄弱环节）",
+      "example": "Focusing exclusively on framework APIs often leaves a blind spot in browser networking and security fundamentals.",
+      "docQuote": "The biggest mistake candidates make is diving deep into one area while leaving blind spots in others.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "calibrate",
+      "term": "calibrate",
+      "forms": [
+        "calibrate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview & Engineering Craft",
+      "ukIpa": "/ˈkæl.ɪ.breɪt/",
+      "usIpa": "/ˈkæl.ə.breɪt/",
+      "enDef": "to carefully adjust the level, depth, or scope of something to match a specific standard or target",
+      "zhDef": "校准；调整（根据目标岗位或场景精准调节技术深度与广度）",
+      "example": "Senior candidates must calibrate their system design explanations to balance high-level architecture with concrete edge cases.",
+      "docQuote": "This framework will help you calibrate both.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "tradeoff",
+      "term": "tradeoff",
+      "forms": [
+        "tradeoffs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Interview & Engineering Craft",
+      "ukIpa": "/ˈtreɪd.ɒf/",
+      "usIpa": "/ˈtreɪd.ɑːf/",
+      "enDef": "a balanced compromise between two desirable but competing qualities, such as bundle size versus developer ergonomics",
+      "zhDef": "权衡；取舍（在相互制约的技术指标之间做出的折中决策）",
+      "example": "Choosing server-side rendering introduces infrastructure complexity as a tradeoff for faster initial content paint.",
+      "docQuote": "Do you understand the tradeoffs behind design decisions?",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "ambiguity",
+      "term": "ambiguity",
+      "forms": [
+        "ambiguity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview & Engineering Craft",
+      "ukIpa": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "usIpa": "/ˌæm.bɪˈɡjuː.ə.t̬i/",
+      "enDef": "the quality of being open to more than one interpretation or having underspecified requirements",
+      "zhDef": "模糊性；不确定性（需求或设计约束尚未明确的状态）",
+      "example": "Staff engineers navigate ambiguity by asking targeted clarifying questions before writing a single line of code.",
+      "docQuote": "How do you handle ambiguity?",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "assistive-technology",
+      "term": "assistive technology",
+      "forms": [
+        "assistive technologies"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Accessibility & Semantics",
+      "ukIpa": "/əˈsɪs.tɪv tekˈnɒl.ə.dʒi/",
+      "usIpa": "/əˈsɪs.tɪv tekˈnɑː.lə.dʒi/",
+      "enDef": "hardware or software tools, such as screen readers or switch devices, that enable people with disabilities to interact with digital interfaces",
+      "zhDef": "辅助技术（如屏幕阅读器、盲文显示器等帮助残障用户操作界面的软硬件）",
+      "example": "Properly associating form labels with inputs ensures assistive technologies announce each field accurately.",
+      "docQuote": "Accessibility means ensuring that everyone, including people using screen readers, keyboard-only navigation, or other assistive technologies, can use your application.",
+      "sourceModule": "01-HTML-SEMANTICS-ACCESSIBILITY"
+    },
+    {
+      "id": "supplement",
+      "term": "supplement",
+      "forms": [
+        "supplement"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Accessibility & Semantics",
+      "ukIpa": "/ˈsʌp.lɪ.ment/",
+      "usIpa": "/ˈsʌp.lə.ment/",
+      "enDef": "to add extra information or functionality to something in order to make it complete or compensate for what is missing",
+      "zhDef": "补充；增补（在原生语义不足时提供额外信息以完善功能）",
+      "example": "Use ARIA live regions to supplement visual toast notifications for non-sighted users.",
+      "docQuote": "ARIA provides attributes that supplement HTML semantics, especially for custom interactive widgets.",
+      "sourceModule": "01-HTML-SEMANTICS-ACCESSIBILITY"
+    },
+    {
+      "id": "tangentially",
+      "term": "tangentially",
+      "forms": [
+        "Tangentially"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Accessibility & Semantics",
+      "ukIpa": "/tænˈdʒen.ʃəl.i/",
+      "usIpa": "/tænˈdʒen.ʃəl.i/",
+      "enDef": "in a way that is only slightly or indirectly connected to the main subject or content",
+      "zhDef": "附带地；间接地（与主体内容仅有边缘关联地）",
+      "example": "Promotional banners and author bios are tangentially related to the article body and belong in an aside element.",
+      "docQuote": "<!-- Tangentially related content (sidebar, pull quote) -->",
+      "sourceModule": "01-HTML-SEMANTICS-ACCESSIBILITY"
+    },
+    {
+      "id": "landmark-region",
+      "term": "landmark region",
+      "forms": [
+        "Landmark regions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Accessibility & Semantics",
+      "ukIpa": "/ˈlænd.mɑːk ˈriː.dʒən/",
+      "usIpa": "/ˈlænd.mɑːrk ˈriː.dʒən/",
+      "enDef": "a semantically marked section of a web page—such as main, nav, or aside—that assistive tools expose for rapid keyboard navigation",
+      "zhDef": "地标区域（通过语义化标签划分的页面结构区块，便于辅助技术快速跳转）",
+      "example": "Wrapping the primary article in a main tag creates a landmark region that screen reader users can jump to immediately.",
+      "docQuote": "Landmark regions allow screen reader users to jump directly to sections of a page.",
+      "sourceModule": "01-HTML-SEMANTICS-ACCESSIBILITY"
+    },
+    {
+      "id": "cascade",
+      "term": "cascade",
+      "forms": [
+        "cascade"
+      ],
+      "pos": "noun [sing]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CSS Layout & Rendering",
+      "ukIpa": "/kæsˈkeɪd/",
+      "usIpa": "/kæsˈkeɪd/",
+      "enDef": "the CSS algorithm that resolves conflicts among multiple style declarations by weighing origin, importance, specificity, and source order",
+      "zhDef": "层叠机制（CSS 依据来源、权重、特异性和声明顺序解决样式冲突的规则）",
+      "example": "Understanding the cascade prevents engineers from resorting to !important overrides across stylesheets.",
+      "docQuote": "Interviewers want to see that you understand the underlying layout models (not just trial-and-error with properties), that you can build responsive designs that work across devices, and that you understand the cascade and specificity rules that govern how styles are applied.",
+      "sourceModule": "02-CSS-LAYOUT"
+    },
+    {
+      "id": "specificity",
+      "term": "specificity",
+      "forms": [
+        "specificity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CSS Layout & Rendering",
+      "ukIpa": "/ˌspes.ɪˈfɪs.ə.ti/",
+      "usIpa": "/ˌspes.əˈfɪs.ə.t̬i/",
+      "enDef": "the numerical weight assigned to a CSS selector based on its ID, class, and element components to determine which rule wins",
+      "zhDef": "特异性；权重（CSS 选择器在样式冲突时决定优先级的计算权重）",
+      "example": "Keeping selector specificity low with single utility classes makes component overrides predictable.",
+      "docQuote": "Interviewers want to see that you understand the underlying layout models (not just trial-and-error with properties), that you can build responsive designs that work across devices, and that you understand the cascade and specificity rules that govern how styles are applied.",
+      "sourceModule": "02-CSS-LAYOUT"
+    },
+    {
+      "id": "margin-collapsing",
+      "term": "collapse",
+      "forms": [
+        "collapse"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CSS Layout & Rendering",
+      "ukIpa": "/kəˈlæps/",
+      "usIpa": "/kəˈlæps/",
+      "enDef": "to merge two adjacent vertical CSS margins into a single margin equal to the larger of the two values",
+      "zhDef": "外边距折叠；合并（相邻块级元素的垂直外边距合并为其中较大值）",
+      "example": "Vertical margins between stacked paragraphs collapse unless separated by padding, a border, or a flex container.",
+      "docQuote": "Vertical margins between adjacent block elements collapse -- the larger margin wins instead of adding together.",
+      "sourceModule": "02-CSS-LAYOUT"
+    },
+    {
+      "id": "stacking-context",
+      "term": "stacking context",
+      "forms": [
+        "stacking contexts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "CSS Layout & Rendering",
+      "ukIpa": "/ˈstæk.ɪŋ ˈkɒn.tekst/",
+      "usIpa": "/ˈstæk.ɪŋ ˈkɑːn.tekst/",
+      "enDef": "a three-dimensional conceptualization of HTML elements along an imaginary z-axis relative to the user, isolating z-index ordering within a subtree",
+      "zhDef": "层叠上下文（隔离内部元素 z-index 排序的独立三维渲染层级）",
+      "example": "Applying transform or opacity less than one creates a new stacking context, trapping child z-index values inside it.",
+      "docQuote": "- Positioning and stacking contexts",
+      "sourceModule": "02-CSS-LAYOUT"
+    },
+    {
+      "id": "closure",
+      "term": "closure",
+      "forms": [
+        "closure"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "JavaScript Runtime & Semantics",
+      "ukIpa": "/ˈkləʊ.ʒər/",
+      "usIpa": "/ˈkloʊ.ʒɚ/",
+      "enDef": "a function bundled together with references to its surrounding lexical environment, preserving access to outer variables after the outer function returns",
+      "zhDef": "闭包（函数与其词法作用域环境的绑定，使其在外部执行时仍可访问外层变量）",
+      "example": "Module patterns and custom React hooks both rely on closures to encapsulate private state across invocations.",
+      "docQuote": "A closure is a function that retains access to its lexical scope even when executed outside that scope.",
+      "sourceModule": "03-JAVASCRIPT-CORE"
+    },
+    {
+      "id": "lexical-scope",
+      "term": "lexical scope",
+      "forms": [
+        "lexical scope"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "JavaScript Runtime & Semantics",
+      "ukIpa": "/ˈlek.sɪ.kəl skəʊp/",
+      "usIpa": "/ˈlek.sɪ.kəl skoʊp/",
+      "enDef": "variable visibility determined statically by where functions and blocks are written in source code rather than where they are called",
+      "zhDef": "词法作用域；静态作用域（由代码书写位置而非调用位置决定的变量可见范围）",
+      "example": "Because JavaScript uses lexical scope, an inner function always resolves variables from the block where it was defined.",
+      "docQuote": "A closure is a function that retains access to its lexical scope even when executed outside that scope.",
+      "sourceModule": "03-JAVASCRIPT-CORE"
+    },
+    {
+      "id": "hoisting",
+      "term": "hoisting",
+      "forms": [
+        "Hoisting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "JavaScript Runtime & Semantics",
+      "ukIpa": "/ˈhɔɪ.stɪŋ/",
+      "usIpa": "/ˈhɔɪ.stɪŋ/",
+      "enDef": "the JavaScript engine behavior of registering variable and function declarations in memory during the compilation phase before code executes",
+      "zhDef": "变量提升（JS 引擎在编译阶段将声明提前至作用域顶部的机制）",
+      "example": "Relying on hoisting for var declarations often masks initialization bugs that let and const catch via the Temporal Dead Zone.",
+      "docQuote": "Hoisting is JavaScript's behavior of moving declarations to the top of their scope during compilation.",
+      "sourceModule": "03-JAVASCRIPT-CORE"
+    },
+    {
+      "id": "prototypal-inheritance",
+      "term": "prototypal inheritance",
+      "forms": [
+        "prototypal inheritance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "JavaScript Runtime & Semantics",
+      "ukIpa": "/ˌprəʊ.təˈtaɪ.pəl ɪnˈher.ɪ.təns/",
+      "usIpa": "/ˌproʊ.t̬əˈtaɪ.pəl ɪnˈher.ɪ.t̬əns/",
+      "enDef": "an object-oriented model in which objects inherit properties and methods directly by linking to other objects via a prototype chain",
+      "zhDef": "原型继承（对象通过原型链直接委托并继承另一对象属性与方法的机制）",
+      "example": "Even with ES6 class syntax, JavaScript method lookup still traverses the underlying prototypal inheritance chain.",
+      "docQuote": "JavaScript uses prototypal inheritance, not classical inheritance.",
+      "sourceModule": "03-JAVASCRIPT-CORE"
+    },
+    {
+      "id": "traversal",
+      "term": "traversal",
+      "forms": [
+        "traversal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DOM & Browser APIs",
+      "ukIpa": "/trəˈvɜː.səl/",
+      "usIpa": "/trəˈvɝː.səl/",
+      "enDef": "the process of systematically visiting and inspecting nodes in a tree or graph data structure such as the DOM",
+      "zhDef": "遍历（按一定顺序访问 DOM 树或数据结构中各个节点的过程）",
+      "example": "Using Element.closest() simplifies upward DOM traversal compared to chaining parentNode checks.",
+      "docQuote": "This guide covers DOM traversal and manipulation, event handling patterns, modern observer APIs, client-side storage, background processing with workers, animation APIs, and the Clipboard API.",
+      "sourceModule": "04-DOM-BROWSER-APIS"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagate"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DOM & Browser APIs",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to travel or spread sequentially through the DOM tree across capturing, target, and bubbling phases",
+      "zhDef": "传播；冒泡/捕获传递（事件沿 DOM 树在捕获、目标与冒泡阶段逐层传递）",
+      "example": "Clicking a nested icon causes the click event to propagate upward to the enclosing button and document root.",
+      "docQuote": "Events propagate through three phases:",
+      "sourceModule": "04-DOM-BROWSER-APIS"
+    },
+    {
+      "id": "reflow",
+      "term": "reflow",
+      "forms": [
+        "reflow"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "DOM & Browser APIs",
+      "ukIpa": "/ˈriː.fləʊ/",
+      "usIpa": "/ˈriː.floʊ/",
+      "enDef": "the browser's recalculation of element positions and geometries in the layout tree triggered by DOM or style mutations",
+      "zhDef": "重排；回流（浏览器因 DOM 或几何样式变更而重新计算元素布局的过程）",
+      "example": "Batching DOM insertions inside a DocumentFragment avoids triggering a synchronous reflow on every appended row.",
+      "docQuote": "// Single reflow -- much faster than 1000 individual appends",
+      "sourceModule": "04-DOM-BROWSER-APIS"
+    },
+    {
+      "id": "subtree",
+      "term": "subtree",
+      "forms": [
+        "subtree"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DOM & Browser APIs",
+      "ukIpa": "/ˈsʌb.triː/",
+      "usIpa": "/ˈsʌb.triː/",
+      "enDef": "a portion of a tree structure consisting of a selected node and all of its descendant nodes",
+      "zhDef": "子树（以某个节点为根并包含其全部后代节点的局部树结构）",
+      "example": "Enabling the subtree option on a MutationObserver monitors attribute changes across every nested descendant.",
+      "docQuote": "subtree: true, // Watch entire subtree",
+      "sourceModule": "04-DOM-BROWSER-APIS"
+    },
+    {
+      "id": "syntactic-sugar",
+      "term": "syntactic sugar",
+      "forms": [
+        "syntactic sugar"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/sɪnˈtæk.tɪk ˈʃʊɡ.ər/",
+      "usIpa": "/sɪnˈtæk.tɪk ˈʃʊɡ.ɚ/",
+      "enDef": "programming language syntax designed to make code easier to read or write without adding new underlying capabilities",
+      "zhDef": "语法糖（在不改变底层语义的前提下提升代码可读性与编写体验的语法设计）",
+      "example": "Async/await is syntactic sugar over Promise chains that makes asynchronous control flow read like synchronous code.",
+      "docQuote": "JSX is syntactic sugar for `React.createElement()` calls (or the new JSX transform in React 17+).",
+      "sourceModule": "05-REACT-FUNDAMENTALS"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "incapable of being modified in place after creation, requiring a new copy to represent any updated state",
+      "zhDef": "不可变的（创建后不可原地修改，更新时必须生成新引用的数据特性）",
+      "example": "React relies on immutable state updates so shallow reference comparisons can detect changes in O(1) time.",
+      "docQuote": "3. State is immutable -- always create new objects/arrays",
+      "sourceModule": "05-REACT-FUNDAMENTALS"
+    },
+    {
+      "id": "stale-closure",
+      "term": "stale closure",
+      "forms": [
+        "stale closures"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/steɪl ˈkləʊ.ʒər/",
+      "usIpa": "/steɪl ˈkloʊ.ʒɚ/",
+      "enDef": "a bug where an outdated function captures variables from an earlier render instead of reading the latest state or props",
+      "zhDef": "过期闭包（回调函数捕获了旧渲染周期的状态快照而未同步最新值的缺陷）",
+      "example": "Omitting a reactive variable from a useEffect dependency array frequently introduces stale closures in interval timers.",
+      "docQuote": "- Missing dependencies (stale closures)",
+      "sourceModule": "05-REACT-FUNDAMENTALS"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "race conditions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a defect where the correctness of an outcome depends on the unpredictable timing or ordering of concurrent asynchronous operations",
+      "zhDef": "竞态条件（多个异步操作因完成顺序不确定而导致状态覆盖或错乱的问题）",
+      "example": "Aborting in-flight fetch requests during effect cleanup prevents race conditions when users switch tabs rapidly.",
+      "docQuote": "- Data fetching without cleanup (race conditions)",
+      "sourceModule": "05-REACT-FUNDAMENTALS"
+    },
+    {
+      "id": "concurrent-rendering",
+      "term": "concurrent rendering",
+      "forms": [
+        "Concurrent rendering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/kənˈkʌr.ənt ˈren.dər.ɪŋ/",
+      "usIpa": "/kənˈkɝː.ənt ˈren.dɚ.ɪŋ/",
+      "enDef": "a React architecture that allows rendering work to be interrupted, prioritized, and resumed so urgent user input stays responsive",
+      "zhDef": "并发渲染（支持中断、优先级调度与恢复的渲染机制，以保障高优交互流畅性）",
+      "example": "Concurrent rendering lets React discard an expensive background filter pass the moment a user types a new character.",
+      "docQuote": "Concurrent rendering lets React **pause, abort, and resume** rendering work.",
+      "sourceModule": "06-REACT-ADVANCED"
+    },
+    {
+      "id": "hydrate",
+      "term": "hydrate",
+      "forms": [
+        "hydrate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/ˈhaɪ.dreɪt/",
+      "usIpa": "/ˈhaɪ.dreɪt/",
+      "enDef": "to attach JavaScript event listeners and runtime state to server-rendered HTML markup so it becomes interactive on the client",
+      "zhDef": "注水；水合（为服务端渲染的静态 HTML 绑定事件监听与客户端状态使其可交互）",
+      "example": "Streaming SSR allows critical above-the-fold sections to hydrate before lower-priority widgets finish loading.",
+      "docQuote": "React Server Components render on the server and send a serialized component tree to the client. They never hydrate or re-render on the client.",
+      "sourceModule": "06-REACT-ADVANCED"
+    },
+    {
+      "id": "serialize",
+      "term": "serialize",
+      "forms": [
+        "serialized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪz/",
+      "usIpa": "/ˈsɪr.i.ə.laɪz/",
+      "enDef": "to convert an in-memory data structure or component tree into a transmittable text or binary format",
+      "zhDef": "序列化（将内存中的对象或组件树转换为可跨网络传输的格式）",
+      "example": "Props passed from a Server Component to a Client Component must be serializable across the network boundary.",
+      "docQuote": "React Server Components render on the server and send a serialized component tree to the client. They never hydrate or re-render on the client.",
+      "sourceModule": "06-REACT-ADVANCED"
+    },
+    {
+      "id": "granular",
+      "term": "granular",
+      "forms": [
+        "granular"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "React & Component Architecture",
+      "ukIpa": "/ˈɡræn.jə.lər/",
+      "usIpa": "/ˈɡræn.jə.lɚ/",
+      "enDef": "characterized by a high level of detail or fine-grained control over individual parts rather than coarse whole units",
+      "zhDef": "细粒度的；精细的（能够针对局部单元而非整体进行独立控制的）",
+      "example": "Nesting Suspense boundaries provides granular loading fallbacks so a slow sidebar does not block the main feed.",
+      "docQuote": "This enables granular loading states:",
+      "sourceModule": "06-REACT-ADVANCED"
+    },
+    {
+      "id": "type-inference",
+      "term": "infer",
+      "forms": [
+        "infers",
+        "inference",
+        "inferred"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "TypeScript & Type Theory",
+      "ukIpa": "/ɪnˈfɜːr/",
+      "usIpa": "/ɪnˈfɝː/",
+      "enDef": "to deduce a variable's or expression's static type automatically from its assigned value or usage context",
+      "zhDef": "类型推断（编译器根据赋值或上下文自动推导出静态类型）",
+      "example": "TypeScript can infer the exact return type of a custom hook without requiring redundant manual annotations.",
+      "docQuote": "TypeScript infers types from values wherever possible. You should let inference do the work and only annotate when the inferred type is too broad or ambiguous.",
+      "sourceModule": "07-TYPESCRIPT-FOR-FRONTEND"
+    },
+    {
+      "id": "discriminant",
+      "term": "discriminant",
+      "forms": [
+        "discriminant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "TypeScript & Type Theory",
+      "ukIpa": "/dɪˈskrɪm.ɪ.nənt/",
+      "usIpa": "/dɪˈskrɪm.ɪ.nənt/",
+      "enDef": "a shared literal property across every member of a union type that allows the compiler to distinguish between variants",
+      "zhDef": "判别式；区分字段（联合类型中用于区分不同分支的公共字面量属性）",
+      "example": "Using status as a discriminant lets a switch statement exhaustively handle loading, error, and success states.",
+      "docQuote": "A pattern where a common property (discriminant) determines which variant of a union you are working with:",
+      "sourceModule": "07-TYPESCRIPT-FOR-FRONTEND"
+    },
+    {
+      "id": "type-narrowing",
+      "term": "narrow",
+      "forms": [
+        "narrows"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "TypeScript & Type Theory",
+      "ukIpa": "/ˈnær.əʊ/",
+      "usIpa": "/ˈner.oʊ/",
+      "enDef": "to refine a broad union type into a more specific subtype within a conditional branch through runtime checks",
+      "zhDef": "类型收窄（通过运行时守卫将宽泛的联合类型限定为更具体的子类型）",
+      "example": "An explicit typeof check narrows a string | number parameter down to a safe string branch.",
+      "docQuote": "TypeScript narrows types based on control flow:",
+      "sourceModule": "07-TYPESCRIPT-FOR-FRONTEND"
+    },
+    {
+      "id": "idiomatically",
+      "term": "idiomatically",
+      "forms": [
+        "idiomatically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "TypeScript & Type Theory",
+      "ukIpa": "/ˌɪd.i.əˈmæt.ɪ.kəl.i/",
+      "usIpa": "/ˌɪd.i.əˈmæt̬.ɪ.kəl.i/",
+      "enDef": "in a manner that follows the natural, conventional patterns and best practices of a particular programming language",
+      "zhDef": "地道地；符合语言惯用法地（遵循特定编程语言最佳实践地）",
+      "example": "Typing component props with React.ComponentPropsWithoutRef idiomatically preserves native HTML attributes.",
+      "docQuote": "Interviewers test your ability to model complex domains with the type system, write generic utilities, narrow types safely, and type React components idiomatically.",
+      "sourceModule": "07-TYPESCRIPT-FOR-FRONTEND"
+    },
+    {
+      "id": "prop-drilling",
+      "term": "prop drilling",
+      "forms": [
+        "prop drilling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Management",
+      "ukIpa": "/prɒp ˈdrɪl.ɪŋ/",
+      "usIpa": "/prɑːp ˈdrɪl.ɪŋ/",
+      "enDef": "the anti-pattern of threading props through multiple intermediate components that do not use them just to reach a deeply nested child",
+      "zhDef": "属性逐层透传（为抵达深层子组件而将 props 经过多层无关中间组件的做法）",
+      "example": "Introducing component composition or a scoped Context eliminates prop drilling across four levels of layout wrappers.",
+      "docQuote": "Poor state management leads to prop drilling nightmares, unnecessary re-renders, stale data bugs, and unmaintainable code.",
+      "sourceModule": "08-STATE-MANAGEMENT"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Management",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "repetitive, standardized setup code required by a framework or pattern before writing actual business logic",
+      "zhDef": "样板代码（在编写核心业务逻辑前必须重复编写的固定模板代码）",
+      "example": "Redux Toolkit eliminates action-type constants and switch-statement boilerplate via createSlice.",
+      "docQuote": "It drastically reduces boilerplate compared to classic Redux.",
+      "sourceModule": "08-STATE-MANAGEMENT"
+    },
+    {
+      "id": "selector",
+      "term": "selector",
+      "forms": [
+        "selector"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Management",
+      "ukIpa": "/sɪˈlek.tər/",
+      "usIpa": "/sɪˈlek.tɚ/",
+      "enDef": "a pure function that extracts and optionally memoizes a specific slice of state from a store so subscribers only update when that slice changes",
+      "zhDef": "选择器（从全局状态中精确提取并可缓存特定切片的纯函数）",
+      "example": "Subscribing with a fine-grained selector prevents the header badge from re-rendering when unrelated cart items change.",
+      "docQuote": "Every component consuming a context re-renders when any part of the context value changes. There is no built-in selector mechanism.",
+      "sourceModule": "08-STATE-MANAGEMENT"
+    },
+    {
+      "id": "bottom-up",
+      "term": "bottom-up",
+      "forms": [
+        "bottom-up"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "architecture",
+      "domain": "State Management",
+      "ukIpa": "/ˌbɒt.əmˈʌp/",
+      "usIpa": "/ˌbɑː.t̬əmˈʌp/",
+      "enDef": "progressing from small, independent atomic units up to larger composed structures rather than starting from a single top-level root",
+      "zhDef": "自底向上的（从最小独立原子单元逐步组合构建系统的设计方式）",
+      "example": "Atomic state libraries take a bottom-up approach where derived values compose cleanly from primitive atoms.",
+      "docQuote": "Jotai takes a bottom-up approach with atoms -- minimal units of state.",
+      "sourceModule": "08-STATE-MANAGEMENT"
+    },
+    {
+      "id": "cargo-cult",
+      "term": "cargo-cult",
+      "forms": [
+        "cargo-cult"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Web Performance & Core Web Vitals",
+      "ukIpa": "/ˈkɑː.ɡəʊ kʌlt/",
+      "usIpa": "/ˈkɑːr.ɡoʊ kʌlt/",
+      "enDef": "ritually copying surface patterns or optimizations without understanding the underlying causal mechanism or measuring impact",
+      "zhDef": "货物崇拜式的；盲目照搬的（不理解底层原理而机械套用优化手段的）",
+      "example": "Wrapping every trivial component in React.memo without profiling is cargo-cult optimization that can even hurt performance.",
+      "docQuote": "In interviews, performance questions test whether you understand what actually makes applications slow and whether you can measure, diagnose, and fix real bottlenecks rather than applying cargo-cult optimizations.",
+      "sourceModule": "09-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottlenecks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "architecture",
+      "domain": "Web Performance & Core Web Vitals",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "the single slowest stage or resource constraint in a pipeline that limits overall system throughput or responsiveness",
+      "zhDef": "性能瓶颈（制约整个系统吞吐量或响应速度的最慢环节）",
+      "example": "Flamegraphs revealed that synchronous JSON parsing on the main thread was the primary bottleneck during startup.",
+      "docQuote": "In interviews, performance questions test whether you understand what actually makes applications slow and whether you can measure, diagnose, and fix real bottlenecks rather than applying cargo-cult optimizations.",
+      "sourceModule": "09-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "layout-shift",
+      "term": "layout shift",
+      "forms": [
+        "layout shifts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Web Performance & Core Web Vitals",
+      "ukIpa": "/ˈleɪ.aʊt ʃɪft/",
+      "usIpa": "/ˈleɪ.aʊt ʃɪft/",
+      "enDef": "an unexpected movement of visible page elements between rendered frames caused by late-loading assets or injected DOM nodes",
+      "zhDef": "布局偏移（因资源延迟加载或动态插入导致页面元素发生意外跳动）",
+      "example": "Reserving explicit aspect-ratio boxes for hero images eliminates layout shifts as the page streams in.",
+      "docQuote": "Quantifies unexpected layout shifts during the page lifecycle.",
+      "sourceModule": "09-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "tree-shaking",
+      "term": "tree shaking",
+      "forms": [
+        "Tree shaking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Web Performance & Core Web Vitals",
+      "ukIpa": "/ˈtriː ˌʃeɪ.kɪŋ/",
+      "usIpa": "/ˈtriː ˌʃeɪ.kɪŋ/",
+      "enDef": "a dead-code elimination pass during bundling that drops unreachable ES module exports from the final production output",
+      "zhDef": "摇树优化（打包阶段借助静态分析移除未引用导出代码的优化技术）",
+      "example": "Importing named functions from lodash-es instead of the CommonJS default export enables effective tree shaking.",
+      "docQuote": "Tree shaking eliminates unused code from the final bundle. It relies on ES module static analysis.",
+      "sourceModule": "09-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "inflate",
+      "term": "inflate",
+      "forms": [
+        "inflate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Testing & Quality Assurance",
+      "ukIpa": "/ɪnˈfleɪt/",
+      "usIpa": "/ɪnˈfleɪt/",
+      "enDef": "to artificially increase a metric or count so that it appears higher or more impressive than its real value",
+      "zhDef": "虚增；注水（人为抬高测试覆盖率等指标使其看起来高于实际价值）",
+      "example": "Snapshot tests on giant markup trees often inflate line coverage without verifying real user behavior.",
+      "docQuote": "In frontend interviews, testing questions reveal whether you understand the trade-offs between different testing strategies, whether you write tests that catch real bugs (not just inflate coverage numbers), and whether you can test complex async UI behavior.",
+      "sourceModule": "10-TESTING-FRONTEND"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Testing & Quality Assurance",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and prone to breaking easily whenever minor, unrelated implementation details change",
+      "zhDef": "脆弱的；易碎的（一旦无关实现细节微调就容易大面积报错的）",
+      "example": "Querying elements by CSS class names makes component tests brittle during styling refactors.",
+      "docQuote": "They are slow and brittle but provide the highest confidence that everything works together.",
+      "sourceModule": "10-TESTING-FRONTEND"
+    },
+    {
+      "id": "in-isolation",
+      "term": "in isolation",
+      "forms": [
+        "in isolation"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Testing & Quality Assurance",
+      "ukIpa": "/ɪn ˌaɪ.səˈleɪ.ʃən/",
+      "usIpa": "/ɪn ˌaɪ.səˈleɪ.ʃən/",
+      "enDef": "separately from surrounding dependencies, collaborators, or the rest of the system",
+      "zhDef": "孤立地；独立地（脱离外部依赖与系统其余部分单独进行）",
+      "example": "Pure formatting utilities are ideal to test in isolation because they have zero side effects.",
+      "docQuote": "Test individual functions, utilities, hooks, and pure logic in isolation.",
+      "sourceModule": "10-TESTING-FRONTEND"
+    },
+    {
+      "id": "gracefully",
+      "term": "gracefully",
+      "forms": [
+        "gracefully"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Testing & Quality Assurance",
+      "ukIpa": "/ˈɡreɪs.fəl.i/",
+      "usIpa": "/ˈɡreɪs.fəl.i/",
+      "enDef": "in a controlled, resilient manner that degrades cleanly or recovers without crashing when an error occurs",
+      "zhDef": "优雅地；平稳地（在发生异常时避免崩溃并保持可控降级状态）",
+      "example": "Error boundaries allow a broken widget to fail gracefully while keeping the rest of the dashboard usable.",
+      "docQuote": "it('handles server error gracefully', async () => {",
+      "sourceModule": "10-TESTING-FRONTEND"
+    },
+    {
+      "id": "statically-analyzable",
+      "term": "statically analyzable",
+      "forms": [
+        "Statically analyzable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Build Tools & Bundling",
+      "ukIpa": "/ˈstæt.ɪ.kəl.i ˈæn.ə.laɪ.zə.bəl/",
+      "usIpa": "/ˈstæt̬.ɪ.kəl.i ˈæn.ə.laɪ.zə.bəl/",
+      "enDef": "structured so that dependencies and control flow can be determined at build time without executing the code",
+      "zhDef": "可静态分析的（无需运行代码即可在构建期确定模块依赖关系）",
+      "example": "Top-level ES module imports are statically analyzable, whereas conditional require() calls are resolved at runtime.",
+      "docQuote": "Statically analyzable, enabling tree shaking.",
+      "sourceModule": "11-BUILD-TOOLS-BUNDLERS"
+    },
+    {
+      "id": "minification",
+      "term": "minification",
+      "forms": [
+        "minification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Build Tools & Bundling",
+      "ukIpa": "/ˌmɪn.ɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌmɪn.ə.fəˈkeɪ.ʃən/",
+      "enDef": "the automated removal of whitespace, comments, and long local identifier names from source code to shrink transfer size",
+      "zhDef": "代码压缩；最小化（移除空白符、注释并缩短局部变量名以减小产物体积）",
+      "example": "Production builds run minification with Terser or esbuild before generating source maps for error tracking.",
+      "docQuote": "// Optimization: Code splitting and minification",
+      "sourceModule": "11-BUILD-TOOLS-BUNDLERS"
+    },
+    {
+      "id": "hot-module-replacement",
+      "term": "Hot Module Replacement",
+      "forms": [
+        "Hot Module Replacement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Build Tools & Bundling",
+      "ukIpa": "/hɒt ˈmɒd.juːl rɪˈpleɪs.mənt/",
+      "usIpa": "/hɑːt ˈmɑː.dʒuːl rɪˈpleɪs.mənt/",
+      "enDef": "a development-server feature that swaps updated modules in a running browser session without a full page reload",
+      "zhDef": "模块热替换（在保留应用状态的前提下局部替换已修改模块的开发特性）",
+      "example": "Vite achieves near-instant Hot Module Replacement by serving native ES modules directly over HTTP.",
+      "docQuote": "**Hot Module Replacement (HMR)** - Updates modules in the browser without a full page reload, preserving application state.",
+      "sourceModule": "11-BUILD-TOOLS-BUNDLERS"
+    },
+    {
+      "id": "machinery",
+      "term": "machinery",
+      "forms": [
+        "machinery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Build Tools & Bundling",
+      "ukIpa": "/məˈʃiː.nər.i/",
+      "usIpa": "/məˈʃiː.nɚ.i/",
+      "enDef": "the interconnected system of tools, pipelines, or mechanisms that carry out a complex automated process",
+      "zhDef": "机制；引擎；工具链（支撑复杂自动化流程运转的整套底层设施）",
+      "example": "Understanding the underlying bundler machinery helps teams diagnose cryptic module resolution errors in minutes.",
+      "docQuote": "Build tools and bundlers are the machinery that transforms your source code into optimized bundles that browsers can execute.",
+      "sourceModule": "11-BUILD-TOOLS-BUNDLERS"
+    },
+    {
+      "id": "multiplexing",
+      "term": "multiplexing",
+      "forms": [
+        "Multiplexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Networking & HTTP",
+      "ukIpa": "/ˈmʌl.tɪ.plek.sɪŋ/",
+      "usIpa": "/ˈmʌl.tə.plek.sɪŋ/",
+      "enDef": "interleaving multiple independent request and response streams concurrently over a single shared network connection",
+      "zhDef": "多路复用（在单一网络连接上并发交错传输多个独立请求响应流的技术）",
+      "example": "HTTP/2 multiplexing eliminates the need for domain sharding and CSS sprite sheets.",
+      "docQuote": "- Multiplexing: multiple streams in parallel without HOL blocking at the application layer.",
+      "sourceModule": "12-NETWORKING-HTTP"
+    },
+    {
+      "id": "head-of-line-blocking",
+      "term": "head-of-line blocking",
+      "forms": [
+        "Head-of-line (HOL) blocking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Networking & HTTP",
+      "ukIpa": "/ˌhed.əvˈlaɪn ˈblɒk.ɪŋ/",
+      "usIpa": "/ˌhed.əvˈlaɪn ˈblɑː.kɪŋ/",
+      "enDef": "a performance bottleneck where a stalled packet or slow response at the front of a queue delays all subsequent requests behind it",
+      "zhDef": "队头阻塞（队列前端的请求或数据包延迟导致后续所有请求被迫等待的现象）",
+      "example": "Moving from HTTP/2 to QUIC-based HTTP/3 removes transport-layer head-of-line blocking on lossy mobile networks.",
+      "docQuote": "- Head-of-line (HOL) blocking: the second request must wait for the first response.",
+      "sourceModule": "12-NETWORKING-HTTP"
+    },
+    {
+      "id": "revalidate",
+      "term": "revalidate",
+      "forms": [
+        "revalidate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking & HTTP",
+      "ukIpa": "/ˌriː.væl.ɪˈdeɪt/",
+      "usIpa": "/ˌriː.væl.əˈdeɪt/",
+      "enDef": "to check with the origin server—typically using an ETag or timestamp—whether a cached resource is still fresh before using it",
+      "zhDef": "重新验证（缓存使用前向源站确认内容是否依然有效的过程）",
+      "example": "Setting Cache-Control: no-cache instructs the browser to revalidate with If-None-Match on every navigation.",
+      "docQuote": "- `no-cache` -- cache but always revalidate.",
+      "sourceModule": "12-NETWORKING-HTTP"
+    },
+    {
+      "id": "preflight",
+      "term": "preflight",
+      "forms": [
+        "Preflighted",
+        "preflight"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Networking & HTTP",
+      "ukIpa": "/ˈpriː.flaɪt/",
+      "usIpa": "/ˈpriː.flaɪt/",
+      "enDef": "an automatic CORS OPTIONS request sent by the browser to verify server permission before dispatching a non-simple cross-origin call",
+      "zhDef": "预检请求（浏览器在发送复杂跨域请求前自动发起的 OPTIONS 权限探测）",
+      "example": "Adding a custom Authorization header triggers a CORS preflight request that can be cached via Access-Control-Max-Age.",
+      "docQuote": "**Preflighted requests**: anything else triggers an `OPTIONS` preflight.",
+      "sourceModule": "12-NETWORKING-HTTP"
+    },
+    {
+      "id": "hostile",
+      "term": "hostile",
+      "forms": [
+        "hostile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Frontend Security",
+      "ukIpa": "/ˈhɒs.taɪl/",
+      "usIpa": "/ˈhɑː.stəl/",
+      "enDef": "untrusted and potentially adversarial, where any client-side code or input may be inspected or tampered with",
+      "zhDef": "敌对的；不可信的（客户端运行环境随时可能遭遇恶意输入或篡改的）",
+      "example": "Because the browser is a hostile runtime, authorization checks must always be enforced on the backend.",
+      "docQuote": "Frontend security is a critical interview topic because the browser is an inherently hostile environment -- user-supplied input, third-party scripts, and network attackers all converge in the same runtime.",
+      "sourceModule": "13-SECURITY-FRONTEND"
+    },
+    {
+      "id": "sanitization",
+      "term": "sanitization",
+      "forms": [
+        "sanitization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Frontend Security",
+      "ukIpa": "/ˌsæn.ɪ.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌsæn.ə.t̬əˈzeɪ.ʃən/",
+      "enDef": "the process of cleaning, stripping, or escaping untrusted input to remove executable scripts or dangerous markup before rendering",
+      "zhDef": "净化工序；消毒过滤（在渲染前剥离或转义不可信输入中危险脚本的处理）",
+      "example": "Passing user-authored HTML through DOMPurify provides reliable sanitization before mounting rich text.",
+      "docQuote": "The server reflects the input back in the response without sanitization.",
+      "sourceModule": "13-SECURITY-FRONTEND"
+    },
+    {
+      "id": "clickjacking",
+      "term": "clickjacking",
+      "forms": [
+        "clickjacking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Frontend Security",
+      "ukIpa": "/ˈklɪkˌdʒæk.ɪŋ/",
+      "usIpa": "/ˈklɪkˌdʒæk.ɪŋ/",
+      "enDef": "an attack that tricks users into clicking hidden or disguised UI elements by overlaying a transparent iframe over a decoy page",
+      "zhDef": "点击劫持（通过透明 iframe 遮罩诱骗用户误触敏感按钮的攻击手法）",
+      "example": "Setting CSP frame-ancestors 'none' blocks malicious sites from embedding your checkout flow for clickjacking.",
+      "docQuote": "Interviewers assess whether you can identify common attack vectors (XSS, CSRF, clickjacking), implement proper defenses (CSP, sanitization, secure token storage), and reason about the trust boundaries in a web application.",
+      "sourceModule": "13-SECURITY-FRONTEND"
+    },
+    {
+      "id": "supply-chain",
+      "term": "supply chain",
+      "forms": [
+        "supply chain"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Frontend Security",
+      "ukIpa": "/səˈplaɪ tʃeɪn/",
+      "usIpa": "/səˈplaɪ tʃeɪn/",
+      "enDef": "the network of third-party packages, transitive dependencies, and build tools used to assemble and ship an application",
+      "zhDef": "软件供应链（构成应用交付物的所有第三方依赖、传递包与构建工具链）",
+      "example": "Pinning exact dependency hashes in lockfiles reduces exposure to npm supply chain compromises.",
+      "docQuote": "A single compromised dependency in your supply chain can inject malicious code into your application.",
+      "sourceModule": "13-SECURITY-FRONTEND"
+    },
+    {
+      "id": "composition",
+      "term": "composition",
+      "forms": [
+        "Composition"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Design Patterns & Architecture",
+      "ukIpa": "/ˌkɒm.pəˈzɪʃ.ən/",
+      "usIpa": "/ˌkɑːm.pəˈzɪʃ.ən/",
+      "enDef": "building complex user interfaces by combining small, self-contained components via props and children rather than class inheritance",
+      "zhDef": "组合模式（通过拼装小而专注的组件而非继承层级来构建复杂 UI 的设计原则）",
+      "example": "Favoring composition with children slots keeps dialog shells decoupled from the forms rendered inside them.",
+      "docQuote": "Composition is React's fundamental mechanism for code reuse. Instead of inheritance hierarchies, you build complex UIs by combining small, focused components.",
+      "sourceModule": "14-DESIGN-PATTERNS-ARCHITECTURE"
+    },
+    {
+      "id": "implicit",
+      "term": "implicit",
+      "forms": [
+        "implicit"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Design Patterns & Architecture",
+      "ukIpa": "/ɪmˈplɪs.ɪt/",
+      "usIpa": "/ɪmˈplɪs.ɪt/",
+      "enDef": "understood or shared internally without being explicitly passed or declared at every call site",
+      "zhDef": "隐式的；默契共享的（无需显式逐层传递而在内部上下文中共享的）",
+      "example": "Compound components rely on implicit context state so callers can reorder sub-elements freely.",
+      "docQuote": "Compound components share implicit state through React Context.",
+      "sourceModule": "14-DESIGN-PATTERNS-ARCHITECTURE"
+    },
+    {
+      "id": "cross-cutting-concern",
+      "term": "cross-cutting concern",
+      "forms": [
+        "Cross-cutting concerns"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Design Patterns & Architecture",
+      "ukIpa": "/ˌkrɒsˈkʌt.ɪŋ kənˈsɜːn/",
+      "usIpa": "/ˌkrɑːsˈkʌt̬.ɪŋ kənˈsɝːn/",
+      "enDef": "an aspect of an application—such as logging, authentication, or error boundaries—that spans multiple unrelated modules",
+      "zhDef": "横切关注点（贯穿多个不相关业务模块的通用能力，如埋点、鉴权或错误边界）",
+      "example": "Extracting telemetry into middleware cleanly separates cross-cutting concerns from domain reducers.",
+      "docQuote": "- Cross-cutting concerns that wrap many unrelated components (analytics, error boundaries).",
+      "sourceModule": "14-DESIGN-PATTERNS-ARCHITECTURE"
+    },
+    {
+      "id": "indirection",
+      "term": "indirection",
+      "forms": [
+        "Indirection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Design Patterns & Architecture",
+      "ukIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "usIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "enDef": "an extra layer of abstraction or wrapping between a caller and the underlying implementation, which can obscure data flow",
+      "zhDef": "间接层；迂回抽象（增加在调用方与底层实现之间、可能掩盖数据流向的抽象层）",
+      "example": "Deeply nested higher-order components introduce excessive indirection that slows down debugging.",
+      "docQuote": "- Indirection: hard to trace where props come from (\"wrapper hell\").",
+      "sourceModule": "14-DESIGN-PATTERNS-ARCHITECTURE"
+    },
+    {
+      "id": "debounce",
+      "term": "debounce",
+      "forms": [
+        "debounce"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Coding Challenges & Utilities",
+      "ukIpa": "/diːˈbaʊns/",
+      "usIpa": "/diːˈbaʊns/",
+      "enDef": "to postpone invoking a function until a specified quiet period has elapsed since the most recent call",
+      "zhDef": "防抖（将高频触发的函数推迟到最后一次触发后经过静默期再执行）",
+      "example": "We debounce search-box keystrokes by 300 milliseconds so only the user's finished query hits the API.",
+      "docQuote": "- **Timing control**: debounce and throttle manage when functions execute relative to events.",
+      "sourceModule": "15-CODING-CHALLENGES"
+    },
+    {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "throttle"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Coding Challenges & Utilities",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "to cap the execution frequency of a function so it runs at most once within each fixed time interval",
+      "zhDef": "节流（限制函数在固定时间窗口内最多只执行一次的频控策略）",
+      "example": "Scroll-position listeners should be throttled to avoid saturating the main thread during rapid scrolling.",
+      "docQuote": "- **Timing control**: debounce and throttle manage when functions execute relative to events.",
+      "sourceModule": "15-CODING-CHALLENGES"
+    },
+    {
+      "id": "decoupled",
+      "term": "decoupled",
+      "forms": [
+        "decoupled"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Coding Challenges & Utilities",
+      "ukIpa": "/diːˈkʌp.əld/",
+      "usIpa": "/diːˈkʌp.əld/",
+      "enDef": "designed so components interact through clean interfaces or events without holding direct dependencies on each other",
+      "zhDef": "解耦的（模块间通过抽象接口或事件通信而无直接强依赖的）",
+      "example": "An EventEmitter keeps notification toasts decoupled from the data-fetching layer.",
+      "docQuote": "A pub/sub system for decoupled communication. Foundation of Node.js EventEmitter and many frontend state management libraries.",
+      "sourceModule": "15-CODING-CHALLENGES"
+    },
+    {
+      "id": "circular-reference",
+      "term": "circular reference",
+      "forms": [
+        "circular reference"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Coding Challenges & Utilities",
+      "ukIpa": "/ˈsɜː.kjə.lər ˈref.ər.əns/",
+      "usIpa": "/ˈsɝː.kjə.lɚ ˈref.ɚ.əns/",
+      "enDef": "a chain of object references that loops back onto an ancestor object, causing infinite recursion if not tracked",
+      "zhDef": "循环引用（对象属性链形成闭环指回自身或祖先节点，易引发无限递归）",
+      "example": "Tracking visited objects in a WeakMap allows deepClone to handle a circular reference without overflowing the stack.",
+      "docQuote": "// Test with circular reference",
+      "sourceModule": "15-CODING-CHALLENGES"
+    }
+  ]
+}

@@ -1,0 +1,962 @@
+{
+  "category": "shopback-zh",
+  "title": "ShopBack Interview & Architecture Glossary (ZH)",
+  "description": "Cambridge-grade bilingual lexicon of English technical terms, acronyms, and distributed architecture concepts appearing in the ShopBack Chinese interview preparation vault.",
+  "entries": [
+    {
+      "id": "s2s",
+      "term": "S2S (Server-to-Server)",
+      "forms": [
+        "S2S"
+      ],
+      "pos": "abbreviation / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cashback & Attribution",
+      "ukIpa": "/ˌes.tuːˈes/",
+      "usIpa": "/ˌes.tuːˈes/",
+      "enDef": "direct backend-to-backend communication between two servers without relying on client-side browser cookies or redirects",
+      "zhDef": "服务器到服务器（不依赖客户端 Cookie，由后端直接回传归因或事件数据的通信方式）",
+      "example": "Merchants send S2S postbacks to ShopBack so conversion attribution remains accurate even when third-party cookies are blocked.",
+      "docQuote": "| **服务器到服务器（S2S）**  | 购买归因             |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "itp",
+      "term": "ITP (Intelligent Tracking Prevention)",
+      "forms": [
+        "ITP"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Cashback & Attribution",
+      "ukIpa": "/ˌaɪ.tiːˈpiː/",
+      "usIpa": "/ˌaɪ.tiːˈpiː/",
+      "enDef": "a browser privacy mechanism pioneered by WebKit/Safari that restricts cross-site tracking cookies and shortens client-side storage lifetimes",
+      "zhDef": "智能防跟踪（浏览器限制跨站 Cookie 与第三方追踪的隐私保护机制）",
+      "example": "Safari's ITP broke traditional affiliate cookies, pushing cashback platforms toward server-side click_id tracking.",
+      "docQuote": "- 应对浏览器隐私变化（ITP、第三方 Cookie 弃用）",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "cookie",
+      "term": "Cookie",
+      "forms": [
+        "Cookie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Cashback & Attribution",
+      "ukIpa": "/ˈkʊk.i/",
+      "usIpa": "/ˈkʊk.i/",
+      "enDef": "a small piece of state stored by a web browser and sent back with HTTP requests to identify sessions or track attribution",
+      "zhDef": "浏览器小型文本凭证（用于保存会话状态或早期归因标识的 HTTP Cookie）",
+      "example": "Relying solely on a browser Cookie for cashback attribution fails when users switch from mobile web to a native app.",
+      "docQuote": "- 应对浏览器隐私变化（ITP、第三方 Cookie 弃用）",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "cdn",
+      "term": "CDN (Content Delivery Network)",
+      "forms": [
+        "CDN"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Infrastructure & Scale",
+      "ukIpa": "/ˌsiː.diːˈen/",
+      "usIpa": "/ˌsiː.diːˈen/",
+      "enDef": "a geographically distributed network of edge proxy servers that caches static assets and API responses close to end users",
+      "zhDef": "内容分发网络（将静态资源与热点响应缓存至边缘节点以降低延迟的分布式网络）",
+      "example": "Putting deal listing pages behind Cloudflare CDN absorbed ninety percent of flash-sale read traffic before it hit origin servers.",
+      "docQuote": "| **Cloudflare**    | CDN、机器人管理                          |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "cloudflare",
+      "term": "Cloudflare",
+      "forms": [
+        "Cloudflare"
+      ],
+      "pos": "proper noun",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Infrastructure & Scale",
+      "ukIpa": "/ˈklaʊd.fleər/",
+      "usIpa": "/ˈklaʊd.fler/",
+      "enDef": "a global edge network platform providing CDN caching, DNS routing, DDoS mitigation, and bot management",
+      "zhDef": "Cloudflare（提供边缘 CDN、DNS、DDoS 防护与机器人管理的全球网络平台）",
+      "example": "Cloudflare blocks automated coupon-scraping bots at the edge before they can exhaust origin API quotas.",
+      "docQuote": "| **Cloudflare**    | CDN、机器人管理                          |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "nosql",
+      "term": "NoSQL",
+      "forms": [
+        "NoSQL"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Data & Storage",
+      "ukIpa": "/ˌnəʊ.es.kjuːˈel/",
+      "usIpa": "/ˌnoʊ.es.kjuːˈel/",
+      "enDef": "non-relational database systems designed for flexible schemas, horizontal partitioning, or high-throughput key-value and document workloads",
+      "zhDef": "非关系型数据库（支持灵活模式或水平扩展的文档/键值等数据库统称）",
+      "example": "While financial ledgers stay in relational tables, NoSQL document stores handle heterogeneous merchant metadata cleanly.",
+      "docQuote": "| **NoSQL**             | 多种用途             |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "aurora-postgresql",
+      "term": "Aurora PostgreSQL",
+      "forms": [
+        "Aurora PostgreSQL"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data & Storage",
+      "ukIpa": "/ɔːˈrɔː.rə ˈpəʊst.ɡres.kjuː.el/",
+      "usIpa": "/ɔːˈrɔːr.ə ˈpoʊst.ɡres.kjuː.el/",
+      "enDef": "AWS's cloud-native, PostgreSQL-compatible relational database engine featuring distributed storage and low-latency read replicas",
+      "zhDef": "AWS Aurora PostgreSQL（兼容 PostgreSQL、具备分布式存储与低延迟只读副本的云原生关系数据库）",
+      "example": "Aurora PostgreSQL serves as the primary ledger for cashback transactions with read replicas offloading balance queries.",
+      "docQuote": "| **Aurora PostgreSQL** | 主要关系型数据库     |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "brew",
+      "term": "BREW (Better Engineering Week)",
+      "forms": [
+        "BREW"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Engineering Culture",
+      "ukIpa": "/bruː/",
+      "usIpa": "/bruː/",
+      "enDef": "ShopBack's dedicated cross-team engineering initiative focused on platform health, technical debt paydown, and architectural migrations",
+      "zhDef": "ShopBack 工程文化周/专项计划（聚焦跨团队平台演进、技术债治理与架构升级的工程周）",
+      "example": "The multi-tenant migration across thirteen markets was driven as a flagship BREW initiative.",
+      "docQuote": "### BREW（更好的工程周）",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "lru",
+      "term": "LRU (Least Recently Used)",
+      "forms": [
+        "LRU"
+      ],
+      "pos": "abbreviation / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Algorithms",
+      "ukIpa": "/ˌel.ɑːrˈjuː/",
+      "usIpa": "/ˌel.ɑːrˈjuː/",
+      "enDef": "a cache eviction policy that discards the item that has not been accessed for the longest time when capacity is full",
+      "zhDef": "最近最少使用淘汰策略（缓存满时优先驱逐最久未被访问的条目）",
+      "example": "Implementing an O(1) LRU cache combines a hash map for lookups with a doubly linked list for eviction order.",
+      "docQuote": "14. LRU 缓存（#146）",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "intellisense",
+      "term": "IntelliSense",
+      "forms": [
+        "IntelliSense"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Coding Interviews",
+      "ukIpa": "/ɪnˈtel.ɪ.sens/",
+      "usIpa": "/ɪnˈtel.ɪ.sens/",
+      "enDef": "context-aware IDE code completion, parameter hints, and type inspection for programming languages",
+      "zhDef": "智能代码补全（IDE 提供的上下文感知自动补全与类型提示功能）",
+      "example": "Practice writing TypeScript without full IntelliSense before live HackerRank interviews.",
+      "docQuote": "- **自动补全**：HackerRank 有基本的自动补全，但没有 VS Code 级别的 IntelliSense",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "ci-cd",
+      "term": "CI/CD",
+      "forms": [
+        "CI/CD"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "DevOps & Deployment",
+      "ukIpa": "/ˌsiː.aɪ.siːˈdiː/",
+      "usIpa": "/ˌsiː.aɪ.siːˈdiː/",
+      "enDef": "Continuous Integration and Continuous Delivery/Deployment: automated pipelines that build, test, and release code changes",
+      "zhDef": "持续集成与持续交付/部署（自动化构建、测试与发布流水线）",
+      "example": "Automated quality gates in the CI/CD pipeline catch schema regressions before canary rollout.",
+      "docQuote": "这是关于 **CI/CD 和部署架构**的题目。参见下方框架。",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "dlq",
+      "term": "DLQ (Dead Letter Queue)",
+      "forms": [
+        "DLQ"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/ˌdiː.elˈkjuː/",
+      "usIpa": "/ˌdiː.elˈkjuː/",
+      "enDef": "a secondary queue where poison or repeatedly failing messages are isolated after exhausting retries so healthy traffic is not blocked",
+      "zhDef": "死信队列（隔离多次消费失败消息以便告警与手动重放、防止阻塞主队列的机制）",
+      "example": "Routing malformed conversion events to a DLQ prevents a single bad payload from stalling the cashback consumer.",
+      "docQuote": "- 死信队列（DLQ）",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "ttl",
+      "term": "TTL (Time to Live)",
+      "forms": [
+        "TTL"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Messaging",
+      "ukIpa": "/ˌtiː.tiːˈel/",
+      "usIpa": "/ˌtiː.tiːˈel/",
+      "enDef": "a configured duration after which a cached entry, message, or attribution record automatically expires",
+      "zhDef": "生存时间；过期时间（缓存条目或消息自动失效的预设时长）",
+      "example": "Deal listings use a short thirty-second TTL in Redis while detail pages are cached for five minutes.",
+      "docQuote": "- 消息 TTL 和重试策略",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "session",
+      "term": "Session",
+      "forms": [
+        "Session"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Authentication & Security",
+      "ukIpa": "/ˈseʃ.ən/",
+      "usIpa": "/ˈseʃ.ən/",
+      "enDef": "server-side state tracking an authenticated user's active interaction window across multiple HTTP requests",
+      "zhDef": "会话（服务端保存的用户已认证交互状态）",
+      "example": "Storing Session records in Redis allows instant revocation across all thirteen regional storefronts.",
+      "docQuote": "- Token 与 Session 的权衡",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "token",
+      "term": "Token",
+      "forms": [
+        "Token"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Authentication & Security",
+      "ukIpa": "/ˈtəʊ.kən/",
+      "usIpa": "/ˈtoʊ.kən/",
+      "enDef": "a signed credential or quota unit passed in API requests for stateless authentication or rate-limiting accounting",
+      "zhDef": "令牌（用于无状态身份认证的签名凭证，或限流桶中的配额计数单元）",
+      "example": "Stateless Token authentication reduces database lookups per request, though immediate revocation requires a short expiry.",
+      "docQuote": "- Token 与 Session 的权衡",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "kafka",
+      "term": "Kafka",
+      "forms": [
+        "Kafka"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/ˈkæf.kə/",
+      "usIpa": "/ˈkæf.kə/",
+      "enDef": "a distributed, partitioned event-streaming log used as an asynchronous backbone between microservices",
+      "zhDef": "Apache Kafka（分布式持久化事件流平台，常用于微服务异步解耦总线）",
+      "example": "The click tracker publishes events to Kafka immediately so the 302 redirect completes in under fifty milliseconds.",
+      "docQuote": "Click[\"点击服务\"] --> Bus[\"事件总线<br/>(Kafka/SQS)\"]",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "redis",
+      "term": "Redis",
+      "forms": [
+        "Redis"
+      ],
+      "pos": "proper noun",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈred.ɪs/",
+      "usIpa": "/ˈred.ɪs/",
+      "enDef": "an in-memory data structure store widely used for low-latency caching, distributed rate limiting, and atomic counters",
+      "zhDef": "Redis（高性能内存数据结构存储，广泛用于缓存、限流与原子计数）",
+      "example": "Redis atomic counters prevent flash-sale coupon inventory from being oversold under concurrent load.",
+      "docQuote": "- 会话存储（Redis、数据库）",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "canary",
+      "term": "Canary (deployment)",
+      "forms": [
+        "Canary"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "DevOps & Deployment",
+      "ukIpa": "/kəˈneə.ri/",
+      "usIpa": "/kəˈner.i/",
+      "enDef": "a progressive release technique that routes a small fraction of live traffic to a new version to verify health before full rollout",
+      "zhDef": "金丝雀发布（先将极小比例线上流量切至新版本验证稳定性再逐步扩大的灰度策略）",
+      "example": "During Canary verification, automated checks monitor error rates and p99 latency before promoting the build.",
+      "docQuote": "CICD --> Canary[\"金丝雀部署\"]",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "rollout",
+      "term": "Rollout",
+      "forms": [
+        "Rollout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "DevOps & Deployment",
+      "ukIpa": "/ˈrəʊl.aʊt/",
+      "usIpa": "/ˈroʊl.aʊt/",
+      "enDef": "the controlled, phased deployment of a new service version or feature across markets and user segments",
+      "zhDef": "全量发布；渐进式上线",
+      "example": "Feature flags let teams pause a regional Rollout instantly if conversion metrics dip.",
+      "docQuote": "Canary --> Rollout[\"全量发布\"]",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "saga",
+      "term": "Saga (pattern)",
+      "forms": [
+        "Saga"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈsɑː.ɡə/",
+      "usIpa": "/ˈsɑː.ɡə/",
+      "enDef": "a distributed transaction pattern that coordinates a sequence of local service transactions using compensating actions on failure",
+      "zhDef": "Saga 模式（通过一系列本地事务与失败补偿动作协调跨服务长事务的分布式模式）",
+      "example": "A Saga orchestrates click attribution, commission calculation, and wallet credit without holding distributed database locks.",
+      "docQuote": "- **Saga 模式**：协调多服务事务（点击 → 购买 → 返现）",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "cqrs",
+      "term": "CQRS",
+      "forms": [
+        "CQRS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "usIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "enDef": "Command Query Responsibility Segregation: an architecture separating write-side state mutations from read-optimized query projections",
+      "zhDef": "命令查询职责分离（将写操作模型与读查询模型解耦以各自独立扩展的架构模式）",
+      "example": "Applying CQRS lets cashback status writes stay strongly consistent while user dashboards read from indexed replicas.",
+      "docQuote": "- **CQRS**：读写模型分离，满足不同的扩展需求",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "tps",
+      "term": "TPS (Transactions Per Second)",
+      "forms": [
+        "TPS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Performance & Capacity",
+      "ukIpa": "/ˌtiː.piːˈes/",
+      "usIpa": "/ˌtiː.piːˈes/",
+      "enDef": "a throughput metric measuring the number of completed business or database transactions executed per second",
+      "zhDef": "每秒事务数（衡量系统交易或数据库写入吞吐能力的核心指标）",
+      "example": "While daily average volume is six TPS, Double Eleven flash sales push payment callbacks above a hundred TPS.",
+      "docQuote": "| 每日交易量          | 50 万+                           | 平均约 6 TPS，峰值 100+ TPS |",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "p99",
+      "term": "p99 (99th percentile)",
+      "forms": [
+        "p99"
+      ],
+      "pos": "noun [U] / abbreviation",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Performance & Capacity",
+      "ukIpa": "/piː ˌnaɪn.tiˈnaɪn/",
+      "usIpa": "/piː ˌnaɪn.tiˈnaɪn/",
+      "enDef": "the tail-latency threshold below which ninety-nine percent of all observed requests complete",
+      "zhDef": "第 99 百分位延迟（99% 请求都能在此耗时内完成的长尾性能指标）",
+      "example": "Tracking p99 rather than average latency exposes cache-miss spikes that degrade checkout experience.",
+      "docQuote": "| API 延迟（p99）            | < 200ms                    |",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "uuid",
+      "term": "UUID",
+      "forms": [
+        "UUID"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Data & Storage",
+      "ukIpa": "/ˌjuː.juː.aɪˈdiː/",
+      "usIpa": "/ˌjuː.juː.aɪˈdiː/",
+      "enDef": "Universally Unique Identifier: a 128-bit identifier generated independently across distributed nodes without central coordination",
+      "zhDef": "通用唯一识别码（无需中心协调即可在分布式节点独立生成的 128 位唯一 ID）",
+      "example": "Embedding a UUID click_id inside the merchant redirect URL enables deterministic S2S purchase attribution.",
+      "docQuote": "click_id        UUID PRIMARY KEY DEFAULT gen_random_uuid(),",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "jsonb",
+      "term": "JSONB",
+      "forms": [
+        "JSONB"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data & Storage",
+      "ukIpa": "/ˈdʒeɪ.sən.biː/",
+      "usIpa": "/ˈdʒeɪ.sən.biː/",
+      "enDef": "PostgreSQL's binary-encoded JSON column type that supports efficient indexing and querying of semi-structured attributes",
+      "zhDef": "二进制 JSON 列类型（PostgreSQL 中支持高效索引与查询半结构化数据的 JSONB 格式）",
+      "example": "Storing cashback status_history in a JSONB column avoids extra join tables for audit timelines.",
+      "docQuote": "status_history  JSONB DEFAULT '[]',",
+      "sourceModule": "04-CASHBACK-TRACKING-SYSTEM"
+    },
+    {
+      "id": "elasticsearch",
+      "term": "Elasticsearch",
+      "forms": [
+        "Elasticsearch"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Search & Indexing",
+      "ukIpa": "/ɪˈlæs.tɪk.sɜːtʃ/",
+      "usIpa": "/ɪˈlæs.tɪk.sɝːtʃ/",
+      "enDef": "a distributed full-text search and analytics engine built on inverted indexes for low-latency filtering and fuzzy matching",
+      "zhDef": "Elasticsearch（基于倒排索引的分布式全文检索与聚合分析引擎）",
+      "example": "Elasticsearch powers multi-faceted deal filtering by category, merchant, and cashback rate.",
+      "docQuote": "User[\"用户\"] -->|\"查询\"| ES[(\"Elasticsearch\")]",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "lua",
+      "term": "Lua (script)",
+      "forms": [
+        "Lua"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈluː.ə/",
+      "usIpa": "/ˈluː.ə/",
+      "enDef": "a lightweight embeddable scripting language executed atomically inside Redis to combine multiple read-check-write steps",
+      "zhDef": "Lua 脚本（可在 Redis 服务端原子执行的轻量级脚本，用于消除竞态条件）",
+      "example": "Executing a Redis Lua script checks remaining flash-deal stock and decrements the counter in one atomic step.",
+      "docQuote": "-- Redis Lua 脚本实现原子领取",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "hpa",
+      "term": "HPA (Horizontal Pod Autoscaler)",
+      "forms": [
+        "HPA"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Infrastructure & Scale",
+      "ukIpa": "/ˌeɪtʃ.piːˈeɪ/",
+      "usIpa": "/ˌeɪtʃ.piːˈeɪ/",
+      "enDef": "a Kubernetes controller that automatically scales the number of pod replicas up or down based on CPU, memory, or custom QPS metrics",
+      "zhDef": "水平 Pod 自动扩缩容（Kubernetes 根据负载指标自动增减容器副本数的控制器）",
+      "example": "Configuring HPA ahead of 11.11 sales scales API pods automatically as request concurrency climbs.",
+      "docQuote": "S2[\"2. API Pod 自动扩展（k8s HPA）\"]",
+      "sourceModule": "05-DEALS-PROMOTION-SYSTEM"
+    },
+    {
+      "id": "schema",
+      "term": "Schema",
+      "forms": [
+        "Schema"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multi-Tenant Architecture",
+      "ukIpa": "/ˈskiː.mə/",
+      "usIpa": "/ˈskiː.mə/",
+      "enDef": "a logical namespace or structural blueprint defining tables, columns, and isolation boundaries inside a database",
+      "zhDef": "数据库模式；逻辑命名空间（用于定义表结构或在多租户中划分逻辑隔离边界）",
+      "example": "Using a shared database with separate Schema namespaces gives regulated markets stronger logical isolation.",
+      "docQuote": "| **共享数据库，独立 Schema**  | 高       | 中等     | 中等   | 适合有法规要求的市场       |",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "jwt",
+      "term": "JWT (JSON Web Token)",
+      "forms": [
+        "JWT"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Authentication & Security",
+      "ukIpa": "/ˌdʒeɪ.dʌb.əl.juːˈtiː/",
+      "usIpa": "/ˌdʒeɪ.dʌb.əl.juːˈtiː/",
+      "enDef": "a compact, digitally signed JSON payload used to transmit verified claims such as user ID and tenant market between services",
+      "zhDef": "JSON Web 令牌（带有数字签名、用于在服务间安全传递用户与租户声明的紧凑凭证）",
+      "example": "The API gateway extracts the tenant market claim from the JWT before routing the request downstream.",
+      "docQuote": "// 4. JWT 声明：{ market: 'sg' }",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "rls",
+      "term": "RLS (Row-Level Security)",
+      "forms": [
+        "RLS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Multi-Tenant Architecture",
+      "ukIpa": "/ˌɑːr.elˈes/",
+      "usIpa": "/ˌɑːr.elˈes/",
+      "enDef": "a PostgreSQL database security feature that automatically filters rows per query based on session-level tenant policies",
+      "zhDef": "行级安全策略（数据库引擎根据当前会话租户上下文自动过滤每行数据的隔离机制）",
+      "example": "Enabling RLS guarantees that a missing WHERE market clause in application code cannot leak cross-country user rows.",
+      "docQuote": "| 行级安全 vs 应用层过滤               | RLS 更安全但增加查询开销                       |",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "pgbouncer",
+      "term": "PgBouncer",
+      "forms": [
+        "PgBouncer"
+      ],
+      "pos": "proper noun",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data & Storage",
+      "ukIpa": "/ˌpiː.dʒiːˈbaʊn.sər/",
+      "usIpa": "/ˌpiː.dʒiːˈbaʊn.sɚ/",
+      "enDef": "a lightweight connection pooler for PostgreSQL that multiplexes many client connections onto fewer backend database sessions",
+      "zhDef": "PgBouncer（PostgreSQL 轻量级连接池中间件，用于在事务池化模式下复用数据库连接）",
+      "example": "When running behind PgBouncer in transaction pooling mode, use SET LOCAL rather than session-level variables.",
+      "docQuote": "-- 杜绝 PgBouncer 等连接池复用时跨租户上下文泄漏）：",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "dns",
+      "term": "DNS (Domain Name System)",
+      "forms": [
+        "DNS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Infrastructure & Scale",
+      "ukIpa": "/ˌdiː.enˈes/",
+      "usIpa": "/ˌdiː.enˈes/",
+      "enDef": "the hierarchical naming system that resolves human-readable domains like sg.shopback.com into regional IP endpoints",
+      "zhDef": "域名系统（将域名解析并路由至对应区域服务入口的网络基础设施）",
+      "example": "Weighted DNS cutover lets you shift a market's traffic gradually from its legacy stack to the multi-tenant cluster.",
+      "docQuote": "- DNS 切换",
+      "sourceModule": "06-MULTI-TENANT-ARCHITECTURE"
+    },
+    {
+      "id": "star",
+      "term": "STAR (framework)",
+      "forms": [
+        "STAR"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "corporate",
+      "domain": "Behavioral Interviews",
+      "ukIpa": "/stɑːr/",
+      "usIpa": "/stɑːr/",
+      "enDef": "Situation, Task, Action, Result: a structured storytelling framework for answering behavioral interview questions concisely",
+      "zhDef": "STAR 行为面试法（按情境、任务、行动、结果四要素组织经历叙述的结构化框架）",
+      "example": "Keep the Situation brief and spend most of your STAR answer detailing the technical Actions you personally drove.",
+      "docQuote": "## STAR 框架",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "devops",
+      "term": "DevOps",
+      "forms": [
+        "DevOps"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "DevOps & Deployment",
+      "ukIpa": "/ˈdev.ɒps/",
+      "usIpa": "/ˈdev.ɑːps/",
+      "enDef": "engineering practices combining software development and infrastructure operations to shorten release cycles and improve reliability",
+      "zhDef": "开发运维一体化（打通软件开发与基础设施运维以提升交付效率与稳定性的实践）",
+      "example": "Collaborating closely with DevOps helped standardize Terraform modules across all regional stacks.",
+      "docQuote": "- DevOps 进行基础设施决策",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "on-call",
+      "term": "On-call",
+      "forms": [
+        "On-call"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈɒn.kɔːl/",
+      "usIpa": "/ˈɑːn.kɔːl/",
+      "enDef": "scheduled rotation in which an engineer is designated to respond immediately to production alerts and incidents",
+      "zhDef": "值班待命（按轮值表响应线上告警与生产故障的运维职责）",
+      "example": "Ask interviewers how On-call rotations are structured and whether teams have dedicated time to fix noisy alerts.",
+      "docQuote": "- \"你们团队的 On-call 轮值是怎样的？\"",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "bar-raiser",
+      "term": "Bar Raiser",
+      "forms": [
+        "Bar Raiser"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Interview Process",
+      "ukIpa": "/bɑː ˈreɪ.zər/",
+      "usIpa": "/bɑːr ˈreɪ.zɚ/",
+      "enDef": "an objective, cross-team interviewer tasked with ensuring every hire meets or raises the company's engineering and cultural bar",
+      "zhDef": "标准把关官（独立于目标团队、负责校准并守住公司招聘标准的资深面试官）",
+      "example": "The Bar Raiser round evaluates ownership, ambiguity handling, and collaboration beyond pure coding speed.",
+      "docQuote": "| 第四轮 | 1 小时   | Google Meet       | 文化与行为面试 — 工程经理 / Bar Raiser           |",
+      "sourceModule": "README"
+    },
+    {
+      "id": "gds",
+      "term": "GDS (Global Distribution System)",
+      "forms": [
+        "GDS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Travel & External APIs",
+      "ukIpa": "/ˌdʒiː.diːˈes/",
+      "usIpa": "/ˌdʒiː.diːˈes/",
+      "enDef": "a centralized airline and travel reservation network (such as Amadeus or Sabre) queried under strict rate and concurrency caps",
+      "zhDef": "全球分销系统（向航旅平台提供航班实时库存与报价且有严格并发与速率限制的第三方网络）",
+      "example": "Because the upstream GDS enforces a strict twenty-QPS cap, caching and request coalescing are essential.",
+      "docQuote": "- 数据源来自第三方 GDS（Global Distribution System）",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "iata",
+      "term": "IATA (code)",
+      "forms": [
+        "IATA"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Travel & External APIs",
+      "ukIpa": "/aɪˈɑː.tə/",
+      "usIpa": "/aɪˈɑː.t̬ə/",
+      "enDef": "a standardized three-letter airport code (such as SIN or HKG) defined by the International Air Transport Association",
+      "zhDef": "国际航空运输协会三字代码（如 SIN、HKG 等标准机场编码）",
+      "example": "Resolving multilingual city names to canonical IATA codes locally avoids wasting precious GDS quota.",
+      "docQuote": "| 机场搜索 | 用户可通过城市名/机场名（多语言）模糊搜索机场，自动补全并映射到 IATA 代码 |",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "qps",
+      "term": "QPS (Queries Per Second)",
+      "forms": [
+        "QPS"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Performance & Capacity",
+      "ukIpa": "/ˌkjuː.piːˈes/",
+      "usIpa": "/ˌkjuː.piːˈes/",
+      "enDef": "a measure of inbound or outbound request traffic expressing how many queries a service handles each second",
+      "zhDef": "每秒查询率（衡量服务或上游接口每秒处理请求数量的吞吐指标）",
+      "example": "When user search traffic hits 1,000 QPS against a 20 QPS upstream limit, the cache hit ratio must exceed ninety-eight percent.",
+      "docQuote": "- GDS 速率限制：每 **60 秒最多 1200 次请求**（即 20 QPS）",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "p95",
+      "term": "P95 (95th percentile)",
+      "forms": [
+        "P95"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Performance & Capacity",
+      "ukIpa": "/piː ˌnaɪn.tiˈfaɪv/",
+      "usIpa": "/piː ˌnaɪn.tiˈfaɪv/",
+      "enDef": "the latency threshold below which ninety-five percent of requests complete",
+      "zhDef": "第 95 百分位延迟（95% 的请求都能在此时间内完成响应的性能指标）",
+      "example": "Keeping P95 latency under three seconds on cache hits ensures responsive flight browsing.",
+      "docQuote": "| 延迟 | P95 < 3 秒（缓存命中），P95 < 10 秒（缓存未命中） |",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "api-gateway",
+      "term": "API Gateway",
+      "forms": [
+        "API Gateway"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & Scale",
+      "ukIpa": "/ˌeɪ.piːˈaɪ ˈɡeɪt.weɪ/",
+      "usIpa": "/ˌeɪ.piːˈaɪ ˈɡeɪt.weɪ/",
+      "enDef": "a centralized reverse-proxy entry point handling routing, authentication, TLS termination, and edge rate limiting",
+      "zhDef": "API 网关（统一承担路由转发、鉴权、限流与协议转换的入口服务）",
+      "example": "Placing an API Gateway in front of flight search services enforces per-user rate limits before requests touch backend pods.",
+      "docQuote": "User -->|\"航班搜索 HTTPS\"| APIGateway[\"API Gateway<br/>(Nginx/Kong)\"]",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "rate-limiter",
+      "term": "Rate Limiter",
+      "forms": [
+        "Rate Limiter"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rate Limiting & Resilience",
+      "ukIpa": "/reɪt ˈlɪm.ɪ.tər/",
+      "usIpa": "/reɪt ˈlɪm.ɪ.t̬ɚ/",
+      "enDef": "a traffic-shaping component that caps the rate of requests allowed from clients or sent to a downstream provider",
+      "zhDef": "限流器（控制客户端请求速率或保护下游配额的流量治理组件）",
+      "example": "A dual-layer Rate Limiter protects both public endpoints from bots and the upstream GDS from quota violations.",
+      "docQuote": "APIGateway --> RateLimiter[\"Rate Limiter<br/>(用户侧限流)\"]",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "singleflight",
+      "term": "SingleFlight",
+      "forms": [
+        "SingleFlight"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈsɪŋ.ɡəl.flaɪt/",
+      "usIpa": "/ˈsɪŋ.ɡəl.flaɪt/",
+      "enDef": "a request-coalescing pattern that deduplicates concurrent identical cache-miss calls into a single upstream request whose result is shared",
+      "zhDef": "单飞模式；并发请求合并（将同一时刻相同的缓存穿透请求合并为一次上游调用并共享结果）",
+      "example": "Using SingleFlight when fifty users search SIN-HKG simultaneously collapses fifty GDS calls into one.",
+      "docQuote": "CacheLookup -->|\"miss\"| Coalescer[\"Request Coalescer<br/>(SingleFlight)\"]",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "request-coalescing",
+      "term": "Request Coalescing",
+      "forms": [
+        "Request Coalescing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/rɪˈkwest ˌkəʊ.əˈles.ɪŋ/",
+      "usIpa": "/rɪˈkwest ˌkoʊ.əˈles.ɪŋ/",
+      "enDef": "merging multiple identical in-flight requests into a single backend fetch to eliminate redundant upstream load and cache stampedes",
+      "zhDef": "请求合并（将多个并发的相同请求合并为一次后端查询以防止缓存击穿）",
+      "example": "Request Coalescing is essential right after a popular route's cache TTL expires.",
+      "docQuote": "### 3.3 Request Coalescing（请求合并）",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "query-normalization",
+      "term": "Query Normalization",
+      "forms": [
+        "Query Normalization",
+        "Query Normalizer"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈkwɪə.ri ˌnɔː.mə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/ˈkwɪr.i ˌnɔːr.mə.ləˈzeɪ.ʃən/",
+      "enDef": "canonicalizing query parameters (case, defaults, parameter order) into a uniform cache key to maximize cache hit rates",
+      "zhDef": "查询规范化（将大小写、默认参数与顺序统一为标准缓存键以提升命中率）",
+      "example": "Query Normalization ensures `sin→hkg` and `SIN→HKG` share the exact same Redis cache entry.",
+      "docQuote": "**关键设计决策：Query Normalization**",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "semaphore",
+      "term": "Semaphore",
+      "forms": [
+        "Semaphore"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rate Limiting & Resilience",
+      "ukIpa": "/ˈsem.ə.fɔːr/",
+      "usIpa": "/ˈsem.ə.fɔːr/",
+      "enDef": "a concurrency-control primitive maintaining a fixed pool of permits to bound how many in-flight calls execute simultaneously",
+      "zhDef": "信号量（通过固定数量的许可严格限制同时执行的并发请求数的同步原语）",
+      "example": "A Semaphore initialized to five permits guarantees we never exceed the GDS's maximum concurrent connection limit.",
+      "docQuote": "Queue[\"Request Queue<br/>(Priority)\"] --> Concurrency[\"Concurrency Controller<br/>(Semaphore max=5)\"]",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "token-bucket",
+      "term": "Token Bucket",
+      "forms": [
+        "Token Bucket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rate Limiting & Resilience",
+      "ukIpa": "/ˈtəʊ.kən ˈbʌk.ɪt/",
+      "usIpa": "/ˈtoʊ.kən ˈbʌk.ɪt/",
+      "enDef": "a rate-limiting algorithm in which tokens refill at a steady rate up to a bucket capacity and each request consumes one token",
+      "zhDef": "令牌桶算法（按恒定速率向桶中补充令牌、每次请求消耗一个令牌的平滑限流算法）",
+      "example": "Using a Token Bucket at twenty tokens per second smooths outbound GDS calls while allowing brief controlled bursts.",
+      "docQuote": "Concurrency --> TokenBucket[\"Rate Limiter<br/>(Token Bucket 20/s)\"]",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "CircuitBreaker",
+      "forms": [
+        "CircuitBreaker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rate Limiting & Resilience",
+      "ukIpa": "/ˈsɜː.kɪt ˈbreɪ.kər/",
+      "usIpa": "/ˈsɝː.kɪt ˈbreɪ.kɚ/",
+      "enDef": "a fault-isolation component that monitors failure rates and short-circuits calls to an unhealthy dependency until it recovers",
+      "zhDef": "熔断器（监测下游错误率并在异常时快速短路以触发降级逻辑的保护组件）",
+      "example": "When the CircuitBreaker opens due to GDS 5xx errors, the search service immediately serves warm fallback records.",
+      "docQuote": "self.circuit_breaker = CircuitBreaker(",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "fifo",
+      "term": "FIFO (First-In, First-Out)",
+      "forms": [
+        "FIFO"
+      ],
+      "pos": "abbreviation / adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/ˈfaɪ.fəʊ/",
+      "usIpa": "/ˈfaɪ.foʊ/",
+      "enDef": "a scheduling or queueing order where the earliest-arriving item within a priority tier is processed first",
+      "zhDef": "先进先出（按到达先后顺序依次处理队列元素的调度原则）",
+      "example": "A monotonic sequence counter breaks ties in FIFO order when two queued GDS requests share the same priority.",
+      "docQuote": "self._seq = itertools.count()  # 同优先级 FIFO 决胜序号，避免比较 GDSRequest 实例报错",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "pre-fetching",
+      "term": "Pre-fetching",
+      "forms": [
+        "Pre-fetching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˌpriːˈfetʃ.ɪŋ/",
+      "usIpa": "/ˌpriːˈfetʃ.ɪŋ/",
+      "enDef": "proactively loading and warming cache entries in the background during off-peak windows before users request them",
+      "zhDef": "预取；异步预热（在低峰期提前拉取热门路由数据填充缓存以提升命中率）",
+      "example": "Async Pre-fetching refreshes top flight corridors like SIN-HKG overnight using spare GDS quota.",
+      "docQuote": "### 3.4 智能预取（Pre-fetching）",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "full-text",
+      "term": "Full-Text (search)",
+      "forms": [
+        "Full-Text"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Search & Indexing",
+      "ukIpa": "/ˌfʊlˈtekst/",
+      "usIpa": "/ˌfʊlˈtekst/",
+      "enDef": "database or search-engine indexing that tokenizes and queries arbitrary text fields rather than exact primary-key lookups",
+      "zhDef": "全文检索（对文本字段进行分词与索引以支持模糊与多关键词匹配）",
+      "example": "PostgreSQL Full-Text search avoids introducing a separate Elasticsearch cluster for small static datasets.",
+      "docQuote": "#### 方案选型：Elasticsearch vs PostgreSQL Full-Text vs 内存",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    },
+    {
+      "id": "trigram",
+      "term": "trigram",
+      "forms": [
+        "trigram"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Search & Indexing",
+      "ukIpa": "/ˈtraɪ.ɡræm/",
+      "usIpa": "/ˈtraɪ.ɡræm/",
+      "enDef": "a contiguous sequence of three characters extracted from a string to index fuzzy substring and typo-tolerant matches",
+      "zhDef": "三元组索引（将字符串拆分为连续三个字符的片段以支持模糊匹配与拼写容错）",
+      "example": "PostgreSQL's pg_trgm extension uses trigram similarity to match misspelled airport names without external search nodes.",
+      "docQuote": "| **PostgreSQL + pg_trgm** | 不增加组件、trigram 索引支持模糊匹配 | 多语言分词弱、补全体验一般 | 已有 PG，搜索需求简单 |",
+      "sourceModule": "08-FLIGHT-STATUS-SYSTEM"
+    }
+  ]
+}

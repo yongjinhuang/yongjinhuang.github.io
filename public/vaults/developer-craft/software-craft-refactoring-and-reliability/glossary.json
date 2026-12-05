@@ -1,0 +1,832 @@
+{
+  "category": "software-craft-refactoring-and-reliability",
+  "title": "Software Craft & Reliability Glossary",
+  "description": "Cambridge-grade bilingual lexicon of deep modularity, queueing theory, zero-downtime expand/contract migrations, property-based shrinking, deterministic simulation testing, flamegraphs, and blameless postmortems.",
+  "entries": [
+    {
+      "id": "balloon",
+      "term": "balloon",
+      "forms": [
+        "ballooned"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Engineering Velocity & Queueing",
+      "ukIpa": "/bəˈluːn/",
+      "usIpa": "/bəˈluːn/",
+      "enDef": "to swell rapidly and uncontrollably in size, backlog, or waiting time",
+      "zhDef": "急剧膨胀；暴增",
+      "example": "Without automated verification gates, pull-request review queues ballooned from hours to weeks.",
+      "docQuote": "Teams that mistook **typing speed** for **delivery throughput** immediately hit a wall: pull-request queues ballooned from hours to weeks, production change-failure rates spiked, and subtle state-corruption bugs escaped unit-test suites that boasted 95% mocked line coverage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "falsify",
+      "term": "falsify",
+      "forms": [
+        "falsify",
+        "falsified",
+        "falsifiable"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˈfɔːl.sɪ.faɪ/",
+      "usIpa": "/ˈfɑːl.sə.faɪ/",
+      "enDef": "to disprove a hypothesis or expose a hidden bug through a concrete counterexample or experiment",
+      "zhDef": "证伪（通过实证反例推翻错误假设或暴露隐蔽缺陷）",
+      "example": "Property-based tests falsify algebraic invariants across thousands of generated inputs.",
+      "docQuote": "Can your test harness falsify concurrency, migration, and serialization bugs in $< 30\\text{ s}$ with zero flakiness?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "flakiness",
+      "term": "flakiness",
+      "forms": [
+        "flakiness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˈfleɪ.kɪ.nəs/",
+      "usIpa": "/ˈfleɪ.kɪ.nəs/",
+      "enDef": "the tendency of a test suite to pass or fail unpredictably without any code changes",
+      "zhDef": "测试不稳定性（时过时挂的随机抖动）",
+      "example": "Seeded deterministic simulation eliminates test flakiness across concurrent runs.",
+      "docQuote": "Can your test harness falsify concurrency, migration, and serialization bugs in $< 30\\text{ s}$ with zero flakiness?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hyperbolically",
+      "term": "hyperbolically",
+      "forms": [
+        "hyperbolically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Engineering Velocity & Queueing",
+      "ukIpa": "/ˌhaɪ.pəˈbɒl.ɪ.kəl.i/",
+      "usIpa": "/ˌhaɪ.pɚˈbɑː.lɪ.kəl.i/",
+      "enDef": "growing along a curve that shoots toward infinity as utilization approaches 100%",
+      "zhDef": "呈双曲线式（接近饱和时急剧趋向无穷大）",
+      "example": "Queue wait time scales hyperbolically as reviewer utilization approaches 1.0.",
+      "docQuote": "More dangerously, under **Kingman's VUT approximation** for a $G/G/1$ review queue with utilization $\\rho = \\lambda / \\mu < 1$, arrival coefficient of variation $c_a$, and service-time coefficient of variation $c_s$, expected queue wait time $W_q$ scales hyperbolically:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "staleness",
+      "term": "staleness",
+      "forms": [
+        "staleness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Engineering Velocity & Queueing",
+      "ukIpa": "/ˈsteɪl.nəs/",
+      "usIpa": "/ˈsteɪl.nəs/",
+      "enDef": "the state of an open pull request becoming outdated and conflicted while waiting in review",
+      "zhDef": "陈旧过时度（PR 久拖未合导致基线落后）",
+      "example": "High queue utilization triggers a 19x explosion in PR staleness and merge conflicts.",
+      "docQuote": "the utilization term $\\frac{\\rho}{1-\\rho}$ jumps from **$1.0$ to $19.0$**—a $19\\times$ explosion in PR staleness, merge conflicts, and context-switching overhead.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "gravitate",
+      "term": "gravitate",
+      "forms": [
+        "gravitate"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Software Architecture",
+      "ukIpa": "/ˈɡræv.ɪ.teɪt/",
+      "usIpa": "/ˈɡræv.ə.teɪt/",
+      "enDef": "to naturally drift or be drawn toward a particular pattern or habit",
+      "zhDef": "自然倾向于；不由自主地偏向",
+      "example": "Without explicit architectural guidance, coding agents gravitate toward shallow wrapper layers.",
+      "docQuote": "Agents naturally gravitate toward **shallow pass-through layers** (`Controller -> Service -> Manager -> Helper -> Repository`) that mirror internal implementation details across five files.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mint",
+      "term": "mint",
+      "forms": [
+        "mint"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Type-Safe Domain Modeling",
+      "ukIpa": "/mɪnt/",
+      "usIpa": "/mɪnt/",
+      "enDef": "to construct and issue a validated, branded proof type through a single smart constructor",
+      "zhDef": "铸造生成（仅通过唯一合法构造函数实例化受保护类型）",
+      "example": "Smart constructors should be the sole way to mint a PositiveCents value.",
+      "docQuote": "Require **branded proof types** whose smart constructors are the *sole* way to mint values:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "covariance",
+      "term": "covariance",
+      "forms": [
+        "covariance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Verification & Testing",
+      "ukIpa": "/kəʊˈveə.ri.əns/",
+      "usIpa": "/koʊˈver.i.əns/",
+      "enDef": "the degree to which two verification gates tend to miss the exact same failure modes together",
+      "zhDef": "协方差（两个校验关卡共同漏检同一种缺陷的相关程度）",
+      "example": "Stacking verifiers with near-zero failure covariance maximizes bug detection.",
+      "docQuote": "True reliability comes from stacking **mechanically orthogonal verifiers** whose blind spots have near-zero covariance:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "write-skew",
+      "term": "write skew",
+      "forms": [
+        "write skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency & Databases",
+      "ukIpa": "/raɪt skjuː/",
+      "usIpa": "/raɪt skjuː/",
+      "enDef": "a concurrency anomaly where two transactions read overlapping data and update disjoint rows, violating an invariant",
+      "zhDef": "写偏斜（并发事务读取同一前提却各自修改不同记录导致不变量被破坏）",
+      "example": "Mocked unit tests never catch PostgreSQL READ COMMITTED write skew.",
+      "docQuote": "both models share correlated training priors—both routinely miss subtle lock-ordering inversions, PostgreSQL `READ COMMITTED` write skew, or off-by-one lease expirations.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "split-brain",
+      "term": "split-brain",
+      "forms": [
+        "split-brains",
+        "split-brain"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈsplɪt breɪn/",
+      "usIpa": "/ˈsplɪt breɪn/",
+      "enDef": "a dangerous distributed-system failure where two partitioned nodes both believe they are the sole active leader",
+      "zhDef": "脑裂（网络分区导致两个节点同时自认为主节点并写入冲突数据）",
+      "example": "Deterministic simulation testing exposes virtual-clock lease split-brains in milliseconds.",
+      "docQuote": "- **Deterministic Simulation Testing (DST)** falsifies multi-node packet loss, reordering, and virtual-clock lease split-brains.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cutover",
+      "term": "cutover",
+      "forms": [
+        "cutover",
+        "Cutover"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/ˈkʌt.əʊ.vər/",
+      "usIpa": "/ˈkʌt̬.oʊ.vɚ/",
+      "enDef": "the transition of live production traffic from a legacy system or column to a new replacement",
+      "zhDef": "切换上线；流量割接",
+      "example": "In rolling deployments, an atomic zero-overlap cutover is a dangerous myth.",
+      "docQuote": "In a system serving live traffic across rolling Kubernetes pods, **\"atomic cutover\" is a myth**.",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "destructively",
+      "term": "destructively",
+      "forms": [
+        "destructively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/dɪˈstrʌk.tɪv.li/",
+      "usIpa": "/dɪˈstrʌk.tɪv.li/",
+      "enDef": "in a way that drops, renames, or breaks backward compatibility with active running versions",
+      "zhDef": "破坏性地（不兼容旧版本地修改结构）",
+      "example": "Never alter a production database column destructively in the same PR as application code.",
+      "docQuote": "Whenever a single pull request both alters a schema destructively (renaming a column, tightening a `NOT NULL` constraint without backfill, changing a JSON payload key) and updates application code to match, you create an unavoidable **deployment race** and destroy your ability to roll back $v_2 \\to v_1$ without data loss.",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "seam",
+      "term": "seam",
+      "forms": [
+        "seams",
+        "Seam",
+        "Seam"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/siːm/",
+      "usIpa": "/siːm/",
+      "enDef": "a clean architectural boundary or interface where behavior can be swapped safely without rewriting callers",
+      "zhDef": "接缝；可插拔替换边界",
+      "example": "Introduce a narrow interface seam before replacing a legacy pricing engine.",
+      "docQuote": "Instead, evolve `main` continuously behind one of two seams:",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "soak",
+      "term": "soak",
+      "forms": [
+        "soak"
+      ],
+      "pos": "noun [C] / verb [I]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/səʊk/",
+      "usIpa": "/soʊk/",
+      "enDef": "a prolonged observation period running a new version under live traffic to surface slow leaks or subtle errors",
+      "zhDef": "浸泡观察期（灰度放量稳态观测窗口）",
+      "example": "Drain legacy monolith handlers only after a clean 24-hour canary soak.",
+      "docQuote": "3. Canary traffic $0.1\\% \\to 5\\% \\to 50\\% \\to 100\\%$ per route; drain legacy monolith handlers only after soak.",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "drain",
+      "term": "drain",
+      "forms": [
+        "drain",
+        "draining"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/dreɪn/",
+      "usIpa": "/dreɪn/",
+      "enDef": "to allow in-flight requests on old pods or handlers to finish gracefully before shutting them down",
+      "zhDef": "排空；优雅下线（等待在途请求处理完毕）",
+      "example": "Ensure v1 pods finish draining cleanly while v2 begins dual-writing.",
+      "docQuote": "while **still serving 100% of reads from `amount_dollars`** (falling back safely if $v_1$ pods are still draining).",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "backfill",
+      "term": "backfill",
+      "forms": [
+        "Backfill",
+        "backfill"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/ˈbæk.fɪl/",
+      "usIpa": "/ˈbæk.fɪl/",
+      "enDef": "the gradual, batched population of a new column or table for historical records created before dual-writes started",
+      "zhDef": "历史数据回填；补齐旧数据",
+      "example": "Run idempotent keyset-paginated backfills so historical rows never overwrite fresh dual-writes.",
+      "docQuote": "Backfill historical rows where `amount_minor IS NULL` using **keyset pagination** (`WHERE id > $cursor`), never `OFFSET` (which degrades as $O(N^2)$).",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "strictly moving in a single increasing (or non-decreasing) direction without ever jumping backward",
+      "zhDef": "单调递增的（绝不回退的时钟或版本号）",
+      "example": "Guard stale writes with monotonic fencing tokens rather than wall-clock timestamps.",
+      "docQuote": "Guard every `UPDATE` with `AND amount_minor IS NULL` (or a monotonic `version` check) so a slow backfill batch **never overwrites** a fresh live dual-write!",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "reclaim",
+      "term": "reclaim",
+      "forms": [
+        "Reclaim"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/rɪˈkleɪm/",
+      "usIpa": "/rɪˈkleɪm/",
+      "enDef": "to drop obsolete columns or storage space safely after migration completes",
+      "zhDef": "回收清理（安全删除遗留字段释放空间）",
+      "example": "Only reclaim the legacy column in Phase 5 after explicit column projections are deployed everywhere.",
+      "docQuote": "<doc-step title=\"Phase 5: Contract (Stop Dual-Write & Reclaim Schema)\">",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "discriminated-union",
+      "term": "discriminated union",
+      "forms": [
+        "discriminated union"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Type-Safe Domain Modeling",
+      "ukIpa": "/dɪˈskrɪm.ɪ.neɪ.tɪd ˈjuː.njən/",
+      "usIpa": "/dɪˈskrɪm.ə.neɪ.t̬ɪd ˈjuː.njən/",
+      "enDef": "a tagged algebraic sum type whose variants carry distinct fields, making illegal state combinations unrepresentable",
+      "zhDef": "可辨识联合类型（带标签的代数和类型）",
+      "example": "A discriminated union collapses 32 buggy boolean combinations down to 4 valid order states.",
+      "docQuote": "Refactoring into a **closed algebraic discriminated union** collapses the state space from 32 states to the **4 legal domain states**, turning missing-field bugs and invalid state transitions into compile errors:",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "elaborate, fragile staging of fake mock call sequences in unit tests",
+      "zhDef": "繁琐编排（单元测试中脆弱的 Mock 调用顺序预设）",
+      "example": "Replace brittle mock choreography with real Testcontainers integration suites.",
+      "docQuote": "Modern high-reliability verification replaces brittle mock choreography with four escalating levels of mechanical falsification:",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "escalating",
+      "term": "escalating",
+      "forms": [
+        "escalating"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˈes.kə.leɪ.tɪŋ/",
+      "usIpa": "/ˈes.kə.leɪ.t̬ɪŋ/",
+      "enDef": "progressively increasing in rigor, scope, and realism",
+      "zhDef": "逐级递增的；层层加码的",
+      "example": "Combine four escalating tiers of verification from Testcontainers up to Chaos Game Days.",
+      "docQuote": "Modern high-reliability verification replaces brittle mock choreography with four escalating levels of mechanical falsification:",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "invertibility",
+      "term": "invertibility",
+      "forms": [
+        "Invertibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ɪnˌvɜː.tɪˈbɪl.ə.ti/",
+      "usIpa": "/ɪnˌvɝː.t̬əˈbɪl.ə.t̬i/",
+      "enDef": "the algebraic property that encoding and decoding a value returns the exact original value",
+      "zhDef": "可逆性（序列化与反序列化往返无损一致）",
+      "example": "Test round-trip invertibility on every pagination cursor and wire codec.",
+      "docQuote": "1. **Round-Trip Invertibility**: $\\forall x \\in \\mathcal{D}: \\text{parse}(\\text{format}(x)) \\equiv x$ (codecs, pagination cursors, AST serializers).",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "oracle",
+      "term": "oracle",
+      "forms": [
+        "Oracle",
+        "oracle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˈɒr.ə.kəl/",
+      "usIpa": "/ˈɔːr.ə.kəl/",
+      "enDef": "a simple, obviously correct reference model used to verify the outputs of a complex optimized engine",
+      "zhDef": "参照预言机（用于对拍验证的极简正确基准模型）",
+      "example": "Drive a trivial Map oracle alongside your production ledger to catch subtle divergence.",
+      "docQuote": "5. **Stateful Model-Based Oracle**: Drive both your optimized implementation (e.g., an LSM-tree or sliding-window rate limiter) and a trivial 25-line in-memory `Map` oracle with the same random command stream `[Put, Delete, AdvanceClock, Compact]` and assert observational equivalence after every step.",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "divergence",
+      "term": "divergence",
+      "forms": [
+        "divergence"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Verification & Testing",
+      "ukIpa": "/daɪˈvɜː.dʒəns/",
+      "usIpa": "/daɪˈvɝː.dʒəns/",
+      "enDef": "a mismatch where a real system's state drifts away from its reference oracle",
+      "zhDef": "偏离分歧（实际状态与基准模型不一致）",
+      "example": "Assert zero state divergence between the ledger engine and the oracle after every operation.",
+      "docQuote": "throw new Error(`Oracle divergence on ${this.acct} after key=${this.idemKey}`);",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "counterexample",
+      "term": "counterexample",
+      "forms": [
+        "Counterexamples",
+        "counterexample"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Verification & Testing",
+      "ukIpa": "/ˈkaʊn.tər.ɪɡˌzɑːm.pəl/",
+      "usIpa": "/ˈkaʊn.t̬ɚ.ɪɡˌzæm.pəl/",
+      "enDef": "the minimal concrete input sequence that falsifies an invariant property",
+      "zhDef": "反例（推翻不变量的最小故障输入序列）",
+      "example": "Integrated shrinking collapses a 180-step failure trace into a 3-step minimal counterexample.",
+      "docQuote": "### How Integrated Shrinking Isolates Minimal Counterexamples",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "blackhole",
+      "term": "blackhole",
+      "forms": [
+        "blackholed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈblæk.həʊl/",
+      "usIpa": "/ˈblæk.hoʊl/",
+      "enDef": "to silently drop all network packets along a route without returning an error response",
+      "zhDef": "黑洞丢包（静默丢弃所有数据包而不返回错误）",
+      "example": "Asymmetric partitions where A to B is blackholed expose subtle Raft election bugs.",
+      "docQuote": "or create **asymmetric partitions** ($A \\to B$ blackholed while $B \\to C \\to A$ remains healthy—the classic Raft/Paxos killer).",
+      "sourceModule": "02-BEYOND-UNIT-TESTS-PROPERTY-DST-AND-CHAOS"
+    },
+    {
+      "id": "shotgun-debugging",
+      "term": "shotgun debugging",
+      "forms": [
+        "shotgun debugging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˈʃɒt.ɡʌn diːˈbʌɡ.ɪŋ/",
+      "usIpa": "/ˈʃɑːt.ɡʌn diːˈbʌɡ.ɪŋ/",
+      "enDef": "making unguided, simultaneous guesses and random config changes in hopes that a bug disappears",
+      "zhDef": "盲目试错式排障（毫无依据地乱改多个参数碰运气）",
+      "example": "Shotgun debugging destroys the crime scene during a production latency spike.",
+      "docQuote": "When production latency spikes $15\\times$ or an elusive memory leak triggers OOMKills every 6 hours, undisciplined teams—and unguided coding agents—default to **shotgun debugging**: tweaking connection-pool limits, sprinkling locks, adding retries, and redeploying to \"see if it helps.\"",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "apparatus",
+      "term": "apparatus",
+      "forms": [
+        "apparatus"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˌæp.əˈreɪ.təs/",
+      "usIpa": "/ˌæp.əˈræt̬.əs/",
+      "enDef": "a complex physical or software system whose behavior obeys measurable laws and probes",
+      "zhDef": "精密系统装置",
+      "example": "Staff-level debugging treats production software as an empirical physical apparatus.",
+      "docQuote": "Staff-level debugging treats a misbehaving system as an **empirical physical apparatus** governed by conservation laws, queueing bounds, and kernel scheduling states.",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "disprove",
+      "term": "disprove",
+      "forms": [
+        "disproves"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˌdɪsˈpruːv/",
+      "usIpa": "/ˌdɪsˈpruːv/",
+      "enDef": "to prove a hypothesis false using direct empirical evidence or telemetry",
+      "zhDef": "驳倒；证伪",
+      "example": "Before running a probe, state explicitly what observation disproves your hypothesis.",
+      "docQuote": "State what observation **disproves** it: *\"If `pg_stat_activity` active queries $< 4$ and `sql_wait_duration_ms` $< 1\\text{ ms}$, this hypothesis is falsified.\"*",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "speculative",
+      "term": "speculative",
+      "forms": [
+        "speculative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˈspek.jə.lə.tɪv/",
+      "usIpa": "/ˈspek.jə.lə.t̬ɪv/",
+      "enDef": "based on unproven guesswork rather than empirical measurements or profiles",
+      "zhDef": "猜测性的；未经实证的",
+      "example": "Never deploy a speculative fix before capturing a flamegraph or query plan.",
+      "docQuote": "Never ship a \"speculative fix\" to production unless emergency mitigation requires rolling back to a known-good binary.",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "aggregation",
+      "term": "aggregation",
+      "forms": [
+        "Aggregation"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˌæɡ.rɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌæɡ.rəˈɡeɪ.ʃən/",
+      "enDef": "the grouping and summing of identical stack frames alphabetically to show total sample share",
+      "zhDef": "聚合统计（按栈帧合并采样占比）",
+      "example": "A flamegraph's horizontal axis shows alphabetical aggregation, not chronological time.",
+      "docQuote": "1. **X-Axis is Alphabetical Aggregation, NOT Time**: Never read left-to-right as \"first this happened, then that.\"",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "convoy",
+      "term": "convoy",
+      "forms": [
+        "convoy",
+        "Convoy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/ˈkɒn.vɔɪ/",
+      "usIpa": "/ˈkɑːn.vɔɪ/",
+      "enDef": "a pile-up where worker threads stall waiting sequentially behind a single contended mutex",
+      "zhDef": "锁护航效应（多线程在互斥锁后排队堵车导致吞吐骤降）",
+      "example": "An Off-CPU flamegraph immediately exposes a futex lock convoy invisible to On-CPU profiling.",
+      "docQuote": "During a severe lock convoy, CPU drops to $9\\%$ and the On-CPU flamegraph looks harmless—while an **Off-CPU / Wall-Clock flamegraph** immediately reveals `futex_wait` consuming $89\\%$ of wall time!",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "pathology",
+      "term": "pathology",
+      "forms": [
+        "Pathology"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Debugging & Observability",
+      "ukIpa": "/pəˈθɒl.ə.dʒi/",
+      "usIpa": "/pəˈθɑː.lə.dʒi/",
+      "enDef": "a characteristic recurring failure pattern or performance bottleneck signature",
+      "zhDef": "病症特征；典型故障模式",
+      "example": "Learn to recognize the Off-CPU flamegraph signature of each performance pathology.",
+      "docQuote": "### Signature Pathology Reference Matrix",
+      "sourceModule": "03-SCIENTIFIC-DEBUGGING-AND-FLAMEGRAPH-MASTERY"
+    },
+    {
+      "id": "institutionalize",
+      "term": "institutionalize",
+      "forms": [
+        "institutionalize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Technical Leadership & Postmortems",
+      "ukIpa": "/ˌɪn.stɪˈtjuː.ʃən.əl.aɪz/",
+      "usIpa": "/ˌɪn.stəˈtuː.ʃən.əl.aɪz/",
+      "enDef": "to embed a lesson or guardrail permanently into automated tooling and team defaults",
+      "zhDef": "制度化；固化为永久机制",
+      "example": "Staff engineers institutionalize postmortem lessons as CI checks rather than wiki warnings.",
+      "docQuote": "Senior engineers scale through code they write; Staff and Principal engineers scale through **decisions they clarify**, **one-way doors they catch before merge**, and **structural guardrails they institutionalize after incidents**.",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "bike-shed",
+      "term": "bike-shed",
+      "forms": [
+        "bike-shed"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Technical Leadership & Postmortems",
+      "ukIpa": "/ˈbaɪk.ʃed/",
+      "usIpa": "/ˈbaɪk.ʃed/",
+      "enDef": "to waste disproportionate review time debating trivial naming or formatting details instead of core risks",
+      "zhDef": "为芝麻小事争论不休（帕金森琐碎定律）",
+      "example": "Keep RFCs crisp and focused on one-way doors so reviewers do not bike-shed variable names.",
+      "docQuote": "Twenty-page design documents rarely fail from too little detail—they fail because critical trade-offs drown in boilerplate, reviewers bike-shed naming in paragraph four, and nobody states what the design **refuses to solve**.",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "strawman",
+      "term": "strawman",
+      "forms": [
+        "strawman"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Technical Leadership & Postmortems",
+      "ukIpa": "/ˈstrɔː.mæn/",
+      "usIpa": "/ˈstrɑː.mæn/",
+      "enDef": "an obviously weak, artificially contrived alternative included in an RFC just to make the chosen option look good",
+      "zhDef": "稻草人选项（故意列出的弱势陪跑方案）",
+      "example": "Document genuinely viable killed alternatives in your RFC rather than strawman options.",
+      "docQuote": "Never present a lone \"chosen\" design—or strawman alternatives nobody would build.",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "supersede",
+      "term": "supersede",
+      "forms": [
+        "Supersedes",
+        "Superseded"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Technical Leadership & Postmortems",
+      "ukIpa": "/ˌsuː.pəˈsiːd/",
+      "usIpa": "/ˌsuː.pɚˈsiːd/",
+      "enDef": "to replace an older architectural decision record while keeping the historical record intact",
+      "zhDef": "取代；废止替代（保留历史记录的迭代更新）",
+      "example": "Mark an outdated ADR as Superseded rather than deleting its historical context.",
+      "docQuote": "- **Status**: Accepted (Supersedes ADR-0019) | **Date**: 2026-11-14",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "tautological",
+      "term": "tautological",
+      "forms": [
+        "tautological"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Code Review & Verification",
+      "ukIpa": "/ˌtɔː.təˈlɒdʒ.ɪ.kəl/",
+      "usIpa": "/ˌtɔː.t̬əˈlɑː.dʒɪ.kəl/",
+      "enDef": "circularly true by definition because a test merely asserts its own mock return value",
+      "zhDef": "同义反复的；循环论证无效的（Mock 测试只验证了自己预设的返回值）",
+      "example": "Reject tautological mock tests that would still pass even if the SQL query broke.",
+      "docQuote": "| **Tier 1: Local Logic & Falsifiability** | Peer Engineer | Invariants, resource cleanup, tests that actually fail when broken | Accepting tautological mock assertions |",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "trapped in a self-sustaining degraded outage state (such as a retry storm) even after the original trigger ends",
+      "zhDef": "亚稳态故障的（诱因消失后仍自我维持雪崩无法自愈的）",
+      "example": "Mismatched upstream timeouts trigger a metastable retry storm that keeps servers saturated.",
+      "docQuote": "turning a brief latency blip into a **metastable retry storm** that refuses to recover even after load drops!",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "aperture",
+      "term": "aperture",
+      "forms": [
+        "apertures",
+        "aperture"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Reliability & Postmortems",
+      "ukIpa": "/ˈæp.ə.tʃər/",
+      "usIpa": "/ˈæp.ɚ.tʃɚ/",
+      "enDef": "a gap or hole in a defensive layer through which a fault can pass",
+      "zhDef": "孔洞；防御漏洞（瑞士奶酪模型中的防线缺口）",
+      "example": "Common-mode config pushes align apertures across multiple safety layers at once.",
+      "docQuote": "In James Reason's **Swiss-Cheese Model**, every safety barrier in production—type checks, staging tests, canary analysis, circuit breakers, regional bulkheads—contains shifting apertures (**latent conditions** such as an unmonitored queue or a shared config template, plus **active triggers** such as a bad deploy).",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "latent",
+      "term": "latent",
+      "forms": [
+        "latent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Postmortems",
+      "ukIpa": "/ˈleɪ.tənt/",
+      "usIpa": "/ˈleɪ.t̬ənt/",
+      "enDef": "present and hidden in a system for a long time without causing damage until an active trigger hits",
+      "zhDef": "潜伏的；隐性存在的",
+      "example": "Unmonitored lock timeouts are classic latent conditions waiting for a slow query trigger.",
+      "docQuote": "contains shifting apertures (**latent conditions** such as an unmonitored queue or a shared config template, plus **active triggers** such as a bad deploy).",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "bulkhead",
+      "term": "bulkhead",
+      "forms": [
+        "bulkheads",
+        "Bulkheads"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Reliability & Postmortems",
+      "ukIpa": "/ˈbʌlk.hed/",
+      "usIpa": "/ˈbʌlk.hed/",
+      "enDef": "an isolation boundary (such as a regional cell or separate thread pool) that contains failures to one compartment",
+      "zhDef": "舱壁隔离（防止局部故障扩散至全局的隔离边界）",
+      "example": "Per-tenant cellular bulkheads cap the blast radius of a noisy neighbor.",
+      "docQuote": "collapsing $P_{\\text{SEV1}}$ from $10^{-5}$ to **$0.10$ ($10{,}000\\times$ worse)**!",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "vigilance",
+      "term": "vigilance",
+      "forms": [
+        "Vigilance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Postmortems",
+      "ukIpa": "/ˈvɪdʒ.ɪ.ləns/",
+      "usIpa": "/ˈvɪdʒ.ə.ləns/",
+      "enDef": "continuous careful human attention and alertness to avoid operational mistakes",
+      "zhDef": "人工警惕性；人为小心翼翼",
+      "example": "Remediation items that rely solely on human vigilance decay within weeks.",
+      "docQuote": "1. **Human Vigilance / Process Docs ($t_{1/2} \\approx 3\\text{--}6\\text{ weeks}$)**: *\"Remind engineers to pass `--limit 500`\"* or *\"Document gotcha in runbook.\"*",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "erode",
+      "term": "erode",
+      "forms": [
+        "Erodes"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Reliability & Postmortems",
+      "ukIpa": "/ɪˈrəʊd/",
+      "usIpa": "/ɪˈroʊd/",
+      "enDef": "to gradually wear away or lose effectiveness over time",
+      "zhDef": "侵蚀消磨；逐渐失效",
+      "example": "Pager fatigue and team rotation quickly erode runbook reminders.",
+      "docQuote": "Erodes rapidly via team rotation, pager fatigue, and 03:00 UTC cognitive load.",
+      "sourceModule": "04-RFCS-ADRS-STAFF-CODE-REVIEW-AND-POSTMORTEMS"
+    },
+    {
+      "id": "canary",
+      "term": "canary",
+      "forms": [
+        "canary",
+        "Canary"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Migrations & Refactoring",
+      "ukIpa": "/kəˈneə.ri/",
+      "usIpa": "/kəˈner.i/",
+      "enDef": "a small, early-stage production deployment receiving a tiny percentage of traffic to detect regressions safely",
+      "zhDef": "金丝雀灰度发布（极小比例线上流量验证）",
+      "example": "Monitor error budgets during a 1% canary soak before ramping traffic globally.",
+      "docQuote": "3. Canary traffic $0.1\\% \\to 5\\% \\to 50\\% \\to 100\\%$ per route; drain legacy monolith handlers only after soak.",
+      "sourceModule": "01-ZERO-DOWNTIME-MIGRATIONS-AND-LARGE-REFACTORS"
+    }
+  ]
+}

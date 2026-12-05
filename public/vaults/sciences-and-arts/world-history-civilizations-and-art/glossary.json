@@ -1,0 +1,917 @@
+{
+  "category": "world-history-civilizations-and-art",
+  "title": "World History, Civilizations & Art Glossary",
+  "description": "Cambridge-grade bilingual glossary for connected world history, major religious and moral value systems, architecture, painting, and world cinema.",
+  "entries": [
+    {
+      "id": "presentism",
+      "term": "presentism",
+      "forms": [
+        "Presentism"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "historiography",
+      "ukIpa": "/ˈprez.ən.tɪ.zəm/",
+      "usIpa": "/ˈprez.ən.tɪ.zəm/",
+      "enDef": "The tendency to interpret past events or judge historical societies solely through modern standards and present-day assumptions.",
+      "zhDef": "唯今论；以现代视角强行评判历史的倾向",
+      "example": "Avoiding presentism helps historians understand why medieval guilds operated under rules that seem strange today.",
+      "docQuote": "The Presentism Fallacy (\"History Compiled in 1995\"): Engineers naturally treat today's borders, languages, economic gaps, and social habits as static configuration files.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "provincialism",
+      "term": "provincialism",
+      "forms": [
+        "Provincialism"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cultural studies",
+      "ukIpa": "/prəˈvɪn.ʃəl.ɪ.zəm/",
+      "usIpa": "/prəˈvɪn.ʃəl.ɪ.zəm/",
+      "enDef": "A narrow outlook limited to one's own region or culture, lacking curiosity about wider global perspectives.",
+      "zhDef": "地方主义；狭隘的地域观念",
+      "example": "Synchronized world history cures cultural provincialism by showing how distant regions shaped one another.",
+      "docQuote": "Upgrade 1: Escaping Cultural Provincialism (Synchronized Horizontal Vision)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cosmopolitan",
+      "term": "cosmopolitan",
+      "forms": [
+        "cosmopolitan"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "civilizations",
+      "ukIpa": "/ˌkɒz.məˈpɒl.ɪ.tən/",
+      "usIpa": "/ˌkɑːz.məˈpɑː.lɪ.tən/",
+      "enDef": "Open to and shaped by people, ideas, and traditions from many different countries and cultures.",
+      "zhDef": "世界主义的；国际都会的；兼容并蓄的",
+      "example": "Tang Chang'an and Abbasid Baghdad were cosmopolitan hubs where scholars from across Eurasia exchanged texts.",
+      "docQuote": "You recognize recurring long-wave human patterns—how open cosmopolitan hubs flourish, how hubris stiffens institutions, and how every civilization has taken turns holding and passing the torch of science.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "epistemic",
+      "term": "epistemic",
+      "forms": [
+        "Epistemic",
+        "epistemic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "philosophy",
+      "ukIpa": "/ˌep.ɪˈstiː.mɪk/",
+      "usIpa": "/ˌep.ɪˈstiː.mɪk/",
+      "enDef": "Relating to knowledge, how beliefs are justified, and the standards we use to distinguish truth from assumption.",
+      "zhDef": "认识论的；与知识获取和判断标准相关的",
+      "example": "Epistemic humility reminds travelers to ask questions before assuming they understand a local custom.",
+      "docQuote": "Four Epistemic Rules for Lifelong Cultural Depth",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pedantry",
+      "term": "pedantry",
+      "forms": [
+        "pedantry"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "communication",
+      "ukIpa": "/ˈped.ən.tri/",
+      "usIpa": "/ˈped.ən.tri/",
+      "enDef": "Excessive concern with minor details or rules in order to show off knowledge, often at the expense of warmth or clarity.",
+      "zhDef": "卖弄学问；迂腐苛求细节",
+      "example": "Correcting a friend's family story with textbook dates is pedantry rather than genuine conversation.",
+      "docQuote": "Even when technically accurate, pedantry kills warmth instantly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "patronizing",
+      "term": "patronizing",
+      "forms": [
+        "patronizing"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "cross-cultural etiquette",
+      "ukIpa": "/ˈpæt.rə.naɪ.zɪŋ/",
+      "usIpa": "/ˈpeɪ.trə.naɪ.zɪŋ/",
+      "enDef": "Treating someone in a way that implies superiority, as though their competence or modernity is surprising.",
+      "zhDef": "居高临下的；带着施舍口吻的",
+      "example": "Saying someone speaks surprisingly good English for their nationality can sound patronizing.",
+      "docQuote": "Both phrases betray a patronizing mental baseline even when intended kindly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "vernacular",
+      "term": "vernacular",
+      "forms": [
+        "Vernacular"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "architecture",
+      "ukIpa": "/vəˈnæk.jə.lər/",
+      "usIpa": "/vɚˈnæk.jə.lɚ/",
+      "enDef": "Of architecture or language, rooted in local materials, climate, and everyday regional tradition rather than formal elite style.",
+      "zhDef": "本土的；乡土建筑风格的；方言的",
+      "example": "Vernacular courtyard houses use local clay, stone, and shade physics to cool rooms naturally.",
+      "docQuote": "Vernacular & Sacred Architecture",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "triumphalism",
+      "term": "triumphalism",
+      "forms": [
+        "triumphalism"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "historiography",
+      "ukIpa": "/traɪˈʌm.fəl.ɪ.zəm/",
+      "usIpa": "/traɪˈʌm.fəl.ɪ.zəm/",
+      "enDef": "An attitude of excessive pride or celebration over the perceived superiority or victory of one's own group or civilization.",
+      "zhDef": "胜利主义；盲目炫耀自身文明优越性的态度",
+      "example": "Studying connected history cures both Western triumphalism and defensive isolationism.",
+      "docQuote": "Seeing this full 5,000-year arc cures both Western triumphalism and defensive nationalism.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monolithic",
+      "term": "monolithic",
+      "forms": [
+        "Monolithic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cultural studies",
+      "ukIpa": "/ˌmɒn.əˈlɪθ.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈlɪθ.ɪk/",
+      "enDef": "Treated as a single, uniform, inflexible whole without recognizing internal diversity or regional differences.",
+      "zhDef": "铁板一块的；单一僵化的",
+      "example": "No civilization of a billion people is monolithic in its daily customs or beliefs.",
+      "docQuote": "The Monolithic Spokesperson Trap: Asking \"What do Muslims / Chinese people / Europeans think about X?\"",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "empiricism",
+      "term": "empiricism",
+      "forms": [
+        "empiricism"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "history of science",
+      "ukIpa": "/ɪmˈpɪr.ɪ.sɪ.zəm/",
+      "usIpa": "/ɪmˈpɪr.ɪ.sɪ.zəm/",
+      "enDef": "The method of basing knowledge and scientific theory on systematic observation and repeatable experiment rather than authority alone.",
+      "zhDef": "经验主义；实证方法",
+      "example": "Ibn al-Haytham pioneered optical empiricism by testing light paths inside a dark chamber.",
+      "docQuote": "Experimental Physics Before Galileo: Ibn al-Haytham (Alhazen, 965–1040 in Cairo) refused to take Euclid and Ptolemy on authority; using dark-room pinhole (camera obscura) experiments, he proved light travels in straight lines into the eye rather than shooting out of it, establishing hypothesis-testing empiricism (Kitab al-Manazir, Book of Optics).",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "polymath",
+      "term": "polymath",
+      "forms": [
+        "polymaths",
+        "polymath"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "history of science",
+      "ukIpa": "/ˈpɒl.i.mæθ/",
+      "usIpa": "/ˈpɑː.li.mæθ/",
+      "enDef": "A person of wide-ranging learning who makes significant contributions across several distinct fields of knowledge.",
+      "zhDef": "博学者；通才",
+      "example": "Medieval Cordoba and Fez nurtured polymaths fluent in medicine, astronomy, law, and philosophy.",
+      "docQuote": "Under the Almohad dynasty uniting Morocco and Andalusia (leaving behind sibling architectural sister-towers: Rabat's Hassan Tower, Marrakech's Koutoubia, and Seville's Giralda), polymaths like Ibn Tufayl and Ibn Rushd (Averroes, 1126–1198) wrote philosophical commentaries on Aristotle that ignited Thomas Aquinas and the universities of Paris, Padua, and Oxford.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "arbiter",
+      "term": "arbitrage",
+      "forms": [
+        "Arbitrage"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "economic history",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bɪ.trɑːʒ/",
+      "enDef": "Taking advantage of price or value differences across separate markets or regions—such as early modern silver flows between the Americas and Ming China.",
+      "zhDef": "套利；跨区域价差贸易",
+      "example": "Global silver arbitrage linked Andean mines, Manila galleons, and Ming tax markets into one monetary web.",
+      "docQuote": "Atlantic Wind Gyres & Global Silver Arbitrage: Rounding Africa (1498) and crossing the Atlantic bypassed Venice, Cairo, and Ottoman toll gates.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "monetize",
+      "term": "monetize",
+      "forms": [
+        "monetized"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "economic history",
+      "ukIpa": "/ˈmʌn.ɪ.taɪz/",
+      "usIpa": "/ˈmɑː.nə.taɪz/",
+      "enDef": "To convert into or base an economic system on standardized money or legal tender.",
+      "zhDef": "使货币化；将……纳入货币流通体系",
+      "example": "Silver shipments across the Pacific monetized taxation and commerce in late Ming China.",
+      "docQuote": "Viewing Chinese civilization as a walled garden misses how deeply Tang Chang'an welcomed Persian and Arab merchants, how Indian Buddhism reshaped Chinese metaphysics, how Song-Yuan Quanzhou anchored Indian Ocean shipping, and how Latin American silver monetized the Ming economy.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "jurisprudence",
+      "term": "jurisprudence",
+      "forms": [
+        "jurisprudence"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "law & history",
+      "ukIpa": "/ˌdʒʊə.rɪsˈpruː.dəns/",
+      "usIpa": "/ˌdʒʊr.ɪsˈpruː.dəns/",
+      "enDef": "The theory, philosophy, and systematic study of law and legal reasoning.",
+      "zhDef": "法理学；法学体系",
+      "example": "Fez's Al-Qarawiyyin became a renowned center for Maliki jurisprudence across North Africa.",
+      "docQuote": "Fez (founded 789 CE) anchored scholarship, craftsmanship, and jurisprudence around Al-Qarawiyyin (859 CE) and Marinid madrasas (Bou Inania, Al-Attarine); Rabat (expanded by Almohad Caliph Yaqub al-Mansur in the late 12th century as Ribat al-Fath) anchored Atlantic maritime strategy and later became modern Morocco's royal and administrative capital.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "encroachment",
+      "term": "encroachment",
+      "forms": [
+        "encroachment"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "geopolitics",
+      "ukIpa": "/ɪnˈkrəʊtʃ.mənt/",
+      "usIpa": "/ɪnˈkroʊtʃ.mənt/",
+      "enDef": "Gradual intrusion onto another state's sovereignty, territory, or rights.",
+      "zhDef": "侵占；逐步蚕食",
+      "example": "Nineteenth-century European encroachment reshaped trade treaties across North Africa and East Asia.",
+      "docQuote": "Saadi & Alaouite Morocco (sovereign since 1666; first state to recognize US in 1777); Ottoman East Med; 19th-c. European encroachment (1912 Protectorate)",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "multipolar",
+      "term": "multipolar",
+      "forms": [
+        "multipolar",
+        "Multipolar"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "geopolitics",
+      "ukIpa": "/ˌmʌl.tiˈpəʊ.lər/",
+      "usIpa": "/ˌmʌl.tiˈpoʊ.lɚ/",
+      "enDef": "Characterized by several distinct centers of economic, cultural, or political influence rather than a single dominant power.",
+      "zhDef": "多极的；多中心的",
+      "example": "Across five millennia of trade, a multipolar world has been the historical norm.",
+      "docQuote": "Viewed on our 5,000-year chart, the last 70 years represent a re-convergence toward humanity's long-run multipolar norm:",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "sovereignty",
+      "term": "sovereignty",
+      "forms": [
+        "sovereignty"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "political history",
+      "ukIpa": "/ˈsɒv.rən.ti/",
+      "usIpa": "/ˈsɑːv.rən.ti/",
+      "enDef": "Supreme, independent authority of a state to govern itself without external control.",
+      "zhDef": "主权；国家独立自主权",
+      "example": "Understanding colonial history clarifies why national sovereignty and dignity carry deep emotional weight.",
+      "docQuote": "Remembering this era accurately—neither erasing colonial wounds nor remaining trapped in grievance—explains why sovereignty, dignity, educational modernization, and cultural pride matter so deeply in both modern China and modern Morocco.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "agronomy",
+      "term": "agronomy",
+      "forms": [
+        "agronomy"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "agricultural history",
+      "ukIpa": "/əˈɡrɒn.ə.mi/",
+      "usIpa": "/əˈɡrɑː.nə.mi/",
+      "enDef": "The science and practice of soil management, crop cultivation, and irrigation engineering.",
+      "zhDef": "农学；耕作与灌溉科学",
+      "example": "Medieval Andalusian treatises on agronomy spread citrus cultivation and irrigation techniques across the Mediterranean.",
+      "docQuote": "Muslim, Jewish, and Christian translators, physicians, and artisans cross-pollinated philosophy, agronomy (citrus orchards, irrigation acequias), music, and geometric architecture—leaving an indelible DNA across Spain, Portugal, and Morocco (where thousands of Andalusian families resettled in Rabat, Salé, Tetouan, Chefchaouen, and Fez after 1492, bringing Andalusian classical music Al-Ala and fine embroidery that still thrive in Moroccan homes today!).",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "scholastic",
+      "term": "scholastic",
+      "forms": [
+        "scholastic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "intellectual history",
+      "ukIpa": "/skəˈlæs.tɪk/",
+      "usIpa": "/skəˈlæs.tɪk/",
+      "enDef": "Relating to medieval European university learning, especially the synthesis of Aristotelian logic with theology.",
+      "zhDef": "经院哲学的；中世纪学院派的",
+      "example": "Parisian scholastic debates drew heavily on Latin translations of Ibn Rushd's commentaries.",
+      "docQuote": "University of Paris scholastic center (12th–13th c., debating Latin translations of Ibn Rushd/Averroes!), 18th-century Enlightenment salon hub, and 19th–20th century capital of Impressionism, cinema, and urban boulevard planning.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "corollary",
+      "term": "corollary",
+      "forms": [
+        "Corollary"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "logic & history",
+      "ukIpa": "/kəˈrɒl.ər.i/",
+      "usIpa": "/ˈkɔːr.ə.ler.i/",
+      "enDef": "A direct consequence or natural follow-on proposition that follows from an established truth.",
+      "zhDef": "必然推论；自然延伸的结果",
+      "example": "A personal corollary of historical openness is keeping one's own mind curious across cultures.",
+      "docQuote": "Personal Corollary: Individual minds work the exact same way.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "asymmetry",
+      "term": "asymmetry",
+      "forms": [
+        "asymmetry"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "history",
+      "ukIpa": "/ˌeɪˈsɪm.ə.tri/",
+      "usIpa": "/ˌeɪˈsɪm.ə.tri/",
+      "enDef": "An imbalance or lack of equality between two sides, such as industrial or military power.",
+      "zhDef": "不对称；力量或地位的失衡",
+      "example": "Steam-powered manufacturing created a sharp nineteenth-century economic asymmetry between regions.",
+      "docQuote": "That industrial asymmetry produced a painful century (1840–1956) across both East Asia and North Africa: Qing China suffered the Opium Wars and unequal treaty ports, while European powers carved North Africa—placing Morocco under French and Spanish Protectorates (1912–1956), even though Morocco under the Alaouite dynasty (ruling continuously from 1666 to today) had preserved centuries of sovereign statehood and famously became the very first country on Earth to recognize United States independence in December 1777 under Sultan Mohammed III in Tangier.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "pathogen",
+      "term": "pathogen",
+      "forms": [
+        "pathogens"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "history & biology",
+      "ukIpa": "/ˈpæθ.ə.dʒən/",
+      "usIpa": "/ˈpæθ.ə.dʒən/",
+      "enDef": "A bacterium, virus, or other microorganism capable of causing disease, often spreading along trade corridors.",
+      "zhDef": "病原体；致病微生物",
+      "example": "Eurasian caravan routes carried pathogens as well as silk and glassware.",
+      "docQuote": "Trade arteries carry pathogens alongside luxury goods.",
+      "sourceModule": "01-CONNECTED-WORLD-HISTORY-CHINA-MEDITERRANEAN-MAGHREB"
+    },
+    {
+      "id": "cosmology",
+      "term": "cosmology",
+      "forms": [
+        "Cosmology"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "philosophy & religion",
+      "ukIpa": "/kɒzˈmɒl.ə.dʒi/",
+      "usIpa": "/kɑːzˈmɑː.lə.dʒi/",
+      "enDef": "A culture's or philosophy's account of the origin, structure, and meaning of the universe.",
+      "zhDef": "宇宙观；宇宙论",
+      "example": "You can respect a tradition's moral practices without sharing its metaphysical cosmology.",
+      "docQuote": "Distinguish Cosmology From Moral & Relational Architecture: You do not need to share someone's metaphysical creed to deeply respect how their tradition cultivates gratitude, self-restraint, family tenderness, charity, and inner peace.",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "equanimity",
+      "term": "equanimity",
+      "forms": [
+        "Equanimity"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "ethics & mindfulness",
+      "ukIpa": "/ˌek.wəˈnɪm.ə.ti/",
+      "usIpa": "/ˌiː.kwəˈnɪm.ə.ti/",
+      "enDef": "Mental calmness, composure, and evenness of temper, especially in a difficult or uncertain situation.",
+      "zhDef": "平静；泰然自若；情绪稳定",
+      "example": "Buddhist mindfulness trains equanimity when facing sudden setbacks or praise.",
+      "docQuote": "Buddhist Layer: Mind and Impermanence<br/>Non-Clinging, Mindful Equanimity<br/>and Active Compassion Karuna",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "impermanence",
+      "term": "impermanence",
+      "forms": [
+        "impermanence",
+        "Impermanence"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "philosophy",
+      "ukIpa": "/ɪmˈpɜː.mə.nəns/",
+      "usIpa": "/ɪmˈpɝː.mə.nəns/",
+      "enDef": "The state or fact of lasting for only a limited period; a foundational concept in Buddhist thought.",
+      "zhDef": "无常；事物非永恒的本质",
+      "example": "Accepting impermanence reduces anxiety when career seasons or plans shift.",
+      "docQuote": "East Asian Frameworks historically emphasize contextual complementarity—applying Confucian ethics in family and career, Daoist flow in health and adversity, and Buddhist mindfulness when confronting impermanence.",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "filial",
+      "term": "filial",
+      "forms": [
+        "Filial",
+        "filial"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "ethics & family",
+      "ukIpa": "/ˈfɪl.i.əl/",
+      "usIpa": "/ˈfɪl.i.əl/",
+      "enDef": "Relating to the respectful care, gratitude, and duty owed by a son or daughter toward parents and elders.",
+      "zhDef": "孝顺的；子女对父母尽责的",
+      "example": "Filial care in East Asian and Moroccan families often shows through practical presence and shared meals.",
+      "docQuote": "Filial care (Xiao); courtesy (Li); diligence; resilience; non-forcing balance (Wuwei)",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "reciprocity",
+      "term": "reciprocity",
+      "forms": [
+        "reciprocity",
+        "Reciprocity"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "ethics",
+      "ukIpa": "/ˌres.ɪˈprɒs.ə.ti/",
+      "usIpa": "/ˌres.ɪˈprɑː.sə.ti/",
+      "enDef": "The practice of treating others with mutual respect and consideration, reflected in the Golden Rule across civilizations.",
+      "zhDef": "互惠；推己及人；恕道",
+      "example": "Confucius summarized lifelong ethical reciprocity in the single word Shu.",
+      "docQuote": "Cosmic harmony (Dao), humane reciprocity (Ren), and compassionate awakening",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "ecclesiastical",
+      "term": "ecclesiastical",
+      "forms": [
+        "ecclesiastical"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "religion & history",
+      "ukIpa": "/ɪˌkliː.ziˈæs.tɪ.kəl/",
+      "usIpa": "/ɪˌkliː.ziˈæs.tɪ.kəl/",
+      "enDef": "Relating to an organized church or its clerical hierarchy.",
+      "zhDef": "教会的；神职等级制度的",
+      "example": "Sunni Islam operates without a centralized ecclesiastical hierarchy between the believer and God.",
+      "docQuote": "Unlike centralized ecclesiastical hierarchies, Sunni Islam has no ordained priesthood, pope, or intermediary sacrament required between a human soul and God.",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "unmediated",
+      "term": "unmediated",
+      "forms": [
+        "unmediated"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "theology & philosophy",
+      "ukIpa": "/ʌnˈmiː.di.eɪ.tɪd/",
+      "usIpa": "/ʌnˈmiː.di.eɪ.tɪd/",
+      "enDef": "Direct and without an intervening agent, priest, or institution.",
+      "zhDef": "直接的；无须中介的",
+      "example": "Tawhid emphasizes each person's unmediated moral accountability before God.",
+      "docQuote": "Tawhid (unmediated Oneness of God), mercy (Rahma), justice, and direct personal accountability",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "aniconism",
+      "term": "aniconism",
+      "forms": [
+        "aniconism"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "art & theology",
+      "ukIpa": "/ˌænˈaɪ.kə.nɪ.zəm/",
+      "usIpa": "/ˌænˈaɪ.kə.nɪ.zəm/",
+      "enDef": "The avoidance or prohibition of figurative images of divine beings or living figures in sacred spaces.",
+      "zhDef": "无偶像崇拜；宗教艺术中避免具象人物圣像的传统",
+      "example": "Because of sacred aniconism, Islamic artisans elevated geometry and calligraphy to extraordinary heights.",
+      "docQuote": "Because sacred spaces avoid figurative imagery (aniconism) to prevent worshiping finite human forms, Muslim artisans channeled human creativity into three breathtaking visual languages:",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "tessellation",
+      "term": "tessellation",
+      "forms": [
+        "tessellations"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "geometry & art",
+      "ukIpa": "/ˌtes.əlˈeɪ.ʃən/",
+      "usIpa": "/ˌtes.əˈleɪ.ʃən/",
+      "enDef": "An arrangement of geometric shapes fitted closely together in a repeated pattern without gaps or overlaps.",
+      "zhDef": "密铺；几何镶嵌图案",
+      "example": "Moroccan zellij walls display intricate 8- and 16-pointed star tessellations.",
+      "docQuote": "Infinite geometric zellij tessellations, Arabic calligraphy, botanical arabesques, poetic recitation & water courtyards",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "secularism",
+      "term": "secularism",
+      "forms": [
+        "Secularism",
+        "secularism"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "political philosophy",
+      "ukIpa": "/ˈsek.jə.lə.rɪ.zəm/",
+      "usIpa": "/ˈsek.jə.lɚ.ɪ.zəm/",
+      "enDef": "The principle of separating state institutions and public law from religious authority.",
+      "zhDef": "世俗主义；政教分离原则",
+      "example": "French laïcité and Anglo-American pluralism represent two distinct styles of modern secularism.",
+      "docQuote": "3. Europe & the Americas: The Judeo-Christian DNA Inside Modern Secularism",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "platitude",
+      "term": "platitude",
+      "forms": [
+        "Platitudes"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "communication",
+      "ukIpa": "/ˈplæt.ɪ.tʃuːd/",
+      "usIpa": "/ˈplæt̬.ə.tuːd/",
+      "enDef": "An overused, unoriginal remark offered as though it were comforting or profound, especially when facing real grief.",
+      "zhDef": "陈词滥调；空洞的安慰话",
+      "example": "In moments of real bereavement, quiet presence and practical help mean far more than silver-lining platitudes.",
+      "docQuote": "Avoid Silver-Lining Platitudes: Skip \"Everything happens for the best\" in raw grief.",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "fatalism",
+      "term": "fatalism",
+      "forms": [
+        "fatalism"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "philosophy",
+      "ukIpa": "/ˈfeɪ.təl.ɪ.zəm/",
+      "usIpa": "/ˈfeɪ.t̬əl.ɪ.zəm/",
+      "enDef": "The belief that all events are predetermined and therefore human effort cannot alter outcomes.",
+      "zhDef": "宿命论",
+      "example": "Saying Inshallah expresses humility before uncertainty rather than passive fatalism.",
+      "docQuote": "Recognize them as everyday expressions of humility and gratitude rather than fatalism: Hamdullah (\"Praise/thanks be to God\" — standard warm answer to \"How are you?\") and Inshallah (\"God willing\" — acknowledging humans plan while tomorrow isn't owned by ego).",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "servility",
+      "term": "servility",
+      "forms": [
+        "servility"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "ethics",
+      "ukIpa": "/sɜːˈvɪl.ə.ti/",
+      "usIpa": "/sɝːˈvɪl.ə.ti/",
+      "enDef": "An excessive willingness to obey or please others without independent dignity or counsel.",
+      "zhDef": "奴性；盲从谄媚",
+      "example": "Healthy filial respect involves honest counsel and care rather than blind servility.",
+      "docQuote": "Healthy Confucian Xiao is mutual lifelong care and counsel, not blind servility; modern East Asian families intensely debate life choices while maintaining deep loyalty when hardship strikes.",
+      "sourceModule": "02-WORLD-RELIGIONS-AND-CULTURAL-VALUE-SYSTEMS"
+    },
+    {
+      "id": "transcendence",
+      "term": "transcendence",
+      "forms": [
+        "transcendence"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "architecture & philosophy",
+      "ukIpa": "/trænˈsen.dəns/",
+      "usIpa": "/trænˈsen.dəns/",
+      "enDef": "Existence or experience rising beyond ordinary physical limits into a higher spiritual or aesthetic plane.",
+      "zhDef": "超越性；超然之境",
+      "example": "Gothic cathedrals used soaring vaults and stained glass to evoke vertical transcendence.",
+      "docQuote": "Vertical transcendence—dissolving heavy stone into colored sacred light (Lux Nova)",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "chiaroscuro",
+      "term": "chiaroscuro",
+      "forms": [
+        "chiaroscuro",
+        "Chiaroscuro"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "painting & cinema",
+      "ukIpa": "/kiˌɑː.rəˈskʊə.rəʊ/",
+      "usIpa": "/kiˌɑːr.əˈskʊr.oʊ/",
+      "enDef": "The dramatic contrast between bright light and deep shadow used in painting and film to create depth and emotional focus.",
+      "zhDef": "明暗对比法（绘画与电影中的强光影对照）",
+      "example": "Caravaggio and Rembrandt used fierce chiaroscuro to spotlight human emotion out of dark backgrounds.",
+      "docQuote": "In Caravaggio or Rembrandt (Louvre), fierce chiaroscuro spotlights wrinkled hands and vulnerable eyes out of pitch-black shadow—inventing modern dramatic cinema lighting 300 years before film cameras.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "sfumato",
+      "term": "sfumato",
+      "forms": [
+        "sfumato",
+        "Sfumato"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "painting",
+      "ukIpa": "/sfuːˈmɑː.təʊ/",
+      "usIpa": "/sfuːˈmɑː.toʊ/",
+      "enDef": "A Renaissance painting technique of blending tones and edges softly without harsh outlines, creating a smoky, lifelike transition.",
+      "zhDef": "晕涂法（达·芬奇首创的柔和渐变画法）",
+      "example": "Leonardo da Vinci applied dozens of thin oil glazes to achieve sfumato around the eyes and lips.",
+      "docQuote": "At Florence's Uffizi (Botticelli, Leonardo da Vinci, Raphael), trace the invisible perspective lines converging to a crisp focal point, and look closely at Leonardo's sfumato—thirty ultra-thin translucent oil glazes softening jawlines and eye corners so skin seems alive rather than outlined.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "flying-buttress",
+      "term": "flying buttress",
+      "forms": [
+        "flying buttresses",
+        "Flying Buttress"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "architecture",
+      "ukIpa": "/ˌflaɪ.ɪŋ ˈbʌt.rəs/",
+      "usIpa": "/ˌflaɪ.ɪŋ ˈbʌt.rəs/",
+      "enDef": "An inclined exterior stone arch or bar that carries the outward thrust of a cathedral roof away from the walls to an outer pier.",
+      "zhDef": "飞扶壁（哥特式建筑外侧承重拱架）",
+      "example": "Flying buttresses allowed Notre-Dame's interior walls to open into towering stained-glass windows.",
+      "docQuote": "Medieval engineers moved the structural skeleton outside the building via flying buttresses, catching outward roof thrust in mid-air so interior walls no longer carried the ceiling and could turn entirely into stained glass.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "evaporative",
+      "term": "evaporative",
+      "forms": [
+        "evaporative"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "architecture & physics",
+      "ukIpa": "/ɪˈvæp.ər.ə.tɪv/",
+      "usIpa": "/ɪˈvæp.ɚ.ə.tɪv/",
+      "enDef": "Cooling air by absorbing heat as water turns into vapor.",
+      "zhDef": "蒸发的；利用水汽蒸发降温的",
+      "example": "A riad courtyard fountain provides passive evaporative cooling during hot afternoons.",
+      "docQuote": "Thick thermal-mass walls; inward riad courtyards with evaporative fountain cooling; horseshoe & multifoil arches",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "convective",
+      "term": "convective",
+      "forms": [
+        "convective"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "architecture & physics",
+      "ukIpa": "/kənˈvek.tɪv/",
+      "usIpa": "/kənˈvek.tɪv/",
+      "enDef": "Driven by the upward movement of warmer, less dense air or fluid and the downward flow of cooler air.",
+      "zhDef": "对流的；热空气上升冷空气下沉驱动的",
+      "example": "Sunlit rooftops pull a gentle convective breeze across the shaded courtyard fountain below.",
+      "docQuote": "Cool night air pools inside the shaded courtyard each morning; as hot sun warms the surrounding rooftops by afternoon, rising warm air pulls a gentle convective breeze across the central fountain, cooling interior salons by 4 to 7 degrees Celsius without a watt of electricity.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "bilateral-symmetry",
+      "term": "bilateral symmetry",
+      "forms": [
+        "bilateral symmetry"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "architecture",
+      "ukIpa": "/baɪˌlæt.ər.əl ˈsɪm.ə.tri/",
+      "usIpa": "/baɪˌlæt̬.ɚ.əl ˈsɪm.ə.tri/",
+      "enDef": "Balanced arrangement in which the left and right halves of a facade or structure mirror each other across a central axis.",
+      "zhDef": "左右对称；沿中轴线镜像平衡",
+      "example": "Neoclassical monuments use strict bilateral symmetry to project civic order and permanence.",
+      "docQuote": "Fluted columns (Doric sturdy, Ionic scroll, Corinthian acanthus leaf); triangular pediments; strict bilateral symmetry",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "parametric",
+      "term": "parametric",
+      "forms": [
+        "parametric"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "architecture",
+      "ukIpa": "/ˌpær.əˈmet.rɪk/",
+      "usIpa": "/ˌper.əˈmet.rɪk/",
+      "enDef": "Designed using algorithmic parameters and continuous mathematical curves rather than rigid rectilinear grids.",
+      "zhDef": "参数化的；通过算法参数生成流线造型的",
+      "example": "Zaha Hadid's Grand Théâtre de Rabat showcases fluid parametric curves along the riverfront.",
+      "docQuote": "Haussmann: cream limestone, wrought-iron 2nd/5th-floor balconies & slate mansard roofs; Modernism: clean steel/glass grids or fluid parametric curves",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "palpable",
+      "term": "palpable",
+      "forms": [
+        "palpable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cinema & criticism",
+      "ukIpa": "/ˈpæl.pə.bəl/",
+      "usIpa": "/ˈpæl.pə.bəl/",
+      "enDef": "So intense or vivid as to seem almost physically touchable or immediately felt.",
+      "zhDef": "几乎可触及的；强烈可感的",
+      "example": "Tight doorway framing makes the characters' unspoken longing palpable on screen.",
+      "docQuote": "In Wong Kar-wai's In the Mood for Love, doorways, curtains, rain-streaked alleys, and mirrors box the two protagonists into tight sub-frames inside the screen—making unspoken longing physically palpable without melodramatic speeches.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "voyeur",
+      "term": "voyeur",
+      "forms": [
+        "voyeurs"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "cinema",
+      "ukIpa": "/vwɑːˈjɜːr/",
+      "usIpa": "/vwɑːˈjɝː/",
+      "enDef": "An observer who watches others' private lives from a detached, intrusive distance rather than with empathetic equality.",
+      "zhDef": "窥视者；居高临下的旁观者",
+      "example": "Steady eye-level camera placement invites viewers to sit as equals rather than voyeurs.",
+      "docQuote": "Japanese master Yasujiro Ozu placed his camera low at seated tatami eye-level; Iranian and Moroccan humanist directors hold steady, unhurried medium shots inside kitchens, workshops, and family courtyards so you sit with the characters as equals rather than voyeurs.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "polyrhythm",
+      "term": "polyrhythm",
+      "forms": [
+        "polyrhythms"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "music",
+      "ukIpa": "/ˈpɒl.i.rɪð.əm/",
+      "usIpa": "/ˈpɑː.li.rɪð.əm/",
+      "enDef": "The simultaneous use of two or more contrasting rhythmic patterns within a single musical piece.",
+      "zhDef": "复合节奏；多节奏叠加",
+      "example": "Moroccan Gnawa music weaves 6/8 and 4/4 polyrhythms between guembri bass and iron castanets.",
+      "docQuote": "Rooted in sub-Saharan West African spiritual healing traditions (lila night ceremonies) blended into Moroccan life: the deep, hypnotic bass pulse of the three-stringed guembri (sintir) interlocked with metallic iron castanets (qraqeb) in 6/8 and 4/4 polyrhythms—admired worldwide by jazz masters from Bill Evans and Pharoah Sanders to Marcus Miller.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "timbre",
+      "term": "timbre",
+      "forms": [
+        "timbre"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "music",
+      "ukIpa": "/ˈtæm.bər/",
+      "usIpa": "/ˈtɪm.bɚ/",
+      "enDef": "The distinctive tone quality or acoustic color of an instrument or voice, independent of pitch and volume.",
+      "zhDef": "音色；乐器或人声的独特质感",
+      "example": "Guqin players prize subtle shifts in string timbre and the quiet resonance after a note.",
+      "docQuote": "The seven-stringed guqin (3,000+ years old) was never designed to fill a noisy stadium; played quietly in a garden studio, its sliding harmonics (fanyin) incorporate the subtle sound of fingers gliding across silk/nylon strings—valuing timbre and silence after a plucked note just as ink painting values unpainted mist.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "translucency",
+      "term": "translucency",
+      "forms": [
+        "translucency"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "craft & optics",
+      "ukIpa": "/trænzˈluː.sən.si/",
+      "usIpa": "/trænzˈluː.sən.si/",
+      "enDef": "The quality of allowing light to pass through softly while diffusing shapes behind the material.",
+      "zhDef": "半透明性；温润透光质感",
+      "example": "Holding thin Jingdezhen porcelain up to a lamp reveals its warm, milky translucency.",
+      "docQuote": "Hold thin porcelain up to a lamp to see warm translucency, or observe how unglazed Yixing zisha clay seasons over years of steeping oolong and pu-erh tea.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "melodramatic",
+      "term": "melodramatic",
+      "forms": [
+        "melodramatic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "cinema & drama",
+      "ukIpa": "/ˌmel.ə.drəˈmæt.ɪk/",
+      "usIpa": "/ˌmel.ə.drəˈmæt̬.ɪk/",
+      "enDef": "Exaggeratedly emotional or theatrical in a way that oversimplifies human conflict.",
+      "zhDef": "夸张煽情的；通俗剧式的",
+      "example": "Great humanist cinema conveys deep heartbreak through quiet gestures rather than melodramatic speeches.",
+      "docQuote": "In Wong Kar-wai's In the Mood for Love, doorways, curtains, rain-streaked alleys, and mirrors box the two protagonists into tight sub-frames inside the screen—making unspoken longing physically palpable without melodramatic speeches.",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    },
+    {
+      "id": "patronage",
+      "term": "patronage",
+      "forms": [
+        "Patronage"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "art history",
+      "ukIpa": "/ˈpæt.rə.nɪdʒ/",
+      "usIpa": "/ˈpeɪ.trə.nɪdʒ/",
+      "enDef": "The financial support, commissioning, and protection given by rulers, merchants, or institutions to artists and scholars.",
+      "zhDef": "赞助；艺术与学术资助",
+      "example": "Asking who paid for a painting—a pope, a merchant, or the artist himself—illuminates its hidden tension.",
+      "docQuote": "Layer 2: Human Micro-Drama<br/>25 Seconds Reading Hands, Eyes,<br/>Patronage and Historical Moment",
+      "sourceModule": "03-HOW-TO-EXPERIENCE-ARCHITECTURE-MUSEUMS-AND-CINEMA"
+    }
+  ]
+}

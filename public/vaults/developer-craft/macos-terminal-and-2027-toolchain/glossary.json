@@ -1,0 +1,860 @@
+{
+  "category": "macos-terminal-and-2027-toolchain",
+  "title": "macOS Terminal & Native CLI Glossary",
+  "description": "Cambridge-grade bilingual lexicon of sub-50ms terminal latency, native Rust/Go/Zig toolchains, keyboard-driven tiling, FIDO2 SSH, database lock-queue physics, and Kubernetes TUIs.",
+  "entries": [
+    {
+      "id": "immediacy",
+      "term": "immediacy",
+      "forms": [
+        "immediacy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Latency & Cognitive Flow",
+      "ukIpa": "/ɪˈmiː.di.ə.si/",
+      "usIpa": "/ɪˈmiː.di.ə.si/",
+      "enDef": "the perceptual quality of responding so rapidly (<50ms) that a tool feels like a direct extension of thought",
+      "zhDef": "即时响应感；零延迟直觉耦合",
+      "example": "Sub-50ms shell prompts preserve perceptual immediacy during rapid edit-test cycles.",
+      "docQuote": "This guide documents the architecture, configuration, and failure modes of a zero-friction macOS workstation engineered around one invariant: **every interactive local action must complete below the $50\\,\\text{ms}$ human perceptual immediacy threshold**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortize"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Systems Performance",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread a high upfront startup or JIT warmup cost across many subsequent operations",
+      "zhDef": "摊销；平摊（将启动开销分摊到多次执行中）",
+      "example": "Short-lived CLI invocations exit before a JIT compiler can amortize its warmup cost.",
+      "docQuote": "V8 bytecode compilation and tier-up (`Sparkplug` $\\to$ `Maglev` $\\to$ `TurboFan`) only amortize over long-lived servers—for short-lived CLI runs, JIT compilation costs more CPU cycles than the work itself.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguously",
+        "Contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Systems Performance",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "stored adjacent to each other in consecutive memory addresses for cache-friendly SIMD access",
+      "zhDef": "连续存储的；紧邻排列的",
+      "example": "Packing AST nodes contiguously in memory eliminates pointer-chasing cache misses.",
+      "docQuote": "Native tools (`ty`, `tsgo`, `oxlint`, `DuckDB`) pack arena-allocated AST nodes and columnar vectors contiguously in memory, scaling linearly across all P-cores.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dichotomy",
+      "term": "dichotomy",
+      "forms": [
+        "dichotomy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Terminal Architecture",
+      "ukIpa": "/daɪˈkɒt.ə.mi/",
+      "usIpa": "/daɪˈkɑː.t̬ə.mi/",
+      "enDef": "a sharp division or forced choice between two supposedly mutually exclusive options",
+      "zhDef": "二分法；非此即彼的对立",
+      "example": "Ghostty rejects the false dichotomy between raw GPU speed and native macOS tabs.",
+      "docQuote": "Created by Mitchell Hashimoto and reaching 1.x maturity as the macOS geek standard, **Ghostty** rejects the false dichotomy between \"fast cross-platform SDL/winit window\" (Alacritty, Kitty) and \"native macOS UI with legacy CPU/CoreText bottlenecks\" (Terminal.app, older iTerm2 paths).",
+      "sourceModule": "01-GHOSTTY-TMUX-ZELLIJ-AND-MODERN-SHELL"
+    },
+    {
+      "id": "rasterize",
+      "term": "rasterize",
+      "forms": [
+        "rasterizes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Terminal Architecture",
+      "ukIpa": "/ˈræs.tə.raɪz/",
+      "usIpa": "/ˈræs.tə.raɪz/",
+      "enDef": "to convert vector font outlines into pixel bitmaps inside a GPU texture atlas",
+      "zhDef": "栅格化；光栅化（将矢量字形渲染为像素纹理）",
+      "example": "Ghostty rasterizes glyphs once into a packed Metal texture atlas.",
+      "docQuote": "Ghostty rasterizes glyphs once into a packed GPU texture atlas via CoreText and issues a single instanced draw call per viewport pane, sustaining multi-megabyte `cat`/`rg` streams without starving the PTY reader thread.",
+      "sourceModule": "01-GHOSTTY-TMUX-ZELLIJ-AND-MODERN-SHELL"
+    },
+    {
+      "id": "unambiguous",
+      "term": "unambiguous",
+      "forms": [
+        "unambiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Terminal Architecture",
+      "ukIpa": "/ˌʌn.æmˈbɪɡ.ju.əs/",
+      "usIpa": "/ˌʌn.æmˈbɪɡ.ju.əs/",
+      "enDef": "clear and impossible to misread or confuse with another symbol",
+      "zhDef": "清晰无歧义的",
+      "example": "Disabling ligatures keeps comparison operators unambiguous when reviewing diffs.",
+      "docQuote": "font-feature = -calt, -liga          # Crisp unambiguous operators in code/diffs",
+      "sourceModule": "01-GHOSTTY-TMUX-ZELLIJ-AND-MODERN-SHELL"
+    },
+    {
+      "id": "resurrection",
+      "term": "resurrection",
+      "forms": [
+        "resurrection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Terminal Architecture",
+      "ukIpa": "/ˌrez.ərˈek.ʃən/",
+      "usIpa": "/ˌrez.əˈrek.ʃən/",
+      "enDef": "automatic restoration of closed panes, layouts, and running sessions after a reboot or crash",
+      "zhDef": "会话复活；布局恢复",
+      "example": "Zellij supports automatic session resurrection from declarative KDL layouts.",
+      "docQuote": "| **Session Persistence** | None (bound to AppKit GUI) | Daemon survives SSH drops & GUI restarts | Daemon + session resurrection from KDL layout |",
+      "sourceModule": "01-GHOSTTY-TMUX-ZELLIJ-AND-MODERN-SHELL"
+    },
+    {
+      "id": "discoverability",
+      "term": "discoverability",
+      "forms": [
+        "Discoverability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Terminal Architecture",
+      "ukIpa": "/dɪˌskʌv.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/dɪˌskʌv.ɚ.əˈbɪl.ə.t̬i/",
+      "enDef": "how easily a user can find and learn available commands or keybindings without memorizing them upfront",
+      "zhDef": "可发现性（界面功能与快捷键的易发现程度）",
+      "example": "Zellij's bottom keybind bar improves discoverability compared to tmux's hidden prefix.",
+      "docQuote": "| **Discoverability & UI** | Native macOS menu / shortcuts | Modal prefix (`Ctrl-a`); invisible until learned | Floating panes + bottom modal keybind ribbon |",
+      "sourceModule": "01-GHOSTTY-TMUX-ZELLIJ-AND-MODERN-SHELL"
+    },
+    {
+      "id": "contortion",
+      "term": "contortion",
+      "forms": [
+        "contortions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Keyboard Ergonomics & Tiling",
+      "ukIpa": "/kənˈtɔː.ʃən/",
+      "usIpa": "/kənˈtɔːr.ʃən/",
+      "enDef": "an awkward, strained twisting of fingers or wrists to reach uncomfortable key chords",
+      "zhDef": "扭曲别扭的姿势（指按组合键时手指的别扭伸展）",
+      "example": "Mapping CapsLock to Hyper eliminates pinky contortions on macOS.",
+      "docQuote": "Two layer transformations eliminate hand contortions:",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "synthesize",
+      "term": "synthesize",
+      "forms": [
+        "synthesized",
+        "synthesizes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Keyboard Ergonomics & Tiling",
+      "ukIpa": "/ˈsɪn.θə.saɪz/",
+      "usIpa": "/ˈsɪn.θə.saɪz/",
+      "enDef": "to generate a virtual modifier chord or HID event programmatically from a single physical key",
+      "zhDef": "合成生成（虚拟组合按键事件）",
+      "example": "Karabiner synthesizes Hyper chords whenever you hold CapsLock with another key.",
+      "docQuote": "holding `CapsLock` with any other key synthesizes `Hyper` (`left_command + left_control + left_option + left_shift`), creating a **collision-free 36-key namespace** that never clashes with macOS or browser shortcuts.",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "misfire",
+      "term": "misfire",
+      "forms": [
+        "misfires",
+        "misfire"
+      ],
+      "pos": "noun [C] / verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Keyboard Ergonomics & Tiling",
+      "ukIpa": "/ˌmɪsˈfaɪər/",
+      "usIpa": "/ˌmɪsˈfaɪr/",
+      "enDef": "an accidental trigger of an unintended shortcut during rapid normal typing",
+      "zhDef": "误触发（快速盲打时意外触发修饰键）",
+      "example": "Opposite-hand chord gating suppresses home-row modifier misfires at 100+ WPM.",
+      "docQuote": "To suppress rollover misfires while keeping deliberate chords snappy, tune the hold threshold $\\theta_{\\text{hold}}$ and alone timeout $\\theta_{\\text{alone}}$ such that:",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "transient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Keyboard Ergonomics & Tiling",
+      "ukIpa": "/ˈtræn.zi.ənt/",
+      "usIpa": "/ˈtræn.ʃənt/",
+      "enDef": "temporary and short-lived, such as a popup dialog or password prompt",
+      "zhDef": "瞬态的；临时弹出的",
+      "example": "Configure AeroSpace to float transient macOS dialogs and 1Password prompts.",
+      "docQuote": "# Float transient macOS dialogs, 1Password prompts, and Picture-in-Picture",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "indirection",
+      "term": "indirection",
+      "forms": [
+        "indirection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dotfiles & Reproducibility",
+      "ukIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "usIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "enDef": "an intermediate abstraction layer or read-only store wrapper between a user path and its target",
+      "zhDef": "间接层；中间跳转封装",
+      "example": "GNU Stow symlinks configs directly without read-only Nix store indirection.",
+      "docQuote": "Symlinks `~/dotfiles/<pkg>/.config/...` directly into `$HOME` with zero read-only store indirection—meaning GUI apps that mutate their own config files never break symlinks.",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "hermetic",
+      "term": "hermetic",
+      "forms": [
+        "Hermetic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Dotfiles & Reproducibility",
+      "ukIpa": "/hɜːˈmet.ɪk/",
+      "usIpa": "/hɝːˈmet̬.ɪk/",
+      "enDef": "completely sealed and isolated from ambient host state so builds and environments are 100% reproducible",
+      "zhDef": "完全密封隔离的（零外部宿主环境依赖、可精准复现的）",
+      "example": "A nix-darwin flake provides hermetic reproducibility across macOS and Linux machines.",
+      "docQuote": "<doc-tab title=\"Hermetic: nix-darwin + Home Manager Flake\">",
+      "sourceModule": "02-MACOS-TILING-RAYCAST-KARABINER-AND-DOTFILES"
+    },
+    {
+      "id": "polyglot",
+      "term": "polyglot",
+      "forms": [
+        "Polyglot",
+        "polyglot"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Polyglot Tooling",
+      "ukIpa": "/ˈpɒl.i.ɡlɒt/",
+      "usIpa": "/ˈpɑː.li.ɡlɑːt/",
+      "enDef": "involving or fluent in multiple programming languages within the same workspace or toolchain",
+      "zhDef": "多语言混编的（同时涵盖 Go/Java/Python/TS 的）",
+      "example": "Modern polyglot repositories pair uv for Python with tsgo and oxlint for TypeScript.",
+      "docQuote": "For a decade, polyglot full-stack engineers accepted a painful paradox: Python, TypeScript, CSS, and Java maximized application delivery speed, while their *own* package managers, linters, typecheckers, and build wrappers degraded $O(N)$ into multi-second CLI cold starts.",
+      "sourceModule": "03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC"
+    },
+    {
+      "id": "fracture",
+      "term": "fracture",
+      "forms": [
+        "fractured"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Polyglot Tooling",
+      "ukIpa": "/ˈfræk.tʃər/",
+      "usIpa": "/ˈfræk.tʃɚ/",
+      "enDef": "to split or fragment into many incompatible, competing tools or pieces",
+      "zhDef": "分裂碎片化",
+      "example": "Python packaging historically fractured across pyenv, pip, poetry, and pipx before uv unified them.",
+      "docQuote": "Python packaging historically fractured across six incompatible tools (`pyenv`, `virtualenv`, `pip`, `pip-tools`, `poetry`, `pipx`).",
+      "sourceModule": "03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC"
+    },
+    {
+      "id": "transitive",
+      "term": "transitive",
+      "forms": [
+        "transitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Polyglot Tooling",
+      "ukIpa": "/ˈtræn.zə.tɪv/",
+      "usIpa": "/ˈtræn.zə.t̬ɪv/",
+      "enDef": "indirectly required through a chain of dependencies of your direct dependencies",
+      "zhDef": "传递依赖的",
+      "example": "uv.lock pins exact hashes for every transitive dependency across macOS and Linux.",
+      "docQuote": "guaranteeing a MacBook M4 (`aarch64-apple-darwin`) locks exact transitive hashes for production Linux (`x86_64-unknown-linux-gnu`) containers.",
+      "sourceModule": "03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Polyglot Tooling",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference between two toolchains or environments that should behave identically",
+      "zhDef": "差异；不一致",
+      "example": "Rolldown unifies dev and prod bundling to eliminate CJS/ESM discrepancies.",
+      "docQuote": "causing subtle tree-shaking and CJS/ESM discrepancies only discovered at deploy time.",
+      "sourceModule": "03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC"
+    },
+    {
+      "id": "resident",
+      "term": "resident",
+      "forms": [
+        "resident",
+        "Resident"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Polyglot Tooling",
+      "ukIpa": "/ˈrez.ɪ.dənt/",
+      "usIpa": "/ˈrez.ə.dənt/",
+      "enDef": "remaining continuously loaded and warm in background memory between CLI invocations",
+      "zhDef": "常驻内存的（免冷启动后台守护进程）",
+      "example": "Apache mvnd keeps resident C2-warmed JVMs running for sub-second Maven builds.",
+      "docQuote": "2. **Resident Build Daemons (`mvnd` & Gradle Configuration Cache)**: **Apache Maven Daemon (`mvnd`)** pairs a native GraalVM C-compiled CLI binary with a pool of long-lived, C2-warmed background JVMs and parallel module scheduling—compressing incremental `mvnd test-compile` from $7.5\\,\\text{s}$ to **$< 650\\,\\text{ms}$**.",
+      "sourceModule": "03-NEXT-GEN-POLYGLOT-TOOLING-UV-TY-TSGO-OXC"
+    },
+    {
+      "id": "phantom",
+      "term": "phantom",
+      "forms": [
+        "phantom"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Networking & Containers",
+      "ukIpa": "/ˈfæn.təm/",
+      "usIpa": "/ˈfæn.təm/",
+      "enDef": "elusive, mysterious, and hard to reproduce because an invisible proxy or DNS layer alters traffic",
+      "zhDef": "幽灵般的；难以捉摸的（网络代理引发的诡异故障）",
+      "example": "Fake-IP TUN rules colliding with split VPNs cause phantom gRPC timeouts.",
+      "docQuote": "Running a programmable proxy client (**`sing-box`**, **Surge**, **Clash Mihomo**) alongside corporate VPNs, OrbStack, and gRPC microservices is the #1 source of phantom networking bugs on macOS workstations.",
+      "sourceModule": "04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI"
+    },
+    {
+      "id": "catastrophically",
+      "term": "catastrophically",
+      "forms": [
+        "catastrophically"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Networking & Containers",
+      "ukIpa": "/ˌkæt.əˈstrɒf.ɪ.kəl.i/",
+      "usIpa": "/ˌkæt̬.əˈstrɑː.fɪ.kəl.i/",
+      "enDef": "in a way that causes sudden, total failure of local routing or connectivity",
+      "zhDef": "灾难性地；彻底崩溃地",
+      "example": "Fake-IP DNS hijacking catastrophically breaks .orb.local container resolution.",
+      "docQuote": "While fast for browsers, it **catastrophically breaks**:",
+      "sourceModule": "04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI"
+    },
+    {
+      "id": "capacitive",
+      "term": "capacitive",
+      "forms": [
+        "capacitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Security & Hardware Keys",
+      "ukIpa": "/kəˈpæs.ɪ.tɪv/",
+      "usIpa": "/kəˈpæs.ə.t̬ɪv/",
+      "enDef": "sensing physical human finger contact via electrical capacitance, as on a hardware security key",
+      "zhDef": "电容式触控的（物理按键确认）",
+      "example": "FIDO2 SSH keys require a physical capacitive touch on your YubiKey to sign a challenge.",
+      "docQuote": "**OpenSSH 8.2+ FIDO2 (`ed25519-sk`)** keeps the private scalar permanently inside a **YubiKey 5** (or Apple Secure Enclave via **Secretive**), requiring a physical capacitive touch per session:",
+      "sourceModule": "04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI"
+    },
+    {
+      "id": "predicate",
+      "term": "predicate",
+      "forms": [
+        "predicate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data & OLAP",
+      "ukIpa": "/ˈpred.ɪ.kət/",
+      "usIpa": "/ˈpred.ɪ.kət/",
+      "enDef": "a boolean filter condition in a SQL WHERE clause used to prune irrelevant row groups",
+      "zhDef": "查询谓词（WHERE 过滤条件）",
+      "example": "DuckDB uses timestamp predicates to skip 92% of Parquet bytes before decompression.",
+      "docQuote": "Selecting 3 columns out of 80 with a `WHERE ts >= ...` predicate skips reading $>92\\%$ of file bytes before decompression even starts:",
+      "sourceModule": "04-ORBSTACK-LOCAL-PROXIES-SSH-AND-DATA-CLI"
+    },
+    {
+      "id": "monolithic",
+      "term": "monolithic",
+      "forms": [
+        "monolithic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Editors & LSPs",
+      "ukIpa": "/ˌmɒn.əˈlɪθ.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈlɪθ.ɪk/",
+      "enDef": "single, massive, and bloated, cramming every possible plugin into one slow process",
+      "zhDef": "巨石般臃肿的；大一统的",
+      "example": "Split workloads across lightweight editors instead of one monolithic 70-plugin IDE.",
+      "docQuote": "Treating your code editor as a monolithic, 70-plugin Electron sink guarantees $40\\text{--}120\\,\\text{ms}$ input-to-glyph jitter and multi-gigabyte Extension Host stalls.",
+      "sourceModule": "05-NEOVIM-011-VSCODE-PROFILES-AND-ZED"
+    },
+    {
+      "id": "compositional",
+      "term": "compositional",
+      "forms": [
+        "Compositional"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Editors & LSPs",
+      "ukIpa": "/ˌkɒm.pəˈzɪʃ.ən.əl/",
+      "usIpa": "/ˌkɑːm.pəˈzɪʃ.ən.əl/",
+      "enDef": "built from small, independent primitives (operators and motions) that combine freely",
+      "zhDef": "可组合的（动词加范围自由拼接的语法）",
+      "example": "Vim's compositional modal grammar turns 30 primitives into 176 structural edits.",
+      "docQuote": "## 1. Compositional Modal Grammar & the Two-Tier Editor Strategy",
+      "sourceModule": "05-NEOVIM-011-VSCODE-PROFILES-AND-ZED"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Editors & LSPs",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.t̬ɪv/",
+      "enDef": "specifying desired configuration state cleanly rather than writing imperative setup scripts",
+      "zhDef": "声明式的",
+      "example": "Neovim 0.11+ introduces declarative vim.lsp.config tables out of the box.",
+      "docQuote": "Neovim 0.11+ ships declarative `vim.lsp.config('<server>', { cmd, filetypes, root_markers })` and `vim.lsp.enable({...})`, binding native binaries (`ty`, `ruff`, `tsgo`, `oxlint`, `gopls`, `rust-analyzer`) directly over stdio RPC in $< 1\\,\\text{ms}$.",
+      "sourceModule": "05-NEOVIM-011-VSCODE-PROFILES-AND-ZED"
+    },
+    {
+      "id": "sprawl",
+      "term": "sprawl",
+      "forms": [
+        "sprawl"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Databases & Security",
+      "ukIpa": "/sprɔːl/",
+      "usIpa": "/sprɑːl/",
+      "enDef": "the uncontrolled spread of sensitive credentials or configs across scattered plaintext files",
+      "zhDef": "无序蔓延；四处散落（明文凭证失控扩散）",
+      "example": "Biometric secret injection eliminates static credential sprawl in local .env files.",
+      "docQuote": "Two failure modes dominate incident postmortems: **static credential sprawl** (plaintext passwords cached in `.env`, `~/.pgpass`, or GUI XML plists where any malicious `postinstall` script can harvest them) and **unguarded interactive sessions** (a single `ALTER TABLE` triggering a FIFO lock-queue stall, or an unbounded `KEYS *` / deep-paginated `_search` freezing single-threaded event loops and JVM heaps).",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "harvest",
+      "term": "harvest",
+      "forms": [
+        "harvest"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Databases & Security",
+      "ukIpa": "/ˈhɑː.vɪst/",
+      "usIpa": "/ˈhɑːr.vɪst/",
+      "enDef": "to collect or steal plaintext secrets or personal data automatically via a script",
+      "zhDef": "收割窃取（恶意脚本批量扫描盗取密钥）",
+      "example": "Malicious postinstall hooks routinely scan home directories to harvest ~/.pgpass files.",
+      "docQuote": "(plaintext passwords cached in `.env`, `~/.pgpass`, or GUI XML plists where any malicious `postinstall` script can harvest them)",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "starvation",
+      "term": "starvation",
+      "forms": [
+        "starvation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Databases & Security",
+      "ukIpa": "/stɑːˈveɪ.ʃən/",
+      "usIpa": "/stɑːrˈveɪ.ʃən/",
+      "enDef": "a condition where a waiting lock request is perpetually bypassed by incoming concurrent queries",
+      "zhDef": "锁饥饿（请求长期得不到调度执行）",
+      "example": "PostgreSQL queues SELECTs behind waiting DDL locks specifically to prevent writer starvation.",
+      "docQuote": "To prevent writer starvation, PostgreSQL enforces **strict FIFO queue ordering**: every subsequent OLTP `SELECT` (`ACCESS SHARE`) or `INSERT`/`UPDATE` (`ROW EXCLUSIVE`) arriving at rate $\\lambda_{\\text{req}}$ sees a conflicting `ACCESS EXCLUSIVE` waiter ahead of it and **queues behind your waiting DDL**.",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "contended",
+      "term": "contended",
+      "forms": [
+        "contended"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Databases & Security",
+      "ukIpa": "/kənˈten.dɪd/",
+      "usIpa": "/kənˈten.dɪd/",
+      "enDef": "subject to heavy simultaneous lock competition from multiple transactions",
+      "zhDef": "高并发竞争的（锁冲突严重的）",
+      "example": "Set lock_timeout = 2s so contended DDL aborts safely instead of wedging traffic.",
+      "docQuote": "Caps $\\tau_{\\text{lock}} = 2\\,\\text{s}$ so contended DDL aborts fast and retries in a backoff loop instead of wedging `PROCLOCK`.",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "wedge",
+      "term": "wedge",
+      "forms": [
+        "wedging"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Databases & Security",
+      "ukIpa": "/wedʒ/",
+      "usIpa": "/wedʒ/",
+      "enDef": "to jam or block a queue or worker pool completely so no requests can make progress",
+      "zhDef": "卡死；死楔阻塞",
+      "example": "An unguarded ALTER TABLE can wedge the entire connection pool in under half a second.",
+      "docQuote": "Caps $\\tau_{\\text{lock}} = 2\\,\\text{s}$ so contended DDL aborts fast and retries in a backoff loop instead of wedging `PROCLOCK`.",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "reap",
+      "term": "reap",
+      "forms": [
+        "Reaps"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Databases & Security",
+      "ukIpa": "/riːp/",
+      "usIpa": "/riːp/",
+      "enDef": "to automatically terminate and clean up idle or abandoned sessions or child processes",
+      "zhDef": "清理回收（强制终结僵尸或闲置连接）",
+      "example": "idle_in_transaction_session_timeout reaps forgotten BEGIN blocks before they stall VACUUM.",
+      "docQuote": "Reaps forgotten `BEGIN;` blocks inside detached Tmux panes before they pin the MVCC `xmin` horizon, stall `VACUUM` dead-tuple cleanup, and bloat heap pages.",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "chatter",
+      "term": "chatter",
+      "forms": [
+        "chatter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Databases & Security",
+      "ukIpa": "/ˈtʃæt.ər/",
+      "usIpa": "/ˈtʃæt̬.ɚ/",
+      "enDef": "noisy, unwanted startup messages or status output printed to stdout",
+      "zhDef": "冗余输出噪音；刷屏提示",
+      "example": "Wrap ~/.psqlrc formatting commands in \\set QUIET 1 to suppress startup chatter.",
+      "docQuote": "-- ~/.psqlrc — Suppress \\pset / \\timing startup chatter on interactive launches and non-\"-X\" psql -c runs",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "incantation",
+      "term": "incantation",
+      "forms": [
+        "incantations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "humorous",
+      "domain": "Kubernetes & APIs",
+      "ukIpa": "/ˌɪn.kænˈteɪ.ʃən/",
+      "usIpa": "/ˌɪn.kænˈteɪ.ʃən/",
+      "enDef": "a long, arcane, hard-to-remember command-line string of flags and templates",
+      "zhDef": "晦涩咒语般的长命令",
+      "example": "k9s replaces 90-character kubectl incantations with single-keystroke shortcuts.",
+      "docQuote": "re-typing 90-character `kubectl` incantations during an incident, mutating global `~/.kube/config` contexts across split panes, leaking staging bearer tokens into cloud-synced Electron API clients, or squinting at blurry external 4K monitors.",
+      "sourceModule": "07-K9S-API-CLIENTS-AND-FORCE-MULTIPLIERS"
+    },
+    {
+      "id": "squint",
+      "term": "squint",
+      "forms": [
+        "squinting"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Workstation Ergonomics",
+      "ukIpa": "/skwɪnt/",
+      "usIpa": "/skwɪnt/",
+      "enDef": "to narrow your eyes trying to read blurry or badly scaled text on an external display",
+      "zhDef": "眯着眼费力看",
+      "example": "BetterDisplay HiDPI scaling stops you from squinting at fractional 4K text.",
+      "docQuote": "or squinting at blurry external 4K monitors.",
+      "sourceModule": "07-K9S-API-CLIENTS-AND-FORCE-MULTIPLIERS"
+    },
+    {
+      "id": "distroless",
+      "term": "distroless",
+      "forms": [
+        "distroless"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Kubernetes & APIs",
+      "ukIpa": "/ˈdɪs.trəʊ.les/",
+      "usIpa": "/ˈdɪs.troʊ.les/",
+      "enDef": "describing a minimal container image that contains only the application binary without a shell or OS utilities",
+      "zhDef": "无发行版极简镜像（不含 sh/curl 等调试工具）",
+      "example": "Attach an ephemeral netshoot container via k9s when debugging a distroless Go pod.",
+      "docQuote": "Modern production Go and Rust images use **distroless** or `scratch` base layers containing zero `/bin/sh`, `curl`, or `tcpdump` binaries—so pressing `s` (shell) inside `k9s` fails immediately.",
+      "sourceModule": "07-K9S-API-CLIENTS-AND-FORCE-MULTIPLIERS"
+    },
+    {
+      "id": "isomorphic",
+      "term": "isomorphic",
+      "forms": [
+        "isomorphic",
+        "Isomorphism"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˌaɪ.səʊˈmɔː.fɪk/",
+      "usIpa": "/ˌaɪ.soʊˈmɔːr.fɪk/",
+      "enDef": "sharing the exact same composable structure whether invoked by a human engineer or an AI agent",
+      "zhDef": "同构的（人类与 AI 智能体可完全复用同一套 CLI 命令）",
+      "example": "CLI pipelines are human-agent isomorphic, unlike mouse clicks inside GUI dialogs.",
+      "docQuote": "Because **GUI interactions are non-composable black boxes**, whereas **CLI commands are human-agent isomorphic**:",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "substrate",
+      "term": "substrate",
+      "forms": [
+        "substrate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Workstation Ergonomics",
+      "ukIpa": "/ˈsʌb.streɪt/",
+      "usIpa": "/ˈsʌb.streɪt/",
+      "enDef": "the foundational underlying layer of tools and runtime primitives supporting higher-level workflows",
+      "zhDef": "底层基座；基础设施层",
+      "example": "Chapters 01 through 07 build the workstation substrate for inner-loop automation.",
+      "docQuote": "Chapters 01 through 07 engineered the workstation substrate, editors, database clients, and cluster TUIs.",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "interleaved",
+      "term": "interleaved",
+      "forms": [
+        "interleaved"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˌɪn.təˈliːvd/",
+      "usIpa": "/ˌɪn.t̬ɚˈliːvd/",
+      "enDef": "mixed together line by line in chronological arrival order from multiple concurrent services",
+      "zhDef": "交错混排的（多路日志按时间混杂在一起）",
+      "example": "Use lnav to run SQL queries across interleaved logs from four local microservices.",
+      "docQuote": "| **Inspecting failed GitHub CI or interleaved logs** | Clicking 12 browser tabs / scrolling raw `tail -f` | **`gh run view --log-failed`** + **`lnav` SQL** | Instant root-cause extraction in Ghostty |",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "variadic",
+      "term": "variadic",
+      "forms": [
+        "variadic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˌveə.riˈæd.ɪk/",
+      "usIpa": "/ˌver.iˈæd.ɪk/",
+      "enDef": "matching or accepting a variable number (zero or more) of arguments or AST nodes",
+      "zhDef": "可变参数的（匹配零个或多个节点）",
+      "example": "In ast-grep, $$$ARGS is a variadic metavariable matching any number of call arguments.",
+      "docQuote": "- **`$$$ARGS`** — matches **zero or more** variadic AST nodes (function arguments, statements in a block, JSX props, CSS declarations).",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "codemod",
+      "term": "codemod",
+      "forms": [
+        "codemods"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˈkəʊd.mɒd/",
+      "usIpa": "/ˈkoʊd.mɑːd/",
+      "enDef": "an automated syntax-tree-based refactoring script applied across an entire codebase",
+      "zhDef": "自动化代码重构脚本（基于 AST 的批量改写）",
+      "example": "ast-grep executes polyglot codemods in under 60ms without regex edge-case bugs.",
+      "docQuote": "| **Inner-Loop CLI** | Fragile `sed` + 5 tabs + browser CI logs | **`ast-grep` + `process-compose` + `mirrord` + `lnav`** | Rust + Go + C++ SQLite | AST-exact polyglot codemods; staging traffic mirror; SQL on logs |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "deceptive",
+      "term": "deceptive",
+      "forms": [
+        "deceptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Databases & Security",
+      "ukIpa": "/dɪˈsep.tɪv/",
+      "usIpa": "/dɪˈsep.tɪv/",
+      "enDef": "giving a misleadingly optimistic impression, such as a fast warm-cache query hiding huge buffer reads",
+      "zhDef": "具有欺骗性的；表象误导人的",
+      "example": "Inspect EXPLAIN (BUFFERS) rather than trusting deceptive warm-cache wall-clock timings.",
+      "docQuote": "and **buffer/page-level query telemetry** over deceptive warm-cache wall clocks.",
+      "sourceModule": "06-POSTGRESQL-ELASTICSEARCH-AND-DATA-CLIENTS"
+    },
+    {
+      "id": "portable",
+      "term": "portable",
+      "forms": [
+        "portable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˈpɔː.tə.bəl/",
+      "usIpa": "/ˈpɔːr.t̬ə.bəl/",
+      "enDef": "working reliably across different operating systems like macOS and Linux without modification",
+      "zhDef": "跨平台可移植的",
+      "example": "Write ast-grep instead of sg in portable Justfile recipes so Linux containers do not collide.",
+      "docQuote": "In portable `Justfile` recipes and CI scripts, always write explicit **`ast-grep run`** / **`ast-grep scan`**.",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "ad-hoc",
+      "term": "ad hoc",
+      "forms": [
+        "ad-hoc"
+      ],
+      "pos": "adjective / adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Inner-Loop Automation",
+      "ukIpa": "/ˌæd ˈhɒk/",
+      "usIpa": "/ˌæd ˈhɑːk/",
+      "enDef": "improvised for a single immediate purpose rather than declaratively orchestrated",
+      "zhDef": "临时凑合的；即兴临时的",
+      "example": "Replace four ad-hoc terminal tabs with a declarative process-compose.yaml.",
+      "docQuote": "opening four ad-hoc Ghostty tabs loses startup dependency ordering and unified log search.",
+      "sourceModule": "08-TERMINAL-INNER-LOOP-AST-GREP-GH-AND-PROCESS-COMPOSE"
+    },
+    {
+      "id": "perceptual",
+      "term": "perceptual",
+      "forms": [
+        "perceptual",
+        "Perceptual"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Systems Performance",
+      "ukIpa": "/pəˈsep.tʃu.əl/",
+      "usIpa": "/pɚˈsep.tʃu.əl/",
+      "enDef": "relating to how quickly and directly the human brain senses and interprets feedback",
+      "zhDef": "感知觉的（人类感官直观察觉延迟的）",
+      "example": "Every local CLI action should stay under the 50ms human perceptual immediacy threshold.",
+      "docQuote": "This guide documents the architecture, configuration, and failure modes of a zero-friction macOS workstation engineered around one invariant: **every interactive local action must complete below the $50\\,\\text{ms}$ human perceptual immediacy threshold**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "thrash",
+      "term": "thrash",
+      "forms": [
+        "thrash"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Systems Performance",
+      "ukIpa": "/θræʃ/",
+      "usIpa": "/θræʃ/",
+      "enDef": "to continuously evict and miss CPU cache lines due to scattered pointer chasing",
+      "zhDef": "剧烈颠簸（频繁踩空导致缓存不断换入换出）",
+      "example": "Boxed heap objects thrash L1/L2 caches compared to contiguous arena-allocated AST nodes.",
+      "docQuote": "while pointer-chasing boxed heap objects (`PyObject`, V8 hidden classes) that thrash L1/L2 caches.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contiguously",
+      "term": "contiguously",
+      "forms": [
+        "contiguously"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Systems Performance",
+      "ukIpa": "/kənˈtɪɡ.ju.əs.li/",
+      "usIpa": "/kənˈtɪɡ.ju.əs.li/",
+      "enDef": "adjacent in memory without gaps, enabling hardware prefetching and SIMD vectorization",
+      "zhDef": "连续紧凑地（内存地址紧邻无碎片）",
+      "example": "Packing columnar vectors contiguously in memory lets DuckDB saturate Apple Silicon memory bandwidth.",
+      "docQuote": "Native tools (`ty`, `tsgo`, `oxlint`, `DuckDB`) pack arena-allocated AST nodes and columnar vectors contiguously in memory, scaling linearly across all P-cores.",
+      "sourceModule": "00-README"
+    }
+  ]
+}

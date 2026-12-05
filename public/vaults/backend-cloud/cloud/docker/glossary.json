@@ -1,0 +1,1023 @@
+{
+  "category": "cloud/docker",
+  "title": "Docker & Container Internals Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Linux namespaces, cgroups, OverlayFS copy-on-write, Dockerfile build optimization, container networking, volumes, security hardening, and production debugging.",
+  "entries": [
+    {
+      "id": "daemonless",
+      "term": "daemonless",
+      "forms": [
+        "Daemonless",
+        "daemonless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Container Runtimes",
+      "ukIpa": "/ˈdiː.mən.ləs/",
+      "usIpa": "/ˈdiː.mən.ləs/",
+      "enDef": "operating without a persistent, always-running background root daemon process to launch and manage containers",
+      "zhDef": "无守护进程的（无需常驻后台 root 守护进程即可运行容器的）",
+      "example": "Podman uses a daemonless fork-exec architecture, allowing regular users to run containers without root privileges.",
+      "docQuote": "Daemonless (no always-running daemon)",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "rootless",
+      "term": "rootless",
+      "forms": [
+        "rootless",
+        "Rootless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˈruːt.ləs/",
+      "usIpa": "/ˈruːt.ləs/",
+      "enDef": "running the container engine and containers entirely under an unprivileged user account without root privileges",
+      "zhDef": "无 root 权限的（以普通非特权用户身份运行容器引擎与容器）",
+      "example": "Rootless mode drastically shrinks the blast radius if a container breakout vulnerability is exploited.",
+      "docQuote": "Rootless Docker runs the entire Docker daemon and containers without root privileges.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "namespace",
+      "term": "namespace",
+      "forms": [
+        "namespace",
+        "namespaces",
+        "Namespaces"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Linux Kernel Primitives",
+      "ukIpa": "/ˈneɪm.speɪs/",
+      "usIpa": "/ˈneɪm.speɪs/",
+      "enDef": "a Linux kernel isolation mechanism that wraps global system resources so processes inside see their own private instance",
+      "zhDef": "命名空间（Linux 内核用于隔离进程可见全局资源的机制）",
+      "example": "The PID namespace isolates process IDs so a container sees its own entrypoint as PID 1.",
+      "docQuote": "Namespaces are the Linux kernel feature that make containers possible.",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "cgroup",
+      "term": "cgroup",
+      "forms": [
+        "cgroup",
+        "cgroups",
+        "Cgroups"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Linux Kernel Primitives",
+      "ukIpa": "/ˈsiː.ɡruːp/",
+      "usIpa": "/ˈsiː.ɡruːp/",
+      "enDef": "a Linux kernel control-group feature that meters, limits, and isolates CPU, memory, disk I/O, and PID usage for process groups",
+      "zhDef": "控制组（Linux 内核用于限制与统计进程组 CPU、内存等资源用量的机制）",
+      "example": "While namespaces control what a container can see, cgroups enforce how much RAM and CPU it can consume.",
+      "docQuote": "While namespaces provide isolation (what a process can see), cgroups (control groups) provide resource limits (what a process can use).",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "union-filesystem",
+      "term": "union filesystem",
+      "forms": [
+        "union filesystem",
+        "union filesystems",
+        "UnionFS"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˈjuː.njən ˈfaɪlˌsɪs.təm/",
+      "usIpa": "/ˈjuː.njən ˈfaɪlˌsɪs.təm/",
+      "enDef": "a filesystem service that overlays multiple read-only and writable directory layers into a single unified directory tree",
+      "zhDef": "联合文件系统（将多个只读与可写目录层叠加挂载为单一视图的文件系统）",
+      "example": "OverlayFS is the default union filesystem that merges immutable image layers with a thin writable container layer.",
+      "docQuote": "A union filesystem (UnionFS) merges multiple directories (layers) into a single coherent view.",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "remapping",
+      "term": "remapping",
+      "forms": [
+        "Remapping",
+        "remapping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Linux Kernel Primitives",
+      "ukIpa": "/ˌriːˈmæp.ɪŋ/",
+      "usIpa": "/ˌriːˈmæp.ɪŋ/",
+      "enDef": "translating user and group IDs inside a container namespace to unprivileged high-numbered IDs on the host",
+      "zhDef": "重映射（将容器内 UID/GID 映射为宿主机非特权高编号 UID 的机制）",
+      "example": "User namespace remapping maps container UID 0 to host UID 100000 so root escapes remain unprivileged.",
+      "docQuote": "# Enable user namespace remapping in Docker",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Linux Kernel Primitives",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "competition among multiple containers or processes for shared CPU, memory, or I/O resources",
+      "zhDef": "资源竞争；争用",
+      "example": "CPU shares only take effect during CPU contention when multiple containers compete for saturated cores.",
+      "docQuote": "# Shares only matter when there is contention",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "cpu-pinning",
+      "term": "CPU pinning",
+      "forms": [
+        "CPU pinning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Linux Kernel Primitives",
+      "ukIpa": "/ˌsiː.piːˈjuː ˈpɪn.ɪŋ/",
+      "usIpa": "/ˌsiː.piːˈjuː ˈpɪn.ɪŋ/",
+      "enDef": "binding a container or process exclusively to specific physical CPU cores to maximize cache locality and reduce jitter",
+      "zhDef": "CPU 绑核（将容器进程固定调度到指定物理核心以减少缓存抖动）",
+      "example": "Low-latency trading engines use CPU pinning via --cpuset-cpus to isolate workers on dedicated cores.",
+      "docQuote": "# CPU pinning (specific cores)",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "footgun",
+      "term": "footgun",
+      "forms": [
+        "Footgun"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "slang",
+      "domain": "Container Security",
+      "ukIpa": "/ˈfʊt.ɡʌn/",
+      "usIpa": "/ˈfʊt.ɡʌn/",
+      "enDef": "a dangerous feature or configuration option whose misuse easily causes self-inflicted outages or security breaches",
+      "zhDef": "自伤利器；极易误用导致严重事故的配置陷阱",
+      "example": "Passing --privileged in production is a classic footgun that disables seccomp, AppArmor, and capability drops.",
+      "docQuote": "### 10.3 `--privileged` is a Footgun",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "reap",
+      "term": "reap",
+      "forms": [
+        "reap",
+        "reaping",
+        "reaps"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Production Operations",
+      "ukIpa": "/riːp/",
+      "usIpa": "/riːp/",
+      "enDef": "to collect the exit status of terminated child processes via wait() so they are removed from the process table",
+      "zhDef": "回收（僵尸进程：由 PID 1 调用 wait() 清理已退出子进程）",
+      "example": "Adding --init injects tini as PID 1 to reap orphaned zombie child processes automatically.",
+      "docQuote": "In a container, PID 1 has a special responsibility: reaping zombie processes.",
+      "sourceModule": "01-CONTAINER-FUNDAMENTALS"
+    },
+    {
+      "id": "monolithic",
+      "term": "monolithic",
+      "forms": [
+        "monolithic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˌmɒn.əˈlɪθ.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈlɪθ.ɪk/",
+      "enDef": "composed of a single indivisible block rather than modular, layered, or fine-grained components",
+      "zhDef": "单体的；整块不可分割的",
+      "example": "A container image is a stack of reusable layers rather than a monolithic binary blob.",
+      "docQuote": "A Docker image is not a monolithic blob.",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "content-addressable",
+      "term": "content-addressable",
+      "forms": [
+        "content-addressable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˌkɒn.tent.əˈdres.ə.bəl/",
+      "usIpa": "/ˌkɑːn.tent.əˈdres.ə.bəl/",
+      "enDef": "identifying and retrieving stored blobs by a cryptographic hash of their exact bytes rather than an arbitrary name",
+      "zhDef": "内容可寻址的（通过数据内容的加密哈希而非路径名来唯一标识与检索）",
+      "example": "Content-addressable SHA256 digests let Docker deduplicate identical base layers across unrelated images.",
+      "docQuote": "Docker uses content-addressable storage: every piece of data (layer, config, manifest) is identified by the SHA256 hash of its content.",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "copy-on-write",
+      "term": "copy-on-write",
+      "forms": [
+        "copy-on-write",
+        "Copy-on-write",
+        "Copy-on-Write"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˌkɒp.i.ɒnˈraɪt/",
+      "usIpa": "/ˌkɑːp.i.ɑːnˈraɪt/",
+      "enDef": "a lazy resource-sharing strategy that duplicates a read-only file into a writable layer only when first modified",
+      "zhDef": "写时复制（仅在首次修改只读层文件时才将其拷贝至可写层的机制）",
+      "example": "Because copy-on-write copies an entire file on first edit, databases should always mount volumes instead.",
+      "docQuote": "File copied from lower to upper (copy-on-write), then modified in upper.",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "whiteout",
+      "term": "whiteout",
+      "forms": [
+        "whiteout",
+        "whiteouts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˈwaɪt.aʊt/",
+      "usIpa": "/ˈwaɪt.aʊt/",
+      "enDef": "a special marker file (character device 0,0) in OverlayFS's upper layer that masks a deleted file from read-only lower layers",
+      "zhDef": "白出文件 / 遮罩标记（OverlayFS 上层中用于隐藏下层已删文件的特殊标记）",
+      "example": "Deleting a large artifact in a later Dockerfile RUN only creates a whiteout and does not shrink the image.",
+      "docQuote": "A \"whiteout\" character device created in upper. Hides the lower layer file.",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "digest",
+      "term": "digest",
+      "forms": [
+        "digest",
+        "digests"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˈdaɪ.dʒest/",
+      "usIpa": "/ˈdaɪ.dʒest/",
+      "enDef": "an immutable SHA256 cryptographic checksum uniquely identifying a specific image manifest or compressed layer blob",
+      "zhDef": "摘要（唯一标识特定镜像清单或压缩层的不可变 SHA256 哈希值）",
+      "example": "Pinning production deployments by SHA256 digest prevents mutable tag overwrites from changing running code.",
+      "docQuote": "Identified by a content-addressable SHA256 digest",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "emulation",
+      "term": "emulation",
+      "forms": [
+        "emulation",
+        "Emulation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˌem.jəˈleɪ.ʃən/",
+      "usIpa": "/ˌem.jəˈleɪ.ʃən/",
+      "enDef": "translating CPU instructions in software (such as via QEMU) to run binaries compiled for a different hardware architecture",
+      "zhDef": "指令集模拟（如通过 QEMU 跨架构运行不同 CPU 平台的容器镜像）",
+      "example": "Running amd64 builds under QEMU emulation on ARM laptops is 5-20x slower than native compilation.",
+      "docQuote": "QEMU emulation is 5-20x slower than native execution.",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "attestation",
+      "term": "attestation",
+      "forms": [
+        "attestations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˌæt.esˈteɪ.ʃən/",
+      "usIpa": "/ˌæt̬.esˈteɪ.ʃən/",
+      "enDef": "cryptographically signed metadata attached to an artifact proving its provenance, build inputs, or SBOM",
+      "zhDef": "（安全）证明 / 鉴证（附着在镜像上的签名元数据，用于验证来源与构建清单）",
+      "example": "Cosign verifies both image signatures and attached SBOM attestations before admission controllers allow deployment.",
+      "docQuote": "# Returns verified signatures and attestations",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "dangling",
+      "term": "dangling",
+      "forms": [
+        "dangling"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & Storage Drivers",
+      "ukIpa": "/ˈdæŋ.ɡlɪŋ/",
+      "usIpa": "/ˈdæŋ.ɡlɪŋ/",
+      "enDef": "unreferenced and untagged after newer builds or container removals, consuming disk space without an active owner",
+      "zhDef": "悬空的；无引用的（已失去标签或不再被容器引用的孤立镜像/卷）",
+      "example": "Running docker image prune reclaims gigabytes of dangling intermediate layers left behind by rebuilds.",
+      "docQuote": "Remove dangling images",
+      "sourceModule": "02-IMAGES-LAYERS"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Dockerfile & BuildKit",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.t̬ɪv/",
+      "enDef": "specifying the desired structure and steps of an image or stack in a reproducible file rather than ad-hoc manual commands",
+      "zhDef": "声明式的",
+      "example": "A Dockerfile provides a declarative blueprint so every CI runner builds the exact same environment.",
+      "docQuote": "A Dockerfile is a declarative script that produces a container image.",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "build-context",
+      "term": "build context",
+      "forms": [
+        "Build Context",
+        "build context"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Dockerfile & BuildKit",
+      "ukIpa": "/ˈbɪld ˌkɒn.tekst/",
+      "usIpa": "/ˈbɪld ˌkɑːn.tekst/",
+      "enDef": "the local directory tree tarred up and streamed to the Docker daemon as input files for COPY and ADD instructions",
+      "zhDef": "构建上下文（打包发送给 Docker 守护进程供构建使用的本地目录树）",
+      "example": "Excluding node_modules in .dockerignore shrank our build context from 2.4 GB down to 12 MB.",
+      "docQuote": "When you run `docker build .`, the entire directory (`.`) is packaged as a tar archive and sent to the Docker daemon. This is the build context.",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "reproducible",
+      "term": "reproducible",
+      "forms": [
+        "reproducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Dockerfile & BuildKit",
+      "ukIpa": "/ˌriː.prəˈdjuː.sə.bəl/",
+      "usIpa": "/ˌriː.prəˈduː.sə.bəl/",
+      "enDef": "producing identical artifacts and runtime behavior every time a build or deployment is repeated",
+      "zhDef": "可复现的（每次构建或部署均能产出完全一致结果的）",
+      "example": "Pinning base images by digest and locking package versions makes container builds reproducible.",
+      "docQuote": "# Pinned by digest (immutable, reproducible)",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "multi-stage-build",
+      "term": "multi-stage build",
+      "forms": [
+        "Multi-Stage Builds",
+        "multi-stage builds",
+        "Multi-stage builds",
+        "multi-stage build"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Dockerfile & BuildKit",
+      "ukIpa": "/ˌmʌl.ti.steɪdʒ ˈbɪld/",
+      "usIpa": "/ˌmʌl.ti.steɪdʒ ˈbɪld/",
+      "enDef": "a Dockerfile pattern using multiple FROM stages to compile artifacts in a rich builder image and copy only binaries into a minimal runtime image",
+      "zhDef": "多阶段构建（在构建阶段编译、仅将产物拷贝至精简运行阶段镜像的 Dockerfile 模式）",
+      "example": "A multi-stage build keeps gcc and header files out of the final production image, cutting size by 90%.",
+      "docQuote": "A multi-stage build uses multiple FROM statements in a single Dockerfile, each starting a new build stage.",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "cache-busting",
+      "term": "cache-busting",
+      "forms": [
+        "Cache-Busting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Dockerfile & BuildKit",
+      "ukIpa": "/ˈkæʃˌbʌs.tɪŋ/",
+      "usIpa": "/ˈkæʃˌbʌs.tɪŋ/",
+      "enDef": "intentionally altering an instruction or build argument to force Docker to bypass a stale cached layer and re-execute it",
+      "zhDef": "强制缓存失效（刻意变更参数或指令以跳过旧层缓存重新构建）",
+      "example": "Passing a timestamped CACHEBUST build argument forces apt-get update to fetch fresh package metadata.",
+      "docQuote": "### 4.2 Cache-Busting Techniques",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "hardening",
+      "term": "hardening",
+      "forms": [
+        "Hardening",
+        "hardening"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˈhɑː.dən.ɪŋ/",
+      "usIpa": "/ˈhɑːr.dən.ɪŋ/",
+      "enDef": "reducing a container's attack surface by removing unnecessary privileges, shells, capabilities, and writable paths",
+      "zhDef": "安全加固（通过降权、只读文件系统和精简镜像来收敛攻击面）",
+      "example": "Runtime hardening combines a non-root USER, read-only rootfs, and --cap-drop=ALL.",
+      "docQuote": "## 6. Security Hardening",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "grace-period",
+      "term": "grace period",
+      "forms": [
+        "Grace period",
+        "grace period"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Production Operations",
+      "ukIpa": "/ˈɡreɪs ˌpɪə.ri.əd/",
+      "usIpa": "/ˈɡreɪs ˌpɪr.i.əd/",
+      "enDef": "a configured waiting window during startup or shutdown before health-check failures count or SIGKILL is sent",
+      "zhDef": "宽限期（启动预热期或收到 SIGTERM 后等待优雅退出的缓冲窗口）",
+      "example": "Setting a 30-second stop grace period gives worker threads time to finish active requests before SIGKILL.",
+      "docQuote": "Grace period for startup (failures not counted)",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "attack-surface",
+      "term": "attack surface",
+      "forms": [
+        "Attack Surface",
+        "attack surface"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/əˈtæk ˌsɜː.fɪs/",
+      "usIpa": "/əˈtæk ˌsɜːr.fɪs/",
+      "enDef": "the total set of exposed binaries, packages, syscalls, ports, and kernel interfaces an attacker could exploit",
+      "zhDef": "攻击面（暴露给潜在攻击者的软件包、系统调用与网络入口总和）",
+      "example": "Switching to distroless removes bash and curl, dramatically reducing the container's attack surface.",
+      "docQuote": "fewer tools in the production image means a smaller attack surface.",
+      "sourceModule": "03-DOCKERFILE-MASTERY"
+    },
+    {
+      "id": "veth-pair",
+      "term": "veth pair",
+      "forms": [
+        "veth pair",
+        "Veth Pairs",
+        "veth pairs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Container Networking",
+      "ukIpa": "/ˈviː.iː.θ peər/",
+      "usIpa": "/ˈviː.iː.θ per/",
+      "enDef": "a linked pair of virtual Linux Ethernet interfaces acting like a virtual patch cable between a container namespace and a host bridge",
+      "zhDef": "虚拟以太网对（连接容器网络命名空间与宿主机网桥的虚拟网线两端）",
+      "example": "Docker wires each container's eth0 to the docker0 bridge on the host using a kernel veth pair.",
+      "docQuote": "A veth pair is a virtual ethernet cable with two endpoints. Whatever goes in one end comes out the other.",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "encapsulation",
+      "term": "encapsulation",
+      "forms": [
+        "encapsulation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Container Networking",
+      "ukIpa": "/ɪnˌkæp.sjʊˈleɪ.ʃən/",
+      "usIpa": "/ɪnˌkæp.səˈleɪ.ʃən/",
+      "enDef": "wrapping a Layer 2 container Ethernet frame inside an outer UDP/VXLAN packet so it can traverse physical underlay networks",
+      "zhDef": "封装（将容器内层帧包裹进外层 VXLAN/UDP 报文以跨宿主机传输）",
+      "example": "Overlay networks rely on VXLAN encapsulation over UDP port 4789 to connect containers across hosts.",
+      "docQuote": "Overlay networks connect containers across multiple Docker hosts using VXLAN encapsulation:",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "hairpin-nat",
+      "term": "hairpin NAT",
+      "forms": [
+        "hairpin NAT"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Container Networking",
+      "ukIpa": "/ˈheə.pɪn ˌen.eɪˈtiː/",
+      "usIpa": "/ˈher.pɪn ˌen.eɪˈtiː/",
+      "enDef": "routing traffic sent by a container to its own published host IP and port back into the same container",
+      "zhDef": "发夹弯 NAT / 环回地址转换（容器通过宿主机公网 IP 访问自身映射端口）",
+      "example": "The docker-proxy user-space process handles edge cases like hairpin NAT when iptables rules alone fall short.",
+      "docQuote": "The docker-proxy handles hairpin NAT (container accessing its own published port via the host IP) and some edge cases where iptables rules do not apply (traffic from the host itself).",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "promiscuous-mode",
+      "term": "promiscuous mode",
+      "forms": [
+        "promiscuous mode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Container Networking",
+      "ukIpa": "/prəˈmɪs.kju.əs məʊd/",
+      "usIpa": "/prəˈmɪs.kju.əs moʊd/",
+      "enDef": "a network interface mode that accepts all frames on the wire rather than filtering for the host's own hardware MAC address",
+      "zhDef": "混杂模式（网卡接收并放行所有经过的数据帧而不仅限于本机 MAC 地址）",
+      "example": "Macvlan networks require the parent NIC to support promiscuous mode so containers can own distinct MAC addresses.",
+      "docQuote": "NIC must support promiscuous mode",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "Ephemeral",
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Container Networking",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ər.əl/",
+      "enDef": "short-lived and non-persistent, automatically discarded or reassigned when a container restarts",
+      "zhDef": "短暂的；临时的（随容器重启或销毁即失效或变更的）",
+      "example": "Because container IP addresses are ephemeral, services should always connect via Docker DNS names.",
+      "docQuote": "Container IPs change on restart. Never hardcode container IPs.",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "sidecar",
+      "term": "sidecar",
+      "forms": [
+        "sidecar"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Debugging & Troubleshooting",
+      "ukIpa": "/ˈsaɪd.kɑːr/",
+      "usIpa": "/ˈsaɪd.kɑːr/",
+      "enDef": "an auxiliary container attached to the same network or PID namespace as a target container to provide debugging, logging, or proxying",
+      "zhDef": "边车容器（与主容器共享网络或进程命名空间的辅助容器）",
+      "example": "Attaching a netshoot sidecar via --network container:web lets you run tcpdump against a distroless app.",
+      "docQuote": "# Method 4: netshoot sidecar",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "bind-mount",
+      "term": "bind mount",
+      "forms": [
+        "Bind Mount",
+        "Bind Mounts",
+        "Bind mount",
+        "bind mount",
+        "bind mounts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Volumes",
+      "ukIpa": "/ˈbaɪnd maʊnt/",
+      "usIpa": "/ˈbaɪnd maʊnt/",
+      "enDef": "a direct mapping of a specific host file or directory path into a container's filesystem tree",
+      "zhDef": "绑定挂载（将宿主机指定路径直接映射进容器内部目录）",
+      "example": "Use bind mounts for local source code hot-reloading and named volumes for production database files.",
+      "docQuote": "A bind mount maps a specific host directory or file into the container.",
+      "sourceModule": "05-STORAGE-VOLUMES"
+    },
+    {
+      "id": "shadow",
+      "term": "shadow",
+      "forms": [
+        "shadows",
+        "shadow"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Volumes",
+      "ukIpa": "/ˈʃæd.əʊ/",
+      "usIpa": "/ˈʃæd.oʊ/",
+      "enDef": "to obscure and hide files that exist inside the container image at a mount point by overlaying a host directory on top",
+      "zhDef": "遮蔽；覆盖隐藏（挂载宿主机目录后掩盖镜像原有同路径文件）",
+      "example": "Mounting an empty host folder as a bind mount shadows the default HTML files baked into the nginx image.",
+      "docQuote": "# Container sees empty directory (host dir shadows image content)",
+      "sourceModule": "05-STORAGE-VOLUMES"
+    },
+    {
+      "id": "pre-populated",
+      "term": "pre-populated",
+      "forms": [
+        "Pre-populated",
+        "pre-populates"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Volumes",
+      "ukIpa": "/ˌpriːˈpɒp.jə.leɪ.tɪd/",
+      "usIpa": "/ˌpriːˈpɑːp.jə.leɪ.tɪd/",
+      "enDef": "automatically initialized with existing files from the container image on the first mount of an empty named volume",
+      "zhDef": "预填充的（空命名卷首次挂载时自动从镜像目录复制初始文件）",
+      "example": "Unlike bind mounts, an empty named volume is pre-populated with the target directory's image contents.",
+      "docQuote": "Yes (copies image data into empty volume)",
+      "sourceModule": "05-STORAGE-VOLUMES"
+    },
+    {
+      "id": "orphan",
+      "term": "orphan",
+      "forms": [
+        "orphan",
+        "orphaned"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Volumes",
+      "ukIpa": "/ˈɔː.fən/",
+      "usIpa": "/ˈɔːr.fən/",
+      "enDef": "to leave a volume, container, or child process detached from any active parent or configuration",
+      "zhDef": "遗留；使成为孤立资源",
+      "example": "Anonymous volumes are easy to orphan across container recreations, quietly consuming host disk space.",
+      "docQuote": "# Anonymous volumes are harder to manage and easy to orphan",
+      "sourceModule": "05-STORAGE-VOLUMES"
+    },
+    {
+      "id": "inode",
+      "term": "inode",
+      "forms": [
+        "inode",
+        "inodes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage & Volumes",
+      "ukIpa": "/ˈaɪ.nəʊd/",
+      "usIpa": "/ˈaɪ.noʊd/",
+      "enDef": "a Unix filesystem metadata record storing ownership, permissions, and disk block pointers for a single file or directory",
+      "zhDef": "索引节点（Unix 文件系统中记录文件元属性与磁盘块指针的数据结构）",
+      "example": "Images packed with thousands of tiny node_modules files can trigger inode exhaustion even with free gigabytes left.",
+      "docQuote": "Images with many small files (node_modules with thousands of files) can exhaust the filesystem's inode limit:",
+      "sourceModule": "05-STORAGE-VOLUMES"
+    },
+    {
+      "id": "precedence",
+      "term": "precedence",
+      "forms": [
+        "Precedence",
+        "precedence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Docker Compose",
+      "ukIpa": "/ˈpres.ɪ.dəns/",
+      "usIpa": "/ˈpres.ɪ.dəns/",
+      "enDef": "the strict priority order in which overlapping configuration sources override one another",
+      "zhDef": "优先级顺序（多处配置冲突时谁覆盖谁的先后次序）",
+      "example": "CLI -e flags take highest precedence over environment keys and .env defaults in Docker Compose.",
+      "docQuote": "Compose resolves environment variables with this precedence (highest to lowest):",
+      "sourceModule": "06-COMPOSE"
+    },
+    {
+      "id": "interpolation",
+      "term": "interpolation",
+      "forms": [
+        "Interpolation",
+        "interpolation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Docker Compose",
+      "ukIpa": "/ɪnˌtɜː.pəˈleɪ.ʃən/",
+      "usIpa": "/ɪnˌtɜːr.pəˈleɪ.ʃən/",
+      "enDef": "substituting variable placeholders like ${VERSION} inside a configuration file with values from .env or the host shell",
+      "zhDef": "变量插值（在解析 YAML 时用环境变量替换 ${VAR} 占位符）",
+      "example": "Docker Compose reads .env for YAML variable interpolation, not to inject secrets automatically into containers.",
+      "docQuote": "The `.env` file is read by Compose for variable interpolation in the YAML file.",
+      "sourceModule": "06-COMPOSE"
+    },
+    {
+      "id": "teardown",
+      "term": "teardown",
+      "forms": [
+        "Teardown"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Docker Compose",
+      "ukIpa": "/ˈteə.daʊn/",
+      "usIpa": "/ˈter.daʊn/",
+      "enDef": "the automated stopping and cleanup of temporary test containers, networks, and volumes after a CI run finishes",
+      "zhDef": "清理销毁（测试或任务结束后自动化停止并移除容器、网络与卷）",
+      "example": "Always run docker compose down --volumes during CI teardown so ephemeral test databases do not leak disk space.",
+      "docQuote": "### 12.2 Teardown",
+      "sourceModule": "06-COMPOSE"
+    },
+    {
+      "id": "defense-in-depth",
+      "term": "defense in depth",
+      "forms": [
+        "Defense in Depth",
+        "defense in depth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/dɪˌfens ɪn ˈdepθ/",
+      "usIpa": "/dɪˌfens ɪn ˈdepθ/",
+      "enDef": "layering multiple independent security controls so that a bypass in one layer is still contained by others",
+      "zhDef": "纵深防御（叠加多层独立安全防线、单层失守仍有后续防线兜底）",
+      "example": "Container defense in depth pairs minimal images with capability drops, seccomp filtering, and read-only filesystems.",
+      "docQuote": "Container security requires defense in depth -- multiple overlapping security mechanisms so that if one layer fails, others contain the damage.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "capabilities",
+      "term": "capabilities",
+      "forms": [
+        "Capabilities",
+        "capabilities",
+        "capability"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˌkeɪ.pəˈbɪl.ə.tiz/",
+      "usIpa": "/ˌkeɪ.pəˈbɪl.ə.tiz/",
+      "enDef": "fine-grained Linux kernel privileges that split traditional all-powerful root access into ~41 distinct permissions",
+      "zhDef": "Linux 权能（将传统超级用户 root 权限拆分为约 41 项细粒度内核权限）",
+      "example": "Best practice is to drop all Linux capabilities with --cap-drop=ALL and add back only NET_BIND_SERVICE.",
+      "docQuote": "Linux capabilities decompose the monolithic root privilege into ~41 fine-grained permissions.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "seccomp",
+      "term": "seccomp",
+      "forms": [
+        "Seccomp",
+        "seccomp"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˈsek.kɒmp/",
+      "usIpa": "/ˈsek.kɑːmp/",
+      "enDef": "a Linux kernel sandboxing facility that filters and blocks which system calls a container process is permitted to invoke",
+      "zhDef": "安全计算模式（Linux 内核用于过滤并拦截容器进程危险系统调用的机制）",
+      "example": "Docker's default seccomp profile blocks roughly 44 dangerous syscalls such as reboot, mount, and kexec_load.",
+      "docQuote": "Seccomp (Secure Computing Mode) filters which system calls a process can make.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "mandatory-access-control",
+      "term": "mandatory access control",
+      "forms": [
+        "mandatory access control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˌmæn.də.tər.i ˈæk.ses kənˈtrəʊl/",
+      "usIpa": "/ˌmæn.də.tɔːr.i ˈæk.ses kənˈtroʊl/",
+      "enDef": "a kernel-enforced security model (AppArmor/SELinux) whose file and resource restrictions cannot be overridden even by root",
+      "zhDef": "强制访问控制（由内核强制执行、连 root 也无法绕过的访问策略）",
+      "example": "AppArmor enforces mandatory access control profiles that block container writes to sensitive /proc and /sys paths.",
+      "docQuote": "AppArmor provides mandatory access control (MAC) -- even root cannot bypass these restrictions.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Container Security",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of damage or lateral compromise possible if a container or credential is breached",
+      "zhDef": "爆炸半径（安全漏洞或故障发生后所能波及的最大影响范围）",
+      "example": "User namespace remapping shrinks the blast radius of a container breakout to an unprivileged host UID.",
+      "docQuote": "A container escape now gives the attacker an unprivileged user account, significantly limiting the blast radius.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "supply-chain",
+      "term": "supply chain",
+      "forms": [
+        "Supply Chain",
+        "supply chain"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/səˈplaɪ tʃeɪn/",
+      "usIpa": "/səˈplaɪ tʃeɪn/",
+      "enDef": "the end-to-end pipeline of base images, OS packages, language dependencies, and build steps that assemble a container",
+      "zhDef": "（软件）供应链（基础镜像、依赖库与构建发布链条）",
+      "example": "Securing the container supply chain requires image signing with cosign, SBOM generation, and CI CVE scanning.",
+      "docQuote": "Supply chain security covers the entire lifecycle from base image selection to runtime:",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "privilege-escalation",
+      "term": "privilege escalation",
+      "forms": [
+        "privilege escalation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "usIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "enDef": "gaining higher system permissions than originally granted, such as via SUID binaries or an exposed Docker socket",
+      "zhDef": "权限提升（提权：利用 SUID 程序或暴露的 Docker 套接字获取更高权限）",
+      "example": "Mounting /var/run/docker.sock into a web container creates a trivial privilege escalation path to host root.",
+      "docQuote": "It is the most common privilege escalation vector in container environments.",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "lateral-movement",
+      "term": "lateral movement",
+      "forms": [
+        "lateral movement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Container Security",
+      "ukIpa": "/ˌlæt.ər.əl ˈmuːv.mənt/",
+      "usIpa": "/ˌlæt̬.ər.əl ˈmuːv.mənt/",
+      "enDef": "an attacker pivoting from one compromised container across internal networks to reach databases or peer services",
+      "zhDef": "横向移动（攻击者从已攻破容器向内网其他服务或数据库渗透）",
+      "example": "Disabling inter-container communication on shared bridges helps block lateral movement after a single pod compromise.",
+      "docQuote": "Container-to-container lateral movement",
+      "sourceModule": "07-SECURITY"
+    },
+    {
+      "id": "graceful-shutdown",
+      "term": "graceful shutdown",
+      "forms": [
+        "Graceful Shutdown",
+        "graceful shutdown"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations",
+      "ukIpa": "/ˌɡreɪs.fəl ˈʃʌt.daʊn/",
+      "usIpa": "/ˌɡreɪs.fəl ˈʃʌt.daʊn/",
+      "enDef": "an orderly termination sequence on SIGTERM that stops new requests, drains in-flight work, and closes connections cleanly",
+      "zhDef": "优雅停机（收到 SIGTERM 后停止接收新请求、排空存量请求并安全关闭连接）",
+      "example": "Using exec form CMD ensures PID 1 receives SIGTERM directly and can execute a graceful shutdown.",
+      "docQuote": "Graceful shutdown must drain in-flight requests before exiting.",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "in-flight",
+      "term": "in-flight",
+      "forms": [
+        "in-flight"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations",
+      "ukIpa": "/ˌɪnˈflaɪt/",
+      "usIpa": "/ˌɪnˈflaɪt/",
+      "enDef": "currently active and mid-execution when a shutdown signal or deployment cutover begins",
+      "zhDef": "正在处理中的（尚未响应完毕的在途请求）",
+      "example": "Extend stop_grace_period to 30 seconds so long-running exports can finish in-flight requests cleanly.",
+      "docQuote": "2. Finish processing in-flight requests",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "oom-killed",
+      "term": "OOM-killed",
+      "forms": [
+        "OOM-killed",
+        "OOM killed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations",
+      "ukIpa": "/ˌəʊ.əʊˈem kɪld/",
+      "usIpa": "/ˌoʊ.oʊˈem kɪld/",
+      "enDef": "terminated abruptly by the Linux kernel Out-Of-Memory killer (exit code 137) for exceeding its cgroup memory limit",
+      "zhDef": "因内存溢出被内核强杀的（触发 cgroup 上限、以退出码 137 终止）",
+      "example": "Exit code 137 with OOMKilled=true indicates the JVM heap outgrew the container's cgroup memory ceiling.",
+      "docQuote": "Your containerized app is being OOM-killed -- walk me through debugging it",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "fork-bomb",
+      "term": "fork bomb",
+      "forms": [
+        "fork bomb",
+        "fork bombs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Production Operations",
+      "ukIpa": "/ˈfɔːk bɒm/",
+      "usIpa": "/ˈfɔːrk bɑːm/",
+      "enDef": "a denial-of-service condition where a process spawns child processes exponentially until host PIDs or memory are exhausted",
+      "zhDef": "Fork 炸弹（进程指数级自我复制耗尽系统进程数或内存的攻击/故障）",
+      "example": "Always pass --pids-limit=100 in production so a runaway bug or fork bomb cannot starve the host kernel.",
+      "docQuote": "# Prevent fork bombs",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "traceability",
+      "term": "traceability",
+      "forms": [
+        "traceability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Production Operations",
+      "ukIpa": "/ˌtreɪ.səˈbɪl.ə.ti/",
+      "usIpa": "/ˌtreɪ.səˈbɪl.ə.ti/",
+      "enDef": "the ability to trace any running container image back to the exact source-code commit and CI build that produced it",
+      "zhDef": "可追溯性（将线上镜像精确回溯到对应 Git 提交与构建流水线的能力）",
+      "example": "Tagging every CI image with its Git SHA provides immediate traceability during production rollbacks.",
+      "docQuote": "Every CI build produces an image tagged with the git SHA (`myapp:abc123f`) for traceability.",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "culprit",
+      "term": "culprit",
+      "forms": [
+        "culprits"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Debugging & Troubleshooting",
+      "ukIpa": "/ˈkʌl.prɪt/",
+      "usIpa": "/ˈkʌl.prɪt/",
+      "enDef": "the root cause or offending component responsible for a bug, image bloat, or performance regression",
+      "zhDef": "罪魁祸首；引发问题的根因",
+      "example": "Inspecting layers with dive quickly revealed leftover apt caches and build compilers as the size culprits.",
+      "docQuote": "# Common culprits:",
+      "sourceModule": "09-DEBUGGING"
+    }
+  ]
+}

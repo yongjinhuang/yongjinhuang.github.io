@@ -1,0 +1,1120 @@
+{
+  "category": "biology-genetics-and-evolution",
+  "title": "Biology, Genetics & Evolution Glossary",
+  "description": "Cambridge-grade bilingual lexicon of molecular biology, cellular bioenergetics, immunology, evolutionary genetics, and neurobiology.",
+  "entries": [
+    {
+      "id": "rote-taxonomy",
+      "term": "rote taxonomy",
+      "forms": [
+        "rote taxonomy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Pedagogy & Scientific Method",
+      "ukIpa": "/ˌrəʊt tækˈsɒn.ə.mi/",
+      "usIpa": "/ˌroʊt tækˈsɑː.nə.mi/",
+      "enDef": "the mechanical memorization of biological classification names and labels without understanding the underlying causal mechanisms",
+      "zhDef": "死记硬背的分类学（只记名称标签而不理解底层机制）",
+      "example": "Teaching immunology through rote taxonomy leaves students unable to explain why antibiotics fail against viruses.",
+      "docQuote": "Most engineers suffered through high school biology as an exercise in rote taxonomy: memorizing organelle names, flower parts, and arbitrary biochemical acronyms without an underlying execution model.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "wetware",
+      "term": "wetware",
+      "forms": [
+        "wetware"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Bio-Computing & Systems",
+      "ukIpa": "/ˈwet.weər/",
+      "usIpa": "/ˈwet.wer/",
+      "enDef": "biological organs, cells, and nervous systems viewed as an information-processing medium analogous to computer hardware and software",
+      "zhDef": "湿件（将生物细胞与神经系统类比为软硬件的计算载体）",
+      "example": "Living wetware achieves massive parallelism on a tiny fraction of the power required by silicon clusters.",
+      "docQuote": "That pedagogical failure obscures one of the deepest truths in science: molecular biology is information technology implemented in wetware.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "proofreading",
+      "term": "proofreading",
+      "forms": [
+        "proofreading"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Molecular Genetics",
+      "ukIpa": "/ˈpruːf.riː.dɪŋ/",
+      "usIpa": "/ˈpruːf.riː.dɪŋ/",
+      "enDef": "the enzymatic error-checking process by which a DNA polymerase detects and excises mismatched nucleotides during replication",
+      "zhDef": "校对（DNA聚合酶在复制过程中检测并切除错配碱基的纠错机制）",
+      "example": "Exonuclease proofreading reduces replication errors by more than two orders of magnitude.",
+      "docQuote": "Human genomic DNA stores roughly $1.6\\text{ GB}$ of diploid quaternary source code inside a $6\\text{ }\\mu\\text{m}$ cell nucleus—achieving volumetric storage densities orders of magnitude beyond modern 3D NAND flash, replicated with an end-to-end error rate of $10^{-9}$ to $10^{-10}$ per base pair via three-stage enzymatic proofreading.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "differentiate-into",
+      "term": "differentiate into sth",
+      "forms": [
+        "differentiating into"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Cell & Developmental Biology",
+      "ukIpa": "/ˌdɪf.əˈren.ʃi.eɪt ˈɪn.tuː/",
+      "usIpa": "/ˌdɪf.əˈren.ʃi.eɪt ˈɪn.tuː/",
+      "enDef": "to undergo specialized developmental changes from a generalized stem or precursor cell into a distinct functional cell type",
+      "zhDef": "分化为（细胞从通用状态特化为特定功能类型）",
+      "example": "Pluripotent stem cells can differentiate into cardiomyocytes, hepatocytes, or cortical neurons depending on local signals.",
+      "docQuote": "Every somatic cell boots from the exact same genome binary, differentiating into 200+ specialized node types (neurons, cardiomyocytes, hepatocytes, T-cells) purely through epigenetic runtime flags and local paracrine/endocrine message passing.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "inexorably",
+      "term": "inexorably",
+      "forms": [
+        "inexorably"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Thermodynamics & Physics of Life",
+      "ukIpa": "/ɪnˈek.sər.ə.bli/",
+      "usIpa": "/ɪnˈek.sər.ə.bli/",
+      "enDef": "in a relentless, unstoppable manner that cannot be halted or altered by effort",
+      "zhDef": "不可阻挡地；必然地",
+      "example": "Without continuous ATP expenditure, ion gradients inexorably collapse toward equilibrium.",
+      "docQuote": "How does a living cell maintain exquisite atomic-level order for decades when the Second Law of Thermodynamics dictates that isolated systems inexorably decay toward maximum entropy (disorder)?",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dissipative",
+      "term": "dissipative",
+      "forms": [
+        "dissipative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Thermodynamics & Physics of Life",
+      "ukIpa": "/ˈdɪs.ɪ.pə.tɪv/",
+      "usIpa": "/ˈdɪs.ə.peɪ.tɪv/",
+      "enDef": "maintaining internal order far from thermodynamic equilibrium by continuously consuming free energy and exporting heat and entropy",
+      "zhDef": "耗散的（通过持续消耗自由能并排出热量来维持远离平衡态的有序结构）",
+      "example": "A living cell is a dissipative structure that sustains low internal entropy at the expense of its surroundings.",
+      "docQuote": "The answer is that a living organism is not an isolated equilibrium crystal; it is an open, far-from-equilibrium dissipative engine.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hydrolyze",
+      "term": "hydrolyze",
+      "forms": [
+        "hydrolyzes",
+        "hydrolyze"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Biochemistry",
+      "ukIpa": "/ˈhaɪ.drə.laɪz/",
+      "usIpa": "/ˈhaɪ.drə.laɪz/",
+      "enDef": "to break a chemical bond in a molecule by reacting it with water",
+      "zhDef": "水解（通过与水反应使化学键断裂）",
+      "example": "Enzymes couple unfavorable biosynthetic reactions to the energy released when cells hydrolyze ATP.",
+      "docQuote": "Left alone, those reactions never happen; in fact, water constantly hydrolyzes DNA and proteins back into fragments.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "homeostasis",
+      "term": "homeostasis",
+      "forms": [
+        "homeostasis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Physiology & Control Theory",
+      "ukIpa": "/ˌhəʊ.mi.əʊˈsteɪ.sɪs/",
+      "usIpa": "/ˌhoʊ.mi.oʊˈsteɪ.sɪs/",
+      "enDef": "the active tendency of a living system to maintain stable internal physical and chemical conditions through negative-feedback regulation",
+      "zhDef": "稳态（生物体通过负反馈调节维持内部环境动态稳定的能力）",
+      "example": "Arterial pH homeostasis relies on coordinated buffering by the lungs and kidneys.",
+      "docQuote": "Engineers must never confuse homeostasis (dynamic steady state) with chemical equilibrium:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "perturbation",
+      "term": "perturbation",
+      "forms": [
+        "perturbations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Physiology & Control Theory",
+      "ukIpa": "/ˌpɜː.təˈbeɪ.ʃən/",
+      "usIpa": "/ˌpɜːr.t̬ɚˈbeɪ.ʃən/",
+      "enDef": "a disturbance or deviation that pushes a system away from its normal steady-state setpoint",
+      "zhDef": "扰动；偏离稳态的干扰",
+      "example": "Feedback loops rapidly damp metabolic perturbations caused by a high-carbohydrate meal.",
+      "docQuote": "Your core temperature stays near $37.0^\\circ\\text{C}$, arterial blood $\\text{pH}$ stays tightly clamped inside $7.35\\text{ to }7.45$, and fasting blood glucose stays near $4.0\\text{ to }5.5\\text{ mmol/L}$ ($70\\text{ to }100\\text{ mg/dL}$) *only* because negative-feedback control loops (proportional-integral-derivative biological controllers in the hypothalamus, pancreas, and kidneys) continuously burn $\\text{ATP}$ to counteract external perturbations.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "antagonist",
+      "term": "antagonist",
+      "forms": [
+        "antagonist"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Pharmacology & Neurobiology",
+      "ukIpa": "/ænˈtæɡ.ə.nɪst/",
+      "usIpa": "/ænˈtæɡ.ə.nɪst/",
+      "enDef": "a molecule or drug that binds to a cellular receptor and blocks or dampens a biological response rather than activating it",
+      "zhDef": "拮抗剂（结合受体并阻断其激活的分子或药物）",
+      "example": "As an adenosine receptor antagonist, caffeine masks sleep pressure without removing accumulated adenosine.",
+      "docQuote": "Knowing that caffeine is a competitive adenosine receptor antagonist (it parks inside $A_{2A}$ receptors without clearing accumulated adenosine, so sleep pressure keeps piling up behind the dam) stops you from drinking espresso at 16:00 and wondering why deep slow-wave NREM sleep—and next-day prefrontal architecture clarity—collapses even if you fall asleep.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "polygenic",
+      "term": "polygenic",
+      "forms": [
+        "polygenic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Genetics",
+      "ukIpa": "/ˌpɒl.ɪˈdʒen.ɪk/",
+      "usIpa": "/ˌpɑː.liˈdʒen.ɪk/",
+      "enDef": "influenced or controlled by the combined small effects of many different genes rather than a single locus",
+      "zhDef": "多基因控制的",
+      "example": "Human height and metabolic risk are highly polygenic traits shaped by thousands of genetic variants.",
+      "docQuote": "Most complex human traits—height, cardiovascular risk, intelligence, metabolic resilience—are highly polygenic (governed by thousands of small-effect variants) interacting continuously with environment, nutrition, exercise, and epigenetic expression.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "allosteric",
+      "term": "allosteric",
+      "forms": [
+        "allosteric",
+        "allosterically"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Enzymology & Control Theory",
+      "ukIpa": "/ˌæl.əˈster.ɪk/",
+      "usIpa": "/ˌæl.əˈster.ɪk/",
+      "enDef": "relating to the regulation of an enzyme or protein by binding a molecule at a site distinct from its active catalytic site",
+      "zhDef": "别构的；变构调节的",
+      "example": "Allosteric inhibition provides millisecond backpressure without waiting for transcriptional shutdown.",
+      "docQuote": "Instead, the first committed enzyme of almost every metabolic assembly line possesses two distinct pockets: a catalytic active site for substrates and a regulatory allosteric site that binds the pathway's *final end-product*.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hysteresis",
+      "term": "hysteresis",
+      "forms": [
+        "hysteresis",
+        "Hysteresis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Systems & Cell Cycle Control",
+      "ukIpa": "/ˌhɪs.təˈriː.sɪs/",
+      "usIpa": "/ˌhɪs.təˈriː.sɪs/",
+      "enDef": "the dependence of a system's state on its history, creating a bistable latch that prevents oscillation back to the prior state",
+      "zhDef": "迟滞效应（系统状态依赖历史路径从而形成双稳态锁存的特性）",
+      "example": "Bistable hysteresis ensures that a dividing cell does not abort mitosis halfway when growth signals fluctuate.",
+      "docQuote": "Cyclin-CDK positive-feedback loops create bistable hysteresis—once a cell commits to copying its DNA, transient dips in growth signals cannot leave chromosomes half-replicated!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "apoptosis",
+      "term": "apoptosis",
+      "forms": [
+        "Apoptosis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Cell Biology",
+      "ukIpa": "/ˌæp.ɒpˈtəʊ.sɪs/",
+      "usIpa": "/ˌæp.əpˈtoʊ.sɪs/",
+      "enDef": "programmed, orderly self-destruction of a cell into membrane-bound fragments that are cleanly cleared without triggering inflammation",
+      "zhDef": "细胞凋亡（受控的、无炎症反应的程序性细胞自毁）",
+      "example": "Damaged cells undergo apoptosis when mitochondria release cytochrome c into the cytosol.",
+      "docQuote": "Caspase-orchestrated clean self-disassembly into neat membrane-wrapped bags vs. messy traumatic rupture",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "compartmentalize",
+      "term": "compartmentalize",
+      "forms": [
+        "compartmentalize",
+        "compartmentalized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cell Biology",
+      "ukIpa": "/ˌkɒm.pɑːtˈmen.təl.aɪz/",
+      "usIpa": "/ˌkɑːm.pɑːrtˈmen.t̬əl.aɪz/",
+      "enDef": "to divide a system or cell into isolated membrane-bound sections so incompatible processes do not interfere with one another",
+      "zhDef": "区室化；隔离划分",
+      "example": "Eukaryotic cells compartmentalize acidic digestion inside lysosomes to protect cytoplasmic proteins.",
+      "docQuote": "Why compartmentalize? For the exact same reasons systems engineers isolate workloads in containers and namespaces: incompatible chemical environments and security boundaries.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "endosymbiotic",
+      "term": "endosymbiotic",
+      "forms": [
+        "endosymbiotic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Evolutionary Cell Biology",
+      "ukIpa": "/ˌen.dəʊ.sɪm.baɪˈɒt.ɪk/",
+      "usIpa": "/ˌen.doʊ.sɪm.baɪˈɑː.t̬ɪk/",
+      "enDef": "living cooperatively inside the body or cells of another organism, as ancestral bacteria evolved into mitochondria",
+      "zhDef": "内共生的（一种生物长期共生于另一种生物细胞内部）",
+      "example": "Mitochondria retain circular DNA and 55S ribosomes as relics of their endosymbiotic bacterial origin.",
+      "docQuote": "Double-membrane endosymbiotic bacteria carrying their own $16.5\\text{ kb}$ circular mtDNA (maternally inherited); pumps protons across folded cristae to drive rotary $\\text{ATP}$ synthesis; releases Cytochrome c to trigger clean cellular self-destruction (`apoptosis`) if damaged",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "sequester",
+      "term": "sequester",
+      "forms": [
+        "sequesters",
+        "sequester"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Cell Physiology",
+      "ukIpa": "/sɪˈkwes.tər/",
+      "usIpa": "/sɪˈkwes.tɚ/",
+      "enDef": "to isolate and store a substance, ion, or molecule inside a specific compartment so it cannot react prematurely",
+      "zhDef": "隔离储存；螯合扣押",
+      "example": "The sarcoplasmic reticulum sequesters calcium ions until a nerve impulse triggers muscle contraction.",
+      "docQuote": "Ribosome-free tubular membranes housing Cytochrome P450 (CYP450) enzymes that oxidize hydrophobic drugs/alcohol/toxins into water-soluble forms for kidney excretion; sequesters $\\text{Ca}^{2+}$ ions for muscle contraction",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "autophagy",
+      "term": "autophagy",
+      "forms": [
+        "autophagy",
+        "Autophagy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Cell Biology & Longevity",
+      "ukIpa": "/ɔːˈtɒf.ə.dʒi/",
+      "usIpa": "/ɔːˈtɑː.fə.dʒi/",
+      "enDef": "the regulated cellular recycling process in which lysosomes engulf and break down damaged organelles and misfolded proteins",
+      "zhDef": "细胞自噬（溶酶体降解并回收受损细胞器与错误折叠蛋白的过程）",
+      "example": "Fasting and endurance exercise activate AMPK signaling to stimulate autophagy and clear worn mitochondria.",
+      "docQuote": "Lysosomes ($\\text{pH } 4.5\\text{ to }5.0$ maintained by V-ATPase proton pumps) digest whole organelles (`autophagy`) and engulfed bacteria; 26S Proteasomes shred misfolded cytosolic proteins tagged with a chain of Ubiquitin (\"death-kiss\" GC marker)",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "ischemia",
+      "term": "ischemia",
+      "forms": [
+        "ischemia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Bioenergetics & Pathology",
+      "ukIpa": "/ɪˈskiː.mi.ə/",
+      "usIpa": "/ɪˈskiː.mi.ə/",
+      "enDef": "an inadequate blood supply to a tissue or organ, starving cells of oxygen and glucose",
+      "zhDef": "缺血（局部组织供血不足导致缺氧和能量衰竭）",
+      "example": "During cerebral ischemia, neurons rapidly lose membrane potential as ATP production halts.",
+      "docQuote": "That is the sole fundamental reason you breathe oxygen: if $\\text{O}_2$ stops arriving (asphyxiation or ischemia) or Complex IV is jammed by cyanide ($\\text{CN}^-$), the electron queue backs up in seconds and $\\text{ATP}$ synthesis halts.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "dissipate",
+      "term": "dissipate",
+      "forms": [
+        "dissipates",
+        "dissipate"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Bioenergetics",
+      "ukIpa": "/ˈdɪs.ɪ.peɪt/",
+      "usIpa": "/ˈdɪs.ə.peɪt/",
+      "enDef": "to disperse or scatter energy, usually as waste heat, so that it is no longer available to do mechanical or chemical work",
+      "zhDef": "消散；耗散（能量转化为热量散失）",
+      "example": "Uncoupling proteins allow proton gradients to dissipate directly as heat in brown adipose tissue.",
+      "docQuote": "Just like short-circuiting a battery across a resistor, all $\\Delta p$ potential energy dissipates directly as pure heat—which is exactly how hibernating mammals, human newborns, and cold-adapted brown adipose tissue (BAT) warm core blood without shivering!",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "antiparallel",
+      "term": "antiparallel",
+      "forms": [
+        "antiparallel"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Molecular Genetics",
+      "ukIpa": "/ˌæn.tiˈpær.ə.lel/",
+      "usIpa": "/ˌæn.t̬iˈper.ə.lel/",
+      "enDef": "running parallel to one another in opposite directions, as the 5'-to-3' and 3'-to-5' strands of double-stranded DNA",
+      "zhDef": "反向平行的（两条链方向相反且平行排列）",
+      "example": "Because DNA strands are antiparallel, replication proceeds continuously on one strand and discontinuously on the other.",
+      "docQuote": "Two strands wind into a right-handed double helix running in opposite directions ($5' \\to 3'$ paired against $3' \\to 5'$), obeying strict Watson-Crick geometric complementarity:",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "senescence",
+      "term": "senescence",
+      "forms": [
+        "senescence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Cell Biology & Aging",
+      "ukIpa": "/sɪˈnes.əns/",
+      "usIpa": "/sɪˈnes.əns/",
+      "enDef": "the irreversible state of cell-cycle arrest entered by somatic cells after telomere shortening or severe genomic damage",
+      "zhDef": "细胞衰老（端粒缩短或损伤触发的不可逆细胞周期停滞）",
+      "example": "Replicative senescence acts as a tumor-suppressive barrier by halting cells with critically short telomeres.",
+      "docQuote": "Once telomeres shrink below a critical length after $50\\text{ to }70$ divisions (the Hayflick Limit), `p53` triggers permanent cell-cycle arrest (replicative senescence) or apoptosis—acting as a hardware tumor-suppressor counter!",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "degeneracy",
+      "term": "degeneracy",
+      "forms": [
+        "degeneracy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Molecular Genetics",
+      "ukIpa": "/dɪˈdʒen.ər.ə.si/",
+      "usIpa": "/dɪˈdʒen.ɚ.ə.si/",
+      "enDef": "the redundancy of the genetic code in which multiple distinct three-base codons encode the exact same amino acid",
+      "zhDef": "简并性（多个不同密码子编码同一种氨基酸的容错冗余特性）",
+      "example": "Codon degeneracy cushions proteins against silent third-base point mutations.",
+      "docQuote": "Notice the brilliant fault-tolerant degeneracy of that $64 \\to 20$ mapping: most amino acids have 2 to 6 synonymous codons differing only in the 3rd (\"wobble\") nucleotide (e.g., `CCU`, `CCC`, `CCA`, and `CCG` all compile to Proline).",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "heterozygote",
+      "term": "heterozygote",
+      "forms": [
+        "heterozygotes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Genetics",
+      "ukIpa": "/ˌhet.ər.əʊˈzaɪ.ɡəʊt/",
+      "usIpa": "/ˌhet̬.ɚ.oʊˈzaɪ.ɡoʊt/",
+      "enDef": "an organism possessing two different alleles of a given gene on its homologous chromosomes",
+      "zhDef": "杂合子（同一基因位点携带两个不同等位基因的个体）",
+      "example": "Sickle-cell heterozygotes carry one normal and one mutant allele, gaining strong protection against severe malaria.",
+      "docQuote": "Sickle-Cell Disease: sticky hydrophobic patch polymerizes deoxygenated hemoglobin into rigid rods; heterozygotes (`HbAS`) gain malaria resistance!",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "epigenetics",
+      "term": "epigenetics",
+      "forms": [
+        "Epigenetics",
+        "epigenetics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Molecular Genetics",
+      "ukIpa": "/ˌep.ɪ.dʒəˈnet.ɪks/",
+      "usIpa": "/ˌep.ɪ.dʒəˈnet.ɪks/",
+      "enDef": "the study of heritable changes in gene expression and chromatin accessibility that occur without altering the underlying DNA base sequence",
+      "zhDef": "表观遗传学（不改变DNA序列但可遗传的基因表达调控机制）",
+      "example": "Epigenetics explains how skin cells and neurons run entirely different transcriptional programs from the same genome.",
+      "docQuote": "Because Epigenetics acts as an inheritable filesystem permission layer (`chmod`) sitting physically on top of DNA without mutating a single `A, T, C, G` letter:",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "pluripotency",
+      "term": "pluripotency",
+      "forms": [
+        "pluripotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Stem Cell Biology",
+      "ukIpa": "/ˌplʊə.rɪˈpəʊ.tən.si/",
+      "usIpa": "/ˌplʊr.əˈpoʊ.tən.si/",
+      "enDef": "the capacity of an undifferentiated stem cell to develop into any of the three primary germ layers and all adult cell types",
+      "zhDef": "多能性（干细胞分化为体内任何成体细胞类型的潜能）",
+      "example": "Reprogramming adult fibroblasts reactivates core pluripotency transcription factors such as OCT4 and NANOG.",
+      "docQuote": "Methylated promoters recruit repressor complexes that physically block transcription factors from binding, silencing genes across cell divisions (e.g., silencing pluripotency genes *OCT4* and *NANOG* once an embryonic stem cell commits to becoming a skin fibroblast—the exact lock Shinya Yamanaka learned to reset in 2006 to reprogram adult cells back into iPSCs!).",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "collateral-damage",
+      "term": "collateral damage",
+      "forms": [
+        "collateral damage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Genome Editing & Therapeutics",
+      "ukIpa": "/kəˈlæt.ər.əl ˈdæm.ɪdʒ/",
+      "usIpa": "/kəˈlæt̬.ɚ.əl ˈdæm.ɪdʒ/",
+      "enDef": "unintended off-target harm inflicted on healthy surrounding sequences, tissues, or microbes during an intervention",
+      "zhDef": "附带损伤（干预过程中对周边健康序列或菌群造成的非预期伤害）",
+      "example": "Prime editing swaps single DNA letters without double-strand breaks, minimizing genomic collateral damage.",
+      "docQuote": "Fuses Cas9 nickase to an engineered Reverse Transcriptase guided by a pegRNA (*prime editing guide RNA*) that carries *both* the target address and the replacement string—performing true programmable `search-and-replace` across all 12 possible point mutations plus small insertions and deletions with minimal off-target collateral damage.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "needle-in-a-haystack",
+      "term": "needle in a haystack",
+      "forms": [
+        "needle-in-a-haystack"
+      ],
+      "pos": "noun phrase",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Biotechnology & Diagnostics",
+      "ukIpa": "/ˌniː.dəl ɪn ə ˈheɪ.stæk/",
+      "usIpa": "/ˌniː.dəl ɪn ə ˈheɪ.stæk/",
+      "enDef": "something extremely small and difficult to locate within a vast, complex background",
+      "zhDef": "大海捞针（在庞大背景中极难定位的微小目标）",
+      "example": "PCR solves the needle-in-a-haystack problem of amplifying a single viral gene out of billions of host base pairs.",
+      "docQuote": "Invented by Kary Mullis in 1983 (1993 Nobel Prize), PCR exploits a heat-proof DNA polymerase (Taq Polymerase, isolated from *Thermus aquaticus* bacteria thriving in boiling Yellowstone geysers) to amplify a needle-in-a-haystack target sequence inside a $3.2\\text{ Gb}$ genome without cloning it into living cells:",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "amplicon",
+      "term": "amplicon",
+      "forms": [
+        "amplicon"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Molecular Diagnostics",
+      "ukIpa": "/ˈæm.plɪ.kɒn/",
+      "usIpa": "/ˈæm.plɪ.kɑːn/",
+      "enDef": "a piece of DNA or RNA that is the source and product of an artificial amplification reaction such as PCR",
+      "zhDef": "扩增子（PCR等扩增反应所生成的特定核酸片段）",
+      "example": "Forward and reverse primers define the exact length of the resulting PCR amplicon.",
+      "docQuote": "Synthetic $20\\text{-nt}$ forward and reverse DNA Primers hybridize exclusively to the $3'$ flanking boundaries of your target amplicon.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "proteostasis",
+      "term": "proteostasis",
+      "forms": [
+        "Proteostasis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Cell Biology & Aging",
+      "ukIpa": "/ˌprəʊ.ti.əʊˈsteɪ.sɪs/",
+      "usIpa": "/ˌproʊ.t̬i.oʊˈsteɪ.sɪs/",
+      "enDef": "the cellular quality-control network regulating protein synthesis, folding, trafficking, and degradation to prevent toxic aggregation",
+      "zhDef": "蛋白质稳态（调控蛋白质合成、折叠、转运与降解的质量控制网络）",
+      "example": "Loss of proteostasis in aging neurons allows misfolded tau and amyloid proteins to accumulate.",
+      "docQuote": "Respect Cellular Quality Control (`Autophagy` & `Proteostasis`): Your cells accumulate oxidized lipids, glycated proteins, and depolarized mitochondria every day.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "pleiotropy",
+      "term": "pleiotropy",
+      "forms": [
+        "pleiotropy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Genetics",
+      "ukIpa": "/plaɪˈɒt.rə.pi/",
+      "usIpa": "/plaɪˈɑː.trə.pi/",
+      "enDef": "the phenomenon in which a single gene influences two or more seemingly unrelated phenotypic traits",
+      "zhDef": "基因多效性（单个基因同时影响多个看似无关性状的现象）",
+      "example": "Because of pleiotropy, knocking out a developmental gene can inadvertently impair both immunity and neural wiring.",
+      "docQuote": "Editing germline embryos, sperm, or eggs alters every cell of all future descendants permanently and remains strictly prohibited in clinical practice worldwide due to mosaicism, polygenic pleiotropy, and multigenerational risk.",
+      "sourceModule": "01-CELLS-DNA-RNA-AND-GENE-EXPRESSION"
+    },
+    {
+      "id": "opportunistic",
+      "term": "opportunistic",
+      "forms": [
+        "opportunistic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Immunology & Microbiology",
+      "ukIpa": "/ˌɒp.ə.tʃuːˈnɪs.tɪk/",
+      "usIpa": "/ˌɑː.pɚ.tuːˈnɪs.tɪk/",
+      "enDef": "describing a microorganism that rarely harms a healthy host but causes infection when host barriers or immunity are compromised",
+      "zhDef": "机会性的；条件致病的",
+      "example": "Broad-spectrum antibiotics wipe out commensals and allow opportunistic fungi to overgrow.",
+      "docQuote": "Your body sits in a soup of billions of opportunistic microbes, fungi, and viruses eager to metabolize your carbon and hijack your ribosomes.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "innate",
+      "term": "innate",
+      "forms": [
+        "innate",
+        "Innate"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Immunology",
+      "ukIpa": "/ɪˈneɪt/",
+      "usIpa": "/ɪˈneɪt/",
+      "enDef": "inborn and germline-encoded, responding rapidly to conserved threat patterns without requiring prior exposure",
+      "zhDef": "固有的；先天性的（免疫应答）",
+      "example": "The innate immune system deploys macrophages and complement proteins within minutes of a skin breach.",
+      "docQuote": "Here is the defense-in-depth security architecture keeping you alive—why innate macrophages/NK cells and adaptive B/T cells split the workload, why popping amoxicillin or cephalosporins for a viral cold does literally zero antiviral work while breeding drug-resistant superbugs, and how modern subunit and mRNA vaccines pre-compile immunological memory.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "bring-sth-to-its-knees",
+      "term": "bring sth to its knees",
+      "forms": [
+        "bring the network to its knees"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Systems Metaphors",
+      "ukIpa": "/ˌbrɪŋ ... tuː ɪts ˈniːz/",
+      "usIpa": "/ˌbrɪŋ ... tuː ɪts ˈniːz/",
+      "enDef": "to overwhelm or cripple a system or organization so severely that it can barely continue functioning",
+      "zhDef": "使……陷入瘫痪；使……屈服",
+      "example": "Inspecting every packet with heavy adaptive machinery would bring the host's metabolic budget to its knees.",
+      "docQuote": "If an enterprise cluster relied solely on deep behavioral ML anomaly inspection for every incoming TCP packet, latency and CPU burn would bring the network to its knees; conversely, if it relied solely on static port-blocking rules, a novel zero-day exploit would own the entire fleet.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "engulf",
+      "term": "engulf",
+      "forms": [
+        "engulf"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Immunology",
+      "ukIpa": "/ɪnˈɡʌlf/",
+      "usIpa": "/ɪnˈɡʌlf/",
+      "enDef": "to surround and swallow up a particle, microbe, or cell completely",
+      "zhDef": "吞噬；完全包围吞没",
+      "example": "Resident macrophages engulf invading bacteria and digest them inside acidic phagolysosomes.",
+      "docQuote": "Macrophages engulf invaders into phagosomes, fuse them with acidic lysosomes, and blast them with Reactive Oxygen Species ($\\text{O}_2^{\\bullet -}$, $\\text{H}_2\\text{O}_2$) and Hypochlorous Acid ($\\text{HOCl}$)—literally the active chemical ingredient in household bleach, synthesized inside white blood cells by Myeloperoxidase!",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "ensnare",
+      "term": "ensnare",
+      "forms": [
+        "ensnare"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Immunology",
+      "ukIpa": "/ɪnˈsneər/",
+      "usIpa": "/ɪnˈsner/",
+      "enDef": "to catch and immobilize a target as if in a net or trap",
+      "zhDef": "诱捕；罗网困住",
+      "example": "Neutrophils cast sticky chromatin webs to ensnare extracellular bacteria before they spread.",
+      "docQuote": "Neutrophils fight until exhaustion and can even detonate their own chromatin outward as sticky Neutrophil Extracellular Traps (`NETs`) to ensnare bacteria—forming the whitish-yellow cellular debris known clinically as pus.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "ectopically",
+      "term": "ectopically",
+      "forms": [
+        "ectopically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Immunology & Gene Expression",
+      "ukIpa": "/ekˈtɒp.ɪk.li/",
+      "usIpa": "/ekˈtɑː.pɪk.li/",
+      "enDef": "in an abnormal or unexpected anatomical location or tissue outside where a gene or structure normally appears",
+      "zhDef": "异位地（在非正常所属器官或组织中表达）",
+      "example": "Thymic epithelial cells ectopically express pancreatic and retinal proteins to screen out self-reactive T-cells.",
+      "docQuote": "Medullary thymic cells express the AIRE (*Autoimmune Regulator*) transcription factor, which forces thymic cells to ectopically express snippets of tissue-specific proteins from *every organ in the body* (pancreas insulin, thyroid globulin, retinal antigens).",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "obligate",
+      "term": "obligate",
+      "forms": [
+        "Obligate"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Virology & Microbiology",
+      "ukIpa": "/ˈɒb.lɪ.ɡət/",
+      "usIpa": "/ˈɑː.blɪ.ɡət/",
+      "enDef": "strictly restricted to a single mode of life or survival and incapable of reproducing without it",
+      "zhDef": "专性的（必须依赖特定宿主或环境才能生存复制）",
+      "example": "Because they lack ribosomes and ATP synthesis, viruses are obligate intracellular parasites.",
+      "docQuote": "Viruses (Acellular Obligate Hijackers)",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "tropism",
+      "term": "tropism",
+      "forms": [
+        "Tropism"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Virology",
+      "ukIpa": "/ˈtrəʊ.pɪ.zəm/",
+      "usIpa": "/ˈtroʊ.pɪ.zəm/",
+      "enDef": "the specificity of a virus or pathogen for infecting particular host cell types or tissues based on surface receptor matching",
+      "zhDef": "嗜性；向性（病毒或病原体对特定宿主组织细胞的选择性）",
+      "example": "Viral tissue tropism depends on which host surface receptors its envelope spike proteins can bind.",
+      "docQuote": "Receptor Docking (`Tissue Tropism`): Viral surface spikes match a specific host membrane protein—explaining why SARS-CoV-2 (`Spike -> ACE2`) targets nasal/alveolar and vascular cells, HIV-1 (`gp120 -> CD4 + CCR5`) wipes out Helper T-cells, Hepatitis B (`NTCP` bile transporter) infects only liver hepatocytes, and Rabies (`nicotinic AChR / NCAM`) climbs peripheral nerves into the brain.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "conflation",
+      "term": "conflation",
+      "forms": [
+        "conflation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Clinical Reasoning",
+      "ukIpa": "/kənˈfleɪ.ʃən/",
+      "usIpa": "/kənˈfleɪ.ʃən/",
+      "enDef": "the mistaken merging of two distinct concepts, categories, or mechanisms into one",
+      "zhDef": "混为一谈；混淆",
+      "example": "The conflation of antibiotics with anti-inflammatory painkillers drives massive inappropriate antibiotic use.",
+      "docQuote": "That conflation between anti-inflammatory drugs (`NSAIDs` like ibuprofen that dial down $\\text{PGE}_2$) and antibiotics (`antibacterial selective poisons`) is one of the costliest medical misconceptions on Earth.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "commensal",
+      "term": "commensal",
+      "forms": [
+        "commensals"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Microbiome & Ecology",
+      "ukIpa": "/kəˈmen.səl/",
+      "usIpa": "/kəˈmen.səl/",
+      "enDef": "a harmless or beneficial microorganism that normally lives on or inside a host without causing disease",
+      "zhDef": "共生菌；偏利共生生物",
+      "example": "Healthy gut commensals occupy ecological niches and starve out invading pathogens.",
+      "docQuote": "Under normal conditions, carrying extra resistance plasmids costs metabolic energy, so harmless drug-sensitive commensals outcompete those mutants and keep their population near zero.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "exacerbate",
+      "term": "sterilizing immunity",
+      "forms": [
+        "sterilizing immunity"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Immunology & Vaccines",
+      "ukIpa": "/ˈster.ə.laɪ.zɪŋ ɪˈmjuː.nə.ti/",
+      "usIpa": "/ˈster.ə.laɪ.zɪŋ ɪˈmjuː.nə.ti/",
+      "enDef": "an immune state that completely blocks pathogen replication and onward transmission upon re-exposure",
+      "zhDef": "清除性免疫（彻底阻断病原体复制与传播的免疫状态）",
+      "example": "Two doses of MMR induce durable sterilizing immunity in the vast majority of recipients.",
+      "docQuote": "Software engineers frequently ask: *Why did two childhood MMR shots grant $97\\%$ lifelong sterilizing immunity against Measles, whereas Influenza requires an updated vaccine every autumn?*",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "adjuvant",
+      "term": "adjuvant",
+      "forms": [
+        "Adjuvant",
+        "adjuvant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Vaccinology",
+      "ukIpa": "/ˈædʒ.ʊ.vənt/",
+      "usIpa": "/ˈædʒ.ə.vənt/",
+      "enDef": "a substance added to a vaccine to stimulate innate immune danger signals and boost the adaptive response to a purified antigen",
+      "zhDef": "佐剂（增强疫苗免疫原性的辅助成分）",
+      "example": "Recombinant subunit vaccines pair purified viral proteins with an adjuvant so dendritic cells treat them as an active threat.",
+      "docQuote": "Zero viral genetic material; adjuvant wakes up innate dendritic `TLRs` so purified protein isn't ignored as harmless food debris -> super-high neutralizing IgG titers",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "anaphylaxis",
+      "term": "anaphylaxis",
+      "forms": [
+        "anaphylaxis",
+        "Anaphylaxis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Immunology & Clinical Medicine",
+      "ukIpa": "/ˌæn.ə.fɪˈlæk.sɪs/",
+      "usIpa": "/ˌæn.ə.fəˈlæk.sɪs/",
+      "enDef": "a severe, rapid, potentially life-threatening systemic allergic reaction marked by airway constriction and blood-pressure collapse",
+      "zhDef": "过敏性休克（急性致命性全身过敏反应）",
+      "example": "Intramuscular epinephrine reverses anaphylaxis within seconds by constricting blood vessels and opening bronchioles.",
+      "docQuote": "Antihistamines are too slow to stop anaphylaxis; the immediate life-saving hardware override is intramuscular Epinephrine (`EpiPen` into the outer thigh), activating $\\alpha_1$ vasoconstriction and $\\beta_2$ bronchodilation within seconds!",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "incipient",
+      "term": "incipient",
+      "forms": [
+        "incipient"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Oncology & Immunology",
+      "ukIpa": "/ɪnˈsɪp.i.ənt/",
+      "usIpa": "/ɪnˈsɪp.i.ənt/",
+      "enDef": "just beginning to happen, form, or develop; in an early emergent stage",
+      "zhDef": "初期的；萌芽状态的",
+      "example": "Cytotoxic T-cells eliminate most incipient tumors long before they become clinically detectable.",
+      "docQuote": "Your body's cells accumulate somatic mutations daily, and Immunosurveillance (`NK` cells + $\\text{CD8}^+$ Killer T-cells) quietly executes incipient pre-cancerous cells throughout your life before you ever know they existed.",
+      "sourceModule": "02-IMMUNE-SYSTEM-VIRUSES-AND-ANTIBIOTICS"
+    },
+    {
+      "id": "plasticity",
+      "term": "plasticity",
+      "forms": [
+        "plasticity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Neurobiology",
+      "ukIpa": "/plæˈstɪs.ə.ti/",
+      "usIpa": "/plæˈstɪs.ə.ti/",
+      "enDef": "the capacity of neural circuits and synapses to reorganize their strength and physical connections in response to experience",
+      "zhDef": "可塑性（神经突触随经验重塑连接强度的能力）",
+      "example": "Focused attention followed by deep sleep drives synaptic plasticity during skill acquisition.",
+      "docQuote": "Scaling up from single cells to whole organisms, ecosystems, and brains—how Darwinian natural selection optimizes wetware without a central designer, why modern urban engineers suffer predictable evolutionary mismatch, how $38\\text{ trillion}$ gut microbes co-process your nutrition and immunity, and how action potentials plus NMDA Hebbian plasticity (`LTP`) physically wire habits and Staff-level engineering skills into your cortex.",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "path-dependent",
+      "term": "path-dependent",
+      "forms": [
+        "Path-Dependent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evolutionary Theory",
+      "ukIpa": "/ˌpɑːθ dɪˈpen.dənt/",
+      "usIpa": "/ˌpæθ dɪˈpen.dənt/",
+      "enDef": "constrained and shaped by historical contingencies and earlier evolutionary states rather than designed afresh",
+      "zhDef": "路径依赖的（受历史演化遗产约束而非从零设计的）",
+      "example": "The circuitous route of the recurrent laryngeal nerve is a textbook case of path-dependent anatomy.",
+      "docQuote": "What Path-Dependent Evolution Actually Built",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "convergent-evolution",
+      "term": "convergent evolution",
+      "forms": [
+        "Convergent Evolution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Evolutionary Biology",
+      "ukIpa": "/kənˈvɜː.dʒənt ˌiː.vəˈluː.ʃən/",
+      "usIpa": "/kənˈvɝː.dʒənt ˌev.əˈluː.ʃən/",
+      "enDef": "the independent evolution of similar functional structures or traits in distantly related lineages facing similar selective pressures",
+      "zhDef": "趋同演化（不同谱系独立演化出相似功能结构的现象）",
+      "example": "Octopus and vertebrate camera eyes illustrate convergent evolution arriving at a shared optical solution.",
+      "docQuote": "Vertebrate eyes folded outward as neural-tube pouches, locking cable routing on the inner surface; cephalopod mollusks evolved camera eyes independently from skin infoldings (`Convergent Evolution`) without the wiring bug",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "altruism",
+      "term": "altruism",
+      "forms": [
+        "altruism",
+        "Altruism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Evolutionary Game Theory",
+      "ukIpa": "/ˈæl.tru.ɪ.zəm/",
+      "usIpa": "/ˈæl.tru.ɪ.zəm/",
+      "enDef": "behavior by an organism that increases the fitness of another individual at a direct survival or reproductive cost to itself",
+      "zhDef": "利他行为（以自身适应度代价提升他人适应度的行为）",
+      "example": "Kin selection explains biological altruism when the benefit weighted by genetic relatedness exceeds the actor's cost.",
+      "docQuote": "For decades, biologists puzzled over altruism: if natural selection rewards reproductive output, why do sterile worker honeybees kamikaze-sting intruders to defend their hive, and why do ground squirrels bark alarm calls that draw a hawk's attention onto themselves?",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "Bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "scientific",
+      "domain": "Population Genetics",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a sharp reduction in population size caused by migration or catastrophe, severely narrowing genetic diversity",
+      "zhDef": "种群瓶颈（种群规模骤减导致遗传多样性缩窄）",
+      "example": "A serial founder bottleneck reduced genetic diversity in populations migrating out of Africa.",
+      "docQuote": "Around $60,000\\text{ to }70,000\\text{ years ago}$, a small band of several thousand *Homo sapiens* migrated out of East Africa to populate Eurasia, Oceania, and the Americas (Serial Founder Bottleneck).",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "evolutionary-mismatch",
+      "term": "evolutionary mismatch",
+      "forms": [
+        "evolutionary mismatch",
+        "Evolutionary Mismatch"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evolutionary Medicine",
+      "ukIpa": "/ˌiː.vəˈluː.ʃən.ər.i ˈmɪs.mætʃ/",
+      "usIpa": "/ˌev.əˈluː.ʃən.er.i ˈmɪs.mætʃ/",
+      "enDef": "a condition in which traits adapted to ancestral environments become maladaptive or harmful in a rapidly altered modern setting",
+      "zhDef": "演化失配（适应远古环境的性状在现代环境中反成致病因素）",
+      "example": "Late-night blue-light exposure and liquid sugar trigger classic evolutionary mismatch in urban physiology.",
+      "docQuote": "Evolutionary Mismatch occurs when traits that were life-saving optimizations in ancestral scarcity become chronic self-destructive bugs inside an engineered environment of supernormal abundance:",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "sarcopenia",
+      "term": "sarcopenia",
+      "forms": [
+        "Sarcopenia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Physiology & Aging",
+      "ukIpa": "/ˌsɑː.kəʊˈpiː.ni.ə/",
+      "usIpa": "/ˌsɑːr.koʊˈpiː.ni.ə/",
+      "enDef": "the progressive loss of skeletal muscle mass, strength, and metabolic capacity with aging or disuse",
+      "zhDef": "肌少症（随年龄或缺乏负荷出现的骨骼肌质量与力量流失）",
+      "example": "Compound resistance training is the primary intervention to prevent age-related sarcopenia.",
+      "docQuote": "Sarcopenia ($3\\%\\text{ to }8\\%$ muscle loss per decade after age 30), L4–L5 disc creep, low BDNF brain growth factor",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "anhedonia",
+      "term": "anhedonia",
+      "forms": [
+        "anhedonia"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neurobiology & Psychiatry",
+      "ukIpa": "/ˌæn.hɪˈdəʊ.ni.ə/",
+      "usIpa": "/ˌæn.hɪˈdoʊ.ni.ə/",
+      "enDef": "the reduced ability to experience pleasure or motivation from normally rewarding activities",
+      "zhDef": "快感缺失（对正常奖赏活动失去兴趣或愉悦感）",
+      "example": "Chronic supernormal stimulation from algorithmic feeds can induce tonic dopamine depletion and anhedonia.",
+      "docQuote": "Tonic dopamine baseline depletion (anhedonia, inability to sustain 60-minute deep code reading), chronic status anxiety",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "biomagnify",
+      "term": "biomagnify",
+      "forms": [
+        "biomagnify"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Ecology",
+      "ukIpa": "/ˌbaɪ.əʊˈmæɡ.nɪ.faɪ/",
+      "usIpa": "/ˌbaɪ.oʊˈmæɡ.nə.faɪ/",
+      "enDef": "to increase in concentration in organisms at successively higher trophic levels along a food chain",
+      "zhDef": "生物放大（毒素随食物链营养级升高而逐级富集）",
+      "example": "Persistent fat-soluble pollutants biomagnify sharply in apex marine predators.",
+      "docQuote": "Solar photons captured by photosynthetic autotrophs (`primary producers`) lose approx. $85\\%\\text{ to }90\\%$ of free energy as metabolic heat at every trophic hop (`Plants -> Herbivores -> Primary Carnivores -> Apex Predators`), which is why Earth supports trillions of tons of plant biomass, far fewer herbivores, and sparse populations of tigers or eagles—and why persistent fat-soluble toxins like methylmercury biomagnify $10^5\\times$ in apex ocean fish like swordfish vs small sardines!",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "holobiont",
+      "term": "holobiont",
+      "forms": [
+        "holobiont",
+        "Holobiont"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Microbiome & Ecology",
+      "ukIpa": "/ˈhɒl.əʊ.baɪ.ɒnt/",
+      "usIpa": "/ˈhɑː.loʊ.baɪ.ɑːnt/",
+      "enDef": "a host organism together with the entire community of symbiotic microorganisms living in and on it as an integrated ecological unit",
+      "zhDef": "共生体（宿主与其体内外全部共生微生物构成的联合生命单元）",
+      "example": "Treating the human body as a holobiont clarifies why dietary fiber feeds both host immunity and colonic anaerobes.",
+      "docQuote": "You are not a single species; biologically, you are a holobiont—a symbiotic consortium of approx. $3.7 \\times 10^{13}$ human cells co-inhabiting with approx. $3.8 \\times 10^{13}$ bacteria, archaea, and fungi, concentrated overwhelmingly in the anaerobic bioreactor of your large intestine (colon).",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "afferent",
+      "term": "afferent",
+      "forms": [
+        "afferent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neuroanatomy",
+      "ukIpa": "/ˈæf.ər.ənt/",
+      "usIpa": "/ˈæf.ɚ.ənt/",
+      "enDef": "conducting nerve impulses or sensory telemetry inward from peripheral organs toward the central nervous system",
+      "zhDef": "传入的（将外周信号向中枢神经系统传导的）",
+      "example": "Most vagus nerve fibers are afferent, relaying gut chemical state up to the brainstem.",
+      "docQuote": "Over $80\\%$ of fibers in your Vagus Nerve (`Cranial Nerve X`) are afferent—carrying real-time chemical telemetry *upward* from gut enterochromaffin and immune cells to your brainstem!",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "saltatory-conduction",
+      "term": "saltatory conduction",
+      "forms": [
+        "Saltatory Conduction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neurophysiology",
+      "ukIpa": "/ˌsæl.tə.tər.i kənˈdʌk.ʃən/",
+      "usIpa": "/ˈsæl.tə.tɔːr.i kənˈdʌk.ʃən/",
+      "enDef": "the rapid propagation of an action potential jumping from one node of Ranvier to the next along a myelinated axon",
+      "zhDef": "跳跃传导（动作电位沿有髓鞘轴突在郎飞结间高速跳跃传递）",
+      "example": "Saltatory conduction boosts neural propagation speed past 100 meters per second while slashing ATP cost.",
+      "docQuote": "Instead of creeping continuously at $1\\text{ m/s}$, the electric field leaps node-to-node (Saltatory Conduction) at $70\\text{ to }120\\text{ m/s}$ while slashing $\\text{ATP}$ ion-pumping cost $100\\text{-fold}$!",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "depolarization",
+      "term": "depolarization",
+      "forms": [
+        "Depolarization",
+        "depolarization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neurophysiology",
+      "ukIpa": "/diːˌpəʊ.lə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/diːˌpoʊ.lə.rəˈzeɪ.ʃən/",
+      "enDef": "a shift in a cell's membrane potential toward a less negative or positive value, triggering an action potential when threshold is crossed",
+      "zhDef": "去极化（细胞膜电位向更正方向移动的过程）",
+      "example": "Sodium influx drives rapid depolarization of the axon membrane from -55 mV to +30 mV.",
+      "docQuote": "Rising Phase (`Depolarization` to $+30\\text{ mV}$): Crossing $-55\\text{ mV}$ flips open voltage-gated $\\text{Na}_v$ channels in a positive-feedback avalanche—extracellular $\\text{Na}^+$ rushes inward down *both* concentration and voltage gradients, flipping interior voltage to $+30\\text{ mV}$ in $0.5\\text{ ms}$.",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "hyperpolarization",
+      "term": "hyperpolarization",
+      "forms": [
+        "hyperpolarization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neurophysiology",
+      "ukIpa": "/ˌhaɪ.pə.pəʊ.lə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌhaɪ.pɚ.poʊ.lə.rəˈzeɪ.ʃən/",
+      "enDef": "an increase in membrane polarization making the interior of a neuron even more negative than its resting potential",
+      "zhDef": "超极化（神经元膜内电位变得比静息电位更负的状态）",
+      "example": "Potassium efflux causes brief hyperpolarization, creating a refractory period that prevents backward spike travel.",
+      "docQuote": "Within $1\\text{ ms}$, $\\text{Na}_v$ channels snap shut via an intrinsic inactivation gate while delayed voltage-gated $\\text{K}_v$ channels open wide, dumping $\\text{K}^+$ outward to plunge voltage briefly to $-80\\text{ mV}$ (hyperpolarization).",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "excitotoxicity",
+      "term": "excitotoxicity",
+      "forms": [
+        "excitotoxicity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Neuropathology",
+      "ukIpa": "/ɪkˌsaɪ.təʊ.tɒkˈsɪs.ə.ti/",
+      "usIpa": "/ɪkˌsaɪ.t̬oʊ.tɑːkˈsɪs.ə.t̬i/",
+      "enDef": "neuronal damage or death caused by excessive stimulation by excitatory neurotransmitters such as glutamate",
+      "zhDef": "兴奋性毒性（过量谷氨酸等兴奋性递质导致钙超载而杀伤神经元）",
+      "example": "Uncontrolled glutamate release during stroke triggers calcium-driven excitotoxicity in surrounding cortex.",
+      "docQuote": "Excess uncontrolled glutamate release during stroke ischemia causes lethal $\\text{Ca}^{2+}$ excitotoxicity",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    },
+    {
+      "id": "long-term-potentiation",
+      "term": "long-term potentiation",
+      "forms": [
+        "Long-Term Potentiation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Synaptic Learning & Memory",
+      "ukIpa": "/ˌlɒŋ.tɜːm pəˌten.ʃiˈeɪ.ʃən/",
+      "usIpa": "/ˌlɔːŋ.tɝːm pəˌten.ʃiˈeɪ.ʃən/",
+      "enDef": "a persistent strengthening of synaptic transmission between two neurons following high-frequency coincident firing",
+      "zhDef": "长时程增强（高频同步放电引起的突触传递持久增强）",
+      "example": "NMDA-mediated long-term potentiation physically embeds new motor and cognitive skills into cortical circuits.",
+      "docQuote": "Not in floating RAM variables—it is etched directly into synaptic weights, dendritic spines, and axonal myelin via Long-Term Potentiation (`LTP`).",
+      "sourceModule": "03-EVOLUTION-ECOLOGY-AND-NEUROBIOLOGY"
+    }
+  ]
+}

@@ -1,0 +1,849 @@
+{
+  "category": "cloud/kubernetes",
+  "title": "Kubernetes Architecture & Operations Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Kubernetes reconciliation loops, Raft etcd consensus, eBPF networking, CSI storage, RBAC admission rings, and operator automation.",
+  "entries": [
+    {
+      "id": "reconciliation",
+      "term": "reconciliation",
+      "forms": [
+        "reconciliation",
+        "Reconciliation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən/",
+      "usIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən/",
+      "enDef": "the continuous control-loop process of comparing actual cluster state against declared desired state and issuing corrective actions until they match",
+      "zhDef": "状态调谐；对账同步（持续比对集群实际状态与期望状态并消除差异的控制循环）",
+      "example": "Every controller in Kubernetes executes a reconciliation loop whenever an observed resource diverges from its spec.",
+      "docQuote": "At its core, Kubernetes is a **declarative, reconciliation-based control system**.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "converge",
+      "term": "converge",
+      "forms": [
+        "converge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/kənˈvɜːdʒ/",
+      "usIpa": "/kənˈvɝːdʒ/",
+      "enDef": "to move progressively toward a single target state or equilibrium",
+      "zhDef": "收敛；趋向一致（使实际状态逐步逼近期望状态）",
+      "example": "After a node failure, the Deployment controller creates replacement pods so the replica count converges back to three.",
+      "docQuote": "Everything in Kubernetes — controllers, operators, the scheduler — follows this pattern: **observe current state, compare to desired state, take action to converge**.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "imperative",
+      "term": "imperative",
+      "forms": [
+        "imperative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ɪmˈper.ə.tɪv/",
+      "usIpa": "/ɪmˈper.ə.tɪv/",
+      "enDef": "issuing direct step-by-step commands to create or mutate resources immediately rather than declaring target manifests",
+      "zhDef": "命令式的（直接下达操作指令而非声明目标配置）",
+      "example": "While production relies on declarative GitOps manifests, imperative CLI flags save precious minutes during troubleshooting.",
+      "docQuote": "Master imperative commands for speed: `kubectl run`, `kubectl create`, `kubectl expose`",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "forms": [
+        "single source of truth"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˌsɪŋ.ɡəl ˈsɔːs əv truːθ/",
+      "usIpa": "/ˌsɪŋ.ɡəl ˈsɔːrs əv truːθ/",
+      "enDef": "the authoritative data store from which all other cluster components read canonical state",
+      "zhDef": "单一可信数据源；唯一事实来源",
+      "example": "Because etcd acts as the single source of truth, regular snapshots are mandatory for disaster recovery.",
+      "docQuote": "etcd is a **distributed, strongly consistent key-value store** that serves as the single source of truth for the entire cluster.",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "audit-logging",
+      "term": "audit logging",
+      "forms": [
+        "audit logging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˈɔː.dɪt ˌlɒɡ.ɪŋ/",
+      "usIpa": "/ˈɑː.dɪt ˌlɑː.ɡɪŋ/",
+      "enDef": "the chronological recording of all API requests, callers, and outcomes for security forensics and compliance",
+      "zhDef": "审计日志记录",
+      "example": "Funneling every cluster mutation through kube-apiserver guarantees uniform audit logging.",
+      "docQuote": "it enforces a single point of authentication, authorization, and audit logging.",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "quorum",
+      "term": "quorum",
+      "forms": [
+        "quorum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˈkwɔː.rəm/",
+      "usIpa": "/ˈkwɔːr.əm/",
+      "enDef": "the minimum majority of consensus cluster members required to commit a write or elect a leader",
+      "zhDef": "法定人数；多数派（达成分布式共识所需的最小节点数）",
+      "example": "A five-member etcd cluster maintains quorum even when two nodes go offline simultaneously.",
+      "docQuote": "3 nodes: tolerates 1 failure (quorum = 2)",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "split-brain",
+      "term": "split-brain",
+      "forms": [
+        "split-brain"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˈsplɪt breɪn/",
+      "usIpa": "/ˈsplɪt breɪn/",
+      "enDef": "a hazardous network-partition failure in which two isolated halves of a cluster both believe they hold leadership and accept conflicting writes",
+      "zhDef": "脑裂（集群网络分区后出现双主并各自写入导致数据分裂的故障）",
+      "example": "Running an even number of Raft nodes increases split-brain exposure without adding fault tolerance.",
+      "docQuote": "Even numbers are NEVER recommended (split-brain risk with no benefit)",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "compaction",
+      "term": "compaction",
+      "forms": [
+        "compaction",
+        "compacts"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/kəmˈpæk.ʃən/",
+      "usIpa": "/kəmˈpæk.ʃən/",
+      "enDef": "the purging of superseded historical key revisions from etcd's MVCC store before defragmenting disk space",
+      "zhDef": "历史版本压缩（清理旧修订版本以控制存储增长）",
+      "example": "Periodic compaction keeps etcd's revision history from exhausting its two-gigabyte default quota.",
+      "docQuote": "Kubernetes automatically compacts etcd (removes old revisions)",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "defragment",
+      "term": "defragment sth",
+      "forms": [
+        "Defragment"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/diːˈfræɡ.mənt/",
+      "usIpa": "/diːˈfræɡ.mənt/",
+      "enDef": "to reorganize fragmented database pages on disk so free space left by compaction is reclaimed",
+      "zhDef": "碎片整理（释放压缩后留下的空闲磁盘空间）",
+      "example": "After a large namespace deletion, operators defragment etcd members one at a time to reclaim disk space.",
+      "docQuote": "# Defragment etcd (reclaim space after compaction)",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "bin-packing",
+      "term": "bin-packing",
+      "forms": [
+        "bin-packing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Control Plane & State Loops",
+      "ukIpa": "/ˈbɪn ˌpæk.ɪŋ/",
+      "usIpa": "/ˈbɪn ˌpæk.ɪŋ/",
+      "enDef": "a scheduling strategy that packs pods tightly onto the fewest possible nodes to maximize utilization and let idle nodes scale down",
+      "zhDef": "装箱调度（尽量将 Pod 紧凑填满少数节点以提升利用率并释放闲置节点）",
+      "example": "Batch worker profiles favor bin-packing so cluster autoscalers can terminate empty nodes quickly.",
+      "docQuote": "one profile for batch jobs that prefers bin-packing, another for services that prefers spreading",
+      "sourceModule": "01-ARCHITECTURE"
+    },
+    {
+      "id": "atomic-unit",
+      "term": "atomic unit",
+      "forms": [
+        "atomic unit"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Pods, Probes & Workload Lifecycles",
+      "ukIpa": "/əˈtɒm.ɪk ˈjuː.nɪt/",
+      "usIpa": "/əˈtɑː.mɪk ˈjuː.nɪt/",
+      "enDef": "the smallest indivisible entity that the scheduler places and manages as a single cohesive unit",
+      "zhDef": "最小调度原子单元",
+      "example": "All containers inside a Pod share a node because the Pod—not the container—is Kubernetes' atomic unit of scheduling.",
+      "docQuote": "A Pod is the **atomic unit of scheduling** in Kubernetes.",
+      "sourceModule": "02-PODS-WORKLOADS"
+    },
+    {
+      "id": "sidecar",
+      "term": "sidecar",
+      "forms": [
+        "sidecar",
+        "sidecars",
+        "Sidecar"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Pods, Probes & Workload Lifecycles",
+      "ukIpa": "/ˈsaɪd.kɑːr/",
+      "usIpa": "/ˈsaɪd.kɑːr/",
+      "enDef": "an auxiliary container co-scheduled inside a Pod alongside the main application to handle proxying, logging, or security",
+      "zhDef": "边车容器（与主应用同 Pod 部署的辅助代理或采集容器）",
+      "example": "Native sidecars start before the main app container and stay alive until graceful shutdown completes.",
+      "docQuote": "Before 1.28, sidecars were just regular containers in the pod spec.",
+      "sourceModule": "02-PODS-WORKLOADS"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "race condition"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Pods, Probes & Workload Lifecycles",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a timing hazard where the outcome depends on the unpredictable ordering of two concurrent operations",
+      "zhDef": "竞态条件（并发步骤执行顺序不确定导致的时序缺陷）",
+      "example": "Without a preStop sleep, a shutdown race condition lets load balancers send requests to an already-terminating pod.",
+      "docQuote": "This means there is a race condition: traffic may still arrive at the pod while it is shutting down.",
+      "sourceModule": "02-PODS-WORKLOADS"
+    },
+    {
+      "id": "grace-period",
+      "term": "grace period",
+      "forms": [
+        "grace period"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Pods, Probes & Workload Lifecycles",
+      "ukIpa": "/ˈɡreɪs ˌpɪə.ri.əd/",
+      "usIpa": "/ˈɡreɪs ˌpɪr.i.əd/",
+      "enDef": "the configurable window between SIGTERM and SIGKILL during which a pod may drain connections and flush state",
+      "zhDef": "优雅终止宽限期",
+      "example": "Long-running gRPC workers often raise the termination grace period from thirty to ninety seconds.",
+      "docQuote": "5. Grace period countdown begins (default: 30 seconds)",
+      "sourceModule": "02-PODS-WORKLOADS"
+    },
+    {
+      "id": "sequentially",
+      "term": "sequentially",
+      "forms": [
+        "SEQUENTIALLY"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Pods, Probes & Workload Lifecycles",
+      "ukIpa": "/sɪˈkwen.ʃəl.i/",
+      "usIpa": "/sɪˈkwen.ʃəl.i/",
+      "enDef": "one after another in a strict ordered progression, waiting for each step to finish before starting the next",
+      "zhDef": "顺序地；依次地",
+      "example": "Init containers execute sequentially so schema migrations finish before the API server boots.",
+      "docQuote": "3. Run init containers (SEQUENTIALLY)",
+      "sourceModule": "02-PODS-WORKLOADS"
+    },
+    {
+      "id": "deceptively",
+      "term": "deceptively",
+      "forms": [
+        "deceptively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Container Networking & eBPF",
+      "ukIpa": "/dɪˈsep.tɪv.li/",
+      "usIpa": "/dɪˈsep.tɪv.li/",
+      "enDef": "appearing much simpler or easier on the surface than the underlying reality actually is",
+      "zhDef": "看似……实则不然地；表面上具有欺骗性地",
+      "example": "Service discovery looks deceptively simple until you trace iptables DNAT rules across overlay tunnels.",
+      "docQuote": "The networking model is deceptively simple on the surface — every pod gets an IP, every service gets a virtual IP — but underneath lies a sophisticated stack of CNI plugins, iptables rules, DNS resolution, and proxy layers.",
+      "sourceModule": "03-SERVICES-NETWORKING"
+    },
+    {
+      "id": "flat-network",
+      "term": "flat network",
+      "forms": [
+        "flat network"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Container Networking & eBPF",
+      "ukIpa": "/flæt ˈnet.wɜːk/",
+      "usIpa": "/flæt ˈnet.wɝːk/",
+      "enDef": "a network topology in which every pod IP is directly routable from every other pod without network address translation",
+      "zhDef": "扁平网络（所有 Pod IP 无需 NAT 即可跨节点直接互通的网络模型）",
+      "example": "Enforcing a flat network simplifies distributed tracing because source pod IPs are never masked by host NAT.",
+      "docQuote": "This \"flat network\" model is enforced by the CNI plugin.",
+      "sourceModule": "03-SERVICES-NETWORKING"
+    },
+    {
+      "id": "encapsulate",
+      "term": "encapsulate sth",
+      "forms": [
+        "encapsulates",
+        "Encapsulates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Container Networking & eBPF",
+      "ukIpa": "/ɪnˈkæp.sjʊ.leɪt/",
+      "usIpa": "/ɪnˈkæp.sə.leɪt/",
+      "enDef": "to wrap an inner network packet inside an outer transport header such as VXLAN or IP-in-IP for cross-subnet delivery",
+      "zhDef": "封装（将原始数据包包裹在外层隧道协议报文中传输）",
+      "example": "VXLAN encapsulation wraps pod frames inside UDP packets to traverse Layer-3 cloud VPCs.",
+      "docQuote": "When nodes are not on the same L2 network (different subnets, cloud VPCs), Calico encapsulates pod traffic in IP-in-IP tunnels.",
+      "sourceModule": "03-SERVICES-NETWORKING"
+    },
+    {
+      "id": "decapsulate",
+      "term": "decapsulate",
+      "forms": [
+        "Decapsulates"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Container Networking & eBPF",
+      "ukIpa": "/diːˈkæp.sjʊ.leɪt/",
+      "usIpa": "/diːˈkæp.sə.leɪt/",
+      "enDef": "to strip off outer tunnel headers at the destination node so the original inner packet can be delivered locally",
+      "zhDef": "解封装（剥离外层隧道报头以还原并投递原始数据包）",
+      "example": "The receiving node's VXLAN interface decapsulates the UDP payload and forwards it to the target pod's veth pair.",
+      "docQuote": "Decapsulates, delivers original packet to Pod B",
+      "sourceModule": "03-SERVICES-NETWORKING"
+    },
+    {
+      "id": "bypass",
+      "term": "bypass sth",
+      "forms": [
+        "bypasses"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Container Networking & eBPF",
+      "ukIpa": "/ˈbaɪ.pɑːs/",
+      "usIpa": "/ˈbaɪ.pæs/",
+      "enDef": "to route around a slower intermediate subsystem or legacy kernel hook in order to reduce latency",
+      "zhDef": "绕过；旁路（跳过低效中间层以提升性能）",
+      "example": "Cilium's eBPF data plane bypasses linear iptables chains to achieve constant-time service lookup.",
+      "docQuote": "This bypasses iptables entirely, providing better performance and observability.",
+      "sourceModule": "03-SERVICES-NETWORKING"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Storage Abstractions & Persistence",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "short-lived and non-persistent, disappearing automatically when the owning pod or container terminates",
+      "zhDef": "短暂的；易失性的（随 Pod 销毁而消失的）",
+      "example": "Because pod filesystems are ephemeral, stateful databases must mount PersistentVolumeClaims.",
+      "docQuote": "Storage in Kubernetes is fundamentally about solving one problem: **pods are ephemeral, but data must survive**.",
+      "sourceModule": "04-STORAGE"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple sth from sth",
+      "forms": [
+        "decouple"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Storage Abstractions & Persistence",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate two coupled lifecycles or components so each can evolve, scale, or survive independently",
+      "zhDef": "解耦（使数据生命周期独立于计算实例生命周期）",
+      "example": "CSI drivers decouple cloud block-storage provisioning from core Kubernetes release cycles.",
+      "docQuote": "Kubernetes provides a layered storage abstraction — volumes, persistent volumes, storage classes, and CSI drivers — to decouple data lifecycle from pod lifecycle.",
+      "sourceModule": "04-STORAGE"
+    },
+    {
+      "id": "provision",
+      "term": "provision sth",
+      "forms": [
+        "provisions",
+        "provisioning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage Abstractions & Persistence",
+      "ukIpa": "/prəˈvɪʒ.ən/",
+      "usIpa": "/prəˈvɪʒ.ən/",
+      "enDef": "to allocate and prepare underlying compute, network, or disk resources on demand",
+      "zhDef": "置备；动态分配（按需创建并配置底层基础设施资源）",
+      "example": "Dynamic provisioning creates an EBS volume automatically the moment a StatefulSet submits a PVC.",
+      "docQuote": "With dynamic provisioning:",
+      "sourceModule": "04-STORAGE"
+    },
+    {
+      "id": "evicted",
+      "term": "evict sb/sth",
+      "forms": [
+        "evicted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage Abstractions & Persistence",
+      "ukIpa": "/ɪˈvɪkt/",
+      "usIpa": "/ɪˈvɪkt/",
+      "enDef": "to forcibly terminate and remove a pod from a node when disk, memory, or ephemeral storage limits are breached",
+      "zhDef": "驱逐（节点资源耗尽或超限时强制终止并移除 Pod）",
+      "example": "Unbounded debug logs written to emptyDir can cause a pod to be evicted for exceeding ephemeral storage.",
+      "docQuote": "If a pod's ephemeral storage (emptyDir + container writable layers + logs) exceeds its limit, the pod is evicted.",
+      "sourceModule": "04-STORAGE"
+    },
+    {
+      "id": "reclaim-policy",
+      "term": "reclaim policy",
+      "forms": [
+        "Reclaim Policies"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage Abstractions & Persistence",
+      "ukIpa": "/rɪˈkleɪm ˈpɒl.ə.si/",
+      "usIpa": "/rɪˈkleɪm ˈpɑː.lə.si/",
+      "enDef": "the rule governing whether a PersistentVolume and its backing cloud disk are retained or deleted after its claim is released",
+      "zhDef": "回收策略（决定 PVC 删除后底层存储卷保留或销毁的规则）",
+      "example": "Production database StorageClasses use a Retain reclaim policy to guard against accidental PVC deletion.",
+      "docQuote": "### 2.3 Reclaim Policies",
+      "sourceModule": "04-STORAGE"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable",
+        "Immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Configuration & Secret Management",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "incapable of being modified after creation, preventing accidental drift and eliminating API watch overhead",
+      "zhDef": "不可变的（创建后禁止修改以防止误改并消除 Watch 监听开销）",
+      "example": "Marking ConfigMaps immutable lets kubelets skip continuous watch subscriptions and cuts API server load.",
+      "docQuote": "### 1.3 Immutable ConfigMaps",
+      "sourceModule": "05-CONFIGURATION"
+    },
+    {
+      "id": "base64-encoded",
+      "term": "base64-encoded",
+      "forms": [
+        "base64 encoded"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Configuration & Secret Management",
+      "ukIpa": "/ˌbeɪs ˌsɪk.stiˈfɔːr ɪnˈkəʊ.dɪd/",
+      "usIpa": "/ˌbeɪs ˌsɪk.stiˈfɔːr ɪnˈkoʊ.dɪd/",
+      "enDef": "represented as ASCII text using the base-64 encoding scheme, which provides transport safety rather than cryptographic encryption",
+      "zhDef": "Base64 编码的（仅为文本编码而非加密）",
+      "example": "Newcomers often mistake base64-encoded Kubernetes Secrets for encrypted payloads.",
+      "docQuote": "# Declarative Secret (values must be base64 encoded)",
+      "sourceModule": "05-CONFIGURATION"
+    },
+    {
+      "id": "concentric",
+      "term": "concentric",
+      "forms": [
+        "concentric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/kənˈsen.trɪk/",
+      "usIpa": "/kənˈsen.trɪk/",
+      "enDef": "arranged as nested circles sharing a common center, symbolizing layered defense-in-depth rings",
+      "zhDef": "同心圆式的（层层嵌套、纵深防御的）",
+      "example": "Concentric security rings ensure that even if a request passes RBAC, admission webhooks still enforce pod hardening.",
+      "docQuote": "Think of Kubernetes security as **concentric rings**, each providing a layer of defense:",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "permissive",
+      "term": "permissive",
+      "forms": [
+        "permissive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/pəˈmɪs.ɪv/",
+      "usIpa": "/pɚˈmɪs.ɪv/",
+      "enDef": "allowing overly broad access or unsafe defaults rather than enforcing strict least-privilege restrictions",
+      "zhDef": "过于宽松的（默认权限过大或缺乏严格限制的）",
+      "example": "Permissive default ServiceAccount bindings often allow compromised pods to enumerate cluster secrets.",
+      "docQuote": "Most production security incidents stem from default configurations that are too permissive.",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "stem-from",
+      "term": "stem from sth",
+      "forms": [
+        "stem from"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/ˈstem frəm/",
+      "usIpa": "/ˈstem frʌm/",
+      "enDef": "to originate from or be directly caused by a particular underlying factor",
+      "zhDef": "源于；由……引起",
+      "example": "Many lateral-movement breaches stem from leaving automountServiceAccountToken enabled on public-facing pods.",
+      "docQuote": "Most production security incidents stem from default configurations that are too permissive.",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "delegate",
+      "term": "delegate sth to sb/sth",
+      "forms": [
+        "delegates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/ˈdel.ɪ.ɡeɪt/",
+      "usIpa": "/ˈdel.ə.ɡeɪt/",
+      "enDef": "to hand over responsibility for a function such as identity verification to an external specialized system",
+      "zhDef": "委托；委派（将认证等职责交由外部系统处理）",
+      "example": "Kubernetes delegates human user authentication to external OIDC identity providers like Okta.",
+      "docQuote": "Kubernetes does not have a built-in user database — it delegates authentication to external systems.",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "admission-control",
+      "term": "admission control",
+      "forms": [
+        "Admission Control",
+        "admission control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/ədˈmɪʃ.ən kənˈtrəʊl/",
+      "usIpa": "/ədˈmɪʃ.ən kənˈtroʊl/",
+      "enDef": "the API server pipeline stage that mutates or validates resource manifests after authorization and before persistence to etcd",
+      "zhDef": "准入控制（在持久化入 etcd 前对请求对象进行修改或校验的关卡）",
+      "example": "Policy engines like Kyverno plug into admission control to reject containers running as root.",
+      "docQuote": "Security in Kubernetes is not a single feature — it is a layered defense spanning authentication, authorization, admission control, runtime security, network segmentation, and supply chain integrity.",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "supply-chain-integrity",
+      "term": "supply chain integrity",
+      "forms": [
+        "supply chain integrity"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "RBAC, Admission & Cluster Security",
+      "ukIpa": "/səˈplaɪ tʃeɪn ɪnˈteɡ.rə.ti/",
+      "usIpa": "/səˈplaɪ tʃeɪn ɪnˈteɡ.rə.t̬i/",
+      "enDef": "assurance that container images, dependencies, and build artifacts are signed, uncorrupted, and free of tampered layers",
+      "zhDef": "供应链完整性（确保容器镜像与构建产物经过签名且未被篡改）",
+      "example": "Verifying Cosign image signatures at admission time protects supply chain integrity.",
+      "docQuote": "spanning authentication, authorization, admission control, runtime security, network segmentation, and supply chain integrity.",
+      "sourceModule": "06-RBAC-SECURITY"
+    },
+    {
+      "id": "observability",
+      "term": "observability",
+      "forms": [
+        "Observability",
+        "observability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability, Telemetry & Autoscaling",
+      "ukIpa": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+      "usIpa": "/əbˌzɝː.vəˈbɪl.ə.t̬i/",
+      "enDef": "the degree to which a distributed system's internal state can be inferred from its external metrics, logs, and traces",
+      "zhDef": "可观测性（通过指标、日志与链路追踪推断系统内部状态的能力）",
+      "example": "True observability lets on-call engineers pinpoint a tail-latency regression without SSHing into worker nodes.",
+      "docQuote": "Observability is your ability to understand the internal state of a system from its external outputs.",
+      "sourceModule": "07-OBSERVABILITY"
+    },
+    {
+      "id": "telemetry",
+      "term": "telemetry",
+      "forms": [
+        "telemetry"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Observability, Telemetry & Autoscaling",
+      "ukIpa": "/təˈlem.ə.tri/",
+      "usIpa": "/təˈlem.ə.tri/",
+      "enDef": "automated measurements, structured logs, and trace spans emitted by workloads and collected for diagnostics",
+      "zhDef": "遥测数据（自动采集并汇聚的指标、日志与追踪信号）",
+      "example": "OpenTelemetry collectors standardize telemetry pipelines across heterogeneous microservices.",
+      "docQuote": "Equally important is the skill of debugging — systematically diagnosing problems using kubectl and cluster telemetry.",
+      "sourceModule": "07-OBSERVABILITY"
+    },
+    {
+      "id": "scrape",
+      "term": "scrape sth",
+      "forms": [
+        "scrapes",
+        "Scrapes",
+        "scrape"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability, Telemetry & Autoscaling",
+      "ukIpa": "/skreɪp/",
+      "usIpa": "/skreɪp/",
+      "enDef": "to periodically pull time-series metrics over HTTP from target /metrics endpoints",
+      "zhDef": "抓取（Prometheus 定时拉取目标服务暴露的指标端点）",
+      "example": "Prometheus scrapes kubelet cAdvisor endpoints every fifteen seconds to track container memory working sets.",
+      "docQuote": "Prometheus scrapes /metrics endpoints from your services.",
+      "sourceModule": "07-OBSERVABILITY"
+    },
+    {
+      "id": "instrumentation",
+      "term": "instrumentation",
+      "forms": [
+        "instrumentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability, Telemetry & Autoscaling",
+      "ukIpa": "/ˌɪn.strə.menˈteɪ.ʃən/",
+      "usIpa": "/ˌɪn.strə.menˈteɪ.ʃən/",
+      "enDef": "code or SDK hooks added to an application to emit custom counters, histograms, and distributed trace spans",
+      "zhDef": "埋点；可观测性插桩",
+      "example": "Adding OpenTelemetry HTTP instrumentation reveals exactly which downstream SQL query stalled.",
+      "docQuote": "└── Application /metrics (custom instrumentation)",
+      "sourceModule": "07-OBSERVABILITY"
+    },
+    {
+      "id": "baseline",
+      "term": "baseline",
+      "forms": [
+        "baseline"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Observability, Telemetry & Autoscaling",
+      "ukIpa": "/ˈbeɪs.laɪn/",
+      "usIpa": "/ˈbeɪs.laɪn/",
+      "enDef": "a normal historical reference level of traffic or resource usage used to detect anomalous spikes",
+      "zhDef": "基线；基准参考值",
+      "example": "Alert rules trigger whenever API server request rates jump above twice the seven-day baseline.",
+      "docQuote": "Spike > 2x baseline",
+      "sourceModule": "07-OBSERVABILITY"
+    },
+    {
+      "id": "throttling",
+      "term": "throttling",
+      "forms": [
+        "throttling",
+        "Throttling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations & Resource Discipline",
+      "ukIpa": "/ˈθrɒt.lɪŋ/",
+      "usIpa": "/ˈθrɑːt.lɪŋ/",
+      "enDef": "the kernel's enforcement of CFS CPU quota caps that pauses container threads until the next scheduling period, causing tail latency",
+      "zhDef": "CPU 限流节流（触及 CFS 配额上限导致线程被暂停并引发延迟抖动）",
+      "example": "Removing hard CPU limits eliminated p99 latency spikes caused by cgroup throttling.",
+      "docQuote": "CPU limits cause throttling even when the node",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "preempt",
+      "term": "preempt sb/sth",
+      "forms": [
+        "preempted",
+        "preempt"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Production Operations & Resource Discipline",
+      "ukIpa": "/priːˈempt/",
+      "usIpa": "/priːˈempt/",
+      "enDef": "to evict lower-priority pods from a saturated node to make room for a higher-priority workload",
+      "zhDef": "抢占（高优先级 Pod 驱逐低优先级 Pod 以腾出节点资源）",
+      "example": "Critical ingress controllers carry a high PriorityClass so batch jobs can never preempt them.",
+      "docQuote": "# Critical system components (never preempted)",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "multi-tenant",
+      "term": "multi-tenant",
+      "forms": [
+        "Multi-tenant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations & Resource Discipline",
+      "ukIpa": "/ˌmʌl.tiˈten.ənt/",
+      "usIpa": "/ˌmʌl.t̬iˈten.ənt/",
+      "enDef": "hosting multiple independent customers or teams on a shared cluster with strict namespace, quota, and network isolation",
+      "zhDef": "多租户的（多团队或客户共享同一集群并实施强隔离的）",
+      "example": "Multi-tenant SaaS clusters pair per-tenant namespaces with default-deny NetworkPolicies.",
+      "docQuote": "| Per-tenant      | `tenant-acme`, `tenant-globex` | Multi-tenant SaaS            |",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "just-in-time",
+      "term": "just-in-time",
+      "forms": [
+        "just-in-time"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Operations & Resource Discipline",
+      "ukIpa": "/ˌdʒʌst ɪn ˈtaɪm/",
+      "usIpa": "/ˌdʒʌst ɪn ˈtaɪm/",
+      "enDef": "provisioned dynamically at the exact moment pending pods require capacity rather than pre-warmed in static pools",
+      "zhDef": "即时按需的（在 Pod 调度阻塞时实时置备算力节点的）",
+      "example": "Karpenter excels at just-in-time GPU node provisioning when ML training jobs enter Pending.",
+      "docQuote": "└── Karpenter for just-in-time provisioning",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "maturity",
+      "term": "maturity",
+      "forms": [
+        "maturity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Production Operations & Resource Discipline",
+      "ukIpa": "/məˈtʃʊə.rə.ti/",
+      "usIpa": "/məˈtʊr.ə.t̬i/",
+      "enDef": "the degree of battle-tested reliability, automation, and operational discipline achieved by a platform",
+      "zhDef": "成熟度（平台在稳定性、自动化与运维规范上的完善程度）",
+      "example": "Production readiness depends far more on operational maturity than on adopting bleeding-edge alpha APIs.",
+      "docQuote": "The gap is not in features — it is in reliability, security, operational maturity, and cost discipline.",
+      "sourceModule": "08-PRODUCTION-PATTERNS"
+    },
+    {
+      "id": "self-healing",
+      "term": "self-healing",
+      "forms": [
+        "Self-healing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Helm Packaging & Operator Automation",
+      "ukIpa": "/ˌselfˈhiː.lɪŋ/",
+      "usIpa": "/ˌselfˈhiː.lɪŋ/",
+      "enDef": "capable of automatically detecting failures, failing over replicas, and restoring healthy cluster state without human intervention",
+      "zhDef": "自愈的（自动检测故障并恢复健康状态而无需人工介入的）",
+      "example": "Database operators encode self-healing failover runbooks directly into Go reconciliation controllers.",
+      "docQuote": "Self-healing",
+      "sourceModule": "09-HELM-OPERATORS"
+    },
+    {
+      "id": "encode",
+      "term": "encode sth into sth",
+      "forms": [
+        "encode"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Helm Packaging & Operator Automation",
+      "ukIpa": "/ɪnˈkəʊd/",
+      "usIpa": "/ɪnˈkoʊd/",
+      "enDef": "to formalize human operational procedures and domain rules into executable controller logic",
+      "zhDef": "编码固化；将运维知识程序化",
+      "example": "Operators encode DBA backup and minor-version upgrade procedures into declarative CRDs.",
+      "docQuote": "Operators extend Kubernetes itself — they encode human operational knowledge into software that automates complex application lifecycle management.",
+      "sourceModule": "09-HELM-OPERATORS"
+    },
+    {
+      "id": "truncate",
+      "term": "truncate sth",
+      "forms": [
+        "Truncated",
+        "Truncate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Helm Packaging & Operator Automation",
+      "ukIpa": "/trʌŋˈkeɪt/",
+      "usIpa": "/ˈtrʌŋ.keɪt/",
+      "enDef": "to shorten a generated resource name or string to fit a strict character-length limit such as 63 DNS label bytes",
+      "zhDef": "截断（按长度上限裁剪字符串以符合 DNS 标签等规范）",
+      "example": "Helm helper templates truncate release names to sixty-three characters so Kubernetes label validation succeeds.",
+      "docQuote": "Truncated to 63 chars (K8s name length limit).",
+      "sourceModule": "09-HELM-OPERATORS"
+    }
+  ]
+}

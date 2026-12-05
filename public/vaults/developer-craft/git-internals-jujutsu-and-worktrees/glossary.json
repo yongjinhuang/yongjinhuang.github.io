@@ -1,0 +1,864 @@
+{
+  "category": "git-internals-jujutsu-and-worktrees",
+  "title": "Git Internals, Worktrees & Jujutsu Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Git Merkle-DAG objects, packfile delta chains, APFS Copy-on-Write worktrees, stacked diffs, and Jujutsu algebraic conflict resolution.",
+  "entries": [
+    {
+      "id": "porcelain",
+      "term": "porcelain",
+      "forms": [
+        "porcelain",
+        "Porcelain"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Git Architecture",
+      "ukIpa": "/ˈpɔː.səl.ɪn/",
+      "usIpa": "/ˈpɔːr.səl.ɪn/",
+      "enDef": "high-level, user-facing Git commands (such as checkout, stash, and commit) built atop low-level plumbing commands",
+      "zhDef": "上层交互命令（相对于底层 plumbing 的瓷器命令）",
+      "example": "Classic Git porcelain assumes a single human working inside one mutable directory.",
+      "docQuote": "Classic Git porcelain—designed in 2005 around one human, one mutable working directory, and one `.git/index` lockfile—collapses under parallel agentic mutation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "content-addressable",
+      "term": "content-addressable",
+      "forms": [
+        "content-addressable",
+        "Content-Addressable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Git Architecture",
+      "ukIpa": "/ˈkɒn.tent əˈdres.ə.bəl/",
+      "usIpa": "/ˈkɑːn.tent əˈdres.ə.bəl/",
+      "enDef": "storing and retrieving objects by a cryptographic hash computed directly from their raw contents",
+      "zhDef": "内容寻址的（以文件内容的哈希值作为唯一存储键）",
+      "example": "Git's content-addressable object store deduplicates identical files across directories automatically.",
+      "docQuote": "This five-part reference dissects Git's content-addressable storage engine from raw zlib-compressed Merkle objects and packfile delta chains up through **parallel `git worktree` fleets** (backed by APFS Copy-on-Write reflinks and deterministic port hashing), **stacked diffs & automated `git bisect`**, and **Jujutsu (`jj`)**, a Git-compatible VCS engineered around indexless `@` commits, algebraic conflict trees, and transactional operation logs.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mutable",
+      "term": "mutable",
+      "forms": [
+        "mutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Git Architecture",
+      "ukIpa": "/ˈmjuː.tə.bəl/",
+      "usIpa": "/ˈmjuː.t̬ə.bəl/",
+      "enDef": "capable of being modified, overwritten, or reassigned in place",
+      "zhDef": "可变的；可原地修改的",
+      "example": "Branch refs are lightweight mutable pointers to immutable commit objects.",
+      "docQuote": "Classic Git porcelain—designed in 2005 around one human, one mutable working directory, and one `.git/index` lockfile—collapses under parallel agentic mutation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "quadratic",
+      "term": "quadratic",
+      "forms": [
+        "quadratically"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Concurrency & Isolation",
+      "ukIpa": "/kwɒˈdræt.ɪk/",
+      "usIpa": "/kwɑːˈdræt̬.ɪk/",
+      "enDef": "growing in proportion to the square of the number of concurrent agents or items",
+      "zhDef": "二次方级增长的；平方级放大的",
+      "example": "Pairwise index-lock collisions scale quadratically as more agents share one working tree.",
+      "docQuote": "When $N$ parallel agents execute edit-build-commit loops inside one working copy at mutation rate $\\lambda$ (operations/minute) with lock or dirty-tree window $\\tau$ (minutes), pairwise interference scales quadratically with $\\binom{N}{2}$:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contamination",
+      "term": "contamination",
+      "forms": [
+        "Contamination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Concurrency & Isolation",
+      "ukIpa": "/kənˌtæm.ɪˈneɪ.ʃən/",
+      "usIpa": "/kənˌtæm.əˈneɪ.ʃən/",
+      "enDef": "unintended mixing of uncommitted edits from one task or branch into another",
+      "zhDef": "串扰污染（未提交改动混入另一分支）",
+      "example": "Running two agents in one directory leads to cross-branch AST contamination.",
+      "docQuote": "- **Cross-Branch AST Contamination**: Agent A edits `src/auth.ts` while Agent B runs `git checkout -b fix/billing`.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hunk",
+      "term": "hunk",
+      "forms": [
+        "hunks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Git Architecture",
+      "ukIpa": "/hʌŋk/",
+      "usIpa": "/hʌŋk/",
+      "enDef": "a contiguous block of added, removed, or modified lines inside a unified diff",
+      "zhDef": "差异代码块（diff 中的连续变更片段）",
+      "example": "Jujutsu's absorb command routes each dirty hunk back to the ancestor commit that last touched those lines.",
+      "docQuote": "Non-conflicting dirty hunks ride silently into `fix/billing` and get committed into the wrong PR.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "colocated",
+      "term": "colocated",
+      "forms": [
+        "Colocated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/ˌkəʊ.ləʊˈkeɪ.tɪd/",
+      "usIpa": "/ˌkoʊ.loʊˈkeɪ.t̬ɪd/",
+      "enDef": "stored side by side in the same repository directory, sharing `.git` and `.jj` metadata seamlessly",
+      "zhDef": "共置的（与 .git 共存于同一目录双向同步）",
+      "example": "A colocated Jujutsu repository lets you use jj locally while keeping standard Git compatibility for CI.",
+      "docQuote": "| **Working Copy Model** | 1 mutable tree + `.git/index` staging area | $N$ isolated sibling trees sharing 1 `.bare/objects` store | Every working copy **is** a real commit (`@`); zero staging index |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "halt",
+      "term": "halt",
+      "forms": [
+        "Halts",
+        "halts",
+        "halt",
+        "halting"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/hɔːlt/",
+      "usIpa": "/hɑːlt/",
+      "enDef": "to stop abruptly mid-operation, requiring manual intervention before proceeding",
+      "zhDef": "中断；卡停",
+      "example": "Unlike Git, Jujutsu never halts mid-rebase when commits collide.",
+      "docQuote": "| **Conflict Semantics** | Halts mid-rebase; injects `<<<<<<<` text markers | Halts per-worktree rebase (`rebase-merge/`) | **First-class algebraic trees** ($A - O + B$); stack rebases never halt |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reversible",
+      "term": "reversible",
+      "forms": [
+        "reversible"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/rɪˈvɜː.sə.bəl/",
+      "usIpa": "/rɪˈvɝː.sə.bəl/",
+      "enDef": "capable of being undone or restored to a previous state",
+      "zhDef": "可逆的；可恢复的",
+      "example": "Almost any botched rebase is reversible via the reflog before garbage collection runs.",
+      "docQuote": "Every \"destructive\" Git mistake—a botched interactive rebase, an accidental `git reset --hard`, or a force-pushed branch—becomes reversible once you stop thinking of Git as a sequence of diffs and view it as what `.git/objects` actually implements: an **append-only, content-addressable Merkle Directed Acyclic Graph (DAG)** paired with lightweight mutable 41-byte pointer files (`refs/`) and a local mutation journal (`logs/`).",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "uninterpreted",
+      "term": "uninterpreted",
+      "forms": [
+        "uninterpreted"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/ˌʌn.ɪnˈtɜː.prɪ.tɪd/",
+      "usIpa": "/ˌʌn.ɪnˈtɝː.prə.t̬ɪd/",
+      "enDef": "stored as raw bytes without parsing filenames, metadata, or semantic structure",
+      "zhDef": "未经解析的；纯原始字节流的",
+      "example": "A Git blob holds raw uninterpreted file bytes and zero filename metadata.",
+      "docQuote": "| **`blob`** | Raw uninterpreted file bytes $P$ | Stores **zero** filename, directory, timestamp, or permission bits. Identical 10 MB files in 8 directories share **1** `blob` OID. |",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "cascade",
+      "term": "cascade",
+      "forms": [
+        "cascades",
+        "cascading"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/kæsˈkeɪd/",
+      "usIpa": "/kæsˈkeɪd/",
+      "enDef": "to propagate downward or upward through every dependent node in a chain",
+      "zhDef": "级联传导；连锁波及",
+      "example": "Amending a single character in an ancestor commit cascades new SHA hashes to every descendant.",
+      "docQuote": "Changing a commit timestamp or amending a typo by 1 byte produces a completely new commit OID and cascades to every descendant.",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "dereference",
+      "term": "dereference",
+      "forms": [
+        "Dereferences"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/diːˈref.ər.əns/",
+      "usIpa": "/diːˈref.ɚ.əns/",
+      "enDef": "to follow a symbolic pointer or reference to obtain the underlying object or address it points to",
+      "zhDef": "解引用（顺着指针读取目标对象）",
+      "example": "Git dereferences HEAD to find the current branch ref and commit OID.",
+      "docQuote": "- **`HEAD` (Last Commit Tree)**: Dereferences `.git/HEAD` (`ref: refs/heads/main`) $\\to$ commit OID $\\to$ root `tree` OID. Immutable snapshot.",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "clobber",
+      "term": "clobber",
+      "forms": [
+        "clobber"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/ˈklɒb.ər/",
+      "usIpa": "/ˈklɑː.bɚ/",
+      "enDef": "to overwrite or destroy existing uncommitted data or files accidentally",
+      "zhDef": "覆盖破坏；冲掉（未提交的本地修改）",
+      "example": "Prefer git reset --keep so Git refuses to clobber files with uncommitted local edits.",
+      "docQuote": "`--keep` resets clean tracked files to `<commit>` while refusing to clobber any file with uncommitted local edits.",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "consolidate",
+      "term": "consolidate",
+      "forms": [
+        "consolidate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/kənˈsɒl.ɪ.deɪt/",
+      "usIpa": "/kənˈsɑː.lə.deɪt/",
+      "enDef": "to combine many scattered loose objects into a single compact, indexed packfile",
+      "zhDef": "合并归整；打包压缩",
+      "example": "Git maintenance runs periodically to consolidate loose objects into delta-compressed packfiles.",
+      "docQuote": "`git gc` and `git maintenance` consolidate loose objects into `.git/objects/pack/pack-<sha>.pack` paired with `.idx` v2:",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "cumulative",
+      "term": "cumulative",
+      "forms": [
+        "cumulative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/ˈkjuː.mjʊ.lə.tɪv/",
+      "usIpa": "/ˈkjuː.mjə.lə.t̬ɪv/",
+      "enDef": "increasing by successive additions; representing a running total up to a given point",
+      "zhDef": "累积的；累加的",
+      "example": "The packfile fanout table stores cumulative object counts for each two-hex-digit prefix.",
+      "docQuote": "A 1,024-byte header stores cumulative counts for first-byte prefixes `0x00`..`0xff`, slicing binary search space over $N$ objects to $N/256$ before $O(\\log_2(N/256))$ comparisons locate the 64-bit `.pack` offset.",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "prune",
+      "term": "prune",
+      "forms": [
+        "pruning",
+        "prune"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/pruːn/",
+      "usIpa": "/pruːn/",
+      "enDef": "to trim away unreachable branches, stale worktree metadata, or impossible search paths",
+      "zhDef": "修剪；剪枝（清理过期引用或跳过无效图遍历）",
+      "example": "Topological generation numbers let Git prune unnecessary ancestry walks during log queries.",
+      "docQuote": "`.git/objects/info/commit-graph` stores pre-parsed parent arrays, **topological generation numbers** $G(c) = 1 + \\max_{p \\in \\text{parents}(c)} G(p)$ (pruning reachability walks whenever $G(u) < G(v)$), and Murmur3 Bloom filters over modified paths per commit—accelerating `git log -- path/to/module.ts` by $10\\times\\text{--}40\\times$.",
+      "sourceModule": "01-GIT-OBJECT-DAG-PACKFILES-AND-REFLOG-SURGERY"
+    },
+    {
+      "id": "sibling",
+      "term": "sibling",
+      "forms": [
+        "sibling",
+        "Sibling"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/ˈsɪb.lɪŋ/",
+      "usIpa": "/ˈsɪb.lɪŋ/",
+      "enDef": "located at the same parent directory level rather than nested inside another repository folder",
+      "zhDef": "同级兄弟目录的",
+      "example": "Always place agent worktrees in a sibling directory rather than nesting them inside the main repo.",
+      "docQuote": "Keep your primary repository at `~/code/app` on `main`, and spawn agent worktrees in a dedicated sibling folder `~/code/app-wt/<agent-slug>`:",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "invert",
+      "term": "invert",
+      "forms": [
+        "inverted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/ɪnˈvɜːt/",
+      "usIpa": "/ɪnˈvɝːt/",
+      "enDef": "to reverse the direction of a diff or relationship so additions appear as deletions",
+      "zhDef": "反转；颠倒（产生反向 diff）",
+      "example": "Sharing one branch across two worktrees makes the second tree look like an inverted diff.",
+      "docQuote": "Worktree B's `.git/index` and working files would immediately appear as an **inverted diff reverting Worktree A's commit**.",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "detach",
+      "term": "detach",
+      "forms": [
+        "detached",
+        "detach"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/dɪˈtætʃ/",
+      "usIpa": "/dɪˈtætʃ/",
+      "enDef": "to point HEAD directly to a raw commit hash instead of a named branch reference",
+      "zhDef": "游离（将 HEAD 直接指向提交而非分支）",
+      "example": "Spawn read-only review worktrees with --detach so they never lock a branch ref.",
+      "docQuote": "For read-only inspection, benchmarking, or review agents against `main`, bypass branch locking with **`--detach`**:",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "omit",
+      "term": "omit",
+      "forms": [
+        "omits"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/əʊˈmɪt/",
+      "usIpa": "/oʊˈmɪt/",
+      "enDef": "to leave out or fail to include an expected configuration or step",
+      "zhDef": "省略；遗漏未配置",
+      "example": "A bare clone omits the default remote fetch refspec unless you configure it explicitly.",
+      "docQuote": "# CRITICAL FIX: git clone --bare omits remote fetch refspecs by default!",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "teardown",
+      "term": "teardown",
+      "forms": [
+        "teardown"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/ˈteə.daʊn/",
+      "usIpa": "/ˈter.daʊn/",
+      "enDef": "clean removal and de-registration of temporary directories, containers, or worktrees after a task",
+      "zhDef": "拆解清理；销毁回收",
+      "example": "Automate worktree teardown right after a pull request merges.",
+      "docQuote": "# Clean teardown after PR merge (deletes directory + unregisters .git/worktrees/<id>)",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "extent",
+      "term": "extent",
+      "forms": [
+        "extent",
+        "extents"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Worktrees & Isolation",
+      "ukIpa": "/ɪkˈstent/",
+      "usIpa": "/ɪkˈstent/",
+      "enDef": "a contiguous block range allocated on a Copy-on-Write filesystem that can be shared across cloned files",
+      "zhDef": "盘区（写时复制文件系统中共享的连续数据块范围）",
+      "example": "APFS clonefile duplicates node_modules via Copy-on-Write extent sharing in 250ms.",
+      "docQuote": "Instead, clone dependency directories using **filesystem Copy-on-Write (CoW) extent sharing**:",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Isolation",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "competition between multiple concurrent processes for an exclusive lock or shared resource",
+      "zhDef": "锁竞争；资源争用",
+      "example": "Dedicated worktrees eliminate .git/index.lock contention across parallel agents.",
+      "docQuote": "Spawn parallel agent worktrees, commit independently without `.git/index.lock` contention, trigger Copy-on-Write extent splits, and test Git's branch-checkout lock guard live on the spatial pointer graph.",
+      "sourceModule": "02-GIT-WORKTREES-FOR-PARALLEL-AI-AGENTS"
+    },
+    {
+      "id": "strand",
+      "term": "strand",
+      "forms": [
+        "stranded"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Stacked Diffs & Rebasing",
+      "ukIpa": "/strænd/",
+      "usIpa": "/strænd/",
+      "enDef": "to leave dependent upper branches pointing at obsolete, orphaned parent commits after a rewrite",
+      "zhDef": "搁浅；使遗留在旧基线之上",
+      "example": "Amending the bottom PR without --update-refs leaves upper branches stranded on old SHAs.",
+      "docQuote": "Historically, amending review feedback in `stack/01-schema` rewrote its SHA (`c1` $\\to$ `c1'`) and stranded upper branches (`02`, `03`, `04`) on orphaned ancestors.",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "orphan",
+      "term": "orphan",
+      "forms": [
+        "orphaned"
+      ],
+      "pos": "verb [T] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Stacked Diffs & Rebasing",
+      "ukIpa": "/ˈɔː.fən/",
+      "usIpa": "/ˈɔːr.fən/",
+      "enDef": "detached from the active branch lineage after an ancestor commit is rewritten",
+      "zhDef": "孤立的；脱离主干血缘的",
+      "example": "Orphaned commits stay recoverable in the reflog until expiration.",
+      "docQuote": "and stranded upper branches (`02`, `03`, `04`) on orphaned ancestors.",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "transplant",
+      "term": "transplant",
+      "forms": [
+        "Transplant"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Stacked Diffs & Rebasing",
+      "ukIpa": "/trænsˈplɑːnt/",
+      "usIpa": "/trænsˈplænt/",
+      "enDef": "to lift a range of commits cleanly from an old base and replay them onto a new target commit",
+      "zhDef": "移植；嫁接（变基搬运提交区间）",
+      "example": "Use git rebase --onto to transplant upper stack commits after GitHub squash-merges the base.",
+      "docQuote": "# Transplant commits (stack/01-schema..stack/04-ui] directly onto origin/main",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "logarithmic",
+      "term": "logarithmic",
+      "forms": [
+        "logarithmic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Debugging & Bisection",
+      "ukIpa": "/ˌlɒɡ.əˈrɪð.mɪk/",
+      "usIpa": "/ˌlɑː.ɡəˈrɪð.mɪk/",
+      "enDef": "scaling in $O(\\log N)$ steps so even huge ranges take only a handful of probes",
+      "zhDef": "对数级的（二分查找步数）",
+      "example": "Git bisect finds a regression across 32,768 commits in just 15 logarithmic probes.",
+      "docQuote": "Given a known-good commit $c_{\\text{good}}$ ($f(c_{\\text{good}}) = 0$) and a broken commit $c_{\\text{bad}}$ ($f(c_{\\text{bad}}) = 1$) separated by $N$ commits, `git bisect` locates the **exact first bad commit** $c^*$ in logarithmic steps:",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "unattended",
+      "term": "unattended",
+      "forms": [
+        "Unattended"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Debugging & Bisection",
+      "ukIpa": "/ˌʌn.əˈten.dɪd/",
+      "usIpa": "/ˌʌn.əˈten.dɪd/",
+      "enDef": "running automatically from start to finish without human supervision or manual input",
+      "zhDef": "无人值守自动运行的",
+      "example": "Returning exit 125 on broken builds is essential for unattended git bisect runs.",
+      "docQuote": "### Exit-Code Contract for Unattended `git bisect run`",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "culprit",
+      "term": "culprit",
+      "forms": [
+        "culprit"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Debugging & Bisection",
+      "ukIpa": "/ˈkʌl.prɪt/",
+      "usIpa": "/ˈkʌl.prɪt/",
+      "enDef": "the specific commit or code change responsible for introducing a regression",
+      "zhDef": "罪魁祸首（引入 Bug 的那个提交）",
+      "example": "Four binary probes isolated the exact culprit commit in under two minutes.",
+      "docQuote": "Switch between **Stacked-Diff Rebase** (compare `--update-refs` OFF vs ON during mid-stack amends) and **`git bisect run` Binary Search** (plant a bug anywhere in a 16-commit DAG containing an `exit 125` broken build and watch $\\lceil \\log_2 16 \\rceil = 4$ probes isolate the culprit).",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "poisoned",
+      "term": "poisoned",
+      "forms": [
+        "poisoned"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Stacked Diffs & Rebasing",
+      "ukIpa": "/ˈpɔɪ.zənd/",
+      "usIpa": "/ˈpɔɪ.zənd/",
+      "enDef": "corrupted with a bad cached value that repeatedly causes silent failures when replayed",
+      "zhDef": "被污染的（缓存中记录了错误冲突解法的）",
+      "example": "Run git rerere forget to purge a poisoned conflict resolution from rr-cache.",
+      "docQuote": "Purge a poisoned cache entry via:",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "lazily",
+      "term": "lazily",
+      "forms": [
+        "lazily"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Monorepo Performance",
+      "ukIpa": "/ˈleɪ.zɪ.li/",
+      "usIpa": "/ˈleɪ.zɪ.li/",
+      "enDef": "on demand only when actually accessed, rather than eagerly upfront",
+      "zhDef": "惰性按需地（用到时才拉取）",
+      "example": "Blobless clones fetch file contents lazily only for paths you check out.",
+      "docQuote": "| **Clone Network I/O** | Downloads every historical blob ($50\\text{ GB}+$) | `git clone --filter=blob:none <url>` | Downloads commits + trees only; fetches blobs lazily on checkout ($8\\times\\text{--}15\\times$ smaller) |",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "materialize",
+      "term": "materialize",
+      "forms": [
+        "Materializes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Monorepo Performance",
+      "ukIpa": "/məˈtɪə.ri.ə.laɪz/",
+      "usIpa": "/məˈtɪr.i.ə.laɪz/",
+      "enDef": "to write and populate actual files onto the working-tree filesystem from Git objects",
+      "zhDef": "物化落盘（将对象树展开为工作区实体文件）",
+      "example": "Cone-mode sparse checkout materializes only the packages your team actively edits.",
+      "docQuote": "| **Working Tree Size** | Materializes $10^6$ files into `.git/index` | `git sparse-checkout set --cone apps/web packages/ui` | Sets `SKIP_WORKTREE` bit via $O(d)$ directory prefix hash lookups |",
+      "sourceModule": "03-STACKED-DIFFS-BISECT-RERERE-AND-MONOREPOS"
+    },
+    {
+      "id": "leaky-abstraction",
+      "term": "leaky abstraction",
+      "forms": [
+        "leaky 2005 abstractions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/ˈliː.ki æbˈstræk.ʃən/",
+      "usIpa": "/ˈliː.ki æbˈstræk.ʃən/",
+      "enDef": "a software interface that exposes awkward internal implementation details or edge cases to the user",
+      "zhDef": "渗漏抽象（被迫暴露底层复杂实现细节的设计缺陷）",
+      "example": "Jujutsu eliminates Git's leaky abstractions around the staging index and mid-rebase lock states.",
+      "docQuote": "**Jujutsu (`jj`)**—originated at Google and backed directly by standard `.git/objects` repositories—replaces Git's leaky 2005 abstractions (the `.git/index` staging area, textual conflict markers halting rebases, fragile per-branch reflogs, and `index.lock` contention) with three unifying primitives: **Working-Copy-is-a-Commit (`@`)**, **first-class commutative conflict algebra**, and a **lock-free transactional Operation Log (`jj op log`)**.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "unifying",
+      "term": "unifying",
+      "forms": [
+        "unifying"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/ˈjuː.nɪ.faɪ.ɪŋ/",
+      "usIpa": "/ˈjuː.nə.faɪ.ɪŋ/",
+      "enDef": "bringing multiple separate concepts together into one coherent, simpler model",
+      "zhDef": "统一的；统摄全局的",
+      "example": "Treating the working copy as a commit is Jujutsu's central unifying primitive.",
+      "docQuote": "with three unifying primitives: **Working-Copy-is-a-Commit (`@`)**, **first-class commutative conflict algebra**, and a **lock-free transactional Operation Log (`jj op log`)**.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "denote",
+      "term": "denote",
+      "forms": [
+        "denoted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/dɪˈnəʊt/",
+      "usIpa": "/dɪˈnoʊt/",
+      "enDef": "to represent or stand as the symbol for a specific concept",
+      "zhDef": "表示；指代（符号记法）",
+      "example": "In Jujutsu revsets, the current working-copy commit is denoted by @.",
+      "docQuote": "Every time you run any `jj` command, Jujutsu automatically snapshots modified POSIX files into the current working-copy commit denoted **`@`** (bounded by `snapshot.max-new-file-size = \"1MiB\"`).",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "cease",
+      "term": "cease",
+      "forms": [
+        "cease"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/siːs/",
+      "usIpa": "/siːs/",
+      "enDef": "to stop happening or existing altogether",
+      "zhDef": "停止；不复存在",
+      "example": "Once working copies are auto-snapshotted commits, unstaged-change errors cease to exist.",
+      "docQuote": "Consequently, `git add`, `git stash`, and `\"error: cannot pull with rebase: You have unstaged changes\"` cease to exist.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "syntactically",
+      "term": "syntactically",
+      "forms": [
+        "syntactically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/sɪnˈtæk.tɪ.kəl.i/",
+      "usIpa": "/sɪnˈtæk.tɪ.kəl.i/",
+      "enDef": "with respect to character format, grammar, or valid token syntax",
+      "zhDef": "在语法格式上",
+      "example": "Reverse-hex Change IDs use letters k–z so they never collide syntactically with hex commit SHAs.",
+      "docQuote": "Encoded in `k`–`z` so prefixes never collide syntactically with hex SHAs.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "commutative",
+      "term": "commutative",
+      "forms": [
+        "commutative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/kəˈmjuː.tə.tɪv/",
+      "usIpa": "/kəˈmjuː.t̬ə.t̬ɪv/",
+      "enDef": "giving the exact same result regardless of the order in which terms are combined",
+      "zhDef": "可交换的（满足交换律的）",
+      "example": "Jujutsu models merges as a commutative algebraic group over tree snapshots.",
+      "docQuote": "Jujutsu generalizes trees into a **commutative algebraic group** (alternating multisets of positive added trees and negative subtracted base trees).",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "associative",
+      "term": "associative",
+      "forms": [
+        "associative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/əˈsəʊ.si.ə.tɪv/",
+      "usIpa": "/əˈsoʊ.ʃi.eɪ.t̬ɪv/",
+      "enDef": "yielding the same result regardless of how consecutive operations are grouped",
+      "zhDef": "满足结合律的",
+      "example": "Because algebraic tree addition is associative, multi-commit stack rebases compose cleanly.",
+      "docQuote": "Because term addition is **associative and commutative**:",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "divergent",
+      "term": "divergent",
+      "forms": [
+        "divergent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/daɪˈvɜː.dʒənt/",
+      "usIpa": "/daɪˈvɝː.dʒənt/",
+      "enDef": "splitting into two or more different branches from a common ancestor state",
+      "zhDef": "分叉的；产生分支的",
+      "example": "Concurrent jj processes merge divergent operation-log entries automatically on the next command.",
+      "docQuote": "if two processes write concurrent operations $O_1$ and $O_2$ off parent $O_0$, the next `jj` invocation automatically merges the divergent operation DAG!",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "throwaway",
+      "term": "throwaway",
+      "forms": [
+        "throwaway"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/ˈθrəʊ.ə.weɪ/",
+      "usIpa": "/ˈθroʊ.ə.weɪ/",
+      "enDef": "created quickly for temporary experimentation without needing a permanent name",
+      "zhDef": "临时随手建的（无需起名）",
+      "example": "Anonymous heads in Jujutsu free you from inventing throwaway branch names for quick experiments.",
+      "docQuote": "This lets you branch freely off any commit (`jj new <change-id>`) without inventing throwaway branch names.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "botched",
+      "term": "botched",
+      "forms": [
+        "botched"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Git Internals & Recovery",
+      "ukIpa": "/bɒtʃt/",
+      "usIpa": "/bɑːtʃt/",
+      "enDef": "carried out badly or clumsily, leaving the repository in a broken state",
+      "zhDef": "搞砸的；操作失误弄乱的",
+      "example": "Run jj undo to reverse any botched rebase or absorb atomically.",
+      "docQuote": "# Undo ANY botched rebase, fetch, or absorb atomically",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "unwind",
+      "term": "unwind",
+      "forms": [
+        "unwind"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/ʌnˈwaɪnd/",
+      "usIpa": "/ʌnˈwaɪnd/",
+      "enDef": "to step backward through recorded operations to restore an earlier clean state",
+      "zhDef": "回滚解开；逐层退回",
+      "example": "You can unwind any sequence of operations in seconds using jj op log and jj undo.",
+      "docQuote": "resolve the base commit to watch algebraic propagation clear all descendants, and unwind history with **`jj undo`**.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "atomic",
+      "term": "atomic",
+      "forms": [
+        "atomic",
+        "atomically"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Jujutsu VCS",
+      "ukIpa": "/əˈtɒm.ɪk/",
+      "usIpa": "/əˈtɑː.mɪk/",
+      "enDef": "completing either entirely as a single indivisible operation or not taking effect at all",
+      "zhDef": "原子性的（不可分割、要么全成要么全回滚的）",
+      "example": "Jujutsu records every multi-commit rebase as a single atomic transaction in the operation log.",
+      "docQuote": "canceling the $(A - O + B)$ term across all 7 upper commits in a single atomic transaction.",
+      "sourceModule": "04-JUJUTSU-JJ-MODERN-VCS-ON-GIT-REPOS"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Jujutsu & Git Internals",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "lasting for only a short time before being replaced by a new hash on rebase or amend",
+      "zhDef": "短暂易逝的（随变基或修改即刻更替的临时提交哈希）",
+      "example": "A Jujutsu Change ID stays constant even as each rebase mints an ephemeral commit SHA.",
+      "docQuote": "| **Stable Identity** | Mutable branch ref $\\to$ ephemeral SHA | 1 locked branch ref per worktree (`HEAD`) | **Change ID** (`qpvuntsm`) survives rebases, amends, and squashes |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "thrashing",
+      "term": "thrashing",
+      "forms": [
+        "Thrashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Parallel Worktrees & Tooling",
+      "ukIpa": "/ˈθræʃ.ɪŋ/",
+      "usIpa": "/ˈθræʃ.ɪŋ/",
+      "enDef": "repeatedly wasting CPU and disk I/O rebuilding caches or swapping state because branches keep flipping",
+      "zhDef": "抖动颠簸（因频繁切换分支导致构建缓存反复失效重算）",
+      "example": "Isolating each agent in its own worktree eliminates language-server and build-daemon thrashing.",
+      "docQuote": "- **Build Daemon Thrashing**: `next dev`, `tsc --watch`, Cargo incremental caches, and language servers (`tsserver`, `rust-analyzer`) invalidate their entire dependency graphs whenever `HEAD` flips branches in place.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "invalidate",
+      "term": "invalidate",
+      "forms": [
+        "invalidate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Parallel Worktrees & Tooling",
+      "ukIpa": "/ɪnˈvæl.ɪ.deɪt/",
+      "usIpa": "/ɪnˈvæl.ə.deɪt/",
+      "enDef": "to render cached build artifacts or dependency graphs stale so they must be recomputed from scratch",
+      "zhDef": "使失效；清空缓存",
+      "example": "Flipping HEAD in a shared clone will invalidate incremental TypeScript and Rust caches.",
+      "docQuote": "- **Build Daemon Thrashing**: `next dev`, `tsc --watch`, Cargo incremental caches, and language servers (`tsserver`, `rust-analyzer`) invalidate their entire dependency graphs whenever `HEAD` flips branches in place.",
+      "sourceModule": "00-README"
+    }
+  ]
+}

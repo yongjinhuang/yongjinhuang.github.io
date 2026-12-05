@@ -1,0 +1,1684 @@
+{
+  "category": "database-runtime-internals",
+  "title": "Database & Runtime Internals Glossary",
+  "description": "Cambridge-grade bilingual lexicon of PostgreSQL MVCC and pgvector internals, distributed consistency protocols, Go and Python runtime schedulers, Linux eBPF observability, and Rust PyO3 zero-copy FFI.",
+  "entries": [
+    {
+      "id": "bifurcate",
+      "term": "bifurcate",
+      "forms": [
+        "bifurcated"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˈbaɪ.fə.keɪt/",
+      "usIpa": "/ˈbaɪ.fɚ.keɪt/",
+      "enDef": "to divide or split into two distinct branches, paths, or tiers",
+      "zhDef": "分化；一分为二（形成两个截然不同的层级或分支）",
+      "example": "AI code generation has bifurcated backend engineering into commodity CRUD assembly and deep systems optimization.",
+      "docQuote": "That shift has bifurcated backend engineering compensation and career leverage: commodity API assembly is automated, while engineers who understand **storage engine mechanics, distributed failure invariants, language runtime schedulers, kernel observability, and native FFI hot paths** hold an asymmetric advantage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "standardized, repetitive code or text reused across many modules with little or no alteration",
+      "zhDef": "样板代码；千篇一律的常规代码",
+      "example": "Code generators handle REST boilerplate well, freeing engineers to focus on transaction boundaries and tail latency.",
+      "docQuote": "In 2027, AI coding assistants generate CRUD endpoints, ORM migrations, and cloud boilerplate in seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "asymmetric",
+      "term": "asymmetric",
+      "forms": [
+        "asymmetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "usIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "enDef": "disproportionately weighted or unequal between two sides, often yielding outsized leverage for one party",
+      "zhDef": "不对称的（常指带来不成比例优势或杠杆效应的）",
+      "example": "Deep knowledge of kernel eBPF gives on-call engineers an asymmetric advantage during mysterious network stalls.",
+      "docQuote": "while engineers who understand **storage engine mechanics, distributed failure invariants, language runtime schedulers, kernel observability, and native FFI hot paths** hold an asymmetric advantage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mechanical-sympathy",
+      "term": "mechanical sympathy",
+      "forms": [
+        "mechanical sympathy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/məˈkæn.ɪ.kəl ˈsɪm.pə.θi/",
+      "usIpa": "/məˈkæn.ɪ.kəl ˈsɪm.pə.θi/",
+      "enDef": "an engineering mindset of designing software in harmony with the underlying hardware, memory hierarchy, and OS kernel mechanics",
+      "zhDef": "机械共情（顺应底层硬件、内存布局与操作系统内核机制进行软件设计的工程素养）",
+      "example": "Ordering struct fields to eliminate CPU cache-line padding is a textbook example of mechanical sympathy.",
+      "docQuote": "Moving from Senior (L5) to Staff+ (L6/L7) requires shifting from *API-level usage* to *mechanical sympathy*—understanding how abstractions map to disk pages, network packets, CPU caches, and kernel syscalls.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tail-latency-amplification",
+      "term": "tail-latency amplification",
+      "forms": [
+        "tail-latency amplification",
+        "tail amplification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/ˈteɪl ˌleɪ.tən.si ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˈteɪl ˌleɪ.tən.si ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "enDef": "the compounding probability that a top-level request experiences extreme slowness as it fans out across multiple independent downstream calls",
+      "zhDef": "尾延迟放大（请求扇出至多个下游调用时，高分位慢请求概率呈指数级放大的现象）",
+      "example": "Collapsing twenty sequential microservice RPCs into a single database CTE eliminates tail-latency amplification.",
+      "docQuote": "Recall the tail-latency amplification formula when a single user request fans out sequentially or in parallel to $n$ downstream calls, each with independent 99th-percentile failure/slowness probability $p = 0.01$:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortized",
+        "amortizing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/əˈmɔː.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread the fixed cost of an expensive operation across a large batch of items so the per-item overhead becomes negligible",
+      "zhDef": "摊销；平摊（将单次高昂开销分摊到批量操作中以降低均摊成本）",
+      "example": "Batching two thousand strings into one PyO3 call amortizes the FFI boundary overhead.",
+      "docQuote": "Trivial when amortized over a 1 ms batch; catastrophic if called inside a tight per-item Python loop of 1,000,000 iterations.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "monoculture",
+      "term": "monoculture",
+      "forms": [
+        "monoculture"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/ˈmɒn.əʊ.kʌl.tʃər/",
+      "usIpa": "/ˈmɑː.noʊ.kʌl.tʃɚ/",
+      "enDef": "reliance on a single uniform technology, language, or runtime across an entire organization",
+      "zhDef": "单一技术栈（整个团队或系统仅依赖同一种编程语言或运行时的生态格局）",
+      "example": "Rather than enforcing a strict language monoculture, platform teams pair Python AI orchestration with Rust hot paths.",
+      "docQuote": "Modern backend and AI platform teams rarely run a monoculture.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cascade",
+      "term": "cascade",
+      "forms": [
+        "Cascade",
+        "cascading"
+      ],
+      "pos": "verb [I] / noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/kæsˈkeɪd/",
+      "usIpa": "/kæsˈkeɪd/",
+      "enDef": "to propagate rapidly from one failing component through successive layers of a system, triggering widespread outage",
+      "zhDef": "级联传播；雪崩（局部故障沿调用链逐级扩散）",
+      "example": "Unbounded retry loops without strict timeout hierarchies can cascade a minor DB blip into a fleet-wide outage.",
+      "docQuote": "Two quantitative formulas prevent 80% of cascading microservice outages before a single line of code reaches production:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "forfeit",
+      "term": "forfeit",
+      "forms": [
+        "forfeit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Modeling & Invariants",
+      "ukIpa": "/ˈfɔː.fɪt/",
+      "usIpa": "/ˈfɔːr.fɪt/",
+      "enDef": "to lose or give up a valuable property, guarantee, or capability as a consequence of an action or design choice",
+      "zhDef": "丧失；放弃（因某种设计选择而失去原有的关键保障或能力）",
+      "example": "If you overwrite ledger balances in place, you forfeit any cryptographic or accounting audit trail.",
+      "docQuote": "When you mutate state in place without a log, you forfeit auditability, crash recovery, and lock-free read concurrency.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "a flow-control mechanism in which a saturated downstream consumer signals upstream producers to slow down or shed load",
+      "zhDef": "背压（下游消费能力饱和时向上游反馈限流或降载的控制机制）",
+      "example": "Without bounded worker queues and backpressure, a slow Postgres replica will cause API pods to OOMKill.",
+      "docQuote": "Every resource needs an explicit capacity limit, timeout, and backpressure signal.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pinpoint",
+      "term": "pinpoint",
+      "forms": [
+        "pinpoints"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Observability & Profiling",
+      "ukIpa": "/ˈpɪn.pɔɪnt/",
+      "usIpa": "/ˈpɪn.pɔɪnt/",
+      "enDef": "to locate or identify the exact position, cause, or source of a problem with high precision",
+      "zhDef": "精确定位；准确查明",
+      "example": "Continuous flamegraph profiling pinpoints the exact serialization loop responsible for 70% of CPU time.",
+      "docQuote": "M3 -.->|\"Profiling pinpoints hot paths for\"| M4",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "thrashing",
+      "term": "thrashing",
+      "forms": [
+        "thrashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage & Memory Systems",
+      "ukIpa": "/ˈθræʃ.ɪŋ/",
+      "usIpa": "/ˈθræʃ.ɪŋ/",
+      "enDef": "a degraded state in which a system spends most of its time paging data between RAM and disk rather than executing useful work",
+      "zhDef": "抖动；颠簸（内存与磁盘间频繁换页导致有效吞吐骤降的退化状态）",
+      "example": "Once the HNSW graph exceeds available RAM, random page faults trigger severe disk thrashing.",
+      "docQuote": "Requires index graph (`~34 GB` for FP16) resident in `shared_buffers` / OS page cache to avoid random disk thrashing.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tombstone",
+      "term": "tombstone",
+      "forms": [
+        "tombstoned",
+        "tombstone",
+        "Tombstone"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈtuːm.stəʊn/",
+      "usIpa": "/ˈtuːm.stoʊn/",
+      "enDef": "a marker placed on a superseded or deleted record in an append-only store so readers know it is no longer live",
+      "zhDef": "墓碑标记（在只增不改存储中标记旧记录或已删除记录失效的元数据）",
+      "example": "In MVCC heaps, updating a row appends a new tuple and leaves the prior version tombstoned with an xmax XID.",
+      "docQuote": "Every `UPDATE` is physically an `INSERT` plus a tombstoned old tuple.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "indirection",
+      "term": "indirection",
+      "forms": [
+        "indirection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˌɪn.dɪˈrek.ʃən/",
+      "usIpa": "/ˌɪn.dəˈrek.ʃən/",
+      "enDef": "referencing data through an intermediate pointer or table rather than directly by physical byte address",
+      "zhDef": "间接寻址（通过中间指针或映射层而非直接物理偏移量访问数据）",
+      "example": "Line-pointer indirection lets PostgreSQL defragment tuples inside a heap page without updating B-tree leaves.",
+      "docQuote": "That indirection allows Postgres to compact and defragment tuples inside a page without invalidating external index entries.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "defragment",
+      "term": "defragment",
+      "forms": [
+        "defragment",
+        "Defragmentation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/diːˈfræɡ.mənt/",
+      "usIpa": "/diːˈfræɡ.mənt/",
+      "enDef": "to reorganize scattered storage blocks or tuples into contiguous free space to reclaim capacity and improve locality",
+      "zhDef": "碎片整理（重排离散存储空间以合并空闲区域并提升局部性）",
+      "example": "Single-page pruning can defragment dead HOT tuples on the fly during an ordinary SELECT.",
+      "docQuote": "That indirection allows Postgres to compact and defragment tuples inside a page without invalidating external index entries.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "hint-bit",
+      "term": "hint bit",
+      "forms": [
+        "Hint Bits",
+        "hint-bit"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈhɪnt bɪt/",
+      "usIpa": "/ˈhɪnt bɪt/",
+      "enDef": "a cached visibility flag stored inside a tuple header to record whether its creating or deleting transaction committed, avoiding repeated CLOG lookups",
+      "zhDef": "提示位（缓存在元组头部中用于记录事务已提交或中止的状态位，避免反复查询事务日志）",
+      "example": "A sequential scan right after a bulk load dirties thousands of shared buffers simply by setting hint bits.",
+      "docQuote": "Therefore, the **first reader** to verify a tuple's commit status sets **Hint Bits** (`HEAP_XMIN_COMMITTED` or `HEAP_XMIN_INVALID`) directly inside the tuple's `t_infomask` and marks the 8 KB buffer **dirty**!",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "write-amplification",
+      "term": "write amplification",
+      "forms": [
+        "write amplification",
+        "write-amplification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈraɪt ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˈraɪt ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "enDef": "a phenomenon in which a small logical data modification triggers disproportionately many physical writes to indexes, WAL, or storage blocks",
+      "zhDef": "写放大（单次逻辑写入引发数倍底层索引、预写日志或存储块物理写入的现象）",
+      "example": "Indexing a frequently updated timestamp column defeats HOT updates and causes severe B-tree write amplification.",
+      "docQuote": "That index write amplification kills throughput and bloats B-tree/HNSW indexes.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "reclaim",
+      "term": "reclaim",
+      "forms": [
+        "reclaims",
+        "reclaim"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/rɪˈkleɪm/",
+      "usIpa": "/rɪˈkleɪm/",
+      "enDef": "to recover unused or dead memory or disk space so it can be allocated again",
+      "zhDef": "回收；重用（将废弃或死亡的存储空间重新释放以供分配）",
+      "example": "Aggressive autovacuum settings reclaim dead tuple space before table bloat degrades sequential scans.",
+      "docQuote": "Better yet, **Single-Page Defragmentation (`heap_page_prune`)** reclaims dead HOT tuples *on the fly* during ordinary `SELECT` or `UPDATE` access to that page, turning `LP 1` into a `LP_REDIRECT` pointer without waiting for `autovacuum`!",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "wraparound",
+      "term": "wraparound",
+      "forms": [
+        "wraparound",
+        "Wraparound"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈræp.ə.raʊnd/",
+      "usIpa": "/ˈræp.ə.raʊnd/",
+      "enDef": "the overflow of a fixed-width cyclic counter back to zero, which in 32-bit XIDs threatens tuple visibility if older rows are not frozen",
+      "zhDef": "回绕（固定位宽计数器达到上限后归零重新计数的现象，在 PostgreSQL 中特指事务 ID 回绕）",
+      "example": "An orphaned replication slot pinned OldestXmin and pushed the primary cluster toward XID wraparound.",
+      "docQuote": "Understanding that single design choice unlocks everything from HOT updates and XID wraparound prevention to WAL write amplification, PgBouncer transaction pooling, and `pgvector` HNSW tuning.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "indefinitely",
+      "term": "indefinitely",
+      "forms": [
+        "indefinitely"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ɪnˈdef.ɪ.nət.li/",
+      "usIpa": "/ɪnˈdef.ɪ.nət.li/",
+      "enDef": "for an unspecified or unlimited period of time with no fixed end",
+      "zhDef": "无限期地；无休止地",
+      "example": "Never hold a database lock across an external HTTP request that could stall indefinitely.",
+      "docQuote": "A crashed Debezium connector or dropped read replica whose slot stays `active = false` freezes `catalog_xmin` / `xmin` indefinitely (and fills disk with retained WAL).",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "torn-page",
+      "term": "torn page",
+      "forms": [
+        "Torn Page",
+        "Torn Pages"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈtɔːn peɪdʒ/",
+      "usIpa": "/ˈtɔːrn peɪdʒ/",
+      "enDef": "a partially written database page on disk containing a mix of old and new sectors after a mid-write power loss or crash",
+      "zhDef": "撕裂页（断电或崩溃导致数据库页部分落盘、新旧扇区混杂的损坏页）",
+      "example": "Full-page writes protect PostgreSQL against torn pages caused by 4 KB filesystem blocks.",
+      "docQuote": "If power fails mid-flush of a dirty heap page, disk can contain `4 KB` of new bytes and `4 KB` of old bytes—a **Torn Page** that byte-level WAL deltas cannot replay cleanly.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "perpetual",
+      "term": "perpetual",
+      "forms": [
+        "perpetual"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/pəˈpetʃ.u.əl/",
+      "usIpa": "/pɚˈpetʃ.u.əl/",
+      "enDef": "continuing without interruption or end; recurring incessantly",
+      "zhDef": "持续不断的；无休止的",
+      "example": "Setting max_wal_size too low traps high-write clusters in a perpetual checkpointing storm.",
+      "docQuote": "If checkpoints trigger every 90 seconds because `max_wal_size` is left at the `1 GB` default, Postgres enters a perpetual FPI write-amplification storm (`5x–10x` normal WAL volume).",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "multiplex",
+      "term": "multiplex",
+      "forms": [
+        "multiplexing",
+        "multiplexes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Connection Pooling & Scheduling",
+      "ukIpa": "/ˈmʌl.tɪ.pleks/",
+      "usIpa": "/ˈmʌl.tɪ.pleks/",
+      "enDef": "to interleave or share multiple logical streams or client connections over a smaller pool of underlying physical resources",
+      "zhDef": "多路复用（将大量逻辑连接或任务复用到少量底层物理资源上）",
+      "example": "Transaction-mode PgBouncer can multiplex ten thousand app sockets onto one hundred Postgres backends.",
+      "docQuote": "**PgBouncer in `pool_mode = transaction`** assigns a Postgres backend to a client *only* between `BEGIN` and `COMMIT`/`ROLLBACK`, multiplexing `10,000` app sockets onto `100` server processes.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "reciprocal-rank-fusion",
+      "term": "Reciprocal Rank Fusion",
+      "forms": [
+        "Reciprocal Rank Fusion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Vector & Hybrid Search",
+      "ukIpa": "/rɪˈsɪp.rə.kəl ˈræŋk ˌfjuː.ʒən/",
+      "usIpa": "/rɪˈsɪp.rə.kəl ˈræŋk ˌfjuː.ʒən/",
+      "enDef": "a rank-aggregation method that combines multiple retrieval lists using the sum of inverse rank positions without needing score normalization",
+      "zhDef": "倒数排名融合（仅依据多路召回结果的名次倒数求和以合并排名的检索融合算法）",
+      "example": "We merge dense HNSW cosine candidates and sparse BM25 matches in SQL using Reciprocal Rank Fusion.",
+      "docQuote": "**Reciprocal Rank Fusion (RRF)** merges both rank lists without brittle score normalization because it depends only on ordinal rank ($k = 60$ damps outliers):",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Vector & Hybrid Search",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and prone to breaking unexpectedly when inputs, distributions, or assumptions shift slightly",
+      "zhDef": "脆弱的；易失效的（对分布漂移或微小变化缺乏鲁棒性的）",
+      "example": "Hardcoded score weights between BM25 and cosine similarity are brittle across diverse query lengths.",
+      "docQuote": "**Reciprocal Rank Fusion (RRF)** merges both rank lists without brittle score normalization because it depends only on ordinal rank ($k = 60$ damps outliers):",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Capacity & Resource Sizing",
+      "ukIpa": "/ˈhed.ruːm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "spare capacity or margin reserved below a hard limit to absorb bursts or in-place updates safely",
+      "zhDef": "余量；预留空间（为应对突发流量或页内更新而保留的安全缓冲空间）",
+      "example": "Setting fillfactor to 80 reserves 20% headroom on each heap page for future HOT updates.",
+      "docQuote": "-- Leave 20% headroom on every 8 KB page for high-churn mutable tables",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "competition among multiple threads, transactions, or processes for exclusive access to a shared lock, cache line, or resource",
+      "zhDef": "竞争；争用（多并发实体抢占同一锁、缓存行或共享资源造成的阻塞）",
+      "example": "Sharding the platform revenue account across 32 sub-accounts eliminated row-lock contention at peak traffic.",
+      "docQuote": "Beyond `300–500` active backends, throughput collapses due to kernel scheduler and spinlock contention.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancy"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference between two figures, records, or states that ought to agree",
+      "zhDef": "差异；不一致；账目出入",
+      "example": "An immutable posting log lets finance teams trace every cent of a reported balance discrepancy.",
+      "docQuote": "When a customer disputes a balance discrepancy, there is no mathematical chain proving how the current number was derived.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariant",
+        "Invariant",
+        "invariants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a condition or mathematical property that must always remain true across every valid state transition of a system",
+      "zhDef": "不变量（系统在任何合法状态转换前后都必须始终成立的约束条件）",
+      "example": "The zero-sum rule across postings in a journal entry is the core accounting invariant of our billing ledger.",
+      "docQuote": "In-place balance mutation fails every serious engineering and financial invariant:",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk/",
+      "enDef": "producing the exact same order or outcome every time given the same inputs, with no randomness or race-dependent variation",
+      "zhDef": "确定性的（在相同输入下总能产生完全一致顺序或结果的）",
+      "example": "Acquiring multi-row locks in deterministic ascending ID order prevents AB-BA deadlocks.",
+      "docQuote": "Always acquire row locks in **deterministic canonical order** (`ORDER BY account_id ASC`) using **`FOR NO KEY UPDATE`** (lighter than `FOR UPDATE` because we never modify `account_id`, avoiding unnecessary foreign-key lock contention on child `ledger_postings` inserts!).",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "serialization-bottleneck",
+      "term": "serialization bottleneck",
+      "forms": [
+        "serialization bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "database",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˌsɪə.ri.ə.laɪˈzeɪ.ʃən ˈbɒt.əl.nek/",
+      "usIpa": "/ˌsɪr.i.ə.ləˈzeɪ.ʃən ˈbɑː.t̬əl.nek/",
+      "enDef": "a single contested lock or resource that forces concurrent transactions to execute one at a time, capping throughput",
+      "zhDef": "串行化瓶颈（迫使并发事务排队逐一执行的单一热点锁或共享资源）",
+      "example": "Crediting a single global revenue row on every checkout creates an immediate serialization bottleneck.",
+      "docQuote": "Every user deduction credits the same `rev:llm_tokens:usd` row, turning that single row lock into a serialization bottleneck (`L = 1`).",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "dual-write",
+      "term": "dual write",
+      "forms": [
+        "Dual Write",
+        "Dual Writes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˈdjuː.əl raɪt/",
+      "usIpa": "/ˈduː.əl raɪt/",
+      "enDef": "an anti-pattern in which an application writes to two independent systems (such as a database and a message broker) without an atomic commit protocol",
+      "zhDef": "双写（应用在无原子协调机制下同时向数据库与消息队列写入，极易引发状态不一致）",
+      "example": "Replacing application-level dual writes with a transactional outbox and Debezium CDC prevents ghost events.",
+      "docQuote": "A **Dual Write** occurs whenever an application mutates PostgreSQL and publishes to Kafka/RabbitMQ/SQS without an atomic coordinator:",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "compensating-action",
+      "term": "compensating action",
+      "forms": [
+        "compensating actions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˈkɒm.pən.seɪ.tɪŋ ˈæk.ʃən/",
+      "usIpa": "/ˈkɑːm.pən.seɪ.t̬ɪŋ ˈæk.ʃən/",
+      "enDef": "a semantic undo operation executed to logically reverse an already-committed local step when a later step in a Saga fails",
+      "zhDef": "补偿操作（当分布式事务后续步骤失败时，用于从语义上抵消已提交本地步骤的逆向操作）",
+      "example": "Voiding a card authorization is the compensating action when inventory reservation fails mid-Saga.",
+      "docQuote": "Use **Sagas**: sequences of local ACID transactions paired with compensating actions.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "Choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "a decentralized Saga coordination style in which services react autonomously to domain events without a central controller",
+      "zhDef": "编舞模式（无中心控制器、各微服务通过订阅发布领域事件自主推进的 Saga 协作模式）",
+      "example": "Event choreography works well for two or three loosely coupled services but becomes hard to trace at ten steps.",
+      "docQuote": "| Criterion | Choreography (Event Pub/Sub) | Orchestration (State Machine / Temporal) |",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "orchestration",
+      "term": "orchestration",
+      "forms": [
+        "Orchestration",
+        "orchestration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˌɔː.kɪˈstreɪ.ʃən/",
+      "usIpa": "/ˌɔːr.kɪˈstreɪ.ʃən/",
+      "enDef": "centralized coordination of multi-step workflows by a dedicated state machine or workflow engine",
+      "zhDef": "编排模式（由中心状态机或工作流引擎统一调度多步骤任务的协调方式）",
+      "example": "Complex multi-step payment workflows favor Temporal orchestration over ad-hoc event choreography.",
+      "docQuote": "| Criterion | Choreography (Event Pub/Sub) | Orchestration (State Machine / Temporal) |",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "pivot-transaction",
+      "term": "pivot transaction",
+      "forms": [
+        "Pivot Transaction"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˈpɪv.ət trænˈzæk.ʃən/",
+      "usIpa": "/ˈpɪv.ət trænˈzæk.ʃən/",
+      "enDef": "the single point-of-no-return step in a Saga: if it fails the workflow rolls back, and once it commits the workflow must drive forward",
+      "zhDef": "枢轴事务（Saga 中唯一不可逆的决断点：失败则回滚，成功则必须向前完成）",
+      "example": "Capturing the customer's payment serves as the pivot transaction between inventory holds and receipt delivery.",
+      "docQuote": "2. **The Pivot Transaction** (at most **one**, in the middle): The go/no-go commit point (`CapturePayment` or `FinalizeContract`).",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "commutative",
+      "term": "commutative",
+      "forms": [
+        "Commutative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/kəˈmjuː.tə.tɪv/",
+      "usIpa": "/kəˈmjuː.t̬ə.tɪv/",
+      "enDef": "yielding the exact same final state regardless of the order in which two operations arrive or are applied",
+      "zhDef": "可交换的（操作先后到达顺序不同但最终结果完全一致的）",
+      "example": "Recording a cancellation tombstone makes reserve and cancel RPCs commutative under network reordering.",
+      "docQuote": "*Countermeasure — Commutative Tombstone*: When `Cancel(saga_id=99)` arrives first and finds no reservation, **do not return `404` and forget it**—insert a row `(saga_id=99, status='CANCELLED')`.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "mutual-exclusion",
+      "term": "mutual exclusion",
+      "forms": [
+        "mutual exclusion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˈmjuː.tʃu.əl ɪkˈskluː.ʒən/",
+      "usIpa": "/ˈmjuː.tʃu.əl ɪkˈskluː.ʒən/",
+      "enDef": "the concurrency guarantee that at most one worker or thread can hold a critical resource or execute a protected section at a time",
+      "zhDef": "互斥（确保同一时刻至多只有一个执行体能访问临界资源或临界区的并发保障）",
+      "example": "TTL-based Redis locks cannot guarantee mutual exclusion when a client suffers a long GC pause.",
+      "docQuote": "Lease locks without fencing only optimize efficiency (avoiding duplicate work); they **cannot guarantee mutual exclusion** in asynchronous networks with process pauses.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "fencing-token",
+      "term": "fencing token",
+      "forms": [
+        "Fencing Tokens",
+        "fencing_token"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˈfen.sɪŋ ˈtəʊ.kən/",
+      "usIpa": "/ˈfen.sɪŋ ˈtoʊ.kən/",
+      "enDef": "a strictly monotonically increasing number issued with each lock lease so storage layers can reject stale writes from zombie workers",
+      "zhDef": "栅栏令牌（随分布式锁租约单调递增发放的序号，供存储层拦截过期僵尸节点的写入）",
+      "example": "Passing a monotonic fencing token on every conditional SQL update blocks zombie workers after lease expiry.",
+      "docQuote": "1. Acquire leases from a **consensus-backed coordinator** (`etcd` lease `ModRevision`, ZooKeeper `zxid`, or a PostgreSQL `BIGSERIAL` / `epoch` table) that returns a **strictly monotonically increasing `fencing_token`**.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "Idempotency"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the same side effect and state whether an operation is executed once or retried multiple times",
+      "zhDef": "幂等的（同一操作执行一次或重复多次所产生的系统状态与副作用完全一致）",
+      "example": "All payment endpoints must be strictly idempotent so client network retries never double-charge a card.",
+      "docQuote": "Every state-mutating API (`POST /v1/payments`, `POST /v1/transfers`) and inbound webhook consumer must be strictly idempotent.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "tampering",
+      "term": "tampering",
+      "forms": [
+        "tampering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Security & Reliability",
+      "ukIpa": "/ˈtæm.pər.ɪŋ/",
+      "usIpa": "/ˈtæm.pɚ.ɪŋ/",
+      "enDef": "unauthorized or unexpected alteration of a payload, message, or parameter between requests",
+      "zhDef": "篡改（对请求载荷、报文或参数的未经授权或非预期修改）",
+      "example": "Comparing SHA-256 request hashes catches payload tampering when a client reuses an existing idempotency key.",
+      "docQuote": "2. Build an `Idempotency-Key` middleware in Go that survives `kill -9` mid-flight via expiring recovery leases (`locked_until`) and rejects payload tampering with HTTP `422`.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "transient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈtræn.zi.ənt/",
+      "usIpa": "/ˈtræn.ʒənt/",
+      "enDef": "temporary and short-lived, expected to resolve on subsequent retries rather than representing a permanent failure",
+      "zhDef": "瞬态的；暂时性的（有望在后续重试中恢复的短时故障）",
+      "example": "Release the in-progress idempotency lock on transient 503 errors so the client can safely retry.",
+      "docQuote": "Do **not** permanently lock keys on transient `503` / network timeout errors—transition back to retryable state.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "preemptive",
+      "term": "preemptive",
+      "forms": [
+        "preemptive",
+        "Preemptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/priˈemp.tɪv/",
+      "usIpa": "/priˈemp.tɪv/",
+      "enDef": "capable of interrupting a running task involuntarily so the scheduler can switch to other queued work",
+      "zhDef": "抢占式的（调度器无需任务主动让出即可强制中断并切换执行权的）",
+      "example": "Go's SIGURG signal mechanism makes goroutine scheduling preemptive even inside tight compute loops.",
+      "docQuote": "Go multiplexes lightweight preemptive goroutines over a concurrent tri-color garbage collector; Python historically relied on a single-threaded cooperative `asyncio` loop or multi-process workers under the Global Interpreter Lock (GIL), and in Python `3.13t`/`3.14t` unlocked true free-threaded (`No-GIL`) execution.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "work-stealing",
+      "term": "work-stealing",
+      "forms": [
+        "Work-Stealing",
+        "work-stealing"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˈwɜːk ˌstiː.lɪŋ/",
+      "usIpa": "/ˈwɜːrk ˌstiː.lɪŋ/",
+      "enDef": "a scheduling strategy where idle worker threads pull queued tasks from busy peers' local run queues to balance load",
+      "zhDef": "工作窃取（空闲调度线程从繁忙线程的本地队列窃取任务以实现负载均衡的策略）",
+      "example": "Both Go's GMP runtime and Rust's Tokio executor rely on work-stealing queues across CPU cores.",
+      "docQuote": "1. **Work-Stealing & The `schedtick % 61 == 0` Rule**: If `P0` always checked `runnext` and its local `runq` first, two ping-ponging goroutines could starve the Global Run Queue forever.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "throttles",
+        "throttled",
+        "Throttling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "to deliberately restrict or suspend execution bandwidth once a CPU quota, IOPS ceiling, or rate limit is reached",
+      "zhDef": "限流；节流（在触及 CPU 配额或速率上限时强制限制或暂停执行）",
+      "example": "Mismatched GOMAXPROCS inside a 2-CPU pod causes Linux CFS to hard-throttle all threads mid-period.",
+      "docQuote": "Linux CFS then **hard-throttles all container threads for the remaining `97 ms`**, turning a `2 ms` RPC into a **`99 ms` p99 tail spike** while Prometheus reports average CPU utilization at only `45%`!",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "escape-analysis",
+      "term": "escape analysis",
+      "forms": [
+        "Escape Analysis",
+        "escape analysis",
+        "escapes"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ɪˈskeɪp əˈnæl.ə.sɪs/",
+      "usIpa": "/ɪˈskeɪp əˈnæl.ə.sɪs/",
+      "enDef": "a compile-time static analysis that determines whether a variable's lifetime can be bounded to a function's stack frame or must be allocated on the heap",
+      "zhDef": "逃逸分析（编译器静态判定变量生命周期是否局限于栈帧或必须分配到堆上的分析过程）",
+      "example": "Running escape analysis flags revealed that boxing int64 values into slog any parameters allocated on every request.",
+      "docQuote": "A variable **escapes to the heap** whenever the compiler cannot prove at compile time that its lifetime stays within the stack frame or fits stack limits:",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "lacking any explicit upper limit on size, count, memory usage, or execution duration",
+      "zhDef": "无界的；缺乏上限约束的",
+      "example": "An unbounded in-memory cache steadily pushes LiveHeap toward GOMEMLIMIT until GC enters a death spiral.",
+      "docQuote": "If actual `LiveHeap` grows to `98%` of `GOMEMLIMIT` (e.g., an unbounded in-memory cache or traffic surge), the Pacer runs GC **back-to-back continuously** (consuming up to `50%` total CPU + `Mark Assist` on every request), collapsing throughput to near zero.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "death-spiral",
+      "term": "death spiral",
+      "forms": [
+        "Death Spiral"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˈdeθ ˌspaɪə.rəl/",
+      "usIpa": "/ˈdeθ ˌspaɪ.rəl/",
+      "enDef": "a self-reinforcing vicious cycle in which resource exhaustion triggers corrective work that consumes all remaining capacity",
+      "zhDef": "死亡螺旋（资源耗尽触发高开销补救机制、进而吞噬剩余算力的恶性循环）",
+      "example": "Setting GOMEMLIMIT right on top of LiveHeap triggers a back-to-back GC death spiral.",
+      "docQuote": "**Fatal Pitfall — The GC Death Spiral**: If actual `LiveHeap` grows to `98%` of `GOMEMLIMIT` (e.g., an unbounded in-memory cache or traffic surge), the Pacer runs GC **back-to-back continuously** (consuming up to `50%` total CPU + `Mark Assist` on every request), collapsing throughput to near zero.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "biased-reference-counting",
+      "term": "biased reference counting",
+      "forms": [
+        "Biased Reference Counting",
+        "biased reference counting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˈbaɪ.əst ˈref.ər.əns ˈkaʊn.tɪŋ/",
+      "usIpa": "/ˈbaɪ.əst ˈref.ɚ.əns ˈkaʊn.tɪŋ/",
+      "enDef": "a reference-counting optimization where the owning thread updates a local non-atomic counter while remote threads use a separate atomic field",
+      "zhDef": "偏向引用计数（所属线程使用非原子本地计数、其余线程使用共享原子计数以避免缓存行争用的优化技术）",
+      "example": "Python 3.14t relies on biased reference counting to keep single-thread throughput fast without the GIL.",
+      "docQuote": "1. **Biased Reference Counting**: Naive atomic `LOCK XADD` on every `Py_INCREF`/`Py_DECREF` across threads destroys L1/L2 CPU caches (`60+ ns` cache-line ping-pong).",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "immortal-object",
+      "term": "immortal object",
+      "forms": [
+        "Immortal Objects",
+        "immortal objects"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ɪˈmɔː.təl ˈɒb.dʒɪkt/",
+      "usIpa": "/ɪˈmɔːr.t̬əl ˈɑːb.dʒɪkt/",
+      "enDef": "a runtime singleton or constant whose reference count is permanently pinned so threads never mutate its header on read",
+      "zhDef": "永生对象（引用计数被永久固定、多线程读取时无需修改头部的常量或单例对象）",
+      "example": "Marking None and True as immortal objects eliminates cross-core cache-line invalidations in free-threaded Python.",
+      "docQuote": "2. **Immortal Objects (PEP 683)**: Singletons (`None`, `True`, `False`), small integers, and interned code/string constants set a special `ob_refcnt` bit pattern that `Py_INCREF`/`Py_DECREF` treat as a no-op.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "transitive",
+      "term": "transitive",
+      "forms": [
+        "transitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Software Dependencies & Runtimes",
+      "ukIpa": "/ˈtræn.zə.tɪv/",
+      "usIpa": "/ˈtræn.sə.tɪv/",
+      "enDef": "imported or depended upon indirectly through an intermediate dependency rather than directly by application code",
+      "zhDef": "传递的；间接依赖的（通过中间库间接引入而非直接引用的）",
+      "example": "One transitive C extension lacking Py_MOD_GIL_NOT_USED silently re-enables the GIL for the whole Python 3.14t process.",
+      "docQuote": "If a `python3.14t` service imports *even one* transitive C/Cython extension compiled without the `Py_MOD_GIL_NOT_USED` slot, CPython logs a runtime warning and **permanently re-enables the GIL across the entire process**, instantly collapsing 16-core throughput back to 1 core!",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "sandboxed",
+      "term": "sandboxed",
+      "forms": [
+        "sandboxed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability & Profiling",
+      "ukIpa": "/ˈsænd.bɒkst/",
+      "usIpa": "/ˈsænd.bɑːkst/",
+      "enDef": "strictly isolated and verified within a constrained execution environment so it cannot crash or corrupt the host system",
+      "zhDef": "沙箱隔离的（在受限安全边界内运行、无法越权破坏宿主的）",
+      "example": "The Linux kernel verifier ensures eBPF probes execute as sandboxed programs with bounded loops.",
+      "docQuote": "When a pod suffers mysterious `200 ms` stalls caused by noisy-neighbor EBS NVMe flushes, Linux kernel TCP SYN/data retransmits, DNS resolver packet drops, or glibc mutex contention, **eBPF (Extended Berkeley Packet Filter)** lets you run sandboxed, JIT-compiled programs directly inside the Linux kernel with **`< 1%` overhead and zero app restarts**.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "dereference",
+      "term": "dereference",
+      "forms": [
+        "dereferences"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Observability & Profiling",
+      "ukIpa": "/diːˈref.ər.əns/",
+      "usIpa": "/diːˈref.ɚ.əns/",
+      "enDef": "to access the value stored at the memory address held by a pointer",
+      "zhDef": "解引用（读取指针所指向内存地址处的实际数据）",
+      "example": "An eBPF program is rejected at load time if it dereferences an unchecked pointer.",
+      "docQuote": "Why eBPF is safe in production: the **Kernel Verifier** statically proves every eBPF program terminates (bounded loops), never dereferences unchecked/null pointers, and never overflows its `512-byte` stack *before* JIT-compiling it to native machine instructions.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "surgical",
+      "term": "surgical",
+      "forms": [
+        "surgical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˈsɜː.dʒɪ.kəl/",
+      "usIpa": "/ˈsɜːr.dʒɪ.kəl/",
+      "enDef": "narrowly targeted and highly precise, replacing only the critical bottleneck without disturbing surrounding code",
+      "zhDef": "外科手术式的；精准局部的（只针对核心瓶颈做最小范围改造的）",
+      "example": "Extracting a 120-line tokenizer into a surgical Rust PyO3 module yielded a 40x speedup in three days.",
+      "docQuote": "Python and Go handle high-velocity control planes and API glue, while **surgical Rust modules (`PyO3` native extensions, L7 proxies, tokenizers, and zero-copy parsers)** eliminate CPU, memory, and GC bottlenecks by **`25x - 60x`**.",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "ergonomics",
+      "term": "ergonomics",
+      "forms": [
+        "Ergonomics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˌɜː.ɡəˈnɒm.ɪks/",
+      "usIpa": "/ˌɜːr.ɡəˈnɑː.mɪks/",
+      "enDef": "how comfortable, intuitive, and low-friction an API, language, or developer workflow is to use safely",
+      "zhDef": "工程易用性；人体工程学（API 或语言在日常开发中的顺手程度与低心智负担）",
+      "example": "Evaluate the FFI ergonomics tradeoff before introducing cgo into a pure-Go microservice.",
+      "docQuote": "Before writing a line of Rust, verify the **FFI & Ergonomics Tradeoff**:",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "coarse-grained",
+      "term": "coarse-grained",
+      "forms": [
+        "coarse-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/ˈkɔːs ɡreɪnd/",
+      "usIpa": "/ˈkɔːrs ɡreɪnd/",
+      "enDef": "operating on large batches or substantial units of work at once rather than fine, per-item calls",
+      "zhDef": "粗粒度的（以较大批次或任务单元为单位执行而非逐项细粒度调用的）",
+      "example": "Cross the cgo boundary only for coarse-grained batches that amortize the stack-switch cost.",
+      "docQuote": "Only call Rust from Go for coarse-grained `> 500 us` batches (e.g., Tantivy full-text indexing, RocksDB, cryptography, WebAssembly `wasmtime`), or deploy Rust as a standalone data-plane proxy/sidecar.",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "monomorphization",
+      "term": "monomorphization",
+      "forms": [
+        "monomorphization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ˌmɒn.əʊ.mɔː.faɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌmɑː.noʊ.mɔːr.fəˈzeɪ.ʃən/",
+      "enDef": "a compile-time process in which generic functions or types are specialized into concrete machine code for each type used",
+      "zhDef": "单态化（编译器在编译期为泛型函数或类型针对每个具体实参生成专用机器码的过程）",
+      "example": "Static dispatch via Rust trait bounds achieves zero-cost monomorphization with no vtable lookup.",
+      "docQuote": "`fn run<T: Store>(s: &T)` (**zero-cost static monomorphization**) OR `&dyn Store` (16-byte `(data_ptr, vtable_ptr)` fat pointer).",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "demystify",
+      "term": "demystify",
+      "forms": [
+        "Demystified"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˌdiːˈmɪs.tɪ.faɪ/",
+      "usIpa": "/ˌdiːˈmɪs.tə.faɪ/",
+      "enDef": "to make a seemingly complex or intimidating technical concept clear and easy to understand",
+      "zhDef": "揭秘；祛魅（使晦涩复杂的机制变得清晰易懂）",
+      "example": "Mapping Rust lifetimes to Go slice-pinning bugs quickly demystifies borrow-checker errors.",
+      "docQuote": "### Lifetimes (`'a`) Demystified: Zero-Copy Without Memory Leaks",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "footgun",
+      "term": "footgun",
+      "forms": [
+        "Footguns"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ˈfʊt.ɡʌn/",
+      "usIpa": "/ˈfʊt.ɡʌn/",
+      "enDef": "an API behavior or language feature that makes it dangerously easy for developers to cause subtle bugs or outages",
+      "zhDef": "坑；自伤陷阱（极易诱发隐蔽故障的危险特性或 API 设计）",
+      "example": "Holding a synchronous mutex guard across an await point is a classic Tokio footgun.",
+      "docQuote": "### Three Fatal `tokio` Footguns for Go Engineers",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "cancellation-safety",
+      "term": "cancellation safety",
+      "forms": [
+        "Cancellation Safety",
+        "cancellation-safe"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ˌkæn.səˈleɪ.ʃən ˈseɪf.ti/",
+      "usIpa": "/ˌkæn.səˈleɪ.ʃən ˈseɪf.ti/",
+      "enDef": "the property of an async operation that losing a select race and being dropped mid-execution leaves no partial or lost state",
+      "zhDef": "取消安全性（异步任务在竞争中被中途丢弃时不会丢失已读数据或破坏状态的属性）",
+      "example": "Verify cancellation safety before placing a framed socket reader inside a tokio::select! loop.",
+      "docQuote": "Stick to cancellation-safe primitives inside `select!` loops (`mpsc::Receiver::recv`, `tokio::time::sleep`, `TcpListener::accept`), or instantiate the stateful future *outside* the `loop` with `tokio::pin!(fut)` and poll `&mut fut`.",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous",
+        "contiguously",
+        "Contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & Memory Systems",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "adjacent in memory or address space without gaps, enabling sequential access and zero-copy slicing",
+      "zhDef": "连续的；相邻接的（在内存中无间隙连续排列的）",
+      "example": "Unescaped JSON strings exist contiguously in the input buffer, so serde can borrow them with zero allocations.",
+      "docQuote": "If a JSON string contains escape sequences like `\"line1\\nline2\"`, those unescaped bytes do not exist contiguously in the raw buffer -> raw `&'a str` fails at runtime, whereas `Cow<'a, str>` seamlessly falls back to `Cow::Owned(String)` *only* for escaped strings!",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "zero-copy",
+      "term": "zero-copy",
+      "forms": [
+        "Zero-Copy",
+        "zero-copy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ˌzɪə.rəʊ ˈkɒp.i/",
+      "usIpa": "/ˌzɪr.oʊ ˈkɑː.pi/",
+      "enDef": "passing or parsing data by referencing existing memory buffers directly without duplicating bytes into new allocations",
+      "zhDef": "零拷贝的（直接引用既有内存缓冲而不复制字节或额外分配对象的）",
+      "example": "Memory-mapping rkyv archives enables zero-copy deserialization of multi-gigabyte lookup tables at startup.",
+      "docQuote": "### Zero-Copy JSON Deserialization with `serde` + `Cow<'a, str>`",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "heuristic",
+      "term": "heuristic",
+      "forms": [
+        "heuristic"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/hjʊəˈrɪs.tɪk/",
+      "usIpa": "/hjʊˈrɪs.tɪk/",
+      "enDef": "using a fast, practical approximation rule when an exact calculation is unnecessary or too expensive",
+      "zhDef": "启发式的；经验近似的",
+      "example": "Using four UTF-8 bytes per token provides a fast heuristic bound without invoking a full BPE tokenizer.",
+      "docQuote": "// Fast heuristic token upper-bound (~4 UTF-8 bytes/token or whitespace split)",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "starve",
+      "term": "starve",
+      "forms": [
+        "starve",
+        "starving"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/stɑːv/",
+      "usIpa": "/stɑːrv/",
+      "enDef": "to deprive a queue, query, or thread of CPU time, locks, or matching candidates so it cannot make progress",
+      "zhDef": "使饥饿；剥夺资源（使队列、线程或检索查询长期无法获得调度或足够候选）",
+      "example": "Selective tenant filters can starve standard HNSW post-filtering and return zero rows.",
+      "docQuote": "Selective `WHERE` predicates starve standard HNSW post-filtering; we switch to `halfvec(1536)` (halving RAM to 39 GB/10M vectors), enable `hnsw.iterative_scan = relaxed_order`, and fuse BM25 + cosine ranks via RRF in one CTE.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "saturate",
+      "term": "saturate",
+      "forms": [
+        "saturate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Capacity & Resource Sizing",
+      "ukIpa": "/ˈsætʃ.ə.reɪt/",
+      "usIpa": "/ˈsætʃ.ə.reɪt/",
+      "enDef": "to fill a queue, connection pool, or hardware resource to 100% capacity so additional work queues or fails",
+      "zhDef": "使饱和；打满（将连接池、队列或硬件资源占满至极限）",
+      "example": "Unbounded connection pools quickly saturate Postgres ProcArray and degrade snapshot scans.",
+      "docQuote": "Unbounded connection pools saturate Postgres `ProcArray`; unbounded goroutine spawns trigger OOMKills; unbounded `IDLE IN TRANSACTION` sessions halt autovacuum; lease locks without monotonic fencing tokens corrupt storage under GC pauses.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bloat",
+      "term": "bloat",
+      "forms": [
+        "bloats",
+        "bloat"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/bləʊt/",
+      "usIpa": "/bloʊt/",
+      "enDef": "accumulated dead space inside tables or indexes caused by unvacuumed tuple versions, inflating storage size and I/O",
+      "zhDef": "膨胀（因未及时清理死亡元组导致表或索引体积虚增并拖慢 I/O 的现象）",
+      "example": "Emitting outbox events via pg_logical_emit_message avoids dead-tuple bloat in PostgreSQL heaps.",
+      "docQuote": "Standard `outbox_events` tables insert and delete millions of rows per hour, generating heavy MVCC dead-tuple bloat and `autovacuum` pressure (see [01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR.md](01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR.md)).",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "oversampling",
+      "term": "oversampling",
+      "forms": [
+        "oversampling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Vector & Hybrid Search",
+      "ukIpa": "/ˌəʊ.vəˈsɑːm.plɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈsæm.plɪŋ/",
+      "enDef": "retrieving a larger candidate set than the final requested k so a secondary exact re-ranking pass can restore high recall",
+      "zhDef": "过采样（在粗排阶段多召回候选集，再通过精确重排恢复高召回率的检索策略）",
+      "example": "Binary-quantized HNSW with 4x oversampling and FP16 re-ranking achieves 0.98 recall in under 5 GB of RAM.",
+      "docQuote": "| **`pgvector` Binary Quantized HNSW** (`bit(1536)`) | Hamming distance on 1-bit sign vectors + exact FP16 re-rank | `~4.8 GB` graph in RAM (`~7x` smaller!) | `0.95 - 0.98` (with `4x` oversampling re-rank) | Very High | High-dimensional models (`1536d–3072d` OpenAI/Voyage/Cohere) where DRAM budget is tight. |",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "volatile",
+      "term": "volatile",
+      "forms": [
+        "volatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "database",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˈvɒl.ə.taɪl/",
+      "usIpa": "/ˈvɑː.lə.t̬əl/",
+      "enDef": "changing frequently or returning different results on every evaluation, preventing static optimization or HOT updates",
+      "zhDef": "易变的；非幂等求值的（频繁变动或每次求值结果不同的）",
+      "example": "Avoid indexing volatile status columns on high-churn tables so updates remain heap-only.",
+      "docQuote": "| **Postgres Storage** | High-update tables set `fillfactor` (`70–85`), index columns avoid volatile status flags, and `autovacuum_vacuum_scale_factor` is tuned (`0.01–0.02`) instead of the `0.20` default. | [01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR.md](01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR.md) |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "orphan",
+      "term": "orphan",
+      "forms": [
+        "Orphaned"
+      ],
+      "pos": "verb [T] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈɔː.fən/",
+      "usIpa": "/ˈɔːr.fən/",
+      "enDef": "left abandoned without an active owner or consumer, continuing to pin resources or hold locks",
+      "zhDef": "孤立的；遗留未清理的（失去所属消费端却仍占用锁或资源的）",
+      "example": "Cap WAL retention with max_slot_wal_keep_size so an orphaned replication slot cannot fill the primary disk.",
+      "docQuote": "1. **Orphaned Replication Slots**: A crashed Debezium connector or dropped read replica whose slot stays `active = false` freezes `catalog_xmin` / `xmin` indefinitely (and fills disk with retained WAL).",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "runaway",
+      "term": "runaway",
+      "forms": [
+        "runaway"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "systems",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈrʌn.ə.weɪ/",
+      "usIpa": "/ˈrʌn.ə.weɪ/",
+      "enDef": "executing out of control and consuming unbounded CPU or time after its caller has already given up",
+      "zhDef": "失控的（脱离调用方超时约束并持续消耗资源的）",
+      "example": "Always set statement_timeout so client retries do not pile up runaway sequential scans on Postgres.",
+      "docQuote": "**Failure Mode**: When `statement_timeout` is unset (`0`) while the HTTP client times out at `2,000 ms` and retries 3 times, a single slow sequential scan spawns 4 concurrent runaway Postgres queries, exhausting all database CPU cores within seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "idempotency-key",
+      "term": "idempotency key",
+      "forms": [
+        "idempotency_key",
+        "Idempotency-Key"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si kiː/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si kiː/",
+      "enDef": "a client-generated unique token sent with a mutating request so retries return the original outcome instead of re-executing side effects",
+      "zhDef": "幂等键（随变更请求附带的客户端唯一标识，用于确保重试时返回原结果而不重复执行副作用）",
+      "example": "Reusing an idempotency key with a modified transfer amount must return HTTP 422.",
+      "docQuote": "| **Idempotency** | Mutating endpoints require `Idempotency-Key`, store SHA-256 request payload hashes, and enforce monotonic fencing tokens on distributed lease writes. | [02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA.md](02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA.md) |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "double-entry",
+      "term": "double-entry",
+      "forms": [
+        "double-entry",
+        "Double-Entry"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˌdʌb.əl ˈen.tri/",
+      "usIpa": "/ˌdʌb.əl ˈen.tri/",
+      "enDef": "pertaining to an accounting ledger where every transaction records balanced debits and credits summing to zero",
+      "zhDef": "复式记账的（每笔分录均成对记录借贷、且同币种金额之和严格为零的）",
+      "example": "Modeling AI token credits with a double-entry ledger eliminates silent balance drift.",
+      "docQuote": "1. Implement the 3-table immutable double-entry ledger (`ledger_accounts`, `journal_entries`, `ledger_postings`) and hammer concurrent bidirectional transfers (`A -> B` and `B -> A`) across 64 goroutines to verify deterministic lock ordering produces zero deadlocks and zero balance drift.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "no-op",
+      "term": "no-op",
+      "forms": [
+        "no-op"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Consistency & Ledgers",
+      "ukIpa": "/ˈnəʊ ɒp/",
+      "usIpa": "/ˈnoʊ ɑːp/",
+      "enDef": "an operation that intentionally performs no state change and succeeds harmlessly",
+      "zhDef": "空操作（有意不产生任何状态变更而安全返回的操作）",
+      "example": "When a delayed reservation hits an existing cancellation tombstone, it returns a safe no-op.",
+      "docQuote": "When the delayed `Reserve(saga_id=99)` arrives 500 ms later, it hits the existing `CANCELLED` tombstone and immediately returns a safe no-op!",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "zombie",
+      "term": "zombie",
+      "forms": [
+        "zombie"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˈzɒm.bi/",
+      "usIpa": "/ˈzɑːm.bi/",
+      "enDef": "a stalled worker process that resumes after its lease has expired and attempts stale writes while still believing it owns the lock",
+      "zhDef": "僵尸进程/节点（租约过期后才苏醒并仍自以为持有锁、试图写入过期数据的节点）",
+      "example": "Conditional writes checking last_fencing_token reject zombie workers immediately.",
+      "docQuote": "-- Check rows_affected == 1; if 0, abort immediately as fenced zombie worker!",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "monotonically",
+      "term": "monotonically",
+      "forms": [
+        "monotonically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Concurrency & Locking",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪ.kəl.i/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪ.kəl.i/",
+      "enDef": "changing consistently in one direction only—strictly increasing or non-decreasing—without ever moving backward",
+      "zhDef": "单调地（严格朝单一方向递增或递减、绝不回退地）",
+      "example": "Consensus coordinators issue monotonically increasing fencing tokens across lease handoffs.",
+      "docQuote": "1. Acquire leases from a **consensus-backed coordinator** (`etcd` lease `ModRevision`, ZooKeeper `zxid`, or a PostgreSQL `BIGSERIAL` / `epoch` table) that returns a **strictly monotonically increasing `fencing_token`**.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    },
+    {
+      "id": "collapse",
+      "term": "collapse",
+      "forms": [
+        "collapses",
+        "collapsing"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "register": "systems",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/kəˈlæps/",
+      "usIpa": "/kəˈlæps/",
+      "enDef": "to drop precipitously or fail suddenly under load, contention, or resource exhaustion",
+      "zhDef": "骤降；崩溃（在高负载或争用下吞吐量突然跌落）",
+      "example": "Throughput collapses once active Postgres backends exceed 500 due to ProcArray spinlock contention.",
+      "docQuote": "Beyond `300–500` active backends, throughput collapses due to kernel scheduler and spinlock contention.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "elision",
+      "term": "elision",
+      "forms": [
+        "elision"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ɪˈlɪʒ.ən/",
+      "usIpa": "/ɪˈlɪʒ.ən/",
+      "enDef": "the compiler optimization of omitting redundant runtime checks, bounds verifications, or copies when safety is statically proven",
+      "zhDef": "消除；省略（编译器在静态证明安全后省略冗余边界检查或拷贝的优化）",
+      "example": "Debug builds disable LLVM bounds-check elision and run orders of magnitude slower than release wheels.",
+      "docQuote": "Unoptimized `cargo` debug builds disable LLVM vectorization, inlining, and bounds-check elision—often running *slower* than C extensions.",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "devirtualize",
+      "term": "devirtualize",
+      "forms": [
+        "devirtualized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/diːˈvɜː.tʃu.ə.laɪz/",
+      "usIpa": "/diːˈvɜːr.tʃu.ə.laɪz/",
+      "enDef": "to convert a dynamic interface or virtual-table call into a direct static call at compile or JIT time",
+      "zhDef": "去虚化（将动态接口或虚表派发在编译期或 JIT 阶段优化为直接静态调用）",
+      "example": "If an interface argument cannot be devirtualized, passing a value to it forces a heap allocation.",
+      "docQuote": "| Passing value to `any` / `fmt.Println` / `slog` non-typed | Interface boxing dynamically stores a pointer if type isn't devirtualized. | Use typed structured logging (`slog.Int64(\"id\", id)` with `slog.Attr`) instead of `any` varargs on hot paths. |",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "rosetta-stone",
+      "term": "Rosetta Stone",
+      "forms": [
+        "Rosetta Stone"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/rəʊˈzet.ə ˈstəʊn/",
+      "usIpa": "/roʊˈzet̬.ə ˈstoʊn/",
+      "enDef": "a side-by-side reference key that translates concepts from one familiar system or language directly into another",
+      "zhDef": "罗塞塔石碑；对照译码表（将熟悉的语言概念一一映射到新体系的对照表）",
+      "example": "A Go-to-Rust Rosetta Stone helps platform engineers grasp Mutex<T> and Option<&T> in minutes.",
+      "docQuote": "### Go / Java to Rust Mental Model Rosetta Stone",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "fat-pointer",
+      "term": "fat pointer",
+      "forms": [
+        "fat pointer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rust & Native FFI",
+      "ukIpa": "/ˈfæt ˈpɔɪn.tər/",
+      "usIpa": "/ˈfæt ˈpɔɪn.t̬ɚ/",
+      "enDef": "a two-word pointer that pairs a raw memory address with metadata such as slice length or a dynamic vtable pointer",
+      "zhDef": "胖指针（除内存地址外还附带长度或虚表指针等元数据的双字指针）",
+      "example": "A Rust string slice &str is a 16-byte fat pointer containing a data pointer and a byte length.",
+      "docQuote": "Some(token) // 16-byte (ptr, len) fat pointer into auth_header; 0 heap allocations!",
+      "sourceModule": "04-RUST-FOR-POLYGLOT-INFRA-AND-PYO3"
+    },
+    {
+      "id": "ring-buffer",
+      "term": "ring buffer",
+      "forms": [
+        "ring buffer",
+        "ring-buffer",
+        "Ring Buffers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability & Profiling",
+      "ukIpa": "/ˈrɪŋ ˈbʌf.ər/",
+      "usIpa": "/ˈrɪŋ ˈbʌf.ɚ/",
+      "enDef": "a fixed-size circular memory buffer that continuously overwrites the oldest entries so recent history stays bounded in RAM",
+      "zhDef": "环形缓冲区（固定大小、自动覆盖最旧数据的循环内存队列）",
+      "example": "Go's FlightRecorder records scheduling events into a 16 MB ring buffer and flushes only on SLA breaches.",
+      "docQuote": "Go's **`runtime/trace.FlightRecorder`** (`golang.org/x/exp/trace` -> standard library `runtime/trace` in Go `1.25+`) maintains a `< 1%` overhead **in-memory ring buffer** of the last few seconds of exact goroutine scheduling, syscall, mutex, and `gcAssistAlloc` events—writing a snapshot to disk **only when a request actually breaches your SLA**!",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "breach",
+      "term": "breach",
+      "forms": [
+        "breaches"
+      ],
+      "pos": "verb [T] / noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Observability & Profiling",
+      "ukIpa": "/briːtʃ/",
+      "usIpa": "/briːtʃ/",
+      "enDef": "to exceed or violate a defined latency threshold, SLA target, or security boundary",
+      "zhDef": "突破；违反（超出预设的延迟阈值、SLA 目标或安全边界）",
+      "example": "Dump the in-memory trace snapshot only when an HTTP handler breaches the 100 ms latency threshold.",
+      "docQuote": "Go's **`runtime/trace.FlightRecorder`** (`golang.org/x/exp/trace` -> standard library `runtime/trace` in Go `1.25+`) maintains a `< 1%` overhead **in-memory ring buffer** of the last few seconds of exact goroutine scheduling, syscall, mutex, and `gcAssistAlloc` events—writing a snapshot to disk **only when a request actually breaches your SLA**!",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "sawtooth",
+      "term": "sawtooth",
+      "forms": [
+        "Sawtooth",
+        "sawtooth"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˈsɔː.tuːθ/",
+      "usIpa": "/ˈsɑː.tuːθ/",
+      "enDef": "a repeating jagged waveform characterized by a steady linear rise followed by an abrupt vertical drop, typical of GC heap cycles",
+      "zhDef": "锯齿波（内存稳步攀升后经垃圾回收骤降的周期性波形）",
+      "example": "Monitoring the heap sawtooth shows whether GOMEMLIMIT triggers collection well before container OOM.",
+      "docQuote": "<span>Heap Sawtooth &amp; GC Pacer (Container Limit = 6.0 GB)</span>",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "back-to-back",
+      "term": "back-to-back",
+      "forms": [
+        "back-to-back"
+      ],
+      "pos": "adjective / adverb",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Language Runtimes & Schedulers",
+      "ukIpa": "/ˌbæk.təˈbæk/",
+      "usIpa": "/ˌbæk.təˈbæk/",
+      "enDef": "occurring consecutively one immediately after another with virtually no pause in between",
+      "zhDef": "连续不断地；接连发生的（几乎没有间隔地紧接着执行）",
+      "example": "When LiveHeap nears GOMEMLIMIT, the collector runs back-to-back GC cycles and starves request handlers.",
+      "docQuote": "If actual `LiveHeap` grows to `98%` of `GOMEMLIMIT` (e.g., an unbounded in-memory cache or traffic surge), the Pacer runs GC **back-to-back continuously** (consuming up to `50%` total CPU + `Mark Assist` on every request), collapsing throughput to near zero.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "on-the-fly",
+      "term": "on the fly",
+      "forms": [
+        "on the fly"
+      ],
+      "pos": "adverbial phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "PostgreSQL Storage Internals",
+      "ukIpa": "/ˌɒn ðə ˈflaɪ/",
+      "usIpa": "/ˌɑːn ðə ˈflaɪ/",
+      "enDef": "dynamically during normal execution without pausing the system or waiting for a separate background job",
+      "zhDef": "动态地；在运行过程中即时地（无需停机或等待后台任务）",
+      "example": "PostgreSQL prunes dead HOT tuples on the fly during ordinary page reads and updates.",
+      "docQuote": "Better yet, **Single-Page Defragmentation (`heap_page_prune`)** reclaims dead HOT tuples *on the fly* during ordinary `SELECT` or `UPDATE` access to that page, turning `LP 1` into a `LP_REDIRECT` pointer without waiting for `autovacuum`!",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "out-of-the-box",
+      "term": "out of the box",
+      "forms": [
+        "out of the box"
+      ],
+      "pos": "adverbial phrase",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Engineering Strategy & Leverage",
+      "ukIpa": "/ˌaʊt əv ðə ˈbɒks/",
+      "usIpa": "/ˌaʊt̬ əv ðə ˈbɑːks/",
+      "enDef": "working immediately with default configuration and no custom tuning or additional code",
+      "zhDef": "开箱即用地（无需额外配置或定制开发即可直接生效）",
+      "example": "Switching Uvicorn to uvloop delivers a 2x-4x HTTP throughput boost out of the box.",
+      "docQuote": "Replacing the pure-Python `SelectorEventLoop` with **`uvloop`** (a Cython wrapper over Node.js's C `libuv` library—enabled via `uvicorn --loop uvloop`) delivers a **`2x - 4x` socket/HTTP throughput speedup** out of the box.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "noisy-neighbor",
+      "term": "noisy neighbor",
+      "forms": [
+        "noisy-neighbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈnɔɪ.zi ˈneɪ.bər/",
+      "usIpa": "/ˈnɔɪ.zi ˈneɪ.bɚ/",
+      "enDef": "a co-located tenant or workload on shared cloud hardware whose heavy I/O or CPU spikes degrade sibling services",
+      "zhDef": "喧闹邻居（共享云主机或存储上因突发高负载而拖累同机其他租户的邻居任务）",
+      "example": "Kernel bpftrace fsync histograms quickly distinguish noisy-neighbor EBS throttling from app-level lock waits.",
+      "docQuote": "When a pod suffers mysterious `200 ms` stalls caused by noisy-neighbor EBS NVMe flushes, Linux kernel TCP SYN/data retransmits, DNS resolver packet drops, or glibc mutex contention, **eBPF (Extended Berkeley Packet Filter)** lets you run sandboxed, JIT-compiled programs directly inside the Linux kernel with **`< 1%` overhead and zero app restarts**.",
+      "sourceModule": "03-GO-PYTHON-RUNTIME-PROFILING-EBPF"
+    },
+    {
+      "id": "cliff",
+      "term": "cliff",
+      "forms": [
+        "cliffs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/klɪf/",
+      "usIpa": "/klɪf/",
+      "enDef": "a sharp, non-linear threshold beyond which latency spikes or throughput drops abruptly",
+      "zhDef": "性能悬崖（越过某一临界点后延迟骤增或吞吐量断崖式下跌的拐点）",
+      "example": "Engineers unfamiliar with MVCC heap bloat often hit sudden PostgreSQL production cliffs.",
+      "docQuote": "Yet engineers trained on MySQL/InnoDB or DynamoDB frequently hit catastrophic PostgreSQL production cliffs because Postgres implements Multi-Version Concurrency Control (MVCC) via **append-only heap tuple versions** rather than an undo log.",
+      "sourceModule": "01-POSTGRESQL-MVCC-WAL-AND-PGVECTOR"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only",
+        "Append-Only"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "database",
+      "domain": "Data Modeling & Invariants",
+      "ukIpa": "/əˈpend ˈəʊn.li/",
+      "usIpa": "/əˈpend ˈoʊn.li/",
+      "enDef": "permitting new records to be added exclusively at the end without modifying or overwriting existing entries in place",
+      "zhDef": "只增不改的；仅追加的（禁止原地覆写既有记录的）",
+      "example": "Both WAL segments and double-entry posting tables rely on append-only immutability.",
+      "docQuote": "1. **Append-Only Beats In-Place Mutation**: Postgres MVCC tuples, WAL segments, double-entry ledger postings, and CDC event streams all rely on immutable facts.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "floor",
+      "term": "floor",
+      "forms": [
+        "floor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems Architecture & Performance",
+      "ukIpa": "/flɔːr/",
+      "usIpa": "/flɔːr/",
+      "enDef": "a hard lower bound on latency or cost imposed by physics or protocol round-trips that no software tuning can beat",
+      "zhDef": "下限；硬底线（受物理规律或协议往返约束而无法突破的最低延迟底线）",
+      "example": "Cross-AZ synchronous quorum replication imposes a hard ~2 ms latency floor on every write commit.",
+      "docQuote": "Synchronous quorum replication (Raft / Aurora / Patroni sync standby) sets a hard floor of ~`1.5 - 3 ms` per write transaction.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "retry-storm",
+      "term": "retry storm",
+      "forms": [
+        "retry storms"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "systems",
+      "domain": "Reliability & Fault Tolerance",
+      "ukIpa": "/ˈriː.traɪ stɔːm/",
+      "usIpa": "/ˈriː.traɪ stɔːrm/",
+      "enDef": "a surge of multiplicative traffic caused by many clients or workers simultaneously retrying failed operations",
+      "zhDef": "重试风暴（大量客户端或工作线程同时重试失败请求引发的倍增流量冲击）",
+      "example": "Using optimistic CAS under high write contention triggers severe retry storms.",
+      "docQuote": "Choosing the wrong concurrency primitive either serializes unrelated traffic or triggers retry storms under contention.",
+      "sourceModule": "02-DISTRIBUTED-CONSISTENCY-OUTBOX-SAGA"
+    }
+  ]
+}

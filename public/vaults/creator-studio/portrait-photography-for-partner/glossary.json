@@ -1,0 +1,920 @@
+{
+  "category": "portrait-photography-for-partner",
+  "title": "Partner Portrait Photography Glossary",
+  "description": "Cambridge-grade bilingual lexicon of optical flattery geometry, candid motion direction, natural light triage, and luminous portrait retouching.",
+  "entries": [
+    {
+      "id": "disproportionately",
+      "term": "disproportionately",
+      "forms": [
+        "disproportionately"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˌdɪs.prəˈpɔː.ʃən.ət.li/",
+      "usIpa": "/ˌdɪs.prəˈpɔːr.ʃən.ət.li/",
+      "enDef": "in a way that is out of balance or excessively large compared to the rest of the body or frame",
+      "zhDef": "不成比例地；失衡地",
+      "example": "Shooting from eye height on a 24mm lens makes the head appear disproportionately large.",
+      "docQuote": "When she looks at the screen, she sees a photo where her head looks disproportionately large, her legs look 15 cm shorter than real life, harsh overhead shadows sit under her eyes, and she was caught mid-blink with a frozen, awkward smile.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "deflated",
+      "term": "deflated",
+      "forms": [
+        "deflated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Emotional Safety & Psychology",
+      "ukIpa": "/dɪˈfleɪ.tɪd/",
+      "usIpa": "/dɪˈfleɪ.t̬ɪd/",
+      "enDef": "suddenly losing confidence, excitement, or enthusiasm after a disappointing result",
+      "zhDef": "泄气的；扫兴失落的",
+      "example": "Seeing an unflattering snapshot after spending forty minutes getting ready leaves anyone feeling deflated.",
+      "docQuote": "He feels confused because the image is technically sharp; she feels deflated because she spent forty minutes getting ready and feels unseen.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "furrowed",
+      "term": "furrowed",
+      "forms": [
+        "furrowed"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Emotional Safety & Psychology",
+      "ukIpa": "/ˈfʌr.əʊd/",
+      "usIpa": "/ˈfɝː.oʊd/",
+      "enDef": "having deep wrinkles or frowning lines across the forehead from intense concentration or worry",
+      "zhDef": "皱起眉头的；紧锁双眉的",
+      "example": "A furrowed debugging frown behind the phone makes your partner feel judged rather than admired.",
+      "docQuote": "If you sigh impatiently, hide silently behind your phone with a furrowed \"debugging\" frown, or critique her posture (*\"Why do you look so stiff?\"*), her nervous system tenses immediately.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "grimace",
+      "term": "grimace",
+      "forms": [
+        "grimace"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Emotional Safety & Psychology",
+      "ukIpa": "/ˈɡrɪm.ɪs/",
+      "usIpa": "/ˈɡrɪm.ɪs/",
+      "enDef": "a stiff, twisted, or uncomfortable facial expression resembling a forced smile",
+      "zhDef": "僵硬怪异的表情；强颜挤出的笑容",
+      "example": "Counting down '1, 2, 3, smile!' often freezes eye muscles into a forced grimace.",
+      "docQuote": "Facial micro-muscles around the eyes (*orbicularis oculi*) lock up, producing a forced grimace that no lens can rescue.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "luminous",
+      "term": "luminous",
+      "forms": [
+        "luminous",
+        "Luminous",
+        "luminously"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈluː.mɪ.nəs/",
+      "usIpa": "/ˈluː.mə.nəs/",
+      "enDef": "softly glowing and bright with clear, radiant light",
+      "zhDef": "清透发光的；富有光泽的",
+      "example": "Stepping into open shade facing a bright street puts luminous catchlights in her eyes.",
+      "docQuote": "Overhead noon sun creates dark eye sockets regardless of camera price; rotating 90 degrees into open shade puts luminous catchlights in her eyes in two seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "catchlight",
+      "term": "catchlight",
+      "forms": [
+        "catchlights"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈkætʃ.laɪt/",
+      "usIpa": "/ˈkætʃ.laɪt/",
+      "enDef": "the bright reflection of a light source visible on the dark surface of a subject's eye, giving life to a portrait",
+      "zhDef": "眼神光（瞳孔表面的光源反光亮点）",
+      "example": "Clean eye catchlights immediately bring warmth and vitality to a portrait.",
+      "docQuote": "Overhead noon sun creates dark eye sockets regardless of camera price; rotating 90 degrees into open shade puts luminous catchlights in her eyes in two seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unilaterally",
+      "term": "unilaterally",
+      "forms": [
+        "Unilaterally"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Culling & Etiquette",
+      "ukIpa": "/ˌjuː.nɪˈlæt.ər.əl.i/",
+      "usIpa": "/ˌjuː.nəˈlæt̬.ɚ.əl.i/",
+      "enDef": "done by one person alone without consulting the other person involved",
+      "zhDef": "单方面地；擅自地",
+      "example": "Never batch-delete photos unilaterally before your partner chooses her favorite angles.",
+      "docQuote": "**Never Batch-Delete Unilaterally**: Even if you think Frame #4 has slightly messy hair, keep all 12 frames in the roll until *she* picks her favorites—men typically judge technical sharpness and background symmetry, whereas she checks facial angle, hair volume, shoulder line, and overall effortless vibe (*松弛感*).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "asymmetry",
+      "term": "asymmetry",
+      "forms": [
+        "asymmetry"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˌeɪˈsɪm.ə.tri/",
+      "usIpa": "/eɪˈsɪm.ə.tri/",
+      "enDef": "the natural lack of exact mirror equality between the left and right halves of a face or composition",
+      "zhDef": "不对称性（人脸上镜时的左右侧颜差异）",
+      "example": "Mirroring the front camera avoids jarring facial asymmetry in couple selfies.",
+      "docQuote": "Prevents couples selfies from horizontally flipping her face into an unfamiliar asymmetry she isn't used to seeing in mirrors",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "guillotine",
+      "term": "guillotine",
+      "forms": [
+        "Guillotine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈɡɪl.ə.tiːn/",
+      "usIpa": "/ˈɡɪl.ə.tiːn/",
+      "enDef": "a harsh, abrupt cut across a joint (such as ankles or knees) by the edge of the frame",
+      "zhDef": "（构图边缘）切关节的“断头台”式裁切",
+      "example": "Avoid ankle-guillotine framing by leaving 6% ground margin below her shoes.",
+      "docQuote": "| **Ankle-Guillotine Framing** | Legs look abruptly stumpy and grounded | Bottom border slices directly across ankles or shins | Either include **whole shoes + 2 cm floor** OR crop cleanly at **mid-thigh / waist**—never cut joints |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "stumpy",
+      "term": "stumpy",
+      "forms": [
+        "stumpy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈstʌm.pi/",
+      "usIpa": "/ˈstʌm.pi/",
+      "enDef": "short, thick, and awkwardly truncated in appearance",
+      "zhDef": "短粗的；被截短的",
+      "example": "Slicing across the shins makes even tall legs look stumpy.",
+      "docQuote": "| **Ankle-Guillotine Framing** | Legs look abruptly stumpy and grounded | Bottom border slices directly across ankles or shins | Either include **whole shoes + 2 cm floor** OR crop cleanly at **mid-thigh / waist**—never cut joints |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tangible",
+      "term": "tangible",
+      "forms": [
+        "Tangible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Culling & Etiquette",
+      "ukIpa": "/ˈtæn.dʒə.bəl/",
+      "usIpa": "/ˈtæn.dʒə.bəl/",
+      "enDef": "real and physical; able to be held in your hands rather than existing only on a screen",
+      "zhDef": "实体的；可触摸的（实体冲印照片）",
+      "example": "A small stack of tangible 4x6 prints means far more than thousands of buried cloud files.",
+      "docQuote": "4. **The Annual Tangible Print Ritual**:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "convex",
+      "term": "convex",
+      "forms": [
+        "convex"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈkɒn.veks/",
+      "usIpa": "/ˈkɑːn.veks/",
+      "enDef": "curving or bulging outward in the center, like the surface of a sphere",
+      "zhDef": "外凸的；中央鼓起的（近距广角造成的面部膨胀感）",
+      "example": "Holding a wide lens 48 cm from a face makes central features appear convex.",
+      "docQuote": "Nose swells; ears vanish behind cheeks; face looks round and convex",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "recede",
+      "term": "recede",
+      "forms": [
+        "recedes"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/rɪˈsiːd/",
+      "usIpa": "/rɪˈsiːd/",
+      "enDef": "to appear to move further back or shrink away into the background",
+      "zhDef": "后缩；退后变小",
+      "example": "Up close on 24mm, the jawline recedes while the nose magnifies.",
+      "docQuote": "Central features puff outward; jawline recedes and loses definition",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "rectilinear",
+      "term": "rectilinear",
+      "forms": [
+        "Rectilinear",
+        "rectilinear"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˌrek.tɪˈlɪn.i.ər/",
+      "usIpa": "/ˌrek.təˈlɪn.i.ɚ/",
+      "enDef": "projecting straight architectural lines as straight rather than curved, at the cost of stretching corners",
+      "zhDef": "直线透视矫正的（保持直线不弯曲但拉伸四角边缘）",
+      "example": "Rectilinear wide lenses keep walls straight while stretching objects in frame corners.",
+      "docQuote": "Unlike a fisheye lens, smartphone lenses (`13mm 0.5x`, `24mm 1x`) and the DJI Osmo Pocket 3 (`20mm`) use **rectilinear projection** ($r = f \\tan\\alpha$) so straight architectural walls stay straight.",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "elongate",
+      "term": "elongate",
+      "forms": [
+        "elongates"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈiː.lɒŋ.ɡeɪt/",
+      "usIpa": "/ɪˈlɔːŋ.ɡeɪt/",
+      "enDef": "to make something appear longer, taller, or more slender",
+      "zhDef": "拉长；使显修长",
+      "example": "Extending one front foot toward the bottom border subtly elongates the leg line.",
+      "docQuote": "Mild vertical rectilinear stretch elongates her calves and shoes by `8% to 12%` cleanly while her face and torso stay 100% distortion-free!",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "taboo",
+      "term": "taboo",
+      "forms": [
+        "Taboo",
+        "Taboos"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/təˈbuː/",
+      "usIpa": "/təˈbuː/",
+      "enDef": "a strict rule forbidding an action that reliably produces bad results",
+      "zhDef": "禁忌；绝对红线",
+      "example": "Slicing across knees or ankles is a classic portrait framing taboo.",
+      "docQuote": "**The Hard Taboo**: On `0.5x (13mm)`, `Pocket 3 (20mm)`, and `1x (24mm)`, **never place her face, upper arms, or waist in the outer 25% border of the frame**.",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "imposing",
+      "term": "imposing",
+      "forms": [
+        "imposing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ɪmˈpəʊ.zɪŋ/",
+      "usIpa": "/ɪmˈpoʊ.zɪŋ/",
+      "enDef": "looking overly large, broad, or intimidating in stature",
+      "zhDef": "显得魁梧厚重的；有压迫感的",
+      "example": "Crouching too low at knee height makes shoulders look unnaturally broad and imposing.",
+      "docQuote": "That extreme upward angle fails every single time: it looks straight up her nostrils, casts shadow under her chin that creates a fake double chin, makes her ribcage and shoulders look wide and imposing, and tilts background buildings backward like they are falling over.",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "stately",
+      "term": "stately",
+      "forms": [
+        "stately"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈsteɪt.li/",
+      "usIpa": "/ˈsteɪt.li/",
+      "enDef": "dignified, upright, and impressive in architectural or visual posture",
+      "zhDef": "端庄大气的；笔挺庄重的",
+      "example": "Keeping pitch within +2 degrees keeps background columns tall and stately.",
+      "docQuote": "Remember to check `0 to +3 degree` tilt carefully—because the lens is lower, keep pitch almost completely vertical (`+1 to +2 degrees`) so buildings stay stately.",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "foreshortening",
+      "term": "foreshortening",
+      "forms": [
+        "foreshortening"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/fɔːˈʃɔː.tən.ɪŋ/",
+      "usIpa": "/fɔːrˈʃɔːr.tən.ɪŋ/",
+      "enDef": "the optical illusion in which a limb pointing directly toward the camera appears compressed and much shorter",
+      "zhDef": "透视缩短效应（肢体正对镜头时显得短粗）",
+      "example": "Angling knees 45 degrees off-axis prevents seated thigh foreshortening.",
+      "docQuote": "Outdoor terrace chairs, museum steps, stone seawalls, and park benches trap careless photographers into **thigh foreshortening**: when she sits deep in a chair facing the camera straight-on (`0 degrees`), her thighs point directly along the optical axis ($z$-axis), making legs look `40%` shorter and knees wider!",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "amputated",
+      "term": "amputated",
+      "forms": [
+        "amputated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈæm.pjʊ.teɪ.tɪd/",
+      "usIpa": "/ˈæm.pjə.teɪ.t̬ɪd/",
+      "enDef": "visually cut off in an abrupt, awkward way at the edge of a frame",
+      "zhDef": "被生硬截断的；残缺感的",
+      "example": "Cropping right across wrists or ankles makes limbs look awkwardly amputated.",
+      "docQuote": "Where the frame border intersects the human body determines whether a portrait feels graceful or awkwardly amputated.",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "truncation",
+      "term": "truncation",
+      "forms": [
+        "truncation"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/trʌŋˈkeɪ.ʃən/",
+      "usIpa": "/trʌŋˈkeɪ.ʃən/",
+      "enDef": "the act of cutting short or terminating something abruptly at a boundary",
+      "zhDef": "截断；生硬裁剪",
+      "example": "The eye registers jarring truncation whenever a frame border cuts through a knee joint.",
+      "docQuote": "Human visual perception infers limb continuation smoothly when a crop cuts across the **middle of a long bone shaft** (thigh, waist, ribcage), but registers jarring visual truncation when a border slices right through an **articulated joint**:",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "articulated",
+      "term": "articulated",
+      "forms": [
+        "articulated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ɑːˈtɪk.jʊ.leɪ.tɪd/",
+      "usIpa": "/ɑːrˈtɪk.jə.leɪ.t̬ɪd/",
+      "enDef": "joined by a flexible hinge or joint, such as an ankle, knee, or wrist",
+      "zhDef": "关节连接的；可弯曲部位的",
+      "example": "Never slice the bottom border of a portrait directly across an articulated joint.",
+      "docQuote": "Human visual perception infers limb continuation smoothly when a crop cuts across the **middle of a long bone shaft** (thigh, waist, ribcage), but registers jarring visual truncation when a border slices right through an **articulated joint**:",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "perpendicular",
+      "term": "perpendicular",
+      "forms": [
+        "perpendicular"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˌpɜː.pənˈdɪk.jʊ.lər/",
+      "usIpa": "/ˌpɝː.pənˈdɪk.jə.lɚ/",
+      "enDef": "at an exact 90-degree right angle to a wall, surface, or line of sight",
+      "zhDef": "垂直的；成九十度直角的",
+      "example": "Stand perpendicular to an archway when shooting dead-center symmetrical portraits.",
+      "docQuote": "Spine on central vertical axis, head on upper horizontal line, camera yaw `0.0 deg` perpendicular to wall",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "converge",
+      "term": "converge",
+      "forms": [
+        "converges",
+        "converge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/kənˈvɜːdʒ/",
+      "usIpa": "/kənˈvɝːdʒ/",
+      "enDef": "to meet or come together toward a single focal point in perspective",
+      "zhDef": "汇聚；向一点收束",
+      "example": "Position railings so their diagonal lines converge smoothly toward her shoulder.",
+      "docQuote": "Stand `30 cm` away from a bridge railing, seawall, or colonnade so its line enters a **corner** and converges straight to her shoulder",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "taper",
+      "term": "taper",
+      "forms": [
+        "taper",
+        "tapers"
+      ],
+      "pos": "noun [C] / verb [I/T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈteɪ.pər/",
+      "usIpa": "/ˈteɪ.pɚ/",
+      "enDef": "a gradual narrowing or slimming contour toward one end",
+      "zhDef": "渐细收窄；修长线条感",
+      "example": "A 35mm or 48mm lens preserves a natural, flattering taper down the leg line.",
+      "docQuote": "Step back `3.8 m to 4.5 m` and use **`1.5x` or `2x (48mm)`** for clean, natural thigh-to-ankle taper",
+      "sourceModule": "01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS"
+    },
+    {
+      "id": "anatomical",
+      "term": "anatomical",
+      "forms": [
+        "anatomical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˌæn.əˈtɒm.ɪ.kəl/",
+      "usIpa": "/ˌæn.əˈtɑː.mɪ.kəl/",
+      "enDef": "relating to the exact physical structure and positioning of body parts",
+      "zhDef": "解剖学上的；身体各部位精细摆位的",
+      "example": "Robotic anatomical micromanagement kills natural date-night chemistry within seconds.",
+      "docQuote": "Nothing destroys date-night chemistry faster than robotic anatomical micromanagement: *\"Rotate your chin 10 degrees left, drop your right elbow 3 cm, relax your left pinky finger, don't squint...\"*",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "mannequin",
+      "term": "mannequin",
+      "forms": [
+        "mannequin"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˈmæn.ɪ.kɪn/",
+      "usIpa": "/ˈmæn.ə.kɪn/",
+      "enDef": "a rigid life-size dummy used for displaying clothes in shop windows",
+      "zhDef": "假人模特；僵硬木偶",
+      "example": "Over-coaching every finger makes anyone feel like a stiff mannequin.",
+      "docQuote": "Within five seconds of receiving mechanical body-part instructions, any normal human being feels like a stiff mannequin failing an exam.",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "prop",
+      "term": "prop",
+      "forms": [
+        "prop",
+        "Prop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Posing & Direction",
+      "ukIpa": "/prɒp/",
+      "usIpa": "/prɑːp/",
+      "enDef": "a physical object (coffee cup, book, sunglasses, bouquet) held or interacted with to make posing natural",
+      "zhDef": "道具；手部自然依托物",
+      "example": "Giving her a warm latte as a prop instantly solves what to do with her hands.",
+      "docQuote": "Great candid energy (*松弛感*) comes from **giving her brain a playful 3-second task while her hands hold a natural prop**, so her conscious mind forgets the lens completely while your iPhone fires **Live Photo + 10-frame rapid bursts** (or your Osmo Pocket 3 rolls `4K 30fps` video).",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "aroma",
+      "term": "aroma",
+      "forms": [
+        "aroma",
+        "Aroma"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Posing & Direction",
+      "ukIpa": "/əˈrəʊ.mə/",
+      "usIpa": "/əˈroʊ.mə/",
+      "enDef": "a pleasant, rich smell, especially from coffee, tea, or freshly baked food",
+      "zhDef": "香气；芬芳",
+      "example": "Asking her to close her eyes and take in the coffee aroma resets facial tension.",
+      "docQuote": "*\"Close your eyes and take in the coffee aroma for one second... okay, now look up at me like you just caught me stealing the best bite of your croissant!\"*",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "accusatory",
+      "term": "accusatory",
+      "forms": [
+        "Accusatory"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Posing & Direction",
+      "ukIpa": "/əˈkjuː.zə.tər.i/",
+      "usIpa": "/əˈkjuː.zə.tɔːr.i/",
+      "enDef": "playfully or seriously suggesting that someone has done something mischievous or wrong",
+      "zhDef": "带点“抓包”质问感的；佯装指责的",
+      "example": "A playful accusatory glance creates sparkling eyes and genuine laughter.",
+      "docQuote": "### Prompt 1 — The Warm Cup Aroma and Accusatory Side-Glance",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "triptych",
+      "term": "triptych",
+      "forms": [
+        "Triptych",
+        "triptych"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Storytelling & Composition",
+      "ukIpa": "/ˈtrɪp.tɪk/",
+      "usIpa": "/ˈtrɪp.tɪk/",
+      "enDef": "a set of three related photographs or panels displayed side by side or stacked vertically to tell a story",
+      "zhDef": "三联画；三格叙事拼图",
+      "example": "Stack three horizontal 48mm frames into a clean cinema triptych.",
+      "docQuote": "### Prompt 3 — The 3-Frame Boyfriend-POV Brunch Triptych",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "unguarded",
+      "term": "unguarded",
+      "forms": [
+        "unguarded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ʌnˈɡɑː.dɪd/",
+      "usIpa": "/ʌnˈɡɑːr.dɪd/",
+      "enDef": "natural, relaxed, and spontaneous because the person is not self-consciously posing",
+      "zhDef": "毫无防备的；松弛自然的",
+      "example": "Calling her name mid-walk captures an unguarded turn before posing stiffness kicks in.",
+      "docQuote": "Turning the head and upper shoulder back over a walking stride creates maximum S-curve torso twist, swings hair outward in an arc, and catches an unguarded expression before her \"posing brain\" wakes up.",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "briskly",
+      "term": "briskly",
+      "forms": [
+        "briskly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˈbrɪsk.li/",
+      "usIpa": "/ˈbrɪsk.li/",
+      "enDef": "quickly, energetically, and with confident momentum",
+      "zhDef": "轻快利落地；步履生风地",
+      "example": "Have her walk briskly across the crosswalk while you fire a 10-frame burst.",
+      "docQuote": "Have her walk briskly across the zebra stripes looking *past* you toward a café awning or shopfront (`not` staring into the lens).",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "upwind",
+      "term": "upwind",
+      "forms": [
+        "Upwind"
+      ],
+      "pos": "adverb / adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˌʌpˈwɪnd/",
+      "usIpa": "/ˌʌpˈwɪnd/",
+      "enDef": "facing into or toward the direction from which the wind is blowing",
+      "zhDef": "迎风方向的；逆风朝向的",
+      "example": "Turning slightly upwind sweeps hair backward off her cheekbones rather than across her face.",
+      "docQuote": "### Prompt 7 — The 45-Degree Upwind Ear-Tuck (`迎风撩发法`)",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "opportunistic",
+      "term": "opportunistic",
+      "forms": [
+        "Opportunistic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˌɒp.ə.tʃuːˈnɪs.tɪk/",
+      "usIpa": "/ˌɑː.pɚ.tuːˈnɪs.tɪk/",
+      "enDef": "taking immediate advantage of a natural, unscripted moment as it arises",
+      "zhDef": "顺势抓拍的；伺机捕捉的",
+      "example": "Pausing behind the dinner table on your return is a great opportunistic portrait moment.",
+      "docQuote": "**Opportunistic Timing**: When walking back to the table after washing your hands, pause `1.5 meters` behind/beside the table at `2x (48mm)` shooting **down across the warm dishes and candlelight** (`-15 deg` downward angle).",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "serene",
+      "term": "serene",
+      "forms": [
+        "serene"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Posing & Direction",
+      "ukIpa": "/səˈriːn/",
+      "usIpa": "/səˈriːn/",
+      "enDef": "calm, peaceful, and untroubled in mood or expression",
+      "zhDef": "宁静安详的；静谧优雅的",
+      "example": "A closed-eye golden-hour profile creates serene editorial stillness.",
+      "docQuote": "Eliminating direct eye-contact pressure creates timeless, serene editorial stillness that contrasts beautifully alongside smiling candids.",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "pendulum",
+      "term": "pendulum",
+      "forms": [
+        "pendulums"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˈpen.dʒə.ləm/",
+      "usIpa": "/ˈpen.dʒə.ləm/",
+      "enDef": "a hanging rod or weight; used figuratively for arms hanging stiffly straight down at one's sides",
+      "zhDef": "钟摆（比喻双臂僵直垂在身侧）",
+      "example": "Hooking a thumb on a bag strap keeps arms from hanging stiffly like twin pendulums.",
+      "docQuote": "Prevents arms from hanging dead straight like twin pendulums",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "sliver",
+      "term": "sliver",
+      "forms": [
+        "sliver"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˈslɪv.ər/",
+      "usIpa": "/ˈslɪv.ɚ/",
+      "enDef": "a very thin, delicate opening or narrow strip",
+      "zhDef": "微缝；细微的缝隙",
+      "example": "Parting the lips by a tiny sliver softens jawline tension immediately.",
+      "docQuote": "Cue her: *\"Breathe out softly through your lips so they part by just a tiny sliver.\"*",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "cliche",
+      "term": "cliché",
+      "forms": [
+        "Cliché"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Posing & Direction",
+      "ukIpa": "/ˈkliː.ʃeɪ/",
+      "usIpa": "/kliːˈʃeɪ/",
+      "enDef": "an overused, predictable, and unimaginative pose or expression",
+      "zhDef": "老套俗气的姿势；陈词滥调",
+      "example": "Holding flowers behind the back while walking skips cliché graduation poses.",
+      "docQuote": "**Two Zero-Cliché Angles**: Skip stiff chest-front graduation poses.",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "carousel",
+      "term": "carousel",
+      "forms": [
+        "carousel",
+        "carousels"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Storytelling & Composition",
+      "ukIpa": "/ˌkær.əˈsel/",
+      "usIpa": "/ˌker.əˈsel/",
+      "enDef": "a swipeable multi-photo social media post combining wide, medium, and detail shots",
+      "zhDef": "多图轮播帖（九宫格/小红书滑屏组图）",
+      "example": "Capturing wide, medium, and detail shots in 60 seconds builds a complete carousel post.",
+      "docQuote": "Whenever you arrive at a beautiful landmark (Rabat's Oudayas lookout, Shanghai's Bund colonnades, or a coastal café terrace), run this **3-Prompt, 60-Second Combo** so she gets a complete, varied carousel post in one minute flat:",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage",
+        "Triage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "rapid assessment and prioritization of a situation to choose the best immediate fix",
+      "zhDef": "快速诊断分流（三秒判断光线并迅速调整站位）",
+      "example": "Three-second light triage helps you spot open shade before lifting the camera.",
+      "docQuote": "Once you have captured natural expression and flattering geometry, turn to [03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT.md](03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT.md) to master 3-second light triage, solo-crew couple two-shots, and the 30-second luminous native edit.",
+      "sourceModule": "02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS"
+    },
+    {
+      "id": "luminosity",
+      "term": "luminosity",
+      "forms": [
+        "luminosity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˌluː.mɪˈnɒs.ə.ti/",
+      "usIpa": "/ˌluː.məˈnɑː.sə.t̬i/",
+      "enDef": "the quality of glowing softly with clear, natural brightness",
+      "zhDef": "通透度；明亮度",
+      "example": "Light direction determines 90% of skin luminosity and eye sparkle.",
+      "docQuote": "Optical focal length shapes proportions ([01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS.md](01-FOCAL-LENGTHS-ANGLES-AND-PROPORTIONS.md)) and playful motion prompts unlock expression ([02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS.md](02-FIFTEEN-NATURAL-CANDID-POSES-AND-PROMPTS.md)), but **light direction determines 90% of skin luminosity and eye sparkle (*眼神光*)**.",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "philtrum",
+      "term": "philtrum",
+      "forms": [
+        "philtrum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈfɪl.trəm/",
+      "usIpa": "/ˈfɪl.trəm/",
+      "enDef": "the vertical groove between the base of the nose and the upper lip",
+      "zhDef": "人中（鼻尖下方与上唇之间的凹槽）",
+      "example": "Harsh noon sunlight casts an unflattering triangle shadow across the philtrum.",
+      "docQuote": "**Harsh Nose-Tip Mustache Shadow**: A sharp dark triangle drops across the upper lip (*philtrum*).",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "dappled",
+      "term": "dappled",
+      "forms": [
+        "Dappled",
+        "dappled"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈdæp.əld/",
+      "usIpa": "/ˈdæp.əld/",
+      "enDef": "marked with small, irregular patches of bright sunlight and shadow",
+      "zhDef": "斑驳的（树叶缝隙漏下的光斑）",
+      "example": "Keep dappled leaf shadows on the wall behind her rather than across her cheeks.",
+      "docQuote": "**Dappled Tree-Leaf Sun (`斑驳树影花脸`)** | Bright sun spots splatter irregularly across nose and cheeks like skin blotches | Step her `50 cm` into **100% solid leaf shade**, keeping the pretty dappled sun pattern *on the wall behind her* |",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "blotch",
+      "term": "blotch",
+      "forms": [
+        "blotches",
+        "blotchy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/blɒtʃ/",
+      "usIpa": "/blɑːtʃ/",
+      "enDef": "an uneven, discolored spot or patch on skin or an image surface",
+      "zhDef": "斑块；杂乱色斑",
+      "example": "Irregular sun patches on a face can look like unflattering skin blotches.",
+      "docQuote": "Bright sun spots splatter irregularly across nose and cheeks like skin blotches",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "sickly",
+      "term": "sickly",
+      "forms": [
+        "sickly"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈsɪk.li/",
+      "usIpa": "/ˈsɪk.li/",
+      "enDef": "unpleasantly pale, greenish, or unhealthy-looking in color",
+      "zhDef": "病态泛绿的；气色不佳的",
+      "example": "Cheap fluorescent ceiling tubes cast sickly olive-green shadows onto skin.",
+      "docQuote": "Low-CRI ceiling tubes cast sickly olive-green shadows onto skin",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "inconspicuous",
+      "term": "inconspicuous",
+      "forms": [
+        "inconspicuous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Couple Photography",
+      "ukIpa": "/ˌɪn.kənˈspɪk.ju.əs/",
+      "usIpa": "/ˌɪn.kənˈspɪk.ju.əs/",
+      "enDef": "not easily noticed or attracting attention in a public setting",
+      "zhDef": "不起眼的；低调不显眼的",
+      "example": "A pocket gimbal on a mini tripod acts as an inconspicuous third wheel for couple shots.",
+      "docQuote": "The Osmo Pocket 3 (`179 g`) with its screw-on Mini Tripod is the ultimate inconspicuous third wheel:",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "jaundiced",
+      "term": "jaundiced",
+      "forms": [
+        "jaundiced"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Lighting & Retouching",
+      "ukIpa": "/ˈdʒɔːn.dɪst/",
+      "usIpa": "/ˈdʒɑːn.dɪst/",
+      "enDef": "having an unnatural, sickly yellowish-orange cast",
+      "zhDef": "泛黄蜡黄的（色温过暖导致的肤色失真）",
+      "example": "Pushing the Warmth slider past +25 gives skin a jaundiced yellow-orange cast.",
+      "docQuote": "Turns porcelain or olive skin jaundiced yellow-orange; white dresses turn dirty beige",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "trapezoid",
+      "term": "trapezoid",
+      "forms": [
+        "trapezoids"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/ˈtræp.ɪ.zɔɪd/",
+      "usIpa": "/ˈtræp.ə.zɔɪd/",
+      "enDef": "a four-sided geometric shape with one pair of parallel sides, caused by extreme keystone perspective tilt",
+      "zhDef": "梯形（过度拉升垂直透视导致的建筑/桌面畸变）",
+      "example": "Overusing vertical keystone correction stretches cafe chairs into awkward trapezoids.",
+      "docQuote": "Stretches calves into stilts while tilting floor tiles and café chairs into trapezoids",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    },
+    {
+      "id": "stilt",
+      "term": "stilt",
+      "forms": [
+        "stilts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Optical Geometry & Proportions",
+      "ukIpa": "/stɪlt/",
+      "usIpa": "/stɪlt/",
+      "enDef": "a long, unnaturally thin pole used for walking high above the ground",
+      "zhDef": "高跷（比喻过度拉腿导致小腿失真细长）",
+      "example": "Cap vertical keystone adjustment at +4 so calves never stretch into artificial stilts.",
+      "docQuote": "Stretches calves into stilts while tilting floor tiles and café chairs into trapezoids",
+      "sourceModule": "03-FLATTERING-LIGHT-COUPLE-SHOTS-AND-30S-EDIT"
+    }
+  ]
+}

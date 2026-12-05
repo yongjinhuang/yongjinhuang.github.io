@@ -1,0 +1,1458 @@
+{
+  "category": "platform-engineering",
+  "title": "Platform Engineering & Developer Experience Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Internal Developer Platforms, Team Topologies, cognitive load, Backstage, golden paths, Crossplane, GitOps, and platform adoption.",
+  "entries": [
+    {
+      "id": "platform-engineering",
+      "term": "platform engineering",
+      "forms": [
+        "platform engineering",
+        "Platform engineering",
+        "Platform Engineering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈplæt.fɔːm ˌen.dʒɪˈnɪə.rɪŋ/",
+      "usIpa": "/ˈplæt.fɔːrm ˌen.dʒɪˈnɪr.ɪŋ/",
+      "enDef": "the discipline of designing and operating integrated internal toolchains and self-service workflows so product teams can deliver software with minimal operational friction",
+      "zhDef": "平台工程（构建与运营内部开发者平台、以自助服务工作流降低研发运维摩擦的工程学科）",
+      "example": "Adopting platform engineering allowed our stream-aligned squads to ship microservices in hours rather than filing infrastructure tickets.",
+      "docQuote": "Platform engineering is the discipline of designing and building toolchains and workflows that enable software engineering organizations to be self-serving.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "internal-developer-platform",
+      "term": "Internal Developer Platform",
+      "forms": [
+        "Internal Developer Platform",
+        "Internal Developer Platforms",
+        "IDP",
+        "IDPs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ɪnˈtɜː.nəl dɪˈvel.ə.pər ˈplæt.fɔːm/",
+      "usIpa": "/ɪnˈtɝː.nəl dɪˈvel.ə.pɚ ˈplæt.fɔːrm/",
+      "enDef": "the cohesive layer of tools, APIs, templates, and services assembled by a platform team to provide self-service infrastructure and paved delivery paths for developers",
+      "zhDef": "内部开发者平台（IDP，平台团队整合工具链与能力后向内部研发提供的自助式产品）",
+      "example": "Our Internal Developer Platform unifies service scaffolding, secret injection, and ephemeral preview environments behind a single portal.",
+      "docQuote": "An Internal Developer Platform (IDP) is the sum of all the technology and tools that a platform engineering team binds together to pave golden paths for developers.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "self-service",
+      "term": "self-service",
+      "forms": [
+        "self-service",
+        "Self-service",
+        "self-serving"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˌselfˈsɜː.vɪs/",
+      "usIpa": "/ˌselfˈsɝː.vɪs/",
+      "enDef": "allowing engineers to provision resources, configure pipelines, or deploy workloads independently without manual intervention or ticket queues",
+      "zhDef": "自助式的（无需提工单或人工审批即可自主申请资源与完成交付的）",
+      "example": "Self-service database provisioning cut our new-service setup time from five business days to under ten minutes.",
+      "docQuote": "Platform engineering is the practice of building and maintaining an integrated product — the Internal Developer Platform (IDP) — that provides self-service capabilities to software development teams.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "cognitive-load",
+      "term": "cognitive load",
+      "forms": [
+        "cognitive load",
+        "Cognitive load",
+        "Cognitive Load",
+        "cognitive overload"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ləʊd/",
+      "usIpa": "/ˈkɑːɡ.nə.tɪv loʊd/",
+      "enDef": "the total amount of mental effort being used in working memory to understand, operate, and reason about a software system and its surrounding tooling",
+      "zhDef": "认知负荷（工程师在理解与操作业务代码及周边基础设施工具时消耗的脑力总量）",
+      "example": "Forcing application developers to debug Helm charts and IAM policies creates severe cognitive load that slows feature delivery.",
+      "docQuote": "Cognitive load theory, originally from educational psychology, explains why platform engineering matters: developers have limited cognitive capacity, and platform teams should minimize the extraneous load developers face.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "extraneous-load",
+      "term": "extraneous load",
+      "forms": [
+        "extraneous load",
+        "Extraneous Load",
+        "extraneous cognitive load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ɪkˈstreɪ.ni.əs ləʊd/",
+      "usIpa": "/ɪkˈstreɪ.ni.əs loʊd/",
+      "enDef": "unnecessary mental effort imposed by poorly abstracted tooling, fragmented workflows, or incidental infrastructure complexity rather than the core problem itself",
+      "zhDef": "外在认知负荷（由繁琐工具链、环境配置等非核心复杂度带来的额外心智负担）",
+      "example": "Standardized deployment templates eliminate extraneous load so engineers can concentrate on domain logic.",
+      "docQuote": "Platforms reduce extraneous cognitive load (infrastructure, tooling, compliance) so developers can focus their intrinsic cognitive load (business logic) and have capacity for germane load (learning and growth).",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "intrinsic-load",
+      "term": "intrinsic load",
+      "forms": [
+        "Intrinsic Load",
+        "intrinsic cognitive load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ɪnˈtrɪn.zɪk ləʊd/",
+      "usIpa": "/ɪnˈtrɪn.zɪk loʊd/",
+      "enDef": "the irreducible mental effort inherent to the core problem domain, algorithms, and business rules being implemented",
+      "zhDef": "内在认知负荷（由核心业务逻辑、算法设计与领域建模本身决定的固有复杂度）",
+      "example": "A platform cannot remove the intrinsic load of distributed consensus, but it can keep Kubernetes networking out of the way.",
+      "docQuote": "Platforms reduce extraneous cognitive load (infrastructure, tooling, compliance) so developers can focus their intrinsic cognitive load (business logic) and have capacity for germane load (learning and growth).",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "germane-load",
+      "term": "germane load",
+      "forms": [
+        "Germane Load",
+        "germane load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/dʒɜːˈmeɪn ləʊd/",
+      "usIpa": "/dʒɝːˈmeɪn loʊd/",
+      "enDef": "productive mental effort devoted to learning new patterns, deepening domain expertise, and building durable mental models",
+      "zhDef": "关联认知负荷（用于学习新架构、沉淀领域知识与自我提升的建设性心智投入）",
+      "example": "Once CI boilerplate was automated away, our junior engineers finally had bandwidth for germane load around data modeling.",
+      "docQuote": "Platforms reduce extraneous cognitive load (infrastructure, tooling, compliance) so developers can focus their intrinsic cognitive load (business logic) and have capacity for germane load (learning and growth).",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "thinnest-viable-platform",
+      "term": "Thinnest Viable Platform",
+      "forms": [
+        "Thinnest Viable Platform",
+        "thinnest viable platform",
+        "TVP"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈθɪn.ɪst ˈvaɪ.ə.bəl ˈplæt.fɔːm/",
+      "usIpa": "/ˈθɪn.ɪst ˈvaɪ.ə.bəl ˈplæt.fɔːrm/",
+      "enDef": "the smallest possible set of APIs, documentation, and automation that meaningfully accelerates delivery for stream-aligned teams without over-engineering",
+      "zhDef": "最薄可行平台（TVP，足以加速业务交付的最小化工具、文档与接口集合，避免过度建设）",
+      "example": "Instead of spending a year building a custom PaaS, we launched a Thinnest Viable Platform consisting of curated Terraform modules and a wiki.",
+      "docQuote": "The concept of the Thinnest Viable Platform (TVP) comes from Team Topologies. It suggests that a platform should be the smallest set of APIs, documentation, and tools that accelerates delivery by stream-aligned teams.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "platform-as-a-product",
+      "term": "platform as a product",
+      "forms": [
+        "Platform-as-Product",
+        "Platform as a Product",
+        "platform as a product"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈplæt.fɔːm æz ə ˈprɒd.ʌkt/",
+      "usIpa": "/ˈplæt.fɔːrm æz ə ˈprɑː.dʌkt/",
+      "enDef": "the operating philosophy of managing an internal platform with user research, roadmaps, UX design, and voluntary adoption metrics rather than as a one-off IT project",
+      "zhDef": "平台即产品（以用户调研、路线图与满意度指标持续迭代内部平台的思维模式）",
+      "example": "Embracing platform as a product meant assigning a dedicated product manager to interview developers every sprint.",
+      "docQuote": "Treating the platform as a product rather than a project is the defining characteristic of successful platform engineering.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "stream-aligned-team",
+      "term": "stream-aligned team",
+      "forms": [
+        "stream-aligned teams",
+        "Stream-Aligned Teams",
+        "Stream-Aligned Team",
+        "stream-aligned"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈstriːm əˌlaɪnd tiːm/",
+      "usIpa": "/ˈstriːm əˌlaɪnd tiːm/",
+      "enDef": "a cross-functional product team aligned to a single continuous flow of business value with end-to-end ownership of its services",
+      "zhDef": "价值流对齐团队（端到端负责特定业务流或产品线的跨职能团队）",
+      "example": "A stream-aligned team should be able to deploy checkout changes to production without waiting on external ops handoffs.",
+      "docQuote": "Provide internal services to reduce cognitive load on stream-aligned teams",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "enabling-team",
+      "term": "enabling team",
+      "forms": [
+        "Enabling Teams",
+        "Enabling Team"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ɪˈneɪ.blɪŋ tiːm/",
+      "usIpa": "/ɪˈneɪ.blɪŋ tiːm/",
+      "enDef": "a specialist team that temporarily coaches and upskills stream-aligned teams to adopt new practices or technologies through knowledge transfer",
+      "zhDef": "赋能团队（通过短期辅导与知识转移帮助业务团队掌握新技术的专家团队）",
+      "example": "Our cloud enabling team paired with three product squads during their Kubernetes migration until they became self-sufficient.",
+      "docQuote": "| **Facilitating** | One team helps another learn or adopt something new | Enabling team teaching stream team about K8s |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "complicated-subsystem-team",
+      "term": "complicated-subsystem team",
+      "forms": [
+        "Complicated-Subsystem Teams",
+        "Complicated-Subsystem Team"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈkɒm.plɪ.keɪ.tɪd ˈsʌb.sɪs.təm tiːm/",
+      "usIpa": "/ˈkɑːm.plə.keɪ.tɪd ˈsʌb.sɪs.təm tiːm/",
+      "enDef": "a specialized team responsible for building and maintaining a technically intricate component that requires deep niche expertise",
+      "zhDef": "复杂子系统团队（负责高专业壁垒模块并将复杂度封装在清晰接口后的团队）",
+      "example": "Only a complicated-subsystem team has the mathematical background to maintain our real-time risk-scoring engine.",
+      "docQuote": "Own a subsystem that requires deep specialist knowledge",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "decision-fatigue",
+      "term": "decision fatigue",
+      "forms": [
+        "decision fatigue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/dɪˈsɪʒ.ən fəˈtiːɡ/",
+      "usIpa": "/dɪˈsɪʒ.ən fəˈtiːɡ/",
+      "enDef": "the deterioration in judgment and productivity caused by having to make too many repeated choices among loosely constrained options",
+      "zhDef": "决策疲劳（因面临过多重复技术选型与配置决策而导致的效率与判断力下降）",
+      "example": "Documenting a single blessed CI/CD stack immediately relieved decision fatigue for newly formed squads.",
+      "docQuote": "This is still a platform. It reduces cognitive load by removing decision fatigue.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "tribal-knowledge",
+      "term": "tribal knowledge",
+      "forms": [
+        "Tribal knowledge",
+        "tribal knowledge"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈtraɪ.bəl ˈnɒl.ɪdʒ/",
+      "usIpa": "/ˈtraɪ.bəl ˈnɑː.lɪdʒ/",
+      "enDef": "unwritten operational wisdom or undocumented procedures known only to a few veteran engineers in an organization",
+      "zhDef": "部落知识（仅靠资深员工口耳相传、未形成文档或标准化的隐性经验）",
+      "example": "Encoding deployment checks into TechDocs and templates turned fragile tribal knowledge into repeatable automation.",
+      "docQuote": "5. **Good documentation**: Reduce the need for tribal knowledge",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "environment-parity",
+      "term": "environment parity",
+      "forms": [
+        "Environment parity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ɪnˈvaɪ.rən.mənt ˈpær.ə.ti/",
+      "usIpa": "/ɪnˈvaɪ.rən.mənt ˈpær.ə.t̬i/",
+      "enDef": "the principle of keeping development, staging, and production environments as identical as possible in configuration and dependencies",
+      "zhDef": "环境一致性（开发、预发与生产环境在配置与依赖上保持高度一致）",
+      "example": "Poor environment parity meant bugs in connection pooling only surfaced after code reached production.",
+      "docQuote": "- Environment parity",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottlenecks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "a point of congestion in a delivery pipeline or organization where limited capacity slows down the entire system",
+      "zhDef": "瓶颈（拖慢整体交付流速或系统吞吐量的受限环节）",
+      "example": "Centralized SRE review queues quickly became bottlenecks as the engineering org doubled in size.",
+      "docQuote": "- Problem: SRE teams became bottlenecks",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "silo",
+      "term": "silo",
+      "forms": [
+        "Silos",
+        "silos"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Foundations & Organizational Design",
+      "ukIpa": "/ˈsaɪ.ləʊ/",
+      "usIpa": "/ˈsaɪ.loʊ/",
+      "enDef": "an isolated team, department, or system that operates independently without sharing information, tools, or goals with others",
+      "zhDef": "信息孤岛；部门墙（彼此隔离、缺乏协作与共享的团队或系统）",
+      "example": "DevOps emerged to break down the organizational silos separating software developers from operations engineers.",
+      "docQuote": "| **Primary goal** | Break down silos between dev and ops | Ensure system reliability | Enable developer self-service |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "toil",
+      "term": "toil",
+      "forms": [
+        "toil",
+        "Toil"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/tɔɪl/",
+      "usIpa": "/tɔɪl/",
+      "enDef": "manual, repetitive, automatable operational work that scales linearly with service growth and provides no enduring engineering value",
+      "zhDef": "琐碎运维杂活（随服务数量线性增长、可被自动化的重复性人工操作）",
+      "example": "Automating TLS certificate rotation removed dozens of hours of monthly toil from the platform team.",
+      "docQuote": "The strongest signal: **resource allocation shift** from infrastructure toil to product work.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "developer-portal",
+      "term": "developer portal",
+      "forms": [
+        "developer portal",
+        "developer portals",
+        "Developer Portal"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "platform engineering",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/dɪˈvel.ə.pər ˈpɔː.təl/",
+      "usIpa": "/dɪˈvel.ə.pɚ ˈpɔːr.t̬əl/",
+      "enDef": "the unified web user interface of an Internal Developer Platform where engineers discover services, read docs, and trigger self-service actions",
+      "zhDef": "开发者门户（内部开发者平台的统一 UI 入口，用于服务发现、文档查阅与自助操作）",
+      "example": "Backstage serves as our developer portal, surfacing service ownership, CI status, and Kubernetes pods in one interface.",
+      "docQuote": "Backstage is an open-source platform for building developer portals, originally created by Spotify and donated to the CNCF.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "single-pane-of-glass",
+      "term": "single pane of glass",
+      "forms": [
+        "Single pane of glass"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈsɪŋ.ɡəl peɪn əv ɡlɑːs/",
+      "usIpa": "/ˈsɪŋ.ɡəl peɪn əv ɡlæs/",
+      "enDef": "a unified console or dashboard that aggregates data and controls from multiple disparate tools into one coherent view",
+      "zhDef": "单一管理视图；统一控制台（将分散工具的数据与操作聚合于一处的界面）",
+      "example": "Integrating PagerDuty, SonarQube, and ArgoCD into Backstage gave on-call engineers a single pane of glass.",
+      "docQuote": "- **Single pane of glass**: All services, docs, and tools in one place",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "software-catalog",
+      "term": "software catalog",
+      "forms": [
+        "Software Catalog",
+        "service catalog",
+        "catalog"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "platform engineering",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈsɒft.weər ˈkæt.əl.ɒɡ/",
+      "usIpa": "/ˈsɔːft.wer ˈkæt̬.əl.ɑːɡ/",
+      "enDef": "a centralized registry tracking all microservices, APIs, libraries, infrastructure resources, and their owning teams across an organization",
+      "zhDef": "软件目录（集中记录组织内所有服务、API、基础设施资产及其归属关系的注册中心）",
+      "example": "Every production repository must include a catalog-info.yaml file so the software catalog stays accurate.",
+      "docQuote": "The Software Catalog is the heart of Backstage. It tracks all software assets in the organization and their relationships.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "scaffolder",
+      "term": "scaffolder",
+      "forms": [
+        "Scaffolder",
+        "scaffolding"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈskæf.əʊl.dər/",
+      "usIpa": "/ˈskæf.oʊl.dɚ/",
+      "enDef": "a template execution engine that generates new repositories, boilerplate code, CI pipelines, and catalog entries from parameterized forms",
+      "zhDef": "脚手架引擎（根据模板与表单参数自动生成代码仓库、流水线与目录注册的工具）",
+      "example": "Developers use the Backstage Scaffolder to spin up compliant TypeScript services with observability pre-wired.",
+      "docQuote": "The Scaffolder is Backstage's system for creating new software projects using predefined templates. This is how organizations implement golden paths.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "docs-as-code",
+      "term": "docs-as-code",
+      "forms": [
+        "Docs-as-Code",
+        "docs-as-code"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈdɒks æz kəʊd/",
+      "usIpa": "/ˈdɑːks æz koʊd/",
+      "enDef": "the practice of writing technical documentation in plain-text formats like Markdown alongside source code, reviewed via pull requests and built by CI",
+      "zhDef": "文档即代码（将技术文档与源码同库存储、通过 PR 评审并由 CI 自动构建的实践）",
+      "example": "Because TechDocs follows docs-as-code, architecture updates are reviewed in the exact same pull request as the code change.",
+      "docQuote": "TechDocs is Backstage's built-in documentation solution that follows the docs-as-code approach — documentation lives alongside the code in the same repository.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "collator",
+      "term": "collator",
+      "forms": [
+        "Collators",
+        "collator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/kəˈleɪ.tər/",
+      "usIpa": "/kəˈleɪ.t̬ɚ/",
+      "enDef": "a background indexing component that gathers documents from catalogs, wikis, or APIs and feeds them into a unified search engine",
+      "zhDef": "数据收集器（从目录、文档或外部系统抓取内容并送入统一搜索引擎的索引组件）",
+      "example": "We wrote a custom search collator so engineers can query internal RFCs directly from the Backstage search bar.",
+      "docQuote": "Collators index content from various sources:",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "entity",
+      "term": "entity",
+      "forms": [
+        "Entity",
+        "entity",
+        "entities",
+        "Entities"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈen.tə.ti/",
+      "usIpa": "/ˈen.t̬ə.t̬i/",
+      "enDef": "a discrete modeled object in a software catalog—such as a Component, API, System, Resource, or Group—with defined metadata and relationships",
+      "zhDef": "实体（软件目录中建模的基本对象，如组件、API、系统、资源或团队）",
+      "example": "Each catalog entity declares its owner, lifecycle stage, and upstream API dependencies in YAML.",
+      "docQuote": "The `catalog-info.yaml` file is the primary way to register entities in Backstage. It lives in the root of a repository.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "annotation",
+      "term": "annotation",
+      "forms": [
+        "annotations",
+        "Annotation",
+        "annotation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˌæn.əˈteɪ.ʃən/",
+      "usIpa": "/ˌæn.əˈteɪ.ʃən/",
+      "enDef": "a key-value metadata tag attached to a resource or catalog entity to link external integrations such as Kubernetes workloads or PagerDuty services",
+      "zhDef": "注解（附加在目录或 K8s 资源上的键值元数据，用于关联外部系统与插件）",
+      "example": "Adding the pagerduty.com/service-id annotation automatically renders on-call schedules on the service's overview page.",
+      "docQuote": "Set up catalog rules that require certain annotations.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "stale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "outdated and no longer reflecting the true current state of a codebase, catalog, or infrastructure environment",
+      "zhDef": "过时的；陈旧的（数据或文档未能及时同步而与真实状态脱节的）",
+      "example": "Manual spreadsheets inevitably go stale, which is why automated GitHub discovery is essential for catalog accuracy.",
+      "docQuote": "**Q: How would you handle Backstage catalog data going stale?**",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "rbac",
+      "term": "RBAC (Role-Based Access Control)",
+      "forms": [
+        "RBAC",
+        "Role-Based Access Control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Governance",
+      "ukIpa": "/ˌɑːr.biː.eɪˈsiː/",
+      "usIpa": "/ˌɑːr.biː.eɪˈsiː/",
+      "enDef": "an authorization model that restricts system actions and resource access based on the roles assigned to individual users or groups",
+      "zhDef": "基于角色的访问控制（依据用户或团队所属角色授予相应操作权限的授权机制）",
+      "example": "Kubernetes-native RBAC ensures that product teams can only inspect claims within their own namespace.",
+      "docQuote": "Apply RBAC so only owners can modify their entities.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "golden-path",
+      "term": "golden path",
+      "forms": [
+        "golden path",
+        "golden paths",
+        "Golden Path",
+        "Golden Paths"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈɡəʊl.dən pɑːθ/",
+      "usIpa": "/ˈɡoʊl.dən pæθ/",
+      "enDef": "a preconfigured, opinionated, and well-supported end-to-end workflow that makes the compliant way of building and shipping software the easiest way",
+      "zhDef": "黄金路径（经过验证且开箱即用的标准化研发交付路径，让正确的方式成为最省力的方式）",
+      "example": "Our Node.js golden path provisions a repository, CI/CD pipeline, and Grafana dashboard in under three minutes.",
+      "docQuote": "Golden paths are preconfigured, opinionated workflows that make the right way the easiest way (voluntary).",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "paved-road",
+      "term": "paved road",
+      "forms": [
+        "Paved Roads",
+        "paved roads"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/peɪvd rəʊd/",
+      "usIpa": "/peɪvd roʊd/",
+      "enDef": "a well-maintained, supported default path provided by a platform team that teams voluntarily choose over building custom tooling",
+      "zhDef": "铺装大道（平台团队精心维护的默认推荐路径，团队可自由选择偏离但通常更愿遵循）",
+      "example": "Netflix's philosophy of paved roads, not walled gardens gives teams autonomy while keeping the common path effortless.",
+      "docQuote": "- **Philosophy**: \"Paved roads, not walled gardens\"",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "guardrail",
+      "term": "guardrail",
+      "forms": [
+        "Guardrails",
+        "guardrails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Security & Governance",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "an automated policy or constraint—such as OPA or Kyverno rules—that prevents unsafe or non-compliant configurations without blocking normal workflows",
+      "zhDef": "安全护栏（通过策略即代码自动拦截高危或违规配置的强制性保护边界）",
+      "example": "Schema guardrails in our Crossplane XRD block developers from accidentally exposing production databases to the public internet.",
+      "docQuote": "Guardrails are policies that prevent bad outcomes (enforced). Golden paths guide; guardrails restrict. Both are needed.",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "opinionated-defaults",
+      "term": "opinionated defaults",
+      "forms": [
+        "opinionated",
+        "opinionated defaults"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/əˈpɪn.jə.neɪ.tɪd dɪˈfɔːlts/",
+      "usIpa": "/əˈpɪn.jə.neɪ.t̬ɪd dɪˈfɔːlts/",
+      "enDef": "pre-selected, best-practice configuration choices baked into a template or abstraction so 80% of use cases require zero manual tuning",
+      "zhDef": "强主见默认配置（内置最佳实践的预设参数，让大多数场景无需繁琐配置即可安全运行）",
+      "example": "Opinionated defaults for backup retention and encryption mean teams get production-grade databases without reading 40 pages of docs.",
+      "docQuote": "2. **Opinionated defaults**: Pre-configure best practices",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "shadow-it",
+      "term": "shadow IT",
+      "forms": [
+        "shadow IT"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈʃæd.əʊ aɪˈtiː/",
+      "usIpa": "/ˈʃæd.oʊ aɪˈtiː/",
+      "enDef": "unauthorized tools, scripts, or cloud resources provisioned outside official platform governance when teams find approved paths too slow or rigid",
+      "zhDef": "影子 IT（因官方平台过慢或强制推行而催生的绕过管控的私自工具与资源）",
+      "example": "Mandating a clunky deployment portal only drove product teams toward shadow IT and ad-hoc bash scripts.",
+      "docQuote": "- **Forced adoption** → workarounds, resentment, shadow IT",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "workaround",
+      "term": "workaround",
+      "forms": [
+        "workarounds",
+        "Workarounds"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈwɜːk.ə.raʊnd/",
+      "usIpa": "/ˈwɝːk.ə.raʊnd/",
+      "enDef": "a temporary or improvised method for bypassing a limitation, friction point, or defect in a platform or workflow",
+      "zhDef": "变通方案；绕行办法（用于绕过系统限制或流程阻碍的临时性替代手段）",
+      "example": "When developers invent workarounds to bypass your CI template, it is a clear signal that the template is too slow.",
+      "docQuote": "- **Forced adoption** → workarounds, resentment, shadow IT",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "ephemeral-environment",
+      "term": "ephemeral environment",
+      "forms": [
+        "Ephemeral"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ɪˈfem.ər.əl ɪnˈvaɪ.rən.mənt/",
+      "usIpa": "/ɪˈfem.ər.əl ɪnˈvaɪ.rən.mənt/",
+      "enDef": "a short-lived, on-demand preview environment spun up automatically for a pull request and torn down once the branch is merged or closed",
+      "zhDef": "临时环境（随 PR 自动拉起、合并后自动销毁的短生命周期按需测试环境）",
+      "example": "Ephemeral environments per pull request let reviewers test UI and API changes in isolation before merging.",
+      "docQuote": "| Environment creation | Ephemeral dev/staging environments per PR |",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "dora-metrics",
+      "term": "DORA metrics",
+      "forms": [
+        "DORA Metrics",
+        "DORA metrics",
+        "DORA"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈdɔː.rə ˈmet.rɪks/",
+      "usIpa": "/ˈdɔːr.ə ˈmet.rɪks/",
+      "enDef": "the four industry-standard software delivery metrics—Deployment Frequency, Lead Time for Changes, MTTR, and Change Failure Rate—measuring speed and stability",
+      "zhDef": "DORA 指标（衡量软件交付速度与稳定性的四项核心指标：部署频率、变更前置时间、MTTR 与变更失败率）",
+      "example": "Tracking DORA metrics showed that golden-path adopters halved their lead time without increasing change failure rates.",
+      "docQuote": "**DevOps Research and Assessment** -- the four key metrics for software delivery performance.",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "lead-time",
+      "term": "lead time",
+      "forms": [
+        "Lead Time",
+        "lead time"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "devops",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈliːd taɪm/",
+      "usIpa": "/ˈliːd taɪm/",
+      "enDef": "the elapsed duration from the first code commit to that change running successfully in production",
+      "zhDef": "变更前置时间（从代码首次提交到成功上线运行所经历的耗时）",
+      "example": "Eliminating manual QA sign-off gates reduced our median lead time for changes from three days to 45 minutes.",
+      "docQuote": "| **Lead Time for Changes** | <1 hour | 1 day-1 week | 1-6 months | >6 months |",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "mean-time-to-restore",
+      "term": "Mean Time to Restore (MTTR)",
+      "forms": [
+        "Mean Time to Restore",
+        "MTTR"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/miːn taɪm tuː rɪˈstɔːr/",
+      "usIpa": "/miːn taɪm tuː rɪˈstɔːr/",
+      "enDef": "the average or median time required to recover a service from a production outage or degraded state back to normal operation",
+      "zhDef": "平均恢复时间（MTTR，系统发生故障后恢复至正常服务状态所需的平均或中位耗时）",
+      "example": "Pre-configured dashboards and one-click GitOps rollbacks drove our MTTR down under 20 minutes.",
+      "docQuote": "| **Mean Time to Restore** | <1 hour | <1 day | 1 day-1 week | >6 months |",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "change-failure-rate",
+      "term": "change failure rate",
+      "forms": [
+        "Change Failure Rate",
+        "Change failure rate",
+        "change failure rate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/tʃeɪndʒ ˈfeɪl.jər reɪt/",
+      "usIpa": "/tʃeɪndʒ ˈfeɪl.jɚ reɪt/",
+      "enDef": "the percentage of production deployments that cause a service degradation, incident, or require an immediate rollback or hotfix",
+      "zhDef": "变更失败率（导致线上故障、降级或需要紧急回滚的部署占总部署次数的比例）",
+      "example": "Automated canary analysis and policy guardrails kept the team's change failure rate below 5%.",
+      "docQuote": "| **Change Failure Rate** | 0-15% | 16-30% | 16-30% | >30% |",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "space-framework",
+      "term": "SPACE framework",
+      "forms": [
+        "SPACE Framework",
+        "SPACE framework",
+        "SPACE"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/speɪs ˈfreɪm.wɜːk/",
+      "usIpa": "/speɪs ˈfreɪm.wɝːk/",
+      "enDef": "a multidimensional developer productivity model covering Satisfaction, Performance, Activity, Communication, and Efficiency",
+      "zhDef": "SPACE 框架（从满意度、绩效、活跃度、沟通与效率五个维度评估研发效能的体系）",
+      "example": "Pairing DORA metrics with the SPACE framework prevented us from mistaking raw commit volume for genuine productivity.",
+      "docQuote": "Five dimensions: Satisfaction, Performance, Activity, Communication, Efficiency. Provides a holistic view of developer productivity beyond just output metrics.",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "tool-sprawl",
+      "term": "tool sprawl",
+      "forms": [
+        "tool sprawl"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/tuːl sprɔːl/",
+      "usIpa": "/tuːl sprɔːl/",
+      "enDef": "the uncontrolled proliferation of overlapping, disconnected software tools across teams, increasing context switching and maintenance cost",
+      "zhDef": "工具蔓延（团队间各自引入大量功能重叠且割裂的工具，导致上下文切换与维护成本激增）",
+      "example": "Consolidating four CI runners and three wiki systems curbed tool sprawl across the engineering organization.",
+      "docQuote": "3. **Standardized tooling**: Reduce tool sprawl (avg 7.4 tools per team)",
+      "sourceModule": "03-GOLDEN-PATHS"
+    },
+    {
+      "id": "onboarding",
+      "term": "onboarding",
+      "forms": [
+        "Onboarding",
+        "onboarding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈɒn.bɔː.dɪŋ/",
+      "usIpa": "/ˈɑːn.bɔːr.dɪŋ/",
+      "enDef": "the process of integrating a newly hired engineer or an existing team onto a platform, codebase, and operational workflow",
+      "zhDef": "入职引导；团队接入（新成员或业务团队快速熟悉并接入平台与研发流程的过程）",
+      "example": "With golden-path templates and TechDocs, new-hire onboarding to first production deploy dropped from three weeks to two days.",
+      "docQuote": "Then iterate: simplify the onboarding experience, build features that address the most common pain points, find champion teams and publicize their success stories.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "abstraction",
+      "term": "abstraction",
+      "forms": [
+        "abstraction",
+        "Abstraction",
+        "abstractions"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/æbˈstræk.ʃən/",
+      "usIpa": "/æbˈstræk.ʃən/",
+      "enDef": "a simplified, high-level interface that hides underlying cloud, networking, and orchestration complexity behind declarative parameters",
+      "zhDef": "抽象（将底层云资源与编排复杂度封装在简洁高层接口之后的机制）",
+      "example": "A well-designed database abstraction lets developers specify size and engine in 10 lines instead of 300 lines of Terraform.",
+      "docQuote": "- **Governance**: Security and compliance built into abstractions",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "crossplane",
+      "term": "Crossplane",
+      "forms": [
+        "Crossplane"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˈkrɒs.pleɪn/",
+      "usIpa": "/ˈkrɔːs.pleɪn/",
+      "enDef": "a CNCF Kubernetes add-on that turns a cluster into a universal control plane for provisioning and continuously reconciling cloud infrastructure via CRDs",
+      "zhDef": "Crossplane（基于 Kubernetes 控制平面、通过 CRD 持续调谐云基础设施的开源编排框架）",
+      "example": "Using Crossplane, our platform team exposes custom database claims that automatically heal out-of-band console drift.",
+      "docQuote": "Crossplane manages infrastructure as Kubernetes CRDs with continuous reconciliation.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "composition",
+      "term": "Composition",
+      "forms": [
+        "Composition",
+        "Compositions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˌkɒm.pəˈzɪʃ.ən/",
+      "usIpa": "/ˌkɑːm.pəˈzɪʃ.ən/",
+      "enDef": "in Crossplane, a platform-authored blueprint that expands a simple developer claim into multiple underlying managed cloud resources",
+      "zhDef": "组合模板（Crossplane 中由平台团队编写、将简洁声明展开为多个受管云资源的蓝图）",
+      "example": "The PostgreSQL Composition expands a single claim into an RDS instance, subnet group, security group, and IAM role.",
+      "docQuote": "The Composition (written by the platform team) expands this into RDS instance + security group + subnet group + parameter group + IAM role.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "claim",
+      "term": "Claim",
+      "forms": [
+        "Claim"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/kleɪm/",
+      "usIpa": "/kleɪm/",
+      "enDef": "a namespaced, developer-facing Kubernetes custom resource representing a simplified request for infrastructure defined by an XRD",
+      "zhDef": "资源声明（面向研发团队、位于命名空间内的简化基础设施请求对象）",
+      "example": "App engineers commit a 10-line PostgreSQLClaim to Git, and ArgoCD syncs it to the platform cluster.",
+      "docQuote": "Developers submit a simple Claim (10 lines of YAML). ArgoCD syncs the Claim from Git to the cluster.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "xrd",
+      "term": "XRD (Composite Resource Definition)",
+      "forms": [
+        "XRD"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˌek.sɑːrˈdiː/",
+      "usIpa": "/ˌek.sɑːrˈdiː/",
+      "enDef": "in Crossplane, the OpenAPI schema definition that specifies the API contract, allowed parameters, and validation rules for a custom infrastructure abstraction",
+      "zhDef": "复合资源定义（XRD，Crossplane 中用于定义抽象接口字段与校验规则的 Schema）",
+      "example": "Our database XRD restricts instance sizes to an approved enum and forbids public accessibility flags.",
+      "docQuote": "| **XRD** | Schema defining what developers can request |",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "managed-resource",
+      "term": "Managed Resource",
+      "forms": [
+        "Managed Resource",
+        "Managed Resources",
+        "managed resources"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˈmæn.ɪdʒd rɪˈzɔːs/",
+      "usIpa": "/ˈmæn.ɪdʒd ˈriː.sɔːrs/",
+      "enDef": "a Kubernetes custom resource that maps 1:1 to a concrete external cloud API object such as an AWS RDS instance or S3 bucket",
+      "zhDef": "受管资源（与底层云厂商具体资源如 RDS、S3 一一对应的 Kubernetes 自定义资源）",
+      "example": "Crossplane controllers continuously reconcile each Managed Resource against the live cloud provider API.",
+      "docQuote": "| **Managed Resource** | 1:1 mapping to a cloud resource (RDS, S3, etc.) |",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "reconciliation-loop",
+      "term": "reconciliation loop",
+      "forms": [
+        "reconciliation",
+        "Reconciliation",
+        "RECONCILIATION LOOP"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən luːp/",
+      "usIpa": "/ˌrek.ən.sɪl.iˈeɪ.ʃən luːp/",
+      "enDef": "a continuous control cycle—watch, diff, act, update—that compares actual live state against desired state and converges any divergence",
+      "zhDef": "调谐循环（持续观察实际状态并与期望状态比对、自动消除差异的控制闭环）",
+      "example": "Unlike one-shot CLI runs, a Kubernetes reconciliation loop repairs unauthorized console edits within seconds.",
+      "docQuote": "A controller (ArgoCD/Flux) continuously watches the repo, compares desired vs actual state in the cluster, and automatically reconciles differences.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "drift-detection",
+      "term": "drift detection",
+      "forms": [
+        "Drift Detection",
+        "drift",
+        "Drift",
+        "Drifted"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/drɪft dɪˈtek.ʃən/",
+      "usIpa": "/drɪft dɪˈtek.ʃən/",
+      "enDef": "the automated identification of discrepancies between the declared infrastructure configuration in Git and the actual live state in the cloud",
+      "zhDef": "配置漂移检测（自动识别线上实际基础设施状态与声明式配置之间偏差的机制）",
+      "example": "Continuous drift detection caught a manual security-group change that had opened port 5432 to the internet.",
+      "docQuote": "| **Drift Detection** | Automatic, continuous | Only on plan/apply |",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "gitops",
+      "term": "GitOps",
+      "forms": [
+        "GitOps"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˈɡɪt.ɒps/",
+      "usIpa": "/ˈɡɪt.ɑːps/",
+      "enDef": "an operational paradigm where declarative system state is versioned in Git and automated controllers continuously sync clusters to match that repository",
+      "zhDef": "GitOps（以 Git 作为唯一可信源、通过自动化控制器持续将集群同步至声明状态的运维范式）",
+      "example": "With GitOps via ArgoCD, rolling back a broken deployment is as simple as running git revert.",
+      "docQuote": "Desired state stored in Git. A controller (ArgoCD/Flux) continuously watches the repo, compares desired vs actual state in the cluster, and automatically reconciles differences.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "Declarative",
+        "declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.t̬ɪv/",
+      "enDef": "describing the desired end state of a system rather than specifying the imperative step-by-step commands to reach it",
+      "zhDef": "声明式的（只描述期望的最终状态而非逐步执行指令的）",
+      "example": "Declarative Kubernetes manifests allow controllers to safely retry and converge state after transient failures.",
+      "docQuote": "1. **Declarative**: Desired state described declaratively",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "custom-resource-definition",
+      "term": "Custom Resource Definition (CRD)",
+      "forms": [
+        "Custom Resource Definitions",
+        "CRDs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˈkʌs.təm rɪˈzɔːs ˌdef.ɪˈnɪʃ.ən/",
+      "usIpa": "/ˈkʌs.təm ˈriː.sɔːrs ˌdef.əˈnɪʃ.ən/",
+      "enDef": "a Kubernetes extension mechanism that registers new domain-specific resource types into the cluster API alongside native objects like Pods",
+      "zhDef": "自定义资源定义（CRD，用于在 Kubernetes API 中扩展注册新资源类型的机制）",
+      "example": "Installing Crossplane registers hundreds of cloud-provider CRDs directly inside the Kubernetes API server.",
+      "docQuote": "Operators extend Kubernetes with **Custom Resource Definitions (CRDs)** and controllers",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "operator",
+      "term": "operator",
+      "forms": [
+        "Operators",
+        "Operator",
+        "operator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/ˈɒp.ə.reɪ.tər/",
+      "usIpa": "/ˈɑː.pə.reɪ.t̬ɚ/",
+      "enDef": "a Kubernetes controller paired with custom resources that encodes human operational runbooks—such as backups, failovers, and upgrades—into software",
+      "zhDef": "Kubernetes Operator（将备份、扩缩容、升级等运维知识编码进控制器的自动化扩展模式）",
+      "example": "A PostgreSQL operator automates minor-version upgrades and point-in-time recovery without manual DBA intervention.",
+      "docQuote": "Operators extend Kubernetes with **Custom Resource Definitions (CRDs)** and controllers",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "day-2-operations",
+      "term": "Day-2 operations",
+      "forms": [
+        "Day-2",
+        "Day-2 operations"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/deɪ tuː ˌɒp.əˈreɪ.ʃənz/",
+      "usIpa": "/deɪ tuː ˌɑː.pəˈreɪ.ʃənz/",
+      "enDef": "ongoing lifecycle management tasks after initial provisioning, including scaling, secret rotation, patching, backups, and incident recovery",
+      "zhDef": "第二天运维（Day-2 运维，初始搭建完成后的扩缩容、密钥轮换、升级与故障恢复等持续运维）",
+      "example": "Templates handle Day-1 scaffolding well, but operators and Crossplane shine at automating Day-2 operations.",
+      "docQuote": "- Complex Day-2 operations (backup, scaling, upgrades)",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "service-scorecard",
+      "term": "service scorecard",
+      "forms": [
+        "Scorecards",
+        "scorecards",
+        "scorecard"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈsɜː.vɪs ˈskɔː.kɑːd/",
+      "usIpa": "/ˈsɝː.vɪs ˈskɔːr.kɑːrd/",
+      "enDef": "an automated checklist that evaluates each service against concrete production-readiness criteria such as health checks, alerts, and CVE scans",
+      "zhDef": "服务评分卡（将可靠性、可观测性与安全规范转化为可量化检查项的评估看板）",
+      "example": "Our catalog scorecard flagged twelve production services that lacked on-call rotations or Prometheus metrics.",
+      "docQuote": "Scorecards show current state (\"Is monitoring configured?\"). Maturity models show progression (\"How mature are our monitoring practices?\"). Scorecards are binary checks; maturity models are progressive levels.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "maturity-model",
+      "term": "maturity model",
+      "forms": [
+        "Maturity Model",
+        "maturity model",
+        "Maturity Models",
+        "maturity models"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/məˈtʃʊə.rə.ti ˈmɒd.əl/",
+      "usIpa": "/məˈtʃʊr.ə.t̬i ˈmɑː.dəl/",
+      "enDef": "a staged assessment framework—such as the CNCF Provisional-to-Optimizing scale—used to benchmark capability progression over time",
+      "zhDef": "成熟度模型（衡量组织或平台能力随时间渐进演进阶段的分级评估框架）",
+      "example": "The CNCF maturity model helped leadership see that moving from Operational to Scalable required product management practices.",
+      "docQuote": "Scorecards show current state (\"Is monitoring configured?\"). Maturity models show progression (\"How mature are our monitoring practices?\"). Scorecards are binary checks; maturity models are progressive levels.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "strangler-fig-pattern",
+      "term": "strangler fig pattern",
+      "forms": [
+        "Strangler Fig Pattern"
+      ],
+      "pos": "noun [S]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈstræŋ.ɡlər fɪɡ ˈpæt.ən/",
+      "usIpa": "/ˈstræŋ.ɡlɚ fɪɡ ˈpæt̬.ɚn/",
+      "enDef": "an incremental migration strategy that wraps legacy tooling behind a new platform abstraction and shifts workloads over gradually until the old system can be retired",
+      "zhDef": "绞杀榕模式（通过外层抽象逐步接管流量、渐进迁移并最终下线遗留系统的演进策略）",
+      "example": "Using the strangler fig pattern, we routed new service deployments through Backstage while legacy apps stayed on Jenkins until migrated.",
+      "docQuote": "### Strangler Fig Pattern",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "premature-abstraction",
+      "term": "premature abstraction",
+      "forms": [
+        "Premature abstraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˌprem.əˈtʃʊər æbˈstræk.ʃən/",
+      "usIpa": "/ˌpriː.məˈtʃʊr æbˈstræk.ʃən/",
+      "enDef": "designing generalized, complex interfaces for speculative future use cases before real user demand justifies the added rigidity",
+      "zhDef": "过早抽象（在真实需求尚未明确前为假想场景过度设计复杂通用接口的反模式）",
+      "example": "Building a multi-cloud orchestrator for a single-cloud startup is classic premature abstraction.",
+      "docQuote": "**Premature abstraction**: Building for 50 use cases when you have 3. The platform becomes",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "vanity-metrics",
+      "term": "vanity metrics",
+      "forms": [
+        "Vanity metrics"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈvæn.ə.ti ˈmet.rɪks/",
+      "usIpa": "/ˈvæn.ə.t̬i ˈmet.rɪks/",
+      "enDef": "surface-level output numbers—such as portal logins or features shipped—that look impressive on reports but fail to measure real developer value",
+      "zhDef": "虚荣指标（看似亮眼但无法反映真实业务价值或开发者满意度的表面统计数据）",
+      "example": "Counting Backstage page views is a vanity metric if engineers still prefer running custom bash scripts.",
+      "docQuote": "**Vanity metrics**: \"We shipped 50 features this quarter\" says nothing about value delivered.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "evangelize",
+      "term": "evangelize",
+      "forms": [
+        "Evangelize"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ɪˈvæn.dʒə.laɪz/",
+      "usIpa": "/ɪˈvæn.dʒə.laɪz/",
+      "enDef": "to enthusiastically promote and demonstrate the practical benefits of a platform or technology so teams adopt it voluntarily",
+      "zhDef": "布道；推广宣传（通过演示实际价值来赢得团队自愿采纳）",
+      "example": "Platform advocates evangelize golden paths through live two-minute demos rather than top-down mandates.",
+      "docQuote": "### The Golden Rule: Evangelize, Don't Mandate",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "mandate",
+      "term": "mandate",
+      "forms": [
+        "Mandate",
+        "mandate",
+        "Mandated",
+        "mandated"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈmæn.deɪt/",
+      "usIpa": "/ˈmæn.deɪt/",
+      "enDef": "to officially require or force engineering teams to use a platform or workflow regardless of whether it meets their needs",
+      "zhDef": "强制要求；硬性规定（自上而下强迫团队使用某平台或流程）",
+      "example": "Never mandate adoption before proving value; earn trust by solving the team's sharpest pain point first.",
+      "docQuote": "Co-develop with real users from day one. Solve actual pain points (not hypothetical). Measure adoption (voluntary, not forced). Iterate on feedback. Never mandate adoption -- earn it.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "co-develop",
+      "term": "co-develop",
+      "forms": [
+        "Co-develop",
+        "Co-developed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "platform engineering",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˌkəʊ.dɪˈvel.əp/",
+      "usIpa": "/ˌkoʊ.dɪˈvel.əp/",
+      "enDef": "to build a platform capability jointly alongside an early-adopter product team so real workflow feedback shapes the design from day one",
+      "zhDef": "协同共创（平台团队与首批业务客户团队从第一天起共同设计并打磨平台能力）",
+      "example": "We chose to co-develop the first CI golden path with the payments squad to avoid building in an ivory tower.",
+      "docQuote": "**Fix**: Co-develop with at least one customer team from day one.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architecture & Reliability",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and prone to breaking unexpectedly when requirements shift or edge cases occur",
+      "zhDef": "脆弱的；易碎的（稍有需求变动或边界情况就容易出错崩溃的）",
+      "example": "Over-engineered bash wrappers around Terraform quickly become brittle and painful to debug.",
+      "docQuote": "complex, brittle, and hard to change.",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "policy-as-code",
+      "term": "policy-as-code",
+      "forms": [
+        "policy-as-code",
+        "Policy-as-code"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Security & Governance",
+      "ukIpa": "/ˈpɒl.ə.si æz kəʊd/",
+      "usIpa": "/ˈpɑː.lə.si æz koʊd/",
+      "enDef": "the practice of expressing security, compliance, and architectural rules in versioned, testable code evaluated automatically by engines like OPA or Kyverno",
+      "zhDef": "策略即代码（将安全与合规规则编写为可版本控制、可自动校验的代码）",
+      "example": "Policy-as-code admission controllers reject any container image missing a vulnerability scan.",
+      "docQuote": "| **Security Engineer** | Policy-as-code, compliance, guardrails |",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "canary",
+      "term": "canary (deployment)",
+      "forms": [
+        "canary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/kəˈneə.ri/",
+      "usIpa": "/kəˈner.i/",
+      "enDef": "a progressive delivery technique that routes a small fraction of live traffic to a new release before rolling it out to the entire fleet",
+      "zhDef": "金丝雀发布（先将少量线上流量切至新版本验证稳定性后再全量放大的渐进式发布策略）",
+      "example": "Our deployment golden path shifts 5% of traffic to the canary pod and rolls back automatically if error rates spike.",
+      "docQuote": "- Progressive delivery (canary, blue-green)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "developer-nps",
+      "term": "Developer NPS (Net Promoter Score)",
+      "forms": [
+        "Developer NPS"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/dɪˈvel.ə.pər en.piːˈes/",
+      "usIpa": "/dɪˈvel.ə.pɚ en.piːˈes/",
+      "enDef": "a quarterly survey metric gauging how likely internal engineers are to recommend the platform to peers, balancing promoters against detractors",
+      "zhDef": "开发者净推荐值（衡量内部研发人员向同事推荐该平台意愿的满意度核心指标）",
+      "example": "After simplifying CLI error messages, our Developer NPS climbed from +18 to +46 in two quarters.",
+      "docQuote": "| **Satisfaction** | Developer NPS | >40 |",
+      "sourceModule": "05-BEST-PRACTICES"
+    },
+    {
+      "id": "fragmentation",
+      "term": "fragmentation",
+      "forms": [
+        "fragmentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "usIpa": "/ˌfræɡ.mənˈteɪ.ʃən/",
+      "enDef": "the scattering of tools, documentation, and workflows across disconnected interfaces so no cohesive user experience exists",
+      "zhDef": "碎片化（工具、文档与流程分散在不同系统而缺乏统一体验的状态）",
+      "example": "Spotify built Backstage primarily to eliminate tool fragmentation across more than a hundred internal web UIs.",
+      "docQuote": "| Tool fragmentation | 100+ internal tools with different UIs | Plugin ecosystem, unified UI |",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "extensibility",
+      "term": "extensibility",
+      "forms": [
+        "extensibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ɪkˌsten.səˈbɪl.ə.ti/",
+      "usIpa": "/ɪkˌsten.səˈbɪl.ə.ti/",
+      "enDef": "the architectural quality of allowing new capabilities, plugins, or integrations to be added cleanly without modifying core platform code",
+      "zhDef": "可扩展性（无需改动核心代码即可通过插件或扩展点平滑增强系统能力的设计特性）",
+      "example": "Backstage's plugin model provides high extensibility for integrating proprietary internal security scanners.",
+      "docQuote": "- **Ecosystem extensibility**: 100+ open-source plugins, plus custom plugin development",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "unify",
+      "term": "unify",
+      "forms": [
+        "unifies"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Backstage & Developer Portals",
+      "ukIpa": "/ˈjuː.nɪ.faɪ/",
+      "usIpa": "/ˈjuː.nə.faɪ/",
+      "enDef": "to bring disparate tools, services, and data sources together into one coherent system or interface",
+      "zhDef": "统一；整合（将分散的工具、服务与数据源收拢为一体化系统）",
+      "example": "The developer portal unifies API docs, deployment pipelines, and cloud cost dashboards under one roof.",
+      "docQuote": "Backstage is an open platform for building developer portals. It unifies all your infrastructure tooling, services, and documentation to create a streamlined development environment from end to end.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "friction",
+      "term": "friction",
+      "forms": [
+        "friction",
+        "high-friction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈfrɪk.ʃən/",
+      "usIpa": "/ˈfrɪk.ʃən/",
+      "enDef": "unnecessary delay, manual handoffs, or awkward tooling that slows engineers down when shipping software",
+      "zhDef": "摩擦；阻力（研发交付过程中因流程繁琐或工具割裂造成的额外阻滞）",
+      "example": "Replacing ticket-based namespace requests with self-service YAML removed the biggest source of deployment friction.",
+      "docQuote": "The goal is to reduce the friction developers face when shipping code to production.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "context-switching",
+      "term": "context switching",
+      "forms": [
+        "context switching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Developer Experience & Productivity",
+      "ukIpa": "/ˈkɒn.tekst ˈswɪtʃ.ɪŋ/",
+      "usIpa": "/ˈkɑːn.tekst ˈswɪtʃ.ɪŋ/",
+      "enDef": "the productivity penalty incurred when an engineer repeatedly jumps between unrelated tools, dashboards, and mental models",
+      "zhDef": "上下文切换（工程师在多个无关工具与心智模型间频繁跳转造成的效率损耗）",
+      "example": "Standardizing on a single observability stack cut context switching during high-severity incidents.",
+      "docQuote": "2. **Standardize tools**: Fewer tools means less context switching",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "fine-grained",
+      "term": "fine-grained",
+      "forms": [
+        "fine-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Governance",
+      "ukIpa": "/ˌfaɪnˈɡreɪnd/",
+      "usIpa": "/ˌfaɪnˈɡreɪnd/",
+      "enDef": "having precise, detailed control over individual permissions, resources, or configuration attributes rather than coarse all-or-nothing rules",
+      "zhDef": "细粒度的（可精确控制到单个资源、操作或权限维度的）",
+      "example": "Backstage's permissions framework supports fine-grained policies that restrict entity deletion to owning teams.",
+      "docQuote": "The Backstage permissions framework provides fine-grained access control over catalog entities and plugin features.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "champion-team",
+      "term": "champion team",
+      "forms": [
+        "champion team",
+        "champion teams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Adoption & Governance",
+      "ukIpa": "/ˈtʃæm.pi.ən tiːm/",
+      "usIpa": "/ˈtʃæm.pi.ən tiːm/",
+      "enDef": "an enthusiastic early-adopter engineering squad that pilots a new platform feature and helps demonstrate its value to peers",
+      "zhDef": "标杆团队；种子团队（率先试用平台新能力并带动其他团队跟进的早期采纳者）",
+      "example": "Finding a respected champion team to pilot TechDocs sparked organic interest across the rest of engineering.",
+      "docQuote": "Start with a champion team, publicize their success, then expand. Never mandate — demonstrate value.",
+      "sourceModule": "02-BACKSTAGE"
+    },
+    {
+      "id": "audit-trail",
+      "term": "audit trail",
+      "forms": [
+        "Audit trails",
+        "audit trail"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Security & Governance",
+      "ukIpa": "/ˈɔː.dɪt treɪl/",
+      "usIpa": "/ˈɑː.dɪt treɪl/",
+      "enDef": "an immutable, chronological record of who changed what configuration or resource and when, enabling compliance and post-incident review",
+      "zhDef": "审计追踪（完整记录何人何时对系统或配置做出何种变更的可追溯日志链）",
+      "example": "Storing every Crossplane Claim in Git provides a built-in audit trail for SOC 2 compliance.",
+      "docQuote": "Benefits: audit trail, rollback via git revert, declarative, automated.",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    },
+    {
+      "id": "converge",
+      "term": "converge",
+      "forms": [
+        "converge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Infrastructure & GitOps",
+      "ukIpa": "/kənˈvɜːdʒ/",
+      "usIpa": "/kənˈvɝːdʒ/",
+      "enDef": "to gradually move from a drifted or intermediate state toward the desired target configuration",
+      "zhDef": "收敛（系统从偏差状态逐步调整并最终与期望状态保持一致）",
+      "example": "Kubernetes controllers continually act on diffs until the live cluster resources converge on the declared spec.",
+      "docQuote": "Make changes to converge",
+      "sourceModule": "04-INFRASTRUCTURE-ABSTRACTION"
+    }
+  ]
+}

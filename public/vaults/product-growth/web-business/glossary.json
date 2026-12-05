@@ -1,0 +1,1340 @@
+{
+  "category": "web-business",
+  "title": "Web Business & Product Domain Glossary",
+  "description": "Cambridge-grade bilingual lexicon of authentication, payment rails, SaaS billing, multi-tenancy, privacy compliance, marketplace economics, fraud/risk, cross-border tax, RevOps, revenue recognition, and growth engineering.",
+  "entries": [
+    {
+      "id": "pre-account-takeover",
+      "term": "pre-account takeover",
+      "forms": [
+        "Pre-Account Takeover"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Authentication & Identity",
+      "ukIpa": "/ˌpriː əˈkaʊnt ˈteɪk.əʊ.vər/",
+      "usIpa": "/ˌpriː əˈkaʊnt ˈteɪk.oʊ.vɚ/",
+      "enDef": "an attack in which an adversary registers an unverified password account using a victim's email address before the victim signs up via OAuth or SSO, retaining access after the identities merge",
+      "zhDef": "预占账号接管（攻击者抢先用受害者邮箱注册未验证密码账号，待受害者通过第三方登录自动合并账号后窃取控制权）",
+      "example": "Never auto-link an OIDC login to an existing unverified password row, or you open the door to pre-account takeover.",
+      "docQuote": "| **Pre-Account Takeover (Pre-ATO)**        | An attack where an adversary registers an unverified password account using a victim's email before the victim signs up via OAuth/SSO |",
+      "sourceModule": "01-AUTHENTICATION"
+    },
+    {
+      "id": "refresh-token-rotation",
+      "term": "refresh token rotation",
+      "forms": [
+        "Refresh Token Rotation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Authentication & Identity",
+      "ukIpa": "/rɪˈfreʃ ˈtəʊ.kən rəʊˈteɪ.ʃən/",
+      "usIpa": "/rɪˈfreʃ ˈtoʊ.kən roʊˈteɪ.ʃən/",
+      "enDef": "a security practice of issuing a brand-new refresh token on every access token renewal while immediately invalidating the previous refresh token",
+      "zhDef": "刷新令牌轮换（每次换取新访问令牌时同步签发新刷新令牌并立即作废旧令牌的安全机制）",
+      "example": "Refresh token rotation limits the blast radius of a stolen credential by detecting replay attempts immediately.",
+      "docQuote": "| **Refresh Token Rotation (RTR)**          | Issuing a new refresh token every time an access token is refreshed, immediately invalidating the previous refresh token |",
+      "sourceModule": "01-AUTHENTICATION"
+    },
+    {
+      "id": "token-family",
+      "term": "token family",
+      "forms": [
+        "Token Family"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Authentication & Identity",
+      "ukIpa": "/ˈtəʊ.kən ˈfæm.əl.i/",
+      "usIpa": "/ˈtoʊ.kən ˈfæm.əl.i/",
+      "enDef": "the complete lineage of rotated refresh tokens descended from a single initial login grant, tracked together so any replay revokes the entire chain",
+      "zhDef": "令牌家族（源自同一次初始登录授权的所有轮换刷新令牌谱系，一旦检测到重放即整链吊销）",
+      "example": "When an expired refresh token is replayed, the auth server revokes its entire token family and forces re-login.",
+      "docQuote": "| **Token Family**                          | All refresh tokens descended from a single initial login grant, tracked together so replay of any ancestor revokes the entire chain |",
+      "sourceModule": "01-AUTHENTICATION"
+    },
+    {
+      "id": "step-up-authentication",
+      "term": "step-up authentication",
+      "forms": [
+        "Step-Up Authentication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Authentication & Identity",
+      "ukIpa": "/ˈstep ʌp ɔːˌθen.tɪˈkeɪ.ʃən/",
+      "usIpa": "/ˈstep ʌp ɑːˌθen.təˈkeɪ.ʃən/",
+      "enDef": "an adaptive security control that prompts an already signed-in user to re-verify their identity with a stronger factor before performing a sensitive action",
+      "zhDef": "步升认证（要求已登录用户在执行高风险操作前重新进行多因素或通行密钥验证）",
+      "example": "Changing payout bank details triggers step-up authentication via a hardware passkey.",
+      "docQuote": "| **Step-Up Authentication**                | Requiring a logged-in user to re-authenticate (often with MFA or passkey) within a short window before executing a high-risk action |",
+      "sourceModule": "01-AUTHENTICATION"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargebacks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Payments & Card Networks",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "a forced reversal of a card transaction initiated by the cardholder's issuing bank after a dispute, debiting the merchant plus a penalty fee",
+      "zhDef": "拒付；退单（持卡人向发卡行发起交易争议后，银行强制从商户账户扣回款项并加收手续费的流程）",
+      "example": "Exceeding a 1% chargeback ratio can get your merchant account placed on a card network monitoring program.",
+      "docQuote": "Too many chargebacks (>1% of transactions) → your payment account gets flagged or shut down",
+      "sourceModule": "02-PAYMENT"
+    },
+    {
+      "id": "idempotency-key",
+      "term": "idempotency key",
+      "forms": [
+        "Idempotency Key"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Payments & Card Networks",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si kiː/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si kiː/",
+      "enDef": "a client-generated unique token sent with a mutating API request so retries after network timeouts return the original result without duplicating the charge",
+      "zhDef": "幂等键（随支付等写请求发送的唯一标识，确保网络超时重试时不会产生重复扣款）",
+      "example": "Always attach a deterministic idempotency key per checkout attempt before calling the charge endpoint.",
+      "docQuote": "| **Idempotency Key**   | A unique key you send with payment requests to prevent duplicate charges if a request is retried                                     |",
+      "sourceModule": "02-PAYMENT"
+    },
+    {
+      "id": "false-decline",
+      "term": "false decline",
+      "forms": [
+        "false declines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Payments & Card Networks",
+      "ukIpa": "/fɔːls dɪˈklaɪn/",
+      "usIpa": "/fɔːls dɪˈklaɪn/",
+      "enDef": "the erroneous rejection of a legitimate customer's payment by an issuing bank or fraud filter",
+      "zhDef": "误拒（发卡行或风控系统将合法用户的正常支付交易错误拒绝）",
+      "example": "Routing European cards through a local EU acquirer cut our cross-border false declines in half.",
+      "docQuote": "At scale, relying on a single PSP (e.g., Stripe alone) creates both an availability single point of failure and a 2–5% hidden revenue leak due to **false declines** (issuing banks rejecting legitimate foreign or cross-border acquirer traffic).",
+      "sourceModule": "02-PAYMENT"
+    },
+    {
+      "id": "network-token",
+      "term": "network token",
+      "forms": [
+        "Network Token"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Payments & Card Networks",
+      "ukIpa": "/ˈnet.wɜːk ˈtəʊ.kən/",
+      "usIpa": "/ˈnet.wɝːk ˈtoʊ.kən/",
+      "enDef": "a credential issued by a card network such as Visa or Mastercard that replaces a raw 16-digit card number and remains valid across physical card reissuance",
+      "zhDef": "卡组织网络令牌（由 Visa/Mastercard 签发、替代原始 16 位卡号的加密凭证，实体卡换发后仍持续有效）",
+      "example": "Migrating vaulted cards to network tokens boosted our recurring authorization rates by two percentage points.",
+      "docQuote": "| **Network Token (VTS / MDES)** | A card-network-issued token (Visa Token Service / Mastercard Digital Enablement Service) that replaces the raw 16-digit PAN and stays valid even when a physical card is reissued |",
+      "sourceModule": "02-PAYMENT"
+    },
+    {
+      "id": "discount-proration",
+      "term": "discount proration",
+      "forms": [
+        "Discount Proration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "E-Commerce & Fulfillment",
+      "ukIpa": "/ˈdɪs.kaʊnt prəʊˈreɪ.ʃən/",
+      "usIpa": "/ˈdɪs.kaʊnt proʊˈreɪ.ʃən/",
+      "enDef": "allocating an order-level coupon proportionally across individual line items so partial returns refund only the net amount paid",
+      "zhDef": "折扣分摊（将整单优惠按比例分摊至各个商品行，确保部分退货时仅退还实际支付净额）",
+      "example": "Without discount proration, a buyer can use a threshold coupon and return half the order for a net profit.",
+      "docQuote": "| **Discount Proration**  | Distributing an order-level coupon (e.g., \"$20 off $100\") proportionally across individual line items so partial returns refund the exact net amount paid |",
+      "sourceModule": "03-ECOMMERCE"
+    },
+    {
+      "id": "dunning",
+      "term": "dunning",
+      "forms": [
+        "dunning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Subscriptions & Billing",
+      "ukIpa": "/ˈdʌn.ɪŋ/",
+      "usIpa": "/ˈdʌn.ɪŋ/",
+      "enDef": "the automated process of recovering failed recurring subscription payments through scheduled retries and customer reminder notices",
+      "zhDef": "催收；自动重试扣款（针对订阅续费失败，通过智能重试与通知邮件挽回流失收入的流程）",
+      "example": "Smart dunning schedules retries on payday mornings and recovers nearly a third of soft declines.",
+      "docQuote": "Good dunning can recover 20-40% of failed payments",
+      "sourceModule": "04-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "proration",
+      "term": "proration",
+      "forms": [
+        "proration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Subscriptions & Billing",
+      "ukIpa": "/prəʊˈreɪ.ʃən/",
+      "usIpa": "/proʊˈreɪ.ʃən/",
+      "enDef": "the proportional adjustment of subscription charges or credits when a customer upgrades, downgrades, or adds seats mid-cycle",
+      "zhDef": "按比例折算（订阅用户在计费周期中途升级、降级或增减席位时对费用与抵扣额的按日折算）",
+      "example": "Mid-month plan upgrades calculate proration down to the exact second of the billing period.",
+      "docQuote": "System calculates proration: \"You've used 15 days of your Basic plan. Here's the credit. The Pro plan costs X more.\"",
+      "sourceModule": "04-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "entitlements",
+      "term": "entitlement",
+      "forms": [
+        "Entitlements"
+      ],
+      "pos": "noun [C, usually plural]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Subscriptions & Billing",
+      "ukIpa": "/ɪnˈtaɪ.təl.mənts/",
+      "usIpa": "/ɪnˈtaɪ.t̬əl.mənts/",
+      "enDef": "the specific set of features, quotas, and capability flags a customer account is authorized to use based on its plan, trial, or contract",
+      "zhDef": "权益；配额权限（根据订阅套餐、试用或企业合同解析出的功能开关与资源使用上限）",
+      "example": "Decouple your entitlements service from Stripe plan IDs so custom enterprise overrides remain clean.",
+      "docQuote": "| **Entitlements**        | What features/resources a plan includes (e.g., Pro plan gets 100GB storage)                              |",
+      "sourceModule": "04-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "billing-cycle-anchor",
+      "term": "billing-cycle anchor",
+      "forms": [
+        "Billing-Cycle Anchor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Subscriptions & Billing",
+      "ukIpa": "/ˈbɪl.ɪŋ ˈsaɪ.kəl ˈæŋ.kər/",
+      "usIpa": "/ˈbɪl.ɪŋ ˈsaɪ.kəl ˈæŋ.kɚ/",
+      "enDef": "the fixed reference day of the month from which all subsequent recurring renewal dates are calculated",
+      "zhDef": "账单周期锚点（用于推算未来所有续费出账日期的固定每月基准日）",
+      "example": "If a billing-cycle anchor falls on the 31st, shorter months clamp renewal to the last calendar day without drifting future dates.",
+      "docQuote": "| **Billing-Cycle Anchor** | The fixed reference day-of-month (e.g., the 31st) from which all future recurring billing dates are calculated |",
+      "sourceModule": "04-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "transactional-email",
+      "term": "transactional email",
+      "forms": [
+        "Transactional emails"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Messaging & Notifications",
+      "ukIpa": "/trænˈzæk.ʃən.əl ˈiː.meɪl/",
+      "usIpa": "/trænˈzæk.ʃən.əl ˈiː.meɪl/",
+      "enDef": "an automated one-to-one message triggered directly by a user action such as a password reset, receipt, or shipping alert",
+      "zhDef": "事务性邮件（由用户操作直接触发的一对一系统邮件，如密码重置、支付收据或发货通知）",
+      "example": "Keep transactional email on a separate sending domain and IP pool so marketing campaigns never hurt password-reset deliverability.",
+      "docQuote": "Transactional emails don't need one (but they shouldn't contain marketing content).",
+      "sourceModule": "06-EMAIL-NOTIFICATION"
+    },
+    {
+      "id": "cohort-analysis",
+      "term": "cohort analysis",
+      "forms": [
+        "Cohort Analysis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Analytics & Experimentation",
+      "ukIpa": "/ˈkəʊ.hɔːt əˈnæl.ə.sɪs/",
+      "usIpa": "/ˈkoʊ.hɔːrt əˈnæl.ə.sɪs/",
+      "enDef": "an analytical method that groups users by a shared starting date or attribute and tracks their retention or behavior over time",
+      "zhDef": "同期群分析（按注册时间或共同特征对用户分组，追踪其留存率与行为随时间变化的分析方法）",
+      "example": "Cohort analysis revealed that users who invited a teammate in week one retained at three times the baseline rate.",
+      "docQuote": "### Cohort Analysis",
+      "sourceModule": "11-ANALYTICS-TRACKING"
+    },
+    {
+      "id": "noisy-neighbor",
+      "term": "noisy neighbor",
+      "forms": [
+        "Noisy Neighbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Multi-Tenancy & SaaS Architecture",
+      "ukIpa": "/ˈnɔɪ.zi ˈneɪ.bər/",
+      "usIpa": "/ˈnɔɪ.zi ˈneɪ.bɚ/",
+      "enDef": "a tenant in a shared multi-tenant system whose disproportionate resource consumption degrades latency or availability for other tenants",
+      "zhDef": "吵闹邻居（多租户共享基础设施中因突发高负载而拖慢其他租户性能的单个租户）",
+      "example": "Per-tenant rate limits and dedicated queue partitions prevent a noisy neighbor from starving smaller workspaces.",
+      "docQuote": "| **Noisy Neighbor**      | One tenant's heavy usage degrading performance for others                                         |",
+      "sourceModule": "12-MULTI-TENANCY"
+    },
+    {
+      "id": "row-level-security",
+      "term": "row-level security",
+      "forms": [
+        "Row-Level Security"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Multi-Tenancy & SaaS Architecture",
+      "ukIpa": "/rəʊ ˈlev.əl sɪˈkjʊə.rə.ti/",
+      "usIpa": "/roʊ ˈlev.əl sɪˈkjʊr.ə.t̬i/",
+      "enDef": "a database engine policy that automatically filters or restricts table rows per query based on the active session's tenant or user context",
+      "zhDef": "行级安全策略（数据库引擎根据当前会话租户上下文自动强制过滤数据行的隔离机制）",
+      "example": "Enabling PostgreSQL row-level security guarantees cross-tenant isolation even if a developer omits a WHERE clause.",
+      "docQuote": "| **Row-Level Security (RLS)**   | Database-enforced policy (e.g., PostgreSQL `CREATE POLICY`) that restricts rows returned based on session `tenant_id`     |",
+      "sourceModule": "12-MULTI-TENANCY"
+    },
+    {
+      "id": "shuffle-sharding",
+      "term": "shuffle sharding",
+      "forms": [
+        "Shuffle Sharding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Multi-Tenancy & SaaS Architecture",
+      "ukIpa": "/ˈʃʌf.əl ˈʃɑː.dɪŋ/",
+      "usIpa": "/ˈʃʌf.əl ˈʃɑːr.dɪŋ/",
+      "enDef": "an isolation technique that assigns each tenant a unique combinatorial subset of worker nodes so a single tenant's failure affects minimal peers",
+      "zhDef": "混洗分片（为每个租户分配独特的组合工作节点子集，从而将故障或过载的影响半径降至最低）",
+      "example": "Shuffle sharding across eight worker pools shrinks the blast radius of a runaway export job.",
+      "docQuote": "| **Shuffle Sharding**           | Assigning each tenant a unique combinatorial subset of worker nodes so a noisy neighbor only impacts a tiny overlap       |",
+      "sourceModule": "12-MULTI-TENANCY"
+    },
+    {
+      "id": "data-residency",
+      "term": "data residency",
+      "forms": [
+        "Data Residency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Multi-Tenancy & SaaS Architecture",
+      "ukIpa": "/ˈdeɪ.tə ˈrez.ɪ.dən.si/",
+      "usIpa": "/ˈdeɪ.t̬ə ˈrez.ɪ.dən.si/",
+      "enDef": "the contractual or regulatory requirement that a customer's data be stored and processed strictly within a designated geographic jurisdiction",
+      "zhDef": "数据驻留（法律或合同要求特定租户的数据必须存储并处理于指定国家或地区境内）",
+      "example": "Enterprise buyers in Frankfurt often require EU data residency before signing an annual contract.",
+      "docQuote": "| **Data Residency**             | Requirement to store tenant data in a specific geographic region (EU, US, etc.)                                           |",
+      "sourceModule": "12-MULTI-TENANCY"
+    },
+    {
+      "id": "crypto-shredding",
+      "term": "crypto-shredding",
+      "forms": [
+        "Crypto-Shredding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Data Privacy & Compliance",
+      "ukIpa": "/ˈkrɪp.təʊ ˈʃred.ɪŋ/",
+      "usIpa": "/ˈkrɪp.toʊ ˈʃred.ɪŋ/",
+      "enDef": "fulfilling data erasure requirements by encrypting each user's personal data with a dedicated key and permanently destroying that key so backups become unreadable",
+      "zhDef": "加密粉碎（为每位用户的敏感数据分配独立密钥加密，注销时销毁密钥使冷备份中的记录永久不可读）",
+      "example": "Crypto-shredding lets you honor GDPR erasure requests without rewriting immutable 90-day database snapshots.",
+      "docQuote": "| **Crypto-Shredding**        | Encrypting each user's PII with a unique Data Encryption Key (DEK) and destroying the key on erasure so backups go dark   |",
+      "sourceModule": "13-DATA-PRIVACY"
+    },
+    {
+      "id": "pseudonymization",
+      "term": "pseudonymization",
+      "forms": [
+        "Pseudonymization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Data Privacy & Compliance",
+      "ukIpa": "/ˌsjuː.də.nɪ.maɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌsuː.də.nɪ.məˈzeɪ.ʃən/",
+      "enDef": "replacing direct personal identifiers with reversible tokens or keys so records cannot identify a person without access to a separate mapping table",
+      "zhDef": "假名化（用可逆令牌替换直接身份标识，在隔离映射表的前提下防止数据直接关联到个人）",
+      "example": "Unlike true anonymization, pseudonymization still counts as personal data under GDPR because a mapping key exists.",
+      "docQuote": "| **Pseudonymization**        | Replacing identifiers with tokens. The data can be re-identified with the mapping key                                     |",
+      "sourceModule": "13-DATA-PRIVACY"
+    },
+    {
+      "id": "data-minimization",
+      "term": "data minimization",
+      "forms": [
+        "Data Minimization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Privacy & Compliance",
+      "ukIpa": "/ˈdeɪ.tə ˌmɪn.ɪ.maɪˈzeɪ.ʃən/",
+      "usIpa": "/ˈdeɪ.t̬ə ˌmɪn.ə.məˈzeɪ.ʃən/",
+      "enDef": "the privacy principle of collecting, processing, and retaining only the personal information strictly necessary for a stated purpose",
+      "zhDef": "数据最小化原则（仅收集、处理并保留实现明确业务目的所必需的最少个人数据）",
+      "example": "Practicing data minimization shrinks both your compliance scope and your breach exposure.",
+      "docQuote": "| **Data Minimization**  | Collect only the data you actually need. Don't hoard data \"just in case\"                                      |",
+      "sourceModule": "13-DATA-PRIVACY"
+    },
+    {
+      "id": "right-to-erasure",
+      "term": "right to erasure",
+      "forms": [
+        "Right to Erasure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Privacy & Compliance",
+      "ukIpa": "/raɪt tuː ɪˈreɪ.ʒər/",
+      "usIpa": "/raɪt tuː ɪˈreɪ.ʒɚ/",
+      "enDef": "the statutory right of an individual to compel an organization to delete their personal data when no overriding legal retention mandate applies",
+      "zhDef": "被遗忘权；删除权（数据主体依法要求企业删除其个人数据的权利，法定留存义务除外）",
+      "example": "When a user invokes the right to erasure, financial invoices remain under statutory tax retention while profile PII is purged.",
+      "docQuote": "| **Right to Erasure** (Right to be Forgotten) | \"Delete all my data\"                         | Delete user's data (with exceptions for legal holds)    |",
+      "sourceModule": "13-DATA-PRIVACY"
+    },
+    {
+      "id": "load-shedding",
+      "term": "load shedding",
+      "forms": [
+        "Load Shedding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "API Management & Reliability",
+      "ukIpa": "/ləʊd ˈʃed.ɪŋ/",
+      "usIpa": "/loʊd ˈʃed.ɪŋ/",
+      "enDef": "proactively rejecting or dropping low-priority incoming traffic when server saturation threatens core availability",
+      "zhDef": "负载卸载；降级丢弃（在服务器资源濒临饱和时主动拒绝低优先级请求以保护核心服务可用性）",
+      "example": "During a traffic spike, edge proxies perform load shedding on analytics pings to keep checkout requests healthy.",
+      "docQuote": "| **Load Shedding**         | Proactively dropping low-priority traffic with `503` when server CPU/latency crosses critical limits  |",
+      "sourceModule": "17-RATE-LIMITING-API"
+    },
+    {
+      "id": "token-bucket",
+      "term": "token bucket",
+      "forms": [
+        "Token Bucket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "API Management & Reliability",
+      "ukIpa": "/ˈtəʊ.kən ˈbʌk.ɪt/",
+      "usIpa": "/ˈtoʊ.kən ˈbʌk.ɪt/",
+      "enDef": "a rate-limiting algorithm in which tokens accumulate at a steady refill rate up to a cap, allowing short traffic bursts while enforcing an average ceiling",
+      "zhDef": "令牌桶算法（按固定速率向桶中补充令牌，既允许短时突发流量又限制长期平均速率的限流算法）",
+      "example": "A token bucket lets a mobile client burst ten requests on app launch without exceeding its sustained per-minute quota.",
+      "docQuote": "| **Token Bucket**          | A rate limiting algorithm: tokens are added at a fixed rate, each request consumes a token            |",
+      "sourceModule": "17-RATE-LIMITING-API"
+    },
+    {
+      "id": "cache-stampede",
+      "term": "cache stampede",
+      "forms": [
+        "Cache Stampede"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/kæʃ stæmˈpiːd/",
+      "usIpa": "/kæʃ stæmˈpiːd/",
+      "enDef": "a cascading overload caused when a hot cache entry expires and hundreds of concurrent requests simultaneously query the backing database",
+      "zhDef": "缓存雪崩；缓存惊群（热点缓存过期瞬间，大量并发请求同时穿透至数据库引发的过载现象）",
+      "example": "Jittering TTL values and coalescing misses prevents a cache stampede when a homepage key expires.",
+      "docQuote": "| **Cache Stampede**     | When a popular cache entry expires and hundreds of requests hit the database simultaneously         |",
+      "sourceModule": "18-CACHING"
+    },
+    {
+      "id": "singleflight",
+      "term": "singleflight",
+      "forms": [
+        "Singleflight"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈsɪŋ.ɡəl.flaɪt/",
+      "usIpa": "/ˈsɪŋ.ɡəl.flaɪt/",
+      "enDef": "a request-coalescing pattern that deduplicates concurrent identical cache misses into a single in-flight database call shared by all callers",
+      "zhDef": "请求合并（将针对同一缓存键的并发未命中查询合并为单次后端回源，再共享结果给所有等待者）",
+      "example": "Wrapping the catalog loader in singleflight reduced database QPS by 95% during flash-sale traffic.",
+      "docQuote": "| **Singleflight**       | Request coalescing — deduplicating concurrent cache misses for the same key into a single DB query  |",
+      "sourceModule": "18-CACHING"
+    },
+    {
+      "id": "stale-while-revalidate",
+      "term": "stale-while-revalidate",
+      "forms": [
+        "Stale-While-Revalidate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/steɪl waɪl riːˈvæl.ɪ.deɪt/",
+      "usIpa": "/steɪl waɪl riːˈvæl.ə.deɪt/",
+      "enDef": "a caching policy that serves an expired entry immediately for low latency while refreshing it asynchronously in the background",
+      "zhDef": "过期仍用并异步重验证（立即返回略微过期的缓存以保证低延迟，同时在后台异步刷新数据）",
+      "example": "Using stale-while-revalidate keeps p99 latency flat even when the upstream CMS takes two seconds to respond.",
+      "docQuote": "Pattern 4: Cache with Revalidation (Stale-While-Revalidate)",
+      "sourceModule": "18-CACHING"
+    },
+    {
+      "id": "kill-switch",
+      "term": "kill switch",
+      "forms": [
+        "Kill Switch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Release Engineering",
+      "ukIpa": "/ˈkɪl swɪtʃ/",
+      "usIpa": "/ˈkɪl swɪtʃ/",
+      "enDef": "an operational feature flag designed to disable a malfunctioning capability or third-party integration instantly without redeploying code",
+      "zhDef": "熔断开关；紧急关闭开关（无需重新部署代码即可瞬间关闭故障功能或第三方依赖的特性开关）",
+      "example": "Every external AI integration should ship behind a kill switch in case provider latency spikes.",
+      "docQuote": "### Kill Switch\n\nThe most basic use of a feature flag — an emergency OFF switch for a feature that's causing problems.",
+      "sourceModule": "19-FEATURE-FLAGS"
+    },
+    {
+      "id": "last-mile-delivery",
+      "term": "last-mile delivery",
+      "forms": [
+        "Last-Mile Delivery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Logistics & Supply Chain",
+      "ukIpa": "/lɑːst maɪl dɪˈlɪv.ər.i/",
+      "usIpa": "/læst maɪl dɪˈlɪv.ɚ.i/",
+      "enDef": "the final leg of shipment transportation from a local distribution hub to the recipient's doorstep",
+      "zhDef": "最后一公里配送（包裹从本地分拨中心送达收件人门前的最后一段物流环节）",
+      "example": "Last-mile delivery accounts for over half of total parcel shipping costs due to individual doorstep stops.",
+      "docQuote": "6. **Last-Mile Delivery**: A delivery driver takes the parcel from the local hub to the customer's door",
+      "sourceModule": "21-DELIVERY-SUPPLY-CHAIN"
+    },
+    {
+      "id": "proof-of-delivery",
+      "term": "proof of delivery",
+      "forms": [
+        "Proof of Delivery (POD)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Logistics & Supply Chain",
+      "ukIpa": "/pruːf əv dɪˈlɪv.ər.i/",
+      "usIpa": "/pruːf əv dɪˈlɪv.ɚ.i/",
+      "enDef": "verifiable evidence such as a recipient signature, doorstep photo, or one-time PIN confirming a parcel was handed over",
+      "zhDef": "妥投凭证；签收证明（证明包裹已送达的签名、门前照片或一次性验证码等证据）",
+      "example": "Uploading photo proof of delivery gives support teams hard evidence to defeat item-not-received claims.",
+      "docQuote": "7. **Proof of Delivery (POD)**: The driver captures a signature, photo, or OTP confirmation as proof that the package was delivered",
+      "sourceModule": "21-DELIVERY-SUPPLY-CHAIN"
+    },
+    {
+      "id": "hallucination",
+      "term": "hallucination",
+      "forms": [
+        "Hallucination"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Applied AI & RAG",
+      "ukIpa": "/həˌluː.sɪˈneɪ.ʃən/",
+      "usIpa": "/həˌluː.səˈneɪ.ʃən/",
+      "enDef": "the generation by a language model of plausible-sounding assertions or citations that are factually fabricated or unsupported by source data",
+      "zhDef": "幻觉（大语言模型自信地编造出听似合理但毫无事实或源文档依据的内容）",
+      "example": "Strict system prompts and source citations cut customer-facing hallucination rates dramatically.",
+      "docQuote": "| **Hallucination**      | When an LLM generates information that sounds correct but is fabricated. The core problem RAG addresses                            |",
+      "sourceModule": "22-LLM-RAG-BUSINESS"
+    },
+    {
+      "id": "grounding",
+      "term": "grounding",
+      "forms": [
+        "Grounding",
+        "grounding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Applied AI & RAG",
+      "ukIpa": "/ˈɡraʊn.dɪŋ/",
+      "usIpa": "/ˈɡraʊn.dɪŋ/",
+      "enDef": "anchoring an AI model's output to verified, retrieved external documents or database records rather than parametric memory alone",
+      "zhDef": "事实锚定；知识落地（将大模型的回答约束并锚定在实时检索到的可验证数据源上）",
+      "example": "Retrieval-augmented generation provides enterprise grounding without the cost of constant model retraining.",
+      "docQuote": "| **Grounding**          | Anchoring LLM responses to real, verifiable data sources. RAG is a grounding technique                                             |",
+      "sourceModule": "22-LLM-RAG-BUSINESS"
+    },
+    {
+      "id": "hybrid-search",
+      "term": "hybrid search",
+      "forms": [
+        "Hybrid Search"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Applied AI & RAG",
+      "ukIpa": "/ˈhaɪ.brɪd sɜːtʃ/",
+      "usIpa": "/ˈhaɪ.brɪd sɝːtʃ/",
+      "enDef": "a retrieval strategy that combines dense vector similarity search with sparse lexical keyword matching such as BM25",
+      "zhDef": "混合检索（结合语义向量相似度检索与传统关键词精确匹配（如 BM25）的搜索策略）",
+      "example": "Hybrid search ensures exact SKU codes and error strings are found alongside conceptual queries.",
+      "docQuote": "| **Hybrid Search**      | Combining vector similarity search with keyword search (BM25) for better retrieval accuracy                                        |",
+      "sourceModule": "22-LLM-RAG-BUSINESS"
+    },
+    {
+      "id": "take-rate",
+      "term": "take rate",
+      "forms": [
+        "take rate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Marketplaces & Platforms",
+      "ukIpa": "/ˈteɪk reɪt/",
+      "usIpa": "/ˈteɪk reɪt/",
+      "enDef": "the percentage of gross merchandise value retained by a marketplace platform as commission and service fees",
+      "zhDef": "抽佣率；平台提取率（双边平台从每笔交易总额 GMV 中收取的佣金与服务费比例）",
+      "example": "Raising the marketplace take rate too aggressively pushes high-volume sellers to disintermediate off-platform.",
+      "docQuote": "The take rate is the percentage of each transaction the platform keeps. This is the primary revenue model:",
+      "sourceModule": "25-MARKETPLACE"
+    },
+    {
+      "id": "escrow",
+      "term": "escrow",
+      "forms": [
+        "escrow"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Marketplaces & Platforms",
+      "ukIpa": "/ˈes.krəʊ/",
+      "usIpa": "/ˈes.kroʊ/",
+      "enDef": "a financial arrangement in which a neutral third party holds buyer funds until delivery or contractual conditions are verified",
+      "zhDef": "第三方托管（由平台或受监管账户暂存买家资金，待确认收货或履约条件满足后再放款给卖家）",
+      "example": "Holding buyer payments in escrow until carrier delivery confirmation protects new marketplaces from seller fraud.",
+      "docQuote": "1. **Buyer pays**: Money goes to the platform's escrow account (or payment processor holds it)",
+      "sourceModule": "25-MARKETPLACE"
+    },
+    {
+      "id": "chicken-and-egg-problem",
+      "term": "chicken-and-egg problem",
+      "forms": [
+        "Chicken-and-Egg Problem"
+      ],
+      "pos": "noun [S]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Marketplaces & Platforms",
+      "ukIpa": "/ˌtʃɪk.ɪn ənd ˈeɡ ˌprɒb.ləm/",
+      "usIpa": "/ˌtʃɪk.ɪn ənd ˈeɡ ˌprɑː.bləm/",
+      "enDef": "a cold-start deadlock in two-sided platforms where neither buyers nor sellers will join until the other side already has critical mass",
+      "zhDef": "先有鸡还是先有蛋的冷启动难题（双边平台早期买卖双方互为前提、难以各自率先起量的困境）",
+      "example": "To solve the chicken-and-egg problem, the platform subsidized early supply in a single neighborhood first.",
+      "docQuote": "The Chicken-and-Egg Problem",
+      "sourceModule": "25-MARKETPLACE"
+    },
+    {
+      "id": "header-bidding",
+      "term": "header bidding",
+      "forms": [
+        "Header Bidding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Advertising & Ad Tech",
+      "ukIpa": "/ˈhed.ər ˈbɪd.ɪŋ/",
+      "usIpa": "/ˈhed.ɚ ˈbɪd.ɪŋ/",
+      "enDef": "a programmatic technique allowing publishers to solicit simultaneous bids from multiple ad exchanges before invoking their primary ad server",
+      "zhDef": "头部竞价（媒体在请求主广告服务器前先向多家广告交易平台并发询价以提升变现收益的技术）",
+      "example": "Switching from waterfall tags to header bidding raised publisher eCPM by 30% overnight.",
+      "docQuote": "| **Header Bidding**                    | A technique where publishers offer inventory to multiple exchanges simultaneously before calling their ad server, increasing competition and revenue |",
+      "sourceModule": "26-AD-TECH"
+    },
+    {
+      "id": "real-time-bidding",
+      "term": "real-time bidding",
+      "forms": [
+        "Real-Time Bidding (RTB)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Advertising & Ad Tech",
+      "ukIpa": "/ˈrɪəl taɪm ˈbɪd.ɪŋ/",
+      "usIpa": "/ˈriːl taɪm ˈbɪd.ɪŋ/",
+      "enDef": "the automated buying and selling of individual ad impressions via sub-100-millisecond programmatic auctions as a webpage loads",
+      "zhDef": "实时竞价（在网页加载的百毫秒内通过程序化拍卖逐次曝光买卖广告位的过程）",
+      "example": "Demand-side platforms evaluate user context and submit a price in under 50ms during real-time bidding.",
+      "docQuote": "Real-Time Bidding (RTB)",
+      "sourceModule": "26-AD-TECH"
+    },
+    {
+      "id": "roas",
+      "term": "ROAS",
+      "forms": [
+        "ROAS"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Advertising & Ad Tech",
+      "ukIpa": "/ˌɑːr.əʊ.eɪˈes/",
+      "usIpa": "/ˌɑːr.oʊ.eɪˈes/",
+      "enDef": "Return on Ad Spend: gross revenue attributed to an advertising campaign divided by the direct media spend",
+      "zhDef": "广告支出回报率（广告活动带来的总收入与广告投放花费之比）",
+      "example": "Performance marketers paused the campaign once ROAS fell below their 3.0x breakeven target.",
+      "docQuote": "| **ROAS**                              | Return On Ad Spend — revenue generated divided by ad cost. ROAS of 5x means $5 revenue per $1 spent                                                  |",
+      "sourceModule": "26-AD-TECH"
+    },
+    {
+      "id": "double-entry-bookkeeping",
+      "term": "double-entry bookkeeping",
+      "forms": [
+        "Double-Entry Bookkeeping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Fintech & Ledgers",
+      "ukIpa": "/ˌdʌb.əl ˈen.tri ˈbʊkˌkiː.pɪŋ/",
+      "usIpa": "/ˌdʌb.əl ˈen.tri ˈbʊkˌkiː.pɪŋ/",
+      "enDef": "an accounting invariant where every financial event records equal and opposite debit and credit entries so the ledger always sums to zero",
+      "zhDef": "复式记账法（每笔金融交易必须同时记录等额借方与贷方分录，确保账本总和恒为零的会计不变量）",
+      "example": "Digital wallets enforce double-entry bookkeeping in an append-only ledger rather than mutating a single balance column.",
+      "docQuote": "| **Double-Entry Bookkeeping**    | Every transaction creates two entries: a debit from one account and a credit to another. Ensures the books always balance to zero                                          |",
+      "sourceModule": "28-FINTECH-WALLET"
+    },
+    {
+      "id": "reconciliation",
+      "term": "reconciliation",
+      "forms": [
+        "Reconciliation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Fintech & Ledgers",
+      "ukIpa": "/ˌrek.ənˌsɪl.iˈeɪ.ʃən/",
+      "usIpa": "/ˌrek.ənˌsɪl.iˈeɪ.ʃən/",
+      "enDef": "the systematic verification that internal ledger entries match external bank statements and payment processor settlement files",
+      "zhDef": "对账（将内部账本流水与外部银行对账单及支付渠道结算文件逐笔核对以发现遗漏或重复的过程）",
+      "example": "Automated nightly reconciliation caught a silent webhook drop before the monthly close.",
+      "docQuote": "| **Reconciliation**              | The process of matching your internal ledger records against external bank statements to make sure nothing is missing or duplicated                                        |",
+      "sourceModule": "28-FINTECH-WALLET"
+    },
+    {
+      "id": "float",
+      "term": "float",
+      "forms": [
+        "Float"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Fintech & Ledgers",
+      "ukIpa": "/fləʊt/",
+      "usIpa": "/floʊt/",
+      "enDef": "customer funds held within a payment or wallet system during the interval between collection and final payout or withdrawal",
+      "zhDef": "备付金；沉淀资金（用户充值或付款后、商户提现或结算前暂存于平台体系内的资金）",
+      "example": "Regulators mandate that wallet float be segregated in safeguarded trust accounts rather than company operating accounts.",
+      "docQuote": "| **Float**                       | Money sitting in your system between when a user tops up and when a merchant withdraws. Regulated heavily — you often must hold it in trust accounts                       |",
+      "sourceModule": "28-FINTECH-WALLET"
+    },
+    {
+      "id": "adaptive-bitrate-streaming",
+      "term": "adaptive bitrate streaming",
+      "forms": [
+        "Adaptive Bitrate Streaming (ABR)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Media & Live Streaming",
+      "ukIpa": "/əˈdæp.tɪv ˈbɪt.reɪt ˈstriː.mɪŋ/",
+      "usIpa": "/əˈdæp.tɪv ˈbɪt.reɪt ˈstriː.mɪŋ/",
+      "enDef": "a video delivery technique that dynamically switches between encoded quality renditions on segment boundaries based on real-time viewer bandwidth",
+      "zhDef": "自适应码率流媒体（根据观众实时网络带宽在分片边界动态切换不同清晰度码率的播放技术）",
+      "example": "Adaptive bitrate streaming drops playback from 1080p to 480p on cellular congestion instead of stalling.",
+      "docQuote": "Adaptive Bitrate Streaming (ABR) is how modern video delivery works.",
+      "sourceModule": "29-VIDEO-LIVE-STREAMING"
+    },
+    {
+      "id": "transcoding",
+      "term": "transcoding",
+      "forms": [
+        "Transcoding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media & Live Streaming",
+      "ukIpa": "/trænzˈkəʊ.dɪŋ/",
+      "usIpa": "/trænzˈkoʊ.dɪŋ/",
+      "enDef": "converting a raw media file or live feed into multiple compressed resolutions, codecs, and segmented formats for playback across devices",
+      "zhDef": "转码（将原始音视频流压缩并转换为多种分辨率、编码格式与切片清单的异步处理过程）",
+      "example": "GPU-accelerated transcoding pipelines produce an entire HLS rendition ladder in minutes.",
+      "docQuote": "Transcoding converts the raw upload into multiple renditions at different resolutions and bitrates so viewers on different devices and network conditions get a smooth experience.",
+      "sourceModule": "29-VIDEO-LIVE-STREAMING"
+    },
+    {
+      "id": "soft-landing",
+      "term": "soft landing",
+      "forms": [
+        "soft landing"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Loyalty & Retention",
+      "ukIpa": "/sɒft ˈlæn.dɪŋ/",
+      "usIpa": "/sɑːft ˈlæn.dɪŋ/",
+      "enDef": "a loyalty-program policy that drops a member by only one tier rather than all the way to the base level when they miss renewal thresholds",
+      "zhDef": "软着陆降级（会员未达保级门槛时仅下调一个等级而非直接清零跌回基础层的留存策略）",
+      "example": "Offering Platinum members a soft landing to Gold preserves goodwill after a quiet travel year.",
+      "docQuote": "Most programs offer a grace period or a \"soft landing\" (drop one tier, not all the way to the bottom)",
+      "sourceModule": "32-LOYALTY-REWARDS"
+    },
+    {
+      "id": "clawback",
+      "term": "clawback",
+      "forms": [
+        "Clawback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Affiliate & Performance Marketing",
+      "ukIpa": "/ˈklɔː.bæk/",
+      "usIpa": "/ˈklɑː.bæk/",
+      "enDef": "the recovery or deduction of previously credited or paid commission after an order is returned, cancelled, or charged back",
+      "zhDef": "追回；佣金倒扣（因订单退货、取消或拒付而扣回此前已记账或已提现返利佣金的操作）",
+      "example": "Paying out cashback before the 30-day return window closes exposes the platform to unrecoverable clawback losses.",
+      "docQuote": "| **Clawback / Reversal** | Cancellation or deduction of a previously tracked or paid commission due to product return, order cancellation, or chargeback. |",
+      "sourceModule": "35-CASHBACK-AFFILIATE-MARKETING"
+    },
+    {
+      "id": "sequential-liability",
+      "term": "sequential liability",
+      "forms": [
+        "Sequential Liability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Affiliate & Performance Marketing",
+      "ukIpa": "/sɪˈkwen.ʃəl ˌlaɪ.əˈbɪl.ə.ti/",
+      "usIpa": "/sɪˈkwen.ʃəl ˌlaɪ.əˈbɪl.ə.t̬i/",
+      "enDef": "a contractual clause under which an intermediary network owes payment to a publisher only after the merchant first pays the network",
+      "zhDef": "连带顺序责任条款（广告联盟仅在收到广告主货款后才向推广渠道结算的合同风险转移条款）",
+      "example": "Under sequential liability, a retailer bankruptcy leaves the affiliate publisher absorbing the unpaid commissions.",
+      "docQuote": "Under **Sequential Liability** clauses, if a retailer goes bankrupt before paying the network, the network will not pay the publisher.",
+      "sourceModule": "35-CASHBACK-AFFILIATE-MARKETING"
+    },
+    {
+      "id": "stand-down-rule",
+      "term": "stand-down rule",
+      "forms": [
+        "Stand-Down Rule"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Affiliate & Performance Marketing",
+      "ukIpa": "/ˈstænd daʊn ruːl/",
+      "usIpa": "/ˈstænd daʊn ruːl/",
+      "enDef": "an affiliate compliance mandate forbidding browser extensions from injecting or overwriting tracking cookies when another publisher already referred the session",
+      "zhDef": "退让规则；归因礼让规则（禁止浏览器插件在其他推广渠道已引入会话时覆盖归因 Cookie 的合规要求）",
+      "example": "Violating a network's stand-down rule by hijacking last-click attribution leads to immediate merchant suspension.",
+      "docQuote": "| **Stand-Down Rule** | Network compliance rule prohibiting browser extensions from popping up or overwriting attribution cookies when another affiliate already referred the session. |",
+      "sourceModule": "35-CASHBACK-AFFILIATE-MARKETING"
+    },
+    {
+      "id": "soft-close",
+      "term": "soft-close",
+      "forms": [
+        "Soft-Close"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Live Commerce & Auctions",
+      "ukIpa": "/ˈsɒft kləʊz/",
+      "usIpa": "/ˈsɑːft kloʊz/",
+      "enDef": "an anti-sniping auction rule that automatically resets or extends the remaining countdown whenever a valid bid arrives near the deadline",
+      "zhDef": "延时结拍；防秒杀延展（在拍卖倒计时最后几秒有新出价时自动重置剩余时间的防狙击机制）",
+      "example": "Enabling a 10-second soft-close window eliminated bot sniping and lifted final hammer prices by 18%.",
+      "docQuote": "| **Soft-Close / Popcorn Bidding** | Anti-sniping rule where any bid inside the final $N$ seconds (e.g., last 10s) resets the countdown clock back to $N$ seconds, neutralizing last-millisecond bot snipers. |",
+      "sourceModule": "36-LIVE-COMMERCE-FLASH-SALES"
+    },
+    {
+      "id": "shill-bidding",
+      "term": "shill bidding",
+      "forms": [
+        "Shill Bidding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Live Commerce & Auctions",
+      "ukIpa": "/ˈʃɪl ˌbɪd.ɪŋ/",
+      "usIpa": "/ˈʃɪl ˌbɪd.ɪŋ/",
+      "enDef": "fraudulent bidding by a seller or accomplice accounts designed to artificially inflate auction prices or probe a rival buyer's proxy ceiling",
+      "zhDef": "托儿竞拍；虚假抬价（卖家串通小号在拍卖中恶意出价以抬高成交价或试探买家心理底价的欺诈行为）",
+      "example": "Graph analysis flags shill bidding rings that share device fingerprints or shipping addresses with the seller.",
+      "docQuote": "| **Shill Bidding** | Fraud where a seller uses accomplice or sockpuppet accounts to place fake bids, inflating prices or probing a buyer's Proxy Max Bid. |",
+      "sourceModule": "36-LIVE-COMMERCE-FLASH-SALES"
+    },
+    {
+      "id": "hot-key-contention",
+      "term": "hot-key contention",
+      "forms": [
+        "Hot-Key Contention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Live Commerce & Auctions",
+      "ukIpa": "/hɒt kiː kənˈten.ʃən/",
+      "usIpa": "/hɑːt kiː kənˈten.ʃən/",
+      "enDef": "severe lock or throughput bottleneck occurring when tens of thousands of concurrent requests read or mutate the exact same database row or cache key",
+      "zhDef": "热点键争用（数万并发请求同时读写同一商品库存行或拍卖缓存键导致的锁竞争与性能瓶颈）",
+      "example": "Sharding inventory counters across ten sub-keys eliminated hot-key contention during the sneaker drop.",
+      "docQuote": "| **Hot-Key Contention** | Database/cache bottleneck when tens of thousands of requests read/write the exact same SKU or auction key simultaneously. |",
+      "sourceModule": "36-LIVE-COMMERCE-FLASH-SALES"
+    },
+    {
+      "id": "friendly-fraud",
+      "term": "friendly fraud",
+      "forms": [
+        "Friendly Fraud"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Fraud, Risk & Trust",
+      "ukIpa": "/ˈfrend.li frɔːd/",
+      "usIpa": "/ˈfrend.li frɑːd/",
+      "enDef": "first-party dispute abuse in which a legitimate cardholder receives a valid purchase and then falsely claims an unauthorized charge to their bank",
+      "zhDef": "友善欺诈；恶意拒付（真实持卡人在收到商品或服务后向发卡行谎称未授权消费以骗取退款的第一方欺诈）",
+      "example": "Storing device fingerprints and login IP logs for 365 days is essential for defeating friendly fraud in representment.",
+      "docQuote": "Beyond stolen cards, Risk and Trust & Safety systems defend the full user lifecycle: stopping **Account Takeovers (ATO)** from credential stuffing, blocking **Card Testing (BIN attacks)** that rack up thousands in gateway fees in minutes, dismantling **Promo & Referral Abuse Rings** across emulator farms, and deflecting **Friendly Fraud** where real buyers falsely dispute valid charges.",
+      "sourceModule": "37-FRAUD-RISK-TRUST-SAFETY"
+    },
+    {
+      "id": "liability-shift",
+      "term": "liability shift",
+      "forms": [
+        "Liability Shift"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Fraud, Risk & Trust",
+      "ukIpa": "/ˌlaɪ.əˈbɪl.ə.ti ʃɪft/",
+      "usIpa": "/ˌlaɪ.əˈbɪl.ə.t̬i ʃɪft/",
+      "enDef": "the transfer of financial responsibility for fraud chargebacks from the merchant to the card-issuing bank after successful 3-D Secure authentication",
+      "zhDef": "责任转移（通过 3DS2 强身份验证后，欺诈拒付的资金损失责任从商户转移至发卡行的规则）",
+      "example": "Claiming a TRA exemption boosts checkout conversion but forfeits 3DS2 liability shift back to the merchant.",
+      "docQuote": "Passing 3DS2 (Frictionless or Challenge, returning **ECI 05** on Visa or **ECI 02** on Mastercard; or **ECI 06/01** when attempted against a non-enrolled issuer) triggers **Liability Shift**: financial responsibility for fraud chargebacks (e.g., Visa 10.4) moves from the **Merchant** to the **Issuing Bank**.",
+      "sourceModule": "37-FRAUD-RISK-TRUST-SAFETY"
+    },
+    {
+      "id": "shadow-mode",
+      "term": "shadow mode",
+      "forms": [
+        "Shadow Mode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Fraud, Risk & Trust",
+      "ukIpa": "/ˈʃæd.əʊ məʊd/",
+      "usIpa": "/ˈʃæd.oʊ moʊd/",
+      "enDef": "running a candidate machine-learning model or rule engine on live production traffic to log predictions without affecting user-facing decisions",
+      "zhDef": "影子模式；暗启动（让新风控模型在线上真实流量上静默评分并记录日志，但不实际拦截交易的灰度验证方式）",
+      "example": "Every new XGBoost fraud model runs in shadow mode for two weeks before receiving live decision authority.",
+      "docQuote": "Because a miscalibrated model can accidentally block 20% of legitimate revenue, new models are deployed in **Shadow Mode (Dark Launch)**: they score live production payloads and log predictions to the data warehouse without affecting checkout decisions.",
+      "sourceModule": "37-FRAUD-RISK-TRUST-SAFETY"
+    },
+    {
+      "id": "merchant-of-record",
+      "term": "merchant of record",
+      "forms": [
+        "Merchant of Record (MoR)"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Cross-Border Tax & FX",
+      "ukIpa": "/ˈmɜː.tʃənt əv ˈrek.ɔːd/",
+      "usIpa": "/ˈmɝː.tʃənt əv ˈrek.ɚd/",
+      "enDef": "a legal intermediary that resells a company's product under its own name, assuming liability for global sales tax, VAT remittance, and chargebacks",
+      "zhDef": "名义商户（以自身法律实体向全球买家收款并承担各国增值税申报、合规与拒付责任的跨境代理方）",
+      "example": "Early-stage SaaS teams often adopt a merchant of record to sell into 100 countries without registering foreign tax entities.",
+      "docQuote": "Before writing tax or payment code, a business must choose its operating model: build an in-house global stack (**Direct Local Acquiring + Tax Engine**) or offload legal liability to a **Merchant of Record (MoR)** like Paddle, Global-e, Lemon Squeezy, or FastSpring.",
+      "sourceModule": "38-CROSS-BORDER-TAX-FX"
+    },
+    {
+      "id": "economic-nexus",
+      "term": "economic nexus",
+      "forms": [
+        "Economic Nexus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Cross-Border Tax & FX",
+      "ukIpa": "/ˌiː.kəˈnɒm.ɪk ˈnek.səs/",
+      "usIpa": "/ˌiː.kəˈnɑː.mɪk ˈnek.səs/",
+      "enDef": "a tax obligation triggered solely by exceeding a state's remote sales revenue or transaction threshold without any physical presence there",
+      "zhDef": "经济关联度；远程征税门槛（即便在当地无实体办公室或仓库，仅凭远程销售额或订单笔数达标即触发的纳税义务）",
+      "example": "Crossing $100,000 in annual sales into a state creates economic nexus and mandates sales tax registration.",
+      "docQuote": "In *Wayfair*, the US Supreme Court ruled that states can enforce **Economic Nexus** based purely on remote sales volume.",
+      "sourceModule": "38-CROSS-BORDER-TAX-FX"
+    },
+    {
+      "id": "landed-cost",
+      "term": "landed cost",
+      "forms": [
+        "Landed Cost"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Cross-Border Tax & FX",
+      "ukIpa": "/ˈlæn.dɪd kɒst/",
+      "usIpa": "/ˈlæn.dɪd kɑːst/",
+      "enDef": "the total all-in price of a cross-border shipment including item value, freight, insurance, customs duties, import VAT, and clearance fees",
+      "zhDef": "到岸总成本（跨境商品包含货值、运费、保险、关税、进口增值税及清关费在内的全部总价）",
+      "example": "Calculating guaranteed landed cost at checkout eliminates surprise courier fees at the buyer's doorstep.",
+      "docQuote": "Under **DDP**, you collect the full **Landed Cost** at checkout, submit electronic customs invoices (**ETD**), and bill duties to your carrier account so the parcel arrives with zero doorstep fees.",
+      "sourceModule": "38-CROSS-BORDER-TAX-FX"
+    },
+    {
+      "id": "co-terming",
+      "term": "co-terming",
+      "forms": [
+        "co-terming"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Enterprise RevOps & CPQ",
+      "ukIpa": "/ˌkəʊˈtɜː.mɪŋ/",
+      "usIpa": "/ˌkoʊˈtɝː.mɪŋ/",
+      "enDef": "aligning the expiration date of mid-contract seat additions or add-on SKUs with the master subscription's existing end date",
+      "zhDef": "对齐到期日（将合同期内中途增购的席位或附加模块到期日对齐至主合同结束日以便统一续约）",
+      "example": "Enterprise CPQ engines automate co-terming math so mid-year seat expansions renew on a single consolidated invoice.",
+      "docQuote": "enterprise B2B sales involve corporate hierarchies, multi-touch sales cycles, custom-negotiated multi-year ramp contracts, mid-term seat add-ons (**co-terming**), multi-department discount approvals, and bi-directional synchronization between product databases and external CRMs like Salesforce or HubSpot.",
+      "sourceModule": "39-CRM-REVOPS-CPQ"
+    },
+    {
+      "id": "waterfall-enrichment",
+      "term": "waterfall enrichment",
+      "forms": [
+        "enrichment waterfall"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Enterprise RevOps & CPQ",
+      "ukIpa": "/ˈwɔː.tə.fɔːl ɪnˈrɪtʃ.mənt/",
+      "usIpa": "/ˈwɑː.t̬ɚ.fɔːl ɪnˈrɪtʃ.mənt/",
+      "enDef": "querying multiple third-party firmographic data providers sequentially in priority order until missing lead attributes are filled",
+      "zhDef": "瀑布流数据补全（按优先级依次调用多家第三方企业画像数据源，直至补齐线索缺失字段的异步流程）",
+      "example": "Using waterfall enrichment across three vendors increased our enterprise domain match rate from 62% to 91%.",
+      "docQuote": "Because long forms destroy conversion rates, modern systems ask only for a work email and run an **asynchronous enrichment waterfall**:",
+      "sourceModule": "39-CRM-REVOPS-CPQ"
+    },
+    {
+      "id": "lead-to-cash",
+      "term": "lead-to-cash",
+      "forms": [
+        "Lead-to-Cash (L2C)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Enterprise RevOps & CPQ",
+      "ukIpa": "/liːd tə kæʃ/",
+      "usIpa": "/liːd tə kæʃ/",
+      "enDef": "the end-to-end commercial pipeline spanning marketing lead capture, CRM routing, CPQ quoting, contract execution, billing, and revenue collection",
+      "zhDef": "线索到回款全流程（贯穿潜客获取、CRM 分配、CPQ 报价签约、计费开票直至资金到账的端到端商业闭环）",
+      "example": "A broken webhook between CPQ and ERP stalls the entire lead-to-cash cycle at quarter-end.",
+      "docQuote": "A **Lead-to-Cash (L2C)** architecture connects a company's customer acquisition engine (**CRM** and **RevOps** automation) with its commercial contracting engine (**CPQ — Configure, Price, Quote**) and downstream billing, provisioning, and ERP ledgers.",
+      "sourceModule": "39-CRM-REVOPS-CPQ"
+    },
+    {
+      "id": "deferred-revenue",
+      "term": "deferred revenue",
+      "forms": [
+        "Deferred Revenue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Accounting & RevRec",
+      "ukIpa": "/dɪˈfɜːd ˈrev.ən.juː/",
+      "usIpa": "/dɪˈfɝːd ˈrev.ə.nuː/",
+      "enDef": "cash collected or billed upfront for goods or services not yet delivered, recorded as a balance-sheet liability until earned over time",
+      "zhDef": "递延收入（预先收款或开票但尚未交付服务的金额，在履约前作为资产负债表上的负债科目入账）",
+      "example": "An annual subscription paid on January 1 sits in deferred revenue and amortizes by one-twelfth each month.",
+      "docQuote": "| **Deferred Revenue (Unearned Revenue)** | Money billed or collected for services not yet delivered. Recorded as a **liability** on the balance sheet because you still owe the customer the service |",
+      "sourceModule": "40-ACCOUNTING-REVENUE-RECOGNITION"
+    },
+    {
+      "id": "accrual-accounting",
+      "term": "accrual accounting",
+      "forms": [
+        "Accrual accounting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Accounting & RevRec",
+      "ukIpa": "/əˈkruː.əl əˈkaʊn.tɪŋ/",
+      "usIpa": "/əˈkruː.əl əˈkaʊn.t̬ɪŋ/",
+      "enDef": "an accounting basis that records revenue and expenses in the period service is delivered or incurred rather than when cash changes hands",
+      "zhDef": "权责发生制会计（按服务实际交付或义务发生的会计期间确认收入与费用，而非按现金收付时间）",
+      "example": "Preparing for an institutional audit requires migrating off Stripe cash totals onto GAAP accrual accounting.",
+      "docQuote": "Cash accounting records revenue when money hits the bank; Accrual accounting records revenue when the service is earned/delivered, regardless of when cash moves",
+      "sourceModule": "40-ACCOUNTING-REVENUE-RECOGNITION"
+    },
+    {
+      "id": "breakage",
+      "term": "breakage",
+      "forms": [
+        "Breakage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Accounting & RevRec",
+      "ukIpa": "/ˈbreɪ.kɪdʒ/",
+      "usIpa": "/ˈbreɪ.kɪdʒ/",
+      "enDef": "prepaid credits, gift card balances, or loyalty points that customers never redeem before expiration and are eventually recognized as revenue",
+      "zhDef": "未兑现溢余；沉睡失效余额（客户购买预付额度、礼品卡或积分后过期未使用的部分，最终可确认为收入）",
+      "example": "Finance estimates historical breakage rates on prepaid API credits before recognizing unused balances.",
+      "docQuote": "| **Breakage** | Prepaid credits, gift cards, or loyalty points that customers never redeem before expiration, eventually recognized as revenue |",
+      "sourceModule": "40-ACCOUNTING-REVENUE-RECOGNITION"
+    },
+    {
+      "id": "sample-ratio-mismatch",
+      "term": "sample ratio mismatch",
+      "forms": [
+        "Sample Ratio Mismatch (SRM)"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Growth & Experimentation",
+      "ukIpa": "/ˈsɑːm.pəl ˈreɪ.ʃi.əʊ ˌmɪsˈmætʃ/",
+      "usIpa": "/ˈsæm.pəl ˈreɪ.ʃoʊ ˌmɪsˈmætʃ/",
+      "enDef": "a statistically significant deviation between an experiment's configured traffic split and the observed variant counts, signaling a telemetry or crash bug",
+      "zhDef": "样本比例失衡（A/B 测试实际观测到的各组样本比例显著偏离预设分流比例，通常意味着埋点丢失或崩溃故障）",
+      "example": "A failed chi-square test for sample ratio mismatch automatically blocks experiment graduation.",
+      "docQuote": "| **Sample Ratio Mismatch (SRM)** | When an A/B test configured for a 50/50 split observes a statistically skewed ratio (e.g., `50.6% / 49.4%`), proving assignment or telemetry bug |",
+      "sourceModule": "41-GROWTH-ENGINEERING-PLG"
+    },
+    {
+      "id": "reverse-trial",
+      "term": "reverse trial",
+      "forms": [
+        "Reverse Trial"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Growth & Experimentation",
+      "ukIpa": "/rɪˈvɜːs ˈtraɪ.əl/",
+      "usIpa": "/rɪˈvɝːs ˈtraɪ.əl/",
+      "enDef": "a PLG onboarding model that grants new signups full paid-tier access upfront without a credit card before downgrading non-payers to freemium",
+      "zhDef": "反向试用（新用户免绑卡直接获赠全功能付费版试用，到期未付费再平滑降级为免费版的增长模式）",
+      "example": "Switching to a 14-day reverse trial exposed new users to collaboration features immediately and lifted paid conversion.",
+      "docQuote": "| **Reverse Trial** | Giving every new user full Pro features for 7–14 days upfront (no credit card), then downgrading non-payers to the Free tier |",
+      "sourceModule": "41-GROWTH-ENGINEERING-PLG"
+    },
+    {
+      "id": "guardrail-metrics",
+      "term": "guardrail metrics",
+      "forms": [
+        "Guardrail Metrics"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Growth & Experimentation",
+      "ukIpa": "/ˈɡɑːd.reɪl ˈmet.rɪks/",
+      "usIpa": "/ˈɡɑːrd.reɪl ˈmet.rɪks/",
+      "enDef": "safety and health indicators such as crash rate, latency, or refund rate monitored to halt experiments that boost primary metrics at unacceptable cost",
+      "zhDef": "护栏指标（用于监控崩溃率、延迟、退订率等底线健康度的指标，一旦恶化即自动叫停实验）",
+      "example": "Even when click-through rate rises, guardrail metrics prevent shipping an aggressive modal that spikes unsubscribes.",
+      "docQuote": "| **Guardrail Metrics** | Health metrics (crash rate, p95 latency, unsubscribe rate, refund rate) that automatically halt an experiment if degraded |",
+      "sourceModule": "41-GROWTH-ENGINEERING-PLG"
+    },
+    {
+      "id": "identity-resolution",
+      "term": "identity resolution",
+      "forms": [
+        "Identity Resolution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CDP & Lifecycle Marketing",
+      "ukIpa": "/aɪˈden.tə.ti ˌrez.əˈluː.ʃən/",
+      "usIpa": "/aɪˈden.t̬ə.t̬i ˌrez.əˈluː.ʃən/",
+      "enDef": "stitching fragmented anonymous device cookies, mobile IDs, and authenticated user IDs into a single canonical customer profile",
+      "zhDef": "身份归并；身份解析（将匿名设备标识、Cookie 与已登录用户账号关联缝合为统一客户画像的过程）",
+      "example": "Deterministic identity resolution merges anonymous web browsing into the user's profile the moment they verify login.",
+      "docQuote": "**Identity Resolution** stitches these identifiers into a single **Canonical Profile ID (`cdp_profile_id`)**:",
+      "sourceModule": "42-CDP-MARKETING-AUTOMATION"
+    },
+    {
+      "id": "reverse-etl",
+      "term": "reverse ETL",
+      "forms": [
+        "Reverse ETL"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CDP & Lifecycle Marketing",
+      "ukIpa": "/rɪˈvɜːs ˌiː.tiːˈel/",
+      "usIpa": "/rɪˈvɝːs ˌiː.tiːˈel/",
+      "enDef": "syncing modeled metrics and segments out of an analytical data warehouse back into operational SaaS tools like CRMs and messaging engines",
+      "zhDef": "反向 ETL（将数仓中加工好的客户评分、生命周期指标等数据同步回流至 CRM 和营销触达工具的管道）",
+      "example": "Reverse ETL pushes updated churn-risk scores from Snowflake to Salesforce using Bulk API upserts.",
+      "docQuote": "**Reverse ETL** syncs those computed warehouse columns back into operational tools (Salesforce, HubSpot, Braze, Intercom).",
+      "sourceModule": "42-CDP-MARKETING-AUTOMATION"
+    },
+    {
+      "id": "tracking-plan",
+      "term": "tracking plan",
+      "forms": [
+        "Tracking Plan"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "CDP & Lifecycle Marketing",
+      "ukIpa": "/ˈtræk.ɪŋ plæn/",
+      "usIpa": "/ˈtræk.ɪŋ plæn/",
+      "enDef": "a versioned schema specification defining canonical event names, required properties, and data types enforced across analytics pipelines",
+      "zhDef": "埋点规范；追踪计划（定义标准事件名、必填属性及字段类型的版本化数据契约）",
+      "example": "Edge validation against the tracking plan quarantines malformed events before they corrupt warehouse tables.",
+      "docQuote": "Production pipelines enforce a versioned **Tracking Plan** (JSON Schema registry) at the edge:",
+      "sourceModule": "42-CDP-MARKETING-AUTOMATION"
+    },
+    {
+      "id": "fractional-indexing",
+      "term": "fractional indexing",
+      "forms": [
+        "Fractional Indexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Collaborative Workspaces",
+      "ukIpa": "/ˈfræk.ʃən.əl ˈɪn.dek.sɪŋ/",
+      "usIpa": "/ˈfræk.ʃən.əl ˈɪn.dek.sɪŋ/",
+      "enDef": "assigning lexicographical string sort keys so reordering or inserting an item between two siblings requires updating only a single record",
+      "zhDef": "分数索引（使用字典序字符串排序键，使任意两节点间插入或拖拽重排只需更新单条记录的排序技术）",
+      "example": "Fractional indexing lets multiplayer canvas users reorder 500 blocks simultaneously with zero row-lock contention.",
+      "docQuote": "Instead, production engines (Figma, Linear, Notion-style sync engines) use **Lexicographical Fractional Indexing**:",
+      "sourceModule": "43-COLLABORATIVE-WORKSPACE-SAAS"
+    },
+    {
+      "id": "tombstones",
+      "term": "tombstone",
+      "forms": [
+        "tombstones"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Collaborative Workspaces",
+      "ukIpa": "/ˈtuːm.stəʊnz/",
+      "usIpa": "/ˈtuːm.stoʊnz/",
+      "enDef": "persistent deletion markers retained in replicated data structures so offline peers can deterministically merge concurrent edits without resurrecting deleted items",
+      "zhDef": "墓碑标记（分布式协同数据结构中保留的逻辑删除占位符，确保离线节点重连合并时不会复活已删内容）",
+      "example": "Periodic CRDT compaction garbage-collects old tombstones once all peers have acknowledged the state vector.",
+      "docQuote": "Because Conflict-Free Replicated Data Types (Yjs, Automerge) never truly delete characters (marking deleted items as invisible **tombstones** so offline peers can merge edits deterministically), a heavily edited team roadmap accumulates millions of tombstones over a year, bloating to 60 MB in RAM and crashing browser tabs on load.",
+      "sourceModule": "43-COLLABORATIVE-WORKSPACE-SAAS"
+    },
+    {
+      "id": "bipartite-matching",
+      "term": "bipartite matching",
+      "forms": [
+        "bipartite matching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Mobility & Spatial Dispatch",
+      "ukIpa": "/baɪˈpɑː.taɪt ˈmætʃ.ɪŋ/",
+      "usIpa": "/baɪˈpɑːr.taɪt ˈmætʃ.ɪŋ/",
+      "enDef": "globally pairing two disjoint sets—such as open ride requests and nearby drivers—across a batch window to minimize total fleet pickup wait time",
+      "zhDef": "二分图匹配（在微批时间窗内对乘客订单与可用司机两个集合进行全局最优配对以降低总接驾时长）",
+      "example": "Replacing greedy dispatch with 3-second micro-batch bipartite matching cut average rider pickup ETA by 20%.",
+      "docQuote": "At its core, a mobility platform runs a continuous, city-scale control loop: ingesting millions of noisy GPS telemetry pings per second, indexing supply and demand onto **hierarchical hexagonal spatial grids (H3)**, computing **upfront guaranteed fares** with dynamic spatiotemporal surge multipliers, solving **micro-batch bipartite matching problems** every few seconds, arbitrating two-sided cancellations and GPS fraud, and ranking local O2O merchants using statistically sound confidence intervals.",
+      "sourceModule": "44-RIDE-SHARING-MOBILITY"
+    },
+    {
+      "id": "deadhead",
+      "term": "deadhead",
+      "forms": [
+        "deadhead"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Mobility & Spatial Dispatch",
+      "ukIpa": "/ˈded.hed/",
+      "usIpa": "/ˈded.hed/",
+      "enDef": "unpaid distance or time spent by a driver traveling empty to pick up a passenger or reposition between demand zones",
+      "zhDef": "空驶里程（司机在前往接驾途中或空车调度期间未产生订单收入的行驶里程与时间）",
+      "example": "Matching drivers who are ninety seconds from dropping off a current rider dramatically reduces fleet deadhead miles.",
+      "docQuote": "Assigning the closest available driver immediately to each incoming ride request (First-Come, First-Served Greedy) frequently steals the *only* nearby driver from a second rider who requests a trip 2 seconds later — increasing total fleet deadhead (empty pickup) miles by 15–25%.",
+      "sourceModule": "44-RIDE-SHARING-MOBILITY"
+    }
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "category": "doc-processing",
+  "title": "Document Processing Glossary",
+  "description": "Cambridge-grade bilingual lexicon of binary file formats, character encodings, PDF/OOXML internals, OCR image preprocessing, structured data extraction, and production document pipelines.",
+  "entries": [
+    {
+      "id": "cohesive",
+      "term": "cohesive",
+      "forms": [
+        "cohesive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Practice",
+      "ukIpa": "/kəʊˈhiː.sɪv/",
+      "usIpa": "/koʊˈhiː.sɪv/",
+      "enDef": "forming a unified, logically connected whole rather than a disconnected collection of ad-hoc scripts",
+      "zhDef": "连贯统一的；成体系的（各环节有机衔接形成完整系统而非零散拼凑的）",
+      "example": "Document processing spans binary parsing, OCR, and LLM extraction, yet is rarely taught as a cohesive discipline.",
+      "docQuote": "Document processing is one of the most universally needed skills in software engineering, yet it is rarely taught as a cohesive discipline.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "page-description-language",
+      "term": "page-description language",
+      "forms": [
+        "page-description language",
+        "page description language"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˈpeɪdʒ dɪˈskrɪp.ʃən ˌlæŋ.ɡwɪdʒ/",
+      "usIpa": "/ˈpeɪdʒ dɪˈskrɪp.ʃən ˌlæŋ.ɡwɪdʒ/",
+      "enDef": "a format that specifies exact visual glyph coordinates and drawing instructions on a page rather than semantic paragraphs or tables",
+      "zhDef": "页面描述语言（只记录字符坐标与绘图指令、不原生保存段落或表格语义的格式，如 PDF）",
+      "example": "Because PDF is a page-description language, parsers must infer paragraphs and tables geometrically from coordinates.",
+      "docQuote": "- **Why** PDF extraction is hard (it is a page-description language, not a data format)",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "garbled",
+      "term": "garbled",
+      "forms": [
+        "garbled"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈɡɑː.bəld/",
+      "usIpa": "/ˈɡɑːr.bəld/",
+      "enDef": "corrupted into unreadable mojibake characters because bytes were decoded using the wrong character encoding",
+      "zhDef": "乱码的（因字符编码识别错误导致字节被解码为不可读符号的）",
+      "example": "Decoding Windows-1252 bytes as UTF-8 produces garbled characters across accented names.",
+      "docQuote": "Wrong detection means garbled text",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "skew-document",
+      "term": "skew",
+      "forms": [
+        "skew",
+        "skewed"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/skjuː/",
+      "usIpa": "/skjuː/",
+      "enDef": "a slight rotational tilt in a scanned or photographed document image that degrades line segmentation in OCR",
+      "zhDef": "倾斜（扫描件或拍照文档未水平对齐而产生的角度偏斜，会严重干扰 OCR 断行）",
+      "example": "Deskewing scanned invoices removes rotational skew before running Tesseract.",
+      "docQuote": "4. **Quality degradation** — Scanned documents have noise, skew, low resolution, and handwriting that OCR engines struggle with",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "proprietary",
+      "term": "proprietary",
+      "forms": [
+        "Proprietary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/prəˈpraɪ.ə.tər.i/",
+      "usIpa": "/prəˈpraɪ.ə.ter.i/",
+      "enDef": "owned and controlled by a single vendor with closed or undocumented binary specifications",
+      "zhDef": "专有的；闭源私有的（由特定厂商掌控且缺乏开放标准的二进制格式）",
+      "example": "Legacy proprietary formats like binary .doc often require LibreOffice conversion before Python can parse them.",
+      "docQuote": "6. **Proprietary formats** — Some formats (legacy .doc, .xls, Visio, CAD) have poor open-source support and require commercial tools or format conversion",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "magic-number",
+      "term": "magic number",
+      "forms": [
+        "magic number"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˈmædʒ.ɪk ˌnʌm.bər/",
+      "usIpa": "/ˈmædʒ.ɪk ˌnʌm.bɚ/",
+      "enDef": "a distinctive fixed byte signature at the start of a binary file used to identify its true format regardless of filename extension",
+      "zhDef": "魔数；文件头签名（位于二进制文件开头的特征字节序列，比扩展名更可靠地标识真实格式）",
+      "example": "Inspecting the magic number detects a renamed ZIP or PDF upload before passing it to a parser.",
+      "docQuote": "Every binary format starts with specific bytes (a \"magic number\") that identify it. This is more reliable than file extensions:",
+      "sourceModule": "01-DOCUMENT-FORMATS"
+    },
+    {
+      "id": "infer",
+      "term": "infer",
+      "forms": [
+        "infer"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ɪnˈfɜːr/",
+      "usIpa": "/ɪnˈfɝː/",
+      "enDef": "to deduce higher-level logical structure—such as paragraphs or table cells—from low-level geometric coordinates",
+      "zhDef": "推断；反推（根据底层字符坐标与线段位置还原出段落或表格结构）",
+      "example": "PDF table extractors infer rows and columns by clustering horizontal rulings and bounding-box gaps.",
+      "docQuote": "There is no concept of \"paragraphs\" or \"tables\" — those are visual constructs that libraries must infer from character positions.",
+      "sourceModule": "01-DOCUMENT-FORMATS"
+    },
+    {
+      "id": "construct",
+      "term": "construct",
+      "forms": [
+        "constructs",
+        "construct"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˈkɒn.strʌkt/",
+      "usIpa": "/ˈkɑːn.strʌkt/",
+      "enDef": "an abstract structural concept—such as a paragraph or table—perceived visually by humans rather than stored explicitly in the file",
+      "zhDef": "抽象概念；视觉构造（由人类视觉感知、但文件底层并未显式编码的逻辑结构）",
+      "example": "In raw PDF streams, a paragraph is purely a visual construct rather than a tagged DOM node.",
+      "docQuote": "Text is positioned character by character, tables are just lines and text at coordinates, and a \"paragraph\" is a visual construct that no PDF reader natively understands.",
+      "sourceModule": "02-PDF-PROCESSING"
+    },
+    {
+      "id": "pagination",
+      "term": "pagination",
+      "forms": [
+        "pagination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˌpædʒ.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˌpædʒ.əˈneɪ.ʃən/",
+      "enDef": "the automatic splitting and flowing of document content across discrete fixed-size pages",
+      "zhDef": "分页排版（将连续流式文档内容自动切分并排布到固定尺寸页面的过程）",
+      "example": "ReportLab's Platypus engine manages pagination and page breaks automatically when generating multi-page invoices.",
+      "docQuote": "ReportLab's Platypus framework handles page layout, pagination, and flow automatically:",
+      "sourceModule": "02-PDF-PROCESSING"
+    },
+    {
+      "id": "de-facto",
+      "term": "de facto",
+      "forms": [
+        "de facto"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Office Documents",
+      "ukIpa": "/ˌdeɪ ˈfæk.təʊ/",
+      "usIpa": "/ˌdeɪ ˈfæk.toʊ/",
+      "enDef": "existing and universally accepted in practice as the dominant standard, whether or not mandated by law",
+      "zhDef": "事实上的（在行业实践中普遍通行并成为主导标准的）",
+      "example": "Microsoft Word's .docx format remains the de facto standard for corporate contracts and reports.",
+      "docQuote": "Microsoft Word's `.docx` format is the de facto standard for business documents worldwide.",
+      "sourceModule": "03-WORD-DOCUMENTS"
+    },
+    {
+      "id": "dissect",
+      "term": "dissect",
+      "forms": [
+        "dissects"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Office Documents",
+      "ukIpa": "/dɪˈsekt/",
+      "usIpa": "/dɪˈsekt/",
+      "enDef": "to take apart and examine a complex file format or system component by component to understand how it works",
+      "zhDef": "剖析；拆解（逐层拆开复杂文件结构以彻底弄清其内部机理）",
+      "example": "This guide dissects the .docx ZIP archive down to its underlying OOXML relationship files.",
+      "docQuote": "This chapter dissects the `.docx` format from its XML internals to high-level template engines, giving you complete mastery over Word document processing in Python.",
+      "sourceModule": "03-WORD-DOCUMENTS"
+    },
+    {
+      "id": "demystify",
+      "term": "demystify",
+      "forms": [
+        "demystifies"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Office Documents",
+      "ukIpa": "/ˌdiːˈmɪs.tɪ.faɪ/",
+      "usIpa": "/ˌdiːˈmɪs.tə.faɪ/",
+      "enDef": "to make an apparently opaque or intimidating internal mechanism clear and straightforward to understand",
+      "zhDef": "揭开神秘面纱；使清晰易懂（把看似晦涩的底层机制讲透）",
+      "example": "Unzipping a .docx file with Python's zipfile module immediately demystifies how Word stores styles and images.",
+      "docQuote": "Understanding this internal structure demystifies everything that higher-level libraries do under the hood.",
+      "sourceModule": "03-WORD-DOCUMENTS"
+    },
+    {
+      "id": "blob",
+      "term": "blob",
+      "forms": [
+        "blob",
+        "blobs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Office Documents",
+      "ukIpa": "/blɒb/",
+      "usIpa": "/blɑːb/",
+      "enDef": "an unstructured block of raw binary data stored as a single opaque object, such as an embedded image or legacy file",
+      "zhDef": "二进制大对象（以原始字节流形式整体存储的图像或未解析数据块）",
+      "example": "Embedded PNGs are stored as binary blobs inside the word/media folder of a .docx archive.",
+      "docQuote": "Images are stored as binary blobs inside the ZIP archive. We can extract them by following the relationships.",
+      "sourceModule": "03-WORD-DOCUMENTS"
+    },
+    {
+      "id": "placeholder",
+      "term": "placeholder",
+      "forms": [
+        "placeholders"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Office Documents",
+      "ukIpa": "/ˈpleɪsˌhəʊl.dər/",
+      "usIpa": "/ˈpleɪsˌhoʊl.dɚ/",
+      "enDef": "a temporary template variable marker such as {{ variable }} that gets replaced with live data during rendering",
+      "zhDef": "占位符（模板中预先留出、渲染时替换为真实业务数据的变量标记）",
+      "example": "Using Jinja placeholders inside a Word template keeps layout styling in the hands of designers.",
+      "docQuote": "Create a Word document template with `{{ variable }}` placeholders in the text, then render it with a context dictionary.",
+      "sourceModule": "03-WORD-DOCUMENTS"
+    },
+    {
+      "id": "lingua-franca",
+      "term": "lingua franca",
+      "forms": [
+        "lingua franca"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Spreadsheets & Tabular Data",
+      "ukIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "usIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "enDef": "a common medium or format adopted universally across different teams, tools, and industries for exchanging information",
+      "zhDef": "通用语；通用交换媒介（跨部门、跨工具广泛通行的标准载体）",
+      "example": "Spreadsheets remain the lingua franca of corporate financial reporting and ad-hoc analytics.",
+      "docQuote": "Spreadsheets are the lingua franca of business data. From financial models and inventory",
+      "sourceModule": "04-SPREADSHEETS"
+    },
+    {
+      "id": "caveat",
+      "term": "caveat",
+      "forms": [
+        "caveat"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Spreadsheets & Tabular Data",
+      "ukIpa": "/ˈkæv.i.æt/",
+      "usIpa": "/ˈkæv.i.ɑːt/",
+      "enDef": "an important warning or limiting condition that must be kept in mind to avoid misusing a feature",
+      "zhDef": "重要警示；前提限制（使用某接口或参数时必须留意的边界条件）",
+      "example": "An important caveat with openpyxl's data_only mode is that programmatically written formulas have no cached result.",
+      "docQuote": "**Important caveat**: `data_only=True` reads the _cached_ result that Excel stored",
+      "sourceModule": "04-SPREADSHEETS"
+    },
+    {
+      "id": "terminator",
+      "term": "terminator",
+      "forms": [
+        "terminators"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Spreadsheets & Tabular Data",
+      "ukIpa": "/ˈtɜː.mɪ.neɪ.tər/",
+      "usIpa": "/ˈtɝː.mə.neɪ.t̬ɚ/",
+      "enDef": "a special character sequence such as LF or CRLF that marks the end of a line or record",
+      "zhDef": "行终止符（标识一条文本记录或一行数据结束的控制字符序列）",
+      "example": "Opening CSV files with newline='' lets Python's csv module manage line terminators cleanly across platforms.",
+      "docQuote": "**Why `newline=\"\"`?** The csv module handles line terminators internally.",
+      "sourceModule": "04-SPREADSHEETS"
+    },
+    {
+      "id": "normalise",
+      "term": "normalise",
+      "forms": [
+        "normalising",
+        "normalisation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈnɔː.mə.laɪz/",
+      "usIpa": "/ˈnɔːr.mə.laɪz/",
+      "enDef": "to convert varied or inconsistent text encodings, Unicode forms, or whitespace into a single canonical standard",
+      "zhDef": "规范化；归一化（将异构的字符编码、Unicode 组合形式或空白符统一为标准表示）",
+      "example": "Unicode normalisation prevents visually identical accented strings from failing exact equality checks.",
+      "docQuote": "Unicode normalisation prevents subtle bugs where visually identical strings",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "gotcha",
+      "term": "gotcha",
+      "forms": [
+        "gotcha"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈɡɒtʃ.ə/",
+      "usIpa": "/ˈɡɑːtʃ.ə/",
+      "enDef": "a counterintuitive quirk or subtle trap in a language or library that surprises unsuspecting developers",
+      "zhDef": "隐蔽坑点；反直觉陷阱（极易让开发者踩坑的语言或库默认行为）",
+      "example": "Universal newline translation in Python text mode is a classic gotcha when hashing raw file bytes.",
+      "docQuote": "Common gotcha: **universal newlines**. Python's text mode translates `\\r\\n`,",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "flattening",
+      "term": "flatten",
+      "forms": [
+        "Flattening"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈflæt.ən/",
+      "usIpa": "/ˈflæt̬.ən/",
+      "enDef": "to collapse deeply nested hierarchical JSON or XML objects into a single-level key-value table",
+      "zhDef": "扁平化（将多层嵌套的 JSON/XML 树状结构展开为单层键值对表格）",
+      "example": "Flattening nested API payloads makes it trivial to export records into CSV or DataFrames.",
+      "docQuote": "Deeply nested JSON is common in API responses. Flattening makes it easier to",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "staggering",
+      "term": "staggering",
+      "forms": [
+        "staggering"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Images & OCR",
+      "ukIpa": "/ˈstæɡ.ər.ɪŋ/",
+      "usIpa": "/ˈstæɡ.ɚ.ɪŋ/",
+      "enDef": "astonishingly large in scale or volume",
+      "zhDef": "惊人的；极其庞大的（规模或数量大到令人震撼的）",
+      "example": "A staggering volume of enterprise invoices and receipts still arrives exclusively as scanned images.",
+      "docQuote": "receipts -- a staggering volume of the world's information lives inside images",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "gibberish",
+      "term": "gibberish",
+      "forms": [
+        "gibberish"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Images & OCR",
+      "ukIpa": "/ˈdʒɪb.ər.ɪʃ/",
+      "usIpa": "/ˈdʒɪb.ɚ.ɪʃ/",
+      "enDef": "meaningless, corrupted character sequences produced when an OCR engine misreads noisy or blurry pixels",
+      "zhDef": "乱七八糟的无意义字符（OCR 引擎在低质量图像上识别出的无意义字符）",
+      "example": "Skipping binarization and deskewing on dark phone photos turns OCR output into gibberish.",
+      "docQuote": "scan and you get gibberish; feed in a clean, high-contrast, deskewed image and",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "deskew",
+      "term": "deskew",
+      "forms": [
+        "deskewed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/diːˈskjuː/",
+      "usIpa": "/diːˈskjuː/",
+      "enDef": "to rotate a tilted scanned document image back to horizontal alignment before text recognition",
+      "zhDef": "纠偏；校正倾斜（将歪斜扫描件旋转回水平基准线以提升 OCR 准确率）",
+      "example": "A deskewed 300-DPI scan yields near-perfect character recognition.",
+      "docQuote": "scan and you get gibberish; feed in a clean, high-contrast, deskewed image and",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "compression-artifacts",
+      "term": "compression artifact",
+      "forms": [
+        "compression artifacts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/kəmˈpreʃ.ən ˈɑː.tɪ.fækts/",
+      "usIpa": "/kəmˈpreʃ.ən ˈɑːr.t̬ə.fækts/",
+      "enDef": "visual blurring or ringing halos around sharp text edges introduced by lossy image compression such as low-quality JPEG",
+      "zhDef": "压缩伪影（有损图像压缩在文字锐利边缘周围产生的模糊或噪点失真）",
+      "example": "Lossless PNG and TIFF formats avoid the compression artifacts that confuse OCR character classifiers.",
+      "docQuote": "OCR pipelines because they avoid JPEG compression artifacts that degrade text",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "grayscale",
+      "term": "grayscale",
+      "forms": [
+        "grayscale"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/ˈɡreɪ.skeɪl/",
+      "usIpa": "/ˈɡreɪ.skeɪl/",
+      "enDef": "an image representation using a single luminance channel of shades from black to white instead of three RGB color channels",
+      "zhDef": "灰度图（将 RGB 三通道图像简化为单通道亮度信息的表示形式）",
+      "example": "Converting color scans to grayscale is the first preprocessing step before adaptive thresholding.",
+      "docQuote": "Convert grayscale to pure black and white. This dramatically simplifies",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "illumination",
+      "term": "illumination",
+      "forms": [
+        "illumination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Images & OCR",
+      "ukIpa": "/ɪˌluː.mɪˈneɪ.ʃən/",
+      "usIpa": "/ɪˌluː.məˈneɪ.ʃən/",
+      "enDef": "the lighting distribution across a photographed document, which often exhibits uneven shadows",
+      "zhDef": "光照条件（拍摄文档表面的光线分布，阴影不均时需采用自适应阈值二值化）",
+      "example": "Adaptive thresholding handles uneven illumination and hand shadows on phone-captured receipts.",
+      "docQuote": "- **Adaptive**: Shadows, uneven illumination, photographed documents.",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "unstructured",
+      "term": "unstructured",
+      "forms": [
+        "unstructured"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Data Extraction & APIs",
+      "ukIpa": "/ʌnˈstrʌk.tʃərd/",
+      "usIpa": "/ʌnˈstrʌk.tʃɚd/",
+      "enDef": "lacking a predefined machine-readable schema or labeled fields, such as raw PDF prose or scanned receipts",
+      "zhDef": "非结构化的（缺乏预定义数据模式与字段标签、需经解析抽取才能入库的）",
+      "example": "Extracting clean JSON line items from unstructured PDF invoices is a classic enterprise automation task.",
+      "docQuote": "Extracting structured data from unstructured documents is the core challenge of document processing.",
+      "sourceModule": "08-DATA-EXTRACTION"
+    },
+    {
+      "id": "named-entity-recognition",
+      "term": "named entity recognition",
+      "forms": [
+        "named entity recognition"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data Extraction & APIs",
+      "ukIpa": "/neɪmd ˈen.tɪ.ti ˌrek.əɡˈnɪʃ.ən/",
+      "usIpa": "/neɪmd ˈen.t̬ə.t̬i ˌrek.əɡˈnɪʃ.ən/",
+      "enDef": "the NLP task of locating and classifying proper names, organizations, dates, and monetary amounts in raw text",
+      "zhDef": "命名实体识别（从文本中自动抽取出人名、机构、日期、金额等特定实体类别的技术）",
+      "example": "Combining regex rules with named entity recognition reliably extracts vendor names from contracts.",
+      "docQuote": "This chapter covers the techniques for pulling structured data out of messy documents: regex patterns, table extraction, named entity recognition, and key-value pair extraction.",
+      "sourceModule": "08-DATA-EXTRACTION"
+    },
+    {
+      "id": "searchable-pdf",
+      "term": "searchable",
+      "forms": [
+        "searchable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Document Conversion",
+      "ukIpa": "/ˈsɜː.tʃə.bəl/",
+      "usIpa": "/ˈsɝː.tʃə.bəl/",
+      "enDef": "augmented with an invisible embedded text layer so users and pipelines can select, copy, and index scanned pages",
+      "zhDef": "可检索的（通过 OCR 叠加隐藏文本层使扫描件支持全文搜索与复制的）",
+      "example": "OCRmyPDF converts image-only scans into archival searchable PDFs.",
+      "docQuote": "Scanned images need to become searchable PDFs.",
+      "sourceModule": "09-DOCUMENT-CONVERSION"
+    },
+    {
+      "id": "rendering-engine",
+      "term": "rendering engine",
+      "forms": [
+        "rendering engine"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Document Conversion",
+      "ukIpa": "/ˈren.dər.ɪŋ ˈen.dʒɪn/",
+      "usIpa": "/ˈren.dɚ.ɪŋ ˈen.dʒɪn/",
+      "enDef": "the layout and typography subsystem that computes exact line wraps, pagination, and visual appearance from source markup",
+      "zhDef": "渲染引擎（负责将文档源码排版计算为精确分页与视觉像素的核心子系统）",
+      "example": "Headless LibreOffice preserves complex Word tables during PDF conversion because it uses a full office rendering engine.",
+      "docQuote": "LibreOffice is the best option for converting between Office formats because it uses the same rendering engine as a full office suite:",
+      "sourceModule": "09-DOCUMENT-CONVERSION"
+    },
+    {
+      "id": "pre-trained",
+      "term": "pre-trained",
+      "forms": [
+        "pre-trained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data Extraction & APIs",
+      "ukIpa": "/ˌpriːˈtreɪnd/",
+      "usIpa": "/ˌpriːˈtreɪnd/",
+      "enDef": "already trained on millions of diverse documents by a cloud vendor so it generalizes to complex forms out of the box",
+      "zhDef": "预训练的（由云厂商预先在海量文档上训练完成、开箱即可识别复杂版面的）",
+      "example": "Cloud document APIs leverage pre-trained layout models to parse multi-page tax forms without custom labeling.",
+      "docQuote": "cloud AI document services provide pre-trained models that understand document structure.",
+      "sourceModule": "10-CLOUD-DOCUMENT-APIS"
+    },
+    {
+      "id": "vision-capable",
+      "term": "vision-capable",
+      "forms": [
+        "vision-capable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Data Extraction & APIs",
+      "ukIpa": "/ˈvɪʒ.ən ˌkeɪ.pə.bəl/",
+      "usIpa": "/ˈvɪʒ.ən ˌkeɪ.pə.bəl/",
+      "enDef": "able to ingest raw page images directly alongside text prompts to interpret charts, stamps, and complex layouts",
+      "zhDef": "具备视觉理解能力的（可直接读取页面图像并解析图表、印章与复杂排版的多模态模型）",
+      "example": "Vision-capable LLMs can extract structured JSON directly from photographed receipts without a separate OCR stage.",
+      "docQuote": "Additionally, vision-capable LLMs like Claude and GPT-4o can understand document images directly.",
+      "sourceModule": "10-CLOUD-DOCUMENT-APIS"
+    },
+    {
+      "id": "vector-database",
+      "term": "vector database",
+      "forms": [
+        "vector database"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RAG & Pipelines",
+      "ukIpa": "/ˈvek.tər ˈdeɪ.tə.beɪs/",
+      "usIpa": "/ˈvek.tɚ ˈdeɪ.t̬ə.beɪs/",
+      "enDef": "a specialized database indexed for fast approximate nearest-neighbor similarity search over high-dimensional embeddings",
+      "zhDef": "向量数据库（专为高维嵌入向量的高效近似最近邻检索而优化的存储引擎）",
+      "example": "Storing chunk embeddings in a vector database enables sub-50ms semantic search across millions of pages.",
+      "docQuote": "convert them to embeddings (numerical vectors), store them in a vector database, and retrieve only the most relevant chunks when answering a question.",
+      "sourceModule": "11-RAG-AND-EMBEDDINGS"
+    },
+    {
+      "id": "chunk",
+      "term": "chunk",
+      "forms": [
+        "chunks",
+        "chunking"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "RAG & Pipelines",
+      "ukIpa": "/tʃʌŋk/",
+      "usIpa": "/tʃʌŋk/",
+      "enDef": "a bounded segment of a split document sized to fit cleanly into embedding models and retrieval context windows",
+      "zhDef": "文本分片；语义块（从长文档切分出的适配向量模型与检索上下文长度的片段）",
+      "example": "Retrieving only the top five relevant chunks keeps RAG prompts fast and focused.",
+      "docQuote": "Instead of trying to fit entire documents into a prompt, you split documents into chunks,",
+      "sourceModule": "11-RAG-AND-EMBEDDINGS"
+    },
+    {
+      "id": "pipeline",
+      "term": "pipeline",
+      "forms": [
+        "pipeline",
+        "pipelines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "RAG & Pipelines",
+      "ukIpa": "/ˈpaɪp.laɪn/",
+      "usIpa": "/ˈpaɪp.laɪn/",
+      "enDef": "an automated multi-stage processing workflow that ingests raw files, transforms them step by step, and emits structured outputs",
+      "zhDef": "处理流水线（将文件摄取、解析、清洗与结构化输出串联起来的自动化工作流）",
+      "example": "Production document pipelines use task queues and retries to process ten thousand PDFs per day reliably.",
+      "docQuote": "The ability to programmatically read, extract, transform, and generate documents across all these formats is what separates manual data entry from automated pipelines that process thousands of files per hour.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "reusable",
+      "term": "reusable",
+      "forms": [
+        "reusable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Spreadsheets & Tabular Data",
+      "ukIpa": "/ˌriːˈjuː.zə.bəl/",
+      "usIpa": "/ˌriːˈjuː.zə.bəl/",
+      "enDef": "designed as a modular component that can be applied repeatedly across different datasets and jobs",
+      "zhDef": "可复用的（模块化封装后可在不同数据源与批处理任务中重复调用的）",
+      "example": "Building a reusable CSV cleaning pipeline prevents teams from rewriting validation logic for each vendor feed.",
+      "docQuote": "**Task**: Build a reusable pipeline that reads messy CSV data, applies cleaning",
+      "sourceModule": "04-SPREADSHEETS"
+    },
+    {
+      "id": "streaming",
+      "term": "streaming",
+      "forms": [
+        "Streaming",
+        "streaming"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈstriː.mɪŋ/",
+      "usIpa": "/ˈstriː.mɪŋ/",
+      "enDef": "reading and processing a massive file incrementally line by line or record by record without loading the whole file into RAM",
+      "zhDef": "流式读取（逐行或分片增量处理大文件而无需一次性载入内存）",
+      "example": "Streaming JSONL files line by line lets a small worker process multi-gigabyte logs safely.",
+      "docQuote": "Streaming line-by-line is essential for files that do not fit in memory.",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "templating",
+      "term": "templating",
+      "forms": [
+        "templating"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Office Documents",
+      "ukIpa": "/ˈtem.pleɪ.tɪŋ/",
+      "usIpa": "/ˈtem.plə.tɪŋ/",
+      "enDef": "generating customized documents by merging structured data dictionaries into pre-styled skeleton files",
+      "zhDef": "模板引擎渲染（将结构化数据注入预设样式骨架文档以批量生成定制文件）",
+      "example": "Jinja2 templating inside docxtpl separates business data from Word visual formatting.",
+      "docQuote": "and closes with Jinja2 templating so you can _generate_ documents as fluently as",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "metadata",
+      "term": "metadata",
+      "forms": [
+        "metadata"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/ˈmet.ə.deɪ.tə/",
+      "usIpa": "/ˈmet̬.ə.deɪ.t̬ə/",
+      "enDef": "embedded descriptive properties—such as author, EXIF GPS coordinates, DPI, or creation timestamp—stored alongside file content",
+      "zhDef": "元数据（随文件附带的作者、GPS 坐标、分辨率或创建时间等描述性属性）",
+      "example": "Strip sensitive EXIF metadata before publishing user-uploaded document images.",
+      "docQuote": "7. **Security concerns** — Documents can contain malware, macros, embedded scripts, and metadata leaks.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "sandboxing",
+      "term": "sandboxing",
+      "forms": [
+        "sandboxing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˈsænd.bɒk.sɪŋ/",
+      "usIpa": "/ˈsænd.bɑːk.sɪŋ/",
+      "enDef": "isolating untrusted document parsers inside restricted containers or VMs so malicious macros or exploits cannot compromise the host",
+      "zhDef": "沙箱隔离（在受限容器或虚拟机中解析不可信文档，防止恶意宏或漏洞危害宿主机）",
+      "example": "Sandboxing untrusted PDF and Office parsers is mandatory when ingesting external email attachments.",
+      "docQuote": "Processing untrusted files requires sandboxing",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "macro",
+      "term": "macro",
+      "forms": [
+        "macros"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˈmæk.rəʊ/",
+      "usIpa": "/ˈmæk.roʊ/",
+      "enDef": "an embedded executable script inside an Office document that can automate tasks or act as a malware delivery vector",
+      "zhDef": "宏脚本（嵌入办公文档中的可执行自动化脚本，常被用作恶意代码投递载体）",
+      "example": "Reject or sanitize Office uploads containing embedded VBA macros before parsing.",
+      "docQuote": "7. **Security concerns** — Documents can contain malware, macros, embedded scripts, and metadata leaks.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "archive",
+      "term": "archive",
+      "forms": [
+        "archive",
+        "archives",
+        "Archives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Email & Archives",
+      "ukIpa": "/ˈɑː.kaɪv/",
+      "usIpa": "/ˈɑːr.kaɪv/",
+      "enDef": "a single packaged container file—such as ZIP, TAR, 7z, or MBOX—bundling multiple compressed files or messages",
+      "zhDef": "归档包；压缩包（将多个文件或邮件打包封装的单一容器文件）",
+      "example": "Production ingestion workers must guard against nested archives and zip-bomb decompression.",
+      "docQuote": "Similarly, archives (ZIP, TAR, GZIP, 7z) are how documents are packaged for transfer and storage.",
+      "sourceModule": "07-EMAIL-AND-ARCHIVES"
+    },
+    {
+      "id": "nested",
+      "term": "nested",
+      "forms": [
+        "nested"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Text & Encodings",
+      "ukIpa": "/ˈnes.tɪd/",
+      "usIpa": "/ˈnes.tɪd/",
+      "enDef": "contained recursively inside multiple layers of enclosing structures, such as objects inside objects or archives inside archives",
+      "zhDef": "多层嵌套的（层级结构内部递归包含同类结构的）",
+      "example": "API responses often return deeply nested JSON dictionaries that must be flattened for tabular export.",
+      "docQuote": "Deeply nested JSON is common in API responses. Flattening makes it easier to",
+      "sourceModule": "05-PLAIN-TEXT-AND-MARKUP"
+    },
+    {
+      "id": "preprocess",
+      "term": "preprocess",
+      "forms": [
+        "preprocessing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Images & OCR",
+      "ukIpa": "/ˌpriːˈprəʊ.ses/",
+      "usIpa": "/ˌpriːˈprɑː.ses/",
+      "enDef": "to clean, grayscale, threshold, and deskew raw images before feeding them into an OCR model",
+      "zhDef": "预处理（在送入 OCR 引擎前对图像执行灰度化、二值化与纠偏清洗）",
+      "example": "Image preprocessing with OpenCV often doubles Tesseract accuracy on phone-captured forms.",
+      "docQuote": "The preprocessing pipeline is",
+      "sourceModule": "06-IMAGES-AND-OCR"
+    },
+    {
+      "id": "inconsistency",
+      "term": "inconsistency",
+      "forms": [
+        "inconsistency"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/ˌɪn.kənˈsɪs.tən.si/",
+      "usIpa": "/ˌɪn.kənˈsɪs.tən.si/",
+      "enDef": "variation in internal structure across files sharing the same extension, such as native-text PDFs versus scanned-image PDFs",
+      "zhDef": "格式不一致性（相同扩展名文件内部结构迥异，如纯文本 PDF 与扫描图片 PDF 混杂）",
+      "example": "Format inconsistency forces document pipelines to inspect pages before routing to text extraction or OCR.",
+      "docQuote": "1. **Format inconsistency** — The same \"PDF\" can be a text-based document, a scanned image, a form, or a mix of all three.",
+      "sourceModule": "00-ROADMAP"
+    },
+    {
+      "id": "positional",
+      "term": "positional",
+      "forms": [
+        "positional"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PDF & Binary Formats",
+      "ukIpa": "/pəˈzɪʃ.ən.əl/",
+      "usIpa": "/pəˈzɪʃ.ən.əl/",
+      "enDef": "relying on X-Y page coordinates rather than semantic markup tags to reconstruct reading order",
+      "zhDef": "基于坐标位置的（依赖页面 X-Y 坐标而非语义标签还原阅读顺序的）",
+      "example": "Multi-column academic papers break naive positional text extraction when columns are read across.",
+      "docQuote": "3. **Layout complexity** — Tables, multi-column layouts, headers/footers, and floating images make positional text extraction unreliable",
+      "sourceModule": "00-ROADMAP"
+    }
+  ]
+}

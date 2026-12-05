@@ -1,0 +1,826 @@
+{
+  "category": "vpn-tunnels-mesh-and-proxy-internals",
+  "title": "VPN Tunnels, Mesh & Proxy Internals Glossary",
+  "description": "Cambridge-grade bilingual glossary for WireGuard, IPsec XFRM, OpenVPN DCO, Zero-Trust mesh NAT traversal, MASQUE over HTTP/3, Fake-IP, TLS/QUIC sniffing, TPROXY, and kill-switch security.",
+  "entries": [
+    {
+      "id": "concentrator",
+      "term": "concentrator",
+      "forms": [
+        "concentrator"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "VPN architecture",
+      "ukIpa": "/ˈkɒn.sən.treɪ.tər/",
+      "usIpa": "/ˈkɑːn.sən.treɪ.t̬ɚ/",
+      "enDef": "A central VPN gateway appliance that terminates all client tunnels and forwards east-west traffic through a single hub.",
+      "zhDef": "VPN 集中器（汇聚所有客户端隧道流量的中心网关设备）",
+      "example": "Zero-trust mesh overlays replace single-point-of-failure VPN concentrators with direct peer-to-peer WireGuard links.",
+      "docQuote": "Instead of tromboning East-West traffic through a central corporate concentrator, nodes punch direct UDP pinholes across symmetric/cone NATs via STUN + ICE-lite + birthday-paradox probing, falling back to encrypted relay servers (DERP) only while direct path discovery converges.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "tromboning",
+      "term": "tromboning",
+      "forms": [
+        "tromboning"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "network routing",
+      "ukIpa": "/trɒmˈbəʊ.nɪŋ/",
+      "usIpa": "/trɑːmˈboʊ.nɪŋ/",
+      "enDef": "Inefficiently routing traffic between two nearby peers out to a distant central gateway and back again.",
+      "zhDef": "长号绕行（近距离节点流量被迫绕道远端中心网关再折返的低效路由）",
+      "example": "Mesh VPNs eliminate trombone routing latency when two engineers in Tokyo communicate directly.",
+      "docQuote": "Instead of tromboning East-West traffic through a central corporate concentrator, nodes punch direct UDP pinholes across symmetric/cone NATs via STUN + ICE-lite + birthday-paradox probing, falling back to encrypted relay servers (DERP) only while direct path discovery converges.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "decapsulation",
+      "term": "decapsulation",
+      "forms": [
+        "Decapsulation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "tunneling",
+      "ukIpa": "/diːˌkæp.sjəˈleɪ.ʃən/",
+      "usIpa": "/diːˌkæp.səˈleɪ.ʃən/",
+      "enDef": "Stripping outer tunnel headers and decrypting the encapsulated inner IP packet upon arrival at a tunnel peer.",
+      "zhDef": "解封装（剥离外层隧道报头并解密还原内层数据包）",
+      "example": "After decapsulation, WireGuard verifies that the inner source IP belongs to that peer's AllowedIPs.",
+      "docQuote": "5. Decapsulation, Anti-Replay Bitmap, Cryptokey RPF & Injection",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "anti-replay",
+      "term": "anti-replay",
+      "forms": [
+        "Anti-Replay"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "tunnel security",
+      "ukIpa": "/ˌæn.tiˈriː.pleɪ/",
+      "usIpa": "/ˌæn.t̬iˈriː.pleɪ/",
+      "enDef": "Tracking packet sequence counters in a sliding bitmap to reject duplicated packets captured and re-sent by attackers.",
+      "zhDef": "防重放的（通过滑动窗口位图拒绝历史重复密文包的）",
+      "example": "WireGuard checks an 8128-packet RFC 6479 sliding anti-replay bitmap before updating session state.",
+      "docQuote": "5. Decapsulation, Anti-Replay Bitmap, Cryptokey RPF & Injection",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "conflate",
+      "term": "conflate",
+      "forms": [
+        "conflates"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "systems analysis",
+      "ukIpa": "/kənˈfleɪt/",
+      "usIpa": "/kənˈfleɪt/",
+      "enDef": "To mistakenly merge two distinct concepts or mechanisms into a single vague idea.",
+      "zhDef": "混为一谈；混淆合并",
+      "example": "Calling every virtual network a VPN conflates L3 packet tunnels, P2P meshes, and L7 TUN proxies.",
+      "docQuote": "In everyday developer shorthand, \"VPN\" conflates three fundamentally different packet-switching machines spanning OSI Layers 2 through 7: kernel-resident encrypted packet tunnels (WireGuard, IPsec), identity-aware peer-to-peer mesh overlays (Tailscale, Nebula), and programmable split-routing TUN proxy engines (sing-box, Clash Mihomo, Surge).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "demystify",
+      "term": "demystify",
+      "forms": [
+        "demystifies"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "engineering",
+      "ukIpa": "/diːˈmɪs.tɪ.faɪ/",
+      "usIpa": "/diːˈmɪs.tə.faɪ/",
+      "enDef": "To make a seemingly complex or opaque system clear and straightforward to understand.",
+      "zhDef": "揭开神秘面纱；使清晰易懂",
+      "example": "Writing a minimal TUN VPN in 85 lines of Go demystifies policy routing and loop prevention.",
+      "docQuote": "Nothing demystifies virtual tunneling faster than building a working, cryptographically authenticated, loop-free Layer 3 VPN from scratch.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "opinionation",
+      "term": "opinionation",
+      "forms": [
+        "Opinionation",
+        "opinionation"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "protocol design",
+      "ukIpa": "/əˌpɪn.jəˈneɪ.ʃən/",
+      "usIpa": "/əˌpɪn.jəˈneɪ.ʃən/",
+      "enDef": "Deliberately fixing a single secure cryptographic suite rather than supporting runtime algorithm negotiation.",
+      "zhDef": "固执选型（协议层面锁定唯一密码套件以消除协商攻击面的设计）",
+      "example": "WireGuard's cryptographic opinionation eliminates downgrade attacks and shrinks its codebase to 4,000 lines.",
+      "docQuote": "WireGuard inverted this paradigm through cryptographic opinionation (密码学固执设计): there is zero cipher negotiation.",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "agility",
+      "term": "agility",
+      "forms": [
+        "Agility",
+        "agility"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cryptography",
+      "ukIpa": "/əˈdʒɪl.ə.ti/",
+      "usIpa": "/əˈdʒɪl.ə.t̬i/",
+      "enDef": "The ability of a protocol to negotiate among multiple encryption and hash algorithms dynamically at connection setup.",
+      "zhDef": "密码敏捷性（运行时动态协商多种加密算法的能力）",
+      "example": "Excessive cipher agility in legacy protocols created large pre-authentication ASN.1 parser surfaces.",
+      "docQuote": "1. Cipher Agility vs. Cryptographic Opinionation",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "bifurcated",
+      "term": "bifurcated",
+      "forms": [
+        "bifurcated"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "architecture",
+      "ukIpa": "/ˈbaɪ.fə.keɪ.tɪd/",
+      "usIpa": "/ˈbaɪ.fɚ.keɪ.t̬ɪd/",
+      "enDef": "Split into two distinct branches or planes—such as userspace key negotiation and kernel packet encryption.",
+      "zhDef": "分叉的；双轨分离的",
+      "example": "IPsec is a bifurcated architecture separating IKEv2 in userspace from ESP transforms in kernel XFRM.",
+      "docQuote": "IPsec is not a single protocol; it is a bifurcated architecture separating userland key negotiation (IKEv2, RFC 7296) from kernel packet transformation (ESP, Encapsulating Security Payload, RFC 4303).",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "demultiplex",
+      "term": "demultiplex",
+      "forms": [
+        "demultiplexer"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "protocols",
+      "ukIpa": "/diːˈmʌl.tɪ.pleks/",
+      "usIpa": "/diːˈmʌl.tɪ.pleks/",
+      "enDef": "To separate interleaved control and data packets arriving on the same UDP port into their respective handlers.",
+      "zhDef": "解复用（从同一端口收到的混合报文流中分离控制面与数据面）",
+      "example": "Under NAT-T, the kernel demultiplexes IKEv2 control packets from ESP data packets using the Non-ESP marker.",
+      "docQuote": "Because both IKEv2 control messages and UDP-encapsulated ESP data packets share UDP :4500 under NAT-T, the kernel socket demultiplexer (UDP_ENCAP_ESPINUDP) distinguishes them via the first 4 bytes after the UDP header:",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "hitless",
+      "term": "hitless",
+      "forms": [
+        "hitless",
+        "Hitless"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "mobility & failover",
+      "ukIpa": "/ˈhɪt.ləs/",
+      "usIpa": "/ˈhɪt.ləs/",
+      "enDef": "Transitioning network paths or IP addresses without dropping active connections or losing packets.",
+      "zhDef": "无损切换的（不中断现有连接的平滑迁移）",
+      "example": "IKEv2 MOBIKE enables hitless roaming between Wi-Fi and cellular networks without rekeying ESP.",
+      "docQuote": "MOBIKE (RFC 4555): Enables hitless mobile roaming between Wi-Fi and cellular radios without tearing down Child SAs.",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "unidirectional-sa",
+      "term": "unidirectional",
+      "forms": [
+        "unidirectional"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "IPsec",
+      "ukIpa": "/ˌjuː.nɪ.daɪˈrek.ʃən.əl/",
+      "usIpa": "/ˌjuː.nə.daɪˈrek.ʃən.əl/",
+      "enDef": "Operating in a single traffic direction only, requiring separate inbound and outbound Security Associations.",
+      "zhDef": "单向的",
+      "example": "Each IPsec Security Association in the SAD holds live cryptographic state for one unidirectional flow.",
+      "docQuote": "SAD (ip xfrm state — Security Association Database): Stores live unidirectional cryptographic state keyed by (dst_ip, SPI, proto).",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "sprawl",
+      "term": "sprawl",
+      "forms": [
+        "sprawl",
+        "sprawling"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "software complexity",
+      "ukIpa": "/sprɔːl/",
+      "usIpa": "/sprɑːl/",
+      "enDef": "Uncontrolled expansion of code, parsers, or policy rules making auditing and maintenance error-prone.",
+      "zhDef": "无序膨胀；蔓延",
+      "example": "Replacing ASN.1 parser sprawl with fixed binary structs reduces pre-auth attack surface dramatically.",
+      "docQuote": "Replacing ASN.1/X.509 parser sprawl and runtime cipher negotiation with fixed, versioned primitives (Noise_IKpsk2) eliminates downgrade attacks and collapses implementation size by two orders of magnitude (~4,000 LoC vs ~400,000 LoC).",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "ubiquity",
+      "term": "ubiquity",
+      "forms": [
+        "ubiquity"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "technology adoption",
+      "ukIpa": "/juːˈbɪk.wɪ.ti/",
+      "usIpa": "/juːˈbɪk.wə.t̬i/",
+      "enDef": "The fact of being present and widely deployed everywhere.",
+      "zhDef": "普及；无处不在",
+      "example": "Classic OpenVPN gained ubiquity by running over TCP :443 through restrictive corporate proxies.",
+      "docQuote": "Classic OpenVPN gained ubiquity because it runs over a single configurable UDP or TCP port (even TCP :443 through restrictive corporate HTTP proxies) and leverages standard X.509 PKI.",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "stealth",
+      "term": "stealth",
+      "forms": [
+        "stealth",
+        "Stealth"
+      ],
+      "pos": "n.",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "network security",
+      "ukIpa": "/stelθ/",
+      "usIpa": "/stelθ/",
+      "enDef": "Remaining silent and undetectable to unauthorized port scans and active network probes.",
+      "zhDef": "隐身性（对未授权扫描和主动探测保持静默不可见）",
+      "example": "WireGuard achieves UDP port stealth by silently dropping any initiation packet lacking a valid mac1 tag.",
+      "docQuote": "0 bytes transmitted; invalid MAC1 packets silently dropped (stealth)",
+      "sourceModule": "01-CLASSICAL-AND-KERNEL-VPNS-IPSEC-OPENVPN-WIREGUARD"
+    },
+    {
+      "id": "pathology",
+      "term": "pathology",
+      "forms": [
+        "pathologies"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "systems analysis",
+      "ukIpa": "/pəˈθɒl.ə.dʒi/",
+      "usIpa": "/pəˈθɑː.lə.dʒi/",
+      "enDef": "A recurring systemic malfunction or failure pattern inherent in an architecture.",
+      "zhDef": "系统性病症；架构固有缺陷",
+      "example": "Hub-and-spoke VPNs suffer three structural pathologies: trombone latency, crypto bottlenecks, and flat L3 lateral movement.",
+      "docQuote": "Three structural pathologies emerge immediately in distributed cloud-native fleets:",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "micro-segmented",
+      "term": "micro-segmented",
+      "forms": [
+        "micro-segmented"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "zero-trust networking",
+      "ukIpa": "/ˌmaɪ.krəʊ ˈseɡ.men.tɪd/",
+      "usIpa": "/ˌmaɪ.kroʊ ˈseɡ.men.t̬ɪd/",
+      "enDef": "Partitioned into fine-grained, identity-enforced per-node or per-workload access policies rather than broad subnet rules.",
+      "zhDef": "微隔离的（按节点与身份精细划分访问边界的）",
+      "example": "Tailscale compiles HuJSON ACLs into micro-segmented packet filters enforced at each receiving node.",
+      "docQuote": "HuJSON ACLs and Grants ({\"src\": [\"autogroup:sre\"], \"dst\": [\"tag:k8s-prod:443,5432\"]}) are compiled by the control plane into per-destination-node micro-segmented packet filters.",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "reflexive",
+      "term": "reflexive",
+      "forms": [
+        "Reflexive",
+        "reflexive"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "NAT & STUN",
+      "ukIpa": "/rɪˈflek.sɪv/",
+      "usIpa": "/rɪˈflek.sɪv/",
+      "enDef": "Referring to the public IP:port tuple observed from the outside by a STUN server after NAT translation.",
+      "zhDef": "反射地址的（经 NAT 转换后由外部 STUN 服务器观测到的公网端点）",
+      "example": "When two STUN servers return the same reflexive endpoint, the peer confirms it sits behind Easy EIM NAT.",
+      "docQuote": "2. Local Interface Enumeration + STUN Reflexive Endpoint Discovery",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "staggered",
+      "term": "staggered",
+      "forms": [
+        "staggered"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "NAT traversal",
+      "ukIpa": "/ˈstæɡ.əd/",
+      "usIpa": "/ˈstæɡ.ɚd/",
+      "enDef": "Spaced out in separate time intervals rather than sent all in one burst.",
+      "zhDef": "错开时间的；分批间隔发送的",
+      "example": "A second staggered 256-probe burst 250 ms later lifts Birthday Paradox hole-punch success to 86.9%.",
+      "docQuote": "Running a second staggered 256-probe burst 250 ms later pushes cumulative direct P2P success past $1 - (1 - 0.6379)^2 \\approx 86.9\\%$!",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "hypergeometric",
+      "term": "hypergeometric",
+      "forms": [
+        "hypergeometric"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "probability",
+      "ukIpa": "/ˌhaɪ.pə.dʒi.əˈmet.rɪk/",
+      "usIpa": "/ˌhaɪ.pɚ.dʒi.əˈmet.rɪk/",
+      "enDef": "Describing the exact probability distribution of drawing successes without replacement from a finite population (such as 64,512 ports).",
+      "zhDef": "超几何分布的（有限总体无放回抽样的精确概率分布）",
+      "example": "Birthday-paradox NAT probing follows a hypergeometric collision probability across 64,512 ports.",
+      "docQuote": "Across $K = 64,512$ ephemeral ports, the exact hypergeometric miss probability (and tight Poisson/exponential birthday approximation) is:",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "oblivious",
+      "term": "oblivious",
+      "forms": [
+        "Oblivious"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "privacy architecture",
+      "ukIpa": "/əˈblɪv.i.əs/",
+      "usIpa": "/əˈblɪv.i.əs/",
+      "enDef": "Designed so each relay hop learns only half the metadata (either client IP or target host, never both).",
+      "zhDef": "盲化的；双跳互不知情的（隐私代理架构中单跳仅知来源或目标其一）",
+      "example": "Apple iCloud Private Relay uses a two-hop oblivious MASQUE architecture.",
+      "docQuote": "Apple iCloud Private Relay: Two-Hop Oblivious MASQUE Architecture",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "unlinkable",
+      "term": "unlinkable",
+      "forms": [
+        "unlinkable"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "privacy & cryptography",
+      "ukIpa": "/ʌnˈlɪŋ.kə.bəl/",
+      "usIpa": "/ʌnˈlɪŋ.kə.bəl/",
+      "enDef": "Impossible to correlate with a specific user identity or prior session across cryptographic tokens.",
+      "zhDef": "不可关联的（无法将匿名令牌回溯关联到特定用户身份的）",
+      "example": "Hop 1 verifies an unlinkable RSA blind-signature token before forwarding encrypted QUIC bytes to Hop 2.",
+      "docQuote": "Hop 1 sees Client WAN IP, verifies unlinkable anonymous token",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "indistinguishable",
+      "term": "indistinguishable",
+      "forms": [
+        "indistinguishable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "DPI & stealth",
+      "ukIpa": "/ˌɪn.dɪˈstɪŋ.ɡwɪ.ʃə.bəl/",
+      "usIpa": "/ˌɪn.dɪˈstɪŋ.ɡwɪ.ʃə.bəl/",
+      "enDef": "Impossible for a passive observer or active prober to tell apart from legitimate web traffic.",
+      "zhDef": "不可区分的（与正常 HTTP/3 流量在特征上无法辨别的）",
+      "example": "MASQUE tunnels on UDP :443 are indistinguishable on the wire from standard HTTP/3 web traffic.",
+      "docQuote": "The IETF MASQUE (Multiplexed Application Substrate over QUIC Encryption) working group solved this cleanly by turning standard HTTP/3 (:443/UDP QUIC) servers into indistinguishable, censorship-resistant L4/L3 VPN concentrators—powering Cloudflare WARP (masque-go / boringtun), Google One VPN, and Apple iCloud Private Relay.",
+      "sourceModule": "02-ZERO-TRUST-MESH-VPNS-TAILSCALE-NAT-TRAVERSAL-AND-MASQUE"
+    },
+    {
+      "id": "succinct",
+      "term": "succinct",
+      "forms": [
+        "succinct"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "data structures",
+      "ukIpa": "/səkˈsɪŋkt/",
+      "usIpa": "/səkˈsɪŋkt/",
+      "enDef": "Encoded in a compact memory-mapped representation close to the information-theoretic minimum while supporting fast lookups.",
+      "zhDef": "简洁紧凑的（内存占用极小且支持亚微秒前缀匹配的压缩数据结构）",
+      "example": "sing-box compiles 100,000+ GeoSite domains into succinct radix tries for sub-microsecond matching.",
+      "docQuote": "Every connection metadata struct (domain, dst_ip, dst_port, network, process_path, uid, inbound_tag) is evaluated top-down against precompiled memory-mapped data structures: succinct radix tries (.srs binary rule-sets in sing-box, .mrs in Mihomo) matching 100,000+ GeoSite domains in sub-microsecond $O(k)$ time, MaxMind MMDB / sing-geoip prefix trees for IP/BGP ASN, and OS kernel socket-to-PID lookups (procfs inode scan on Linux, proc_pidinfo on macOS).",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "impedance-mismatch",
+      "term": "impedance mismatch",
+      "forms": [
+        "impedance mismatch"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "systems engineering",
+      "ukIpa": "/ɪmˈpiː.dəns ˈmɪs.mætʃ/",
+      "usIpa": "/ɪmˈpiː.dəns ˈmɪs.mætʃ/",
+      "enDef": "A structural incompatibility between two adjacent layers—such as raw L3 IP packets from TUN vs L4 byte streams expected by proxies.",
+      "zhDef": "阻抗失配（相邻协议层抽象模型不兼容：如 L3 IP 包与 L4 字节流）",
+      "example": "Every TUN proxy must bridge the L3-to-L4 impedance mismatch using a gVisor, system, or mixed netstack.",
+      "docQuote": "The central systems-engineering challenge inside every TUN-mode proxy client is a Layer-3 to Layer-4 impedance mismatch:",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "impersonate",
+      "term": "impersonate",
+      "forms": [
+        "impersonate"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "proxies & netstack",
+      "ukIpa": "/ɪmˈpɜː.sən.eɪt/",
+      "usIpa": "/ɪmˈpɝː.sə.neɪt/",
+      "enDef": "To act locally as the remote server at Layer 4 by synthesizing SYN+ACK replies into the TUN interface.",
+      "zhDef": "伪装模拟（代理端在本地模拟远端服务器完成 TCP 握手）",
+      "example": "A userspace netstack must impersonate the remote server to complete the local TCP 3-way handshake.",
+      "docQuote": "Therefore, the proxy client itself must impersonate the remote server at Layer 4: forging a SYN+ACK packet back into utun from source 198.18.0.42:443, completing the 3-way handshake, tracking receive windows (rwnd), reassembling out-of-order segments, and piping the reassembled byte stream into the outbound cipher tunnel.",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "synthetic",
+      "term": "synthetic",
+      "forms": [
+        "synthetic",
+        "Synthetic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "DNS & Fake-IP",
+      "ukIpa": "/sɪnˈθet.ɪk/",
+      "usIpa": "/sɪnˈθet̬.ɪk/",
+      "enDef": "Generated locally on the fly from a reserved address pool rather than obtained from a real upstream DNS server.",
+      "zhDef": "合成的；虚拟分配的",
+      "example": "Fake-IP answers getaddrinfo() in 0.08 ms using a synthetic address from 198.18.0.0/15.",
+      "docQuote": "Hijacked UDP/53 and TCP/53 queries (action: \"hijack-dns\") are either answered instantaneously in < 0.1 ms from a synthetic Fake-IP (198.18.0.0/15) LRU pool or dispatched across encrypted split resolvers (DoH, DoH3 over QUIC, DoQ) bound to specific outbound detours so domestic CDNs receive local EDNS Client Subnet (ECS) locality while remote queries never traverse local ISP resolvers.",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "fidelity",
+      "term": "fidelity",
+      "forms": [
+        "fidelity"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "DNS & routing",
+      "ukIpa": "/fɪˈdel.ə.ti/",
+      "usIpa": "/fəˈdel.ə.t̬i/",
+      "enDef": "Exactness and accuracy in preserving or reconstructing original information.",
+      "zhDef": "保真度；精确还原度",
+      "example": "Reverse-looking up 198.18.0.42 in the Fake-IP LRU map recovers the original hostname with 100% fidelity.",
+      "docQuote": "The engine looks up 198.18.0.42 in the reverse LRU map, recovers \"api.github.com\" with 100% fidelity, matches geosite:github -> proxy, and packs the literal string \"api.github.com\" inside the VLESS / Hysteria2 stream header.",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "asymptotic",
+      "term": "asymptotic",
+      "forms": [
+        "asymptotic"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "information theory",
+      "ukIpa": "/ˌæs.ɪmpˈtɒt.ɪk/",
+      "usIpa": "/ˌæs.ɪmpˈtɑː.t̬ɪk/",
+      "enDef": "Approaching a theoretical limit value ever more closely as sample size grows toward infinity.",
+      "zhDef": "渐近的（样本量趋于无穷时逼近的理论极限）",
+      "example": "Uniformly random AEAD ciphertext approaches an asymptotic Shannon entropy of 8.0 bits per byte.",
+      "docQuote": "$H(X) = -\\sum_{i=0}^{255} P(x_i) \\log_2 P(x_i) = 8.0\\text{ bits/byte (uniform asymptotic limit)}$",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "empirical",
+      "term": "empirical",
+      "forms": [
+        "empirical"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "statistics & DPI",
+      "ukIpa": "/ɪmˈpɪr.ɪ.kəl/",
+      "usIpa": "/ɪmˈpɪr.ɪ.kəl/",
+      "enDef": "Measured from observed real-world samples rather than purely theoretical asymptotic equations.",
+      "zhDef": "经验实测的",
+      "example": "A single 1,400-byte encrypted packet has an empirical Shannon entropy around 7.87 bits/byte.",
+      "docQuote": "Purely random unframed AEAD ciphertext (where every byte from byte 0 onward is distributed uniformly over $\\{0,\\dots,255\\}$ with $P(x_i) = 1/256$) has theoretical Shannon entropy $H(X) = 8.0\\text{ bits/byte}$ ($\\approx 7.87\\text{ bits/byte}$ empirical sample entropy on a single 1,400 B packet due to finite-sample bias, approaching $7.998+$ across multi-hundred-KiB streams):",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "colocated",
+      "term": "colocated",
+      "forms": [
+        "colocated"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "network deployment",
+      "ukIpa": "/ˌkəʊ.ləʊˈkeɪ.tɪd/",
+      "usIpa": "/ˌkoʊ.loʊˈkeɪ.t̬ɪd/",
+      "enDef": "Hosted in the same network neighborhood or sharing the same TLS 1.3 handshake profile.",
+      "zhDef": "同机房/同域邻近部署的",
+      "example": "REALITY borrows the genuine TLS 1.3 certificate and SNI of a colocated public website.",
+      "docQuote": "REALITY eliminates domain ownership and CT exposure: an authorized client computes an ephemeral X25519 ECDH shared secret against the server's pre-distributed static public key and embeds an HMAC/AEAD authentication tag (timestamp + shortId) inside the TLS 1.3 ClientHello SessionID / Random fields using the SNI of a colocated TLS 1.3 site.",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "bogon",
+      "term": "bogon",
+      "forms": [
+        "bogon"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "DNS & routing",
+      "ukIpa": "/ˈbəʊ.ɡɒn/",
+      "usIpa": "/ˈboʊ.ɡɑːn/",
+      "enDef": "A forged or unroutable IP address injected into DNS replies or routing tables.",
+      "zhDef": "虚假/非法保留 IP 地址（常用于 DNS 抢答污染或路由黑洞）",
+      "example": "Cleartext UDP/53 queries are vulnerable to bogon injection that poisons downstream GeoIP rules.",
+      "docQuote": "Conversely, resolving via local ISP UDP/53 leaks every visited domain in cleartext and exposes international domains to UDP DNS spoofing / bogon injection (DNS 抢答污染), where middleboxes race forged IPs back in < 5 ms—causing subsequent GeoIP rules to misclassify poisoned IPs.",
+      "sourceModule": "03-PROGRAMMABLE-TUN-PROXIES-NETSTACK-FAKEIP-AND-DPI-EVASION"
+    },
+    {
+      "id": "entitlement",
+      "term": "entitlement",
+      "forms": [
+        "entitlement",
+        "entitlements"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "macOS & iOS",
+      "ukIpa": "/ɪnˈtaɪ.təl.mənt/",
+      "usIpa": "/ɪnˈtaɪ.t̬əl.mənt/",
+      "enDef": "A cryptographically signed capability key in an Apple provisioning profile granting access to privileged APIs like NetworkExtension.",
+      "zhDef": "权限授权凭证（Apple 签名描述文件中授予扩展特权的声明）",
+      "example": "macOS and iOS VPN clients require the restricted packet-tunnel-provider entitlement.",
+      "docQuote": "Apple mandates NetworkExtension.framework (NEPacketTunnelProvider) signed with the restricted com.apple.developer.networking.networkextension (packet-tunnel-provider) entitlement.",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "notarization",
+      "term": "notarization",
+      "forms": [
+        "notarization"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "macOS security",
+      "ukIpa": "/ˌnəʊ.tər.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌnoʊ.t̬ɚ.əˈzeɪ.ʃən/",
+      "enDef": "Apple's automated malware-scanning and cryptographic approval service required before macOS System Extensions can load.",
+      "zhDef": "公证（macOS 系统扩展加载前必须通过的苹果安全审核签名）",
+      "example": "System Extension notarization and MDM profiles are major operational constraints on macOS VPNs.",
+      "docQuote": "System Extension notarization, MDM profiles & App Sandbox entitlements",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "confinement",
+      "term": "confinement",
+      "forms": [
+        "Confinement"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Linux namespaces",
+      "ukIpa": "/kənˈfaɪn.mənt/",
+      "usIpa": "/kənˈfaɪn.mənt/",
+      "enDef": "Isolating a workload inside a restricted kernel namespace so physical network interfaces do not even exist in its view.",
+      "zhDef": "隔离禁闭（利用网络命名空间使物理网卡对应用完全不可见）",
+      "example": "Network namespace confinement makes cleartext NIC leaks mathematically impossible even if wg0 goes down.",
+      "docQuote": "1. Linux: Multi-Queue TUN, systemd-resolved & Physical Network Namespace Confinement",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "ancillary",
+      "term": "ancillary",
+      "forms": [
+        "ancillary"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "BSD sockets",
+      "ukIpa": "/ænˈsɪl.ər.i/",
+      "usIpa": "/ˈæn.sə.ler.i/",
+      "enDef": "Supplementary control metadata (cmsg) passed alongside packet payload in recvmsg() and sendmsg() calls.",
+      "zhDef": "辅助控制数据的（随 recvmsg/sendmsg 传递的 cmsg 元数据）",
+      "example": "TPROXY UDP servers read IP_RECVORIGDSTADDR from ancillary cmsg metadata to learn the original destination.",
+      "docQuote": "The user-space proxy binds :7893 with setsockopt(SOL_IP, IP_TRANSPARENT, 1) (and IP_RECVORIGDSTADDR / IPV6_RECVORIGDSTADDR for UDP recvmsg ancillary cmsg inspection), allowing it to accept() TCP connections and recvmsg()/sendmsg() UDP datagrams pretending to be 1.1.1.1:443 directly!",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "precedence",
+      "term": "precedence",
+      "forms": [
+        "precedence",
+        "Precedence"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "routing & security",
+      "ukIpa": "/ˈpres.ɪ.dəns/",
+      "usIpa": "/ˈpres.ɪ.dəns/",
+      "enDef": "Priority order in which competing routing rules or prefix lengths take effect.",
+      "zhDef": "优先级顺序",
+      "example": "Routing-table precedence, not cipher strength, is the weakest link exploited by TunnelVision.",
+      "docQuote": "Routing-table precedence—not cipher strength—is the weakest link in modern VPN clients.",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "weaponize",
+      "term": "weaponize",
+      "forms": [
+        "Weaponizing"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "cybersecurity",
+      "ukIpa": "/ˈwep.ə.naɪz/",
+      "usIpa": "/ˈwep.ə.naɪz/",
+      "enDef": "To turn a legitimate protocol feature (such as DHCP Option 121) into an attack vector.",
+      "zhDef": "武器化利用（将合法协议特性转化为攻击手段）",
+      "example": "CVE-2024-3661 demonstrates weaponizing RFC 3442 DHCP Option 121 to hijack VPN traffic onto wlan0.",
+      "docQuote": "Anatomy of CVE-2024-3661 (\"TunnelVision\"): Weaponizing RFC 3442 Option 121",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "fail-closed",
+      "term": "fail closed",
+      "forms": [
+        "fails closed"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "security engineering",
+      "ukIpa": "/feɪl kləʊzd/",
+      "usIpa": "/feɪl kloʊzd/",
+      "enDef": "To drop all traffic by default when a tunnel or policy fails, rather than falling back to cleartext physical interfaces.",
+      "zhDef": "失效关闭（隧道异常或被劫持时默认丢弃流量而非明文放行）",
+      "example": "An atomic nftables kill switch guarantees that even a rogue /32 route fails closed.",
+      "docQuote": "By matching outbound interface (oifname \"wg0\") and WireGuard socket fwmark (0xca6c) rather than destination prefixes, even a rogue /32 DHCP Option 121 route on wlan0 fails closed (drop) instead of leaking cleartext packets.",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "remediation",
+      "term": "remediation",
+      "forms": [
+        "Remediation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "security operations",
+      "ukIpa": "/rɪˌmiː.diˈeɪ.ʃən/",
+      "usIpa": "/rɪˌmiː.diˈeɪ.ʃən/",
+      "enDef": "The concrete architectural fix applied to close a vulnerability or leak vector.",
+      "zhDef": "修复措施；安全整改",
+      "example": "Interface-locked nftables rules provide deterministic remediation against DHCP Option 121 hijacks.",
+      "docQuote": "Architectural Remediation",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "exemption",
+      "term": "exemption",
+      "forms": [
+        "exemption"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "routing policy",
+      "ukIpa": "/ɪɡˈzemp.ʃən/",
+      "usIpa": "/ɪɡˈzemp.ʃən/",
+      "enDef": "An explicit exclusion allowing marked outer tunnel sockets to bypass virtual interface capture.",
+      "zhDef": "豁免规则（允许隧道外层加密套接字绕过虚拟网卡捕获）",
+      "example": "IPsec uses an XFRM policy template exemption on ports 500 and 4500 to avoid encapsulating IKE packets.",
+      "docQuote": "XFRM policy template exemption (sport/dport 500,4500)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "masquerade",
+      "term": "masquerade",
+      "forms": [
+        "masquerade"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "NAT & firewall",
+      "ukIpa": "/ˌmæs.kəˈreɪd/",
+      "usIpa": "/ˌmæs.kəˈreɪd/",
+      "enDef": "To perform dynamic source-NAT on packets leaving a gateway interface so overlay clients share the gateway's public IP.",
+      "zhDef": "地址伪装（在网关出口对隧道内网流量执行动态源地址转换）",
+      "example": "The VPN exit gateway enables nftables NAT masquerade on eth0 for the 10.99.0.0/24 overlay subnet.",
+      "docQuote": "On the VPN Exit Gateway (10.99.0.1/24): enable forwarding, NAT masquerade & TCPMSS clamping",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cleartext",
+      "term": "cleartext",
+      "forms": [
+        "cleartext"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "network security",
+      "ukIpa": "/ˈklɪə.tekst/",
+      "usIpa": "/ˈklɪr.tekst/",
+      "enDef": "Unencrypted protocol headers or data transmitted openly on the wire where passive observers can read them.",
+      "zhDef": "明文（未加密直接暴露在网络链路上的数据）",
+      "example": "A kill switch ensures zero cleartext packets ever leak onto physical wlan0.",
+      "docQuote": "Only strict firewall egress locking (oifname \"wg0\"), ignoring DHCP Option 121, or ip netns physical isolation stops TunnelVision.",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "immutable-cookie",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "eBPF & sockets",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "Remaining constant for the entire lifetime of a kernel socket object.",
+      "zhDef": "不可变的",
+      "example": "The eBPF cgroup/connect4 hook keys the original destination by the socket's immutable kernel cookie.",
+      "docQuote": "// 3. Persist real destination keyed by immutable kernel socket cookie",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "transit"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "networking",
+      "ukIpa": "/ˈtræn.zɪt/",
+      "usIpa": "/ˈtræn.zɪt/",
+      "enDef": "Passing through a gateway or router from one external host to another rather than terminating locally.",
+      "zhDef": "过境转发（经由网关中转而非本机终结的流量）",
+      "example": "TPROXY intercepts transit TCP and UDP packets in prerouting without mutating their IP headers.",
+      "docQuote": "Intercept transit TCP & UDP without mutating IP headers",
+      "sourceModule": "04-CROSS-PLATFORM-OS-INTEGRATION-EBPF-AND-LEAK-PREVENTION"
+    }
+  ]
+}

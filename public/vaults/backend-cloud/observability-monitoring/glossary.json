@@ -1,0 +1,1322 @@
+{
+  "category": "observability-monitoring",
+  "title": "Observability & Monitoring Glossary",
+  "description": "Cambridge-grade bilingual lexicon of observability fundamentals, OpenTelemetry, Prometheus/PromQL, structured logging, distributed tracing, Grafana/Datadog, and SRE incident response.",
+  "entries": [
+    {
+      "id": "observability",
+      "term": "observability",
+      "forms": [
+        "observability",
+        "Observability",
+        "observable"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+      "usIpa": "/əbˌzɜːr.vəˈbɪl.ə.ti/",
+      "enDef": "a measure of how well the internal states of a system can be inferred solely from knowledge of its external outputs such as logs, metrics, and traces",
+      "zhDef": "可观测性（仅通过系统外部输出如日志、指标和链路追踪即可推断其内部状态的能力）",
+      "example": "High-cardinality observability lets engineers diagnose novel production regressions without shipping new debug builds.",
+      "docQuote": "This directory covers **observability** -- the discipline of understanding the internal",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "instrumentation",
+      "term": "instrumentation",
+      "forms": [
+        "instrumentation",
+        "instrument",
+        "instrumenting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/ˌɪn.strə.menˈteɪ.ʃən/",
+      "usIpa": "/ˌɪn.strə.menˈteɪ.ʃən/",
+      "enDef": "the code, agents, or libraries added to an application to emit telemetry data about its execution, latency, and errors",
+      "zhDef": "埋点；插桩（在应用中添加代码或代理以采集遥测数据的过程）",
+      "example": "Zero-code instrumentation captures HTTP and database spans automatically before you add custom business attributes.",
+      "docQuote": "behavior without deploying new instrumentation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arbitrary",
+      "term": "arbitrary",
+      "forms": [
+        "arbitrary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˈɑː.bɪ.trər.i/",
+      "usIpa": "/ˈɑːr.bɪ.trer.i/",
+      "enDef": "unconstrained by a fixed list of pre-built options; chosen freely at query time without prior anticipation",
+      "zhDef": "任意的；不受预设限制的（可在查询时自由组合条件）",
+      "example": "Unlike static dashboards, an event store supports arbitrary slicing by tenant, region, and build version.",
+      "docQuote": "traditional monitoring to enable engineers to ask arbitrary questions about system",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "known-unknowns",
+      "term": "known unknowns",
+      "forms": [
+        "known unknowns"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "sre",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˌnəʊn ʌnˈnəʊnz/",
+      "usIpa": "/ˌnoʊn ʌnˈnoʊnz/",
+      "enDef": "failure modes or risks that engineers already anticipate might occur and can therefore monitor with predefined thresholds",
+      "zhDef": "已知的未知（工程师已预见到可能发生、可预先设置阈值监控的故障模式）",
+      "example": "Disk exhaustion and CPU saturation are classic known unknowns that standard threshold alerts catch reliably.",
+      "docQuote": "Traditional monitoring handles **known unknowns** -- things you expect might fail, like CPU usage spiking.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "unknown-unknowns",
+      "term": "unknown unknowns",
+      "forms": [
+        "unknown unknowns"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "sre",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˌʌn.nəʊn ʌnˈnəʊnz/",
+      "usIpa": "/ˌʌn.noʊn ʌnˈnoʊnz/",
+      "enDef": "novel, emergent failure modes in complex distributed systems that were never anticipated and cannot be caught by pre-configured alerts",
+      "zhDef": "未知的未知（复杂分布式系统中从未预料到的新型涌现故障模式）",
+      "example": "Debugging unknown unknowns requires exploratory queries across high-cardinality trace and log attributes.",
+      "docQuote": "Observability addresses **unknown unknowns** -- novel failure modes that emerge from complex distributed systems where emergent behavior cannot be fully predicted.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "subsume",
+      "term": "subsume",
+      "forms": [
+        "subsumed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/səbˈsjuːm/",
+      "usIpa": "/səbˈsuːm/",
+      "enDef": "to include or absorb something narrower within a larger, more comprehensive category or discipline",
+      "zhDef": "将……纳入；包含；归入（更高层级的体系之中）",
+      "example": "Traditional threshold alerting is subsumed under a broader observability strategy that also supports ad-hoc exploration.",
+      "docQuote": "Monitoring is not replaced by observability; it is subsumed by it.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "root-cause-analysis",
+      "term": "root cause analysis",
+      "forms": [
+        "root cause analysis",
+        "Root cause"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˌruːt ˈkɔːz əˈnæl.ə.sɪs/",
+      "usIpa": "/ˌruːt ˈkɔːz əˈnæl.ə.sɪs/",
+      "enDef": "a systematic investigation aimed at identifying the fundamental underlying reason a failure occurred rather than merely treating its surface symptoms",
+      "zhDef": "根因分析（系统性追查故障最根本原因而非仅处理表层症状的过程）",
+      "example": "Correlating trace spans with deployment annotations cut our root cause analysis time from hours to minutes.",
+      "docQuote": "A mature observability practice includes monitoring (dashboards, alerts) but extends beyond it with rich telemetry that enables root cause analysis.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.tə.bəl/",
+      "enDef": "unable to be altered, overwritten, or deleted once written",
+      "zhDef": "不可变的（写入后不可修改或篡改的）",
+      "example": "Shipping audit logs to append-only object storage guarantees an immutable record for compliance reviews.",
+      "docQuote": "Logs are timestamped, immutable records of discrete events.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "granular",
+      "term": "granular",
+      "forms": [
+        "granular",
+        "granularity"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˈɡræn.jə.lər/",
+      "usIpa": "/ˈɡræn.jə.lər/",
+      "enDef": "containing fine-grained, detailed information down to individual events or operations",
+      "zhDef": "细粒度的；详尽的",
+      "example": "Structured event logs give a far more granular view of a single failed checkout than five-minute metric rollups.",
+      "docQuote": "They provide the most granular view of what happened in a system.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "causality",
+      "term": "causality",
+      "forms": [
+        "causality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/kɔːˈzæl.ə.ti/",
+      "usIpa": "/kɑːˈzæl.ə.ti/",
+      "enDef": "the parent-child cause-and-effect relationship showing which operation triggered another across distributed services",
+      "zhDef": "因果关系（分布式调用链中操作之间的触发与依赖关系）",
+      "example": "Unlike flat log lines, a trace DAG preserves exact causality between an upstream timeout and downstream retries.",
+      "docQuote": "**Strengths**: End-to-end visibility, shows causality, identifies bottlenecks.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "real-user-monitoring",
+      "term": "real user monitoring",
+      "forms": [
+        "Real User Monitoring (RUM)",
+        "Real User Monitoring",
+        "RUM"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˌrɪəl ˈjuː.zər ˈmɒn.ɪ.tər.ɪŋ/",
+      "usIpa": "/ˌriːl ˈjuː.zər ˈmɑː.nɪ.t̬ɚ.ɪŋ/",
+      "enDef": "passive telemetry collected from actual end-user browsers or mobile apps to measure real-world latency, Core Web Vitals, and client errors",
+      "zhDef": "真实用户监控（从实际用户浏览器或移动端采集性能与错误数据的技术，简称 RUM）",
+      "example": "Real user monitoring revealed that mobile users on 3G connections experienced triple the LCP of desktop users.",
+      "docQuote": "| **Real User Monitoring (RUM)** | Frontend performance from real users |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "synthetic-monitoring",
+      "term": "synthetic monitoring",
+      "forms": [
+        "Synthetic Monitoring",
+        "Synthetics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/sɪnˈθet.ɪk ˈmɒn.ɪ.tər.ɪŋ/",
+      "usIpa": "/sɪnˈθet.ɪk ˈmɑː.nɪ.t̬ɚ.ɪŋ/",
+      "enDef": "automated, scripted probes that continuously simulate user requests from external locations to detect outages before real users are affected",
+      "zhDef": "合成监控；拨测（通过自动化脚本定期模拟用户请求以主动探测故障）",
+      "example": "Synthetic monitoring caught the expired TLS certificate in eu-central-1 ten minutes before customer traffic arrived.",
+      "docQuote": "| **Synthetic Monitoring** | Simulated user transactions to detect issues proactively |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "tail-behavior",
+      "term": "tail behavior",
+      "forms": [
+        "tail behavior"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Service Levels & Reliability",
+      "ukIpa": "/ˈteɪl bɪˌheɪ.vjər/",
+      "usIpa": "/ˈteɪl bɪˌheɪ.vjɚ/",
+      "enDef": "the performance characteristics of the slowest small fraction of requests (such as p95 or p99) at the upper extreme of a latency distribution",
+      "zhDef": "长尾行为（延迟分布中处于高分位如 p95/p99 的极端慢请求表现）",
+      "example": "Mean latency looked flat at 18ms, but tracking p99 exposed severe tail behavior caused by garbage-collection pauses.",
+      "docQuote": "2. **Choose percentiles over averages** -- p99 latency reveals tail behavior",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "error-budget",
+      "term": "error budget",
+      "forms": [
+        "error budget",
+        "Error Budget",
+        "Error budget"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Service Levels & Reliability",
+      "ukIpa": "/ˈer.ər ˌbʌdʒ.ɪt/",
+      "usIpa": "/ˈer.ɚ ˌbʌdʒ.ɪt/",
+      "enDef": "the maximum tolerable amount of unreliability or downtime allowed over an SLO window, equal to 100% minus the SLO target",
+      "zhDef": "错误预算（SLO 周期内系统被允许的不可靠额度，等于 1 减去 SLO 目标值）",
+      "example": "Once the team burned 90% of its monthly error budget in a single bad deploy, feature launches paused for reliability hardening.",
+      "docQuote": "The error budget is the complement of the SLO -- the amount of unreliability you can tolerate.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "burn-rate",
+      "term": "burn rate",
+      "forms": [
+        "burn rate",
+        "Burn rate",
+        "Burn Rate"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Service Levels & Reliability",
+      "ukIpa": "/ˈbɜːn reɪt/",
+      "usIpa": "/ˈbɜːrn reɪt/",
+      "enDef": "the speed at which a service is consuming its error budget relative to the steady-state pace over the full SLO window",
+      "zhDef": "消耗速率；燃烧率（错误预算被消耗的速度与正常均匀消耗速度的比值）",
+      "example": "A 14.4x burn rate consumes 2% of a 30-day error budget in one hour, warranting an immediate page.",
+      "docQuote": "Burn rate measures how fast the error budget is being consumed relative to the SLO window.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "transient-spike",
+      "term": "transient spike",
+      "forms": [
+        "transient spikes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈtræn.zi.ənt spaɪk/",
+      "usIpa": "/ˈtræn.ʒənt spaɪk/",
+      "enDef": "a brief, short-lived surge in errors or latency that resolves on its own without sustained user impact",
+      "zhDef": "瞬时毛刺；短暂尖峰（短暂出现并很快自行恢复的指标波动）",
+      "example": "Requiring both a 1-hour and a 5-minute burn-rate window prevents transient spikes from waking the on-call engineer.",
+      "docQuote": "Both windows must fire simultaneously for the alert to trigger, eliminating reset lag after transient spikes while preserving fast detection.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "force-majeure",
+      "term": "force majeure",
+      "forms": [
+        "Force majeure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Service Levels & Reliability",
+      "ukIpa": "/ˌfɔːs mæˈʒɜːr/",
+      "usIpa": "/ˌfɔːrs mɑːˈʒɜːr/",
+      "enDef": "unforeseeable, extraordinary external circumstances beyond a provider's control—such as natural disasters or war—that excuse SLA breaches",
+      "zhDef": "不可抗力（超出服务商合理控制范围的突发事件，通常作为 SLA 免责条款）",
+      "example": "Enterprise cloud SLAs typically exclude outages caused by force majeure events or customer misconfigurations.",
+      "docQuote": "- Force majeure events",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "cardinality",
+      "term": "cardinality",
+      "forms": [
+        "cardinality",
+        "Cardinality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti/",
+      "usIpa": "/ˌkɑːr.dənˈæl.ə.ti/",
+      "enDef": "the count of unique values in a set, or in metrics systems, the total number of distinct time series produced by label combinations",
+      "zhDef": "基数（指标标签组合所产生的唯一时间序列数量）",
+      "example": "Attaching unbounded request IDs to Prometheus labels drives cardinality into the millions and exhausts TSDB memory.",
+      "docQuote": "Cardinality is the number of unique time series created by a metric. High cardinality occurs when label values have many unique entries.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "cardinality-explosion",
+      "term": "cardinality explosion",
+      "forms": [
+        "Cardinality Explosion",
+        "cardinality explosions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "observability",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti ɪkˈspləʊ.ʒən/",
+      "usIpa": "/ˌkɑːr.dənˈæl.ə.ti ɪkˈsploʊ.ʒən/",
+      "enDef": "a runaway multiplicative surge in unique time series when high-cardinality or unbounded labels are combined in a metric",
+      "zhDef": "基数爆炸（高基数标签组合导致时间序列数量呈乘数级失控暴涨）",
+      "example": "A single metric_relabel_config dropping user_id prevented a cardinality explosion from crashing the Prometheus server.",
+      "docQuote": "### Cardinality Explosion",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "dimensionality",
+      "term": "dimensionality",
+      "forms": [
+        "dimensionality",
+        "Dimensionality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/daɪˌmen.ʃəˈnæl.ə.ti/",
+      "usIpa": "/daɪˌmen.ʃəˈnæl.ə.ti/",
+      "enDef": "the number of distinct attributes, tags, or label keys attached to each telemetry event or metric",
+      "zhDef": "维度数（每条遥测事件或指标所附带的标签键数量）",
+      "example": "Wide structured events offer high dimensionality for ad-hoc slicing without inflating time-series indexes.",
+      "docQuote": "Dimensionality is the number of labels (dimensions) attached to a metric. Each additional dimension multiplies potential cardinality.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "bolt-on",
+      "term": "bolt sth on",
+      "forms": [
+        "bolting it on"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Engineering & SRE Idioms",
+      "ukIpa": "/ˌbəʊlt ˈɒn/",
+      "usIpa": "/ˌboʊlt ˈɑːn/",
+      "enDef": "to add a capability awkwardly as an afterthought rather than designing it into the system from the beginning",
+      "zhDef": "事后硬塞；外挂式拼凑（未从架构初期设计而事后勉强附加）",
+      "example": "Teams that bolt tracing on after launch struggle with missing context propagation across async queues.",
+      "docQuote": "Observability-Driven Development (ODD) integrates observability into the software development lifecycle from the start, rather than bolting it on after the fact.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "first-class-citizen",
+      "term": "first-class citizen",
+      "forms": [
+        "first-class citizen"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Engineering & SRE Idioms",
+      "ukIpa": "/ˌfɜːst klɑːs ˈsɪt.ɪ.zən/",
+      "usIpa": "/ˌfɜːrst klæs ˈsɪt̬.ɪ.zən/",
+      "enDef": "a component or concern treated with the same priority, rigor, and tooling support as core application features",
+      "zhDef": "一等公民（在架构与工程实践中享有最高优先级和同等严谨对待的核心要素）",
+      "example": "Treating telemetry schemas as a first-class citizen means reviewing metric changes in the same PR as API changes.",
+      "docQuote": "5. **Make observability a first-class citizen** -- treat telemetry code with the same rigor as business logic",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "tiered-storage",
+      "term": "tiered storage",
+      "forms": [
+        "Tiered storage",
+        "tiered storage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ˌtɪəd ˈstɔː.rɪdʒ/",
+      "usIpa": "/ˌtɪrd ˈstɔːr.ɪdʒ/",
+      "enDef": "a data lifecycle architecture that automatically migrates aging telemetry from fast expensive media (hot SSDs) to cheaper object or archive tiers",
+      "zhDef": "分层存储（按数据冷热程度自动迁移至 SSD、HDD 或对象存储以平衡成本与查询速度）",
+      "example": "Moving 30-day-old Elasticsearch indices to tiered storage on S3 cut our monthly logging bill in half.",
+      "docQuote": "| **Tiered storage** (hot/warm/cold) | 40-60% storage reduction | Slower queries for old data |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "blind-spot",
+      "term": "blind spot",
+      "forms": [
+        "blind spots",
+        "Blind Spot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Engineering & SRE Idioms",
+      "ukIpa": "/ˈblaɪnd spɒt/",
+      "usIpa": "/ˈblaɪnd spɑːt/",
+      "enDef": "an unmonitored area or gap in telemetry coverage where failures can occur without visibility",
+      "zhDef": "盲区；监控死角（缺乏遥测覆盖导致无法察觉故障的区域）",
+      "example": "Dropping all INFO logs without sampling can create blind spots during subtle third-party integration failures.",
+      "docQuote": "| **Drop noisy logs** | Variable | Potential blind spots |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "egress",
+      "term": "egress",
+      "forms": [
+        "egress"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ˈiː.ɡres/",
+      "usIpa": "/ˈiː.ɡres/",
+      "enDef": "outbound network traffic leaving a cloud region, VPC, or data center, typically incurring per-gigabyte transfer fees",
+      "zhDef": "出站流量（离开云区域或数据中心的网络传输，通常产生高额流量费用）",
+      "example": "Deploying a regional OpenTelemetry Collector with gzip compression sharply reduced cross-AZ egress charges.",
+      "docQuote": "Major costs include data ingestion, storage, querying, and network egress.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "vendor-neutral",
+      "term": "vendor-neutral",
+      "forms": [
+        "vendor-neutral",
+        "Vendor neutral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/ˌven.dər ˈnjuː.trəl/",
+      "usIpa": "/ˌven.dɚ ˈnuː.trəl/",
+      "enDef": "designed around open standards so it works with any backend or commercial provider without proprietary dependencies",
+      "zhDef": "厂商中立的（基于开放标准、不绑定特定商业或开源后端的）",
+      "example": "Adopting a vendor-neutral OTLP pipeline lets us switch tracing backends by changing one collector exporter.",
+      "docQuote": "OpenTelemetry (OTel) is a vendor-neutral, open-source observability framework for generating, collecting, and exporting telemetry data (traces, metrics, and logs).",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "vendor-lock-in",
+      "term": "vendor lock-in",
+      "forms": [
+        "vendor lock-in"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/ˌven.dər ˈlɒk ɪn/",
+      "usIpa": "/ˌven.dɚ ˈlɑːk ɪn/",
+      "enDef": "a state of dependency on a specific provider's proprietary SDKs or formats that makes migrating to another platform costly",
+      "zhDef": "厂商锁定（因依赖专有 SDK 或协议而难以迁移到其他平台的状态）",
+      "example": "Instrumenting services directly with OpenTelemetry APIs eliminates vendor lock-in across hundreds of microservices.",
+      "docQuote": "It is important because it decouples instrumentation from backend choice, reducing vendor lock-in.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "de-facto",
+      "term": "de facto",
+      "forms": [
+        "de facto"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering & SRE Idioms",
+      "ukIpa": "/ˌdeɪ ˈfæk.təʊ/",
+      "usIpa": "/ˌdeɪ ˈfæk.toʊ/",
+      "enDef": "existing or accepted in practice as the standard, even if not mandated by a single governing law",
+      "zhDef": "事实上的（在实践中已被广泛公认为标准的）",
+      "example": "Prometheus exposition format has become the de facto standard for cloud-native service metrics.",
+      "docQuote": "It is the CNCF's second most active project and has become the de facto standard for cloud-native observability.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "no-op",
+      "term": "no-op",
+      "forms": [
+        "No-op",
+        "no-op"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/ˈnəʊ ɒp/",
+      "usIpa": "/ˈnoʊ ɑːp/",
+      "enDef": "a placeholder implementation or instruction that performs no operation and incurs negligible runtime overhead when unconfigured",
+      "zhDef": "空操作（未配置具体实现时不执行任何动作且几乎零开销的默认占位行为）",
+      "example": "Library authors can safely call the OTel API because it defaults to a zero-overhead no-op when no SDK is registered.",
+      "docQuote": "- **No-op by default**: If no SDK is configured, API calls do nothing (zero overhead)",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "bytecode",
+      "term": "bytecode",
+      "forms": [
+        "bytecode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/ˈbaɪt.kəʊd/",
+      "usIpa": "/ˈbaɪt.koʊd/",
+      "enDef": "intermediate compiled instructions executed by a virtual machine such as the JVM, which agents can rewrite at load time for auto-instrumentation",
+      "zhDef": "字节码（由虚拟机执行的中间代码，Java 探针常在类加载时改写字节码以实现无侵入埋点）",
+      "example": "The OpenTelemetry Java agent uses bytecode manipulation to wrap JDBC and HTTP calls without touching source code.",
+      "docQuote": "| Java | Java agent (bytecode manipulation) |",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "span",
+      "term": "span",
+      "forms": [
+        "span",
+        "spans",
+        "Span"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/spæn/",
+      "usIpa": "/spæn/",
+      "enDef": "the fundamental building block of a distributed trace, representing a single named, timed unit of work with metadata and parent linkage",
+      "zhDef": "跨度；Span（分布式追踪的基本单元，表示一次具有起止时间和上下文的独立操作）",
+      "example": "Each RPC hop creates a child span linked to the gateway's root span via its parent span ID.",
+      "docQuote": "A span represents a single operation within a trace. It has a start time, duration, attributes, events, links, and status.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "semantic-conventions",
+      "term": "semantic conventions",
+      "forms": [
+        "Semantic conventions",
+        "Semantic Conventions",
+        "semantic conventions"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "OpenTelemetry & Instrumentation",
+      "ukIpa": "/sɪˌmæn.tɪk kənˈven.ʃənz/",
+      "usIpa": "/sɪˌmæn.tɪk kənˈven.ʃənz/",
+      "enDef": "standardized attribute names and data schemas defined by OpenTelemetry for common domains like HTTP, databases, and messaging",
+      "zhDef": "语义约定（OpenTelemetry 为 HTTP、数据库、消息队列等常见操作定义的标准化属性命名规范）",
+      "example": "Following OTel semantic conventions ensures out-of-the-box Grafana dashboards work across Go and Python services alike.",
+      "docQuote": "Semantic conventions define standard attribute names and values for common operations, ensuring consistency across languages and libraries.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "baggage",
+      "term": "baggage",
+      "forms": [
+        "Baggage",
+        "baggage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˈbæɡ.ɪdʒ/",
+      "usIpa": "/ˈbæɡ.ɪdʒ/",
+      "enDef": "user-defined key-value pairs propagated alongside trace context across service boundaries for cross-cutting metadata such as tenant IDs",
+      "zhDef": "行李数据；Baggage（随链路上下文在微服务间透传的自定义键值对元数据）",
+      "example": "We propagate tenant_id in OpenTelemetry baggage so downstream billing services can attribute database cost per customer.",
+      "docQuote": "Baggage is a set of key-value pairs propagated across all services in a trace. Unlike span attributes, baggage is not automatically exported -- it must be explicitly read and used.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "context-propagation",
+      "term": "context propagation",
+      "forms": [
+        "Context propagation",
+        "context propagation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˈkɒn.tekst ˌprɒp.əˈɡeɪ.ʃən/",
+      "usIpa": "/ˈkɑːn.tekst ˌprɑː.pəˈɡeɪ.ʃən/",
+      "enDef": "the process of serializing and deserializing trace identifiers across network protocols so distributed spans form a unified trace",
+      "zhDef": "上下文传播（将 Trace ID 等追踪标识注入请求头并在下游提取以串联分布式调用链的机制）",
+      "example": "Broken context propagation across Kafka consumers caused every async job to appear as an isolated root trace.",
+      "docQuote": "Context propagation is the mechanism that ties together distributed operations by passing trace context (and baggage) across process boundaries.",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "head-based-sampling",
+      "term": "head-based sampling",
+      "forms": [
+        "Head-based sampling",
+        "Head-Based Sampling",
+        "head-based"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˌhed beɪst ˈsɑːm.plɪŋ/",
+      "usIpa": "/ˌhed beɪst ˈsæm.plɪŋ/",
+      "enDef": "a tracing sampling strategy that decides whether to record or drop a trace at the very start of the request before its outcome is known",
+      "zhDef": "头部采样（在请求入口即决定是否保留整条链路、不依赖后续执行结果的采样策略）",
+      "example": "Head-based sampling at 10% keeps collector memory low, though it inevitably drops 90% of unexpected 500 errors.",
+      "docQuote": "Head-based sampling decides at trace creation (cheap, consistent, but blind to outcomes).",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "tail-based-sampling",
+      "term": "tail-based sampling",
+      "forms": [
+        "Tail-based sampling",
+        "Tail-Based Sampling",
+        "tail-based"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˌteɪl beɪst ˈsɑːm.plɪŋ/",
+      "usIpa": "/ˌteɪl beɪst ˈsæm.plɪŋ/",
+      "enDef": "a tracing sampling strategy that buffers spans until a trace finishes so retention decisions can inspect errors, latency, or attributes",
+      "zhDef": "尾部采样（待整条链路完成后再根据是否报错或慢响应来决定是否保留的智能采样策略）",
+      "example": "Tail-based sampling in the gateway collector retains 100% of failed checkouts while shedding 95% of healthy traffic.",
+      "docQuote": "Tail-based sampling decides after trace completion (can prioritize errors and slow requests, but requires buffering all spans and more collector resources).",
+      "sourceModule": "02-OPENTELEMETRY"
+    },
+    {
+      "id": "monotonically",
+      "term": "monotonically",
+      "forms": [
+        "Monotonically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪ.kli/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪ.kli/",
+      "enDef": "consistently moving in only one direction—always increasing (or never decreasing) except when reset to zero on restart",
+      "zhDef": "单调地（始终只朝一个方向递增或不变，仅在进程重启时归零）",
+      "example": "Prometheus counters increase monotonically, so PromQL's rate() function handles counter resets automatically.",
+      "docQuote": "| **Counter** | Monotonically increasing | Total requests, errors | `http_requests_total` |",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "quantile",
+      "term": "quantile",
+      "forms": [
+        "quantiles",
+        "quantile"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˈkwɒn.taɪl/",
+      "usIpa": "/ˈkwɑːn.taɪl/",
+      "enDef": "a cut point dividing a statistical distribution into equal-probability intervals, such as the 0.99 quantile (99th percentile)",
+      "zhDef": "分位数（将概率分布划分为等概率区间的阈值点，如 0.99 分位即 p99）",
+      "example": "Server-side histogram quantiles can be aggregated across pods, whereas client-side Summary quantiles cannot.",
+      "docQuote": "| **Summary** | Pre-calculated quantiles | Latency (client-side) | `rpc_duration_seconds` |",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "scrape",
+      "term": "scrape",
+      "forms": [
+        "scrapes",
+        "scrape"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "monitoring",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/skreɪp/",
+      "usIpa": "/skreɪp/",
+      "enDef": "to periodically pull metric samples from a target service's HTTP exposition endpoint (such as /metrics)",
+      "zhDef": "拉取；抓取（Prometheus 定期从目标服务的 HTTP /metrics 端点拉取指标数据）",
+      "example": "Prometheus scrapes each Kubernetes pod every 15 seconds using endpoints discovered via kubernetes_sd_configs.",
+      "docQuote": "**Pull-based model**: Prometheus scrapes targets at configured intervals (default 15s).",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "volatile",
+      "term": "volatile",
+      "forms": [
+        "volatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˈvɒl.ə.taɪl/",
+      "usIpa": "/ˈvɑː.lə.t̬əl/",
+      "enDef": "changing rapidly and unpredictably over short intervals, producing jagged graphs",
+      "zhDef": "易剧烈波动的；不稳定的",
+      "example": "Because irate() only inspects the last two samples, its output is too volatile for paging alerts.",
+      "docQuote": "# irate: instant rate (last two data points -- more volatile)",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "recording-rule",
+      "term": "recording rule",
+      "forms": [
+        "Recording Rules",
+        "Recording rules",
+        "recording rules"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "monitoring",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/rɪˈkɔː.dɪŋ ruːl/",
+      "usIpa": "/rɪˈkɔːr.dɪŋ ruːl/",
+      "enDef": "a scheduled Prometheus rule that pre-computes an expensive PromQL expression and stores the result as a new time series",
+      "zhDef": "预计算规则；记录规则（定期提前计算复杂 PromQL 表达式并存为新时间序列的机制）",
+      "example": "Using recording rules for multi-window error ratios keeps executive SLO dashboards loading in under 200ms.",
+      "docQuote": "Recording rules pre-compute expressions and save as new time series (performance optimization).",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "inhibition",
+      "term": "inhibition",
+      "forms": [
+        "Inhibition"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "monitoring",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˌɪn.hɪˈbɪʃ.ən/",
+      "usIpa": "/ˌɪn.həˈbɪʃ.ən/",
+      "enDef": "an Alertmanager mechanism that suppresses downstream or lower-severity alerts while a higher-level root alert is already firing",
+      "zhDef": "告警抑制（当更高级别的核心告警已触发时，自动屏蔽关联衍生告警的机制）",
+      "example": "Configure inhibition rules so a cluster-down alert mutes hundreds of individual pod-unreachable pages.",
+      "docQuote": "| **Inhibition** | Suppress alerts when related alert is firing |",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "deduplication",
+      "term": "deduplication",
+      "forms": [
+        "Deduplication",
+        "Deduplicate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˌdiː.djuː.plɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌdiː.duː.plɪˈkeɪ.ʃən/",
+      "enDef": "the automated elimination of redundant copies of identical alerts, logs, or telemetry records",
+      "zhDef": "去重（自动合并或消除重复的告警通知或遥测记录）",
+      "example": "Alertmanager deduplication ensures two HA Prometheus replicas firing the same rule only send one PagerDuty page.",
+      "docQuote": "| **Deduplication** | Avoid duplicate notifications |",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "saturation",
+      "term": "saturation",
+      "forms": [
+        "Saturation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "enDef": "the degree to which a resource has queued, backlogged, or waiting work beyond what it can immediately serve (the S in the USE method)",
+      "zhDef": "饱和度（资源因满载而出现请求排队、积压的程度，USE 方法的核心指标之一）",
+      "example": "Even at 70% CPU utilization, thread-pool saturation showed up immediately as a spike in runnable queue depth.",
+      "docQuote": "| **S**aturation | Queue depth, backlog, waiting work |",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "interpolate",
+      "term": "interpolate",
+      "forms": [
+        "interpolates"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Metrics & Cardinality",
+      "ukIpa": "/ɪnˈtɜː.pə.leɪt/",
+      "usIpa": "/ɪnˈtɜːr.pə.leɪt/",
+      "enDef": "to estimate an intermediate value between two known data points or histogram bucket boundaries",
+      "zhDef": "插值估算（在已知数据点或直方图桶边界之间推算中间值）",
+      "example": "Prometheus histogram_quantile() linearly interpolates inside the matching bucket, so poorly spaced buckets skew p99.",
+      "docQuote": "It interpolates within buckets, so accuracy depends on bucket boundaries.",
+      "sourceModule": "03-METRICS-PROMETHEUS"
+    },
+    {
+      "id": "structured-logging",
+      "term": "structured logging",
+      "forms": [
+        "Structured logging",
+        "structured logging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ˈstrʌk.tʃəd ˈlɒɡ.ɪŋ/",
+      "usIpa": "/ˈstrʌk.tʃɚd ˈlɑː.ɡɪŋ/",
+      "enDef": "emitting log entries in a consistent machine-readable schema (such as JSON) with typed key-value fields instead of plain text",
+      "zhDef": "结构化日志（以 JSON 等固定键值对格式输出、便于机器解析与检索的日志方式）",
+      "example": "Switching to structured logging with Pino let us filter by order_id and error_code without brittle regexes.",
+      "docQuote": "1. **Always use structured logging** -- JSON format, consistent fields",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "shard",
+      "term": "shard",
+      "forms": [
+        "Shard",
+        "shard"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ʃɑːd/",
+      "usIpa": "/ʃɑːrd/",
+      "enDef": "a horizontal partition of a search index or database distributed across nodes for parallel storage and querying",
+      "zhDef": "分片（将索引或数据库水平拆分为多个独立分区以提升并行读写能力）",
+      "example": "Sizing each Elasticsearch shard between 20GB and 50GB prevents cluster-state bloat and speeds up LogQL/Kibana queries.",
+      "docQuote": "| **Shard** | Horizontal partition of an index |",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "inverted-index",
+      "term": "inverted index",
+      "forms": [
+        "Inverted Index",
+        "Inverted Index)"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ɪnˌvɜː.tɪd ˈɪn.deks/",
+      "usIpa": "/ɪnˌvɜːr.t̬ɪd ˈɪn.deks/",
+      "enDef": "a full-text data structure mapping every tokenized term to the list of documents containing it for sub-second keyword search",
+      "zhDef": "倒排索引（将词项映射到包含该词项的文档列表，以实现毫秒级全文检索的数据结构）",
+      "example": "Elasticsearch builds an inverted index over every log field, whereas Loki indexes only low-cardinality stream labels.",
+      "docQuote": "| **Inverted Index** | Maps terms → documents (fast full-text search) |",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "sidecar",
+      "term": "sidecar",
+      "forms": [
+        "Sidecar"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ˈsaɪd.kɑːr/",
+      "usIpa": "/ˈsaɪd.kɑːr/",
+      "enDef": "a helper container running alongside an application container in the same Kubernetes pod to handle cross-cutting tasks like log shipping",
+      "zhDef": "边车容器（与主应用容器同处一个 Pod 内、负责日志采集或遥测转发的辅助容器）",
+      "example": "When an app writes logs to a local file rather than stdout, a Fluent Bit sidecar tails and forwards them.",
+      "docQuote": "### Sidecar Pattern (Kubernetes)",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "redact",
+      "term": "redact",
+      "forms": [
+        "Redact",
+        "redact_pii"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/rɪˈdækt/",
+      "usIpa": "/rɪˈdækt/",
+      "enDef": "to mask, strip, or obscure sensitive information such as PII, tokens, or card numbers before telemetry is persisted",
+      "zhDef": "脱敏；删节（在日志落盘或上报前遮蔽密码、邮箱、卡号等敏感信息）",
+      "example": "Always redact bearer tokens and credit card numbers at the logger serializer before logs leave the pod.",
+      "docQuote": "4. **Don't log PII** -- Redact before logging, not after",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "fragile",
+      "term": "fragile",
+      "forms": [
+        "fragile"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Logging & Telemetry Pipelines",
+      "ukIpa": "/ˈfrædʒ.aɪl/",
+      "usIpa": "/ˈfrædʒ.əl/",
+      "enDef": "easily broken or invalidated by minor format changes in upstream inputs",
+      "zhDef": "脆弱的；易失效的（输入格式微调即导致解析崩溃的）",
+      "example": "Regex-based grok parsers are fragile whenever a developer changes the wording of an unstructured log message.",
+      "docQuote": "Unstructured requires regex parsing (fragile, slow).",
+      "sourceModule": "04-LOGGING"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "Bottleneck",
+        "bottlenecks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "the slowest component or stage in a request path that constrains overall throughput and latency",
+      "zhDef": "性能瓶颈（整个调用链中耗时最长、限制系统吞吐或延迟的关键环节）",
+      "example": "The trace waterfall immediately exposed a 131ms PostgreSQL lock contention bottleneck inside payment-svc.",
+      "docQuote": "Order --> Pay[\"Payment Service\"] --> DB[(\"DB (Bottleneck: Pool Exhaustion)\")]",
+      "sourceModule": "05-DISTRIBUTED-TRACING"
+    },
+    {
+      "id": "shed",
+      "term": "shed",
+      "forms": [
+        "shedding"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ʃed/",
+      "usIpa": "/ʃed/",
+      "enDef": "to intentionally drop or discard excess low-value load or telemetry traffic to preserve capacity for critical work",
+      "zhDef": "丢弃；降载；削减（主动舍弃低价值流量或遥测数据以保护系统资源）",
+      "example": "Tail sampling keeps storage costs predictable by shedding 95% of routine healthy traces.",
+      "docQuote": "retaining 100% of HTTP 5xx/ERROR & p99 >200ms traces while shedding 95% of noisy 44ms 200 OK traces.",
+      "sourceModule": "05-DISTRIBUTED-TRACING"
+    },
+    {
+      "id": "stateless",
+      "term": "stateless",
+      "forms": [
+        "stateless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˈsteɪt.ləs/",
+      "usIpa": "/ˈsteɪt.ləs/",
+      "enDef": "operating without retaining in-memory session or historical data between independent decisions or requests",
+      "zhDef": "无状态的（每次决策不依赖内存缓存的历史状态）",
+      "example": "Head-based ratio sampling is stateless because each root span hashes its own trace ID independently.",
+      "docQuote": "Fast & stateless, but drops 90% of rare 502 errors and DB pool stalls (flags=00 propagated downstream).",
+      "sourceModule": "05-DISTRIBUTED-TRACING"
+    },
+    {
+      "id": "exemplar",
+      "term": "exemplar",
+      "forms": [
+        "exemplar",
+        "exemplars",
+        "Exemplars"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ɪɡˈzem.plɑːr/",
+      "usIpa": "/ɪɡˈzem.plɑːr/",
+      "enDef": "a concrete trace ID reference attached to a Prometheus metric bucket or sample, enabling one-click drill-down from a metric spike to a trace",
+      "zhDef": "样本示例；Exemplar（附加在指标数据点上的具体 Trace ID 引用，实现指标到链路的一键下钻）",
+      "example": "Clicking the exemplar diamond on a p99 latency spike in Grafana jumps straight to the slow Tempo trace.",
+      "docQuote": "Use exemplars to link metric data points to specific traces.",
+      "sourceModule": "05-DISTRIBUTED-TRACING"
+    },
+    {
+      "id": "agnostic",
+      "term": "agnostic",
+      "forms": [
+        "agnostic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/æɡˈnɒs.tɪk/",
+      "usIpa": "/æɡˈnɑːs.tɪk/",
+      "enDef": "designed to interoperate with multiple underlying platforms or backends without assuming a specific implementation",
+      "zhDef": "无关的；兼容多种后端的（不依赖特定数据源或存储引擎的）",
+      "example": "Grafana is data-source agnostic, letting engineers overlay Prometheus metrics and CloudWatch alarms on one graph.",
+      "docQuote": "- Data source agnostic (mix sources in one dashboard)",
+      "sourceModule": "06-GRAFANA-DATADOG"
+    },
+    {
+      "id": "context-switching",
+      "term": "context switching",
+      "forms": [
+        "context switching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability Foundations & Signals",
+      "ukIpa": "/ˈkɒn.tekst ˌswɪtʃ.ɪŋ/",
+      "usIpa": "/ˈkɑːn.tekst ˌswɪtʃ.ɪŋ/",
+      "enDef": "the cognitive overhead of jumping between separate tools, tabs, or query languages while investigating an incident",
+      "zhDef": "上下文切换（排障时在不同监控工具或界面间频繁跳转带来的认知损耗）",
+      "example": "Unified trace-to-log links inside Grafana eliminate context switching during high-pressure SEV1 outages.",
+      "docQuote": "4. All in one UI, no context switching",
+      "sourceModule": "06-GRAFANA-DATADOG"
+    },
+    {
+      "id": "flame-graph",
+      "term": "flame graph",
+      "forms": [
+        "Flame graphs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "observability",
+      "domain": "Distributed Tracing & Context",
+      "ukIpa": "/ˈfleɪm ɡrɑːf/",
+      "usIpa": "/ˈfleɪm ɡræf/",
+      "enDef": "a hierarchical visualization of call stacks or trace spans where bar width represents CPU time or latency share",
+      "zhDef": "火焰图（以条形宽度表示函数调用栈或 Span 耗时占比的可视化图谱）",
+      "example": "A continuous-profiling flame graph pinpointed JSON serialization as 42% of our API gateway's CPU time.",
+      "docQuote": "- **Flame graphs**: Visualize where time is spent in a request",
+      "sourceModule": "06-GRAFANA-DATADOG"
+    },
+    {
+      "id": "anomaly-detection",
+      "term": "anomaly detection",
+      "forms": [
+        "anomaly detection",
+        "Anomaly Detection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "observability",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/əˈnɒm.ə.li dɪˈtek.ʃən/",
+      "usIpa": "/əˈnɑː.mə.li dɪˈtek.ʃən/",
+      "enDef": "automated statistical or machine-learning analysis that flags unusual deviations from historical baselines without manual thresholds",
+      "zhDef": "异常检测（基于历史基线自动识别偏离正常模式的指标或日志波动）",
+      "example": "Automated anomaly detection surfaced a subtle memory leak three days before any static threshold alert fired.",
+      "docQuote": "AI-powered anomaly detection that automatically identifies unusual patterns in metrics, APM, and logs without manual threshold configuration.",
+      "sourceModule": "06-GRAFANA-DATADOG"
+    },
+    {
+      "id": "actionable",
+      "term": "actionable",
+      "forms": [
+        "Actionable",
+        "actionable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈæk.ʃən.ə.bəl/",
+      "usIpa": "/ˈæk.ʃən.ə.bəl/",
+      "enDef": "providing clear, concrete information that requires and enables a responder to take a specific corrective step",
+      "zhDef": "可执行的；需采取行动的（明确指出问题且能指导值班人员采取具体措施的）",
+      "example": "Every paging alert should be actionable; informational warnings belong in a ticket queue, not on PagerDuty.",
+      "docQuote": "| **Actionable** | Someone needs to DO something | \"CPU is at 72%\" (so what?) |",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "symptom-based",
+      "term": "symptom-based",
+      "forms": [
+        "SYMPTOM-BASED",
+        "Symptom-Based"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈsɪmp.təm beɪst/",
+      "usIpa": "/ˈsɪmp.təm beɪst/",
+      "enDef": "triggering alerts on user-visible degradation (such as elevated 5xx rates or p99 latency) rather than internal resource thresholds",
+      "zhDef": "基于症状的（针对用户可感知的可用性或延迟恶化而非底层 CPU/内存指标触发告警的）",
+      "example": "Symptom-based alerting cut our night pages by 70% while catching every real customer-facing outage.",
+      "docQuote": "### Symptom-Based vs Cause-Based",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "alert-fatigue",
+      "term": "alert fatigue",
+      "forms": [
+        "alert fatigue",
+        "Alert Fatigue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/əˈlɜːt fəˈtiːɡ/",
+      "usIpa": "/əˈlɜːrt fəˈtiːɡ/",
+      "enDef": "desensitization among on-call engineers caused by excessive, noisy, or non-actionable alerts, leading them to ignore real incidents",
+      "zhDef": "告警疲劳（因频繁收到大量无效或噪音告警而使值班人员麻木、漏看真正故障的现象）",
+      "example": "Pruning flaky threshold rules and adopting burn-rate alerts eliminated alert fatigue across the platform team.",
+      "docQuote": "Covers alert fatigue mitigation, severity levels, blameless postmortems,",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "TRIAGE",
+        "triage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "the initial assessment and prioritization of an incoming incident to determine severity, impact, and the right responders",
+      "zhDef": "分诊；定级与分派（故障初期评估影响范围、确定严重等级并指派负责人的过程）",
+      "example": "During triage, the Incident Commander confirmed checkout errors affected 40% of traffic and escalated to SEV1.",
+      "docQuote": "T[\"2. TRIAGE<br/>Assign severity, name IC, start comms\"]",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "stop-the-bleeding",
+      "term": "stop the bleeding",
+      "forms": [
+        "Stop the bleeding"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Engineering & SRE Idioms",
+      "ukIpa": "/ˌstɒp ðə ˈbliː.dɪŋ/",
+      "usIpa": "/ˌstɑːp ðə ˈbliː.dɪŋ/",
+      "enDef": "to take immediate mitigating action—such as rolling back or shedding traffic—to restore service before investigating the deep root cause",
+      "zhDef": "止血（先通过回滚、扩容或限流等手段迅速恢复服务，再排查根本原因）",
+      "example": "Always stop the bleeding with a fast rollback before spending thirty minutes inspecting heap dumps.",
+      "docQuote": "M[\"3. MITIGATE<br/>Stop the bleeding (Rollback / Scale / Block)\"]",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "runbook",
+      "term": "runbook",
+      "forms": [
+        "Runbook",
+        "Runbooks",
+        "runbook",
+        "runbooks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈrʌn.bʊk/",
+      "usIpa": "/ˈrʌn.bʊk/",
+      "enDef": "a documented, step-by-step operational guide linked from an alert that walks responders through diagnosis, mitigation, and escalation",
+      "zhDef": "运维手册；应急预案（与告警关联的标准化排障、止血与升级操作指南）",
+      "example": "Every paging alert links directly to a runbook with pre-written LogQL queries and rollback commands.",
+      "docQuote": "Runbook steps that are always the same should become automated remediation:",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "remediation",
+      "term": "remediation",
+      "forms": [
+        "remediation",
+        "Auto-remediation",
+        "auto-remediation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/rɪˌmiː.diˈeɪ.ʃən/",
+      "usIpa": "/rɪˌmiː.diˈeɪ.ʃən/",
+      "enDef": "the act of correcting or resolving a detected failure, often via automated self-healing workflows",
+      "zhDef": "修复；自愈处置（针对已发现故障采取的恢复或自动化自愈措施）",
+      "example": "Automated remediation restarts wedged worker pods and pages an engineer only if error rates stay elevated.",
+      "docQuote": "Runbook steps that are always the same should become automated remediation:",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "blameless-postmortem",
+      "term": "blameless postmortem",
+      "forms": [
+        "Blameless Postmortems",
+        "blameless postmortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈbleɪm.ləs ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˈbleɪm.ləs ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "a structured incident retrospective that examines systemic, tooling, and process gaps without blaming individuals for honest mistakes",
+      "zhDef": "无指责事后复盘（聚焦系统与流程缺陷而非追究个人责任的故障复盘机制）",
+      "example": "A blameless postmortem uncovered that missing canary checks, not engineer carelessness, allowed the bad config to ship.",
+      "docQuote": "## 9. Blameless Postmortems",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "toil",
+      "term": "toil",
+      "forms": [
+        "Toil",
+        "toil"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/tɔɪl/",
+      "usIpa": "/tɔɪl/",
+      "enDef": "manual, repetitive, automatable operational work that scales linearly with service growth and provides no enduring engineering value",
+      "zhDef": "琐事；重复性运维劳作（可自动化、随系统规模线性增长且无长期工程价值的手动运维工作）",
+      "example": "Automating TLS certificate renewals with cert-manager eliminated hours of weekly toil for the on-call rotation.",
+      "docQuote": "**Toil**: Manual, repetitive, automatable operational work.",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "chaos-engineering",
+      "term": "chaos engineering",
+      "forms": [
+        "Chaos Engineering",
+        "chaos engineering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˈkeɪ.ɒs ˌen.dʒɪˈnɪə.rɪŋ/",
+      "usIpa": "/ˈkeɪ.ɑːs ˌen.dʒɪˈnɪr.ɪŋ/",
+      "enDef": "the discipline of deliberately injecting controlled faults into a system to verify resilience and validate observability alerts",
+      "zhDef": "混沌工程（主动注入可控故障以验证系统韧性与监控告警有效性的工程实践）",
+      "example": "Chaos engineering game days proved our SLO burn-rate alerts fired within 90 seconds of a region failover.",
+      "docQuote": "Proactively test system resilience by **deliberately introducing failures**.",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    },
+    {
+      "id": "steady-state",
+      "term": "steady state",
+      "forms": [
+        "steady state"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "sre",
+      "domain": "Alerting & Incident Response",
+      "ukIpa": "/ˌsted.i ˈsteɪt/",
+      "usIpa": "/ˌsted.i ˈsteɪt/",
+      "enDef": "the measurable normal operating baseline of a healthy system, typically expressed via SLIs staying within SLO targets",
+      "zhDef": "稳态（系统正常健康运行时的可度量基线状态，通常表现为 SLI 处于 SLO 目标内）",
+      "example": "Before injecting packet loss in Litmus, define the steady state using checkout success rate and p99 latency.",
+      "docQuote": "1. **Define steady state**: What does \"healthy\" look like? (SLIs within SLO)",
+      "sourceModule": "07-ALERTING-INCIDENTS"
+    }
+  ]
+}

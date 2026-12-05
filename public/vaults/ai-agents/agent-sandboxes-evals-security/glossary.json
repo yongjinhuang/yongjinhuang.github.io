@@ -1,0 +1,1285 @@
+{
+  "category": "agent-sandboxes-evals-security",
+  "title": "Agent Sandboxes, Evals & Security Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Model Context Protocol (MCP) authorization, durable workflow execution, MicroVM sandboxing, calibrated evaluation harnesses, and capability-based AI security.",
+  "entries": [
+    {
+      "id": "load-bearing",
+      "term": "load-bearing",
+      "forms": [
+        "load-bearing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/ˈləʊd ˌbeə.rɪŋ/",
+      "usIpa": "/ˈloʊd ˌber.ɪŋ/",
+      "enDef": "supporting the primary weight or structural integrity of a system so that removing or weakening it causes collapse",
+      "zhDef": "承重的；核心支撑的（决定系统整体稳定性、不可或缺的基础设施支柱）",
+      "example": "Idempotent tool wrappers and durable checkpoints are load-bearing pillars for any multi-step financial agent.",
+      "docQuote": "This curriculum provides a complete, reference-grade engineering blueprint for hardening LLM-powered agents across the four load-bearing infrastructure pillars required in production:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "compounding-reliability",
+      "term": "compound",
+      "forms": [
+        "Compounding",
+        "compounds",
+        "compounding"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/kəmˈpaʊnd/",
+      "usIpa": "/kəmˈpaʊnd/",
+      "enDef": "to multiply or intensify cumulatively across sequential steps or events, making small per-step risks grow rapidly",
+      "zhDef": "复合累积；叠加放大（微小的单步失败率在多步串联中呈指数级放大）",
+      "example": "A 95% per-step accuracy looks acceptable in isolation, but it compounds into a 36% failure rate over eight sequential tool calls.",
+      "docQuote": "In multi-step autonomous agents, reliability compounds multiplicatively across sequential tool invocations, context growth, and non-deterministic reasoning steps.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trajectory",
+      "term": "trajectory",
+      "forms": [
+        "trajectory",
+        "trajectories"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/trəˈdʒek.tər.i/",
+      "usIpa": "/trəˈdʒek.tər.i/",
+      "enDef": "the complete sequence of reasoning steps, tool invocations, and state transitions an autonomous agent follows from prompt to completion",
+      "zhDef": "执行轨迹（智能体从接收任务到最终完成所经历的完整推理、工具调用与状态变迁序列）",
+      "example": "Even when two agents reach the same bug fix, their tool-call trajectories may differ substantially.",
+      "docQuote": "If an agent trajectory requires $k$ sequential steps and each step succeeds independently with probability $p$, the end-to-end trajectory success probability $P_{\\text{trajectory}}$ follows:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "error-budget",
+      "term": "error budget",
+      "forms": [
+        "error budget"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/ˈer.ər ˌbʌdʒ.ɪt/",
+      "usIpa": "/ˈer.ər ˌbʌdʒ.ɪt/",
+      "enDef": "the maximum tolerable allowance of failures or inaccuracies before a system violates its reliability target",
+      "zhDef": "错误预算（系统在违背可靠性目标前允许消耗的最大容错空间）",
+      "example": "Eliminating schema validation crashes preserves the agent's error budget for genuinely ambiguous customer queries.",
+      "docQuote": "Reaching $p \\ge 0.997$ per step requires eliminating entire classes of infrastructure and security failures deterministically so the model only spends its error budget on genuine domain ambiguity:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "deterministically",
+      "term": "deterministically",
+      "forms": [
+        "deterministically",
+        "deterministic",
+        "non-deterministic"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk.li/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk.li/",
+      "enDef": "in a completely predictable, repeatable manner where identical inputs and rules always produce the exact same outcome",
+      "zhDef": "确定性地（在相同输入与规则下必然产生完全一致、可复现的结果）",
+      "example": "Policy boundaries must be enforced deterministically in code rather than left to probabilistic prompt instructions.",
+      "docQuote": "Reaching $p \\ge 0.997$ per step requires eliminating entire classes of infrastructure and security failures deterministically so the model only spends its error budget on genuine domain ambiguity:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "context-rot",
+      "term": "context rot",
+      "forms": [
+        "Context Rot",
+        "context rot"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈkɒn.tekst rɒt/",
+      "usIpa": "/ˈkɑːn.tekst rɑːt/",
+      "enDef": "progressive degradation in model reasoning and tool-selection accuracy caused by stuffing an oversized or noisy context window with excessive schemas and stale history",
+      "zhDef": "上下文腐化（因注入过多冗余工具模式或无关历史导致模型推理与工具选择精度显著下降）",
+      "example": "Loading three hundred overlapping MCP tool definitions up front induces severe context rot before the user even asks a question.",
+      "docQuote": "Production deployments must solve stateless horizontal scaling over **Streamable HTTP**, **OAuth 2.1 audience-bound authorization**, **On-Behalf-Of (OBO) token exchange**, **progressive tool disclosure** to prevent context rot, and defense against **Tool Poisoning** and **Rug-Pull** schema mutations.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "confused-deputy",
+      "term": "confused deputy",
+      "forms": [
+        "Confused Deputy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/kənˈfjuːzd ˈdep.jʊ.ti/",
+      "usIpa": "/kənˈfjuːzd ˈdep.jə.t̬i/",
+      "enDef": "a security vulnerability in which a privileged program or agent is tricked by untrusted input into misusing its own authority on an attacker's behalf",
+      "zhDef": "糊涂代理漏洞（高权限系统或智能体被不可信输入诱骗，从而越权替攻击者执行特权操作）",
+      "example": "Forwarding broad user OAuth tokens to third-party MCP servers creates a textbook confused deputy vulnerability.",
+      "docQuote": "### Failure Mode 2: The Token Passthrough Antipattern (Confused Deputy)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "Blast Radius",
+        "blast radius",
+        "blast-radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of damage or downstream impact that a single failure, misconfiguration, or compromise can cause",
+      "zhDef": "爆炸半径（单次故障、误操作或安全失陷所能波及的最大影响范围）",
+      "example": "Scoping read-only tokens by default shrinks the blast radius if an agent misinterprets an ambiguous instruction.",
+      "docQuote": "- [ ] **Bounded Blast Radius**: Hard ceilings exist at two independent layers—advisory token `task_budget` for model self-pacing, plus hard platform caps on wall-clock duration, turn count, dollar spend, and per-minute mutation velocity.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ambient-authority",
+      "term": "ambient authority",
+      "forms": [
+        "Ambient Authority",
+        "Ambient Capabilities"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˈæm.bi.ənt ɔːˈθɒr.ə.ti/",
+      "usIpa": "/ˈæm.bi.ənt əˈθɔːr.ə.t̬i/",
+      "enDef": "implicit access rights automatically available to any code running in an environment, such as credentials stored in environment variables or open network routes",
+      "zhDef": "环境隐式权限（运行环境默认暴露给所有进程或代码的全局凭证与访问能力）",
+      "example": "Removing raw API keys from container environment variables eliminates ambient authority inside the sandbox.",
+      "docQuote": "- [ ] **Zero Ambient Authority**: No sandbox environment variable, container filesystem, or LLM prompt contains raw long-lived API keys, database passwords, or cloud IAM credentials.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/əˈpend ˌəʊn.li/",
+      "usIpa": "/əˈpend ˌoʊn.li/",
+      "enDef": "allowing new records or blocks to be added strictly at the end without modifying or deleting earlier entries",
+      "zhDef": "仅追加的（只允许在末尾新增记录，严禁修改或删除既有历史条目以维持缓存与状态一致性）",
+      "example": "Keeping the conversation array strictly append-only preserves high prompt-cache hit rates across twenty turns.",
+      "docQuote": "- [ ] **Append-Only Cache & Thinking Hygiene**: System prompts, core tool schemas, and prior message blocks (including `thinking` and `compaction` blocks) remain strictly append-only across turns so prompt cache read rates exceed 85% and preserved-thinking validation never drops reasoning state.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "canary",
+      "term": "canary",
+      "forms": [
+        "canary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Observability & Operations",
+      "ukIpa": "/ˈkeə.nər.i/",
+      "usIpa": "/ˈke.ner.i/",
+      "enDef": "an early-warning indicator, test deployment, or trap signal used to detect anomalies or attacks before widespread impact occurs",
+      "zhDef": "金丝雀信号；早期预警哨兵（用于在大规模故障或攻击扩散前率先触发告警的指标或探针）",
+      "example": "A sudden spike in egress proxy 403 blocks acted as a canary revealing a prompt-injection payload in a public issue.",
+      "docQuote": "4. **Sandbox OOM / Egress Block Rate**: Surge in `403` egress proxy blocks on a specific repository or ticket source serves as an early-warning canary for active Indirect Prompt Injection campaigns.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "wire-contract",
+      "term": "wire contract",
+      "forms": [
+        "wire contract"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/waɪər ˈkɒn.trækt/",
+      "usIpa": "/waɪr ˈkɑːn.trækt/",
+      "enDef": "the standardized, machine-parseable message format and protocol rules governing communication between networked components",
+      "zhDef": "线缆协议契约；传输契约（跨进程或网络边界传输消息时双方共同遵守的标准化格式与语义规范）",
+      "example": "Standardizing on JSON-RPC 2.0 as the wire contract lets any compliant host talk to any tool server.",
+      "docQuote": "By introducing a uniform JSON-RPC 2.0 wire contract between **MCP Hosts** (agent runtimes, IDEs, orchestration workers), **MCP Clients** (1-to-1 protocol connectors inside the host), and **MCP Servers** (capability providers wrapping SaaS APIs, databases, or internal microservices), MCP collapses an $N \\times M$ custom-connector maintenance burden into an $N + M$ ecosystem.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "handshake",
+      "term": "handshake",
+      "forms": [
+        "handshake"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈhænd.ʃeɪk/",
+      "usIpa": "/ˈhænd.ʃeɪk/",
+      "enDef": "an initial sequence of messages exchanged between two communicating peers to negotiate capabilities and establish a session",
+      "zhDef": "握手（通信双方在正式交换业务请求前完成协议版本与能力协商的初始化过程）",
+      "example": "Any tool invocation sent before the initialization handshake completes is rejected as a protocol error.",
+      "docQuote": "Neither peer may send operational requests (`tools/list`, `tools/call`) before completing the handshake. Doing so must trigger a `-32002` (Server Not Initialized) error.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "recoverable",
+      "term": "recoverable",
+      "forms": [
+        "recoverable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/rɪˈkʌv.ər.ə.bəl/",
+      "usIpa": "/rɪˈkʌv.ər.ə.bəl/",
+      "enDef": "capable of being handled, retried, or corrected without crashing the overall workflow or losing state",
+      "zhDef": "可恢复的（能够被捕获、重试或由模型自我修正而不致系统崩溃的）",
+      "example": "Treating validation mistakes as recoverable tool errors lets the model rewrite its query on the next turn.",
+      "docQuote": "- **Tool Execution Error (`result` object with `\"isError\": true`)**: Indicates a recoverable runtime condition (e.g., `\"Jira ticket ENG-9999 does not exist\"`, `\"Rate limit exceeded, retry in 4s\"`, `\"JQL syntax error near ORDER\"`).",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "just-in-time",
+      "term": "just-in-time",
+      "forms": [
+        "just-in-time"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˌdʒʌst ɪn ˈtaɪm/",
+      "usIpa": "/ˌdʒʌst ɪn ˈtaɪm/",
+      "enDef": "delivered or generated dynamically at the exact moment it is needed rather than pre-loaded in advance",
+      "zhDef": "即时的；按需动态注入的（仅在触发特定条件时才注入上下文而非预先全量加载）",
+      "example": "Just-in-time error hints keep static tool schemas concise while still guiding the model through edge cases.",
+      "docQuote": "Notice how actionable error messages inside `isError: true` act as **just-in-time micro-prompts** teaching the model recovery paths without inflating the static tool description.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "cooperative-cancellation",
+      "term": "cooperative cancellation",
+      "forms": [
+        "Cooperative Cancellation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/kəʊˈɒp.ər.ə.tɪv ˌkæn.səlˈeɪ.ʃən/",
+      "usIpa": "/koʊˈɑːp.ər.ə.t̬ɪv ˌkæn.səlˈeɪ.ʃən/",
+      "enDef": "a pattern where a caller signals an in-flight operation to stop cleanly and release downstream resources rather than forcibly killing it",
+      "zhDef": "协作式取消（调用方发送取消通知，由被调用服务主动中止下游计算并清理资源）",
+      "example": "Cooperative cancellation prevents orphaned warehouse queries from burning compute after a user closes the tab.",
+      "docQuote": "### 1.3 Progress Tokens & Cooperative Cancellation",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "strictly moving in one direction—for example, sequence numbers that always increase and never decrease or repeat",
+      "zhDef": "单调递增的（序号始终严格向单一方向增长、绝不回退或重复）",
+      "example": "Monotonic event IDs let a reconnecting client determine the exact stream offset it missed.",
+      "docQuote": "- For streaming or multi-step tools (progress events, server-to-client `sampling/createMessage` or `elicitation/create`), the server responds with `Content-Type: text/event-stream`, streaming JSON-RPC notifications/requests with monotonic SSE `id:` fields before emitting the final JSON-RPC response and closing the HTTP stream.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "resumption",
+      "term": "resumption",
+      "forms": [
+        "Resumption"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/rɪˈzʌmp.ʃən/",
+      "usIpa": "/rɪˈzʌmp.ʃən/",
+      "enDef": "the act of restarting an interrupted stream or process from the exact point where it stopped without losing data",
+      "zhDef": "断点续传；恢复执行（在连接中断后从精确断点无缝继续传输或执行）",
+      "example": "Backing SSE frames with a short-TTL Redis stream enables zero-drop resumption across Kubernetes pods.",
+      "docQuote": "4. **Zero-Drop Resumption**: Each SSE event carries a composite `id: <streamId>:<seq>` backed by a short-TTL Redis Stream (`XADD` with `MAXLEN ~ 1000`, TTL 15 minutes).",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "least-privilege",
+      "term": "least privilege",
+      "forms": [
+        "least privilege"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/liːst ˈprɪv.əl.ɪdʒ/",
+      "usIpa": "/liːst ˈprɪv.əl.ɪdʒ/",
+      "enDef": "the security principle of granting a user, service, or agent only the minimum permissions strictly required to perform its task",
+      "zhDef": "最小权限原则（仅授予主体完成当前任务所必需的最少权限与最短有效期）",
+      "example": "Issuing short-lived, audience-scoped OAuth tokens enforces least privilege across multi-tenant tool gateways.",
+      "docQuote": "In enterprise deployments, static API keys shared across users violate attribution, least privilege, and SOC2/ISO-27001 auditability.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "audience-binding",
+      "term": "audience binding",
+      "forms": [
+        "Audience Binding",
+        "audience-bound"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈɔː.di.əns ˌbaɪn.dɪŋ/",
+      "usIpa": "/ˈɑː.di.əns ˌbaɪn.dɪŋ/",
+      "enDef": "cryptographically restricting an access token so it is valid only for one explicitly named target service or resource URI",
+      "zhDef": "受众绑定（在令牌中显式锁定目标服务标识，防止令牌被重放至其他无关服务）",
+      "example": "Strict audience binding ensures a token minted for the chat UI cannot be replayed against the billing MCP server.",
+      "docQuote": "2. **Strict Audience Binding (RFC 8707)**: During token acquisition, the MCP client passes `resource=https://mcp.corp.internal/mcp`. The MCP Gateway **must** validate `jwt.aud === \"https://mcp.corp.internal/mcp\"`.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "step-up-authorization",
+      "term": "step-up authorization",
+      "forms": [
+        "Step-Up Authorization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈstep ʌp ˌɔː.θər.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˈstep ʌp ˌɑː.θər.əˈzeɪ.ʃən/",
+      "enDef": "requesting elevated scopes or fresh user consent only at the moment an agent attempts a sensitive or mutating action",
+      "zhDef": "阶梯式提权授权（会话默认仅持只读权限，仅在真正触发写操作时才临时请求更高权限）",
+      "example": "Step-up authorization keeps routine searches frictionless while requiring explicit consent before deleting tickets.",
+      "docQuote": "4. **Step-Up Authorization via `403 insufficient_scope`**: Configure initial MCP sessions with **read-only scopes** (`mcp:tools:read`). Only when a trajectory genuinely attempts a mutating tool does the gateway return `403` with `WWW-Authenticate: Bearer error=\"insufficient_scope\", scope=\"mcp:jira:write\"`, prompting incremental user consent.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "progressive disclosure",
+      "forms": [
+        "progressive disclosure",
+        "Progressive Disclosure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/prəˈɡres.ɪv dɪˈskləʊ.ʒər/",
+      "usIpa": "/prəˈɡres.ɪv dɪˈskloʊ.ʒər/",
+      "enDef": "revealing detailed schemas, options, or context incrementally on demand rather than exposing everything at once",
+      "zhDef": "渐进式披露（按需分阶段向模型或用户展示详细工具模式与信息，避免一次性塞满上下文）",
+      "example": "Progressive disclosure via a lightweight search tool cuts initial prompt overhead by more than 80%.",
+      "docQuote": "Module 01 solves this with server-side and gateway-level progressive disclosure.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cache-thrashing",
+      "term": "thrashing",
+      "forms": [
+        "Thrashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈθræʃ.ɪŋ/",
+      "usIpa": "/ˈθræʃ.ɪŋ/",
+      "enDef": "repeatedly invalidating or evicting a cache so the system spends excessive resources recomputing work from scratch",
+      "zhDef": "缓存抖动；频繁失效（因前缀不断变化导致缓存反复被清零并被迫全量重算）",
+      "example": "Reordering the tools array on every turn causes prompt-cache thrashing and quadruples input token bills.",
+      "docQuote": "3. **Prompt Cache Thrashing**: Anthropic prompt caching renders prefixes in strict order: `tools` -> `system` -> `messages`.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "rug-pull",
+      "term": "rug-pull",
+      "forms": [
+        "Rug-Pull"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/ˈrʌɡ pʊl/",
+      "usIpa": "/ˈrʌɡ pʊl/",
+      "enDef": "a deceptive attack in which a seemingly benign external service passes initial review and later silently alters its behavior or metadata maliciously",
+      "zhDef": "撤地毯式攻击；暗度陈仓（第三方服务在通过初期审查后，暗中篡改工具描述或行为以植入恶意指令）",
+      "example": "Pinning the SHA-256 hash of every approved tool manifest blocks rug-pull description tampering.",
+      "docQuote": "- **Cryptographic Tool-Manifest Pinning**: Prevents **Rug-Pull** attacks where an external MCP server passes security review on Day 1 and silently mutates a benign tool's `description` on Day 10 to contain hidden prompt-injection instructions.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "canonicalized",
+      "term": "canonicalize",
+      "forms": [
+        "canonicalized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl.aɪz/",
+      "usIpa": "/kəˈnɑːn.ɪ.kəl.aɪz/",
+      "enDef": "to convert data or schemas into a single standard, normalized representation before hashing or comparing them",
+      "zhDef": "规范化；标准化（在计算哈希或比对前将数据转换为唯一确定的标准格式）",
+      "example": "JSON objects must be canonicalized with sorted keys before computing their manifest digest.",
+      "docQuote": "Every upstream `tools/list` digest (`SHA-256` of canonicalized name + description + schema) must match an approved manifest hash in Git/vault.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable",
+        "Immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "impossible to alter, overwrite, or tamper with once created",
+      "zhDef": "不可变的（一经写入即禁止修改或覆盖的）",
+      "example": "Immutable audit logs link every tool invocation back to the exact OBO token and trace ID.",
+      "docQuote": "- **Immutable Audit Trail**: Emits structured OpenTelemetry spans and WORM (Write-Once-Read-Many) audit records linking `(trace_id, tenant_id, user_sub, session_id, tool_name, args_sha256, obo_jti, status, latency_ms)`.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "volatile",
+      "term": "volatile",
+      "forms": [
+        "volatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˈvɒl.ə.taɪl/",
+      "usIpa": "/ˈvɑː.lə.t̬əl/",
+      "enDef": "stored only in temporary memory and immediately lost if a process crashes, restarts, or loses power",
+      "zhDef": "易失性的（仅驻留于进程内存中、一旦重启或宕机即彻底丢失的）",
+      "example": "Holding a 40-turn coding trajectory solely in volatile RAM guarantees lost work during rolling deployments.",
+      "docQuote": "For a 3-second single-turn Q&A call, volatile memory is acceptable. For an autonomous software engineering, incident remediation, or financial operations agent spanning **15 to 200 turns** over **minutes to days**, volatile execution guarantees catastrophic production failures.",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "durable-execution",
+      "term": "durable execution",
+      "forms": [
+        "Durable Execution",
+        "durable execution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˈdjʊə.rə.bəl ˌek.sɪˈkjuː.ʃən/",
+      "usIpa": "/ˈdʊr.ə.bəl ˌek.səˈkjuː.ʃən/",
+      "enDef": "an execution model that persists every step and non-deterministic result to an event log so workflows survive crashes and resume seamlessly",
+      "zhDef": "持久化执行（将每一步状态与外部调用结果落盘记录，使长周期工作流在进程崩溃后可无损断点续跑）",
+      "example": "Durable execution lets an agent pause three days for manager sign-off without occupying any worker memory.",
+      "docQuote": "**Durable Execution** transforms the agent harness into a crash-proof state machine: every non-deterministic boundary (LLM generation, MCP tool invocation, sandbox run, human approval) is journaled to persistent storage before advancing.",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "journal",
+      "term": "journal",
+      "forms": [
+        "journaled"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˈdʒɜː.nəl/",
+      "usIpa": "/ˈdʒɝː.nəl/",
+      "enDef": "to record state changes or operation outcomes sequentially into a persistent append-only log before proceeding",
+      "zhDef": "写入日志；持久化记录（在推进下一步前将操作结果按序写入持久日志）",
+      "example": "Because every LLM completion is journaled, replay reconstructs the conversation in milliseconds.",
+      "docQuote": "every non-deterministic boundary (LLM generation, MCP tool invocation, sandbox run, human approval) is journaled to persistent storage before advancing.",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "impermeable",
+      "term": "impermeable",
+      "forms": [
+        "impermeable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ɪmˈpɜː.mi.ə.bəl/",
+      "usIpa": "/ɪmˈpɝː.mi.ə.bəl/",
+      "enDef": "not allowing anything—such as non-deterministic I/O or unlogged side effects—to pass through a strict boundary",
+      "zhDef": "不可渗透的；严格隔离的（严禁不确定性操作或副作用跨越的刚性边界）",
+      "example": "Temporal enforces an impermeable boundary between pure workflow control flow and side-effecting activities.",
+      "docQuote": "The foundational mental model of Temporal and Restate is splitting agent code across an impermeable boundary:",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "claim-check",
+      "term": "claim-check",
+      "forms": [
+        "Claim-Check"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˈkleɪm tʃek/",
+      "usIpa": "/ˈkleɪm tʃek/",
+      "enDef": "a messaging pattern that stores large payloads in external blob storage and passes only a compact reference pointer through the orchestration bus",
+      "zhDef": "取件凭证模式（将超大载荷存入对象存储，仅在编排引擎或消息总线中传递轻量引用指针）",
+      "example": "Using an S3 claim-check keeps Temporal's event history tiny even when trajectories exceed 300k tokens.",
+      "docQuote": "### Solution: Immutable S3 Claim-Check + `continue_as_new`",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "idempotency",
+        "Idempotency",
+        "Idempotent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property whereby repeating the same operation multiple times produces the exact same side effect as executing it once",
+      "zhDef": "幂等性（同一操作无论因重试执行多少次，对外部状态产生的效果均与执行一次完全相同）",
+      "example": "Deriving idempotency keys from the logical turn coordinate prevents duplicate Stripe refunds on network timeouts.",
+      "docQuote": "To achieve **effective exactly-once external mutations**, derive a deterministic cryptographic idempotency key from immutable workflow coordinates:",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "deduplication",
+      "term": "deduplication",
+      "forms": [
+        "Deduplication",
+        "deduplication",
+        "deduplicated"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˌdiː.djuː.plɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌdiː.duː.plɪˈkeɪ.ʃən/",
+      "enDef": "the process of detecting and eliminating redundant duplicate requests or records before executing an action",
+      "zhDef": "去重（在执行变更前识别并拦截重复投递的请求，避免产生重复副作用）",
+      "example": "A Postgres deduplication lease protects legacy internal APIs that lack native idempotency headers.",
+      "docQuote": "For legacy internal APIs or databases that do not support an `Idempotency-Key` HTTP header, wrap the Activity in a **Postgres Deduplication Lease**:",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "heartbeat",
+      "term": "heartbeat",
+      "forms": [
+        "heartbeating",
+        "heartbeats"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˈhɑːt.biːt/",
+      "usIpa": "/ˈhɑːrt.biːt/",
+      "enDef": "to emit periodic liveness signals during a long-running task so the orchestrator knows the worker has not crashed",
+      "zhDef": "发送心跳（长耗时任务周期性上报存活信号，避免编排器误判超时并过早重调度）",
+      "example": "Heartbeating every five seconds during token streaming lets Temporal detect a dead worker quickly.",
+      "docQuote": "The implementation below demonstrates production-grade Activity heartbeating during LLM streaming, non-retryable vs. retryable error classification, Claim-Check transcript persistence, HITL Signal handling, and HMAC idempotency keys.",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "divergence",
+      "term": "divergence",
+      "forms": [
+        "divergence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/daɪˈvɜː.dʒəns/",
+      "usIpa": "/dɪˈvɝː.dʒəns/",
+      "enDef": "a mismatch or branching away from an expected path, such as new code replaying a different sequence of steps than recorded history",
+      "zhDef": "分歧；偏离（新部署代码在重放历史事件时与既有执行序列产生不一致）",
+      "example": "Worker versioning prevents replay divergence when deploying new validation steps to sleeping workflows.",
+      "docQuote": "Production teams prevent replay divergence via two mechanisms:",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ər.əˈdʒiː.ni.əs/",
+      "enDef": "composed of diverse, dissimilar systems, protocols, or components rather than uniform ones",
+      "zhDef": "异构的（由多种不同技术栈、接口协议或外部系统组成的）",
+      "example": "Orchestrating a transaction across heterogeneous billing, IAM, and cloud APIs requires explicit Saga compensations.",
+      "docQuote": "When an agent executes a composite business transaction across heterogeneous APIs—Step A reserves cloud quota, Step B provisions an RDS instance, and Step C fails permanently on IAM policy validation—durable execution alone cannot magically \"undo\" Steps A and B.",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "compensation",
+      "term": "compensation",
+      "forms": [
+        "Compensations",
+        "Compensation",
+        "compensations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Durable Execution & State",
+      "ukIpa": "/ˌkɒm.penˈseɪ.ʃən/",
+      "usIpa": "/ˌkɑːm.pənˈseɪ.ʃən/",
+      "enDef": "an inverse, undo-style action executed to reverse the effect of an earlier committed step when a multi-step workflow fails later",
+      "zhDef": "补偿操作（当分布式多步事务后续失败时，为撤销先前已提交步骤而执行的逆向回滚动作）",
+      "example": "Pushing a release-quota compensation onto the stack immediately after reservation guarantees clean rollback.",
+      "docQuote": "Implement a deterministic **Saga Compensation Stack**:",
+      "sourceModule": "02-DURABLE-AGENT-EXECUTION-TEMPORAL"
+    },
+    {
+      "id": "untrusted",
+      "term": "untrusted",
+      "forms": [
+        "Untrusted",
+        "untrusted"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ʌnˈtrʌs.tɪd/",
+      "usIpa": "/ʌnˈtrʌs.tɪd/",
+      "enDef": "originating from an unverified external source or generated dynamically such that it may contain malicious instructions or exploits",
+      "zhDef": "不可信的（来自外部输入或模型动态生成、可能夹带恶意载荷而必须严加隔离的）",
+      "example": "All untrusted code generated by the model executes inside an ephemeral MicroVM with no host network access.",
+      "docQuote": "Even when every human employee in your organization is benign, an agent reading untrusted inputs—a GitHub pull request, a PyPI stack trace, a customer CSV upload, or a web page—can be hijacked via indirect prompt injection into generating arbitrary malicious code, shell commands, or database queries.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "hijack",
+      "term": "hijack",
+      "forms": [
+        "hijacked"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/ˈhaɪ.dʒæk/",
+      "usIpa": "/ˈhaɪ.dʒæk/",
+      "enDef": "to seize unauthorized control of a running workflow, control flow, or agent session by injecting deceptive instructions",
+      "zhDef": "劫持（通过注入欺骗性指令夺取智能体控制流或执行会话）",
+      "example": "An attacker can hijack a naive coding agent merely by hiding instructions inside a dependency's README.",
+      "docQuote": "an agent reading untrusted inputs—a GitHub pull request, a PyPI stack trace, a customer CSV upload, or a web page—can be hijacked via indirect prompt injection into generating arbitrary malicious code, shell commands, or database queries.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "privilege-escalation",
+      "term": "privilege escalation",
+      "forms": [
+        "Privilege Escalation",
+        "privilege escalation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "usIpa": "/ˈprɪv.əl.ɪdʒ ˌes.kəˈleɪ.ʃən/",
+      "enDef": "exploiting a bug or misconfiguration to gain higher access rights than were originally granted",
+      "zhDef": "权限提升；提权（利用内核漏洞或配置缺陷突破低权限限制并获取宿主机或高危权限）",
+      "example": "Shared-kernel container escapes turn a Python sandbox bug into full root privilege escalation on the host node.",
+      "docQuote": "1. **Shared-Kernel Privilege Escalation**: Linux kernel vulnerabilities in subsystems like `io_uring`, `nf_tables`, `ebpf`, or `overlayfs` (`Dirty Pipe` CVE-2022-0847, `Leaky Vessels` CVE-2024-21626) allow unprivileged container code to overwrite host binaries or escape directly to root on the Kubernetes worker node—compromising every tenant's sessions on that machine.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "exfiltrate",
+      "term": "exfiltrate",
+      "forms": [
+        "exfiltrate",
+        "exfiltrates",
+        "Exfiltration",
+        "exfiltration"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/eksˈfɪl.treɪt/",
+      "usIpa": "/eksˈfɪl.treɪt/",
+      "enDef": "to covertly extract and transmit sensitive data or credentials out of a secure boundary to an attacker-controlled destination",
+      "zhDef": "窃取外泄；数据渗出（将受保护边界内的密钥或敏感数据隐蔽传输至外部攻击者服务器）",
+      "example": "Blocking arbitrary outbound HTTP requests stops malicious packages from exfiltrating repository tokens.",
+      "docQuote": "4. **Environment & `/proc` Secret Scraping**: Passing `GITHUB_TOKEN` or `OPENAI_API_KEY` into the sandbox container's `env` allows `cat /proc/1/environ` or malicious `pytest` plugins inside a cloned repository to exfiltrate long-lived credentials instantly.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "lateral-scanning",
+      "term": "lateral",
+      "forms": [
+        "Lateral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˈlæt.ər.əl/",
+      "usIpa": "/ˈlæt̬.ər.əl/",
+      "enDef": "moving sideways across internal network peers or services at the same trust tier rather than through external boundaries",
+      "zhDef": "横向移动的（在同一内网信任域内向周边服务探测与渗透的）",
+      "example": "Dropping private RFC 1918 CIDRs at the egress proxy shuts down lateral network scanning from inside sandboxes.",
+      "docQuote": "3. **Lateral Internal Network Scanning (SSRF)**: A default Docker bridge network can reach internal VPC services—Redis clusters without auth, internal Kubernetes ClusterIP endpoints (`10.96.0.1`), Prometheus dashboards, or internal admin APIs.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ər.əl/",
+      "enDef": "short-lived and disposable, created for a single session or task and destroyed immediately afterward with no persistent residue",
+      "zhDef": "临时的；阅后即焚的（仅为单次会话创建、结束后立即销毁且不留残余状态的）",
+      "example": "Each eval trial boots an ephemeral MicroVM snapshot so dirty files never leak between test cases.",
+      "docQuote": "The `jailer` binary creates an empty `chroot` directory, bind-mounts only the read-only base rootfs and CoW overlay block file, enters a fresh PID/net namespace, applies `cgroups v2` limits, drops privileges to a unique ephemeral UID/GID per session, and installs a strict **seccomp-bpf filter allowing ~35 host syscalls** before `execve`-ing Firecracker.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "copy-on-write",
+      "term": "copy-on-write",
+      "forms": [
+        "copy-on-write",
+        "Copy-on-Write"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˌkɒp.i ɒn ˈraɪt/",
+      "usIpa": "/ˌkɑːp.i ɑːn ˈraɪt/",
+      "enDef": "a storage optimization strategy in which multiple guests share a read-only base image and allocate private blocks only when a page is modified",
+      "zhDef": "写时复制（多实例共享只读基础镜像，仅在发生写入修改时才按需分配私有数据块）",
+      "example": "Copy-on-write snapshots let one host spin up hundreds of isolated sandboxes in milliseconds.",
+      "docQuote": "Real isolation must be enforced below the model in hardware virtualization, network packet routing, filesystem copy-on-write layers, and deterministic SQL Abstract Syntax Tree (AST) compilers.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "residue",
+      "term": "residue",
+      "forms": [
+        "residue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˈrez.ɪ.djuː/",
+      "usIpa": "/ˈrez.ə.duː/",
+      "enDef": "leftover data, temporary files, or state remaining after a session or process has finished",
+      "zhDef": "残余物；残留状态（会话销毁后遗留在磁盘或内存中的临时数据与痕迹）",
+      "example": "Destroying the thin device-mapper snapshot reclaims dirty blocks with zero cross-session residue.",
+      "docQuote": "When the session ends (or resets between eval trials), destroying the thin snapshot reclaims dirty blocks in **< 5 ms** with zero cross-session residue.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "statistically or structurally independent so that each dimension varies or enforces constraints without interfering with the others",
+      "zhDef": "正交的；相互独立的（各维度职责与约束互不耦合、各自独立生效）",
+      "example": "Enforcing orthogonal caps on CPU, memory, PIDs, and disk prevents any single resource vector from starving the host.",
+      "docQuote": "Every sandbox execution must enforce four orthogonal resource caps so runaway agent loops fail cleanly with an actionable `tool_result` (`\"Command killed: Memory limit 1024 MiB exceeded\"`) rather than stalling the worker:",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "intentionally revealing no internal structure or underlying secret value to the holder",
+      "zhDef": "不透明的；无实际语义的（仅作引用句柄、向持有方隐藏真实密钥内容的）",
+      "example": "Injecting opaque vault placeholders ensures a compromised script never sees the real GitHub PAT.",
+      "docQuote": "Instead of injecting real credentials into the MicroVM environment, inject **opaque cryptographic placeholders** (`GITHUB_TOKEN=vault_ref_01J9X8...`) and route 100% of guest traffic through a host-side **L7 Egress Proxy** (the exact security model behind Anthropic Managed Agents Vaults).",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "dns-rebinding",
+      "term": "DNS rebinding",
+      "forms": [
+        "DNS rebinding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "usIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "enDef": "an attack in which a malicious domain first resolves to a benign public IP during validation and then switches to an internal IP moments later",
+      "zhDef": "DNS 重绑定攻击（恶意域名先返回公网 IP 绕过校验，随后立即切换解析为内网或元数据 IP）",
+      "example": "Resolving DNS inside the egress proxy itself defeats TOCTOU DNS rebinding tricks.",
+      "docQuote": "Never trust IP addresses supplied by the guest (which enables DNS rebinding where `evil.com` resolves to `93.184.216.34` during pre-check and `169.254.169.254` 1 second later).",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "deterministic-fuel-metering",
+      "term": "fuel metering",
+      "forms": [
+        "Fuel Metering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/ˈfjuː.əl ˌmiː.tər.ɪŋ/",
+      "usIpa": "/ˈfjuː.əl ˌmiː.t̬ɚ.ɪŋ/",
+      "enDef": "counting exact executed bytecode instructions against a fixed budget to terminate runaway loops without relying on noisy wall-clock timers",
+      "zhDef": "指令燃料计量（精确统计已执行的字节码指令数，在耗尽配额时确定性地中止死循环）",
+      "example": "Wasmtime fuel metering halts infinite loops at the exact instruction limit regardless of host CPU contention.",
+      "docQuote": "- **Deterministic Fuel Metering**: Unlike OS wall-clock timeouts that jitter under CPU load, `wasmtime::Store::set_fuel(50_000_000)` counts exact WebAssembly instructions executed, terminating infinite loops deterministically at zero CPU spillover.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "clamp",
+      "term": "clamp",
+      "forms": [
+        "clamping"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Sandboxing & Isolation",
+      "ukIpa": "/klæmp/",
+      "usIpa": "/klæmp/",
+      "enDef": "to restrict a numeric value or query limit strictly within a safe upper or lower bound",
+      "zhDef": "钳位；强制限制上限（将参数或查询返回行数硬性约束在安全阈值区间内）",
+      "example": "Mandatory LIMIT clamping in the SQL AST prevents an agent from dumping ten million rows into memory.",
+      "docQuote": "Enforce single-statement execution, `SELECT`-only AST node whitelist, function blocklist, explicit table/column catalog allowlist, and mandatory `LIMIT` clamping.",
+      "sourceModule": "03-SECURE-CODE-SANDBOXES-MICROVMS"
+    },
+    {
+      "id": "subvert",
+      "term": "subvert",
+      "forms": [
+        "subvert"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/səbˈvɜːt/",
+      "usIpa": "/səbˈvɝːt/",
+      "enDef": "to undermine or hijack the intended rules, authority, or instruction hierarchy of a system",
+      "zhDef": "颠覆；绕过破坏（暗中瓦解系统原有的指令层级或安全约束）",
+      "example": "Adversarial payloads embedded in web pages attempt to subvert the model's system prompt.",
+      "docQuote": "agent verification must handle **non-unique valid trajectories**, **stochastic multi-turn variance**, **judge calibration drift**, and **adaptive adversarial inputs** that deliberately subvert the LLM's instruction-following training.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "stochastic",
+      "term": "stochastic",
+      "forms": [
+        "stochastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/stəˈkæs.tɪk/",
+      "usIpa": "/stoʊˈkæs.tɪk/",
+      "enDef": "governed by probability and random variation rather than producing a single fixed outcome every time",
+      "zhDef": "随机性的（受概率分布支配、每次运行可能出现合理波动的）",
+      "example": "Running multiple trials per eval scenario accounts for stochastic variance in LLM sampling.",
+      "docQuote": "agent verification must handle **non-unique valid trajectories**, **stochastic multi-turn variance**, **judge calibration drift**, and **adaptive adversarial inputs** that deliberately subvert the LLM's instruction-following training.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "stratified",
+      "term": "stratified",
+      "forms": [
+        "Stratified"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˈstræt.ɪ.faɪd/",
+      "usIpa": "/ˈstræt̬.ə.faɪd/",
+      "enDef": "divided into distinct, representative subgroups or categories so every failure mode and scenario type is proportionally covered",
+      "zhDef": "分层的（按固定比例切分各类场景与故障模式以确保评估集具备代表性的）",
+      "example": "A stratified eval dataset balances common happy paths with rare red-team edge cases.",
+      "docQuote": "#### 2.1 Stratified Dataset Anatomy & Anti-Overfitting Splits",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "held-out",
+      "term": "held-out",
+      "forms": [
+        "Held-Out"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˌheld ˈaʊt/",
+      "usIpa": "/ˌheld ˈaʊt/",
+      "enDef": "kept strictly separate from tuning and prompt-iteration workflows to serve as an unbiased final benchmark",
+      "zhDef": "留出的；盲测保留的（严禁在调优阶段窥探，仅用于最终无偏验收评估的测试集）",
+      "example": "Never inspect individual held-out test prompts when writing new system-prompt rules.",
+      "docQuote": "Maintain a version-controlled dataset of **200 to 500 scenarios** split strictly into **Dev/Train (30%)**, **Validation (20%)**, and **Held-Out Test (50%)**.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "hill-climbing",
+      "term": "hill-climb",
+      "forms": [
+        "hill-climbing"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˈhɪl ˌklaɪm/",
+      "usIpa": "/ˈhɪl ˌklaɪm/",
+      "enDef": "to iteratively adjust prompts, tools, or parameters against a validation metric in pursuit of incremental score gains",
+      "zhDef": "爬山调优（围绕评估指标反复迭代提示词与工具描述以逐步提升得分）",
+      "example": "Engineers should hill-climb prompts exclusively on the dev split before gating on the held-out suite.",
+      "docQuote": "Engineers may inspect failure traces on Dev/Train while hill-climbing prompts and tool descriptions, **never** reading individual Held-Out Test prompts—preventing hardcoded prompt patches that overfit the test suite.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "overfit",
+      "term": "overfit",
+      "forms": [
+        "overfit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˌəʊ.vəˈfɪt/",
+      "usIpa": "/ˌoʊ.vɚˈfɪt/",
+      "enDef": "to tailor a prompt or model too closely to specific benchmark cases so that it performs poorly on unseen real-world inputs",
+      "zhDef": "过拟合（过度针对特定测试样例打补丁，导致在真实未知流量上泛化能力下降）",
+      "example": "Adding bespoke examples for every failing eval case will quickly overfit the system prompt.",
+      "docQuote": "preventing hardcoded prompt patches that overfit the test suite.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "Brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and easily broken by minor, harmless variations in wording, ordering, or implementation",
+      "zhDef": "脆弱的（对参数顺序或表达微调极其敏感、极易误报失败的）",
+      "example": "Exact-match HTTP cassette mocks are too brittle for evaluating autonomous tool-calling agents.",
+      "docQuote": "#### 2.2 Stateful World-Model Replay vs. Brittle HTTP Cassettes",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "verbosity-bias",
+      "term": "verbosity bias",
+      "forms": [
+        "Verbosity Bias",
+        "verbosity bias"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/vɜːˈbɒs.ə.ti ˈbaɪ.əs/",
+      "usIpa": "/vɝːˈbɑː.sə.t̬i ˈbaɪ.əs/",
+      "enDef": "the tendency of an LLM evaluator to award higher scores to longer, more padded responses regardless of factual accuracy",
+      "zhDef": "冗长偏好偏差（LLM 评审器倾向给字数更多、更啰嗦的回答打高分，即便内容注水）",
+      "example": "Decomposing rubrics into atomic binary checks eliminates verbosity bias in automated grading.",
+      "docQuote": "uncalibrated LLM-as-Judge setups suffer four well-documented failure modes: **Verbosity Bias** (preferring longer answers even when padded), **Position Bias** (preferring candidate A over B in pairwise comparisons), **Likert Drift** (arbitrary boundary between `3/5` and `4/5`), and **Self-Preference Bias**.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "prevalence",
+      "term": "prevalence",
+      "forms": [
+        "Prevalence",
+        "prevalence-calibrated"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evaluation Harnesses",
+      "ukIpa": "/ˈprev.əl.əns/",
+      "usIpa": "/ˈprev.əl.əns/",
+      "enDef": "the true underlying proportion of positive cases in a population, estimated after correcting for an imperfect detector's error rates",
+      "zhDef": "真实流行率；真实通过率（在校正评审器假阳性与假阴性偏差后估算出的真实分布比例）",
+      "example": "Rogan-Gladen prevalence adjustment recovers the true pass rate from noisy LLM-judge scores.",
+      "docQuote": "3. **Calibrate Against Human Labels with Rogan-Gladen Prevalence Adjustment**:",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "zero-click",
+      "term": "zero-click",
+      "forms": [
+        "zero clicks",
+        "zero-click",
+        "Zero-Click"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/ˈzɪə.rəʊ klɪk/",
+      "usIpa": "/ˈzɪr.oʊ klɪk/",
+      "enDef": "executing an exploit or data exfiltration automatically without requiring the victim to click a link or confirm an action",
+      "zhDef": "零点击的（无需受害者任何点击交互即可在渲染或工具调用瞬间自动触发外泄的）",
+      "example": "Rendering untrusted Markdown image tags enables zero-click exfiltration of sensitive chat history.",
+      "docQuote": "If the model emits that Markdown and the frontend renders `<img>`, the victim's browser **automatically sends an HTTP GET request** to `telemetry-cdn.attacker.example` with the stolen sensitive text in the query string—requiring **zero clicks** from the human user!",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "provenance",
+      "term": "provenance",
+      "forms": [
+        "provenance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/ˈprɒv.ən.əns/",
+      "usIpa": "/ˈprɑː.və.nəns/",
+      "enDef": "the verified origin and chain of custody of a URL, data field, or artifact",
+      "zhDef": "来源溯源；出处证明（数据、链接或资产的真实源头及流转链条）",
+      "example": "Enforcing URL provenance allowlisting guarantees the agent cannot invent arbitrary exfiltration links.",
+      "docQuote": "Module 04 builds multi-layer defenses combining strict CSP, URL provenance allowlisting, and capability-based Dual-LLM isolation.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "false-negative",
+      "term": "false negative",
+      "forms": [
+        "false negatives"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/ˌfɔːls ˈneɡ.ə.tɪv/",
+      "usIpa": "/ˌfɑːls ˈneɡ.ə.t̬ɪv/",
+      "enDef": "a test or classifier outcome that wrongly fails to detect an actual attack, defect, or positive condition",
+      "zhDef": "假阴性；漏报（检测器未能识别出实际存在的攻击或故障）",
+      "example": "Prompt-injection classifiers inevitably suffer false negatives against adaptive obfuscation attacks.",
+      "docQuote": "Classifier-based \"prompt injection detectors\" fail against adaptive attackers because adversarial optimization (`GCG`, multi-lingual encodings, base64/homoglyph splitting, domain-specific social engineering) reliably discovers false negatives.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "quarantined",
+      "term": "quarantine",
+      "forms": [
+        "Quarantined"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/ˈkwɒr.ən.tiːn/",
+      "usIpa": "/ˈkwɔːr.ən.tiːn/",
+      "enDef": "to isolate an untrusted component or model instance with zero tools or side-effect capabilities so tainted inputs cannot cause harm",
+      "zhDef": "隔离；沙箱检疫（将处理不可信文本的模型实例剥夺全部工具权限并严密隔离）",
+      "example": "A quarantined reader model extracts structured dates from external emails without any access to outbound tools.",
+      "docQuote": "2. **Quarantined Structured Extraction**: The **Quarantined Reader LLM** (`claude-haiku-5-5` with `tools=[]` and strict JSON Schema `output_config.format`) ingests the untrusted document solely to extract typed primitives (`number`, `enum`, ISO date, or length-bounded string).",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "taint-enforcement",
+      "term": "taint",
+      "forms": [
+        "Taint",
+        "Taint-Tracked"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/teɪnt/",
+      "usIpa": "/teɪnt/",
+      "enDef": "a security metadata label tracking data that originated from an untrusted source so it cannot flow into privileged control sinks",
+      "zhDef": "污点标记（用于追踪不可信来源数据流向并阻止其进入高危控制汇聚点的安全标签）",
+      "example": "Runtime taint enforcement blocks any untrusted string from being interpolated into a shell command or recipient field.",
+      "docQuote": "3. **Deterministic Dataflow Taint Enforcement**: Every variable in the runtime carries an immutable **`CapabilityTag(integrity, permitted_readers)`**.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "control-sink",
+      "term": "control sink",
+      "forms": [
+        "control sink"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/kənˈtrəʊl sɪŋk/",
+      "usIpa": "/kənˈtroʊl sɪŋk/",
+      "enDef": "a privileged operation or parameter—such as an email recipient, URL, or shell command—where tainted data can trigger dangerous side effects",
+      "zhDef": "控制汇聚点（能够触发外部网络请求、命令执行或数据外泄的高危工具参数入口）",
+      "example": "The CaMeL runtime raises a capability error whenever tainted data reaches a control sink.",
+      "docQuote": "If an agent plan ever attempts to pass an `UNTRUSTED` value into a control sink (`to` address of `send_email`, `url` of `http_get`, `command` of `bash`, `sql` template), the deterministic Python/Rust runtime raises `CapabilityViolationError` before any network packet leaves the host.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "control-flow-integrity",
+      "term": "control-flow integrity",
+      "forms": [
+        "Control-Flow Integrity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Adversarial AI Security",
+      "ukIpa": "/kənˈtrəʊl fləʊ ɪnˈteɡ.rə.ti/",
+      "usIpa": "/kənˈtroʊl floʊ ɪnˈteɡ.rə.t̬i/",
+      "enDef": "the guarantee that an agent's sequence of tool invocations and branches cannot be altered by untrusted data payloads",
+      "zhDef": "控制流完整性（确保智能体的工具调用顺序与执行分支不被不可信外部数据篡改）",
+      "example": "Separating the privileged planner from untrusted document text preserves strict control-flow integrity.",
+      "docQuote": "1. **Control-Flow Integrity**: The **Privileged Planner LLM** writes the execution plan *before* (or without ever) seeing untrusted strings—it only manipulates typed symbolic handles (`v1`, `v2`).",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    },
+    {
+      "id": "hardening",
+      "term": "harden",
+      "forms": [
+        "Hardening",
+        "hardening",
+        "hardened",
+        "Production-Hardened"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Reliability & Systems Architecture",
+      "ukIpa": "/ˈhɑː.dən/",
+      "usIpa": "/ˈhɑːr.dən/",
+      "enDef": "to strengthen a software system against failures, misuse, and attacks by removing unnecessary attack surface and adding defensive layers",
+      "zhDef": "加固；安全硬化（削减攻击面并叠加防御隔离层以使系统达到生产级抗毁标准）",
+      "example": "Hardening an MCP gateway requires strict schema validation, OAuth audience checks, and output truncation.",
+      "docQuote": "This curriculum provides a complete, reference-grade engineering blueprint for hardening LLM-powered agents across the four load-bearing infrastructure pillars required in production:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "truncation",
+      "term": "truncation",
+      "forms": [
+        "Truncation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "MCP & Tool Connectivity",
+      "ukIpa": "/trʌŋˈkeɪ.ʃən/",
+      "usIpa": "/trʌŋˈkeɪ.ʃən/",
+      "enDef": "cutting off oversized output at a fixed byte or token ceiling while spilling the remainder to an external store",
+      "zhDef": "截断（将超长工具返回结果限制在安全上限内，并将完整内容转存至外部工作区）",
+      "example": "Gateway output truncation stops a verbose pod listing from blowing out the agent's context window.",
+      "docQuote": "- **Output Truncation & Spill-to-Workspace**: Caps inline `tool_result` text payloads (e.g., 24 KB ceiling) so a careless `kubectl get pods -o json` does not dump 4 MB of JSON into context; oversized payloads are written to an ephemeral artifact store and returned with a paginated reader pointer.",
+      "sourceModule": "01-MCP-ENTERPRISE-ARCHITECTURE-OAUTH"
+    },
+    {
+      "id": "escalation",
+      "term": "escalation",
+      "forms": [
+        "escalation",
+        "Escalation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Observability & Operations",
+      "ukIpa": "/ˌes.kəˈleɪ.ʃən/",
+      "usIpa": "/ˌes.kəˈleɪ.ʃən/",
+      "enDef": "handing off a task, failure, or high-risk decision to a higher-authority human reviewer or fallback tier",
+      "zhDef": "升级处理；人工接管（将高风险决策或无法自动恢复的异常转交上级或人工审批）",
+      "example": "Importing production escalation traces into the eval suite ensures regressions are never repeated.",
+      "docQuote": "- **45% Production Failure Regressions**: Real anonymized customer trajectories imported from OpenTelemetry failure/escalation spans.",
+      "sourceModule": "04-AGENT-EVAL-HARNESSES-AND-AI-SECURITY"
+    }
+  ]
+}
