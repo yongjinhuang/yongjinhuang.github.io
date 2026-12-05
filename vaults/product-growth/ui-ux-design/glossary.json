@@ -1,0 +1,1269 @@
+{
+  "category": "ui-ux-design",
+  "title": "UI/UX Design Glossary",
+  "description": "Cambridge-grade bilingual lexicon of visual hierarchy, information architecture, color systems, typography, accessibility, design tokens, and heuristic evaluation.",
+  "entries": [
+    {
+      "id": "iterative",
+      "term": "iterative",
+      "forms": [
+        "iterative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Design Process & Methodology",
+      "ukIpa": "/ˈɪt.ər.ə.tɪv/",
+      "usIpa": "/ˈɪt̬.ə.reɪ.t̬ɪv/",
+      "enDef": "involving a repeated cycle of testing, feedback, and refinement in order to progressively improve a design or solution",
+      "zhDef": "迭代的；反复改进的（通过持续测试与反馈循环逐步优化设计）",
+      "example": "Product design is an iterative discipline where usability findings routinely reshape earlier architectural assumptions.",
+      "docQuote": "The most important thing to internalize: **design is iterative**.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "front-load",
+      "term": "front-load",
+      "forms": [
+        "Front-load"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "professional",
+      "domain": "Content Strategy & Scannability",
+      "ukIpa": "/ˈfrʌnt.ləʊd/",
+      "usIpa": "/ˈfrʌnt.loʊd/",
+      "enDef": "to place the most critical information or primary value proposition at the very beginning of a page, section, or sentence",
+      "zhDef": "前置重点；将核心信息置于最前端（便于用户快速扫读）",
+      "example": "Because readers scan rather than read every word, writers should front-load key takeaways in headings and opening sentences.",
+      "docQuote": "Front-load important information. Do not bury the lead.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "bury-the-lead",
+      "term": "bury the lead",
+      "forms": [
+        "bury the lead"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Design Discourse & Idioms",
+      "ukIpa": "/ˌber.i ðə ˈliːd/",
+      "usIpa": "/ˌber.i ðə ˈliːd/",
+      "enDef": "to hide or delay the most important point of a message or interface beneath secondary details or preamble",
+      "zhDef": "把重点埋在后面；喧宾夺主（未能第一时间呈现核心信息）",
+      "example": "Placing a three-paragraph company history above the primary call to action is a classic way to bury the lead.",
+      "docQuote": "Front-load important information. Do not bury the lead.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "cram",
+      "term": "cram sth into sth",
+      "forms": [
+        "cramming"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/kræm/",
+      "usIpa": "/kræm/",
+      "enDef": "to force too many elements, widgets, or pieces of text into an overly small space, resulting in visual clutter",
+      "zhDef": "硬塞；把过多内容挤进有限空间",
+      "example": "Cramming twelve filter controls into a narrow sidebar makes the dashboard feel claustrophobic.",
+      "docQuote": "The most common mistake developers make in design is cramming too much into too little space.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "whitespace",
+      "term": "whitespace",
+      "forms": [
+        "Whitespace"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/ˈwaɪt.speɪs/",
+      "usIpa": "/ˈwaɪt.speɪs/",
+      "enDef": "unoccupied space between and around interface elements that provides visual breathing room and establishes grouping",
+      "zhDef": "留白；负空间（界面元素之间的空白区域，用于建立分组与呼吸感）",
+      "example": "Generous whitespace around the pricing tiers draws the eye directly to the recommended plan.",
+      "docQuote": "Whitespace is not wasted space. It is a design element that provides breathing room, establishes groupings, and directs attention.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "articulate",
+      "term": "articulate",
+      "forms": [
+        "articulating"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Design Discourse & Idioms",
+      "ukIpa": "/ɑːˈtɪk.jə.leɪt/",
+      "usIpa": "/ɑːrˈtɪk.jə.leɪt/",
+      "enDef": "to express an idea, rationale, or design tradeoff clearly and coherently in words",
+      "zhDef": "清晰地表达；阐明（设计意图或权衡取舍）",
+      "example": "In senior frontend interviews, articulating why you chose a drawer over a modal matters as much as the implementation.",
+      "docQuote": "Practice articulating the intent behind your choices.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "persona",
+      "term": "persona",
+      "forms": [
+        "persona"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "User Research & Discovery",
+      "ukIpa": "/pəˈsəʊ.nə/",
+      "usIpa": "/pərˈsoʊ.nə/",
+      "enDef": "a research-backed fictional profile representing a key user segment, summarizing their goals, behaviors, and pain points",
+      "zhDef": "用户画像（基于调研提炼的典型用户角色模型）",
+      "example": "Our primary persona is a time-pressed hiring manager who evaluates twenty developer portfolios in ten minutes.",
+      "docQuote": "A persona is a fictional but research-based representation of a user segment. It synthesizes interview and survey data into a memorable archetype.",
+      "sourceModule": "01-USER-RESEARCH"
+    },
+    {
+      "id": "archetype",
+      "term": "archetype",
+      "forms": [
+        "archetype"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "User Research & Discovery",
+      "ukIpa": "/ˈɑː.kɪ.taɪp/",
+      "usIpa": "/ˈɑːr.kə.taɪp/",
+      "enDef": "a quintessential, representative model of a person or thing from which variations are derived",
+      "zhDef": "原型；典型范例",
+      "example": "Rather than designing for edge cases first, the team anchored the onboarding flow around three core user archetypes.",
+      "docQuote": "It synthesizes interview and survey data into a memorable archetype.",
+      "sourceModule": "01-USER-RESEARCH"
+    },
+    {
+      "id": "empathy-map",
+      "term": "empathy map",
+      "forms": [
+        "empathy map"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "User Research & Discovery",
+      "ukIpa": "/ˈem.pə.θi mæp/",
+      "usIpa": "/ˈem.pə.θi mæp/",
+      "enDef": "a collaborative visualization organized into quadrants—what a user says, thinks, does, and feels—to build shared user understanding",
+      "zhDef": "同理心地图（从“说、想、做、感”四个维度梳理用户体验的调研工具）",
+      "example": "Building an empathy map revealed that users claimed to want advanced filters while actually feeling overwhelmed by them.",
+      "docQuote": "An empathy map captures what a user **says**, **thinks**, **does**, and **feels** during a specific experience.",
+      "sourceModule": "01-USER-RESEARCH"
+    },
+    {
+      "id": "think-aloud-protocol",
+      "term": "think-aloud protocol",
+      "forms": [
+        "Think-aloud protocol"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "User Research & Discovery",
+      "ukIpa": "/ˈθɪŋk əˌlaʊd ˈprəʊ.tə.kɒl/",
+      "usIpa": "/ˈθɪŋk əˌlaʊd ˈproʊ.t̬ə.kɑːl/",
+      "enDef": "a usability testing technique in which participants continuously verbalize their thoughts and expectations while completing tasks",
+      "zhDef": "出声思考法（可用性测试中让受试者实时口述心理活动的协议）",
+      "example": "Using the think-aloud protocol uncovered that three out of five testers misinterpreted the export icon as a share button.",
+      "docQuote": "3. **Think-aloud protocol**: Ask users to narrate their thought process",
+      "sourceModule": "01-USER-RESEARCH"
+    },
+    {
+      "id": "usability-testing",
+      "term": "usability testing",
+      "forms": [
+        "Usability testing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "design",
+      "domain": "User Research & Discovery",
+      "ukIpa": "/ˌjuː.zəˈbɪl.ə.ti ˈtes.tɪŋ/",
+      "usIpa": "/ˌjuː.zəˈbɪl.ə.ti ˈtes.tɪŋ/",
+      "enDef": "the empirical evaluation of a product by observing representative users attempting realistic tasks",
+      "zhDef": "可用性测试（通过观察真实用户执行任务来发现交互问题的评估方法）",
+      "example": "Even an afternoon of informal usability testing with five participants reveals the majority of severe navigation flaws.",
+      "docQuote": "Usability testing observes real users attempting real tasks with your product. It is the single most effective way to find design problems.",
+      "sourceModule": "01-USER-RESEARCH"
+    },
+    {
+      "id": "information-architecture",
+      "term": "information architecture",
+      "forms": [
+        "Information Architecture"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Information Architecture",
+      "ukIpa": "/ˌɪn.fəˈmeɪ.ʃən ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ˌɪn.fərˈmeɪ.ʃən ˈɑːr.kə.tek.tʃər/",
+      "enDef": "the structural organization, labeling, and navigation design of content within a digital product so users can find what they need",
+      "zhDef": "信息架构（组织、命名与连接内容结构以帮助用户高效定位信息的学科）",
+      "example": "Reworking the documentation site's information architecture cut support tickets for missing API guides in half.",
+      "docQuote": "Information Architecture (IA) is the structural design of shared information environments.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "mutual-exclusivity",
+      "term": "mutual exclusivity",
+      "forms": [
+        "Mutual exclusivity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Information Architecture",
+      "ukIpa": "/ˌmjuː.tʃu.əl ˌek.skluːˈsɪv.ə.ti/",
+      "usIpa": "/ˌmjuː.tʃu.əl ˌek.skluːˈsɪv.ə.t̬i/",
+      "enDef": "the property of categories or states being completely distinct so that no item belongs to more than one category at the same time",
+      "zhDef": "互斥性（分类之间互不重叠、每项内容都有唯一归属的原则）",
+      "example": "Enforcing mutual exclusivity across top-level navigation items prevents users from guessing between two overlapping menus.",
+      "docQuote": "1. **Mutual exclusivity**: Categories should not overlap. A piece of content should have one clear home.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "progressive disclosure",
+      "forms": [
+        "Progressive disclosure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Information Architecture",
+      "ukIpa": "/prəˈɡres.ɪv dɪˈskləʊ.ʒər/",
+      "usIpa": "/prəˈɡres.ɪv dɪˈskloʊ.ʒər/",
+      "enDef": "an interaction pattern that defers secondary options and advanced details to later screens or expandable sections to keep the initial view simple",
+      "zhDef": "渐进式披露（先呈现核心选项，按需再展开次要或高级细节的设计策略）",
+      "example": "Using progressive disclosure in the export dialog keeps novice users unconfused while still offering power-user flags.",
+      "docQuote": "3. **Progressive disclosure**: Show the minimum needed at each level, with the ability to drill deeper.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "card-sorting",
+      "term": "card sorting",
+      "forms": [
+        "Card sorting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Information Architecture",
+      "ukIpa": "/ˈkɑːd ˌsɔː.tɪŋ/",
+      "usIpa": "/ˈkɑːrd ˌsɔːr.t̬ɪŋ/",
+      "enDef": "a user research technique where participants group labeled topic cards into categories that make intuitive sense to them",
+      "zhDef": "卡片分类法（让用户将内容卡片归类并命名以验证信息架构的研究方法）",
+      "example": "An open card sorting study showed that customers expected billing invoices under Account rather than Reports.",
+      "docQuote": "Card sorting is a research method where users organize content into groups that make sense to them.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "mental-model",
+      "term": "mental model",
+      "forms": [
+        "mental model",
+        "mental models"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Information Architecture",
+      "ukIpa": "/ˈmen.təl ˈmɒd.əl/",
+      "usIpa": "/ˈmen.t̬əl ˈmɑː.dəl/",
+      "enDef": "a user's internal belief about how a system works, shaped by prior experience with similar tools and real-world conventions",
+      "zhDef": "心智模型（用户基于过往经验对系统运作方式形成的内在预期）",
+      "example": "When a web app's undo shortcut matches users' existing mental models, onboarding friction drops dramatically.",
+      "docQuote": "A mental model is how a user _expects_ something to work, based on their prior experience. Good IA aligns with users' existing mental models rather than forcing them to learn a new one.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "taxonomy",
+      "term": "taxonomy",
+      "forms": [
+        "taxonomy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Information Architecture",
+      "ukIpa": "/tækˈsɒn.ə.mi/",
+      "usIpa": "/tækˈsɑː.nə.mi/",
+      "enDef": "a formal classification scheme that defines controlled terms and hierarchical or faceted relationships among content items",
+      "zhDef": "分类法；分类体系（定义内容类别与层级关系的规范词表）",
+      "example": "A faceted taxonomy lets visitors filter portfolio projects simultaneously by technology stack, role, and year.",
+      "docQuote": "A taxonomy is a classification system for your content. It defines the vocabulary and relationships between categories.",
+      "sourceModule": "02-INFORMATION-ARCHITECTURE"
+    },
+    {
+      "id": "wireframe",
+      "term": "wireframe",
+      "forms": [
+        "Wireframes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Wireframing & Prototyping",
+      "ukIpa": "/ˈwaɪə.freɪm/",
+      "usIpa": "/ˈwaɪr.freɪm/",
+      "enDef": "a stripped-down schematic layout of an interface showing structure, content priority, and flow without final visual styling",
+      "zhDef": "线框图（聚焦布局结构与信息优先级的低保真界面草图）",
+      "example": "Reviewing grayscale wireframes early kept stakeholders focused on navigation flow instead of arguing over button colors.",
+      "docQuote": "Wireframes and prototypes exist on a spectrum from low to high fidelity. Each level serves a different purpose and is appropriate at different stages.",
+      "sourceModule": "03-WIREFRAMING-PROTOTYPING"
+    },
+    {
+      "id": "fidelity",
+      "term": "fidelity",
+      "forms": [
+        "fidelity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Wireframing & Prototyping",
+      "ukIpa": "/fɪˈdel.ə.ti/",
+      "usIpa": "/fəˈdel.ə.t̬i/",
+      "enDef": "the degree of visual polish, real content, and interactive realism present in a wireframe or prototype",
+      "zhDef": "保真度（原型在视觉细节、真实内容与交互上的还原程度）",
+      "example": "Matching prototype fidelity to the current decision prevents teams from wasting days polishing pixels on an unproven flow.",
+      "docQuote": "Wireframes and prototypes exist on a spectrum from low to high fidelity. Each level serves a different purpose and is appropriate at different stages.",
+      "sourceModule": "03-WIREFRAMING-PROTOTYPING"
+    },
+    {
+      "id": "tangible",
+      "term": "tangible",
+      "forms": [
+        "tangible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Wireframing & Prototyping",
+      "ukIpa": "/ˈtæn.dʒə.bəl/",
+      "usIpa": "/ˈtæn.dʒə.bəl/",
+      "enDef": "concrete, perceptible, and testable rather than purely abstract or theoretical",
+      "zhDef": "有形的；切实可见可测的",
+      "example": "A clickable prototype gives product managers something tangible to react to before engineering writes a single migration.",
+      "docQuote": "Wireframing and prototyping are the processes of translating ideas into tangible, testable artifacts before investing in full development.",
+      "sourceModule": "03-WIREFRAMING-PROTOTYPING"
+    },
+    {
+      "id": "mockup",
+      "term": "mockup",
+      "forms": [
+        "mockups"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "design",
+      "domain": "Wireframing & Prototyping",
+      "ukIpa": "/ˈmɒk.ʌp/",
+      "usIpa": "/ˈmɑːk.ʌp/",
+      "enDef": "a static, high-fidelity visual representation of a finished screen showing final typography, color, imagery, and spacing",
+      "zhDef": "高保真视觉稿（包含最终配色、字体与间距的静态界面设计稿）",
+      "example": "Once the mid-fi layout was approved, the designer produced desktop and mobile mockups for stakeholder sign-off.",
+      "docQuote": "Hi-fi wireframes (often called mockups at this stage) include final visual design: real colors, typography, imagery, and pixel-accurate spacing.",
+      "sourceModule": "03-WIREFRAMING-PROTOTYPING"
+    },
+    {
+      "id": "visual-hierarchy",
+      "term": "visual hierarchy",
+      "forms": [
+        "Visual hierarchy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/ˈvɪʒ.u.əl ˈhaɪə.rɑː.ki/",
+      "usIpa": "/ˈvɪʒ.u.əl ˈhaɪ.rɑːr.ki/",
+      "enDef": "the deliberate ordering of visual elements by size, contrast, color, and position so users perceive importance in sequence",
+      "zhDef": "视觉层级（通过大小、对比度、色彩与位置引导视线浏览顺序的编排）",
+      "example": "Clear visual hierarchy ensures visitors read the headline, scan the value proposition, and notice the primary CTA within three seconds.",
+      "docQuote": "Visual hierarchy is the arrangement of elements in order of importance, guiding users",
+      "sourceModule": "04-VISUAL-HIERARCHY-LAYOUT"
+    },
+    {
+      "id": "cognitive-overload",
+      "term": "cognitive overload",
+      "forms": [
+        "cognitive overload"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ˈəʊ.və.ləʊd/",
+      "usIpa": "/ˈkɑːɡ.nə.t̬ɪv ˈoʊ.vɚ.loʊd/",
+      "enDef": "a state of mental exhaustion that occurs when an interface presents more competing stimuli or choices than working memory can process",
+      "zhDef": "认知过载（界面信息或选项过多导致用户工作记忆不堪重负的状态）",
+      "example": "Giving every secondary button the same bright accent color as the primary action induces immediate cognitive overload.",
+      "docQuote": "clear hierarchy, users experience cognitive overload. With a strong hierarchy and",
+      "sourceModule": "04-VISUAL-HIERARCHY-LAYOUT"
+    },
+    {
+      "id": "proximity",
+      "term": "proximity",
+      "forms": [
+        "proximity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/prɒkˈsɪm.ə.ti/",
+      "usIpa": "/prɑːkˈsɪm.ə.t̬i/",
+      "enDef": "a Gestalt principle stating that elements positioned close to one another are perceived as belonging to a single functional group",
+      "zhDef": "邻近性（格式塔原则之一：距离相近的元素会被感知为同一组）",
+      "example": "Tightening the gap between a form label and its input while widening the gap between fields leverages proximity cleanly.",
+      "docQuote": "In the right example, each label-input-helper group is visually bound by proximity.",
+      "sourceModule": "04-VISUAL-HIERARCHY-LAYOUT"
+    },
+    {
+      "id": "arbitrary",
+      "term": "arbitrary",
+      "forms": [
+        "arbitrary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Visual Hierarchy & Layout",
+      "ukIpa": "/ˈɑː.bɪ.trər.i/",
+      "usIpa": "/ˈɑːr.bə.trer.i/",
+      "enDef": "appearing to be chosen at random without an underlying rule, grid, or consistent system",
+      "zhDef": "随意的；武断的（缺乏统一栅格或规律支撑的）",
+      "example": "Mixing 13px, 17px, and 22px margins on the same card grid makes the layout look arbitrary and unpolished.",
+      "docQuote": "Every element on a page should align to at least one other element. Misaligned\nelements feel arbitrary and erode trust.",
+      "sourceModule": "04-VISUAL-HIERARCHY-LAYOUT"
+    },
+    {
+      "id": "legible",
+      "term": "legible",
+      "forms": [
+        "legible"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈledʒ.ə.bəl/",
+      "usIpa": "/ˈledʒ.ə.bəl/",
+      "enDef": "clear enough in letterform design and contrast that individual characters can be easily distinguished and read",
+      "zhDef": "清晰易辨的（字形与对比度足够明确，便于识别单个字符）",
+      "example": "Typefaces with open counters and generous x-heights remain legible even at 12px caption sizes.",
+      "docQuote": "legible, readable, and visually appealing. In web design, typography carries",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "baseline",
+      "term": "baseline",
+      "forms": [
+        "Baseline"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈbeɪs.laɪn/",
+      "usIpa": "/ˈbeɪs.laɪn/",
+      "enDef": "the invisible horizontal line upon which most letters sit in a line of text, with only descenders extending below it",
+      "zhDef": "基线（西文字体中绝大多数字母底部对齐的基准水平线）",
+      "example": "Aligning inline icons to the text baseline prevents buttons from looking vertically off-center.",
+      "docQuote": "- **Baseline**: The invisible line where letters sit",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "kerning",
+      "term": "kerning",
+      "forms": [
+        "Kerning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈkɜː.nɪŋ/",
+      "usIpa": "/ˈkɝː.nɪŋ/",
+      "enDef": "the optical adjustment of horizontal space between specific pairs of adjacent characters to achieve balanced visual rhythm",
+      "zhDef": "字偶距调整（针对特定字母组合如 AV、To 进行的局部间距微调）",
+      "example": "Poor kerning in large display headings often leaves awkward gaps between capital A and V.",
+      "docQuote": "- **Kerning**: Spacing between specific letter pairs",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "leading",
+      "term": "leading",
+      "forms": [
+        "Leading"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈled.ɪŋ/",
+      "usIpa": "/ˈled.ɪŋ/",
+      "enDef": "the vertical distance between successive baselines of text, implemented in CSS via line-height",
+      "zhDef": "行距（相邻两行文字基线之间的垂直间距，对应 CSS 的 line-height）",
+      "example": "Body copy generally needs looser leading around 1.5, whereas tight headlines look sharper at 1.15.",
+      "docQuote": "- **Leading**: Vertical space between lines of text (CSS: `line-height`)",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "type-scale",
+      "term": "type scale",
+      "forms": [
+        "type scale"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈtaɪp skeɪl/",
+      "usIpa": "/ˈtaɪp skeɪl/",
+      "enDef": "a harmonious progression of font sizes generated by multiplying a base size by a consistent mathematical ratio",
+      "zhDef": "字体比例尺；字号阶梯（按固定数学比例生成的协调字号序列）",
+      "example": "Adopting a 1.25 major-third type scale eliminated guesswork when sizing headings across marketing and app views.",
+      "docQuote": "A type scale is a set of harmoniously related font sizes derived from a",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "x-height",
+      "term": "x-height",
+      "forms": [
+        "x-height"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "design",
+      "domain": "Typography & Readability",
+      "ukIpa": "/ˈeks.haɪt/",
+      "usIpa": "/ˈeks.haɪt/",
+      "enDef": "the vertical height of lowercase letters without ascenders or descenders, such as 'x', which strongly affects perceived size and legibility",
+      "zhDef": "x 字高（小写字母 x 的主体高度，直接影响字体的视觉大小与小字号可读性）",
+      "example": "Interface fonts like Inter rely on a generous x-height so 13px labels stay crisp on dense dashboards.",
+      "docQuote": "**Why x-height matters:** Fonts with a taller x-height (like Roboto, Inter) appear",
+      "sourceModule": "05-TYPOGRAPHY"
+    },
+    {
+      "id": "hue",
+      "term": "hue",
+      "forms": [
+        "Hue"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/hjuː/",
+      "usIpa": "/hjuː/",
+      "enDef": "the pure pigment attribute of a color—such as red, blue, or green—represented as an angle from 0 to 360 degrees on the color wheel",
+      "zhDef": "色相（色彩的基本属性，在色轮上以 0–360 度表示）",
+      "example": "Keeping the hue fixed at 220 degrees while varying lightness produces a cohesive blue ramp from 50 to 950.",
+      "docQuote": "HSL (Hue, Saturation, Lightness) is the most intuitive color model for UI work",
+      "sourceModule": "06-COLOR-SYSTEMS"
+    },
+    {
+      "id": "saturation",
+      "term": "saturation",
+      "forms": [
+        "Saturation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "enDef": "the intensity or purity of a color, ranging from 0% (neutral gray) to 100% (maximum vividness)",
+      "zhDef": "饱和度（色彩的鲜艳或纯度程度，0% 为灰阶，100% 为最纯正）",
+      "example": "Dialing down saturation on dark-mode accent colors prevents them from vibrating painfully against charcoal surfaces.",
+      "docQuote": "HSL (Hue, Saturation, Lightness) is the most intuitive color model for UI work",
+      "sourceModule": "06-COLOR-SYSTEMS"
+    },
+    {
+      "id": "desaturate",
+      "term": "desaturate",
+      "forms": [
+        "desaturate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "design",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/ˌdiːˈsætʃ.ə.reɪt/",
+      "usIpa": "/ˌdiːˈsætʃ.ə.reɪt/",
+      "enDef": "to reduce the vividness or chroma of a color so it appears more muted or closer to gray",
+      "zhDef": "降低饱和度；使色彩变得柔和灰暗",
+      "example": "We slightly desaturate background tints in dark mode so foreground text remains the clearest element on screen.",
+      "docQuote": "you only change the L value. To desaturate, only change S. With HEX, you have",
+      "sourceModule": "06-COLOR-SYSTEMS"
+    },
+    {
+      "id": "complementary",
+      "term": "complementary",
+      "forms": [
+        "complementary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "usIpa": "/ˌkɑːm.pləˈmen.t̬ɚ.i/",
+      "enDef": "positioned directly opposite on the color wheel (180 degrees apart), producing maximum visual contrast when paired",
+      "zhDef": "互补的（色轮上相距 180 度、对比强烈的）",
+      "example": "Using a complementary orange accent sparingly against a slate-blue interface draws instant attention to primary actions.",
+      "docQuote": "Like complementary but less harsh.",
+      "sourceModule": "06-COLOR-SYSTEMS"
+    },
+    {
+      "id": "semantic-color",
+      "term": "semantic",
+      "forms": [
+        "Semantic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/sɪˈmæn.tɪk/",
+      "usIpa": "/səˈmæn.t̬ɪk/",
+      "enDef": "named and assigned according to functional meaning or intent—such as success, warning, or error—rather than raw visual appearance",
+      "zhDef": "语义化的（依据状态含义或用途而非具体色值命名的）",
+      "example": "Semantic color tokens ensure that destructive buttons stay unmistakably red even after a brand refresh.",
+      "docQuote": "Semantic colors carry universal meaning that transcends language. They should",
+      "sourceModule": "06-COLOR-SYSTEMS"
+    },
+    {
+      "id": "deviate",
+      "term": "deviate from sth",
+      "forms": [
+        "deviate"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/ˈdiː.vi.eɪt/",
+      "usIpa": "/ˈdiː.vi.eɪt/",
+      "enDef": "to depart from an established convention, pattern, or standard user expectation",
+      "zhDef": "偏离；背离（既定的交互惯例或设计规范）",
+      "example": "Only deviate from standard scroll and keyboard conventions when the domain genuinely demands a novel interaction.",
+      "docQuote": "patterns, users feel at home immediately. When you deviate without good reason, you create",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "friction",
+      "term": "friction",
+      "forms": [
+        "friction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/ˈfrɪk.ʃən/",
+      "usIpa": "/ˈfrɪk.ʃən/",
+      "enDef": "any unnecessary obstacle, confusion, or extra step that slows users down or causes them to abandon a task",
+      "zhDef": "交互阻力；摩擦（阻碍用户顺畅完成目标的额外障碍或困惑）",
+      "example": "Requiring account creation before showing shipping rates adds needless checkout friction.",
+      "docQuote": "friction, confusion, and abandonment.",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "modal",
+      "term": "modal",
+      "forms": [
+        "Modals"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/ˈməʊ.dəl/",
+      "usIpa": "/ˈmoʊ.dəl/",
+      "enDef": "an overlay dialog window that temporarily blocks interaction with the underlying page until the user completes or dismisses it",
+      "zhDef": "模态框；弹窗（遮罩背景并阻断底层页面交互的对话框）",
+      "example": "Reserve modals for irreversible confirmations or focused short tasks rather than multi-page workflows.",
+      "docQuote": "Modals interrupt the user's flow by overlaying content on top of the page. They demand",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "toast",
+      "term": "toast",
+      "forms": [
+        "Toasts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/təʊst/",
+      "usIpa": "/toʊst/",
+      "enDef": "a brief, non-blocking notification banner that appears temporarily at the edge of the viewport to report an action's outcome",
+      "zhDef": "轻提示；Toast 通知（不打断操作、自动消失的轻量状态提示）",
+      "example": "Success toasts can auto-dismiss after four seconds, whereas error toasts should remain until acknowledged.",
+      "docQuote": "Toasts are lightweight, non-blocking messages that appear temporarily.",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "skeleton-screen",
+      "term": "skeleton screen",
+      "forms": [
+        "Skeleton screens"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/ˈskel.ɪ.tən skriːn/",
+      "usIpa": "/ˈskel.ə.t̬ən skriːn/",
+      "enDef": "a low-detail placeholder layout composed of neutral blocks that mirror the shape of incoming content while data loads",
+      "zhDef": "骨架屏（加载过程中模拟真实内容结构的占位轮廓界面）",
+      "example": "Replacing a blank spinner with skeleton screens reduced perceived wait time on the feed by nearly a third.",
+      "docQuote": "**Skeleton screens** replace content with gray placeholder shapes that mimic the",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "shimmer",
+      "term": "shimmer",
+      "forms": [
+        "Shimmer"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "UI Patterns & Conventions",
+      "ukIpa": "/ˈʃɪm.ər/",
+      "usIpa": "/ˈʃɪm.ɚ/",
+      "enDef": "a subtle animated light sweep across placeholder blocks that signals active background loading",
+      "zhDef": "微光扫过动画；流光效果（骨架屏上提示正在加载的渐变动画）",
+      "example": "A gentle shimmer across the placeholder cards reassures users that the request has not stalled.",
+      "docQuote": "**Shimmer effect** is an animated gradient sweep over skeleton shapes. It signals",
+      "sourceModule": "07-UI-PATTERNS"
+    },
+    {
+      "id": "conversion",
+      "term": "conversion",
+      "forms": [
+        "conversion"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Forms & Input Design",
+      "ukIpa": "/kənˈvɜː.ʃən/",
+      "usIpa": "/kənˈvɝː.ʒən/",
+      "enDef": "the completion of a desired user action, such as submitting a signup form, purchasing a plan, or booking a demo",
+      "zhDef": "转化（用户完成注册、下单或提交表单等关键目标行为）",
+      "example": "Trimming optional phone and company fields boosted signup conversion by 18%.",
+      "docQuote": "Forms are where conversion happens. Every signup, every purchase, every contact request",
+      "sourceModule": "08-FORMS-INPUT-DESIGN"
+    },
+    {
+      "id": "inline-validation",
+      "term": "inline validation",
+      "forms": [
+        "Inline validation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Forms & Input Design",
+      "ukIpa": "/ˈɪn.laɪn ˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ˈɪn.laɪn ˌvæl.əˈdeɪ.ʃən/",
+      "enDef": "immediate field-level feedback displayed beside or beneath an input as soon as the user finishes editing it",
+      "zhDef": "行内校验（用户离开输入框后即时在字段旁显示结果的校验方式）",
+      "example": "Triggering inline validation on blur catches typos early without nagging users mid-keystroke.",
+      "docQuote": "**Inline validation (on blur)** checks each field when the user leaves it. Best general",
+      "sourceModule": "08-FORMS-INPUT-DESIGN"
+    },
+    {
+      "id": "mutually-exclusive",
+      "term": "mutually exclusive",
+      "forms": [
+        "mutually exclusive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Forms & Input Design",
+      "ukIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "usIpa": "/ˌmjuː.tʃu.ə.li ɪkˈskluː.sɪv/",
+      "enDef": "unable to be selected or true at the same time; choosing one option automatically rules out the others",
+      "zhDef": "互斥的（只能择其一、不能同时成立或选中的）",
+      "example": "Use radio buttons rather than checkboxes whenever a question offers two to five mutually exclusive choices.",
+      "docQuote": "| Radio buttons     | 2-5 mutually exclusive options | N/A                  |",
+      "sourceModule": "08-FORMS-INPUT-DESIGN"
+    },
+    {
+      "id": "cognitive-load",
+      "term": "cognitive load",
+      "forms": [
+        "cognitive load"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Forms & Input Design",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ləʊd/",
+      "usIpa": "/ˈkɑːɡ.nə.t̬ɪv loʊd/",
+      "enDef": "the total mental effort required from a user's working memory to understand and operate an interface",
+      "zhDef": "认知负荷（用户理解并操作界面所需消耗的心智资源总量）",
+      "example": "Breaking a twelve-field onboarding survey into three logical steps dramatically lowers cognitive load.",
+      "docQuote": "Show fields only when they become relevant based on previous input. This reduces\ncognitive load.",
+      "sourceModule": "08-FORMS-INPUT-DESIGN"
+    },
+    {
+      "id": "micro-interaction",
+      "term": "micro-interaction",
+      "forms": [
+        "micro-interactions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Interaction & Motion",
+      "ukIpa": "/ˈmaɪ.krəʊ ˌɪn.tərˈæk.ʃən/",
+      "usIpa": "/ˈmaɪ.kroʊ ˌɪn.t̬ɚˈæk.ʃən/",
+      "enDef": "a small, single-purpose animated response—such as a toggle snap or like-button pulse—that acknowledges user input",
+      "zhDef": "微交互（针对单一操作提供即时反馈的细腻动态响应）",
+      "example": "Crisp 150ms micro-interactions on switches and copy buttons make an interface feel responsive and alive.",
+      "docQuote": "versus JS animation approaches, Framer Motion, micro-interactions, scroll effects,",
+      "sourceModule": "09-ANIMATION-MICROINTERACTIONS"
+    },
+    {
+      "id": "easing",
+      "term": "easing",
+      "forms": [
+        "easing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Interaction & Motion",
+      "ukIpa": "/ˈiː.zɪŋ/",
+      "usIpa": "/ˈiː.zɪŋ/",
+      "enDef": "a mathematical timing curve that controls how an animation accelerates and decelerates rather than moving at robotic constant speed",
+      "zhDef": "缓动函数；加减速曲线（控制动画速率变化以模拟自然物理运动）",
+      "example": "Using ease-out easing for entering drawers gives them a snappy start and a gentle, settled arrival.",
+      "docQuote": "- **Slow In and Slow Out** - Natural acceleration and deceleration (easing)",
+      "sourceModule": "09-ANIMATION-MICROINTERACTIONS"
+    },
+    {
+      "id": "overshoot",
+      "term": "overshoot",
+      "forms": [
+        "Overshoots"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Interaction & Motion",
+      "ukIpa": "/ˌəʊ.vəˈʃuːt/",
+      "usIpa": "/ˌoʊ.vɚˈʃuːt/",
+      "enDef": "to travel slightly past a target resting position before bouncing back and settling, characteristic of spring physics",
+      "zhDef": "过冲；略微越过目标位置再回弹归位（弹簧动画的典型特征）",
+      "example": "A subtle spring curve that overshoots by two percent adds tactile energy without feeling cartoonish.",
+      "docQuote": "spring:      Overshoots then settles  → Playful, natural interactions",
+      "sourceModule": "09-ANIMATION-MICROINTERACTIONS"
+    },
+    {
+      "id": "orchestration",
+      "term": "orchestration",
+      "forms": [
+        "orchestration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Interaction & Motion",
+      "ukIpa": "/ˌɔː.kɪˈstreɪ.ʃən/",
+      "usIpa": "/ˌɔːr.kəˈstreɪ.ʃən/",
+      "enDef": "the coordinated sequencing and staggering of multiple animated elements so they enter or transition in a unified choreography",
+      "zhDef": "编排；协同调度（多个动画元素按节奏错峰联动的整体控制）",
+      "example": "Staggered list orchestration guides the eye down the menu instead of flashing twenty rows at once.",
+      "docQuote": "input. Use for gestures, complex orchestration, runtime-dependent values.",
+      "sourceModule": "09-ANIMATION-MICROINTERACTIONS"
+    },
+    {
+      "id": "mobile-first",
+      "term": "mobile-first",
+      "forms": [
+        "Mobile-first"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "design",
+      "domain": "Responsive & Adaptive Design",
+      "ukIpa": "/ˌməʊ.baɪl ˈfɜːst/",
+      "usIpa": "/ˌmoʊ.bəl ˈfɝːst/",
+      "enDef": "designed and authored initially for small mobile viewports, then layered with enhancements for larger screens",
+      "zhDef": "移动优先的（先针对小屏设计实现，再逐步向上扩展至桌面端）",
+      "example": "A mobile-first stylesheet forces you to prioritize core content before adding multi-column desktop flourishes.",
+      "docQuote": "**Mobile-first** means you start designing and coding for the smallest screen, then progressively enhance for larger viewports.",
+      "sourceModule": "10-RESPONSIVE-DESIGN"
+    },
+    {
+      "id": "progressive-enhancement",
+      "term": "progressive enhancement",
+      "forms": [
+        "Progressive enhancement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Responsive & Adaptive Design",
+      "ukIpa": "/prəˈɡres.ɪv ɪnˈhɑːns.mənt/",
+      "usIpa": "/prəˈɡres.ɪv ɪnˈhæns.mənt/",
+      "enDef": "a web architecture strategy that delivers a resilient baseline experience to all devices and layers richer layout or behavior where supported",
+      "zhDef": "渐进增强（先保证基础功能在所有设备上可用，再为高级环境叠加增强体验）",
+      "example": "Building with progressive enhancement ensures the navigation works even on low-end phones or slow connections.",
+      "docQuote": "2. Progressive enhancement is more robust than graceful degradation",
+      "sourceModule": "10-RESPONSIVE-DESIGN"
+    },
+    {
+      "id": "graceful-degradation",
+      "term": "graceful degradation",
+      "forms": [
+        "graceful degradation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Responsive & Adaptive Design",
+      "ukIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "usIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "enDef": "an approach that designs for the most capable environment first and strips back or adapts features for narrower or older clients",
+      "zhDef": "优雅降级（先面向高配环境构建完整体验，再为受限环境做兼容性回退）",
+      "example": "Desktop-first teams rely on graceful degradation to collapse sidebars into drawers on narrow viewports.",
+      "docQuote": "2. Progressive enhancement is more robust than graceful degradation",
+      "sourceModule": "10-RESPONSIVE-DESIGN"
+    },
+    {
+      "id": "breakpoint",
+      "term": "breakpoint",
+      "forms": [
+        "breakpoints",
+        "breakpoint"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Responsive & Adaptive Design",
+      "ukIpa": "/ˈbreɪk.pɔɪnt/",
+      "usIpa": "/ˈbreɪk.pɔɪnt/",
+      "enDef": "a viewport or container width threshold at which a responsive layout shifts its grid, spacing, or navigation pattern",
+      "zhDef": "断点（响应式布局触发栅格或排版切换的视口/容器宽度阈值）",
+      "example": "Choose breakpoints based on where your content starts to look cramped rather than memorizing specific phone widths.",
+      "docQuote": "The best practice is to set breakpoints where your **content breaks**, not at device widths. Resize your browser and add a breakpoint wherever the layout looks awkward.",
+      "sourceModule": "10-RESPONSIVE-DESIGN"
+    },
+    {
+      "id": "touch-target",
+      "term": "touch target",
+      "forms": [
+        "touch targets"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Responsive & Adaptive Design",
+      "ukIpa": "/ˈtʌtʃ ˌtɑː.ɡɪt/",
+      "usIpa": "/ˈtʌtʃ ˌtɑːr.ɡɪt/",
+      "enDef": "the interactive hit area of a button, link, or control on a touchscreen, sized for accurate finger taps",
+      "zhDef": "触控目标（触屏上可供手指准确点击的交互热区）",
+      "example": "Keeping at least 8px of breathing room between 44x44px touch targets prevents accidental mis-taps on mobile.",
+      "docQuote": "- Spacing between touch targets should be at least **8px**",
+      "sourceModule": "10-RESPONSIVE-DESIGN"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "forms": [
+        "single source of truth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Design Systems & Handoff",
+      "ukIpa": "/ˌsɪŋ.ɡəl sɔːs əv ˈtruːθ/",
+      "usIpa": "/ˌsɪŋ.ɡəl sɔːrs əv ˈtruːθ/",
+      "enDef": "the authoritative, canonical repository of tokens, components, and rules shared by both design and engineering",
+      "zhDef": "单一事实来源（设计与开发共同遵循的权威规范与组件基准）",
+      "example": "Syncing Figma variables with CSS custom properties turns the token repo into a single source of truth.",
+      "docQuote": "It is the single source of truth that bridges design and development.",
+      "sourceModule": "11-DESIGN-SYSTEMS"
+    },
+    {
+      "id": "design-token",
+      "term": "design token",
+      "forms": [
+        "Design tokens"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Design Systems & Handoff",
+      "ukIpa": "/dɪˈzaɪn ˈtəʊ.kən/",
+      "usIpa": "/dɪˈzaɪn ˈtoʊ.kən/",
+      "enDef": "a named, reusable variable storing an atomic visual decision—such as a color, spacing unit, or radius—shared across platforms",
+      "zhDef": "设计令牌（以语义化名称存储颜色、间距、圆角等视觉决策的变量）",
+      "example": "Abstracting raw hex codes into semantic design tokens lets you ship a new theme without editing component styles.",
+      "docQuote": "Design tokens are the **named, platform-agnostic values** that represent design decisions. They replace hardcoded values with meaningful names.",
+      "sourceModule": "11-DESIGN-SYSTEMS"
+    },
+    {
+      "id": "platform-agnostic",
+      "term": "platform-agnostic",
+      "forms": [
+        "platform-agnostic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Design Systems & Handoff",
+      "ukIpa": "/ˈplæt.fɔːm æɡˈnɒs.tɪk/",
+      "usIpa": "/ˈplæt.fɔːrm æɡˈnɑː.stɪk/",
+      "enDef": "defined independently of any specific operating system or UI framework so it can compile to web, iOS, or Android",
+      "zhDef": "平台无关的；跨平台通用的（不绑定特定系统或框架的）",
+      "example": "Storing spacing and color values in platform-agnostic JSON allows web and native teams to consume the same tokens.",
+      "docQuote": "Design tokens are the **named, platform-agnostic values** that represent design decisions.",
+      "sourceModule": "11-DESIGN-SYSTEMS"
+    },
+    {
+      "id": "perceive",
+      "term": "perceive",
+      "forms": [
+        "perceive"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Accessibility & Inclusion",
+      "ukIpa": "/pəˈsiːv/",
+      "usIpa": "/pərˈsiːv/",
+      "enDef": "to detect and interpret information through sight, hearing, or assistive technologies such as screen readers",
+      "zhDef": "感知；察觉（通过视觉、听觉或辅助技术获取界面信息）",
+      "example": "If an icon button lacks an accessible label, blind users cannot perceive its purpose.",
+      "docQuote": "Can users perceive the content?",
+      "sourceModule": "12-ACCESSIBILITY-DESIGN"
+    },
+    {
+      "id": "contrast-ratio",
+      "term": "contrast ratio",
+      "forms": [
+        "contrast ratios"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Accessibility & Inclusion",
+      "ukIpa": "/ˈkɒn.trɑːst ˈreɪ.ʃi.əʊ/",
+      "usIpa": "/ˈkɑːn.træst ˈreɪ.ʃoʊ/",
+      "enDef": "the relative luminance ratio between foreground text or graphics and their background, standardized by WCAG to ensure legibility",
+      "zhDef": "对比度（前景文字或图形与背景之间的相对亮度比值）",
+      "example": "Light gray placeholder text often fails the 4.5:1 WCAG AA contrast ratio required for normal text.",
+      "docQuote": "WCAG defines minimum contrast ratios between text and its background:",
+      "sourceModule": "12-ACCESSIBILITY-DESIGN"
+    },
+    {
+      "id": "trap-focus",
+      "term": "trap focus",
+      "forms": [
+        "trap focus"
+      ],
+      "pos": "collocation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Accessibility & Inclusion",
+      "ukIpa": "/træp ˈfəʊ.kəs/",
+      "usIpa": "/træp ˈfoʊ.kəs/",
+      "enDef": "to confine keyboard Tab navigation inside an active modal or dialog so focus does not escape into the obscured background page",
+      "zhDef": "锁定焦点；焦点陷阱（将键盘 Tab 导航限制在当前弹窗内部）",
+      "example": "An accessible dialog must trap focus while open and restore focus to the trigger button when closed.",
+      "docQuote": "- Modals must **trap focus** (Tab should cycle within the modal)",
+      "sourceModule": "12-ACCESSIBILITY-DESIGN"
+    },
+    {
+      "id": "luminance",
+      "term": "luminance",
+      "forms": [
+        "luminance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/ˈluː.mɪ.nəns/",
+      "usIpa": "/ˈluː.mɪ.nəns/",
+      "enDef": "the perceived brightness of light emitted from a surface or display per unit area",
+      "zhDef": "亮度；发光强度（屏幕表面发出光线的感知明暗程度）",
+      "example": "Lowering overall screen luminance in low-light rooms makes long reading sessions far less fatiguing.",
+      "docQuote": "A dark UI reduces overall screen luminance, which can reduce eye strain during extended use.",
+      "sourceModule": "13-DARK-MODE-THEMING"
+    },
+    {
+      "id": "halation",
+      "term": "halation",
+      "forms": [
+        "halation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/həˈleɪ.ʃən/",
+      "usIpa": "/həˈleɪ.ʃən/",
+      "enDef": "a visual bleeding or glowing halo effect perceived around stark white text on a pure black background, especially for readers with astigmatism",
+      "zhDef": "光晕效应（纯黑背景上的纯白文字边缘产生模糊发光的视觉现象）",
+      "example": "Swapping pure `#000` and `#FFF` for deep slate and off-white eliminates halation in dark mode.",
+      "docQuote": "In dark mode, pure white text on black is harsh and causes halation (glow around text).",
+      "sourceModule": "13-DARK-MODE-THEMING"
+    },
+    {
+      "id": "theme-agnostic",
+      "term": "theme-agnostic",
+      "forms": [
+        "theme-agnostic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Color Systems & Theming",
+      "ukIpa": "/ˈθiːm æɡˈnɒs.tɪk/",
+      "usIpa": "/ˈθiːm æɡˈnɑː.stɪk/",
+      "enDef": "engineered to consume semantic tokens rather than hardcoded colors so a component adapts seamlessly to any theme",
+      "zhDef": "主题无关的（不写死颜色、可自动适配任意主题的）",
+      "example": "Writing theme-agnostic card components with CSS variables makes adding a high-contrast mode trivial.",
+      "docQuote": "- Keep components completely theme-agnostic",
+      "sourceModule": "13-DARK-MODE-THEMING"
+    },
+    {
+      "id": "handoff",
+      "term": "handoff",
+      "forms": [
+        "handoff"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "professional",
+      "domain": "Design Systems & Handoff",
+      "ukIpa": "/ˈhænd.ɒf/",
+      "usIpa": "/ˈhænd.ɑːf/",
+      "enDef": "the collaborative transfer of finalized design specs, tokens, assets, and edge-case behaviors from designers to developers",
+      "zhDef": "设计交付；研发交接（设计师向工程师移交规范、令牌与交互细节的过程）",
+      "example": "Documenting hover, focus, and empty states in Figma before handoff prevents mid-sprint guesswork.",
+      "docQuote": "and the processes that make design-to-code handoff smooth and accurate.",
+      "sourceModule": "14-DESIGN-TOOLS-HANDOFF"
+    },
+    {
+      "id": "variant",
+      "term": "variant",
+      "forms": [
+        "Variant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "design",
+      "domain": "Design Systems & Handoff",
+      "ukIpa": "/ˈveə.ri.ənt/",
+      "usIpa": "/ˈver.i.ənt/",
+      "enDef": "a distinct configuration or state of a reusable component—such as primary, secondary, small, or disabled—grouped under one component set",
+      "zhDef": "变体（同一可复用组件在不同尺寸、样式或交互状态下的配置版本）",
+      "example": "Mapping each Figma button variant directly to a TypeScript prop keeps the design system and codebase aligned.",
+      "docQuote": "- **Variant** — Different states of a component (e.g., button: default, hover, disabled, small, large).",
+      "sourceModule": "14-DESIGN-TOOLS-HANDOFF"
+    },
+    {
+      "id": "heuristic-evaluation",
+      "term": "heuristic evaluation",
+      "forms": [
+        "heuristic evaluation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Evaluation & Critique",
+      "ukIpa": "/hjʊəˈrɪs.tɪk ɪˌvæl.juˈeɪ.ʃən/",
+      "usIpa": "/hjʊˈrɪs.tɪk ɪˌvæl.juˈeɪ.ʃən/",
+      "enDef": "a systematic usability inspection in which evaluators audit an interface against established principles such as Nielsen's 10 heuristics",
+      "zhDef": "启发式评估（对照尼尔森十大可用性原则对界面进行系统性审查的方法）",
+      "example": "Running a quick heuristic evaluation before user testing caught three severe error-recovery gaps.",
+      "docQuote": "A heuristic evaluation is a structured inspection where evaluators examine an interface against the 10 heuristics.",
+      "sourceModule": "15-DESIGN-CRITIQUE"
+    },
+    {
+      "id": "cognitive-walkthrough",
+      "term": "cognitive walkthrough",
+      "forms": [
+        "cognitive walkthrough"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Evaluation & Critique",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ˈwɔːk.θruː/",
+      "usIpa": "/ˈkɑːɡ.nə.t̬ɪv ˈwɔːk.θruː/",
+      "enDef": "a task-based evaluation method that steps through a workflow as a first-time user to test learnability and action visibility",
+      "zhDef": "认知走查（模拟新用户逐步完成任务以检验易学性与操作可见性的评估方法）",
+      "example": "During a cognitive walkthrough of the signup flow, the team noticed password rules were hidden until after submission.",
+      "docQuote": "A cognitive walkthrough evaluates how easy an interface is for new users by stepping through a task and asking four questions at each step:",
+      "sourceModule": "15-DESIGN-CRITIQUE"
+    },
+    {
+      "id": "affordance",
+      "term": "affordance",
+      "forms": [
+        "affordance"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "design",
+      "domain": "Evaluation & Critique",
+      "ukIpa": "/əˈfɔː.dəns/",
+      "usIpa": "/əˈfɔːr.dəns/",
+      "enDef": "a visual or structural cue in an interface element that naturally communicates how a user can interact with it",
+      "zhDef": "示能；可供性（界面元素通过外观线索向用户暗示其可操作方式的特性）",
+      "example": "Adding a subtle border and cursor pointer gives a clickable card a much clearer affordance than flat text.",
+      "docQuote": "I wish the mobile navigation had a clearer close affordance —",
+      "sourceModule": "15-DESIGN-CRITIQUE"
+    },
+    {
+      "id": "statistical-significance",
+      "term": "statistical significance",
+      "forms": [
+        "Statistical significance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evaluation & Critique",
+      "ukIpa": "/stəˈtɪs.tɪ.kəl sɪɡˈnɪf.ɪ.kəns/",
+      "usIpa": "/stəˈtɪs.tɪ.kəl sɪɡˈnɪf.ə.kəns/",
+      "enDef": "mathematical confidence that an observed difference between A/B test variants is real rather than the product of random chance",
+      "zhDef": "统计显著性（确认 A/B 测试结果差异并非由随机波动引起的可信度指标）",
+      "example": "Do not declare a winning button copy in an A/B test until the conversion lift reaches statistical significance.",
+      "docQuote": "- **Statistical significance:** Confidence that the result is not due to chance (typically p < 0.05)",
+      "sourceModule": "15-DESIGN-CRITIQUE"
+    }
+  ]
+}

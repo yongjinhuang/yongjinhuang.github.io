@@ -1,0 +1,995 @@
+{
+  "category": "behavioral",
+  "title": "Behavioral Interview Glossary",
+  "description": "Cambridge-grade bilingual lexicon of behavioral interviewing, leadership without authority, conflict resolution, blameless post-mortems, and stakeholder alignment.",
+  "entries": [
+    {
+      "id": "premise",
+      "term": "premise",
+      "forms": [
+        "premise"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Strategy & Rubrics",
+      "ukIpa": "/ˈprem.ɪs/",
+      "usIpa": "/ˈprem.ɪs/",
+      "enDef": "a foundational idea or assumption on which a theory, method, or argument is based",
+      "zhDef": "前提；假定；理论依据",
+      "example": "Structured behavioral interviews rest on the premise that past actions predict future habits.",
+      "docQuote": "Behavioral interviews are based on the premise that past behavior is the best predictor of future behavior.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "rubric",
+      "term": "rubric",
+      "forms": [
+        "rubric"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Interview Strategy & Rubrics",
+      "ukIpa": "/ˈruː.brɪk/",
+      "usIpa": "/ˈruː.brɪk/",
+      "enDef": "a formal set of scoring criteria and guidelines used to evaluate performance consistently",
+      "zhDef": "评分标准；评估量表",
+      "example": "Hiring committees calibrate candidates against a standardized leveling rubric.",
+      "docQuote": "Most companies use a rubric with these dimensions",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "superficial",
+      "term": "superficial",
+      "forms": [
+        "superficial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Strategy & Rubrics",
+      "ukIpa": "/ˌsuː.pəˈfɪʃ.əl/",
+      "usIpa": "/ˌsuː.pɚˈfɪʃ.əl/",
+      "enDef": "appearing only on the surface; lacking depth, thoroughness, or genuine insight",
+      "zhDef": "肤浅的；流于表面的",
+      "example": "Saying 'I learned to communicate better' is a superficial takeaway that fails senior bars.",
+      "docQuote": "Lean No Hire - Vague examples, limited impact, superficial learnings",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "compelling",
+      "term": "compelling",
+      "forms": [
+        "Compelling",
+        "compelling"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Strategy & Rubrics",
+      "ukIpa": "/kəmˈpel.ɪŋ/",
+      "usIpa": "/kəmˈpel.ɪŋ/",
+      "enDef": "evoking strong interest, conviction, or admiration through clear evidence and narrative force",
+      "zhDef": "令人信服的；极具说服力的",
+      "example": "Quantified before-and-after metrics turn a routine project into a compelling leadership story.",
+      "docQuote": "Strong Hire - Compelling stories with significant impact, deep self-awareness, leadership behaviors",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "jargon",
+      "term": "jargon",
+      "forms": [
+        "jargon"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Communication & Storytelling",
+      "ukIpa": "/ˈdʒɑː.ɡən/",
+      "usIpa": "/ˈdʒɑːr.ɡən/",
+      "enDef": "specialized words or expressions used by a particular profession that are difficult for outsiders to understand",
+      "zhDef": "行业黑话；专业术语",
+      "example": "Strip internal acronyms and jargon when explaining your system's impact to a non-technical recruiter.",
+      "docQuote": "Technical jargon the interviewer might not follow",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "proactively",
+      "term": "proactively",
+      "forms": [
+        "proactively",
+        "proactive"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Leadership & Ownership",
+      "ukIpa": "/ˌprəʊˈæk.tɪv.li/",
+      "usIpa": "/ˌproʊˈæk.tɪv.li/",
+      "enDef": "taking initiative to anticipate and address problems or opportunities before being asked",
+      "zhDef": "主动地；未雨绸缪地",
+      "example": "Staff engineers proactively surface cross-team risks weeks before they block a launch.",
+      "docQuote": "Identify problems proactively rather than waiting to be told",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "accountability",
+      "term": "accountability",
+      "forms": [
+        "accountability",
+        "accountable"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Leadership & Ownership",
+      "ukIpa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+      "usIpa": "/əˌkaʊn.t̬əˈbɪl.ə.t̬i/",
+      "enDef": "the willingness to accept responsibility for the outcomes of one's decisions and actions, including mistakes",
+      "zhDef": "问责制；担当；对结果负责的态度",
+      "example": "Taking full accountability for an outage builds far more trust than blaming upstream vendors.",
+      "docQuote": "Take accountability for outcomes, including failures",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "agency",
+      "term": "agency",
+      "forms": [
+        "agency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Leadership & Ownership",
+      "ukIpa": "/ˈeɪ.dʒən.si/",
+      "usIpa": "/ˈeɪ.dʒən.si/",
+      "enDef": "the capacity to act independently, make deliberate choices, and exert influence over outcomes",
+      "zhDef": "主观能动性；自主行动力",
+      "example": "Strong ownership stories highlight personal agency rather than passively following tickets.",
+      "docQuote": "The key to leadership stories is showing agency. The interviewer should never wonder \"but what did YOU do?\"",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triaging",
+        "triage"
+      ],
+      "pos": "verb [T] / noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "to sort and prioritize incoming issues, bugs, or requests according to urgency and impact",
+      "zhDef": "分诊；按紧急程度和影响面分类排序",
+      "example": "We set up a daily 15-minute standup to triage the surge in customer support tickets.",
+      "docQuote": "The engineering manager was out on leave, and no one was triaging the feedback or prioritizing fixes.",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "rally",
+      "term": "rally",
+      "forms": [
+        "rallied"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Leadership & Ownership",
+      "ukIpa": "/ˈræl.i/",
+      "usIpa": "/ˈræl.i/",
+      "enDef": "to bring people together around a shared goal or urgent problem to inspire coordinated action",
+      "zhDef": "凝聚；号召（团队协同行动）",
+      "example": "She rallied three engineers across two time zones to resolve the checkout regression before peak traffic.",
+      "docQuote": "How you rallied others",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "unanimously",
+      "term": "unanimously",
+      "forms": [
+        "unanimously"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/juːˈnæn.ɪ.məs.li/",
+      "usIpa": "/juːˈnæn.ə.məs.li/",
+      "enDef": "with the complete agreement of every person involved",
+      "zhDef": "一致地；全体同意地",
+      "example": "After comparing both side-by-side prototypes, the stakeholders unanimously backed the open-source option.",
+      "docQuote": "The team unanimously chose the open-source library approach.",
+      "sourceModule": "01-LEADERSHIP-OWNERSHIP"
+    },
+    {
+      "id": "fester",
+      "term": "fester",
+      "forms": [
+        "fester"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Conflict Resolution",
+      "ukIpa": "/ˈfes.tər/",
+      "usIpa": "/ˈfes.tɚ/",
+      "enDef": "of a disagreement or resentment, to worsen silently over time because it is left unaddressed",
+      "zhDef": "恶化；积怨（因回避问题而暗中发酵）",
+      "example": "Address architectural friction early in a 1:1 before it festers into team-wide gridlock.",
+      "docQuote": "Address conflict directly rather than avoiding it or letting it fester",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "contentious",
+      "term": "contentious",
+      "forms": [
+        "contentious"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Conflict Resolution",
+      "ukIpa": "/kənˈten.ʃəs/",
+      "usIpa": "/kənˈten.ʃəs/",
+      "enDef": "causing or likely to cause heated disagreement or argument",
+      "zhDef": "有争议的；引起激烈分歧的",
+      "example": "Moving a contentious PR review into a synchronous whiteboarding session de-escalated the tension.",
+      "docQuote": "Give me an example of a code review that became contentious. How did you navigate it?",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "de-escalate",
+      "term": "de-escalate",
+      "forms": [
+        "de-escalated"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Conflict Resolution",
+      "ukIpa": "/ˌdiːˈes.kə.leɪt/",
+      "usIpa": "/ˌdiːˈes.kə.leɪt/",
+      "enDef": "to reduce the intensity, hostility, or emotional tension of a conflict",
+      "zhDef": "缓和；给（冲突或紧张局势）降温",
+      "example": "Listening first and summarizing the other engineer's concerns de-escalated the design debate.",
+      "docQuote": "How you de-escalated tension",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "badmouth",
+      "term": "badmouth",
+      "forms": [
+        "Badmouthing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Culture Fit & Professionalism",
+      "ukIpa": "/ˈbæd.maʊð/",
+      "usIpa": "/ˈbæd.maʊð/",
+      "enDef": "to speak disparagingly or critically about someone behind their back, especially a former employer or colleague",
+      "zhDef": "说坏话；贬损（前雇主或同事）",
+      "example": "Badmouthing a former manager in an interview is an immediate professionalism red flag.",
+      "docQuote": "Badmouthing colleagues, managers, or companies",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "push-back",
+      "term": "push back",
+      "forms": [
+        "pushback",
+        "push back",
+        "pushed back",
+        "pushing back"
+      ],
+      "pos": "phrasal verb / noun [U]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Conflict Resolution",
+      "ukIpa": "/ˌpʊʃ ˈbæk/",
+      "usIpa": "/ˌpʊʃ ˈbæk/",
+      "enDef": "to resist, challenge, or raise reasoned objections against a proposal, deadline, or requirement",
+      "zhDef": "提出异议；抵制；合理拒绝",
+      "example": "Strong engineers push back on unrealistic scope by offering a phased alternative.",
+      "docQuote": "Tell me about a time you received pushback from your manager on something you felt strongly about.",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "differentiator",
+      "term": "differentiator",
+      "forms": [
+        "differentiator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˌdɪf.əˈren.ʃi.eɪ.tər/",
+      "usIpa": "/ˌdɪf.əˈren.ʃi.eɪ.t̬ɚ/",
+      "enDef": "a distinctive feature or capability that sets a product or solution apart from competitors",
+      "zhDef": "差异化优势；核心卖点",
+      "example": "Native offline editing became our primary product differentiator in enterprise demos.",
+      "docQuote": "could handle offline editing natively, which was a feature our PM had flagged as a differentiator.",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "cut-corners",
+      "term": "cut corners",
+      "forms": [
+        "cutting corners"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˌkʌt ˈkɔː.nəz/",
+      "usIpa": "/ˌkʌt ˈkɔːr.nɚz/",
+      "enDef": "to do something in the easiest, cheapest, or fastest way by omitting essential steps, often compromising quality",
+      "zhDef": "偷工减料；走捷径（以牺牲质量换取速度）",
+      "example": "Cutting corners on database migrations to hit a demo date usually creates costly production incidents.",
+      "docQuote": "showing that cutting corners on the implementation would create reliability issues for the existing dashboard features that all 200 users depended on daily.",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "debounced",
+      "term": "debounce",
+      "forms": [
+        "debounced",
+        "debounce"
+      ],
+      "pos": "verb [T] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/diːˈbaʊns/",
+      "usIpa": "/diːˈbaʊns/",
+      "enDef": "to delay triggering an action until a specified quiet interval has passed after the last rapid input event",
+      "zhDef": "防抖（在连续输入停止一定间隔后再触发请求）",
+      "example": "A 300ms debounced search delivered an instantaneous UX without requiring a new websocket index.",
+      "docQuote": "I mocked up a quick demo using our existing API with a 300ms debounce.",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "lose-sight-of",
+      "term": "lose sight of sth",
+      "forms": [
+        "lose sight of"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˌluːz ˈsaɪt əv/",
+      "usIpa": "/ˌluːz ˈsaɪt əv/",
+      "enDef": "to forget or stop paying attention to an important long-term goal or principle",
+      "zhDef": "忽略；忘记（核心目标或长远原则）",
+      "example": "Shipping a tactical workaround should not make us lose sight of the long-term scalability roadmap.",
+      "docQuote": "so we would not lose sight of the more robust solution as the user base grew.",
+      "sourceModule": "02-CONFLICT-RESOLUTION"
+    },
+    {
+      "id": "second-order",
+      "term": "second-order",
+      "forms": [
+        "second-order"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˌsek.əndˈɔː.dər/",
+      "usIpa": "/ˌsek.əndˈɔːr.dɚ/",
+      "enDef": "relating to indirect, downstream consequences that follow from an initial decision or change",
+      "zhDef": "二阶的；间接连锁反应导致的",
+      "example": "Evaluating second-order effects like on-call toil prevents adopting overly complex microservices.",
+      "docQuote": "Think about second-order effects such as maintenance burden, team learning curve, and operational complexity",
+      "sourceModule": "03-TECHNICAL-DECISIONS"
+    },
+    {
+      "id": "stubbornness",
+      "term": "stubbornness",
+      "forms": [
+        "stubbornness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/ˈstʌb.ən.nəs/",
+      "usIpa": "/ˈstʌb.ɚn.nəs/",
+      "enDef": "an unreasonable refusal to change one's mind or approach even when presented with new evidence",
+      "zhDef": "固执；冥顽不化",
+      "example": "Revising an architecture when traffic patterns shift shows intellectual flexibility rather than stubbornness.",
+      "docQuote": "Revisit decisions when new information arrives showing intellectual flexibility rather than stubbornness",
+      "sourceModule": "03-TECHNICAL-DECISIONS"
+    },
+    {
+      "id": "trade-off",
+      "term": "trade-off",
+      "forms": [
+        "trade-offs",
+        "trade-off"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˈtreɪd.ɒf/",
+      "usIpa": "/ˈtreɪd.ɑːf/",
+      "enDef": "a balancing compromise in which gaining one desirable quality requires accepting less of another",
+      "zhDef": "权衡；取舍",
+      "example": "Every distributed architecture involves explicit trade-offs between consistency, latency, and operational cost.",
+      "docQuote": "Evaluate trade-offs explicitly rather than defaulting to what you know or what is trendy",
+      "sourceModule": "03-TECHNICAL-DECISIONS"
+    },
+    {
+      "id": "prospect",
+      "term": "prospect",
+      "forms": [
+        "prospect",
+        "prospects"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˈprɒs.pekt/",
+      "usIpa": "/ˈprɑː.spekt/",
+      "enDef": "a potential enterprise customer or client who is evaluating a product for purchase",
+      "zhDef": "潜在客户；意向客户",
+      "example": "Demo latency spikes were costing us one enterprise prospect every month.",
+      "docQuote": "We were losing one enterprise prospect per month because performance during demos was inconsistent.",
+      "sourceModule": "03-TECHNICAL-DECISIONS"
+    },
+    {
+      "id": "pilot",
+      "term": "pilot",
+      "forms": [
+        "pilot"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Technical Decisions & Strategy",
+      "ukIpa": "/ˈpaɪ.lət/",
+      "usIpa": "/ˈpaɪ.lət/",
+      "enDef": "a small-scale preliminary rollout used to test feasibility and uncover operational issues before full adoption",
+      "zhDef": "试点；小规模试运行",
+      "example": "Migrating our single largest tenant as a pilot allowed us to validate runbooks with minimal blast radius.",
+      "docQuote": "we would start by moving our single largest client to a dedicated database as a pilot, instrument everything, document the operational runbooks",
+      "sourceModule": "03-TECHNICAL-DECISIONS"
+    },
+    {
+      "id": "deflect",
+      "term": "deflect",
+      "forms": [
+        "deflecting"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Failure & Learning",
+      "ukIpa": "/dɪˈflekt/",
+      "usIpa": "/dɪˈflekt/",
+      "enDef": "to shift blame, criticism, or attention away from oneself onto others",
+      "zhDef": "推诿；转移（责任或批评）",
+      "example": "Strong candidates own their testing gaps instead of deflecting blame onto code reviewers.",
+      "docQuote": "Take genuine accountability rather than deflecting blame or minimizing the failure",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "platitude",
+      "term": "platitude",
+      "forms": [
+        "platitudes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Failure & Learning",
+      "ukIpa": "/ˈplæt.ɪ.tʃuːd/",
+      "usIpa": "/ˈplæt̬.ə.tuːd/",
+      "enDef": "an overused, generic remark that sounds wise or moralizing but lacks concrete substance",
+      "zhDef": "陈词滥调；空洞的套话",
+      "example": "Replace vague platitudes about teamwork with specific behavioral changes you instituted after an outage.",
+      "docQuote": "Extract lasting lessons that change your behavior, not just platitudes",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "composure",
+      "term": "composure",
+      "forms": [
+        "composure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Failure & Learning",
+      "ukIpa": "/kəmˈpəʊ.ʒər/",
+      "usIpa": "/kəmˈpoʊ.ʒɚ/",
+      "enDef": "the state of being calm, controlled, and clear-headed under high pressure",
+      "zhDef": "镇定；沉着冷静",
+      "example": "Maintaining composure during a Sev-1 payroll incident helps the whole team focus on remediation.",
+      "docQuote": "Maintain composure and professionalism during and after the failure",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "backfire",
+      "term": "backfire",
+      "forms": [
+        "backfires"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Failure & Learning",
+      "ukIpa": "/ˌbækˈfaɪər/",
+      "usIpa": "/ˌbækˈfaɪr/",
+      "enDef": "to produce the opposite, undesirable result from what was intended",
+      "zhDef": "适得其反；弄巧成拙",
+      "example": "Picking a trivial typo as your 'biggest failure' backfires by signaling a lack of seniority.",
+      "docQuote": "Candidates often try to pick a \"safe\" failure, something so minor it barely counts. This backfires.",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "throwaway",
+      "term": "throwaway",
+      "forms": [
+        "throwaway"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Failure & Learning",
+      "ukIpa": "/ˈθrəʊ.ə.weɪ/",
+      "usIpa": "/ˈθroʊ.ə.weɪ/",
+      "enDef": "said or added casually without serious thought or lasting substance",
+      "zhDef": "随口一说的；敷衍了事的",
+      "example": "Never treat the learning section of a failure story as a throwaway closing line.",
+      "docQuote": "the Learning component must be substantial and specific, not a throwaway sentence at the end.",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "reconcile",
+      "term": "reconcile",
+      "forms": [
+        "reconciliation",
+        "reconciling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Failure & Learning",
+      "ukIpa": "/ˈrek.ən.saɪl/",
+      "usIpa": "/ˈrek.ən.saɪl/",
+      "enDef": "to compare two sets of financial records or system states and resolve any discrepancies between them",
+      "zhDef": "对账；核对并消除差异",
+      "example": "Our morning reconciliation alert verifies that confirmed bank payouts match expected batch counts.",
+      "docQuote": "The morning reconciliation alert has become one of our most valued monitoring tools.",
+      "sourceModule": "04-FAILURE-LEARNING"
+    },
+    {
+      "id": "cursory",
+      "term": "cursory",
+      "forms": [
+        "cursory"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/ˈkɜː.sər.i/",
+      "usIpa": "/ˈkɝː.sɚ.i/",
+      "enDef": "hasty and therefore not thorough or detailed",
+      "zhDef": "草率的；粗略一瞥的",
+      "example": "Rubber-stamping a pull request after a cursory glance lets subtle edge-case bugs slip into production.",
+      "docQuote": "Reviewers would approve PRs with a quick \"LGTM\" after a cursory glance.",
+      "sourceModule": "05-TEAMWORK-COLLABORATION"
+    },
+    {
+      "id": "hoard",
+      "term": "hoard",
+      "forms": [
+        "hoard"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/hɔːd/",
+      "usIpa": "/hɔːrd/",
+      "enDef": "to accumulate and keep information, expertise, or resources selfishly to oneself rather than sharing",
+      "zhDef": "囤积；独占（知识或资源）",
+      "example": "Great senior engineers elevate their peers through tech talks rather than hoarding domain knowledge.",
+      "docQuote": "Do you invest in making the people around you better, or do you hoard knowledge?",
+      "sourceModule": "05-TEAMWORK-COLLABORATION"
+    },
+    {
+      "id": "prescriptive",
+      "term": "prescriptive",
+      "forms": [
+        "prescriptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/prɪˈskrɪp.tɪv/",
+      "usIpa": "/prɪˈskrɪp.tɪv/",
+      "enDef": "telling someone strictly how something must be done rather than guiding them to reason it out",
+      "zhDef": "命令式的；硬性规定怎么做的",
+      "example": "Asking Socratic questions in code reviews teaches better than giving overly prescriptive directives.",
+      "docQuote": "Rather than writing the code for her or giving overly prescriptive instructions, I used a structured approach.",
+      "sourceModule": "05-TEAMWORK-COLLABORATION"
+    },
+    {
+      "id": "undermine",
+      "term": "undermine",
+      "forms": [
+        "undermine"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/ˌʌn.dəˈmaɪn/",
+      "usIpa": "/ˌʌn.dɚˈmaɪn/",
+      "enDef": "to gradually weaken or erode someone's authority, trust, or collaborative relationship",
+      "zhDef": "暗中削弱；破坏（信任或团队边界）",
+      "example": "Quietly rewriting another team's API over a weekend undermines cross-team trust and ownership.",
+      "docQuote": "The interviewer hears: \"I will undermine other teams and create maintenance nightmares by building things outside my ownership.\"",
+      "sourceModule": "05-TEAMWORK-COLLABORATION"
+    },
+    {
+      "id": "nitpicking",
+      "term": "nitpicking",
+      "forms": [
+        "nitpicking",
+        "nit"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/ˈnɪtˌpɪk.ɪŋ/",
+      "usIpa": "/ˈnɪtˌpɪk.ɪŋ/",
+      "enDef": "fussy, overly critical attention to trivial details, especially formatting or minor style preferences",
+      "zhDef": "吹毛求疵；挑无关紧要的小毛病",
+      "example": "Labeling minor comments as 'nit' keeps code reviews rigorous without devolving into nitpicking.",
+      "docQuote": "I wanted to raise the quality of our code reviews without creating a culture of nitpicking or slowing down delivery.",
+      "sourceModule": "10-STORY-BANK"
+    },
+    {
+      "id": "dismissive",
+      "term": "dismissive",
+      "forms": [
+        "dismissive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/dɪˈsmɪs.ɪv/",
+      "usIpa": "/dɪˈsmɪs.ɪv/",
+      "enDef": "treating someone's request, idea, or concern as unworthy of serious consideration",
+      "zhDef": "轻蔑的；敷衍拒斥的",
+      "example": "You can decline an out-of-scope request firmly without sounding dismissive of the stakeholder's goal.",
+      "docQuote": "Can you push back without being dismissive or creating conflict?",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "derail",
+      "term": "derail",
+      "forms": [
+        "derailing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˌdiːˈreɪl/",
+      "usIpa": "/ˌdiːˈreɪl/",
+      "enDef": "to cause a plan, schedule, or project to go off course or fail",
+      "zhDef": "使脱轨；破坏（项目进度或计划）",
+      "example": "Unchecked scope creep can easily derail a six-week launch window.",
+      "docQuote": "I needed to communicate this gap to the product manager and agree on a reduced scope without derailing the project or damaging our working relationship.",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "forms": [
+        "scope creep"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˈskəʊp kriːp/",
+      "usIpa": "/ˈskoʊp kriːp/",
+      "enDef": "the uncontrolled expansion of a project's requirements or features after work has already begun",
+      "zhDef": "需求蔓延；范围失控",
+      "example": "Documenting agreed trade-offs in a 2x2 matrix protects the sprint from last-minute scope creep.",
+      "docQuote": "A strong answer would describe how they managed scope creep proactively through communication and documentation.",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "martyr",
+      "term": "martyr",
+      "forms": [
+        "Martyr"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˈmɑː.tər/",
+      "usIpa": "/ˈmɑːr.t̬ɚ/",
+      "enDef": "someone who ostentatiously sacrifices their own health or personal time instead of negotiating realistic boundaries",
+      "zhDef": "苦行僧式人物；盲目自我牺牲者",
+      "example": "Playing the martyr by working 80-hour weeks signals poor prioritization rather than seniority.",
+      "docQuote": "Weak Answer 1: The Martyr",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "burn-out",
+      "term": "burn out",
+      "forms": [
+        "burning out",
+        "burn out"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Prioritization & Execution",
+      "ukIpa": "/ˌbɜːn ˈaʊt/",
+      "usIpa": "/ˌbɝːn ˈaʊt/",
+      "enDef": "to become physically or mentally exhausted from prolonged overwork and stress",
+      "zhDef": "精疲力竭；职业倦怠",
+      "example": "Delegating benchmarking work and setting up a triage rotation prevented me from burning out during Q4.",
+      "docQuote": "I needed to figure out how to make meaningful progress on all three without burning out or delivering poor quality on any of them.",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "hand-holding",
+      "term": "hand-holding",
+      "forms": [
+        "hand-holding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Ambiguity & Problem Solving",
+      "ukIpa": "/ˈhændˌhəʊl.dɪŋ/",
+      "usIpa": "/ˈhændˌhoʊl.dɪŋ/",
+      "enDef": "close, constant supervision and step-by-step guidance required by someone who cannot operate autonomously",
+      "zhDef": "手把手指导；保姆式监督",
+      "example": "Senior engineers are expected to decompose ambiguous specs without constant hand-holding.",
+      "docQuote": "Can this person make meaningful progress on hard problems without constant hand-holding?",
+      "sourceModule": "07-AMBIGUITY-PROBLEM-SOLVING"
+    },
+    {
+      "id": "decomposition",
+      "term": "decomposition",
+      "forms": [
+        "decomposition",
+        "decompose"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Ambiguity & Problem Solving",
+      "ukIpa": "/ˌdiː.kɒm.pəˈzɪʃ.ən/",
+      "usIpa": "/ˌdiː.kɑːm.pəˈzɪʃ.ən/",
+      "enDef": "breaking a large, complex, or ill-defined problem down into smaller, concrete, solvable subproblems",
+      "zhDef": "问题拆解；分解",
+      "example": "Clear problem decomposition turns a vague business request into three shippable milestones.",
+      "docQuote": "Problem decomposition -- Can you break a large, fuzzy problem into smaller, concrete pieces?",
+      "sourceModule": "07-AMBIGUITY-PROBLEM-SOLVING"
+    },
+    {
+      "id": "discovery-spike",
+      "term": "discovery spike",
+      "forms": [
+        "discovery spike",
+        "spikes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Ambiguity & Problem Solving",
+      "ukIpa": "/dɪˈskʌv.ər.i spaɪk/",
+      "usIpa": "/dɪˈskʌv.ɚ.i spaɪk/",
+      "enDef": "a short, time-boxed investigation or prototype built specifically to resolve technical unknowns and refine estimates",
+      "zhDef": "技术预研（Spike）；限时探索性调研",
+      "example": "Scheduling a two-day discovery spike uncovers undocumented third-party rate limits early.",
+      "docQuote": "I also updated my estimation approach to always include a \"discovery spike\" at the beginning of projects involving third-party integrations.",
+      "sourceModule": "06-PRIORITIZATION-DEADLINES"
+    },
+    {
+      "id": "lingering",
+      "term": "lingering",
+      "forms": [
+        "lingering"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Conflict Resolution",
+      "ukIpa": "/ˈlɪŋ.ɡər.ɪŋ/",
+      "usIpa": "/ˈlɪŋ.ɡɚ.ɪŋ/",
+      "enDef": "continuing to exist or remain unresolved long after an event or discussion has ended",
+      "zhDef": "挥之不去的；遗留的（不满或疑虑）",
+      "example": "Co-authoring evaluation criteria with the team eliminated any lingering resentment over the final choice.",
+      "docQuote": "because everyone had input into the criteria and saw the data, there were no lingering disagreements about the choice.",
+      "sourceModule": "07-AMBIGUITY-PROBLEM-SOLVING"
+    },
+    {
+      "id": "oblivious",
+      "term": "oblivious",
+      "forms": [
+        "oblivious"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/əˈblɪv.i.əs/",
+      "usIpa": "/əˈblɪv.i.əs/",
+      "enDef": "completely unaware of or unconcerned about what is happening or one's own shortcomings",
+      "zhDef": "浑然不知的；毫无察觉的",
+      "example": "Strong candidates discuss their growth areas candidly instead of sounding oblivious to critical feedback.",
+      "docQuote": "Can you articulate areas for growth without being either falsely modest or oblivious?",
+      "sourceModule": "08-GROWTH-CAREER"
+    },
+    {
+      "id": "coast",
+      "term": "coast",
+      "forms": [
+        "coast"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/kəʊst/",
+      "usIpa": "/koʊst/",
+      "enDef": "to continue without putting in effort or seeking new challenges, relying only on past momentum or existing skills",
+      "zhDef": "吃老本；懈怠滑行",
+      "example": "Interviewers look for engineers who seek stretch problems rather than coasting in their comfort zone.",
+      "docQuote": "Do you actively seek feedback and learning, or do you coast on existing skills?",
+      "sourceModule": "08-GROWTH-CAREER"
+    },
+    {
+      "id": "defensiveness",
+      "term": "defensiveness",
+      "forms": [
+        "defensiveness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/dɪˈfen.sɪv.nəs/",
+      "usIpa": "/dɪˈfen.sɪv.nəs/",
+      "enDef": "the tendency to react to criticism by protecting one's ego rather than listening openly",
+      "zhDef": "防御心理；本能抵触批评的态度",
+      "example": "Setting aside initial defensiveness allowed me to act on my manager's visibility feedback.",
+      "docQuote": "My first reaction was defensiveness. I thought my code should speak for itself.",
+      "sourceModule": "08-GROWTH-CAREER"
+    },
+    {
+      "id": "internalize",
+      "term": "internalize",
+      "forms": [
+        "internalize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/ɪnˈtɜː.nəl.aɪz/",
+      "usIpa": "/ɪnˈtɝː.nəl.aɪz/",
+      "enDef": "to absorb a concept, skill, or value deeply so that it becomes second nature in one's thinking or practice",
+      "zhDef": "内化；真正吸收掌握",
+      "example": "Building a small working app helped me internalize React's state model far faster than reading docs alone.",
+      "docQuote": "I worked through the official React documentation and built a small side project (a task manager) to internalize the concepts.",
+      "sourceModule": "08-GROWTH-CAREER"
+    },
+    {
+      "id": "blameless-post-mortem",
+      "term": "blameless post-mortem",
+      "forms": [
+        "blameless post-mortem",
+        "blameless post-mortems"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Culture Fit & Professionalism",
+      "ukIpa": "/ˈbleɪm.ləs ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˈbleɪm.ləs ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "an incident review focused on uncovering systemic and tooling gaps rather than punishing individual human error",
+      "zhDef": "无指责事后复盘（聚焦系统性改进而非追究个人责任）",
+      "example": "A blameless post-mortem encourages engineers to report near-misses openly so the whole org learns.",
+      "docQuote": "At my current company, I helped establish a blameless post-mortem process, and I would be excited to work somewhere that already embraces that mindset.",
+      "sourceModule": "09-CULTURE-FIT"
+    },
+    {
+      "id": "flattery",
+      "term": "flattery",
+      "forms": [
+        "Flattery"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Culture Fit & Professionalism",
+      "ukIpa": "/ˈflæt.ər.i/",
+      "usIpa": "/ˈflæt̬.ɚ.i/",
+      "enDef": "excessive, insincere praise given to win favor rather than express genuine, informed appreciation",
+      "zhDef": "奉承；空洞的恭维",
+      "example": "Cite specific engineering blog posts instead of offering generic flattery about 'market leadership.'",
+      "docQuote": "Weak Answer 1: Generic Flattery",
+      "sourceModule": "09-CULTURE-FIT"
+    },
+    {
+      "id": "siloed",
+      "term": "siloed",
+      "forms": [
+        "siloed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/ˈsaɪ.ləʊd/",
+      "usIpa": "/ˈsaɪ.loʊd/",
+      "enDef": "isolated from other teams or departments so that knowledge and practices are not shared across boundaries",
+      "zhDef": "孤岛式的；各自为政缺乏互通的",
+      "example": "Monthly cross-team tech talks broke down our siloed engineering culture and spread connection-pooling patterns.",
+      "docQuote": "Shopee's supply chain engineering organization had about 80 engineers, but knowledge sharing was siloed.",
+      "sourceModule": "10-STORY-BANK"
+    },
+    {
+      "id": "cross-pollination",
+      "term": "cross-pollination",
+      "forms": [
+        "cross-pollination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Teamwork & Collaboration",
+      "ukIpa": "/ˌkrɒs.pɒl.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˌkrɑːs.pɑː.ləˈneɪ.ʃən/",
+      "enDef": "the mutually beneficial exchange of ideas, patterns, or practices between different teams or disciplines",
+      "zhDef": "交叉授粉；（跨团队思想与技术的）交流互鉴",
+      "example": "Without cross-pollination between billing and inventory teams, engineers kept reinventing the same solutions.",
+      "docQuote": "Each team worked on its own domain and there was little cross-pollination of ideas.",
+      "sourceModule": "10-STORY-BANK"
+    },
+    {
+      "id": "blind-spot",
+      "term": "blind spot",
+      "forms": [
+        "blind spots"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Growth & Self-Awareness",
+      "ukIpa": "/ˈblaɪnd spɒt/",
+      "usIpa": "/ˈblaɪnd spɑːt/",
+      "enDef": "an area where a person lacks awareness, insight, or objective judgment",
+      "zhDef": "盲区；认知死角",
+      "example": "Q&A sessions after internal tech talks often expose architectural blind spots you would otherwise miss.",
+      "docQuote": "the Q&A sessions exposed blind spots I would not have discovered otherwise.",
+      "sourceModule": "10-STORY-BANK"
+    }
+  ]
+}

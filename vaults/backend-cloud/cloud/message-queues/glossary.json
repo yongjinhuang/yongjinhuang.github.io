@@ -1,0 +1,859 @@
+{
+  "category": "cloud/message-queues",
+  "title": "Message Queues & Event Streaming Glossary",
+  "description": "Cambridge-grade bilingual lexicon of distributed commit logs, backpressure, delivery semantics, AMQP routing, Pulsar disaggregated storage, sagas, and transactional outboxes.",
+  "entries": [
+    {
+      "id": "absorb",
+      "term": "absorb sth",
+      "forms": [
+        "absorb"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Messaging Architecture & Buffering",
+      "ukIpa": "/əbˈzɔːb/",
+      "usIpa": "/əbˈzɔːrb/",
+      "enDef": "to take in and buffer sudden surges of incoming traffic so downstream services are not overwhelmed",
+      "zhDef": "吸收；缓冲削峰（承接突发流量峰值以保护下游服务）",
+      "example": "Placing a durable queue in front of payment workers lets the platform absorb flash-sale spikes gracefully.",
+      "docQuote": "They decouple services, absorb traffic spikes, enable async processing, and make systems resilient to failures.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "resilient",
+      "term": "resilient",
+      "forms": [
+        "resilient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Messaging Architecture & Buffering",
+      "ukIpa": "/rɪˈzɪl.i.ənt/",
+      "usIpa": "/rɪˈzɪl.i.ənt/",
+      "enDef": "able to withstand or recover quickly from downstream outages, network glitches, or consumer crashes without losing work",
+      "zhDef": "有弹性的；具备故障恢复力的",
+      "example": "Asynchronous queues make order checkout resilient to temporary third-party email outages.",
+      "docQuote": "They decouple services, absorb traffic spikes, enable async processing, and make systems resilient to failures.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "event-sourcing",
+      "term": "event sourcing",
+      "forms": [
+        "Event sourcing",
+        "event sourcing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ɪˈvent ˌsɔː.sɪŋ/",
+      "usIpa": "/ɪˈvent ˌsɔːr.sɪŋ/",
+      "enDef": "an architectural pattern that persists every state change as an immutable sequence of domain events rather than overwriting current state in place",
+      "zhDef": "事件溯源（将所有状态变更保存为不可变事件序列而非直接覆盖当前状态）",
+      "example": "Event sourcing enables full financial audit trails and point-in-time state reconstruction.",
+      "docQuote": "Store all changes as immutable events. Rebuild state by replaying events.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "competing-consumers",
+      "term": "competing consumers",
+      "forms": [
+        "competing consumers"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging Architecture & Buffering",
+      "ukIpa": "/kəmˈpiː.tɪŋ kənˈsjuː.mərz/",
+      "usIpa": "/kəmˈpiː.tɪŋ kənˈsuː.mərz/",
+      "enDef": "a point-to-point pattern in which multiple worker instances pull from the same queue so each message is processed by only one worker",
+      "zhDef": "竞争消费者模式（多个消费者并行拉取同一队列以实现负载均衡）",
+      "example": "Scaling competing consumers horizontally doubles job throughput without changing producer code.",
+      "docQuote": "Multiple consumers = competing consumers (load balancing).",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "at-most-once",
+      "term": "at-most-once",
+      "forms": [
+        "At-Most-Once",
+        "At-most-once"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ət ˈməʊst wʌns/",
+      "usIpa": "/ət ˈmoʊst wʌns/",
+      "enDef": "a fire-and-forget delivery guarantee where messages are never retried, preventing duplicates at the cost of possible loss",
+      "zhDef": "至多一次投递（不重发消息、绝不重复但可能丢失的语义）",
+      "example": "High-frequency telemetry pings often accept at-most-once delivery to minimize broker overhead.",
+      "docQuote": "### At-Most-Once",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "fire-and-forget",
+      "term": "fire-and-forget",
+      "forms": [
+        "Fire-and-forget",
+        "fire-and-forget"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ˌfaɪər ənd fəˈɡet/",
+      "usIpa": "/ˌfaɪr ənd fɚˈɡet/",
+      "enDef": "dispatching a message or request without waiting for an acknowledgement or retrying on failure",
+      "zhDef": "发后即忘的（不等待确认也不重试的）",
+      "example": "Direct HTTP webhooks behave as fire-and-forget unless backed by a durable retry queue.",
+      "docQuote": "**Implementation:** Fire-and-forget. No acks, no retries.",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "redeliver",
+      "term": "redeliver sth",
+      "forms": [
+        "redelivers",
+        "redelivered",
+        "redeliver"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ˌriː.dɪˈlɪv.ər/",
+      "usIpa": "/ˌriː.dɪˈlɪv.ɚ/",
+      "enDef": "to dispatch an unacknowledged message again to another consumer after a crash or visibility timeout",
+      "zhDef": "重新投递（在消费者崩溃或超时未确认后再次分发消息）",
+      "example": "If a worker crashes before committing its offset, the broker redelivers the batch to a surviving peer.",
+      "docQuote": "Broker redelivers unacknowledged messages.",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "Backpressure",
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "a flow-control mechanism that slows down, buffers, or rejects fast producers when downstream consumers cannot keep pace",
+      "zhDef": "背压（当消费速度低于生产速度时向上游传导的流量反压控制）",
+      "example": "Without bounded-queue backpressure, a slow database consumer will eventually drive the broker out of memory.",
+      "docQuote": "### Backpressure Strategies",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "lacking an enforced upper limit on size or growth, risking memory exhaustion or disk saturation",
+      "zhDef": "无界的；没有上限约束的",
+      "example": "An unbounded in-memory queue turns a downstream slowdown into an immediate OOM crash.",
+      "docQuote": "Queue grows unbounded -> OOM or disk full",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "spillover",
+      "term": "spillover",
+      "forms": [
+        "Spillover"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ˈspɪl.əʊ.vər/",
+      "usIpa": "/ˈspɪl.oʊ.vɚ/",
+      "enDef": "excess backlog that overflows primary memory or local disk into secondary tiered storage",
+      "zhDef": "溢出；溢流转存（主存储满后自动转入二级冷存储）",
+      "example": "Tiered object storage handles backlog spillover safely during multi-hour consumer outages.",
+      "docQuote": "| **Spillover** | Overflow to secondary storage | Kafka tiered storage |",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "dead-letter-queue",
+      "term": "dead letter queue",
+      "forms": [
+        "Dead Letter Queues",
+        "Dead Letter Queue"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Delivery & Ordering Semantics",
+      "ukIpa": "/ˌded ˈlet.ər kjuː/",
+      "usIpa": "/ˌded ˈlet̬.ɚ kjuː/",
+      "enDef": "a dedicated holding queue where repeatedly failing poison-pill messages are routed so they do not block healthy traffic",
+      "zhDef": "死信队列（存放多次消费失败消息以免阻塞主队列的隔离队列）",
+      "example": "Alerting on dead letter queue depth surfaces malformed payloads within seconds of a bad deploy.",
+      "docQuote": "Messages that cannot be processed after multiple attempts are sent to a DLQ for inspection.",
+      "sourceModule": "01-MESSAGING-FUNDAMENTALS"
+    },
+    {
+      "id": "commit-log",
+      "term": "commit log",
+      "forms": [
+        "commit log"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/kəˈmɪt lɒɡ/",
+      "usIpa": "/kəˈmɪt lɑːɡ/",
+      "enDef": "an append-only, strictly ordered, immutable sequence of records persisted to disk for replay and replication",
+      "zhDef": "提交日志（只追加、严格有序且不可变的持久化记录序列）",
+      "example": "Treating Kafka as a distributed commit log lets multiple independent services replay weeks of history.",
+      "docQuote": "It is not a traditional message queue -- it is a **distributed commit log** that enables event sourcing, stream processing, and real-time data pipelines.",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "offset",
+      "term": "offset",
+      "forms": [
+        "Offset",
+        "offset"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/ˈɒf.set/",
+      "usIpa": "/ˈɑːf.set/",
+      "enDef": "a monotonically increasing integer identifying a record's exact position within a Kafka partition",
+      "zhDef": "偏移量（消息在分区中的唯一递增位置编号）",
+      "example": "Resetting a consumer group's offset allows engineers to reprocess historical events after fixing a bug.",
+      "docQuote": "| **Offset** | Sequential ID of a record within a partition |",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "linger",
+      "term": "linger",
+      "forms": [
+        "linger.ms"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/ˈlɪŋ.ɡər/",
+      "usIpa": "/ˈlɪŋ.ɡɚ/",
+      "enDef": "to wait briefly before dispatching a network batch so additional records can accumulate into a larger, higher-throughput payload",
+      "zhDef": "驻留等待（短暂等待以凑齐更大批次发送）",
+      "example": "Raising linger.ms from zero to five milliseconds dramatically boosts compression efficiency under high load.",
+      "docQuote": "Wait time to fill batch (trade latency for throughput)",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "rebalancing",
+      "term": "rebalancing",
+      "forms": [
+        "Rebalancing",
+        "rebalanced"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/ˌriːˈbæl.ən.sɪŋ/",
+      "usIpa": "/ˌriːˈbæl.ən.sɪŋ/",
+      "enDef": "the protocol that reassigns topic partitions across active consumers whenever a member joins, leaves, or times out",
+      "zhDef": "重平衡（消费者组成员变动时重新分配分区的过程）",
+      "example": "Cooperative sticky rebalancing avoids halting all healthy consumers while a new pod joins the group.",
+      "docQuote": "When a consumer joins, leaves, or crashes, partitions are redistributed.",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "revoke",
+      "term": "revoke sth",
+      "forms": [
+        "Revoke"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/rɪˈvəʊk/",
+      "usIpa": "/rɪˈvoʊk/",
+      "enDef": "to withdraw partition ownership from a consumer before reassigning it during a group rebalance",
+      "zhDef": "收回；撤销（在重平衡期间收回消费者持有的分区所有权）",
+      "example": "Eager rebalancing revokes every partition across the group, causing a brief stop-the-world pause.",
+      "docQuote": "| **Eager** | Revoke all partitions, reassign | Simpler, but causes a \"stop-the-world\" pause |",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "stop-the-world",
+      "term": "stop-the-world",
+      "forms": [
+        "stop-the-world"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Apache Kafka Internals",
+      "ukIpa": "/ˌstɒp ðə ˈwɜːld/",
+      "usIpa": "/ˌstɑːp ðə ˈwɝːld/",
+      "enDef": "halting all active processing across every worker simultaneously while a global coordination step completes",
+      "zhDef": "全局停顿的（暂停所有工作线程直至协调完成的）",
+      "example": "Switching to cooperative sticky assignment eliminated stop-the-world pauses during rolling deployments.",
+      "docQuote": "Simpler, but causes a \"stop-the-world\" pause",
+      "sourceModule": "02-KAFKA"
+    },
+    {
+      "id": "multiplexed",
+      "term": "multiplexed",
+      "forms": [
+        "multiplexed"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "RabbitMQ & AMQP Routing",
+      "ukIpa": "/ˈmʌl.tɪ.plekst/",
+      "usIpa": "/ˈmʌl.tə.plekst/",
+      "enDef": "sharing a single underlying TCP connection across multiple independent logical channels concurrently",
+      "zhDef": "多路复用的（在单条 TCP 连接上并发承载多条逻辑通道）",
+      "example": "AMQP channels are multiplexed over one long-lived TCP socket to avoid expensive TLS handshakes.",
+      "docQuote": "| **Channel** | Virtual connection within a connection (multiplexed) |",
+      "sourceModule": "03-RABBITMQ"
+    },
+    {
+      "id": "wildcard",
+      "term": "wildcard",
+      "forms": [
+        "wildcards",
+        "wildcard"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "RabbitMQ & AMQP Routing",
+      "ukIpa": "/ˈwaɪld.kɑːd/",
+      "usIpa": "/ˈwaɪld.kɑːrd/",
+      "enDef": "a special pattern symbol such as * or # that matches one or multiple segments in a hierarchical routing key",
+      "zhDef": "通配符",
+      "example": "Topic exchanges use wildcards like order.* to route events flexibly without hardcoding queue names.",
+      "docQuote": "Routing key pattern matching with wildcards.",
+      "sourceModule": "03-RABBITMQ"
+    },
+    {
+      "id": "fanout",
+      "term": "fanout",
+      "forms": [
+        "Fanout",
+        "fanout"
+      ],
+      "pos": "noun [U] / modifier",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RabbitMQ & AMQP Routing",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "an exchange type that copies and broadcasts every incoming message to all bound queues regardless of routing key",
+      "zhDef": "扇出交换机（忽略路由键并将消息广播至所有绑定队列）",
+      "example": "A fanout exchange delivers order notifications simultaneously to email, SMS, and push workers.",
+      "docQuote": "Broadcasts to ALL bound queues. Ignores routing key.",
+      "sourceModule": "03-RABBITMQ"
+    },
+    {
+      "id": "prefetch",
+      "term": "prefetch",
+      "forms": [
+        "Prefetch",
+        "prefetch"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RabbitMQ & AMQP Routing",
+      "ukIpa": "/ˈpriː.fetʃ/",
+      "usIpa": "/ˈpriː.fetʃ/",
+      "enDef": "the maximum count of unacknowledged messages a broker pushes to a consumer in advance to balance throughput and memory",
+      "zhDef": "预取数（Broker 预先推送给消费者的最大未确认消息上限）",
+      "example": "Setting a bounded prefetch count prevents one fast-reading consumer from hoarding messages and starving peers.",
+      "docQuote": "Without prefetch: RabbitMQ sends ALL messages to consumer -> OOM risk",
+      "sourceModule": "03-RABBITMQ"
+    },
+    {
+      "id": "requeue",
+      "term": "requeue sth",
+      "forms": [
+        "requeue"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RabbitMQ & AMQP Routing",
+      "ukIpa": "/riːˈkjuː/",
+      "usIpa": "/riːˈkjuː/",
+      "enDef": "to place a negatively acknowledged message back onto its source queue for another delivery attempt",
+      "zhDef": "重新入队（将处理失败的消息放回原队列等待重试）",
+      "example": "Calling basicNack with requeue=false routes permanently malformed messages to the dead letter exchange.",
+      "docQuote": "channel.basicNack(deliveryTag, requeue=true)     // failure, requeue",
+      "sourceModule": "03-RABBITMQ"
+    },
+    {
+      "id": "visibility-timeout",
+      "term": "visibility timeout",
+      "forms": [
+        "Visibility timeout",
+        "visibility timeout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud-Managed Queues",
+      "ukIpa": "/ˌvɪz.əˈbɪl.ə.ti ˈtaɪm.aʊt/",
+      "usIpa": "/ˌvɪz.əˈbɪl.ə.t̬i ˈtaɪm.aʊt/",
+      "enDef": "the duration a dequeued SQS message remains hidden from other consumers before automatically reappearing if not deleted",
+      "zhDef": "可见性超时（SQS 消息被拉取后暂时隐藏、超时未删除则重现的窗口）",
+      "example": "Jobs taking forty seconds to process require a visibility timeout exceeding forty seconds to avoid duplicate execution.",
+      "docQuote": "If not deleted within visibility timeout -> message reappears (retry)",
+      "sourceModule": "04-CLOUD-QUEUES"
+    },
+    {
+      "id": "long-polling",
+      "term": "long polling",
+      "forms": [
+        "Long polling",
+        "Long Polling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud-Managed Queues",
+      "ukIpa": "/ˌlɒŋ ˈpəʊ.lɪŋ/",
+      "usIpa": "/ˌlɑːŋ ˈpoʊ.lɪŋ/",
+      "enDef": "holding a queue receive request open on the server until a message arrives or a wait timer expires, cutting empty responses",
+      "zhDef": "长轮询（服务端挂起请求直至有消息到达或超时以减少空轮询）",
+      "example": "Enabling twenty-second long polling on SQS eliminates wasted API calls during quiet nighttime hours.",
+      "docQuote": "Wait up to 20s for messages (reduces empty responses)",
+      "sourceModule": "04-CLOUD-QUEUES"
+    },
+    {
+      "id": "redrive-policy",
+      "term": "redrive policy",
+      "forms": [
+        "Redrive policy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Cloud-Managed Queues",
+      "ukIpa": "/ˈriː.draɪv ˌpɒl.ə.si/",
+      "usIpa": "/ˈriː.draɪv ˌpɑː.lə.si/",
+      "enDef": "a queue rule specifying how many failed receive attempts trigger moving a message to a dead letter queue",
+      "zhDef": "重驱动策略（规定失败重试达到次数上限后转入死信队列的规则）",
+      "example": "A redrive policy with maxReceiveCount set to three isolates poison messages automatically.",
+      "docQuote": "After N receives, move to DLQ",
+      "sourceModule": "04-CLOUD-QUEUES"
+    },
+    {
+      "id": "best-effort",
+      "term": "best-effort",
+      "forms": [
+        "Best-effort"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Cloud-Managed Queues",
+      "ukIpa": "/ˌbest ˈef.ət/",
+      "usIpa": "/ˌbest ˈef.ɚt/",
+      "enDef": "attempting to preserve order or delivery without offering a strict mathematical guarantee",
+      "zhDef": "尽力而为的（尽可能维持顺序或投递但不提供严格保证）",
+      "example": "SQS Standard provides best-effort ordering and unlimited throughput compared with FIFO queues.",
+      "docQuote": "| **Ordering** | Best-effort | Strict FIFO per message group |",
+      "sourceModule": "04-CLOUD-QUEUES"
+    },
+    {
+      "id": "disaggregated",
+      "term": "disaggregated",
+      "forms": [
+        "DISAGGREGATED"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/dɪsˈæɡ.rɪ.ɡeɪ.tɪd/",
+      "usIpa": "/dɪsˈæɡ.rɪ.ɡeɪ.t̬ɪd/",
+      "enDef": "splitting stateless serving compute from distributed segment storage so each tier scales independently",
+      "zhDef": "存算分离的（将无状态计算层与分布式存储层解耦独立扩展的）",
+      "example": "Pulsar's disaggregated architecture lets operators add stateless brokers without rebalancing terabytes of segments.",
+      "docQuote": "APACHE PULSAR DISAGGREGATED ARCHITECTURE",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "tiered-storage",
+      "term": "tiered storage",
+      "forms": [
+        "tiered storage",
+        "Tiered storage",
+        "Tiered Object Storage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/ˌtɪəd ˈstɔː.rɪdʒ/",
+      "usIpa": "/ˌtɪrd ˈstɔːr.ɪdʒ/",
+      "enDef": "automatically offloading older log segments from fast local SSDs to inexpensive cloud object storage like S3 or GCS",
+      "zhDef": "分层存储（将冷历史日志段自动卸载至廉价对象存储）",
+      "example": "Tiered storage makes retaining years of audit events economically viable inside a streaming cluster.",
+      "docQuote": "| **Tiered storage** | Built-in (offload to S3/GCS) | Kafka 3.0+ (limited) |",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "offload",
+      "term": "offload sth to sth",
+      "forms": [
+        "offload",
+        "Offload"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/ˌɒfˈləʊd/",
+      "usIpa": "/ˌɑːfˈloʊd/",
+      "enDef": "to transfer cold data or heavy processing work from expensive primary nodes to cheaper external storage",
+      "zhDef": "卸载；转存（将冷数据或重负载转移至成本更低的外部存储）",
+      "example": "BookKeeper segments are automatically offloaded to S3 once they exceed the hot-retention window.",
+      "docQuote": "Cold Historical Segment Offload",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "in-transit",
+      "term": "in transit",
+      "forms": [
+        "in transit"
+      ],
+      "pos": "prepositional phrase",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/ɪn ˈtræn.zɪt/",
+      "usIpa": "/ɪn ˈtræn.zɪt/",
+      "enDef": "actively moving across the network between producer and subscriber rather than persisted at rest on disk",
+      "zhDef": "传输中的；在途的（仅存在于网络传输中而未落盘持久化的）",
+      "example": "NATS Core holds messages solely in transit, dropping them if no active subscriber is listening.",
+      "docQuote": "| **Persistence** | None (messages exist only in transit) |",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "full-mesh",
+      "term": "full mesh",
+      "forms": [
+        "Full mesh"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/ˌfʊl ˈmeʃ/",
+      "usIpa": "/ˌfʊl ˈmeʃ/",
+      "enDef": "a cluster topology in which every server maintains a direct peer-to-peer link to every other server",
+      "zhDef": "全互联拓扑（集群内每个节点与其他所有节点直接相连）",
+      "example": "NATS servers form a one-hop full mesh so messages reach remote subscribers with microsecond latency.",
+      "docQuote": "| **Clustering** | Full mesh, auto-discovery |",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "standby",
+      "term": "on standby",
+      "forms": [
+        "standby"
+      ],
+      "pos": "noun / prepositional phrase",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Modern Messaging (NATS & Pulsar)",
+      "ukIpa": "/ˈstænd.baɪ/",
+      "usIpa": "/ˈstænd.baɪ/",
+      "enDef": "held idle and ready to take over immediately if the active primary consumer fails",
+      "zhDef": "热备待命状态",
+      "example": "In Pulsar failover subscriptions, secondary consumers remain on standby until the primary disconnects.",
+      "docQuote": "Failover: One active consumer, others on standby (HA)",
+      "sourceModule": "05-NATS-PULSAR"
+    },
+    {
+      "id": "audit-trail",
+      "term": "audit trail",
+      "forms": [
+        "audit trail",
+        "audit trails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˈɔː.dɪt treɪl/",
+      "usIpa": "/ˈɑː.dɪt treɪl/",
+      "enDef": "an immutable chronological record of every state transition, actor, and timestamp for compliance and debugging",
+      "zhDef": "审计追踪链；完整变更日志",
+      "example": "Event-sourced ledgers provide a built-in audit trail required by banking regulators.",
+      "docQuote": "- Complete audit trail (every change recorded)",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "temporal",
+      "term": "temporal",
+      "forms": [
+        "Temporal",
+        "temporal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˈtem.pər.əl/",
+      "usIpa": "/ˈtem.pɚ.əl/",
+      "enDef": "relating to historical points in time, enabling queries that reconstruct state as it existed at a past timestamp",
+      "zhDef": "时态的；时间维度的（支持回溯历史任意时刻状态的）",
+      "example": "Temporal queries let support teams inspect exactly what a customer's account balance showed last Tuesday.",
+      "docQuote": "- Temporal queries (state at any point in time)",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "projection",
+      "term": "projection",
+      "forms": [
+        "Projections"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/prəˈdʒek.ʃən/",
+      "usIpa": "/prəˈdʒek.ʃən/",
+      "enDef": "an asynchronous read-optimized view materialized by folding a stream of domain events into SQL, search, or cache tables",
+      "zhDef": "物化投影（将事件流折叠构建为只读查询视图）",
+      "example": "Because projections are asynchronous, read models may lag a few milliseconds behind the write store.",
+      "docQuote": "Projections are async; read models may be stale",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "denormalized",
+      "term": "denormalized",
+      "forms": [
+        "Denormalized",
+        "denormalized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/diːˈnɔː.mə.laɪzd/",
+      "usIpa": "/diːˈnɔːr.mə.laɪzd/",
+      "enDef": "intentionally duplicating or pre-joining fields in a read store to eliminate expensive runtime JOINs",
+      "zhDef": "反范式化的（为极速查询而冗余预聚合字段的）",
+      "example": "CQRS read models store denormalized order summaries in Elasticsearch for single-hop search.",
+      "docQuote": "Read: Elasticsearch (denormalized, fast search)",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "segregation",
+      "term": "segregation",
+      "forms": [
+        "Segregation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "enDef": "the strict architectural separation of command-handling write paths from query-serving read models",
+      "zhDef": "隔离；分离（读写职责分离）",
+      "example": "Command Query Responsibility Segregation lets teams scale read replicas independently from transactional writes.",
+      "docQuote": "Command Query Responsibility Segregation: separate the write model from the read model.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "compensating-transaction",
+      "term": "compensating transaction",
+      "forms": [
+        "compensating transaction",
+        "compensating transactions"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˈkɒm.pən.seɪ.tɪŋ trænˈzæk.ʃən/",
+      "usIpa": "/ˈkɑːm.pən.seɪ.tɪŋ trænˈzæk.ʃən/",
+      "enDef": "a forward semantic-undo operation (such as issuing a refund) that reverses an earlier committed step when a later saga step fails",
+      "zhDef": "补偿事务（Saga 后续步骤失败时用以语义逆向撤销前序操作的事务）",
+      "example": "When inventory reservation fails, the saga triggers a compensating transaction to refund the card charge.",
+      "docQuote": "Need to refund payment (compensating transaction)",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "choreography",
+      "term": "choreography",
+      "forms": [
+        "Choreography",
+        "choreography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˌkɒr.iˈɒɡ.rə.fi/",
+      "usIpa": "/ˌkɔːr.iˈɑː.ɡrə.fi/",
+      "enDef": "a decentralized saga coordination style where each service reacts autonomously to domain events without a central controller",
+      "zhDef": "编舞式协作（无中心协调器、各服务自主监听事件响应的去中心化模式）",
+      "example": "Choreography keeps services loosely coupled for small flows, though tracing failures across ten hops becomes difficult.",
+      "docQuote": "Choreography: services react to events independently (loose coupling, hard to trace).",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "transactional-outbox",
+      "term": "transactional outbox",
+      "forms": [
+        "Transactional Outbox",
+        "transactional outbox"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/trænˈzæk.ʃən.əl ˈaʊt.bɒks/",
+      "usIpa": "/trænˈzæk.ʃən.əl ˈaʊt.bɑːks/",
+      "enDef": "a pattern that writes domain changes and outgoing event rows within the same local ACID database transaction before relaying events to a broker",
+      "zhDef": "事务性发件箱模式（在同一本地数据库事务中落库业务数据与待发事件以消除双写不一致）",
+      "example": "Pairing the transactional outbox with Debezium CDC solves the dual-write problem without two-phase commit.",
+      "docQuote": "Write the event to an outbox table in the same database transaction as the business change.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "dual-write",
+      "term": "dual-write",
+      "forms": [
+        "dual-write"
+      ],
+      "pos": "noun [C] / modifier",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˈdjuː.əl raɪt/",
+      "usIpa": "/ˈduː.əl raɪt/",
+      "enDef": "the anti-pattern of updating two separate systems (like a database and Kafka) in non-atomic operations that can partially fail",
+      "zhDef": "双写问题（分别向数据库和消息队列写入因缺乏原子性而导致的状态不一致）",
+      "example": "The dual-write problem leaves orders marked paid in Postgres while downstream billing never receives an event.",
+      "docQuote": "**What is the dual-write problem?** Writing to a database and a message broker in two separate operations.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "upcasting",
+      "term": "upcasting",
+      "forms": [
+        "Upcasting",
+        "Upcast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˈʌp.kɑːst.ɪŋ/",
+      "usIpa": "/ˈʌp.kæst.ɪŋ/",
+      "enDef": "transforming older historical event versions into the latest schema structure in memory at read time without mutating the immutable log",
+      "zhDef": "事件向上转型（读取旧版本事件时在内存中动态升级为最新结构）",
+      "example": "Upcasting lets consumers process legacy V1 events cleanly alongside newly emitted V2 payloads.",
+      "docQuote": "| **Upcasting** | Transform old events to new format on read | Read V1, convert to V2 in-memory |",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "correlation-id",
+      "term": "correlation ID",
+      "forms": [
+        "Correlation IDs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˌkɒr.əˈleɪ.ʃən aɪˈdiː/",
+      "usIpa": "/ˌkɔːr.əˈleɪ.ʃən aɪˈdiː/",
+      "enDef": "a unique request identifier propagated across asynchronous messages and services to link every step of a distributed flow",
+      "zhDef": "关联 ID（贯穿异步消息链路的全局请求追踪标识）",
+      "example": "Propagating correlation IDs in Kafka headers lets engineers trace an order across five microservices.",
+      "docQuote": "Correlation IDs across all events, centralized logging, distributed tracing (Jaeger/Zipkin), dead letter queue monitoring, event replay in test environments.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "autonomous",
+      "term": "autonomous",
+      "forms": [
+        "autonomous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ɔːˈtɒn.ə.məs/",
+      "usIpa": "/ɑːˈtɑː.nə.məs/",
+      "enDef": "operating and evolving independently with minimal coordination overhead between teams",
+      "zhDef": "自治的；独立运作的",
+      "example": "Event-driven choreography empowers autonomous product teams to deploy new consumers without upstream changes.",
+      "docQuote": "- Teams are autonomous",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "atomicity",
+      "term": "atomicity",
+      "forms": [
+        "atomicity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/ˌæt.əˈmɪs.ə.ti/",
+      "usIpa": "/ˌæt̬.əˈmɪs.ə.t̬i/",
+      "enDef": "the all-or-nothing guarantee that a set of operations either all commit together or all roll back cleanly",
+      "zhDef": "原子性（要么全部成功提交、要么全部回滚的不可分割性）",
+      "example": "The outbox table restores atomicity between state persistence and event publication using a single local transaction.",
+      "docQuote": "Guarantees atomicity without distributed transactions.",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "stale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture Patterns",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "outdated relative to the most recent committed writes because asynchronous projections have not yet caught up",
+      "zhDef": "陈旧的；滞后的（因异步投影延迟而尚未反映最新写入的）",
+      "example": "Users may briefly see stale dashboard totals right after submitting a bulk import under eventual consistency.",
+      "docQuote": "- **Eventual consistency**: Projections are async; read models may be stale",
+      "sourceModule": "06-EVENT-DRIVEN-PATTERNS"
+    }
+  ]
+}

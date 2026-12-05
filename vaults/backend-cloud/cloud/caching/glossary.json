@@ -1,0 +1,1074 @@
+{
+  "category": "cloud/caching",
+  "title": "Caching & In-Memory Systems Glossary",
+  "description": "Cambridge-grade bilingual lexicon of caching patterns, eviction policies, Redis/Memcached internals, HTTP/CDN caching, and multi-tier distributed scale.",
+  "entries": [
+    {
+      "id": "impactful",
+      "term": "impactful",
+      "forms": [
+        "impactful"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Performance Engineering",
+      "ukIpa": "/ɪmˈpækt.fəl/",
+      "usIpa": "/ɪmˈpækt.fəl/",
+      "enDef": "having a major, measurable effect on system behavior, performance, or outcomes",
+      "zhDef": "有重大影响的；效果显著的",
+      "example": "Adding a read-through cache in front of hot catalog queries was our most impactful latency optimization.",
+      "docQuote": "Caching is the single most impactful performance optimization in backend systems.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "absorb",
+      "term": "absorb",
+      "forms": [
+        "absorb",
+        "Absorbs"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Performance Engineering",
+      "ukIpa": "/əbˈzɔːb/",
+      "usIpa": "/əbˈzɔːrb/",
+      "enDef": "to take in and buffer sudden bursts of traffic or write load so downstream databases are not overwhelmed",
+      "zhDef": "吸收；缓冲（突发流量或写入峰值）",
+      "example": "A CDN edge layer can absorb viral traffic spikes before they ever reach origin application servers.",
+      "docQuote": "A well-designed cache can reduce database load by 90%+, cut response times from hundreds of milliseconds to single digits, and absorb traffic spikes that would otherwise take down your system.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "drop-in",
+      "term": "drop-in",
+      "forms": [
+        "drop-in"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "In-Memory Stores",
+      "ukIpa": "/ˈdrɒp.ɪn/",
+      "usIpa": "/ˈdrɑːp.ɪn/",
+      "enDef": "designed to replace an existing component directly with full protocol or API compatibility and no code changes",
+      "zhDef": "即插即用的；完全兼容可直接替换的",
+      "example": "Valkey serves as a drop-in replacement for Redis 7.2 without altering existing client libraries.",
+      "docQuote": "Linux Foundation BSD-3 fork of Redis 7.2 (drop-in compatible)",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "reverse-proxy",
+      "term": "reverse proxy",
+      "forms": [
+        "reverse proxy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/rɪˌvɜːs ˈprɒk.si/",
+      "usIpa": "/rɪˌvɜːrs ˈprɑːk.si/",
+      "enDef": "an intermediary server placed in front of backend servers that intercepts client requests, serves cached responses, and forwards misses",
+      "zhDef": "反向代理（位于后端服务前端、负责缓存与转发请求的中间服务器）",
+      "example": "Placing Varnish as an HTTP reverse proxy in front of the CMS cut origin CPU usage by eighty percent.",
+      "docQuote": "HTTP reverse proxy cache",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "in-process",
+      "term": "in-process",
+      "forms": [
+        "In-process",
+        "in-process"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Application Caching",
+      "ukIpa": "/ɪnˈprəʊ.ses/",
+      "usIpa": "/ɪnˈprɑː.ses/",
+      "enDef": "running directly inside the same operating system process and memory space as the host application",
+      "zhDef": "进程内的（直接运行在宿主应用同一内存空间中的）",
+      "example": "An in-process Caffeine cache delivers sub-microsecond lookups with zero network serialization overhead.",
+      "docQuote": "In-process cache (JVM)",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "concurrency",
+      "term": "concurrency",
+      "forms": [
+        "concurrency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Performance Engineering",
+      "ukIpa": "/kənˈkʌr.ən.si/",
+      "usIpa": "/kənˈkɜːr.ən.si/",
+      "enDef": "the ability of a system to handle many overlapping requests or operations simultaneously",
+      "zhDef": "并发；高并发处理能力",
+      "example": "Memcached's multi-threaded worker pool scales cleanly under high read concurrency on multi-core hosts.",
+      "docQuote": "Pure caching with high concurrency",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "lazy-loading",
+      "term": "lazy loading",
+      "forms": [
+        "Lazy Loading"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching Patterns",
+      "ukIpa": "/ˌleɪ.zi ˈləʊ.dɪŋ/",
+      "usIpa": "/ˌleɪ.zi ˈloʊ.dɪŋ/",
+      "enDef": "a strategy that populates the cache only on demand when a requested item is missing rather than preloading everything upfront",
+      "zhDef": "懒加载（仅在缓存未命中时按需从数据库加载）",
+      "example": "Cache-aside uses lazy loading so rarely accessed profiles never consume expensive RAM.",
+      "docQuote": "Cache-Aside (Lazy Loading)",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "invalidate",
+      "term": "invalidate",
+      "forms": [
+        "Invalidate",
+        "invalidate",
+        "invalidated",
+        "invalidation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cache Invalidation",
+      "ukIpa": "/ɪnˈvæl.ɪ.deɪt/",
+      "usIpa": "/ɪnˈvæl.ə.deɪt/",
+      "enDef": "to mark or delete a cached entry so subsequent reads fetch fresh data from the authoritative source",
+      "zhDef": "使失效；清除缓存",
+      "example": "Whenever a seller updates product pricing, the service must immediately invalidate the corresponding cache key.",
+      "docQuote": "Invalidate cache (delete key)",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "populate",
+      "term": "populate",
+      "forms": [
+        "populate",
+        "Populate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching Patterns",
+      "ukIpa": "/ˈpɒp.jə.leɪt/",
+      "usIpa": "/ˈpɑːp.jə.leɪt/",
+      "enDef": "to fill a cache, table, or data structure with initial or freshly queried values",
+      "zhDef": "填充；写入缓存",
+      "example": "After a cache miss, the application queries PostgreSQL and uses the result to populate Redis with a one-hour TTL.",
+      "docQuote": "Next read will populate cache from DB",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "Eviction",
+        "eviction",
+        "Evictions",
+        "evictions"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Eviction Policies",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "the forced removal of existing entries from a full cache according to a replacement policy to free space for new items",
+      "zhDef": "驱逐；缓存淘汰",
+      "example": "A sudden spike in memory evictions signals that the working set has outgrown the allocated Redis instance.",
+      "docQuote": "Understanding caching patterns, eviction policies, and failure modes is essential for system design interviews.",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "temporal-locality",
+      "term": "temporal locality",
+      "forms": [
+        "temporal locality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Eviction Policies",
+      "ukIpa": "/ˌtem.pər.əl ləʊˈkæl.ə.ti/",
+      "usIpa": "/ˌtem.pər.əl loʊˈkæl.ə.ti/",
+      "enDef": "the access pattern principle that data referenced recently is highly likely to be referenced again in the near future",
+      "zhDef": "时间局部性（最近被访问过的数据短期内极可能再次被访问）",
+      "example": "LRU eviction performs well on news feeds because breaking stories exhibit strong temporal locality.",
+      "docQuote": "LRU is better for workloads with temporal locality (recent = likely accessed again).",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "stampede",
+      "term": "stampede",
+      "forms": [
+        "Stampede",
+        "stampede"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/stæmˈpiːd/",
+      "usIpa": "/stæmˈpiːd/",
+      "enDef": "a sudden rush of concurrent requests all missing an expired cache key simultaneously and hammering the backing database",
+      "zhDef": "缓存击穿 / 缓存踩踏（热点键失效瞬间大量并发请求直击数据库）",
+      "example": "Using a per-key mutex lock prevents a cache stampede when the homepage configuration TTL expires.",
+      "docQuote": "Scenario: Popular cache key expires",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "Thundering Herd",
+        "thundering herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːd/",
+      "usIpa": "/ˌθʌn.dər.ɪŋ ˈhɜːrd/",
+      "enDef": "a failure condition in which many waiting clients or processes wake up or retry at once, overwhelming a shared resource",
+      "zhDef": "惊群效应（大量并发请求或进程同时被唤醒并冲击后端）",
+      "example": "Adding randomized backoff jitter breaks up thundering herd retry waves after a brief network blip.",
+      "docQuote": "What is the thundering herd problem with Redis?",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "Jitter",
+        "jitter",
+        "jittered"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt.ər/",
+      "enDef": "a small random variation added to timers, TTLs, or retry delays to desynchronize concurrent clients",
+      "zhDef": "抖动；随机时间偏移（用于打散同时过期或重试的请求）",
+      "example": "Adding 10% random jitter to cache TTLs prevents thousands of keys populated at boot from expiring together.",
+      "docQuote": "1. Jitter: Add random offset to TTL (TTL + random(0, 300))",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "staggered",
+      "term": "staggered",
+      "forms": [
+        "Staggered",
+        "staggered"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈstæɡ.əd/",
+      "usIpa": "/ˈstæɡ.ərd/",
+      "enDef": "arranged to occur at different, intentionally offset times rather than all at once",
+      "zhDef": "错峰的；错开时间的",
+      "example": "Staggered expiration windows smooth out database read load across the hour.",
+      "docQuote": "2. Staggered expiration: Different TTLs for different key types",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "avalanche",
+      "term": "avalanche",
+      "forms": [
+        "Avalanche",
+        "avalanche"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈæv.əl.ɑːnʃ/",
+      "usIpa": "/ˈæv.əl.æntʃ/",
+      "enDef": "a cascading outage triggered when a large batch of cache keys expires simultaneously or a cache tier fails",
+      "zhDef": "缓存雪崩（大量缓存同时失效或缓存节点宕机引发的级联数据库过载）",
+      "example": "Fixed midnight TTLs caused a nightly cache avalanche until we introduced randomized expiration offsets.",
+      "docQuote": "What is cache avalanche?",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "penetration",
+      "term": "penetration",
+      "forms": [
+        "Penetration",
+        "penetration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˌpen.ɪˈtreɪ.ʃən/",
+      "usIpa": "/ˌpen.əˈtreɪ.ʃən/",
+      "enDef": "a pattern where queries for non-existent keys repeatedly bypass the cache and hit the database directly",
+      "zhDef": "缓存穿透（查询不存在的数据导致每次请求都绕过缓存直击数据库）",
+      "example": "Malicious bots scraping sequential invalid IDs can trigger severe cache penetration unless filtered by a Bloom filter.",
+      "docQuote": "What is cache penetration and how do you prevent it?",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "consistent hashing",
+      "forms": [
+        "Consistent Hashing",
+        "Consistent hashing",
+        "consistent hashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distribution",
+      "ukIpa": "/kənˌsɪs.tənt ˈhæʃ.ɪŋ/",
+      "usIpa": "/kənˌsɪs.tənt ˈhæʃ.ɪŋ/",
+      "enDef": "a distributed hashing scheme that maps both servers and keys onto a circular ring so resizing remaps only ~1/N of keys",
+      "zhDef": "一致性哈希（将节点与键映射到哈希环、扩缩容时仅重映射约 1/N 键的算法）",
+      "example": "Consistent hashing with 128 virtual nodes per host keeps cache key distribution balanced when a node restarts.",
+      "docQuote": "Maps cache nodes and keys to a hash ring.",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "remap",
+      "term": "remap",
+      "forms": [
+        "remaps",
+        "remapped",
+        "remap"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Sharding & Distribution",
+      "ukIpa": "/ˌriːˈmæp/",
+      "usIpa": "/ˌriːˈmæp/",
+      "enDef": "to reassign keys or addresses from their previous shard or node to a new destination",
+      "zhDef": "重映射；重新分配键所属节点",
+      "example": "Modular hashing remaps almost every key whenever you add a single node to the cache fleet.",
+      "docQuote": "Adding or removing a node remaps almost ALL keys -> massive cache miss storm",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "bloom-filter",
+      "term": "Bloom filter",
+      "forms": [
+        "Bloom filter",
+        "bloom filter"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈbluːm ˌfɪl.tər/",
+      "usIpa": "/ˈbluːm ˌfɪl.tər/",
+      "enDef": "a space-efficient probabilistic data structure that tests set membership with zero false negatives and a small false-positive rate",
+      "zhDef": "布隆过滤器（高效判断元素“一定不存在”或“可能存在”的概率型数据结构）",
+      "example": "Checking a Bloom filter in memory lets the API reject bogus user IDs in nanoseconds without querying the database.",
+      "docQuote": "2. Bloom filter: Check bloom filter before DB (filter says \"definitely not in DB\")",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "circuit breaker",
+      "forms": [
+        "Circuit breaker",
+        "circuit breakers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈsɜː.kɪt ˌbreɪ.kər/",
+      "usIpa": "/ˈsɜːr.kɪt ˌbreɪ.kər/",
+      "enDef": "a resilience pattern that trips open to fail requests fast when downstream error rates exceed a threshold, allowing recovery",
+      "zhDef": "熔断器（下游故障率过高时快速失败并阻断请求的保护机制）",
+      "example": "Circuit breakers stopped the failing cache tier from cascading into a full database connection exhaustion outage.",
+      "docQuote": "3. Circuit breaker: Stop DB queries when error rate is high",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "flush",
+      "term": "flush",
+      "forms": [
+        "flushes",
+        "flush"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching Patterns",
+      "ukIpa": "/flʌʃ/",
+      "usIpa": "/flʌʃ/",
+      "enDef": "to write buffered in-memory data out to persistent storage or disk",
+      "zhDef": "刷盘；将内存缓冲区数据批量写入持久化存储",
+      "example": "Write-behind caching batches counter increments in memory and flushes them to PostgreSQL every five seconds.",
+      "docQuote": "Cache absorbs writes and asynchronously flushes to database.",
+      "sourceModule": "01-CACHING-FUNDAMENTALS"
+    },
+    {
+      "id": "sharding",
+      "term": "sharding",
+      "forms": [
+        "sharding",
+        "Sharding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Sharding & Distribution",
+      "ukIpa": "/ˈʃɑː.dɪŋ/",
+      "usIpa": "/ˈʃɑːr.dɪŋ/",
+      "enDef": "partitioning a dataset horizontally across multiple independent servers so each node stores only a subset of keys",
+      "zhDef": "分片（将数据水平切分并分散存储到多个独立节点）",
+      "example": "Redis Cluster achieves horizontal sharding by dividing the keyspace into 16,384 hash slots.",
+      "docQuote": "Horizontally scaled Redis with automatic sharding across multiple nodes.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "resharding",
+      "term": "resharding",
+      "forms": [
+        "Resharding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distribution",
+      "ukIpa": "/ˌriːˈʃɑː.dɪŋ/",
+      "usIpa": "/ˌriːˈʃɑːr.dɪŋ/",
+      "enDef": "the online redistribution of hash slots or data partitions across cluster nodes after scaling out or in",
+      "zhDef": "重新分片（扩缩容时在线迁移哈希槽或数据分区）",
+      "example": "Online resharding migrates hash slots to new masters while clients follow MOVED and ASK redirects transparently.",
+      "docQuote": "Migrate slots from A, B, C to D (online, no downtime)",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "failover",
+      "term": "failover",
+      "forms": [
+        "failover",
+        "Failover"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "High Availability",
+      "ukIpa": "/ˈfeɪlˌəʊ.vər/",
+      "usIpa": "/ˈfeɪlˌoʊ.vər/",
+      "enDef": "automatic switching to a standby replica when a primary node becomes unreachable or fails",
+      "zhDef": "故障转移（主节点宕机时自动将备节点提升为主节点）",
+      "example": "Redis Sentinel coordinates quorum-based failover within seconds when the primary instance crashes.",
+      "docQuote": "Each master has 1+ replicas for failover",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "fire-and-forget",
+      "term": "fire-and-forget",
+      "forms": [
+        "Fire-and-forget"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "In-Memory Stores",
+      "ukIpa": "/ˌfaɪər.ənd.fəˈɡet/",
+      "usIpa": "/ˌfaɪr.ənd.fərˈɡet/",
+      "enDef": "sending a message or request without waiting for acknowledgment, delivery guarantees, or persistence",
+      "zhDef": "发后即忘的（不保证持久化、无确认重传的）",
+      "example": "Redis Pub/Sub is fire-and-forget, so disconnected subscribers miss any messages published while offline.",
+      "docQuote": "Fire-and-forget. If no subscriber is listening, the message is lost.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "atomically",
+      "term": "atomically",
+      "forms": [
+        "atomically",
+        "atomic",
+        "atomicity"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "In-Memory Stores",
+      "ukIpa": "/əˈtɒm.ɪ.kli/",
+      "usIpa": "/əˈtɑː.mɪ.kli/",
+      "enDef": "as a single indivisible unit of execution that cannot be interleaved with or partially observed by concurrent operations",
+      "zhDef": "原子性地（作为不可分割的整体执行、不被并发操作打断）",
+      "example": "Executing a Lua script inside Redis updates the rate-limit counter and sets its expiration atomically.",
+      "docQuote": "All commands in a script execute atomically.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "pipelining",
+      "term": "pipelining",
+      "forms": [
+        "Pipelining",
+        "pipelining"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Performance Engineering",
+      "ukIpa": "/ˈpaɪp.laɪ.nɪŋ/",
+      "usIpa": "/ˈpaɪp.laɪ.nɪŋ/",
+      "enDef": "sending a batch of commands over a single network connection without waiting for each individual reply before sending the next",
+      "zhDef": "管道化（单次网络往返中连续发送多条命令以减少 RTT 开销）",
+      "example": "Pipelining fifty SET commands into one round-trip boosted batch ingestion throughput by an order of magnitude.",
+      "docQuote": "Send multiple commands in one network round-trip.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "multiplexing",
+      "term": "multiplexing",
+      "forms": [
+        "multiplexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "In-Memory Stores",
+      "ukIpa": "/ˈmʌl.tɪ.plek.sɪŋ/",
+      "usIpa": "/ˈmʌl.tə.plek.sɪŋ/",
+      "enDef": "monitoring and handling many concurrent I/O connections on a single thread using non-blocking kernel notifications",
+      "zhDef": "多路复用（单线程通过非阻塞事件通知同时监听处理大量连接）",
+      "example": "I/O multiplexing via epoll and kqueue lets a single-threaded event loop serve tens of thousands of clients.",
+      "docQuote": "Event-driven I/O multiplexing (epoll/kqueue).",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "lease",
+      "term": "lease",
+      "forms": [
+        "lease"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Distributed Locking",
+      "ukIpa": "/liːs/",
+      "usIpa": "/liːs/",
+      "enDef": "a time-bounded lock or ownership grant that automatically expires if the holder fails to renew it before the TTL elapses",
+      "zhDef": "租约（带过期时间的分布式锁或所有权凭证）",
+      "example": "A long garbage-collection pause can outlast a distributed lock lease, allowing another worker to acquire it.",
+      "docQuote": "Even with Redlock, a stop-the-world GC pause, process stall, or network delay can cause Client A's lease to expire while Client A still writes to a downstream resource concurrently with Client B.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "fencing-token",
+      "term": "fencing token",
+      "forms": [
+        "fencing tokens"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Distributed Locking",
+      "ukIpa": "/ˈfen.sɪŋ ˌtəʊ.kən/",
+      "usIpa": "/ˈfen.sɪŋ ˌtoʊ.kən/",
+      "enDef": "a monotonically increasing number issued with each lock grant so storage servers can reject stale writes from expired holders",
+      "zhDef": "隔离令牌 / 栅栏令牌（随锁递增发放、用于存储端拒绝过期持有者写入的序号）",
+      "example": "Storage nodes enforce mutual exclusion by rejecting any mutation whose fencing token is lower than the highest seen.",
+      "docQuote": "When **data correctness** depends on mutual exclusion, use a consensus system (etcd, ZooKeeper, Raft) that issues monotonically increasing **fencing tokens**, and have the storage server reject writes carrying `token < max_seen_token`.",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "cascade",
+      "term": "cascade",
+      "forms": [
+        "cascade"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "In-Memory Stores",
+      "ukIpa": "/kæsˈkeɪd/",
+      "usIpa": "/kæsˈkeɪd/",
+      "enDef": "a chain reaction in which a single update or failure triggers successive updates across adjacent elements or tiers",
+      "zhDef": "级联；连锁反应",
+      "example": "Redis 7 replaced ziplist with listpack to eliminate O(N²) cascade updates during length-prefix re-encoding.",
+      "docQuote": "Store small objects as hash fields (`listpack` encoding in Redis 7+, replacing `ziplist` to eliminate O(N²) cascade updates)",
+      "sourceModule": "02-REDIS"
+    },
+    {
+      "id": "slab",
+      "term": "slab",
+      "forms": [
+        "Slab",
+        "slab",
+        "slabs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Allocation",
+      "ukIpa": "/slæb/",
+      "usIpa": "/slæb/",
+      "enDef": "a pre-allocated, fixed-size block of memory partitioned into uniform chunks for fast object allocation",
+      "zhDef": "内存板 / Slab（预先分配并切分为等长块以减少内存碎片的区域）",
+      "example": "Memcached organizes memory into 1 MB pages divided into size-classed slabs to avoid heap fragmentation.",
+      "docQuote": "Memcached pre-allocates memory in slabs to avoid fragmentation.",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "fragmentation",
+      "term": "fragmentation",
+      "forms": [
+        "fragmentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Allocation",
+      "ukIpa": "/ˌfræɡ.menˈteɪ.ʃən/",
+      "usIpa": "/ˌfræɡ.mənˈteɪ.ʃən/",
+      "enDef": "the breaking up of free memory into small, non-contiguous or partially wasted gaps that reduce usable capacity",
+      "zhDef": "内存碎片化",
+      "example": "Storing an 80-byte item inside a 96-byte slab chunk trades external fragmentation for 16 bytes of internal fragmentation.",
+      "docQuote": "This prevents memory fragmentation but causes internal fragmentation (wasted space within chunks).",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "calcification",
+      "term": "calcification",
+      "forms": [
+        "Calcification",
+        "calcification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Memory Allocation",
+      "ukIpa": "/ˌkæl.sɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌkæl.sə.fɪˈkeɪ.ʃən/",
+      "enDef": "a state in which slab memory pages become locked into legacy size classes and cannot adapt to shifted payload sizes",
+      "zhDef": "（Slab）钙化/僵化（内存页被旧尺寸分布占满而无法适应新大小对象）",
+      "example": "Enabling slab_automove resolves slab calcification when average cached payload sizes grow over time.",
+      "docQuote": "Over time, memory gets allocated to slab classes that matched early traffic patterns.",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "rebalance",
+      "term": "rebalance",
+      "forms": [
+        "rebalance",
+        "rebalancing"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Allocation",
+      "ukIpa": "/ˌriːˈbæl.əns/",
+      "usIpa": "/ˌriːˈbæl.əns/",
+      "enDef": "to redistribute memory pages, partitions, or traffic unevenly across classes or nodes to restore efficiency",
+      "zhDef": "重新平衡；再均衡",
+      "example": "Automatic slab rebalancing moves unused 1 MB pages from underutilized small classes to larger ones.",
+      "docQuote": "Use slab_automove to rebalance.",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "shared-nothing",
+      "term": "shared-nothing",
+      "forms": [
+        "Shared-nothing"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Sharding & Distribution",
+      "ukIpa": "/ˌʃeədˈnʌθ.ɪŋ/",
+      "usIpa": "/ˌʃerdˈnʌθ.ɪŋ/",
+      "enDef": "pertaining to a distributed architecture in which every node operates independently with no shared memory, disk, or state",
+      "zhDef": "无共享的（各节点完全独立、不共享内存或磁盘的分布式架构）",
+      "example": "Memcached nodes follow a shared-nothing design, leaving key routing entirely to client libraries.",
+      "docQuote": "Memcached servers are completely independent. There is no replication, no clustering protocol, no inter-node communication.",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "overhead",
+      "term": "overhead",
+      "forms": [
+        "overhead"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory Allocation",
+      "ukIpa": "/ˈəʊ.və.hed/",
+      "usIpa": "/ˈoʊ.vər.hed/",
+      "enDef": "extra memory, CPU, or network bandwidth consumed by metadata, bookkeeping, or protocol framing beyond the payload itself",
+      "zhDef": "额外开销（元数据、协议或管理机制占用的额外资源）",
+      "example": "Shortening key names and packing small objects into hashes significantly reduces per-key memory overhead.",
+      "docQuote": "More overhead per key",
+      "sourceModule": "03-MEMCACHED"
+    },
+    {
+      "id": "revalidate",
+      "term": "revalidate",
+      "forms": [
+        "revalidate",
+        "revalidates",
+        "revalidating"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/ˌriːˈvæl.ɪ.deɪt/",
+      "usIpa": "/ˌriːˈvæl.ə.deɪt/",
+      "enDef": "to verify with the origin server, typically via ETag or Last-Modified headers, whether a cached response is still fresh",
+      "zhDef": "重新验证（向源站确认缓存副本是否仍然有效）",
+      "example": "With Cache-Control: no-cache, the browser stores the response but must revalidate it before every use.",
+      "docQuote": "Cache stores response but MUST revalidate with origin before using",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.tə.bəl/",
+      "enDef": "guaranteed never to change once published, allowing caches to store an asset indefinitely without revalidation",
+      "zhDef": "不可变的（内容永不改变、可永久缓存无需校验的）",
+      "example": "Content-hashed JavaScript bundles should carry Cache-Control: public, max-age=31536000, immutable.",
+      "docQuote": "Never revalidate (versioned assets)",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "granularity",
+      "term": "granularity",
+      "forms": [
+        "granularity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/ˌɡræn.jəˈlær.ə.ti/",
+      "usIpa": "/ˌɡræn.jəˈler.ə.ti/",
+      "enDef": "the level of precision, detail, or smallest increment at which data or timestamps are measured",
+      "zhDef": "粒度；精细度",
+      "example": "Last-Modified headers have only one-second granularity, whereas ETags detect sub-second edits via content hashes.",
+      "docQuote": "1-second granularity",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "purge",
+      "term": "purge",
+      "forms": [
+        "purge",
+        "purges",
+        "purged"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/pɜːdʒ/",
+      "usIpa": "/pɜːrdʒ/",
+      "enDef": "the deliberate, immediate removal or invalidation of cached objects across CDN edge nodes",
+      "zhDef": "清除；刷新（强制清理 CDN 边缘节点上的缓存内容）",
+      "example": "Surrogate keys let operators trigger a targeted cache purge across all product pages in under a second.",
+      "docQuote": "Fastly has near-instant purge (~150ms).",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "cache-warming",
+      "term": "cache warming",
+      "forms": [
+        "Cache Warming",
+        "cache warming"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cache Failure Modes",
+      "ukIpa": "/ˈkæʃ ˌwɔː.mɪŋ/",
+      "usIpa": "/ˈkæʃ ˌwɔːr.mɪŋ/",
+      "enDef": "pre-populating an empty or newly deployed cache with hot keys before opening it to live production traffic",
+      "zhDef": "缓存预热（在承接线上流量前预先加载热点数据到缓存）",
+      "example": "Restoring an RDB snapshot provides instant cache warming after spinning up a replacement node.",
+      "docQuote": "How do you handle cache warming after deployment?",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "origin-shield",
+      "term": "origin shield",
+      "forms": [
+        "Origin Shield",
+        "origin shield"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/ˈɒr.ɪ.dʒɪn ʃiːld/",
+      "usIpa": "/ˈɔːr.ɪ.dʒɪn ʃiːld/",
+      "enDef": "a centralized regional mid-tier CDN cache sitting between edge PoPs and the origin to collapse duplicate cache misses",
+      "zhDef": "源站盾 / 二级回源缓存（位于边缘节点与源站之间的汇聚缓存层）",
+      "example": "Enabling an origin shield collapsed three hundred concurrent edge misses into a single origin fetch.",
+      "docQuote": "Collapses multiple edge requests into one origin request, dramatically reducing origin load.",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "egress",
+      "term": "egress",
+      "forms": [
+        "egress"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "CDN & HTTP Caching",
+      "ukIpa": "/ˈiː.ɡres/",
+      "usIpa": "/ˈiː.ɡres/",
+      "enDef": "outbound network data transfer leaving a cloud datacenter or CDN edge toward external clients",
+      "zhDef": "出站流量（从云数据中心或边缘节点向外传输的流量）",
+      "example": "Serving compressed assets from Cloudflare's flat-rate CDN slashed our monthly cloud egress charges.",
+      "docQuote": "Per-request + egress",
+      "sourceModule": "04-CDN-CACHING"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Application Caching",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.məˈnɪs.tɪk/",
+      "enDef": "always producing the exact same output or key string given the same inputs",
+      "zhDef": "确定性的（相同输入必定生成完全相同结果的）",
+      "example": "Sort query parameters alphabetically so cache key generation remains deterministic across callers.",
+      "docQuote": "Good cache keys are: deterministic, unique, and compact.",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "namespace",
+      "term": "namespace",
+      "forms": [
+        "namespace",
+        "namespaces"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Application Caching",
+      "ukIpa": "/ˈneɪm.speɪs/",
+      "usIpa": "/ˈneɪm.speɪs/",
+      "enDef": "a logical prefix or scope that groups related keys together and isolates them from other datasets",
+      "zhDef": "命名空间（用于分组和隔离键的前缀作用域）",
+      "example": "Bumping a versioned key namespace lets you retire millions of old entries without running expensive SCAN loops.",
+      "docQuote": "Invalidate entire namespace by changing prefix",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "injection",
+      "term": "injection",
+      "forms": [
+        "injection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Caching",
+      "ukIpa": "/ɪnˈdʒek.ʃən/",
+      "usIpa": "/ɪnˈdʒek.ʃən/",
+      "enDef": "a vulnerability in which untrusted input alters the structure of a cache key, query, or command",
+      "zhDef": "注入（未校验的用户输入篡改缓存键或命令结构的漏洞）",
+      "example": "Sanitizing colons in user-supplied identifiers prevents cache key injection across tenant boundaries.",
+      "docQuote": "Prevent cache key injection",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "revocation",
+      "term": "revocation",
+      "forms": [
+        "Revocation",
+        "revocation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Caching",
+      "ukIpa": "/ˌrev.əˈkeɪ.ʃən/",
+      "usIpa": "/ˌrev.əˈkeɪ.ʃən/",
+      "enDef": "the immediate cancellation of an active session, token, or access grant before its natural expiration",
+      "zhDef": "吊销；即时失效（在过期前主动取消令牌或会话权限）",
+      "example": "Redis-backed sessions make instant credential revocation trivial when an employee's laptop is reported stolen.",
+      "docQuote": "sessions for web apps needing instant revocation.",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "intercept",
+      "term": "intercept",
+      "forms": [
+        "Intercept"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Application Caching",
+      "ukIpa": "/ˌɪn.təˈsept/",
+      "usIpa": "/ˌɪn.tərˈsept/",
+      "enDef": "to capture and inspect a request or response in middleware before it reaches its final sender or handler",
+      "zhDef": "拦截；在中间件中截获请求或响应",
+      "example": "Response-caching middleware intercepts outgoing JSON payloads and writes only 2xx responses to Redis.",
+      "docQuote": "// Intercept res.json and cache ONLY 2xx responses (never cache 4xx/5xx errors!)",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "persisted",
+      "term": "persisted",
+      "forms": [
+        "Persisted",
+        "persisted"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Application Caching",
+      "ukIpa": "/pəˈsɪs.tɪd/",
+      "usIpa": "/pərˈsɪs.tɪd/",
+      "enDef": "registered and stored ahead of time on the server so clients can invoke it by a short identifier",
+      "zhDef": "持久化的；预先在服务端注册保存的",
+      "example": "GraphQL persisted queries turn large POST bodies into short GET requests that CDNs can cache at the edge.",
+      "docQuote": "1. Persisted queries: Client sends query ID, not full query -> GET cacheable",
+      "sourceModule": "05-APPLICATION-CACHING"
+    },
+    {
+      "id": "cascading",
+      "term": "cascading",
+      "forms": [
+        "Cascading"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Multi-Tier Caching",
+      "ukIpa": "/kæsˈkeɪ.dɪŋ/",
+      "usIpa": "/kæsˈkeɪ.dɪŋ/",
+      "enDef": "propagating sequentially from one layer or component to the next in a multi-tier hierarchy",
+      "zhDef": "级联的（逐层向下或向上传播触发的）",
+      "example": "Cascading invalidation propagates database updates through Redis, local pod heaps, and CDN edge nodes.",
+      "docQuote": "Cascading Invalidation",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "flip-flop",
+      "term": "flip-flop",
+      "forms": [
+        "flip-flop"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Multi-Tier Caching",
+      "ukIpa": "/ˈflɪp.flɒp/",
+      "usIpa": "/ˈflɪp.flɑːp/",
+      "enDef": "to alternate unpredictably back and forth between two inconsistent states across consecutive requests",
+      "zhDef": "来回跳变；在旧值与新值之间反复横跳",
+      "example": "Without synchronized invalidation across pods, user profile reads can flip-flop between old and updated values.",
+      "docQuote": "Without a pub/sub invalidation broadcast to every pod, an update on Pod A leaves Pods B..N serving stale entries — and load-balanced requests from the same user can see values flip-flop between pods.",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Multi-Tier Caching",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.təl.nek/",
+      "enDef": "a single constrained component or node whose capacity limits the throughput of the entire system",
+      "zhDef": "瓶颈（限制整体系统吞吐量的单点环节）",
+      "example": "A single hot key pins all traffic to one Redis shard, turning that node into a CPU bottleneck.",
+      "docQuote": "-> That node becomes bottleneck",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "headroom",
+      "term": "headroom",
+      "forms": [
+        "headroom"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Capacity Planning",
+      "ukIpa": "/ˈhed.rʊm/",
+      "usIpa": "/ˈhed.ruːm/",
+      "enDef": "spare capacity reserved above normal peak usage to absorb traffic bursts, replication overhead, or failover",
+      "zhDef": "余量；冗余容量空间",
+      "example": "Provision at least 30% memory headroom in Redis so background RDB fork copy-on-write never triggers OOM.",
+      "docQuote": "Ensure data fits across all shards with headroom",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "working-set",
+      "term": "working set",
+      "forms": [
+        "Working set"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Capacity Planning",
+      "ukIpa": "/ˈwɜː.kɪŋ set/",
+      "usIpa": "/ˈwɜːr.kɪŋ set/",
+      "enDef": "the subset of active keys and objects that an application frequently accesses within a given time window",
+      "zhDef": "工作集（应用在当前时间窗口内高频访问的活跃数据集）",
+      "example": "When the active working set exceeds available cache RAM, hit ratios collapse due to continuous thrashing.",
+      "docQuote": "- Working set larger than cache",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    },
+    {
+      "id": "disproportionate",
+      "term": "disproportionate",
+      "forms": [
+        "disproportionate"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Multi-Tier Caching",
+      "ukIpa": "/ˌdɪs.prəˈpɔː.ʃən.ət/",
+      "usIpa": "/ˌdɪs.prəˈpɔːr.ʃən.ət/",
+      "enDef": "far larger or more intense than expected relative to the rest of the dataset or keyspace",
+      "zhDef": "不成比例的；极度悬殊的",
+      "example": "A celebrity livestream generates disproportionate read volume on a single Redis key unless replicated.",
+      "docQuote": "Problem: One cache key receives disproportionate traffic",
+      "sourceModule": "06-CACHING-AT-SCALE"
+    }
+  ]
+}

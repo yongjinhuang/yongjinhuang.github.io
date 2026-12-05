@@ -1,0 +1,1331 @@
+{
+  "category": "data-engineering",
+  "title": "Data Engineering & Pipelines Glossary",
+  "description": "Cambridge-grade bilingual lexicon of streaming architectures, distributed processing, lakehouse table formats, orchestration, and analytical data modeling.",
+  "entries": [
+    {
+      "id": "at-scale",
+      "term": "at scale",
+      "forms": [
+        "at scale"
+      ],
+      "pos": "adverbial phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Engineering Foundations",
+      "ukIpa": "/æt ˈskeɪl/",
+      "usIpa": "/æt ˈskeɪl/",
+      "enDef": "operating across very large volumes of data, traffic, or compute nodes rather than only in small prototypes",
+      "zhDef": "大规模地；在海量数据与高并发场景下",
+      "example": "A transformation script that works on a local laptop often fails at scale when memory and network I/O become bottlenecks.",
+      "docQuote": "This directory contains a comprehensive guide to **data engineering** -- the discipline of designing, building, and maintaining systems that collect, store, transform, and serve data at scale.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "data-ingestion",
+      "term": "data ingestion",
+      "forms": [
+        "Data Ingestion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Data Engineering Foundations",
+      "ukIpa": "/ˈdeɪ.tə ɪnˈdʒes.tʃən/",
+      "usIpa": "/ˈdeɪ.t̬ə ɪnˈdʒes.tʃən/",
+      "enDef": "the process of collecting and importing raw data from disparate sources into a storage or processing system",
+      "zhDef": "数据摄取；数据接入（将多源原始数据采集并导入存储或处理系统）",
+      "example": "Our data ingestion layer pulls transactional records from PostgreSQL every five minutes via change data capture.",
+      "docQuote": "- **Data Ingestion**: Collecting data from diverse sources (APIs, databases, files, streams)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "elastic-compute",
+      "term": "elastic compute",
+      "forms": [
+        "elastic compute"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "cloud computing",
+      "domain": "Data Engineering Foundations",
+      "ukIpa": "/ɪˈlæs.tɪk kəmˈpjuːt/",
+      "usIpa": "/ɪˈlæs.tɪk kəmˈpjuːt/",
+      "enDef": "processing capacity that automatically scales up or down on demand to match fluctuating workloads",
+      "zhDef": "弹性计算（可根据负载自动扩缩容的计算资源）",
+      "example": "Cloud warehouses leverage elastic compute so analytics teams can spin up extra clusters for month-end reporting.",
+      "docQuote": "- Cloud data warehouses with elastic compute (Snowflake, BigQuery)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "lambda-architecture",
+      "term": "Lambda Architecture",
+      "forms": [
+        "Lambda Architecture"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Streaming & Pipeline Architectures",
+      "ukIpa": "/ˈlæm.də ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ˈlæm.də ˈɑːr.kə.tek.tʃər/",
+      "enDef": "a dual-path data processing design that pairs a batch layer for accuracy with a speed layer for low-latency views",
+      "zhDef": "Lambda 架构（结合批处理层与加速层以兼顾准确性与低延迟的双链路架构）",
+      "example": "Maintaining separate Spark and Storm codebases made the legacy Lambda Architecture expensive to operate.",
+      "docQuote": "The Lambda Architecture combines batch and streaming processing to balance latency, throughput, and fault tolerance.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "kappa-architecture",
+      "term": "Kappa Architecture",
+      "forms": [
+        "Kappa Architecture"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Streaming & Pipeline Architectures",
+      "ukIpa": "/ˈkæp.ə ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ˈkæp.ə ˈɑːr.kə.tek.tʃər/",
+      "enDef": "a stream-first data architecture that processes both real-time and historical data through a single immutable event log",
+      "zhDef": "Kappa 架构（以单一不可变事件流统一实时处理与历史重放的流式架构）",
+      "example": "By adopting Kappa Architecture, the team eliminated duplicate transformation logic and reprocessed history by rewinding Kafka offsets.",
+      "docQuote": "The Kappa Architecture simplifies Lambda by using a single streaming layer for all processing.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "data-mesh",
+      "term": "Data Mesh",
+      "forms": [
+        "Data Mesh",
+        "Data mesh",
+        "data mesh"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Organizational Data Architecture",
+      "ukIpa": "/ˈdeɪ.tə meʃ/",
+      "usIpa": "/ˈdeɪ.t̬ə meʃ/",
+      "enDef": "a decentralized data architecture paradigm that treats domain-owned datasets as governed, self-serve products",
+      "zhDef": "数据网格（将数据所有权下放至业务域团队并将数据作为产品交付的去中心化架构）",
+      "example": "Data Mesh helped the enterprise remove its central data engineering bottleneck by empowering the payments team to publish its own SLAs.",
+      "docQuote": "Data Mesh is a sociotechnical approach to data architecture that decentralizes data ownership to domain teams.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "sociotechnical",
+      "term": "sociotechnical",
+      "forms": [
+        "sociotechnical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Organizational Data Architecture",
+      "ukIpa": "/ˌsəʊ.si.əʊˈtek.nɪ.kəl/",
+      "usIpa": "/ˌsoʊ.si.oʊˈtek.nɪ.kəl/",
+      "enDef": "relating to the joint optimization of organizational structures, human workflows, and technical systems",
+      "zhDef": "社会技术系统的（兼顾组织架构、人员协作与技术系统的）",
+      "example": "Adopting a new platform is a sociotechnical challenge that requires clear team ownership as much as new tooling.",
+      "docQuote": "Data Mesh is a sociotechnical approach to data architecture that decentralizes data ownership to domain teams.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "medallion-architecture",
+      "term": "Medallion Architecture",
+      "forms": [
+        "Medallion Architecture",
+        "medallion architecture"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Lakehouse & Layered Modeling",
+      "ukIpa": "/məˈdæl.i.ən ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/məˈdæl.jən ˈɑːr.kə.tek.tʃər/",
+      "enDef": "a tiered lakehouse design that progressively refines data across Bronze (raw), Silver (cleaned), and Gold (business) layers",
+      "zhDef": "奖章架构（将数据依次划分为青铜原始层、白银清洗层与黄金业务层的分层设计）",
+      "example": "In our Medallion Architecture, analysts only query Gold tables while engineers debug anomalies back in Bronze.",
+      "docQuote": "The Medallion Architecture (popularized by Databricks) organizes data into three layers of increasing quality.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "forms": [
+        "single source of truth"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Lakehouse & Layered Modeling",
+      "ukIpa": "/ˌsɪŋ.ɡəl ˈsɔːs əv truːθ/",
+      "usIpa": "/ˌsɪŋ.ɡəl ˈsɔːrs əv truːθ/",
+      "enDef": "an authoritative, canonical dataset or system that every downstream consumer relies on to avoid conflicting metrics",
+      "zhDef": "单一事实来源；唯一权威数据源",
+      "example": "Consolidating customer definitions into a governed Silver table established a single source of truth across finance and marketing.",
+      "docQuote": "Purpose: Clean foundation, single source of truth",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "star-schema",
+      "term": "star schema",
+      "forms": [
+        "Star Schema",
+        "star schema",
+        "Star schema"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Dimensional Modeling",
+      "ukIpa": "/ˈstɑː ˌskiː.mə/",
+      "usIpa": "/ˈstɑːr ˌskiː.mə/",
+      "enDef": "a dimensional data model with a central fact table linked directly to denormalized dimension tables",
+      "zhDef": "星型模式（以中心事实表直接关联反规范化维度表的数据模型）",
+      "example": "BI dashboards run fastest against a star schema because queries rarely need more than one join per dimension.",
+      "docQuote": "The star schema consists of a central fact table surrounded by dimension tables.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "denormalized",
+      "term": "denormalized",
+      "forms": [
+        "denormalized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dimensional Modeling",
+      "ukIpa": "/ˌdiːˈnɔː.mə.laɪzd/",
+      "usIpa": "/ˌdiːˈnɔːr.mə.laɪzd/",
+      "enDef": "intentionally containing redundant attributes across tables to reduce joins and accelerate analytical read queries",
+      "zhDef": "反规范化的（为减少关联、提升读性能而主动引入数据冗余的）",
+      "example": "Gold-layer mart tables are heavily denormalized so reporting tools can scan a single table without expensive joins.",
+      "docQuote": "**Cons:** Data redundancy in dimensions, denormalized",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "auditability",
+      "term": "auditability",
+      "forms": [
+        "auditability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Data Governance & Modeling",
+      "ukIpa": "/ˌɔː.dɪ.təˈbɪl.ə.ti/",
+      "usIpa": "/ˌɔː.dɪ.t̬əˈbɪl.ə.ti/",
+      "enDef": "the property of a system or dataset that allows every historical state and transformation to be verified and traced",
+      "zhDef": "可审计性；可追溯核查性",
+      "example": "Regulated financial pipelines retain immutable raw snapshots to guarantee end-to-end auditability.",
+      "docQuote": "Enterprise-scale modeling methodology designed for agility and auditability.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "data-vault",
+      "term": "Data Vault",
+      "forms": [
+        "Data Vault"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Dimensional Modeling",
+      "ukIpa": "/ˈdeɪ.tə vɔːlt/",
+      "usIpa": "/ˈdeɪ.t̬ə vɑːlt/",
+      "enDef": "an enterprise modeling methodology built around hubs, links, and satellites to preserve full history and support parallel loading",
+      "zhDef": "Data Vault 模型（由中心表、链接表与卫星表组成、强调历史可追溯与并行加载的企业级建模方法）",
+      "example": "Banks often choose Data Vault in their core warehouse because it absorbs new source systems without breaking existing history.",
+      "docQuote": "| Feature | Star Schema | Snowflake Schema | Data Vault |",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "data-lineage",
+      "term": "data lineage",
+      "forms": [
+        "Data lineage",
+        "data lineage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Data Governance & Catalogs",
+      "ukIpa": "/ˈdeɪ.tə ˈlɪn.i.ɪdʒ/",
+      "usIpa": "/ˈdeɪ.t̬ə ˈlɪn.i.ɪdʒ/",
+      "enDef": "the end-to-end record of where data originates, how it moves, and what transformations modify it over time",
+      "zhDef": "数据血缘（记录数据从源头到消费端流转及每次转换的全链路追踪）",
+      "example": "Column-level data lineage lets engineers see which executive dashboards will break before altering an upstream schema.",
+      "docQuote": "Data lineage tracks the flow of data from source to destination, showing how data is transformed at each step.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "staleness",
+      "term": "staleness",
+      "forms": [
+        "staleness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Data Quality & Observability",
+      "ukIpa": "/ˈsteɪl.nəs/",
+      "usIpa": "/ˈsteɪl.nəs/",
+      "enDef": "the degree to which stored data is outdated relative to the latest events in upstream source systems",
+      "zhDef": "数据陈旧度；数据延迟度（当前数据距最新上游更新的时间差）",
+      "example": "We alert on table staleness whenever the latest ingested timestamp lags behind wall-clock time by more than thirty minutes.",
+      "docQuote": "    CURRENT_TIMESTAMP - MAX(updated_at) AS staleness",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancy"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Quality & Observability",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference between two counts, totals, or datasets that should agree",
+      "zhDef": "差异；不一致（本应吻合的两组数据或统计结果之间的偏差）",
+      "example": "Cross-system reconciliation checks caught a 0.4% revenue discrepancy caused by dropped timezone offsets.",
+      "docQuote": "    a.total_orders - b.total_orders AS discrepancy",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "best-of-breed",
+      "term": "best-of-breed",
+      "forms": [
+        "Best-of-breed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Modern Data Stack",
+      "ukIpa": "/ˌbest əv ˈbriːd/",
+      "usIpa": "/ˌbest əv ˈbriːd/",
+      "enDef": "describing the top-performing specialized tool in a specific category rather than an all-in-one suite",
+      "zhDef": "同类最佳的；各环节最优组合的",
+      "example": "The modern data stack favors modular, best-of-breed components for ingestion, transformation, and orchestration.",
+      "docQuote": "2. **Modular**: Best-of-breed tools at each layer",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "schema-on-write",
+      "term": "schema-on-write",
+      "forms": [
+        "schema-on-write"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Storage Paradigms",
+      "ukIpa": "/ˈskiː.mə ɒn raɪt/",
+      "usIpa": "/ˈskiː.mə ɑːn raɪt/",
+      "enDef": "a data management approach that validates and enforces a predefined schema before records are written to storage",
+      "zhDef": "写时模式（写入存储前即强制校验并固定数据结构的方式）",
+      "example": "Relational warehouses rely on schema-on-write to reject malformed rows before they pollute downstream reports.",
+      "docQuote": "A data warehouse stores structured, processed data in a schema-on-write approach, optimized for BI queries.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "schema-on-read",
+      "term": "schema-on-read",
+      "forms": [
+        "schema-on-read"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Storage Paradigms",
+      "ukIpa": "/ˈskiː.mə ɒn riːd/",
+      "usIpa": "/ˈskiː.mə ɑːn riːd/",
+      "enDef": "a storage approach where raw data is persisted as-is and structure is applied only when queries read it",
+      "zhDef": "读时模式（原始数据直接落盘，仅在查询读取时再解析结构的方式）",
+      "example": "Schema-on-read lets data lakes ingest diverse JSON logs immediately without waiting for upstream schema migrations.",
+      "docQuote": "A data lake stores raw data in any format (structured, semi-structured, unstructured) using a schema-on-read approach, optimized for flexibility and scalability.",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "late-arriving-data",
+      "term": "late-arriving data",
+      "forms": [
+        "late-arriving data"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Stream & Batch Reliability",
+      "ukIpa": "/ˌleɪt əˈraɪ.vɪŋ ˈdeɪ.tə/",
+      "usIpa": "/ˌleɪt əˈraɪ.vɪŋ ˈdeɪ.t̬ə/",
+      "enDef": "events or records that reach a pipeline significantly after the event-time window in which they occurred",
+      "zhDef": "迟到数据（在事件实际发生时间窗口之后才到达处理系统的记录）",
+      "example": "Mobile clients offline in tunnels often generate late-arriving data that must be merged into yesterday's partitions.",
+      "docQuote": "**Q: How would you handle late-arriving data?**",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "idempotency",
+        "Idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Pipeline Reliability",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property whereby repeating an operation or pipeline run yields the exact same state without duplicate side effects",
+      "zhDef": "幂等性（多次重复执行同一操作仍产生完全相同结果、不引入重复副作用的特性）",
+      "example": "Using MERGE statements instead of blind INSERTs guarantees idempotency during Airflow task retries.",
+      "docQuote": "**Q: How do you ensure idempotency in data pipelines?**",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Pipeline Reliability",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk/",
+      "enDef": "always producing the exact same output given the same input, with no dependence on wall-clock time or randomness",
+      "zhDef": "确定性的（给定相同输入必然产生完全相同输出的）",
+      "example": "Replaying a pipeline over historical partitions only works reliably if every transformation step is deterministic.",
+      "docQuote": "2. Design transformations to be deterministic (same input = same output)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "surrogate-key",
+      "term": "surrogate key",
+      "forms": [
+        "surrogate keys"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Dimensional Modeling",
+      "ukIpa": "/ˈsʌr.ə.ɡət kiː/",
+      "usIpa": "/ˈsɜːr.ə.ɡət kiː/",
+      "enDef": "an artificially generated identifier, often a deterministic hash, used as a primary key instead of a mutable natural key",
+      "zhDef": "代理键（人工生成、通常为确定性哈希值的主键，用于替代易变的自然业务键）",
+      "example": "We hash the tenant ID and order number into a deterministic surrogate key before loading the fact table.",
+      "docQuote": "3. Use natural keys or deterministic surrogate keys",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "fault-tolerant",
+      "term": "fault-tolerant",
+      "forms": [
+        "fault-tolerant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Distributed Systems & Streaming",
+      "ukIpa": "/ˈfɔːlt ˌtɒl.ər.ənt/",
+      "usIpa": "/ˈfɑːlt ˌtɑːl.ər.ənt/",
+      "enDef": "capable of continuing to operate properly without data loss even when individual hardware or software components fail",
+      "zhDef": "容错的（在部分节点或组件发生故障时仍能正常运转且不丢失数据的）",
+      "example": "Replicating each partition across three availability zones makes the Kafka cluster fault-tolerant against broker crashes.",
+      "docQuote": "Apache Kafka is a distributed event streaming platform designed for high-throughput, fault-tolerant, and real-time data processing.",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "distributed-commit-log",
+      "term": "distributed commit log",
+      "forms": [
+        "distributed commit log"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/dɪˈstrɪb.juː.tɪd kəˈmɪt lɒɡ/",
+      "usIpa": "/dɪˈstrɪb.juː.t̬ɪd kəˈmɪt lɑːɡ/",
+      "enDef": "an append-only, ordered sequence of records replicated across multiple nodes so consumers can read at independent offsets",
+      "zhDef": "分布式提交日志（跨节点复制的只追加有序记录序列，支持消费者按各自偏移量独立读取）",
+      "example": "Unlike a traditional queue that deletes messages on read, a distributed commit log retains events for replay.",
+      "docQuote": "Kafka is a distributed commit log that provides:",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "change-data-capture",
+      "term": "Change Data Capture",
+      "forms": [
+        "Change Data Capture",
+        "CDC"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Data Ingestion & CDC",
+      "ukIpa": "/tʃeɪndʒ ˈdeɪ.tə ˈkæp.tʃər/",
+      "usIpa": "/tʃeɪndʒ ˈdeɪ.t̬ə ˈkæp.tʃər/",
+      "enDef": "a pattern that streams row-level inserts, updates, and deletes from a database transaction log in near real time",
+      "zhDef": "变更数据捕获（从数据库事务日志中实时抽取行级增删改事件的技术）",
+      "example": "Debezium implements Change Data Capture by tailing the MySQL binlog without placing heavy read locks on production tables.",
+      "docQuote": "| CDC (Change Data Capture) | Database change streaming via Debezium |",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "in-sync-replicas",
+      "term": "In-Sync Replicas",
+      "forms": [
+        "In-Sync Replicas",
+        "ISR"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/ɪn sɪŋk ˈrep.lɪ.kəz/",
+      "usIpa": "/ɪn sɪŋk ˈrep.lɪ.kəz/",
+      "enDef": "the subset of partition follower replicas in Kafka that are caught up with the leader within the configured lag threshold",
+      "zhDef": "同步副本集（Kafka 中与主副本保持在允许延迟阈值内、已追平数据的副本集合）",
+      "example": "Setting min.insync.replicas to 2 ensures writes fail rather than risk data loss when followers fall behind.",
+      "docQuote": "The ISR is the set of replicas that are fully caught up with the leader.",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "high-watermark",
+      "term": "High Watermark",
+      "forms": [
+        "High Watermark"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/haɪ ˈwɔː.tə.mɑːk/",
+      "usIpa": "/haɪ ˈwɑː.t̬ər.mɑːrk/",
+      "enDef": "the highest message offset in a Kafka partition that has been replicated to all in-sync replicas and is safe to expose to consumers",
+      "zhDef": "高水位线（Kafka 分区中已复制到所有 ISR 副本、可安全暴露给消费者的最高偏移量）",
+      "example": "Consumers cannot read uncommitted messages beyond the High Watermark even if the leader has appended them locally.",
+      "docQuote": "  High Watermark (HW) = 100   ◄── Consumers can read up to here",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "idempotent-producer",
+      "term": "idempotent producer",
+      "forms": [
+        "Idempotent producer",
+        "idempotent producers",
+        "Idempotent Producer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt prəˈdjuː.sər/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt prəˈduː.sər/",
+      "enDef": "a Kafka client mode that attaches a producer ID and sequence number to each batch so brokers deduplicate network retries",
+      "zhDef": "幂等生产者（通过 Producer ID 与序列号使 Broker 自动去重重试消息的机制）",
+      "example": "Enabling the idempotent producer prevents duplicate order events when an acknowledgment packet drops on the network.",
+      "docQuote": "(1) Idempotent producer prevents duplicates via producer ID and sequence numbers;",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "consumer-rebalancing",
+      "term": "consumer rebalancing",
+      "forms": [
+        "Consumer Rebalancing",
+        "Rebalancing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/kənˈsjuː.mər ˌriːˈbæl.ən.sɪŋ/",
+      "usIpa": "/kənˈsuː.mər ˌriːˈbæl.ən.sɪŋ/",
+      "enDef": "the protocol by which a consumer group redistributes topic partitions after a member joins, leaves, or times out",
+      "zhDef": "消费者重平衡（消费者组成员变动时重新分配分区归属的协议过程）",
+      "example": "Switching to Cooperative Sticky assignment minimizes stop-the-world pauses during consumer rebalancing.",
+      "docQuote": "Rebalancing occurs when the group membership changes (consumer joins/leaves/crashes).",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "schema-evolution",
+      "term": "schema evolution",
+      "forms": [
+        "schema evolution",
+        "Schema Evolution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Schema Management",
+      "ukIpa": "/ˈskiː.mə ˌiː.vəˈluː.ʃən/",
+      "usIpa": "/ˈskiː.mə ˌev.əˈluː.ʃən/",
+      "enDef": "the controlled process of modifying data structures over time while preserving backward or forward compatibility",
+      "zhDef": "模式演化（在保持前向或后向兼容的前提下安全变更数据结构的过程）",
+      "example": "Schema Registry enforces backward-compatible schema evolution before producers can publish a new Avro field.",
+      "docQuote": "Schema Registry provides a centralized repository for schemas, enabling schema evolution and compatibility checks.",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "exactly-once-semantics",
+      "term": "exactly-once semantics",
+      "forms": [
+        "exactly-once semantics",
+        "Exactly-Once Semantics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Delivery Guarantees",
+      "ukIpa": "/ɪɡˈzækt.li wʌns sɪˈmæn.tɪks/",
+      "usIpa": "/ɪɡˈzækt.li wʌns səˈmæn.tɪks/",
+      "enDef": "a processing guarantee ensuring each message affects the final state neither zero times nor more than once, even across failures",
+      "zhDef": "精确一次语义（即使发生故障也能保证每条消息对最终状态恰好生效一次的保障）",
+      "example": "Financial ledger pipelines combine transactional producers and read_committed consumers to achieve exactly-once semantics.",
+      "docQuote": "**Q: How does Kafka achieve exactly-once semantics?**",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "log-compaction",
+      "term": "log compaction",
+      "forms": [
+        "log compaction",
+        "Log Compaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Apache Kafka",
+      "ukIpa": "/lɒɡ kəmˈpæk.ʃən/",
+      "usIpa": "/lɑːɡ kəmˈpæk.ʃən/",
+      "enDef": "a retention mechanism that discards older records for the same key while keeping at least the latest value per key",
+      "zhDef": "日志压缩（按 Key 清理旧版本记录、仅保留每个 Key 最新值的保留策略）",
+      "example": "Changelog topics backing KTable state use log compaction so new instances can bootstrap current state without replaying years of history.",
+      "docQuote": "Consider log compaction for the CDC topics to maintain the latest state.",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "consumer-lag",
+      "term": "consumer lag",
+      "forms": [
+        "consumer lag",
+        "consumer_lag"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Observability & Operations",
+      "ukIpa": "/kənˈsjuː.mər læɡ/",
+      "usIpa": "/kənˈsuː.mər læɡ/",
+      "enDef": "the offset gap between the latest message written to a partition and the last offset processed by a consumer group",
+      "zhDef": "消费积压；消费延迟（分区最新写入偏移量与消费者当前处理偏移量之间的差值）",
+      "example": "A spike in consumer lag usually signals either a downstream database slowdown or an under-provisioned consumer group.",
+      "docQuote": "(6) Monitor consumer lag and set alerts.",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "dead-letter-topic",
+      "term": "dead-letter topic",
+      "forms": [
+        "dead-letter topic",
+        "dead-letter queues"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Error Handling",
+      "ukIpa": "/ˌded ˈlet.ər ˈtɒp.ɪk/",
+      "usIpa": "/ˌded ˈlet̬.ər ˈtɑː.pɪk/",
+      "enDef": "a dedicated side topic where unprocessable or poisoned messages are routed so they do not block the main consumer pipeline",
+      "zhDef": "死信主题（用于隔离无法解析或处理失败消息、避免阻塞主消费链路的专用主题）",
+      "example": "Routing malformed JSON payloads to a dead-letter topic kept the order processor healthy during an upstream bug.",
+      "docQuote": "(5) Consider a separate error/dead-letter topic for failed messages;",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Stream Processing",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "having no fixed end or predetermined size limit, such as a continuous stream of incoming events",
+      "zhDef": "无界的；无限延伸的（如持续不断到达的事件流）",
+      "example": "Aggregating an unbounded stream requires windows and watermarks so state does not grow without limit.",
+      "docQuote": "  Represents: an unbounded stream of events",
+      "sourceModule": "02-APACHE-KAFKA"
+    },
+    {
+      "id": "lazy-evaluation",
+      "term": "lazy evaluation",
+      "forms": [
+        "Lazy evaluation",
+        "lazy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Apache Spark",
+      "ukIpa": "/ˈleɪ.zi ɪˌvæl.juˈeɪ.ʃən/",
+      "usIpa": "/ˈleɪ.zi ɪˌvæl.juˈeɪ.ʃən/",
+      "enDef": "an execution strategy that defers computation of transformations until an action explicitly demands a result",
+      "zhDef": "惰性求值；延迟计算（仅在触发 Action 时才真正执行转换链路）",
+      "example": "Because Spark uses lazy evaluation, Catalyst can fuse filter and projection steps before touching disk.",
+      "docQuote": "- Lazy evaluation with DAG optimization",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "narrow-transformation",
+      "term": "narrow transformation",
+      "forms": [
+        "Narrow",
+        "narrow"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Apache Spark",
+      "ukIpa": "/ˈnær.əʊ ˌtræns.fəˈmeɪ.ʃən/",
+      "usIpa": "/ˈner.oʊ ˌtræns.fərˈmeɪ.ʃən/",
+      "enDef": "a distributed operation where each input partition contributes to at most one output partition without network shuffling",
+      "zhDef": "窄依赖转换（每个父分区最多只对应一个子分区、无需跨节点 Shuffle 的转换）",
+      "example": "Operations like map and filter are narrow transformations that Spark pipelines within a single stage.",
+      "docQuote": "**Q: What is the difference between narrow and wide transformations?**",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "wide-transformation",
+      "term": "wide transformation",
+      "forms": [
+        "wide transformations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Apache Spark",
+      "ukIpa": "/waɪd ˌtræns.fəˈmeɪ.ʃən/",
+      "usIpa": "/waɪd ˌtræns.fərˈmeɪ.ʃən/",
+      "enDef": "a distributed operation where records from each input partition must be redistributed across multiple output partitions via a shuffle",
+      "zhDef": "宽依赖转换（需跨分区重分布数据并触发 Shuffle、划分 Stage 边界的转换）",
+      "example": "Every wide transformation such as groupBy or join introduces a stage boundary in the Spark execution plan.",
+      "docQuote": "Shuffles happen during wide transformations (groupBy, join, repartition).",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "shuffle",
+      "term": "shuffle",
+      "forms": [
+        "shuffle",
+        "Shuffles",
+        "Shuffle"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Apache Spark",
+      "ukIpa": "/ˈʃʌf.əl/",
+      "usIpa": "/ˈʃʌf.əl/",
+      "enDef": "the costly redistribution of data across executors over the network and disk when grouping or joining by key",
+      "zhDef": "混洗（按 Key 跨节点重新分区与网络传输数据的昂贵过程）",
+      "example": "Replacing groupByKey with reduceByKey cuts shuffle volume dramatically by pre-aggregating on the map side.",
+      "docQuote": "Shuffles happen during wide transformations (groupBy, join, repartition).",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "predicate-pushdown",
+      "term": "predicate pushdown",
+      "forms": [
+        "Predicate Pushdown",
+        "Predicate pushdown"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Query Optimization",
+      "ukIpa": "/ˈpred.ɪ.kət ˈpʊʃ.daʊn/",
+      "usIpa": "/ˈpred.ɪ.kət ˈpʊʃ.daʊn/",
+      "enDef": "a query optimization that evaluates filter conditions directly at the storage layer to skip irrelevant files or row groups",
+      "zhDef": "谓词下推（将过滤条件下推至存储层以提前跳过无关文件或行组的优化技术）",
+      "example": "With predicate pushdown enabled, Spark reads Parquet min/max statistics and skips 90% of row groups.",
+      "docQuote": "- **Predicate Pushdown**: Filters pushed down to data source (e.g., Parquet column pruning)",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "column-pruning",
+      "term": "column pruning",
+      "forms": [
+        "Column Pruning",
+        "column pruning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Query Optimization",
+      "ukIpa": "/ˈkɒl.əm ˈpruː.nɪŋ/",
+      "usIpa": "/ˈkɑː.ləm ˈpruː.nɪŋ/",
+      "enDef": "an optimization that reads only the columns referenced by a query rather than scanning entire wide rows",
+      "zhDef": "列裁剪（仅读取查询实际引用的列、跳过其余列数据的优化）",
+      "example": "Column pruning is why SELECT user_id on a 200-column Parquet table finishes in milliseconds.",
+      "docQuote": "- **Column Pruning**: Only read columns that are needed",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "broadcast-join",
+      "term": "broadcast join",
+      "forms": [
+        "Broadcast Join",
+        "broadcast join",
+        "broadcast joins"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Query Optimization",
+      "ukIpa": "/ˈbrɔːd.kɑːst dʒɔɪn/",
+      "usIpa": "/ˈbrɔːd.kæst dʒɔɪn/",
+      "enDef": "a distributed join strategy that copies a small lookup table to every executor so the large table does not need to be shuffled",
+      "zhDef": "广播连接（将小表完整分发至所有执行器以避免大表 Shuffle 的连接策略）",
+      "example": "Raising autoBroadcastJoinThreshold allowed Spark to use a broadcast join for our 25 MB country dimension table.",
+      "docQuote": "- **Broadcast Join**: Small table broadcast to all executors (avoid shuffle)",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "adaptive-query-execution",
+      "term": "Adaptive Query Execution",
+      "forms": [
+        "Adaptive Query Execution",
+        "AQE"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Apache Spark",
+      "ukIpa": "/əˈdæp.tɪv ˈkwɪə.ri ˌek.sɪˈkjuː.ʃən/",
+      "usIpa": "/əˈdæp.tɪv ˈkwɪr.i ˌek.səˈkjuː.ʃən/",
+      "enDef": "a runtime optimization framework in Spark that re-plans joins, coalesces partitions, and mitigates skew using live stage statistics",
+      "zhDef": "自适应查询执行（在运行时依据实际统计信息动态调整连接策略、合并分区及处理倾斜的优化机制）",
+      "example": "Adaptive Query Execution automatically downgraded a sort-merge join to a broadcast join once filtered intermediate data shrank.",
+      "docQuote": "Adaptive Query Execution uses runtime statistics to optimize: dynamic join switching, partition coalescing, and skew join optimization.",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "data-skew",
+      "term": "data skew",
+      "forms": [
+        "data skew",
+        "Data Skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Performance & Troubleshooting",
+      "ukIpa": "/ˈdeɪ.tə skjuː/",
+      "usIpa": "/ˈdeɪ.t̬ə skjuː/",
+      "enDef": "an uneven distribution of records across keys or partitions that causes a few straggler tasks to bottleneck a job",
+      "zhDef": "数据倾斜（记录在不同 Key 或分区间分布极度不均导致长尾任务拖慢整体的现象）",
+      "example": "Null customer IDs caused severe data skew, leaving 199 Spark tasks idle while one executor ran out of memory.",
+      "docQuote": "**Q: How do you handle data skew in Spark?**",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "salting",
+      "term": "salting",
+      "forms": [
+        "Salting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Performance & Troubleshooting",
+      "ukIpa": "/ˈsɔːl.tɪŋ/",
+      "usIpa": "/ˈsɑːl.tɪŋ/",
+      "enDef": "a technique that appends a random prefix to hot join or aggregation keys to spread skewed records across multiple tasks",
+      "zhDef": "加盐（为热点 Key 附加随机前缀以将倾斜数据打散到多个任务并行处理的技巧）",
+      "example": "Two-phase aggregation with salting broke the hot-key bottleneck and cut job runtime from two hours to eight minutes.",
+      "docQuote": "1. **Salting**: Add random prefix to skewed keys, aggregate, then remove prefix",
+      "sourceModule": "03-APACHE-SPARK"
+    },
+    {
+      "id": "micro-batch",
+      "term": "micro-batch",
+      "forms": [
+        "micro-batch",
+        "micro-batches",
+        "Micro-batch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Stream Processing",
+      "ukIpa": "/ˈmaɪ.krəʊ bætʃ/",
+      "usIpa": "/ˈmaɪ.kroʊ bætʃ/",
+      "enDef": "a small, bounded slice of streaming events collected over a short interval and processed as a mini batch job",
+      "zhDef": "微批（按极短时间间隔切分并作为小批量作业处理的流数据切片）",
+      "example": "Spark Structured Streaming achieves around 100-millisecond latency in its default micro-batch mode.",
+      "docQuote": "Spark Structured Streaming uses micro-batches (~100ms granularity).",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "event-time",
+      "term": "event time",
+      "forms": [
+        "Event time",
+        "Event Time",
+        "event time"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Apache Flink",
+      "ukIpa": "/ɪˈvent taɪm/",
+      "usIpa": "/ɪˈvent taɪm/",
+      "enDef": "the timestamp embedded in a record indicating when the real-world event actually occurred, rather than when it was processed",
+      "zhDef": "事件时间（记录中内嵌的、标识业务事件实际发生时刻的时间戳）",
+      "example": "Using event time guarantees identical daily totals even when a pipeline replays three days of backlog.",
+      "docQuote": "Event time gives **correct, reproducible results** regardless of processing delays,",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "watermark",
+      "term": "watermark",
+      "forms": [
+        "watermark",
+        "watermarks",
+        "Watermarks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Apache Flink",
+      "ukIpa": "/ˈwɔː.tə.mɑːk/",
+      "usIpa": "/ˈwɑː.t̬ər.mɑːrk/",
+      "enDef": "a monotonically advancing timestamp marker in a stream asserting that no further events earlier than that time are expected",
+      "zhDef": "水位线（流处理中单调递增的时间标记，用以断言早于该时刻的事件已基本到达）",
+      "example": "A bounded-out-of-orderness watermark of five seconds lets Flink tolerate minor network jitter before closing windows.",
+      "docQuote": "A watermark with timestamp `t` asserts: **all events with timestamps < t have arrived**.",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "tumbling-window",
+      "term": "tumbling window",
+      "forms": [
+        "Tumbling"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Stream Windowing",
+      "ukIpa": "/ˈtʌm.blɪŋ ˈwɪn.dəʊ/",
+      "usIpa": "/ˈtʌm.blɪŋ ˈwɪn.doʊ/",
+      "enDef": "a fixed-size, contiguous, non-overlapping time window that assigns each event to exactly one bucket",
+      "zhDef": "滚动窗口（固定长度、首尾相连且互不重叠的时间窗口）",
+      "example": "Five-minute tumbling windows are ideal for computing non-overlapping per-bucket revenue metrics.",
+      "docQuote": "Tumbling: fixed-size, non-overlapping. Sliding: fixed-size, overlapping (size + slide).",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "checkpointing",
+      "term": "checkpointing",
+      "forms": [
+        "checkpointing",
+        "Checkpointing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Fault Tolerance",
+      "ukIpa": "/ˈtʃek.pɔɪn.tɪŋ/",
+      "usIpa": "/ˈtʃek.pɔɪn.tɪŋ/",
+      "enDef": "the periodic, automatic capture of distributed operator state and stream offsets to durable storage for failure recovery",
+      "zhDef": "检查点机制（周期性自动将分布式算子状态与流偏移量持久化以便故障恢复的机制）",
+      "example": "Incremental RocksDB checkpointing keeps recovery times predictable even when keyed state reaches terabytes.",
+      "docQuote": "Through checkpointing (Chandy-Lamport algorithm). Barriers flow through the stream; operators snapshot state when all barriers arrive.",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Stream Processing",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "a flow-control condition in which a slow downstream operator fills upstream buffers and forces earlier stages to slow down",
+      "zhDef": "背压；反压（下游算子处理缓慢导致上游缓冲区积压并逐级限速的流控状态）",
+      "example": "Under heavy backpressure, unaligned checkpoints overtake queued records so checkpoint barriers do not stall.",
+      "docQuote": "Aligned: operator waits for barriers from all inputs before snapshotting (can add latency under backpressure).",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "savepoint",
+      "term": "savepoint",
+      "forms": [
+        "Savepoints",
+        "savepoints",
+        "Savepoint"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Apache Flink",
+      "ukIpa": "/ˈseɪv.pɔɪnt/",
+      "usIpa": "/ˈseɪv.pɔɪnt/",
+      "enDef": "a manually triggered, portable consistent snapshot of a Flink job used for upgrades, rescaling, or cluster migration",
+      "zhDef": "保存点（手动触发的可移植一致性状态快照，用于版本升级、扩缩容或集群迁移）",
+      "example": "Before upgrading the Flink runtime, we took a savepoint so the job could resume with zero state loss.",
+      "docQuote": "Checkpoints are automatic, periodic, used for failure recovery. Savepoints are manual, used for operational tasks (upgrades, rescaling, migration).",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "disaggregated",
+      "term": "disaggregated",
+      "forms": [
+        "Disaggregated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Cloud-Native Infrastructure",
+      "ukIpa": "/ˌdɪs.ˈæɡ.rɪ.ɡeɪ.tɪd/",
+      "usIpa": "/ˌdɪs.ˈæɡ.rə.ɡeɪ.t̬ɪd/",
+      "enDef": "separated into independent compute and storage tiers rather than tightly coupled on local node disks",
+      "zhDef": "存算分离的；解耦的（将状态存储与计算节点拆分为独立层级的）",
+      "example": "Disaggregated state management in Flink 2.0 lets compute pods scale elastically without copying terabytes of local RocksDB files.",
+      "docQuote": "**Flink 2.0 (March 2025)**: Disaggregated state management for cloud-native environments.",
+      "sourceModule": "04-APACHE-FLINK"
+    },
+    {
+      "id": "materialization",
+      "term": "materialization",
+      "forms": [
+        "materializations",
+        "Materialization"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "dbt & Transformations",
+      "ukIpa": "/məˌtɪə.ri.ə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/məˌtɪr.i.ə.ləˈzeɪ.ʃən/",
+      "enDef": "the strategy by which a transformation tool persists a SQL model in the warehouse, such as a view, table, or incremental table",
+      "zhDef": "物化方式（将 SQL 模型在数仓中具体构建为视图、物理表或增量表的策略）",
+      "example": "Choosing the right materialization balances warehouse compute cost against dashboard query latency.",
+      "docQuote": "**Q: What are the four materializations?**",
+      "sourceModule": "05-DBT"
+    },
+    {
+      "id": "incremental-model",
+      "term": "incremental model",
+      "forms": [
+        "incremental models",
+        "Incremental Models"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "dbt & Transformations",
+      "ukIpa": "/ˌɪŋ.krəˈmen.təl ˈmɒd.əl/",
+      "usIpa": "/ˌɪŋ.krəˈmen.təl ˈmɑː.dəl/",
+      "enDef": "a warehouse transformation model that appends or merges only new or modified rows since the previous run",
+      "zhDef": "增量模型（仅针对上次运行后新增或变更的数据执行追加或合并的数仓模型）",
+      "example": "Converting our billion-row clickstream table into an incremental model cut dbt build time from forty minutes to ninety seconds.",
+      "docQuote": "**Q: How do incremental models work?**",
+      "sourceModule": "05-DBT"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral",
+        "Ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "dbt & Transformations",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ər.əl/",
+      "enDef": "existing only transiently during compilation or execution without creating a persistent object in the database",
+      "zhDef": "临时的；短暂存在的（仅作为 CTE 内联编译、不在数据库中创建实体对象的）",
+      "example": "Intermediate helper logic is often marked ephemeral so it compiles as a CTE inside downstream models.",
+      "docQuote": "| **ephemeral** | CTE (no DB object) | Inline in consumers | Lightweight reusable logic |",
+      "sourceModule": "05-DBT"
+    },
+    {
+      "id": "slowly-changing-dimensions",
+      "term": "slowly changing dimensions",
+      "forms": [
+        "Slowly changing dimensions"
+      ],
+      "pos": "noun [P]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Dimensional Modeling",
+      "ukIpa": "/ˈsləʊ.li ˈtʃeɪn.dʒɪŋ daɪˈmen.ʃənz/",
+      "usIpa": "/ˈsloʊ.li ˈtʃeɪn.dʒɪŋ dəˈmen.ʃənz/",
+      "enDef": "dimension attributes that change unpredictably over time and are tracked via historical validity ranges or overwrites",
+      "zhDef": "缓慢变化维（随时间不定期变化、需通过历史版本或覆盖方式追踪的维度属性）",
+      "example": "dbt snapshots automate Type 2 slowly changing dimensions by maintaining valid-from and valid-to timestamps.",
+      "docQuote": "- Slowly changing dimensions tracked",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "de-facto",
+      "term": "de facto",
+      "forms": [
+        "de facto"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Discourse",
+      "ukIpa": "/ˌdeɪ ˈfæk.təʊ/",
+      "usIpa": "/ˌdeɪ ˈfæk.toʊ/",
+      "enDef": "recognized as the standard or prevailing practice in reality, even without an official mandate",
+      "zhDef": "事实上的（虽无官方强制但已成为行业通行标准的）",
+      "example": "Apache Parquet has become the de facto columnar format for analytical data lakes.",
+      "docQuote": "The de facto standard for data pipeline orchestration, created at Airbnb in 2014.",
+      "sourceModule": "06-ORCHESTRATION"
+    },
+    {
+      "id": "directed-acyclic-graph",
+      "term": "Directed Acyclic Graph",
+      "forms": [
+        "Directed Acyclic Graph",
+        "DAG"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Pipeline Orchestration",
+      "ukIpa": "/daɪˈrek.tɪd eɪˈsaɪ.klɪk ɡrɑːf/",
+      "usIpa": "/dəˈrek.tɪd eɪˈsaɪ.klɪk ɡræf/",
+      "enDef": "a graph of tasks connected by one-way dependency edges with no circular loops, guaranteeing a valid execution order",
+      "zhDef": "有向无环图（由单向依赖边连接且不存在循环的任务拓扑结构）",
+      "example": "Orchestrators validate that every workflow forms a Directed Acyclic Graph before scheduling any task.",
+      "docQuote": "**Core concept: DAG** (Directed Acyclic Graph) -- tasks with dependencies, no cycles.",
+      "sourceModule": "06-ORCHESTRATION"
+    },
+    {
+      "id": "backfilling",
+      "term": "backfilling",
+      "forms": [
+        "backfilling",
+        "Backfilling",
+        "backfills"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Pipeline Orchestration",
+      "ukIpa": "/ˈbæk.fɪl.ɪŋ/",
+      "usIpa": "/ˈbæk.fɪl.ɪŋ/",
+      "enDef": "the process of re-running a pipeline over past logical dates to populate missing partitions or apply corrected logic",
+      "zhDef": "历史回填；补数（针对过去时间分区重新执行流水线以补齐或修正数据）",
+      "example": "Idempotent partition overwrites make backfilling thirty days of historical metrics safe and repeatable.",
+      "docQuote": "Essential for: retries after failures, backfilling historical data, manual re-runs.",
+      "sourceModule": "06-ORCHESTRATION"
+    },
+    {
+      "id": "transient-failure",
+      "term": "transient failure",
+      "forms": [
+        "Transient failures"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Reliability & Operations",
+      "ukIpa": "/ˈtræn.zi.ənt ˈfeɪ.ljər/",
+      "usIpa": "/ˈtræn.ʃənt ˈfeɪl.jər/",
+      "enDef": "a temporary, self-clearing error such as a brief network blip or rate limit that succeeds on retry",
+      "zhDef": "瞬态故障（如短时网络抖动或限流等可通过重试自愈的临时性错误）",
+      "example": "Configuring exponential backoff handles transient failures from third-party REST APIs without waking on-call engineers.",
+      "docQuote": "9. **Retry with backoff**: Transient failures are common",
+      "sourceModule": "06-ORCHESTRATION"
+    },
+    {
+      "id": "compute-storage-separation",
+      "term": "compute-storage separation",
+      "forms": [
+        "Compute-storage separation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Cloud Data Warehouses",
+      "ukIpa": "/kəmˈpjuːt ˈstɔː.rɪdʒ ˌsep.ərˈeɪ.ʃən/",
+      "usIpa": "/kəmˈpjuːt ˈstɔːr.ɪdʒ ˌsep.əˈreɪ.ʃən/",
+      "enDef": "an architecture in which query execution clusters and durable object storage scale and bill independently",
+      "zhDef": "存算分离（计算集群与持久化对象存储各自独立扩缩容与计费的架构）",
+      "example": "Compute-storage separation lets multiple virtual warehouses query the same underlying S3 data without copying it.",
+      "docQuote": "Key: **Compute-storage separation**. Scale independently. Pay for compute only when running.",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "columnar",
+      "term": "columnar",
+      "forms": [
+        "columnar",
+        "Columnar"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Storage & File Formats",
+      "ukIpa": "/kəˈlʌm.nər/",
+      "usIpa": "/kəˈlʌm.nɚ/",
+      "enDef": "organizing table data on disk by column rather than by row to maximize compression and analytical scan speed",
+      "zhDef": "列式存储的（按列而非按行连续存储以提升压缩率与分析扫描速度的）",
+      "example": "Columnar formats like Parquet achieve high compression ratios because adjacent values share the same data type.",
+      "docQuote": "Both are columnar. Parquet is the industry standard (wider engine support, better for Spark).",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "optimistic-concurrency",
+      "term": "optimistic concurrency",
+      "forms": [
+        "optimistic concurrency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Lakehouse Table Formats",
+      "ukIpa": "/ˌɒp.tɪˈmɪs.tɪk kənˈkʌr.ən.si/",
+      "usIpa": "/ˌɑːp.təˈmɪs.tɪk kənˈkɜːr.ən.si/",
+      "enDef": "a concurrency control method that allows writers to proceed without locks and checks for conflicts only at commit time",
+      "zhDef": "乐观并发控制（允许并发写入而不加锁、仅在提交阶段检测冲突的机制）",
+      "example": "Delta Lake uses optimistic concurrency on object storage so concurrent jobs do not overwrite each other's commits.",
+      "docQuote": "- **ACID Transactions**: Serializable isolation via optimistic concurrency",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "time-travel",
+      "term": "time travel",
+      "forms": [
+        "time travel",
+        "Time Travel",
+        "Time travel"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Lakehouse Table Formats",
+      "ukIpa": "/ˈtaɪm ˌtræv.əl/",
+      "usIpa": "/ˈtaɪm ˌtræv.əl/",
+      "enDef": "the capability to query an immutable historical snapshot of a table as it existed at an earlier version or timestamp",
+      "zhDef": "时间旅行（按历史版本号或时间戳回溯查询表快照的能力）",
+      "example": "Time travel allowed the team to reproduce last Tuesday's ML training set after an accidental overwrite.",
+      "docQuote": "Enables ACID transactions via optimistic concurrency, time travel via version tracking, and efficient metadata queries via periodic Parquet checkpoints.",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "z-ordering",
+      "term": "Z-Ordering",
+      "forms": [
+        "Z-Ordering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Storage Optimization",
+      "ukIpa": "/ˈzed ˌɔː.dər.ɪŋ/",
+      "usIpa": "/ˈziː ˌɔːr.dɚ.ɪŋ/",
+      "enDef": "a multidimensional clustering technique that co-locates related values across multiple columns in the same files for faster skipping",
+      "zhDef": "Z-Order 多维聚簇（将多列相关性强的数据物理聚集在同一批文件中以加速数据跳过的技术）",
+      "example": "Running OPTIMIZE with Z-Ordering on date and user_id dramatically reduced the number of Parquet files scanned.",
+      "docQuote": "- **Z-Ordering**: Multi-dimensional clustering for query optimization",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "hidden-partitioning",
+      "term": "hidden partitioning",
+      "forms": [
+        "hidden partitioning",
+        "Hidden Partitioning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "data engineering",
+      "domain": "Apache Iceberg",
+      "ukIpa": "/ˈhɪd.ən pɑːˈtɪʃ.ən.ɪŋ/",
+      "usIpa": "/ˈhɪd.ən pɑːrˈtɪʃ.ən.ɪŋ/",
+      "enDef": "an Iceberg feature that derives partitions automatically from column transforms so queries do not need explicit partition filters",
+      "zhDef": "隐藏分区（Iceberg 自动根据列转换函数生成分区、查询无需显式指定分区列的特性）",
+      "example": "With hidden partitioning, analysts filter on event_time directly and never accidentally trigger a full table scan.",
+      "docQuote": "**Q: What is hidden partitioning in Iceberg?**",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "copy-on-write",
+      "term": "Copy-on-Write",
+      "forms": [
+        "Copy-on-Write"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Lakehouse Table Formats",
+      "ukIpa": "/ˈkɒp.i ɒn raɪt/",
+      "usIpa": "/ˈkɑː.pi ɑːn raɪt/",
+      "enDef": "a storage mode that rewrites entire affected base files during updates, trading slower writes for fast, unmerged reads",
+      "zhDef": "写时复制（更新时重写整个底层数据文件，以较高写入开销换取极速无合并读取的模式）",
+      "example": "We chose Copy-on-Write for our daily reporting tables because read latency matters more than write frequency.",
+      "docQuote": "**Q: Explain Copy-on-Write vs Merge-on-Read in Hudi.**",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "merge-on-read",
+      "term": "Merge-on-Read",
+      "forms": [
+        "Merge-on-Read"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "data engineering",
+      "domain": "Lakehouse Table Formats",
+      "ukIpa": "/ˈmɜːdʒ ɒn riːd/",
+      "usIpa": "/ˈmɜːrdʒ ɑːn riːd/",
+      "enDef": "a storage mode that appends updates to delta log files for fast ingestion and reconciles them with base files at query time",
+      "zhDef": "读时合并（将变更快速追加至增量日志并在查询读取时再与基文件合并的模式）",
+      "example": "Merge-on-Read handles high-velocity CDC streams gracefully, relying on asynchronous compaction to keep reads fast.",
+      "docQuote": "**Q: Explain Copy-on-Write vs Merge-on-Read in Hudi.**",
+      "sourceModule": "07-STORAGE-FORMATS"
+    },
+    {
+      "id": "vendor-lock-in",
+      "term": "vendor lock-in",
+      "forms": [
+        "vendor lock-in"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Architecture Trade-offs",
+      "ukIpa": "/ˈven.dər ˈlɒk ɪn/",
+      "usIpa": "/ˈven.dɚ ˈlɑːk ɪn/",
+      "enDef": "a situation in which high switching costs or proprietary formats tie an organization to a single cloud or software provider",
+      "zhDef": "供应商锁定（因专有格式或高迁移成本导致难以切换至其他平台的状态）",
+      "example": "Adopting open table formats like Apache Iceberg reduces vendor lock-in across Spark, Trino, and Snowflake.",
+      "docQuote": "Lakehouses are preferred when: you need to support both SQL analytics AND ML/data science workloads, you want to avoid vendor lock-in with open formats, cost optimization is important, or you need flexible schema evolution.",
+      "sourceModule": "07-STORAGE-FORMATS"
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "category": "chemistry-of-daily-life",
+  "title": "Chemistry of Daily Life Glossary",
+  "description": "Cambridge-grade bilingual lexicon of molecular thermodynamics, chemical kinetics, electrochemistry, household material safety, and everyday biochemistry.",
+  "entries": [
+    {
+      "id": "stoichiometry",
+      "term": "stoichiometry",
+      "forms": [
+        "stoichiometry",
+        "stoichiometric"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Foundational Chemistry",
+      "ukIpa": "/ˌstɔɪ.kiˈɒm.ə.tri/",
+      "usIpa": "/ˌstɔɪ.kiˈɑː.mə.tri/",
+      "enDef": "the quantitative relationship between the relative amounts of reactants and products in a balanced chemical reaction",
+      "zhDef": "化学计量学（化学反应中反应物与生成物的定量比例关系）",
+      "example": "Balancing reaction stoichiometry ensures you add enough citric acid to dissolve carbonate scale completely.",
+      "docQuote": "Most people leave high-school chemistry with fragmented trivia—balancing artificial stoichiometry worksheets or memorizing orbital mnemonics—without ever grasping the underlying architecture.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arity",
+      "term": "arity",
+      "forms": [
+        "arity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Bonding & Type Systems",
+      "ukIpa": "/ˈær.ə.ti/",
+      "usIpa": "/ˈer.ə.t̬i/",
+      "enDef": "the fixed number of arguments or chemical bonds that a function, operator, or atom can accept",
+      "zhDef": "元数；配位数（原子或函数所能接受的固定连接数）",
+      "example": "Carbon exhibits a covalent arity of four, allowing it to branch into chains, rings, and double bonds.",
+      "docQuote": "Chemistry is the type system, memory model, and state-machine runtime built on top of those instructions: valence shells dictate which atoms can link (\"compile-time arity\"), bond energies determine structural durability (\"pointer lifetimes\"), and activation energies control transition throughput (\"mutexes and rate limiters\").",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "parasitic",
+      "term": "parasitic",
+      "forms": [
+        "parasitic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Electrochemistry & Batteries",
+      "ukIpa": "/ˌpær.əˈsɪt.ɪk/",
+      "usIpa": "/ˌper.əˈsɪt̬.ɪk/",
+      "enDef": "consuming energy or active material through unwanted side reactions that degrade a system's useful output",
+      "zhDef": "寄生的；消耗有效能量的副反应的",
+      "example": "High storage temperatures accelerate parasitic electrolyte reactions inside lithium-ion cells.",
+      "docQuote": "Why holding a lithium-ion battery at $100\\%$ charge inside a $40\\,^\\circ\\text{C}$ car permanently degrades capacity via parasitic Solid Electrolyte Interphase (SEI) growth, whereas fast-charging at $0\\,^\\circ\\text{C}$ plates dangerous metallic lithium dendrites.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dendrite",
+      "term": "dendrite",
+      "forms": [
+        "dendrites"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Battery Engineering",
+      "ukIpa": "/ˈden.draɪt/",
+      "usIpa": "/ˈden.draɪt/",
+      "enDef": "a branching, needle-like metallic crystal structure that grows during electrodeposition and can pierce battery separators",
+      "zhDef": "枝晶（充放电过程中析出的树枝状金属结晶）",
+      "example": "Fast-charging a frozen battery plates metallic lithium dendrites onto the graphite anode.",
+      "docQuote": "Why holding a lithium-ion battery at $100\\%$ charge inside a $40\\,^\\circ\\text{C}$ car permanently degrades capacity via parasitic Solid Electrolyte Interphase (SEI) growth, whereas fast-charging at $0\\,^\\circ\\text{C}$ plates dangerous metallic lithium dendrites.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pyrolysis",
+      "term": "pyrolysis",
+      "forms": [
+        "pyrolysis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Materials & Thermal Chemistry",
+      "ukIpa": "/paɪˈrɒl.ə.sɪs/",
+      "usIpa": "/paɪˈrɑː.lə.sɪs/",
+      "enDef": "the thermal decomposition of organic or polymeric materials at elevated temperatures in the absence or near-absence of combustion",
+      "zhDef": "热解（高温下聚合物或有机物的热分解反应）",
+      "example": "Overheating an empty non-stick skillet triggers fluoropolymer pyrolysis above 260 °C.",
+      "docQuote": "Why $18/10$ stainless steel self-heals a $2\\text{ nm}$ passive $\\text{Cr}_2\\text{O}_3$ ceramic shield in air, why PTFE non-stick pans are chemically inert at $180\\,^\\circ\\text{C}$ yet release toxic pyrolysis fumes above $260\\,^\\circ\\text{C}$, and why microwaving oily food in disposable plastic sheds millions of microplastic particles.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "futile",
+      "term": "futile",
+      "forms": [
+        "futile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Problem Solving",
+      "ukIpa": "/ˈfjuː.taɪl/",
+      "usIpa": "/ˈfjuː.t̬əl/",
+      "enDef": "completely incapable of producing any useful result; pointless",
+      "zhDef": "徒劳的；无效的",
+      "example": "Trying to dissolve carbonate limescale with alkaline detergent is chemically futile.",
+      "docQuote": "Why scrubbing shower limescale with alkaline dish soap is chemically futile while $5\\%$ citric acid dissolves it effortlessly—and why mixing chlorine bleach with toilet acid synthesizes lethal World War I chlorine gas ($\\text{Cl}_2$) in seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "electronegativity",
+      "term": "electronegativity",
+      "forms": [
+        "Electronegativity",
+        "electronegativity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Atomic & Bonding Physics",
+      "ukIpa": "/ɪˌlek.trəʊˌneɡ.əˈtɪv.ə.ti/",
+      "usIpa": "/ɪˌlek.troʊˌneɡ.əˈtɪv.ə.t̬i/",
+      "enDef": "a measure of the tendency of an atom to attract a shared pair of bonding electrons toward itself",
+      "zhDef": "电负性（原子吸引成键共用电子对的能力）",
+      "example": "Oxygen's high electronegativity pulls electrons away from hydrogen, making water strongly polar.",
+      "docQuote": "Valence Shells & Electronegativity ($\\chi$)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "exothermic",
+      "term": "exothermic",
+      "forms": [
+        "exothermic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/ˌek.səʊˈθɜː.mɪk/",
+      "usIpa": "/ˌek.soʊˈθɝː.mɪk/",
+      "enDef": "describing a chemical reaction or process that releases thermal energy into its surroundings",
+      "zhDef": "放热的（向环境释放热量的）",
+      "example": "Neutralizing strong alkali with acid is highly exothermic and warms the solution rapidly.",
+      "docQuote": "If $\\Delta H < 0$, the reaction is exothermic (releases heat to surroundings, like burning methane or neutralizing lye with acid).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "endothermic",
+      "term": "endothermic",
+      "forms": [
+        "endothermic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/ˌen.dəʊˈθɜː.mɪk/",
+      "usIpa": "/ˌen.doʊˈθɝː.mɪk/",
+      "enDef": "describing a chemical reaction or process that absorbs thermal energy from its surroundings",
+      "zhDef": "吸热的（从周围环境吸收热量的）",
+      "example": "Instant cold packs rely on the endothermic dissolution of ammonium nitrate in water.",
+      "docQuote": "If $\\Delta H > 0$, it is endothermic (absorbs ambient heat, like dissolving ammonium nitrate in an instant cold pack, or melting ice).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "metastable",
+      "term": "metastable",
+      "forms": [
+        "metastable",
+        "Metastable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Thermodynamics & Kinetics",
+      "ukIpa": "/ˌmet.əˈsteɪ.bəl/",
+      "usIpa": "/ˌmet̬.əˈsteɪ.bəl/",
+      "enDef": "persisting in a state that is not the lowest thermodynamic energy minimum because a high activation barrier prevents rapid decay",
+      "zhDef": "亚稳态的（受高活化能垒阻挡而暂时保持稳定的非基态状态）",
+      "example": "Diamond is thermodynamically unstable relative to graphite yet remains metastable for billions of years.",
+      "docQuote": "Thermodynamically, graphite is the true ground state of carbon at surface pressure; every diamond ring is technically metastable!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "insurmountable",
+      "term": "insurmountable",
+      "forms": [
+        "insurmountable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Kinetics & Barriers",
+      "ukIpa": "/ˌɪn.səˈmaʊn.tə.bəl/",
+      "usIpa": "/ˌɪn.sɚˈmaʊn.t̬ə.bəl/",
+      "enDef": "too great or severe to be overcome or crossed",
+      "zhDef": "不可逾越的；无法克服的",
+      "example": "At room temperature, a 730 kJ/mol activation barrier is an insurmountable kinetic wall.",
+      "docQuote": "That intermediate transition peak is the Activation Energy ($E_a$)—for diamond to graphite, $E_a \\approx 730\\text{ kJ/mol}$, an insurmountable wall at room temperature.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "chelation",
+      "term": "chelation",
+      "forms": [
+        "Chelation",
+        "chelation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Coordination Chemistry",
+      "ukIpa": "/kiːˈleɪ.ʃən/",
+      "usIpa": "/kiːˈleɪ.ʃən/",
+      "enDef": "the binding of a central metal ion by a polydentate ligand at two or more attachment points to form a stable ring-like complex",
+      "zhDef": "螯合作用（多齿配体像蟹钳一样包裹结合金属离子的过程）",
+      "example": "Citric acid softens hard water through chelation of dissolved calcium and magnesium ions.",
+      "docQuote": "4. Chelation (Metal Complexation)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "saponification",
+      "term": "saponification",
+      "forms": [
+        "Saponification",
+        "saponification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Organic & Cleaning Chemistry",
+      "ukIpa": "/səˌpɒn.ɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/səˌpɑː.nə.fəˈkeɪ.ʃən/",
+      "enDef": "the alkaline hydrolysis of fats or triglyceride esters into glycerol and water-soluble fatty-acid salts (soap)",
+      "zhDef": "皂化反应（碱催化油脂水解生成甘油和脂肪酸盐的过程）",
+      "example": "Heavy-duty alkaline degreasers remove baked-on kitchen oil by triggering saponification.",
+      "docQuote": "Matching dirt chemistry to reagents (alkaline saponification for kitchen grease vs citric acid chelation for limescale vs surfactants/enzymes for laundry), cookware metallurgy and polymer engineering ($304/316$ stainless steel, cast-iron polymerization, PTFE pyrolysis thresholds, silicone), plastics `#1`–`#7` leaching profiles, and deadly household chemical mixes never to combine ($\\text{NaOCl}$ bleach + toilet acid = $\\text{Cl}_2$ gas; bleach + ammonia; bleach + rubbing alcohol).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "endogenous",
+      "term": "endogenous",
+      "forms": [
+        "endogenous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Biochemistry & Toxicology",
+      "ukIpa": "/enˈdɒdʒ.ɪ.nəs/",
+      "usIpa": "/enˈdɑː.dʒə.nəs/",
+      "enDef": "originating or synthesized naturally inside a living organism, cell, or tissue",
+      "zhDef": "内源性的（生物体内部自然合成产生的）",
+      "example": "Human cells neutralize small amounts of endogenous formaldehyde produced during amino-acid metabolism.",
+      "docQuote": "Formaldehyde ($\\text{CH}_2\\text{O}$) is an industrial indoor-air hazard above $0.08\\text{ mg/m}^3$, yet a single fresh pear naturally synthesizes $\\approx 6\\text{ to }10\\text{ mg}$ of endogenous formaldehyde as part of normal one-carbon amino-acid metabolism—which your liver oxidizes to harmless formate in minutes.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "isotonic",
+      "term": "isotonic",
+      "forms": [
+        "isotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Solution Chemistry",
+      "ukIpa": "/ˌaɪ.səʊˈtɒn.ɪk/",
+      "usIpa": "/ˌaɪ.soʊˈtɑː.nɪk/",
+      "enDef": "having the same osmotic pressure and solute concentration as living cells or blood plasma so no net water movement occurs",
+      "zhDef": "等渗的（与细胞或血浆渗透压相等的）",
+      "example": "Medical saline is formulated at 0.9% NaCl so it remains isotonic with red blood cells.",
+      "docQuote": "$75\\%\\text{ v/v}$ ethanol sanitizer; $5\\%$ niacinamide serum; $0.9\\%\\text{ NaCl}$ isotonic saline",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "humectant",
+      "term": "humectant",
+      "forms": [
+        "humectants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Formulation & Skincare",
+      "ukIpa": "/hjuːˈmek.tənt/",
+      "usIpa": "/hjuːˈmek.tənt/",
+      "enDef": "a hygroscopic substance such as glycerin or hyaluronic acid that attracts and retains moisture in skin or products",
+      "zhDef": "保湿剂；吸湿剂（通过氢键抓取并锁住水分的成分）",
+      "example": "Glycerin is a classic humectant found near the top of most moisturizer ingredient lists.",
+      "docQuote": "In $80\\%$ of shampoos, lotions, and liquid detergents, item `#1` is `Aqua (Water)` ($65\\%\\text{ to }85\\%$ of the bottle), followed by primary surfactants, humectants (`Glycerin`), or emollients (`Caprylic/Capric Triglyceride`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "emollient",
+      "term": "emollient",
+      "forms": [
+        "emollients"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Formulation & Skincare",
+      "ukIpa": "/ɪˈmɒl.i.ənt/",
+      "usIpa": "/ɪˈmɑː.li.ənt/",
+      "enDef": "a lipid-rich substance that softens and smooths skin by filling microscopic gaps between surface corneocytes",
+      "zhDef": "润肤剂（填充角质层间隙以柔滑皮肤的脂质成分）",
+      "example": "Light triglyceride emollients soften dry skin without leaving a heavy greasy film.",
+      "docQuote": "In $80\\%$ of shampoos, lotions, and liquid detergents, item `#1` is `Aqua (Water)` ($65\\%\\text{ to }85\\%$ of the bottle), followed by primary surfactants, humectants (`Glycerin`), or emollients (`Caprylic/Capric Triglyceride`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "volatile",
+      "term": "vapor pressure",
+      "forms": [
+        "Vapor Pressure"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Solvent & Safety Physics",
+      "ukIpa": "/ˈveɪ.pər ˌpreʃ.ər/",
+      "usIpa": "/ˈveɪ.pɚ ˌpreʃ.ɚ/",
+      "enDef": "the equilibrium pressure exerted by a vapor in contact with its liquid or solid phase at a given temperature",
+      "zhDef": "蒸气压（液体表面蒸气达到相平衡时的压强，衡量挥发性）",
+      "example": "Because acetone has a high vapor pressure at room temperature, it evaporates rapidly and fills poorly ventilated spaces.",
+      "docQuote": "Vapor Pressure ($P_{\\text{vap}}$ at $20\\,^\\circ\\text{C}$)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "flash-point",
+      "term": "flash point",
+      "forms": [
+        "Flash Point",
+        "flash point"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Chemical Safety",
+      "ukIpa": "/ˈflæʃ ˌpɔɪnt/",
+      "usIpa": "/ˈflæʃ ˌpɔɪnt/",
+      "enDef": "the lowest temperature at which a volatile liquid produces enough vapor near its surface to ignite from an external spark",
+      "zhDef": "闪点（可燃液体表面蒸气遇火花发生闪燃的最低温度）",
+      "example": "Never spray 75% ethanol near an open stove flame because room temperature exceeds its flash point.",
+      "docQuote": "Never spray $75\\%$ ethanol sanitizer near open gas stoves, static sparks, or hot hair dryers—at $22\\,^\\circ\\text{C}$ room temp it sits *above* its flash point!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bioaccumulative",
+      "term": "bioaccumulative",
+      "forms": [
+        "bioaccumulative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Environmental Toxicology",
+      "ukIpa": "/ˌbaɪ.əʊ.əˈkjuː.mjə.lə.tɪv/",
+      "usIpa": "/ˌbaɪ.oʊ.əˈkjuː.mjə.leɪ.t̬ɪv/",
+      "enDef": "tending to build up in biological tissues faster than an organism can metabolize or excrete the substance",
+      "zhDef": "生物累积性的（易在脂肪或生物组织中富集难排出的）",
+      "example": "Lipophilic PFAS compounds are highly bioaccumulative because they resist renal excretion.",
+      "docQuote": "$\\log K_{\\text{ow}} < 0$: hydrophilic; $\\log K_{\\text{ow}} > 3$: lipophilic/bioaccumulative",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "leaching",
+      "term": "leach",
+      "forms": [
+        "leaching"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Materials & Food Safety",
+      "ukIpa": "/liːtʃ/",
+      "usIpa": "/liːtʃ/",
+      "enDef": "to dissolve and migrate out of a solid container or material into a surrounding liquid or food",
+      "zhDef": "析出；浸出（化学物质从容器材质迁移到液体或食物中）",
+      "example": "Refilling single-use PET bottles with boiling water causes trace oligomers and antimony to leach into the drink.",
+      "docQuote": "cookware metallurgy and polymer engineering ($304/316$ stainless steel, cast-iron polymerization, PTFE pyrolysis thresholds, silicone), plastics `#1`–`#7` leaching profiles, and deadly household chemical mixes never to combine ($\\text{NaOCl}$ bleach + toilet acid = $\\text{Cl}_2$ gas; bleach + ammonia; bleach + rubbing alcohol).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "valence",
+      "term": "valence",
+      "forms": [
+        "valence",
+        "Valence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Atomic Structure",
+      "ukIpa": "/ˈveɪ.ləns/",
+      "usIpa": "/ˈveɪ.ləns/",
+      "enDef": "the combining capacity of an atom determined by the number of electrons in its outermost shell",
+      "zhDef": "化合价；价电子层（决定原子成键能力的最外层电子特性）",
+      "example": "Reading the periodic table as a valence type system explains why Group 17 halogens grab one electron.",
+      "docQuote": "Once you read the Periodic Table as a valence-slot type system (`1` to `8` outer electrons) paired with electronegativity (how greedily an atom pulls shared electrons), bonding, solubility, acids/bases, corrosion, and lithium-ion battery care become intuitive first-principles engineering.",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "delocalized",
+      "term": "delocalized",
+      "forms": [
+        "delocalized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Chemical Bonding",
+      "ukIpa": "/diːˈləʊ.kəl.aɪzd/",
+      "usIpa": "/diːˈloʊ.kəl.aɪzd/",
+      "enDef": "describing electrons that are not bound to a single atom or covalent bond but move freely across a metallic lattice or conjugated ring",
+      "zhDef": "离域的（不局限于单个原子或化学键而自由流动的电子）",
+      "example": "A sea of delocalized electrons allows copper and aluminum to conduct heat and electricity effortlessly.",
+      "docQuote": "Primary Intramolecular Bonds (`150–1000 kJ/mol`): Covalent (shared electrons), Ionic ($\\text{Na}^+\\text{Cl}^-$ crystal lattice), Metallic (\"sea\" of delocalized electrons—explaining why metals conduct both electricity and heat and bend without shattering like ceramic!).",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "hydrophobic-effect",
+      "term": "hydrophobic effect",
+      "forms": [
+        "Hydrophobic Effect"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Intermolecular Forces",
+      "ukIpa": "/ˌhaɪ.drəˈfəʊ.bɪk ɪˈfekt/",
+      "usIpa": "/ˌhaɪ.drəˈfoʊ.bɪk ɪˈfekt/",
+      "enDef": "the entropically driven tendency of non-polar molecules to aggregate in water so water molecules maximize hydrogen bonding with one another",
+      "zhDef": "疏水效应（水分子为最大化氢键与熵而将非极性分子排挤聚集的效应）",
+      "example": "The hydrophobic effect drives oil separation in salad dressing as well as the folding of globular proteins.",
+      "docQuote": "Instead, water molecules love hydrogen-bonding with *each other* (`20 kJ/mol`) so strongly that surrounding non-polar oil chains forces water into rigid, low-entropy cages (Hydrophobic Effect, $\\Delta S < 0$).",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "anhydrous",
+      "term": "anhydrous",
+      "forms": [
+        "anhydrous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Solvents & Disinfection",
+      "ukIpa": "/ænˈhaɪ.drəs/",
+      "usIpa": "/ænˈhaɪ.drəs/",
+      "enDef": "containing no water; completely free of moisture",
+      "zhDef": "无水的（不含任何水分的）",
+      "example": "Anhydrous 99% isopropanol works well on circuit boards but disinfects skin poorly compared with 75% ethanol.",
+      "docQuote": "`99%` anhydrous alcohol (`无水乙醇/异丙醇`) dehydrates and coagulates outer bacterial wall proteins so violently fast that it forms a hardened protective crust around the bacterium, preventing alcohol from entering the core—and evaporates off surfaces in 3 seconds!",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "coagulate",
+      "term": "coagulate",
+      "forms": [
+        "coagulates",
+        "coagulate"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Protein Chemistry",
+      "ukIpa": "/kəʊˈæɡ.jʊ.leɪt/",
+      "usIpa": "/koʊˈæɡ.jə.leɪt/",
+      "enDef": "to cause dissolved or folded proteins to clump and solidify irreversibly into a semi-solid mass",
+      "zhDef": "凝固；凝结（蛋白质变性后不可逆地聚结成固体）",
+      "example": "Hot water causes blood hemoglobin on cotton fabric to coagulate permanently into the fibers.",
+      "docQuote": "`99%` anhydrous alcohol (`无水乙醇/异丙醇`) dehydrates and coagulates outer bacterial wall proteins so violently fast that it forms a hardened protective crust around the bacterium, preventing alcohol from entering the core—and evaporates off surfaces in 3 seconds!",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "denature",
+      "term": "denature",
+      "forms": [
+        "denature"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Biochemistry",
+      "ukIpa": "/diːˈneɪ.tʃər/",
+      "usIpa": "/diːˈneɪ.tʃɚ/",
+      "enDef": "to disrupt the natural three-dimensional folded shape of a protein or nucleic acid so it loses biological function",
+      "zhDef": "变性（破坏蛋白质三维折叠结构使其失去活性）",
+      "example": "Water-diluted 75% ethanol crosses microbial membranes and acts slowly enough to denature internal enzymes.",
+      "docQuote": "Adding `25%–30%` water slows evaporation and uses osmotic pressure to carry alcohol straight across the lipid membrane to denature internal enzymes completely.",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "passivation",
+      "term": "passivation",
+      "forms": [
+        "Passivation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Metallurgy & Corrosion",
+      "ukIpa": "/ˌpæs.ɪˈveɪ.ʃən/",
+      "usIpa": "/ˌpæs.əˈveɪ.ʃən/",
+      "enDef": "the spontaneous or chemical formation of a thin, impermeable surface oxide film that shields underlying metal from further corrosion",
+      "zhDef": "钝化（金属表面形成致密氧化保护膜以阻止继续腐蚀）",
+      "example": "Chromium passivation keeps 304 stainless steel sinks bright for decades despite constant water exposure.",
+      "docQuote": "Within milliseconds of scratching the surface in air, chromium or aluminum reacts with oxygen to form an impermeable, transparent `2–4 nm` ceramic oxide skin with the exact right crystal volume (Passivation `钝化膜`) that seals out oxygen and water automatically!",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "intercalation",
+      "term": "intercalation",
+      "forms": [
+        "intercalation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Battery Electrochemistry",
+      "ukIpa": "/ɪnˌtɜː.kəˈleɪ.ʃən/",
+      "usIpa": "/ɪnˌtɝː.kəˈleɪ.ʃən/",
+      "enDef": "the reversible insertion of ions or molecules between the layered planes of a host crystal lattice without destroying its structure",
+      "zhDef": "嵌入；插层（锂离子可逆地进出石墨或正极晶格层间的过程）",
+      "example": "Healthy lithium-ion charging relies on smooth lithium-ion intercalation between graphite layers.",
+      "docQuote": "Inside your iPhone, MacBook, Osmo Pocket 3, and EV, zero metallic lithium should ever exist—instead, $\\text{Li}^+$ ions shuttle back and forth (\"rocking-chair intercalation\") between two crystal bookshelves:",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    },
+    {
+      "id": "surfactant",
+      "term": "surfactant",
+      "forms": [
+        "surfactants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Household & Colloid Chemistry",
+      "ukIpa": "/sɜːˈfæk.tənt/",
+      "usIpa": "/sɝːˈfæk.tənt/",
+      "enDef": "an amphiphilic molecule that lowers surface tension between water and oil, forming micelles that lift and suspend grease",
+      "zhDef": "表面活性剂（同时具备亲水端和亲油端、能乳化油污的分子）",
+      "example": "Dish soap combines surfactants with mild alkalinity to emulsify cooking oils into rinse water.",
+      "docQuote": "Scrubbing white bathroom faucet crust with alkaline dish soap for 30 minutes does nothing because mineral carbonate salts require acid, whereas polymerized kitchen grease requires base + surfactants!",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "descaling",
+      "term": "descaling",
+      "forms": [
+        "Descaling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Household Maintenance",
+      "ukIpa": "/diːˈskeɪ.lɪŋ/",
+      "usIpa": "/diːˈskeɪ.lɪŋ/",
+      "enDef": "the process of chemically dissolving hard mineral carbonate deposits from kettles, pipes, or coffee machines",
+      "zhDef": "除垢（清除水壶或管道中的碳酸钙水垢）",
+      "example": "Warm citric acid performs odorless descaling on electric kettles in fifteen minutes.",
+      "docQuote": "Food-Grade Citric Acid Powder (`食品级一水柠檬酸`, RMB 12/kg) = Descaling Miracle:",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "pungent",
+      "term": "pungent",
+      "forms": [
+        "pungent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Sensory & Safety",
+      "ukIpa": "/ˈpʌn.dʒənt/",
+      "usIpa": "/ˈpʌn.dʒənt/",
+      "enDef": "having a sharply strong, stinging smell or taste that irritates the nose and eyes",
+      "zhDef": "刺鼻的；辛辣刺激的",
+      "example": "Citric acid removes kettle limescale without leaving behind the pungent odor of heated vinegar.",
+      "docQuote": "Boil `1 L` water + `1.5 tbsp` (`20 g`) citric acid in your crusty electric kettle, let sit `15 minutes`, and pour out—insoluble $\\text{CaCO}_3$ dissolves silently into crystal-clear calcium citrate with zero pungent vinegar smell!",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "pulmonary-edema",
+      "term": "pulmonary edema",
+      "forms": [
+        "pulmonary edema"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Toxicology & Medicine",
+      "ukIpa": "/ˈpʊl.mə.nər.i ɪˈdiː.mə/",
+      "usIpa": "/ˈpʊl.mə.ner.i ɪˈdiː.mə/",
+      "enDef": "a life-threatening accumulation of fluid inside the air sacs of the lungs caused by chemical injury or heart failure",
+      "zhDef": "肺水肿（肺泡内异常积液导致的急性呼吸衰竭）",
+      "example": "Inhaling chlorine gas generated by mixing bleach and acid can trigger acute chemical pulmonary edema.",
+      "docQuote": "Lethal Yellow-Green Chlorine Gas (`剧毒氯气`) — reacts with wet lung alveoli to form hydrochloric acid inside your lungs (`chemical pulmonary edema`) within 2 breaths!",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "ocular",
+      "term": "ocular",
+      "forms": [
+        "ocular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Toxicology & Anatomy",
+      "ukIpa": "/ˈɒk.jʊ.lər/",
+      "usIpa": "/ˈɑː.kjə.lɚ/",
+      "enDef": "relating to or affecting the eyes and vision",
+      "zhDef": "眼部的；视觉的",
+      "example": "Chloramine vapors produced by mixing bleach with ammonia cause immediate ocular stinging and tearing.",
+      "docQuote": "Toxic Chloramine Vapors (`氯胺毒气`) — acute airway burns, chest pain, and severe ocular damage",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "inert",
+      "term": "inert",
+      "forms": [
+        "inert"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Materials Chemistry",
+      "ukIpa": "/ɪˈnɜːt/",
+      "usIpa": "/ɪˈnɝːt/",
+      "enDef": "chemically unreactive under normal conditions because its bonds or electron shells are exceptionally stable",
+      "zhDef": "惰性的；化学性质极不活泼的",
+      "example": "Strong carbon-fluorine bonds make PTFE cookware chemically inert at normal cooking temperatures.",
+      "docQuote": "Surprisingly yes—Because $\\text{C-F}$ bonds (`485 kJ/mol`) are completely inert to $\\text{pH } 1.5$ stomach acid, an accidentally swallowed cold scratch flake passes straight through the GI tract unchanged!",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "monomer",
+      "term": "monomer",
+      "forms": [
+        "monomer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Polymer Chemistry",
+      "ukIpa": "/ˈmɒn.ə.mər/",
+      "usIpa": "/ˈmɑː.nə.mɚ/",
+      "enDef": "a small single molecular unit that can link chemically with identical or similar units to build a polymer chain",
+      "zhDef": "单体（聚合成高分子长链的基本小分子单元）",
+      "example": "Heating polystyrene foam above 90 °C in oily soup accelerates release of residual styrene monomer.",
+      "docQuote": "Releases styrene monomer in boiling oil (`> 90°C`); never microwave!",
+      "sourceModule": "02-HOUSEHOLD-CLEANING-MATERIALS-AND-SAFETY"
+    },
+    {
+      "id": "rancidity",
+      "term": "rancidity",
+      "forms": [
+        "rancidity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Food Chemistry",
+      "ukIpa": "/rænˈsɪd.ə.ti/",
+      "usIpa": "/rænˈsɪd.ə.t̬i/",
+      "enDef": "the spoilage of fats and oils through oxidation or hydrolysis, producing unpleasant odors and reactive aldehydes",
+      "zhDef": "酸败；哈喇味（油脂氧化或水解变质产生异味）",
+      "example": "Polyunsaturated fish and flaxseed oils develop rancidity quickly if exposed to heat, light, and oxygen.",
+      "docQuote": "Why is butter solid at $20^\\circ\\text{C}$, olive oil liquid, flaxseed/fish oil prone to rancidity in heat, and industrial trans fat (`人造反式脂肪`) toxic to arteries? Pure 3D bond geometry!",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "endothelium",
+      "term": "endothelium",
+      "forms": [
+        "endothelium"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Vascular Biochemistry",
+      "ukIpa": "/ˌen.dəʊˈθiː.li.əm/",
+      "usIpa": "/ˌen.doʊˈθiː.li.əm/",
+      "enDef": "the single-cell-thick inner lining of blood vessels and the heart that regulates vascular tone and inflammation",
+      "zhDef": "血管内皮（衬于血管内壁的单层细胞屏障）",
+      "example": "Industrial trans fats injure the vascular endothelium while raising atherogenic LDL particles.",
+      "docQuote": "Worst fat in biochemistry—simultaneously spikes `LDL`, drops `HDL`, and inflames endothelium (`check pastry labels for 植脂末/代可可脂/人造奶油!`)",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "nucleophilic",
+      "term": "nucleophilic",
+      "forms": [
+        "nucleophilic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Organic & Culinary Chemistry",
+      "ukIpa": "/ˌnjuː.kli.əˈfɪl.ɪk/",
+      "usIpa": "/ˌnuː.kli.əˈfɪl.ɪk/",
+      "enDef": "describing an electron-rich chemical group or species that donates an electron pair to form a new bond with an electron-poor center",
+      "zhDef": "亲核的（富含电子、倾向于攻击缺电子中心成键的）",
+      "example": "Maillard browning begins when nucleophilic amino groups on proteins attack carbonyl carbons on sugars.",
+      "docQuote": "Maillard condensation between nucleophilic amine groups ($-\\text{NH}_2$) on proteins and carbonyl groups ($=\\text{O}$) on sugars has a high activation barrier requiring $140^\\circ\\text{C}\\text{--}165^\\circ\\text{C}$ and low water activity.",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "carcinogenic",
+      "term": "carcinogenic",
+      "forms": [
+        "carcinogenic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Toxicology",
+      "ukIpa": "/ˌkɑː.sɪ.nəˈdʒen.ɪk/",
+      "usIpa": "/ˌkɑːr.sə.nəˈdʒen.ɪk/",
+      "enDef": "capable of causing cancer by damaging DNA or promoting uncontrolled cellular proliferation",
+      "zhDef": "致癌的（能够诱发DNA损伤或恶性肿瘤的）",
+      "example": "Scraping off charred black crust removes carcinogenic polycyclic aromatic hydrocarbons from grilled meat.",
+      "docQuote": "Golden-brown crust = flavor heaven; charcoal-black burnt crust on BBQ skewers = carcinogenic benzopyrene (`苯并芘`) and heterocyclic amines—enjoy golden sear, scrape off black char!",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "covalently",
+      "term": "covalently",
+      "forms": [
+        "covalently"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Biochemistry & Toxicology",
+      "ukIpa": "/ˌkəʊˈveɪ.lənt.li/",
+      "usIpa": "/ˌkoʊˈveɪ.lənt.li/",
+      "enDef": "by means of strong chemical bonds formed through the sharing of electron pairs between atoms",
+      "zhDef": "以共价键方式（牢固地结合）",
+      "example": "Acetaldehyde damages tissues by covalently cross-linking DNA strands inside mucosal cells.",
+      "docQuote": "Acetaldehyde floods the bloodstream, dilating facial capillaries (bright red flush `上脸`), spiking heart rate to `110+ BPM`, causing pounding headaches, and covalently cross-linking DNA strands!",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "chronological",
+      "term": "chronological",
+      "forms": [
+        "chronological"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Dermatology & Aging",
+      "ukIpa": "/ˌkrɒn.əˈlɒdʒ.ɪ.kəl/",
+      "usIpa": "/ˌkrɑː.nəˈlɑː.dʒɪ.kəl/",
+      "enDef": "arranged or measured strictly according to the passage of calendar time",
+      "zhDef": "按时间顺序的；实际年龄的",
+      "example": "Ultraviolet exposure drives far more visible skin wrinkling than chronological age alone.",
+      "docQuote": "Dermatologists joke that 80% of visible \"skin aging\" (`photoaging 光老化`: deep wrinkles, coarse pores, sunspots) comes from `320–400 nm` UV-A photons generating reactive oxygen species (`ROS`) that chew up dermal collagen via `MMP` enzymes—not chronological birthdays!",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "photolabile",
+      "term": "photolabile",
+      "forms": [
+        "Photolabile"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Photochemistry & Skincare",
+      "ukIpa": "/ˌfəʊ.təʊˈleɪ.baɪl/",
+      "usIpa": "/ˌfoʊ.t̬oʊˈleɪ.baɪl/",
+      "enDef": "chemically unstable and easily degraded when exposed to light, especially ultraviolet radiation",
+      "zhDef": "光不稳定的（见光易分解失效的）",
+      "example": "Because retinol is photolabile, dermatologists recommend applying retinoids strictly at night.",
+      "docQuote": "Tier A (Night Only — Photolabile!) — start low (`0.1%` 2x/week at night, pea-sized amount, always pair with daytime SPF; strictly contraindicated during pregnancy for women!)",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "contraindicated",
+      "term": "contraindicated",
+      "forms": [
+        "contraindicated"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Pharmacology & Clinical Safety",
+      "ukIpa": "/ˌkɒn.trəˈɪn.dɪ.keɪ.tɪd/",
+      "usIpa": "/ˌkɑːn.trəˈɪn.dɪ.keɪ.t̬ɪd/",
+      "enDef": "advised against or prohibited in a specific medical condition because of high risk of harm",
+      "zhDef": "禁用的；存在禁忌症的",
+      "example": "Topical and oral retinoids are contraindicated during pregnancy due to teratogenic risk.",
+      "docQuote": "Tier A (Night Only — Photolabile!) — start low (`0.1%` 2x/week at night, pea-sized amount, always pair with daytime SPF; strictly contraindicated during pregnancy for women!)",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "sebaceous",
+      "term": "sebaceous",
+      "forms": [
+        "sebaceous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Dermatology",
+      "ukIpa": "/sɪˈbeɪ.ʃəs/",
+      "usIpa": "/sɪˈbeɪ.ʃəs/",
+      "enDef": "relating to the oil-secreting glands of the skin or their waxy lipid secretion (sebum)",
+      "zhDef": "皮脂的；皮脂腺的",
+      "example": "Oil-soluble salicylic acid penetrates sebaceous pores to clear oxidized sebum plugs.",
+      "docQuote": "Unlike water-soluble AHAs, lipid-soluble salicylic acid dives deep inside oily sebaceous pores to dissolve oxidized blackhead plugs (`黑头/闭口`)",
+      "sourceModule": "03-ORGANIC-BIOCHEMISTRY-FOOD-AND-SKINCARE"
+    },
+    {
+      "id": "exergonic",
+      "term": "exergonic",
+      "forms": [
+        "Exergonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/ˌek.səˈɡɒn.ɪk/",
+      "usIpa": "/ˌek.sɚˈɡɑː.nɪk/",
+      "enDef": "describing a chemical reaction with negative Gibbs free energy change (ΔG < 0) that can proceed spontaneously and release usable work",
+      "zhDef": "放能的（吉布斯自由能变小于零、可自发进行并对外做功的）",
+      "example": "Discharging a lithium-ion battery is an exergonic process that drives electrons through an external circuit.",
+      "docQuote": "$\\Delta G < 0$: Exergonic (Spontaneous)—can proceed forward without continuous external work, and can be harnessed to do work (e.g., discharging a battery).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "endergonic",
+      "term": "endergonic",
+      "forms": [
+        "Endergonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/ˌen.dəˈɡɒn.ɪk/",
+      "usIpa": "/ˌen.dɚˈɡɑː.nɪk/",
+      "enDef": "describing a non-spontaneous chemical process with positive Gibbs free energy change (ΔG > 0) that requires external energy input",
+      "zhDef": "吸能的（吉布斯自由能变大于零、需外部能量驱动的）",
+      "example": "Recharging a battery is an endergonic reaction powered by electrical work from the wall charger.",
+      "docQuote": "$\\Delta G > 0$: Endergonic (Non-spontaneous)—will not happen on its own; requires external energy injection (e.g., plugging in your phone charger to drive $\\text{Li}^+$ ions uphill back into the graphite anode).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amphiphilic",
+      "term": "amphiphilic",
+      "forms": [
+        "amphiphilic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Colloid & Surfactant Chemistry",
+      "ukIpa": "/ˌæm.fɪˈfɪl.ɪk/",
+      "usIpa": "/ˌæm.fəˈfɪl.ɪk/",
+      "enDef": "possessing both a water-attracting hydrophilic head and an oil-attracting lipophilic tail within the same molecule",
+      "zhDef": "两亲性的（同时具有亲水端与亲油端）",
+      "example": "Amphiphilic detergent molecules self-assemble into micelles that trap kitchen grease inside rinse water.",
+      "docQuote": "Non-covalent polarity matching & amphiphilic encapsulation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "emulsification",
+      "term": "emulsification",
+      "forms": [
+        "emulsification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Food & Colloid Chemistry",
+      "ukIpa": "/ɪˌmʌl.sɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ɪˌmʌl.sə.fəˈkeɪ.ʃən/",
+      "enDef": "the dispersion of tiny droplets of one immiscible liquid, such as oil, stably throughout another liquid such as water",
+      "zhDef": "乳化（使互不相溶的油滴稳定分散在水中）",
+      "example": "High-pressure espresso extraction achieves lipid emulsification that creates rich crema.",
+      "docQuote": "Soap/SLES micelles lifting skin sebum into rinse water; $70\\%$ isopropanol dissolving flux residue; espresso lipid emulsification",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "osmotic-pressure",
+      "term": "osmotic pressure",
+      "forms": [
+        "osmotic pressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Solution & Membrane Physics",
+      "ukIpa": "/ɒzˌmɒt.ɪk ˈpreʃ.ər/",
+      "usIpa": "/ɑːzˌmɑː.t̬ɪk ˈpreʃ.ɚ/",
+      "enDef": "the hydrostatic pressure required to stop the net flow of solvent across a semipermeable membrane driven by solute concentration differences",
+      "zhDef": "渗透压（阻止溶剂跨半透膜净流动所需的静水压力）",
+      "example": "Water in 75% ethanol supplies osmotic pressure that carries alcohol across bacterial membranes.",
+      "docQuote": "Adding `25%–30%` water slows evaporation and uses osmotic pressure to carry alcohol straight across the lipid membrane to denature internal enzymes completely.",
+      "sourceModule": "01-ATOMS-BONDS-ACIDS-AND-REDOX"
+    }
+  ]
+}

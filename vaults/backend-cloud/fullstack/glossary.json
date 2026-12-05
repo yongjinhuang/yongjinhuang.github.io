@@ -1,0 +1,1300 @@
+{
+  "category": "fullstack",
+  "title": "Full-Stack Engineering Glossary",
+  "description": "Cambridge-grade bilingual lexicon of full-stack architecture, API design, database internals, auth, DevOps, caching, async messaging, observability, and security.",
+  "entries": [
+    {
+      "id": "trade-off",
+      "term": "trade-off",
+      "forms": [
+        "trade-offs",
+        "trade-off"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Engineering Judgment & Architecture",
+      "ukIpa": "/ˈtreɪd.ɒf/",
+      "usIpa": "/ˈtreɪd.ɔːf/",
+      "enDef": "a balancing decision in which you accept a disadvantage or cost in one quality in order to gain an advantage in another",
+      "zhDef": "权衡；取舍（在相互冲突的系统属性之间做出的折中决定）",
+      "example": "Choosing cursor-based pagination involves a trade-off between stable infinite scrolling and the ability to jump to arbitrary page numbers.",
+      "docQuote": "Instead, interviewers evaluate your ability to **think across boundaries**, reason about trade-offs between layers of the stack, and build complete, working systems.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "t-shaped",
+      "term": "T-shaped",
+      "forms": [
+        "T-shaped"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Engineering Judgment & Architecture",
+      "ukIpa": "/ˈtiː.ʃeɪpt/",
+      "usIpa": "/ˈtiː.ʃeɪpt/",
+      "enDef": "possessing broad working competence across many disciplines paired with deep specialist expertise in one or two core areas",
+      "zhDef": "T型人才的（兼具跨栈广度与一两个领域深度的）",
+      "example": "A T-shaped engineer can ship a React UI and Terraform module while going deep on PostgreSQL query optimization.",
+      "docQuote": "The ideal full-stack candidate has a **T-shaped** skill profile:",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "end-to-end",
+      "term": "end-to-end",
+      "forms": [
+        "end-to-end"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Engineering Judgment & Architecture",
+      "ukIpa": "/ˌend.tuːˈend/",
+      "usIpa": "/ˌend.tuːˈend/",
+      "enDef": "covering every stage of a process or system from initial user interaction through backend processing and persistence to final delivery",
+      "zhDef": "端到端的（贯穿从前端交互到后端与数据库全链路的）",
+      "example": "We own the checkout flow end-to-end, from client-side form validation to payment webhook reconciliation.",
+      "docQuote": "The distinguishing factor is **end-to-end thinking**.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "over-engineer",
+      "term": "over-engineer",
+      "forms": [
+        "Over-engineer"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering Judgment & Architecture",
+      "ukIpa": "/ˌəʊ.vər.en.dʒɪˈnɪər/",
+      "usIpa": "/ˌoʊ.vɚ.en.dʒɪˈnɪr/",
+      "enDef": "to design or build a system with more complexity, abstraction, or features than the actual problem requires",
+      "zhDef": "过度设计（引入超出实际需求的复杂度或抽象）",
+      "example": "Do not over-engineer an MVP with five microservices and Kafka when a modular monolith can handle the load.",
+      "docQuote": "Over-engineer with unnecessary abstractions",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "Idempotency",
+        "idempotent",
+        "idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property of an operation whereby executing it multiple times with the same inputs produces the exact same state and outcome as executing it once",
+      "zhDef": "幂等性（同一操作重复执行多次与执行一次产生完全相同结果的特性）",
+      "example": "Payment endpoints enforce idempotency using a client-supplied UUID key so network retries never double-charge a card.",
+      "docQuote": "Idempotency means that making the same request multiple times produces the same result as making it once. This is critical for reliability in distributed systems.",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "pagination",
+      "term": "pagination",
+      "forms": [
+        "Pagination",
+        "pagination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/ˌpædʒ.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˌpædʒ.ɪˈneɪ.ʃən/",
+      "enDef": "the practice of dividing a large dataset into discrete slices or pages so clients can fetch results incrementally",
+      "zhDef": "分页（将大数据集拆分为离散页以分批返回给客户端）",
+      "example": "Switching from offset pagination to cursor pagination eliminated duplicate rows in our live activity feed.",
+      "docQuote": "Problem: Page drift when items are inserted/deleted between requests.",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "rate-limiting",
+      "term": "rate limiting",
+      "forms": [
+        "Rate Limiting",
+        "Rate limit",
+        "rate limiting"
+      ],
+      "pos": "noun phrase",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/ˈreɪt ˌlɪm.ɪ.tɪŋ/",
+      "usIpa": "/ˈreɪt ˌlɪm.ɪ.tɪŋ/",
+      "enDef": "the control mechanism that restricts how many requests a client or IP address can make within a given time window",
+      "zhDef": "限流；速率限制（限制客户端在单位时间内的请求次数以保护系统）",
+      "example": "We applied strict rate limiting to the login endpoint and returned HTTP 429 with a Retry-After header.",
+      "docQuote": "429 Too Many Requests  → Rate limit exceeded",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "sparse-fieldsets",
+      "term": "sparse fieldsets",
+      "forms": [
+        "sparse fieldsets"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/spɑːs ˈfiːld.sets/",
+      "usIpa": "/spɑːrs ˈfiːld.sets/",
+      "enDef": "an API query technique that lets the client specify only the subset of resource fields it wants returned in the response",
+      "zhDef": "稀疏字段集（允许客户端按需指定返回字段以减小载荷的API设计）",
+      "example": "Mobile clients use sparse fieldsets to fetch only user IDs and avatars on list screens.",
+      "docQuote": "Field Selection (sparse fieldsets):",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "preflight",
+      "term": "preflight",
+      "forms": [
+        "preflight"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/ˈpriː.flaɪt/",
+      "usIpa": "/ˈpriː.flaɪt/",
+      "enDef": "an automatic HTTP OPTIONS request sent by a browser before a cross-origin request to check whether the server permits the actual method and headers",
+      "zhDef": "预检请求（浏览器在发送跨域请求前自动发起的OPTIONS权限探测）",
+      "example": "Caching CORS preflight responses for 24 hours cuts redundant OPTIONS round-trips on API calls.",
+      "docQuote": "OPTIONS → Returns allowed methods. Used for CORS preflight.",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "token-bucket",
+      "term": "token bucket",
+      "forms": [
+        "Token Bucket"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "API Design & Reliability",
+      "ukIpa": "/ˈtəʊ.kən ˌbʌk.ɪt/",
+      "usIpa": "/ˈtoʊ.kən ˌbʌk.ɪt/",
+      "enDef": "a rate-limiting algorithm in which tokens refill at a steady rate up to a fixed capacity, allowing controlled traffic bursts",
+      "zhDef": "令牌桶算法（按固定速率补充令牌并允许受控突发流量的限流算法）",
+      "example": "An atomic Redis Lua token bucket avoids the boundary-spike problem of fixed-window counters.",
+      "docQuote": "2. True Token Bucket with Atomic Redis Lua Script",
+      "sourceModule": "01-API-DESIGN"
+    },
+    {
+      "id": "atomicity",
+      "term": "atomicity",
+      "forms": [
+        "Atomicity",
+        "atomic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˌæt.əˈmɪs.ə.ti/",
+      "usIpa": "/ˌæt.əˈmɪs.ə.ti/",
+      "enDef": "the transactional guarantee that a sequence of database operations either succeeds completely as a single unit or rolls back entirely",
+      "zhDef": "原子性（事务中的所有操作要么全部成功提交，要么全部回滚的特性）",
+      "example": "Database atomicity guarantees that debiting one account and crediting another never leaves money in limbo.",
+      "docQuote": "A transaction is all-or-nothing. If any part fails,",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "normalization",
+      "term": "normalization",
+      "forms": [
+        "Normalization",
+        "normalized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˌnɔː.mə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌnɔːr.mə.ləˈzeɪ.ʃən/",
+      "enDef": "the process of organizing relational database tables and columns to eliminate redundant data and enforce referential integrity",
+      "zhDef": "范式化；规范化（消除关系型数据库冗余并保证数据一致性的表结构设计）",
+      "example": "Third normal form eliminates transitive dependencies by moving city names out of the user table into a postal code lookup table.",
+      "docQuote": "Every non-key column depends on the ENTIRE primary key",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "denormalize",
+      "term": "denormalize",
+      "forms": [
+        "denormalize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/diːˈnɔː.mə.laɪz/",
+      "usIpa": "/diːˈnɔːr.mə.laɪz/",
+      "enDef": "to intentionally introduce controlled data redundancy into a database schema to avoid expensive joins and speed up reads",
+      "zhDef": "反范式化（为减少关联查询、提升读取性能而有意识地引入冗余）",
+      "example": "We chose to denormalize the author's display name onto each comment row so feed queries avoid joining the users table.",
+      "docQuote": "Read-heavy workloads where joins are expensive",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "covering-index",
+      "term": "covering index",
+      "forms": [
+        "Covering index"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˈkʌv.ər.ɪŋ ˌɪn.deks/",
+      "usIpa": "/ˈkʌv.ɚ.ɪŋ ˌɪn.deks/",
+      "enDef": "a database index that includes all columns needed by a query so the engine can satisfy the query from the index alone without touching the table heap",
+      "zhDef": "覆盖索引（包含查询所需全部字段、可实现纯索引扫描而无需回表的索引）",
+      "example": "Adding INCLUDE (total, created_at) turned our order lookup into a covering index-only scan.",
+      "docQuote": "Covering index (INCLUDE columns to avoid table lookups)",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "write-ahead-log",
+      "term": "write-ahead log",
+      "forms": [
+        "write-ahead log"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˈraɪt.ə.hed ˌlɒɡ/",
+      "usIpa": "/ˈraɪt.ə.hed ˌlɑːɡ/",
+      "enDef": "an append-only sequential disk log where database modifications are durably recorded before being applied to main data pages",
+      "zhDef": "预写日志（WAL；在修改主数据页之前先顺序持久化变更记录以保证崩溃恢复）",
+      "example": "Because changes hit the write-ahead log first, PostgreSQL can replay committed transactions after a power loss.",
+      "docQuote": "Once committed, data survives crashes. Writes go to the\n  write-ahead log (WAL) before being acknowledged.",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "correlated-subquery",
+      "term": "correlated subquery",
+      "forms": [
+        "Correlated subquery"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˈkɒr.ə.leɪ.tɪd ˈsʌbˌkwɪə.ri/",
+      "usIpa": "/ˈkɔːr.ə.leɪ.tɪd ˈsʌbˌkwɪr.i/",
+      "enDef": "an inner SQL query that references columns from the outer query and therefore executes once for every candidate row",
+      "zhDef": "相关子查询（依赖外层查询列、因而会对每行重复执行的嵌套SQL查询）",
+      "example": "Rewriting the correlated subquery in the SELECT list as a LEFT JOIN with GROUP BY cut query time from 4 seconds to 18 milliseconds.",
+      "docQuote": "-- SLOW: Correlated subquery (runs once per row)",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "keyset-pagination",
+      "term": "keyset pagination",
+      "forms": [
+        "keyset/cursor pagination"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database Internals & Optimization",
+      "ukIpa": "/ˈkiː.set ˌpædʒ.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˈkiː.set ˌpædʒ.ɪˈneɪ.ʃən/",
+      "enDef": "a pagination technique that uses a WHERE comparison on an indexed sort key rather than OFFSET to fetch the next slice of rows in constant time",
+      "zhDef": "键集分页（利用索引列条件过滤替代OFFSET以实现恒定耗时翻页的技术）",
+      "example": "Keyset pagination keeps page 500 just as fast as page 1 because the index jumps straight to the last seen timestamp.",
+      "docQuote": "-- FAST (keyset/cursor pagination):",
+      "sourceModule": "02-DATABASE-FUNDAMENTALS"
+    },
+    {
+      "id": "authentication",
+      "term": "authentication",
+      "forms": [
+        "Authentication",
+        "authentication",
+        "authenticated"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ɔːˌθen.tɪˈkeɪ.ʃən/",
+      "usIpa": "/ɔːˌθen.tɪˈkeɪ.ʃən/",
+      "enDef": "the process of verifying the identity of a user, device, or service before granting access",
+      "zhDef": "身份认证（验证用户或系统“你是谁”的过程）",
+      "example": "Authentication verifies who the caller is via credentials or a signed JWT before authorization checks run.",
+      "docQuote": "Authentication (who are you?) and authorization (what can you do?) are among the most critical aspects of any application.",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "authorization",
+      "term": "authorization",
+      "forms": [
+        "authorization",
+        "Authorization",
+        "authorized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˌɔː.θə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌɔː.θər.əˈzeɪ.ʃən/",
+      "enDef": "the process of determining what resources and actions an already authenticated identity is permitted to access",
+      "zhDef": "权限授权（判断已认证身份“能做什么”的访问控制过程）",
+      "example": "Even after passing authentication, a viewer fails authorization when attempting to delete an admin resource.",
+      "docQuote": "Determining permissions for an authenticated identity",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "asymmetric",
+      "term": "asymmetric",
+      "forms": [
+        "Asymmetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "usIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "enDef": "using a mathematically paired private key for signing or decryption and a separate public key for verification or encryption",
+      "zhDef": "非对称的（使用私钥签名、公钥验证的加密机制）",
+      "example": "Asymmetric RS256 signing lets downstream microservices verify JWTs with a public key without ever holding the signing secret.",
+      "docQuote": "Asymmetric (public/private key pair):",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "token-rotation",
+      "term": "token rotation",
+      "forms": [
+        "Token Rotation"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈtəʊ.kən rəʊˈteɪ.ʃən/",
+      "usIpa": "/ˈtoʊ.kən roʊˈteɪ.ʃən/",
+      "enDef": "the security practice of issuing a fresh refresh token on every use and invalidating the previous one to detect theft or replay",
+      "zhDef": "令牌轮换（每次刷新即作废旧刷新令牌并签发新令牌以检测盗用的机制）",
+      "example": "With refresh token rotation enabled, reusing an already-spent token immediately revokes the entire token family.",
+      "docQuote": "Refresh Token Rotation &amp; Reuse Detection (Token Family: fam_1)",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "pkce",
+      "term": "PKCE",
+      "forms": [
+        "PKCE"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈpɪk.si/",
+      "usIpa": "/ˈpɪk.si/",
+      "enDef": "Proof Key for Code Exchange, an OAuth 2.0 extension that binds an authorization code request to a dynamic secret verifier for public clients",
+      "zhDef": "PKCE（授权码交换证明密钥；防止SPA与移动端拦截OAuth授权码的扩展协议）",
+      "example": "Because a browser SPA cannot keep a client secret confidential, it must use Authorization Code flow with PKCE.",
+      "docQuote": "Even if an attacker intercepts the authorization code,\n  they cannot exchange it without the code_verifier",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "rbac",
+      "term": "RBAC",
+      "forms": [
+        "RBAC"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈɑː.bæk/",
+      "usIpa": "/ˈɑːr.bæk/",
+      "enDef": "Role-Based Access Control, an authorization model that assigns permissions to named roles rather than directly to individual users",
+      "zhDef": "基于角色的访问控制（RBAC；通过角色间接为用户分配权限的模型）",
+      "example": "We started with RBAC for admin and editor roles before introducing ABAC for tenant-level document rules.",
+      "docQuote": "RBAC (Role-Based Access Control)",
+      "sourceModule": "03-AUTHENTICATION-AUTHORIZATION"
+    },
+    {
+      "id": "containerization",
+      "term": "orchestrate",
+      "forms": [
+        "orchestrates",
+        "orchestration"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/ˈɔː.kɪ.streɪt/",
+      "usIpa": "/ˈɔːr.kə.streɪt/",
+      "enDef": "to automate the scheduling, scaling, networking, and lifecycle management of containerized workloads across a cluster of machines",
+      "zhDef": "编排（自动化调度、扩缩容并管理集群中容器生命周期）",
+      "example": "Kubernetes orchestrates rolling updates across nodes so new pods pass readiness checks before old ones terminate.",
+      "docQuote": "Kubernetes (K8s) orchestrates containerized applications across a cluster of machines.",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "multi-stage-build",
+      "term": "multi-stage build",
+      "forms": [
+        "Multi-stage builds",
+        "multi-stage builds"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/ˌmʌl.ti.steɪdʒ ˈbɪld/",
+      "usIpa": "/ˌmʌl.ti.steɪdʒ ˈbɪld/",
+      "enDef": "a Dockerfile pattern using multiple FROM stages to compile artifacts in a builder image and copy only the runtime binary into a minimal final image",
+      "zhDef": "多阶段构建（在Dockerfile中分离编译环境与最小运行环境以缩减镜像体积）",
+      "example": "Using multi-stage builds shrank our Go service image from 900 MB to 18 MB.",
+      "docQuote": "Build dependencies stay out of the production image",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "canary-deployment",
+      "term": "canary deployment",
+      "forms": [
+        "Canary deployment"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/kəˈneə.ri dɪˈplɔɪ.mənt/",
+      "usIpa": "/kəˈner.i dɪˈplɔɪ.mənt/",
+      "enDef": "a release strategy that routes a small fraction of live traffic to a new version to verify health before full rollout",
+      "zhDef": "金丝雀发布；灰度发布（先将少量线上流量切至新版本验证指标再逐步放量）",
+      "example": "Our canary deployment sends 5% of requests to the new release and auto-rolls back if P99 latency spikes.",
+      "docQuote": "Route a small percentage of traffic (e.g., 5%) to the new version",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "blue-green-deployment",
+      "term": "blue-green deployment",
+      "forms": [
+        "Blue-green deployment"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/ˌbluː.ɡriːn dɪˈplɔɪ.mənt/",
+      "usIpa": "/ˌbluː.ɡriːn dɪˈplɔɪ.mənt/",
+      "enDef": "a zero-downtime deployment technique maintaining two identical production environments and switching router traffic from one to the other",
+      "zhDef": "蓝绿部署（维护两套等价生产环境并通过切换流量实现秒级回滚的发布方式）",
+      "example": "Blue-green deployment lets us smoke-test the green stack on internal URLs before flipping the load balancer.",
+      "docQuote": "Run two identical environments (blue = current, green = new)",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "cold-start",
+      "term": "cold start",
+      "forms": [
+        "Cold start",
+        "Cold starts",
+        "cold start"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/ˌkəʊld ˈstɑːt/",
+      "usIpa": "/ˌkoʊld ˈstɑːrt/",
+      "enDef": "the extra latency incurred when a serverless function or cache must initialize a fresh runtime instance or load uncached data from scratch",
+      "zhDef": "冷启动（Serverless函数初始化运行实例或缓存空置时的首次响应延迟）",
+      "example": "Provisioned concurrency eliminates cold start spikes for latency-sensitive Lambda APIs.",
+      "docQuote": "Cold start latency is a consideration",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "term": "Infrastructure as Code",
+      "forms": [
+        "Infrastructure as Code",
+        "IaC"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Deployment & Cloud Infrastructure",
+      "ukIpa": "/ˈɪn.frə.strʌk.tʃər æz ˈkəʊd/",
+      "usIpa": "/ˈɪn.frə.strʌk.tʃɚ æz ˈkoʊd/",
+      "enDef": "the practice of provisioning and managing cloud infrastructure through versioned declarative configuration files rather than manual console clicks",
+      "zhDef": "基础设施即代码（IaC；以声明式配置文件管理云资源并纳入版本控制的实践）",
+      "example": "Managing VPCs and RDS instances via Terraform Infrastructure as Code keeps staging identical to production.",
+      "docQuote": "Infrastructure as Code means managing infrastructure through declarative configuration files rather than manual processes.",
+      "sourceModule": "04-DEPLOYMENT-DEVOPS"
+    },
+    {
+      "id": "testing-pyramid",
+      "term": "testing pyramid",
+      "forms": [
+        "testing pyramid",
+        "Testing Pyramid"
+      ],
+      "pos": "noun phrase",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/ˈtes.tɪŋ ˌpɪr.ə.mɪd/",
+      "usIpa": "/ˈtes.tɪŋ ˌpɪr.ə.mɪd/",
+      "enDef": "a test-portfolio heuristic recommending many fast isolated unit tests at the base, fewer integration tests in the middle, and minimal E2E tests at the top",
+      "zhDef": "测试金字塔（倡导大量单元测试为基座、适量集成测试居中、少量端到端测试居顶的策略）",
+      "example": "Following the testing pyramid keeps CI runs under three minutes while still catching regressions.",
+      "docQuote": "The testing pyramid is a model for balancing test types:",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "flakiness",
+      "term": "flakiness",
+      "forms": [
+        "flakiness",
+        "flaky"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/ˈfleɪ.ki.nəs/",
+      "usIpa": "/ˈfleɪ.ki.nəs/",
+      "enDef": "the tendency of an automated test to pass or fail intermittently without any change to the underlying code",
+      "zhDef": "不稳定性；偶发失败（测试在代码未改动时时而通过时而失败的现象）",
+      "example": "Replacing fixed sleep timers with Playwright auto-wait assertions cut our E2E flakiness rate to near zero.",
+      "docQuote": "Auto-wait mechanism reduces flakiness",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "test-double",
+      "term": "test double",
+      "forms": [
+        "test doubles"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/ˈtest ˌdʌb.əl/",
+      "usIpa": "/ˈtest ˌdʌb.əl/",
+      "enDef": "any substitute object—such as a stub, mock, spy, or fake—used in place of a real dependency during testing",
+      "zhDef": "测试替身（在测试中替代真实依赖的桩、模拟、间谍或伪造对象的统称）",
+      "example": "Use an in-memory fake repository as a test double instead of mocking every individual SQL method.",
+      "docQuote": "Mocking replaces real dependencies with controlled substitutes.",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "contract-testing",
+      "term": "contract testing",
+      "forms": [
+        "Contract testing",
+        "contract tests"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/ˈkɒn.trækt ˌtes.tɪŋ/",
+      "usIpa": "/ˈkɑːn.trækt ˌtes.tɪŋ/",
+      "enDef": "an integration testing technique that verifies whether an API provider satisfies the request and response schemas expected by its consumers",
+      "zhDef": "契约测试（验证服务提供方是否满足消费方接口预期的测试方法）",
+      "example": "Consumer-driven contract testing with Pact caught a breaking field rename before either service deployed.",
+      "docQuote": "Consumer-driven contracts: the consumer defines what it expects, the provider verifies it meets those expectations",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "soak-test",
+      "term": "soak test",
+      "forms": [
+        "Soak test"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/ˈsəʊk ˌtest/",
+      "usIpa": "/ˈsoʊk ˌtest/",
+      "enDef": "a non-functional load test that subjects a system to sustained production-level traffic over many hours to expose memory leaks or resource exhaustion",
+      "zhDef": "浸泡测试；耐久测试（长时间施加持续负载以暴露内存泄漏或连接耗尽的测试）",
+      "example": "A 12-hour soak test revealed an unclosed Redis cursor that never showed up in 5-minute benchmarks.",
+      "docQuote": "Soak test**: Sustained load over time to find memory leaks",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "Deterministic",
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Quality Assurance & Testing",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk/",
+      "enDef": "producing the exact same output every time given the same input, without hidden randomness or external state",
+      "zhDef": "确定性的（相同输入必然产生相同输出、不受随机因素或外部状态影响的）",
+      "example": "Injecting a fixed clock makes expiration unit tests deterministic across time zones.",
+      "docQuote": "Deterministic (same input, same output, every time)",
+      "sourceModule": "05-TESTING-STRATEGY"
+    },
+    {
+      "id": "cache-invalidation",
+      "term": "cache invalidation",
+      "forms": [
+        "cache invalidation",
+        "Cache invalidation",
+        "Cache Invalidation"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈkæʃ ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ˈkæʃ ɪnˌvæl.əˈdeɪ.ʃən/",
+      "enDef": "the process of removing, expiring, or replacing stale entries in a cache when the underlying source data changes",
+      "zhDef": "缓存失效（底层数据变更后清除或更新过期缓存条目的机制）",
+      "example": "Combining event-driven cache invalidation with a 60-second TTL guards against missed pub/sub messages.",
+      "docQuote": "Cache invalidation is the process of removing or updating stale cache entries.",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "cache-stampede",
+      "term": "cache stampede",
+      "forms": [
+        "cache stampede",
+        "Cache Stampede",
+        "thundering herd"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈkæʃ stæmˈpiːd/",
+      "usIpa": "/ˈkæʃ stæmˈpiːd/",
+      "enDef": "a cascading overload in which many concurrent requests miss an expired hot cache key simultaneously and overwhelm the database",
+      "zhDef": "缓存雪崩；惊群效应（热点缓存同时失效导致大量并发请求直击数据库的过载现象）",
+      "example": "Using a Redis distributed lock on cache misses prevented a cache stampede when the homepage key expired.",
+      "docQuote": "A cache stampede (thundering herd) occurs when many requests simultaneously find a cache miss and all query the database at once.",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "cache-aside",
+      "term": "cache-aside",
+      "forms": [
+        "Cache-aside",
+        "cache-aside"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈkæʃ.ə.saɪd/",
+      "usIpa": "/ˈkæʃ.ə.saɪd/",
+      "enDef": "a lazy-loading caching pattern where the application checks the cache first, queries the database on a miss, and populates the cache itself",
+      "zhDef": "旁路缓存（应用先读缓存、未命中时查库并回填缓存的懒加载模式）",
+      "example": "Cache-aside keeps Redis memory lean because only actively requested product pages are ever cached.",
+      "docQuote": "Pros: Only caches data that is actually requested. Simple to implement.",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "eviction-policy",
+      "term": "eviction policy",
+      "forms": [
+        "Eviction policies",
+        "eviction policy"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ɪˈvɪk.ʃən ˌpɒl.ə.si/",
+      "usIpa": "/ɪˈvɪk.ʃən ˌpɑː.lə.si/",
+      "enDef": "the rule a cache uses to choose which existing keys to discard when memory reaches its configured limit",
+      "zhDef": "淘汰策略（缓存内存满时决定驱逐哪些已有键的规则，如LRU或LFU）",
+      "example": "We switched Redis to the allkeys-lru eviction policy so cold session keys drop out automatically under memory pressure.",
+      "docQuote": "Use `allkeys-lru` for general caching (most common)",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "stale-while-revalidate",
+      "term": "stale-while-revalidate",
+      "forms": [
+        "stale-while-revalidate",
+        "Stale-while-revalidate"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˌsteɪl.waɪl.riːˈvæl.ɪ.deɪt/",
+      "usIpa": "/ˌsteɪl.waɪl.riːˈvæl.ə.deɪt/",
+      "enDef": "a caching directive or pattern that immediately serves an expired cached value while triggering an asynchronous background refresh",
+      "zhDef": "过期仍用并后台重验证（立即返回旧缓存同时异步刷新以消除尾延迟的策略）",
+      "example": "Adding stale-while-revalidate=60 lets the CDN serve fast responses while updating the catalog cache behind the scenes.",
+      "docQuote": "Serve the stale cached value immediately",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "consistent hashing",
+      "forms": [
+        "Consistent hashing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Caching & Performance",
+      "ukIpa": "/kənˈsɪs.tənt ˈhæʃ.ɪŋ/",
+      "usIpa": "/kənˈsɪs.tənt ˈhæʃ.ɪŋ/",
+      "enDef": "a distributed key-partitioning scheme that minimizes key remapping when cache nodes are added to or removed from a cluster",
+      "zhDef": "一致性哈希（在缓存节点增减时仅需重映射极少部分键的分布式分片算法）",
+      "example": "Consistent hashing ensures adding a fourth Memcached node only invalidates roughly a quarter of cached keys.",
+      "docQuote": "When a node is added or removed, only a fraction of keys need to be remapped",
+      "sourceModule": "06-CACHING-STRATEGIES"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "decouple",
+        "Decoupling",
+        "decoupling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate system components so they interact through queues or contracts without depending on each other's immediate availability",
+      "zhDef": "解耦（分离系统组件使其无需彼此同步在线即可独立演化与伸缩）",
+      "example": "Putting RabbitMQ between checkout and email delivery decouples user latency from third-party SMTP outages.",
+      "docQuote": "Message queues decouple producers from consumers, enabling systems to handle load spikes gracefully, retry failed operations, and scale individual components independently.",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "dead-letter-queue",
+      "term": "dead letter queue",
+      "forms": [
+        "Dead Letter Queues",
+        "dead letter queue",
+        "DLQ"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/ˈded ˌlet.ər kjuː/",
+      "usIpa": "/ˈded ˌlet.ɚ kjuː/",
+      "enDef": "a dedicated holding queue that captures messages a consumer could not process after exhausting retries or hitting an unrecoverable error",
+      "zhDef": "死信队列（DLQ；用于隔离并留存超出最大重试次数或无法消费的消息队列）",
+      "example": "We set an alarm on DLQ depth so engineers can inspect poisoned payloads and replay them after a fix.",
+      "docQuote": "A dead letter queue captures messages that cannot be successfully processed.",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "exponential-backoff",
+      "term": "exponential backoff",
+      "forms": [
+        "Exponential backoff",
+        "exponential backoff"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɒf/",
+      "usIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɔːf/",
+      "enDef": "a retry pacing strategy that multiplies the wait interval after each consecutive failure to give struggling downstream services time to recover",
+      "zhDef": "指数退避（每次重试失败后按指数倍增等待时间以缓解下游压力的策略）",
+      "example": "Our webhook worker uses exponential backoff from 1 second up to 16 seconds before giving up.",
+      "docQuote": "Increase the delay exponentially: 1s, 2s, 4s, 8s, 16s...",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt.ɚ/",
+      "enDef": "deliberate random variation added to retry delays so thousands of clients do not retry in lockstep",
+      "zhDef": "抖动；随机扰动（在退避时间中加入随机量以避免大量客户端同步重试）",
+      "example": "Adding full jitter to our backoff formula spread recovery traffic evenly instead of creating synchronized retry waves.",
+      "docQuote": "Add randomness to the backoff delay",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "cqrs",
+      "term": "CQRS",
+      "forms": [
+        "CQRS"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "usIpa": "/ˌsiː.kjuː.ɑːrˈes/",
+      "enDef": "Command Query Responsibility Segregation, an architectural pattern that separates the write model for state mutations from optimized read projections",
+      "zhDef": "命令查询职责分离（CQRS；将写模型与读模型分离以各自独立优化和扩展的架构模式）",
+      "example": "CQRS lets our order service validate writes against normalized tables while serving dashboards from denormalized read views.",
+      "docQuote": "CQRS separates the write model (commands) from the read model (queries).",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "eventual consistency",
+      "forms": [
+        "Eventual consistency",
+        "eventual consistency"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Asynchronous Messaging & Distributed Flows",
+      "ukIpa": "/ɪˈven.tʃu.əl kənˈsɪs.tən.si/",
+      "usIpa": "/ɪˈven.tʃu.əl kənˈsɪs.tən.si/",
+      "enDef": "a distributed consistency model guaranteeing that if no new updates occur, all replicas and read models will converge to the same state over time",
+      "zhDef": "最终一致性（允许短暂异步延迟、但保证所有副本最终收敛至同一状态的一致性模型）",
+      "example": "Accepting eventual consistency between Postgres and Elasticsearch lets post publishing return in 30 milliseconds.",
+      "docQuote": "Eventual consistency: consumers process events asynchronously",
+      "sourceModule": "07-MESSAGE-QUEUES-ASYNC"
+    },
+    {
+      "id": "structured-logging",
+      "term": "structured logging",
+      "forms": [
+        "Structured Logging",
+        "Structured logging",
+        "structured logging"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability & Production Operations",
+      "ukIpa": "/ˈstrʌk.tʃəd ˌlɒɡ.ɪŋ/",
+      "usIpa": "/ˈstrʌk.tʃɚd ˌlɑː.ɡɪŋ/",
+      "enDef": "emitting application logs as consistent key-value records such as JSON so log aggregators can filter and query fields reliably",
+      "zhDef": "结构化日志（以JSON等键值对格式输出日志以便机器解析、检索与聚合）",
+      "example": "Structured logging with pino lets us filter all 500 errors by request_id and order_id in seconds.",
+      "docQuote": "Structured logging means emitting log entries as key-value data (typically JSON) rather than free-form text.",
+      "sourceModule": "08-MONITORING-DEBUGGING"
+    },
+    {
+      "id": "distributed-tracing",
+      "term": "distributed tracing",
+      "forms": [
+        "Distributed Tracing",
+        "Distributed tracing",
+        "distributed tracing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Observability & Production Operations",
+      "ukIpa": "/dɪˈstrɪb.juː.tɪd ˈtreɪ.sɪŋ/",
+      "usIpa": "/dɪˈstrɪb.juː.tɪd ˈtreɪ.sɪŋ/",
+      "enDef": "the practice of propagating a unique trace ID across service boundaries to record and visualize every span of a request's end-to-end execution",
+      "zhDef": "分布式链路追踪（通过透传Trace ID记录并还原跨服务请求全路径耗时的观测技术）",
+      "example": "OpenTelemetry distributed tracing showed that 85% of checkout latency sat inside a single unindexed inventory query.",
+      "docQuote": "Distributed tracing follows that request across service boundaries by propagating a trace ID.",
+      "sourceModule": "08-MONITORING-DEBUGGING"
+    },
+    {
+      "id": "golden-signals",
+      "term": "Four Golden Signals",
+      "forms": [
+        "Four Golden Signals"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Observability & Production Operations",
+      "ukIpa": "/fɔː ˈɡəʊl.dən ˈsɪɡ.nəlz/",
+      "usIpa": "/fɔːr ˈɡoʊl.dən ˈsɪɡ.nəlz/",
+      "enDef": "the four core SRE observability metrics for user-facing systems: latency, traffic, errors, and saturation",
+      "zhDef": "四大黄金信号（SRE监控核心指标：延迟、流量、错误率与饱和度）",
+      "example": "Every service dashboard starts with the Four Golden Signals before adding domain-specific business gauges.",
+      "docQuote": "The Four Golden Signals (from Google SRE):",
+      "sourceModule": "08-MONITORING-DEBUGGING"
+    },
+    {
+      "id": "alert-fatigue",
+      "term": "alert fatigue",
+      "forms": [
+        "alert fatigue"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "devops",
+      "domain": "Observability & Production Operations",
+      "ukIpa": "/əˈlɜːt fəˈtiːɡ/",
+      "usIpa": "/əˈlɜːrt fəˈtiːɡ/",
+      "enDef": "desensitization among on-call engineers caused by frequent noisy or non-actionable alerts, leading them to ignore real incidents",
+      "zhDef": "告警疲劳（大量无效或噪音告警导致值班人员麻木并漏掉真实故障的现象）",
+      "example": "Paging on symptoms like 5xx error rate rather than transient CPU spikes eliminated alert fatigue.",
+      "docQuote": "Too many alerts cause alert fatigue; too few mean you miss real incidents.",
+      "sourceModule": "08-MONITORING-DEBUGGING"
+    },
+    {
+      "id": "liveness",
+      "term": "liveness",
+      "forms": [
+        "Liveness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "devops",
+      "domain": "Observability & Production Operations",
+      "ukIpa": "/ˈlaɪv.nəs/",
+      "usIpa": "/ˈlaɪv.nəs/",
+      "enDef": "a health-check probe indicating whether a process is still running and responsive, or deadlocked and in need of a restart",
+      "zhDef": "存活探针（用于判断容器进程是否仍存活、是否需要重启的健康检查）",
+      "example": "Keep the liveness probe independent of the database so a brief Postgres hiccup does not restart every web pod.",
+      "docQuote": "Liveness**: \"Is the process alive?\" Returns 200 if the server can respond. Used by Kubernetes to restart crashed containers.",
+      "sourceModule": "08-MONITORING-DEBUGGING"
+    },
+    {
+      "id": "parameterized-query",
+      "term": "parameterized query",
+      "forms": [
+        "Parameterized Queries",
+        "Parameterized query"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Security & Hardening",
+      "ukIpa": "/pəˈræm.ɪ.tə.raɪzd ˈkwɪə.ri/",
+      "usIpa": "/pəˈræm.ə.tə.raɪzd ˈkwɪr.i/",
+      "enDef": "a SQL statement using placeholders for user values so the database driver keeps query syntax strictly separate from untrusted data",
+      "zhDef": "参数化查询（将SQL结构与用户输入参数分离以彻底防御SQL注入的写法）",
+      "example": "Using a parameterized query with $1 placeholders ensures an attacker's quote characters are treated as plain text.",
+      "docQuote": "The database driver separates the SQL structure from the data, making it impossible for user input to alter the query structure.",
+      "sourceModule": "09-SECURITY-FULL-STACK"
+    },
+    {
+      "id": "cross-site-scripting",
+      "term": "Cross-Site Scripting",
+      "forms": [
+        "Cross-Site Scripting",
+        "XSS"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Security & Hardening",
+      "ukIpa": "/ˌkrɒs.saɪt ˈskrɪp.tɪŋ/",
+      "usIpa": "/ˌkrɔːs.saɪt ˈskrɪp.tɪŋ/",
+      "enDef": "a web vulnerability in which an attacker injects malicious client-side script into pages viewed by other users",
+      "zhDef": "跨站脚本攻击（XSS；攻击者向网页注入恶意脚本并在其他用户浏览器中执行的漏洞）",
+      "example": "Sanitizing rich HTML with DOMPurify and enforcing a strict CSP together neutralize stored Cross-Site Scripting.",
+      "docQuote": "XSS occurs when an attacker injects malicious scripts into content that other users view.",
+      "sourceModule": "09-SECURITY-FULL-STACK"
+    },
+    {
+      "id": "csrf",
+      "term": "Cross-Site Request Forgery",
+      "forms": [
+        "Cross-Site Request Forgery",
+        "CSRF"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Security & Hardening",
+      "ukIpa": "/ˌkrɒs.saɪt rɪˈkwest ˈfɔː.dʒər.i/",
+      "usIpa": "/ˌkrɔːs.saɪt rɪˈkwest ˈfɔːr.dʒər.i/",
+      "enDef": "an attack that tricks an authenticated user's browser into sending an unauthorized state-changing request along with their session cookies",
+      "zhDef": "跨站请求伪造（CSRF；诱骗已登录用户浏览器携带Cookie向目标站点发起非本意请求的攻击）",
+      "example": "Setting SameSite=Strict on session cookies and validating anti-CSRF tokens closes CSRF vectors on state-changing forms.",
+      "docQuote": "CSRF tricks an authenticated user's browser into making unwanted requests to a site where they are already logged in.",
+      "sourceModule": "09-SECURITY-FULL-STACK"
+    },
+    {
+      "id": "ssrf",
+      "term": "Server-Side Request Forgery",
+      "forms": [
+        "Server-Side Request Forgery",
+        "SSRF"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Application Security & Hardening",
+      "ukIpa": "/ˌsɜː.və.saɪd rɪˈkwest ˈfɔː.dʒər.i/",
+      "usIpa": "/ˌsɜːr.vɚ.saɪd rɪˈkwest ˈfɔːr.dʒər.i/",
+      "enDef": "a vulnerability allowing an attacker to coerce a backend server into making HTTP requests to internal networks or cloud metadata endpoints",
+      "zhDef": "服务端请求伪造（SSRF；诱导后端服务器向内网服务或云元数据地址发起请求的漏洞）",
+      "example": "Pinning DNS lookups and blocking link-local IP ranges prevents SSRF against 169.254.169.254.",
+      "docQuote": "SSRF occurs when an attacker can make the server issue requests to unintended destinations, typically internal services or metadata endpoints.",
+      "sourceModule": "09-SECURITY-FULL-STACK"
+    },
+    {
+      "id": "content-security-policy",
+      "term": "Content Security Policy",
+      "forms": [
+        "Content Security Policy",
+        "CSP"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Application Security & Hardening",
+      "ukIpa": "/ˈkɒn.tent sɪˈkjʊə.rə.ti ˈpɒl.ə.si/",
+      "usIpa": "/ˈkɑːn.tent sɪˈkjʊr.ə.ti ˈpɑː.lə.si/",
+      "enDef": "an HTTP response header that instructs the browser which script, style, font, and network origins are permitted to load and execute",
+      "zhDef": "内容安全策略（CSP；通过HTTP响应头限制浏览器允许加载与执行的资源来源）",
+      "example": "Adding nonce-based script-src directives to our Content Security Policy blocked inline XSS payloads.",
+      "docQuote": "CSP tells the browser which resources are allowed to load, providing a strong defense against XSS.",
+      "sourceModule": "09-SECURITY-FULL-STACK"
+    },
+    {
+      "id": "bounded-context",
+      "term": "bounded context",
+      "forms": [
+        "bounded contexts",
+        "bounded context"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Service Architecture & Boundaries",
+      "ukIpa": "/ˈbaʊn.dɪd ˈkɒn.tekst/",
+      "usIpa": "/ˈbaʊn.dɪd ˈkɑːn.tekst/",
+      "enDef": "a well-defined domain boundary in Domain-Driven Design within which a specific domain model and ubiquitous terminology hold consistent meaning",
+      "zhDef": "限界上下文（领域驱动设计中界定特定领域模型适用范围与服务边界的核心概念）",
+      "example": "Billing and Shipping form separate bounded contexts even though both reference an order identifier.",
+      "docQuote": "Domain-Driven Design (DDD) provides the concept of **bounded contexts** -- areas of the domain where a particular model applies.",
+      "sourceModule": "10-MICROSERVICES-VS-MONOLITH"
+    },
+    {
+      "id": "modular-monolith",
+      "term": "modular monolith",
+      "forms": [
+        "modular monolith"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Service Architecture & Boundaries",
+      "ukIpa": "/ˈmɒd.jʊ.lər ˈmɒn.ə.lɪθ/",
+      "usIpa": "/ˈmɑː.dʒə.lɚ ˈmɑː.nə.lɪθ/",
+      "enDef": "a single-deployment application structured into strictly isolated domain modules that communicate only through explicit interfaces",
+      "zhDef": "模块化单体（单一部署单元内严格划分模块边界与数据归属、兼顾简洁与可演进的架构）",
+      "example": "Starting with a modular monolith gave our 6-person team fast local iteration without distributed-systems tax.",
+      "docQuote": "A modular monolith is a single deployable unit with strict internal boundaries between modules.",
+      "sourceModule": "10-MICROSERVICES-VS-MONOLITH"
+    },
+    {
+      "id": "strangler-fig-pattern",
+      "term": "Strangler Fig Pattern",
+      "forms": [
+        "Strangler Fig Pattern"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Service Architecture & Boundaries",
+      "ukIpa": "/ˈstræŋ.ɡlər ˈfɪɡ ˌpæt.ən/",
+      "usIpa": "/ˈstræŋ.ɡlɚ ˈfɪɡ ˌpæt.ɚn/",
+      "enDef": "an incremental migration strategy that builds new services around a legacy monolith and gradually routes traffic away from it until the old code can be retired",
+      "zhDef": "绞杀榕模式（逐步剥离单体业务到新服务并切换流量，最终平滑淘汰旧系统的迁移策略）",
+      "example": "Using the Strangler Fig Pattern, we carved out search and billing into standalone services over two quarters with zero big-bang rewrite.",
+      "docQuote": "Named after a vine that gradually envelops a tree, this pattern lets you incrementally extract services from a monolith:",
+      "sourceModule": "10-MICROSERVICES-VS-MONOLITH"
+    },
+    {
+      "id": "anti-corruption-layer",
+      "term": "anti-corruption layer",
+      "forms": [
+        "Anti-corruption layer"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Service Architecture & Boundaries",
+      "ukIpa": "/ˌæn.ti.kəˈrʌp.ʃən ˌleɪ.ər/",
+      "usIpa": "/ˌæn.taɪ.kəˈrʌp.ʃən ˌleɪ.ɚ/",
+      "enDef": "a translation adapter between a new service and a legacy system that prevents legacy schemas or assumptions from leaking into the new domain model",
+      "zhDef": "防腐层（在新旧系统间进行模型映射与隔离、防止遗留设计污染新服务的适配层）",
+      "example": "An anti-corruption layer translates legacy integer status codes into clean domain enums for the new order service.",
+      "docQuote": "This prevents the new service from being contaminated by the monolith's legacy design.",
+      "sourceModule": "10-MICROSERVICES-VS-MONOLITH"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Service Architecture & Boundaries",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the scope of users, services, or infrastructure affected when a single component fails or a faulty change is deployed",
+      "zhDef": "爆炸半径；故障影响范围（单一组件故障或错误变更所波及的系统与用户范围）",
+      "example": "Isolating the PDF exporter into its own worker service reduced the blast radius of an out-of-memory crash.",
+      "docQuote": "Failure blast radius:** A memory leak in one module crashes the entire application",
+      "sourceModule": "10-MICROSERVICES-VS-MONOLITH"
+    },
+    {
+      "id": "goroutine",
+      "term": "goroutine",
+      "forms": [
+        "Goroutines",
+        "goroutines"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go & Python Concurrency Patterns",
+      "ukIpa": "/ˈɡəʊ.ruː.tiːn/",
+      "usIpa": "/ˈɡoʊ.ruː.tiːn/",
+      "enDef": "a lightweight, cooperatively and preemptively multiplexed execution thread managed by the Go runtime rather than the OS kernel",
+      "zhDef": "Go协程（由Go运行时调度管理的轻量级并发执行单元，初始栈仅约2KB）",
+      "example": "Spawning three goroutines behind a context timeout fetched profile, order, and notification data in parallel.",
+      "docQuote": "Goroutines are lightweight threads managed by the Go runtime. Channels are the mechanism for goroutines to communicate safely.",
+      "sourceModule": "11-GOLANG-PYTHON-PATTERNS"
+    },
+    {
+      "id": "work-stealing",
+      "term": "work-stealing",
+      "forms": [
+        "Work-Stealing",
+        "Work-stealing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Go & Python Concurrency Patterns",
+      "ukIpa": "/ˈwɜːk ˌstiː.lɪŋ/",
+      "usIpa": "/ˈwɜːrk ˌstiː.lɪŋ/",
+      "enDef": "a scheduler load-balancing technique in which an idle processor pulls runnable tasks from another processor's local queue",
+      "zhDef": "工作窃取（空闲处理器从其他处理器本地队列窃取就绪任务以均衡负载的调度策略）",
+      "example": "Thanks to work-stealing in Go's M:N scheduler, an idle core immediately picks up half of a busy core's run queue.",
+      "docQuote": "Work-stealing animated arc between P0 LRQ and P1",
+      "sourceModule": "11-GOLANG-PYTHON-PATTERNS"
+    },
+    {
+      "id": "n-plus-one",
+      "term": "N+1 problem",
+      "forms": [
+        "N+1 problem",
+        "N+1 query"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go & Python Concurrency Patterns",
+      "ukIpa": "/ˌen.plʌsˈwʌn ˌprɒb.ləm/",
+      "usIpa": "/ˌen.plʌsˈwʌn ˌprɑː.bləm/",
+      "enDef": "an ORM performance anti-pattern where fetching N parent rows triggers N additional round-trip queries to load related child records",
+      "zhDef": "N+1查询问题（查出N条主记录后又循环触发N次关联查询的性能反模式）",
+      "example": "Adding select_related('user') and prefetch_related('items') eliminated the N+1 problem on our orders endpoint.",
+      "docQuote": "# N+1 problem: each order triggers a separate query for user",
+      "sourceModule": "11-GOLANG-PYTHON-PATTERNS"
+    },
+    {
+      "id": "structural-typing",
+      "term": "structural typing",
+      "forms": [
+        "structural typing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Go & Python Concurrency Patterns",
+      "ukIpa": "/ˈstrʌk.tʃər.əl ˈtaɪ.pɪŋ/",
+      "usIpa": "/ˈstrʌk.tʃɚ.əl ˈtaɪ.pɪŋ/",
+      "enDef": "a type system discipline where compatibility is determined by the methods and attributes an object implements rather than explicit inheritance",
+      "zhDef": "结构化类型（鸭子类型的静态化表达，按对象具备的方法签名而非显式继承判断兼容性）",
+      "example": "Python's typing.Protocol brings Go-style structural typing to service interfaces without requiring base-class inheritance.",
+      "docQuote": "# Protocol: structural typing (like Go interfaces)",
+      "sourceModule": "11-GOLANG-PYTHON-PATTERNS"
+    },
+    {
+      "id": "sharding",
+      "term": "sharding",
+      "forms": [
+        "Sharding",
+        "sharding",
+        "shard"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "System Design & Scaling",
+      "ukIpa": "/ˈʃɑː.dɪŋ/",
+      "usIpa": "/ˈʃɑːr.dɪŋ/",
+      "enDef": "horizontally partitioning a database across multiple independent servers so each shard stores a subset of rows and handles its share of write traffic",
+      "zhDef": "分片（按分片键将数据水平拆分到多个独立数据库节点以扩展写吞吐与容量）",
+      "example": "We deferred database sharding until write throughput and index size outgrew a single primary instance.",
+      "docQuote": "Database Sharding**            | Scale write queries and data volume   | Data too large for one database",
+      "sourceModule": "12-SYSTEM-DESIGN-LITE"
+    },
+    {
+      "id": "read-replica",
+      "term": "read replica",
+      "forms": [
+        "Read Replicas",
+        "read replicas",
+        "replica"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "System Design & Scaling",
+      "ukIpa": "/ˈriːd ˌrep.lɪ.kə/",
+      "usIpa": "/ˈriːd ˌrep.lɪ.kə/",
+      "enDef": "an asynchronously updated copy of a primary database dedicated to serving read-only queries and offloading traffic from the writer",
+      "zhDef": "只读副本（异步同步主库数据、专门分担读流量的数据库从节点）",
+      "example": "Routing analytics and feed queries to Postgres read replicas cut primary CPU utilization in half.",
+      "docQuote": "If the platform grows to millions of users, add Postgres read replicas for non-cached queries.",
+      "sourceModule": "12-SYSTEM-DESIGN-LITE"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "architecture",
+      "domain": "System Design & Scaling",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.təl.nek/",
+      "enDef": "the single component or resource in a pipeline whose limited capacity constrains the throughput or latency of the entire system",
+      "zhDef": "性能瓶颈（整个系统链路中限制整体吞吐或延迟的最薄弱环节）",
+      "example": "In most CRUD web apps, the primary database becomes the first bottleneck long before stateless API servers saturate.",
+      "docQuote": "What is the bottleneck first? (Usually the database)",
+      "sourceModule": "12-SYSTEM-DESIGN-LITE"
+    }
+  ]
+}

@@ -6,7 +6,9 @@
     {
       "id": "resulting",
       "term": "resulting",
-      "forms": ["resulting"],
+      "forms": [
+        "resulting"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "everyday",
@@ -22,7 +24,10 @@
     {
       "id": "bad-beat",
       "term": "bad beat",
-      "forms": ["Bad Beat", "bad beat"],
+      "forms": [
+        "Bad Beat",
+        "bad beat"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "figurative",
@@ -38,7 +43,9 @@
     {
       "id": "dumb-luck",
       "term": "dumb luck",
-      "forms": ["Dumb Luck"],
+      "forms": [
+        "Dumb Luck"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "informal",
@@ -54,7 +61,10 @@
     {
       "id": "get-away-with",
       "term": "get away with sth",
-      "forms": ["got away with", "got away with it"],
+      "forms": [
+        "got away with",
+        "got away with it"
+      ],
       "pos": "phrasal verb",
       "cefr": "B2",
       "register": "everyday",
@@ -70,7 +80,9 @@
     {
       "id": "self-inflicted-wound",
       "term": "self-inflicted wound",
-      "forms": ["Self-Inflicted Wound"],
+      "forms": [
+        "Self-Inflicted Wound"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "figurative",
@@ -86,7 +98,9 @@
     {
       "id": "pull-the-trigger",
       "term": "pull the trigger",
-      "forms": ["pulled the trigger"],
+      "forms": [
+        "pulled the trigger"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "figurative",
@@ -102,7 +116,9 @@
     {
       "id": "hindsight",
       "term": "hindsight",
-      "forms": ["hindsight"],
+      "forms": [
+        "hindsight"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "neutral",
@@ -118,7 +134,9 @@
     {
       "id": "play-it-safe",
       "term": "play it safe",
-      "forms": ["playing it safe"],
+      "forms": [
+        "playing it safe"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -134,7 +152,9 @@
     {
       "id": "eat-someones-lunch",
       "term": "eat sb's lunch",
-      "forms": ["eats your lunch"],
+      "forms": [
+        "eats your lunch"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "informal",
@@ -150,7 +170,10 @@
     {
       "id": "double-down",
       "term": "double down (on sth)",
-      "forms": ["double down on", "double down"],
+      "forms": [
+        "double down on",
+        "double down"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "business",
@@ -166,7 +189,9 @@
     {
       "id": "move-the-needle",
       "term": "move the needle",
-      "forms": ["move the needle"],
+      "forms": [
+        "move the needle"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "business",
@@ -182,7 +207,9 @@
     {
       "id": "blow-up-in-your-face",
       "term": "blow up in sb's face",
-      "forms": ["blows up in your face"],
+      "forms": [
+        "blows up in your face"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "informal",
@@ -198,7 +225,9 @@
     {
       "id": "wing-it",
       "term": "wing it",
-      "forms": ["wing it"],
+      "forms": [
+        "wing it"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "informal",
@@ -214,7 +243,9 @@
     {
       "id": "rule-of-thumb",
       "term": "rule of thumb",
-      "forms": ["Rule of Thumb"],
+      "forms": [
+        "Rule of Thumb"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -230,7 +261,9 @@
     {
       "id": "hit-a-snag",
       "term": "hit a snag",
-      "forms": ["hits a snag"],
+      "forms": [
+        "hits a snag"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "everyday",
@@ -246,7 +279,9 @@
     {
       "id": "the-worst-of-both-worlds",
       "term": "the worst of both worlds",
-      "forms": ["the worst of both worlds"],
+      "forms": [
+        "the worst of both worlds"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -262,7 +297,9 @@
     {
       "id": "swing-for-the-fences",
       "term": "swing for the fences",
-      "forms": ["swing for the fences"],
+      "forms": [
+        "swing for the fences"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "figurative",
@@ -278,7 +315,9 @@
     {
       "id": "stay-afloat",
       "term": "stay afloat",
-      "forms": ["stay afloat"],
+      "forms": [
+        "stay afloat"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "figurative",
@@ -294,7 +333,9 @@
     {
       "id": "bet-the-farm",
       "term": "bet the farm",
-      "forms": ["betting the farm"],
+      "forms": [
+        "betting the farm"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "informal",
@@ -310,7 +351,9 @@
     {
       "id": "half-baked",
       "term": "half-baked",
-      "forms": ["half-baked"],
+      "forms": [
+        "half-baked"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "informal",
@@ -326,7 +369,9 @@
     {
       "id": "flavor-of-the-month",
       "term": "flavor-of-the-month",
-      "forms": ["flavor-of-the-month"],
+      "forms": [
+        "flavor-of-the-month"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "informal",
@@ -342,7 +387,10 @@
     {
       "id": "silent-graveyard",
       "term": "silent graveyard",
-      "forms": ["silent graveyard", "Silent Graveyard"],
+      "forms": [
+        "silent graveyard",
+        "Silent Graveyard"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "figurative",
@@ -358,7 +406,9 @@
     {
       "id": "take-a-victory-lap",
       "term": "take a victory lap",
-      "forms": ["takes a victory lap"],
+      "forms": [
+        "takes a victory lap"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "figurative",
@@ -374,7 +424,9 @@
     {
       "id": "survivorship-bias",
       "term": "survivorship bias",
-      "forms": ["survivorship bias"],
+      "forms": [
+        "survivorship bias"
+      ],
       "pos": "noun [U]",
       "cefr": "C1",
       "register": "neutral",
@@ -390,7 +442,9 @@
     {
       "id": "cold-turkey",
       "term": "cold turkey",
-      "forms": ["cold turkey"],
+      "forms": [
+        "cold turkey"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "informal",
@@ -406,7 +460,9 @@
     {
       "id": "back-of-the-envelope",
       "term": "back-of-the-envelope",
-      "forms": ["back-of-the-envelope"],
+      "forms": [
+        "back-of-the-envelope"
+      ],
       "pos": "adjective",
       "cefr": "C1",
       "register": "business",
@@ -422,7 +478,9 @@
     {
       "id": "gloss-over",
       "term": "gloss over sth",
-      "forms": ["gloss over"],
+      "forms": [
+        "gloss over"
+      ],
       "pos": "phrasal verb",
       "cefr": "C1",
       "register": "everyday",
@@ -438,7 +496,9 @@
     {
       "id": "go-belly-up",
       "term": "go belly up",
-      "forms": ["went belly up"],
+      "forms": [
+        "went belly up"
+      ],
       "pos": "idiom",
       "cefr": "C2",
       "register": "informal",
@@ -454,7 +514,9 @@
     {
       "id": "throw-good-time-after-bad",
       "term": "throw good time after bad",
-      "forms": ["Throwing good time after bad"],
+      "forms": [
+        "Throwing good time after bad"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "everyday",
@@ -470,7 +532,9 @@
     {
       "id": "bleed-cash",
       "term": "bleed cash",
-      "forms": ["bleeding cash"],
+      "forms": [
+        "bleeding cash"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "business",
@@ -486,7 +550,9 @@
     {
       "id": "not-blink",
       "term": "not blink",
-      "forms": ["didn't blink"],
+      "forms": [
+        "didn't blink"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "everyday",
@@ -502,7 +568,10 @@
     {
       "id": "pull-the-plug",
       "term": "pull the plug",
-      "forms": ["pull the plug", "Pull-the-Plug"],
+      "forms": [
+        "pull the plug",
+        "Pull-the-Plug"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "informal",
@@ -518,7 +587,9 @@
     {
       "id": "break-even",
       "term": "break even",
-      "forms": ["break even"],
+      "forms": [
+        "break even"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "business",
@@ -534,7 +605,9 @@
     {
       "id": "from-scratch",
       "term": "from scratch",
-      "forms": ["from scratch"],
+      "forms": [
+        "from scratch"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -550,7 +623,9 @@
     {
       "id": "write-off",
       "term": "write sth off",
-      "forms": ["writing it off"],
+      "forms": [
+        "writing it off"
+      ],
       "pos": "phrasal verb",
       "cefr": "B2",
       "register": "business",
@@ -566,7 +641,9 @@
     {
       "id": "no-brainer",
       "term": "no-brainer",
-      "forms": ["no-brainer"],
+      "forms": [
+        "no-brainer"
+      ],
       "pos": "noun [C]",
       "cefr": "B2",
       "register": "informal",
@@ -582,7 +659,10 @@
     {
       "id": "wipeout",
       "term": "wipeout",
-      "forms": ["wipeout", "Wipeout"],
+      "forms": [
+        "wipeout",
+        "Wipeout"
+      ],
       "pos": "noun [C]",
       "cefr": "C1",
       "register": "informal",
@@ -598,7 +678,9 @@
     {
       "id": "ergodicity",
       "term": "ergodicity",
-      "forms": ["ergodicity"],
+      "forms": [
+        "ergodicity"
+      ],
       "pos": "noun [U]",
       "cefr": "C2",
       "register": "neutral",
@@ -614,7 +696,9 @@
     {
       "id": "cut-corners",
       "term": "cut corners",
-      "forms": ["cutting corners"],
+      "forms": [
+        "cutting corners"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -630,7 +714,9 @@
     {
       "id": "dodge-a-bullet",
       "term": "dodge a bullet",
-      "forms": ["dodge a bullet"],
+      "forms": [
+        "dodge a bullet"
+      ],
       "pos": "idiom",
       "cefr": "C1",
       "register": "informal",
@@ -646,7 +732,9 @@
     {
       "id": "margin-call",
       "term": "margin-call",
-      "forms": ["margin-called"],
+      "forms": [
+        "margin-called"
+      ],
       "pos": "verb",
       "cefr": "C1",
       "register": "business",
@@ -662,7 +750,9 @@
     {
       "id": "on-paper",
       "term": "on paper",
-      "forms": ["on paper"],
+      "forms": [
+        "on paper"
+      ],
       "pos": "idiom",
       "cefr": "B2",
       "register": "everyday",
@@ -673,6 +763,662 @@
       "zhDef": "纸面上看；理论上（账面数字很好看，但实际落地却不是一回事）",
       "example": "The bet looks wildly profitable on paper, yet a single wipeout round ruins any real player.",
       "docQuote": "Across the room, 90 people win and the crowd average jumps +35% on paper.",
+      "sourceModule": "05-NEVER-BET-THE-FARM-WIPEOUT-MATH"
+    },
+    {
+      "id": "expected-value",
+      "term": "expected value",
+      "forms": [
+        "Expected Value"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ɪkˌspek.tɪd ˈvæl.juː/",
+      "usIpa": "/ɪkˌspek.tɪd ˈvæl.juː/",
+      "enDef": "the probability-weighted average outcome you get if you repeat the exact same decision many times",
+      "zhDef": "期望值（按概率加权后的长期平均回报，用于区分决策质量与单次运气）",
+      "example": "A positive expected value bet can still lose on a single roll, which is why you audit the process over fifty rounds.",
+      "docQuote": "Single-Round Scoreboard vs 50-Round True Expected Value",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "get-paged",
+      "term": "get paged",
+      "forms": [
+        "gets paged"
+      ],
+      "pos": "verb phrase",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Engineering & Risk",
+      "ukIpa": "/ɡet ˈpeɪdʒd/",
+      "usIpa": "/ɡet ˈpeɪdʒd/",
+      "enDef": "to receive an urgent automated on-call alert because a production service just broke",
+      "zhDef": "半夜被告警叫醒（值班工程师收到线上故障寻呼告警）",
+      "example": "Even with a careful canary deploy, an engineer can still get paged by an obscure third-party driver bug.",
+      "docQuote": "and still gets paged at midnight by a 1-in-1,000 driver bug buried inside a third-party library.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blind-spot",
+      "term": "blind spot",
+      "forms": [
+        "blind spot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Decision Quality",
+      "ukIpa": "/ˈblaɪnd spɒt/",
+      "usIpa": "/ˈblaɪnd spɑːt/",
+      "enDef": "an area of risk or missing information that you fail to notice until an incident exposes it",
+      "zhDef": "认知盲区；视野死角（事前未曾察觉的隐患或遗漏维度）",
+      "example": "When a well-prepared launch hits a rare bug, patch the blind spot without abandoning your canary discipline.",
+      "docQuote": "Fix any blind spot, do **not** scrap the habit.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "scrap",
+      "term": "scrap",
+      "forms": [
+        "scrap"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Decision Making",
+      "ukIpa": "/skræp/",
+      "usIpa": "/skræp/",
+      "enDef": "to completely discard a habit, process, or plan because it seems ineffective",
+      "zhDef": "彻底废除；放弃（因一次坏结果而把原本正确的流程丢掉）",
+      "example": "Do not scrap your pre-deploy checklist just because one unlucky third-party outage slipped past it.",
+      "docQuote": "Fix any blind spot, do **not** scrap the habit.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cash-its-check",
+      "term": "cash its check",
+      "forms": [
+        "cashed its check"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˌkæʃ ɪts ˈtʃek/",
+      "usIpa": "/ˌkæʃ ɪts ˈtʃek/",
+      "enDef": "to collect on an inevitable probabilistic debt that was always built into a reckless bet",
+      "zhDef": "兑现账单；按概率算总账（迟早要还的数学代价终于落地）",
+      "example": "When an untested Friday push melts checkout, the math simply cashed its check early.",
+      "docQuote": "The math simply cashed its check early.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "canary-rollout",
+      "term": "canary rollout",
+      "forms": [
+        "canary rollout"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering & Risk",
+      "ukIpa": "/kəˈneə.ri ˈrəʊl.aʊt/",
+      "usIpa": "/kəˈner.i ˈroʊl.aʊt/",
+      "enDef": "a cautious release technique that routes only a tiny percentage of traffic to new code before full deployment",
+      "zhDef": "金丝雀灰度发布（先放极小比例真实流量验证新版本，再逐步扩大范围）",
+      "example": "A clean canary rollout limits the blast radius of any hidden bug to one percent of users.",
+      "docQuote": "Clean canary rollout succeeds; index investing compounds quietly.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "power-law",
+      "term": "power law",
+      "forms": [
+        "Power-Law",
+        "power-law"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˈpaʊə ˌlɔː/",
+      "usIpa": "/ˈpaʊ.ɚ ˌlɑː/",
+      "enDef": "a skewed statistical distribution in which a tiny handful of extreme outliers account for nearly all the total return",
+      "zhDef": "幂律分布（极少数头部赢家贡献绝大部分收益、赢家通吃的长尾分布）",
+      "example": "Open-source adoption and venture returns follow a power law rather than a gentle bell curve.",
+      "docQuote": "Carry it into a power-law room, and it quietly eats your lunch.",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "bell-curve",
+      "term": "bell curve",
+      "forms": [
+        "Bell Curve",
+        "bell-curve",
+        "Bell-Curve"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˈbel ˌkɜːv/",
+      "usIpa": "/ˈbel ˌkɝːv/",
+      "enDef": "a normal distribution where outcomes cluster tightly around an average with a capped upside and steep penalty for blunders",
+      "zhDef": "正态分布；钟形曲线（上限封顶、结果集中在均值附近、容错率低的常规世界）",
+      "example": "Production uptime and school exams live on a bell curve where avoiding blunders matters most.",
+      "docQuote": "That habit works great in bell-curve rooms.",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "outlier",
+      "term": "outlier",
+      "forms": [
+        "Outlier",
+        "outlier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˈaʊt.laɪ.ər/",
+      "usIpa": "/ˈaʊt.laɪ.ɚ/",
+      "enDef": "an extreme, rare result that sits far outside the typical average and dominates total outcomes",
+      "zhDef": "极端离群值；超级黑马（远远超出常规均值、决定全局胜负的罕见突破）",
+      "example": "In a power-law game, one outlier project pays for dozens of quiet experiments.",
+      "docQuote": "Power-Law World (Jackpot / Outlier Game)",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "dud",
+      "term": "dud",
+      "forms": [
+        "duds"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Risk & Strategy",
+      "ukIpa": "/dʌd/",
+      "usIpa": "/dʌd/",
+      "enDef": "an experiment, product, or bet that fizzles out and produces zero meaningful return",
+      "zhDef": "哑炮；扑街之作（投入不高但毫无水花的失败尝试）",
+      "example": "Ship cheap prototypes, cut duds quickly, and double down on whatever sparks real user pull.",
+      "docQuote": "one monster win pays for ninety-nine duds",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "leave-on-the-table",
+      "term": "leave sth on the table",
+      "forms": [
+        "leaves massive upside on the table"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Impact & Leverage",
+      "ukIpa": "/ˌliːv ɒn ðə ˈteɪ.bəl/",
+      "usIpa": "/ˌliːv ɑːn ðə ˈteɪ.bəl/",
+      "enDef": "to miss out on potential gains or opportunities that were available if you had acted bolder or faster",
+      "zhDef": "白白错失；把钱留在桌上没拿（因过度保守而错过原本能抓到的巨大红利）",
+      "example": "Over-polishing a side project for six months instead of shipping leaves massive upside on the table.",
+      "docQuote": "your shy perfectionism buys zero protection and leaves massive upside on the table.",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "pager-storm",
+      "term": "pager storm",
+      "forms": [
+        "pager storm"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering & Risk",
+      "ukIpa": "/ˈpeɪ.dʒə ˌstɔːm/",
+      "usIpa": "/ˈpeɪ.dʒɚ ˌstɔːrm/",
+      "enDef": "a flood of simultaneous production alerts triggered by a cascading outage",
+      "zhDef": "告警风暴（线上故障级联爆发时疯狂刷屏的值班告警潮）",
+      "example": "Rushing an unreviewed permissions change in production only buys you a midnight pager storm.",
+      "docQuote": "only a pager storm that blows up in your face.",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "smoke-test",
+      "term": "smoke test",
+      "forms": [
+        "smoke test"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Risk & Strategy",
+      "ukIpa": "/ˈsməʊk ˌtest/",
+      "usIpa": "/ˈsmoʊk ˌtest/",
+      "enDef": "a quick, rough initial check or minimal prototype built to verify whether an idea works at all",
+      "zhDef": "冒烟测试；最小可行验证（快速上线粗糙原型以验证核心假设是否成立）",
+      "example": "Ship a rough smoke test before lunch instead of agonizing over edge cases nobody asked for.",
+      "docQuote": "Ship the rough smoke test before lunch and buy another ticket.",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "paper-cut",
+      "term": "paper cut",
+      "forms": [
+        "paper cut",
+        "paper-cut"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Risk & Strategy",
+      "ukIpa": "/ˈpeɪ.pə ˌkʌt/",
+      "usIpa": "/ˈpeɪ.pɚ ˌkʌt/",
+      "enDef": "a trivial, easily healed annoyance or negligible downside cost",
+      "zhDef": "小擦伤；微不足道的小损失（不痛不痒、毫无伤筋动骨风险的代价）",
+      "example": "An ignored cold email is a paper cut, whereas an unflagged prod database wipe is a crater.",
+      "docQuote": "is the damage a paper cut or a crater?",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "agonize-over",
+      "term": "agonize over sth",
+      "forms": [
+        "agonize over"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "everyday",
+      "domain": "Decision Making",
+      "ukIpa": "/ˈæɡ.ə.naɪz ˈəʊ.vər/",
+      "usIpa": "/ˈæɡ.ə.naɪz ˈoʊ.vɚ/",
+      "enDef": "to spend far too much anxious time worrying over minor details of a low-stakes choice",
+      "zhDef": "纠结不已；过度煎熬（在小事上反复权衡消耗大量心力）",
+      "example": "Do not agonize over wording a cold outreach note for three hours—send it and move on.",
+      "docQuote": "Before you open your editor, polish a deck, or agonize over a cold email",
+      "sourceModule": "01-NORMAL-GAMES-VS-POWER-LAW-GAMES"
+    },
+    {
+      "id": "flip-on-its-head",
+      "term": "flip sth on its head",
+      "forms": [
+        "flips that instinct on its head"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Risk & Strategy",
+      "ukIpa": "/ˌflɪp ɒn ɪts ˈhed/",
+      "usIpa": "/ˌflɪp ɑːn ɪts ˈhed/",
+      "enDef": "to completely reverse a conventional assumption or instinct",
+      "zhDef": "彻底颠覆；把某件事反过来思考",
+      "example": "The Barbell Strategy flips conventional balanced-risk advice on its head.",
+      "docQuote": "Nassim Taleb's **Barbell Strategy** flips that instinct on its head:",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "sleep-like-a-log",
+      "term": "sleep like a log",
+      "forms": [
+        "sleep-like-a-log"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Resilience",
+      "ukIpa": "/ˌsliːp laɪk ə ˈlɒɡ/",
+      "usIpa": "/ˌsliːp laɪk ə ˈlɑːɡ/",
+      "enDef": "to sleep deeply without anxiety because your core foundation is rock-solid",
+      "zhDef": "睡得像死猪一样香；高枕无忧（因底盘稳如泰山而完全无需担惊受怕）",
+      "example": "Keeping ninety percent of your stack on boring Postgres gives your on-call team sleep-like-a-log safety.",
+      "docQuote": "sleep-like-a-log safety with near-zero chance of blowing up",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "cash-runway",
+      "term": "cash runway",
+      "forms": [
+        "cash runway"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Resilience",
+      "ukIpa": "/ˈkæʃ ˌrʌn.weɪ/",
+      "usIpa": "/ˈkæʃ ˌrʌn.weɪ/",
+      "enDef": "the number of months you or a company can cover expenses with liquid cash reserves before running out",
+      "zhDef": "现金跑道；兜底备用金周期（靠手头安全现金能安稳度过多少个月）",
+      "example": "A twelve-month cash runway lets you take bold career swings without panicking during a downturn.",
+      "docQuote": "A 12-month cash runway in boring Treasury bills or high-yield savings",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "pay-the-bills",
+      "term": "pay the bills",
+      "forms": [
+        "pays the bills"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Resilience",
+      "ukIpa": "/ˌpeɪ ðə ˈbɪlz/",
+      "usIpa": "/ˌpeɪ ðə ˈbɪlz/",
+      "enDef": "to reliably generate enough steady income to cover everyday living costs",
+      "zhDef": "养家糊口；赚够日常开销（稳定可靠的基本盘技能或收入来源）",
+      "example": "Keep a durable core skill that pays the bills while spending ten percent of your week on wild experiments.",
+      "docQuote": "a steady core skill that pays the bills",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "bedrock",
+      "term": "bedrock",
+      "forms": [
+        "bedrock"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Resilience",
+      "ukIpa": "/ˈbed.rɒk/",
+      "usIpa": "/ˈbed.rɑːk/",
+      "enDef": "the fundamental, timeless principles or skills that stay valuable regardless of shifting hype",
+      "zhDef": "基石；压舱石（历经技术周期更迭依然稳固保值的底层硬功）",
+      "example": "SQL, HTTP networking, and debugging form the timeless bedrock of software engineering.",
+      "docQuote": "Timeless bedrock that will still pay rent in 2036",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "bleeding-edge",
+      "term": "bleeding-edge",
+      "forms": [
+        "bleeding-edge"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Tech Hype",
+      "ukIpa": "/ˈbliː.dɪŋ ˌedʒ/",
+      "usIpa": "/ˈbliː.dɪŋ ˌedʒ/",
+      "enDef": "so brand-new and experimental that it is unstable, rapidly changing, and risky to rely on in production",
+      "zhDef": "最前沿且尚未定型的；冒着流血风险的尖端技术",
+      "example": "Save bleeding-edge AI frameworks for isolated weekend sandboxes rather than your core billing service.",
+      "docQuote": "Hands-on weekend labs with bleeding-edge AI workflows",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "throwaway",
+      "term": "throwaway",
+      "forms": [
+        "throwaway"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Risk & Strategy",
+      "ukIpa": "/ˈθrəʊ.ə.weɪ/",
+      "usIpa": "/ˈθroʊ.ə.weɪ/",
+      "enDef": "built cheaply to test an idea or learn something fast and then be deleted without regret",
+      "zhDef": "一次性的；用完即扔的（旨在低成本试错、随时可删的实验品）",
+      "example": "Building tiny throwaway demos on weekends is the fastest way to test whether a new API is genuinely useful.",
+      "docQuote": "or tiny throwaway demos where you learn by breaking things in two hours.",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "mushy",
+      "term": "mushy",
+      "forms": [
+        "mushy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Trade-offs",
+      "ukIpa": "/ˈmʌʃ.i/",
+      "usIpa": "/ˈmʌʃ.i/",
+      "enDef": "vague, soft, and indecisive—lacking both ironclad safety and real upside",
+      "zhDef": "软绵绵的；模棱两可的（既不稳妥又没爆发力的平庸中间地带）",
+      "example": "Cut the mushy middle from your portfolio so every asset is either rock-solid defense or high-upside offense.",
+      "docQuote": "Cut the mushy middle",
+      "sourceModule": "02-BARBELL-STRATEGY-IRON-FLOOR-UNCAPPED-UPSIDE"
+    },
+    {
+      "id": "limp-home",
+      "term": "limp home",
+      "forms": [
+        "limping home"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Cognitive Biases",
+      "ukIpa": "/ˌlɪmp ˈhəʊm/",
+      "usIpa": "/ˌlɪmp ˈhoʊm/",
+      "enDef": "to barely make it back damaged after surviving a hazardous mission or failure",
+      "zhDef": "一瘸一拐地勉强飞回（带着伤痕幸存下来，容易误导人们忽视阵亡样本）",
+      "example": "Only inspecting the planes limping home led commanders to miss where fatal hits actually landed.",
+      "docQuote": "Allied commanders stared at bombers limping home from raids over Europe.",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "base-rate",
+      "term": "base rate",
+      "forms": [
+        "base rate",
+        "Base Rate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˈbeɪs ˌreɪt/",
+      "usIpa": "/ˈbeɪs ˌreɪt/",
+      "enDef": "the historical overall success or failure rate of a broad reference class before factoring in your own special story",
+      "zhDef": "基础概率；先验基准率（同类事件在全样本中的真实平均成功率）",
+      "example": "Checking the base rate of big-bang rewrites keeps teams from wildly overestimating their schedule.",
+      "docQuote": "Before looking at your own special plan, look at the **base rate**:",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "denominator",
+      "term": "denominator",
+      "forms": [
+        "denominator",
+        "Denominator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cognitive Biases",
+      "ukIpa": "/dɪˈnɒm.ɪ.neɪ.tər/",
+      "usIpa": "/dɪˈnɑː.mə.neɪ.t̬ɚ/",
+      "enDef": "the total count of all attempts—including silent failures—needed to calculate the true odds",
+      "zhDef": "分母（衡量真实成功率时必须补全的“全部尝试总数”，包含沉默的失败者）",
+      "example": "Viral launch threads only show the numerator of winners while hiding the massive denominator of silent flops.",
+      "docQuote": "Find the missing denominator.",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "head-start",
+      "term": "head start",
+      "forms": [
+        "head start"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Critical Thinking",
+      "ukIpa": "/ˌhed ˈstɑːt/",
+      "usIpa": "/ˌhed ˈstɑːrt/",
+      "enDef": "an initial unfair advantage—such as existing distribution, cash reserves, or deep expertise—before a race begins",
+      "zhDef": "起跑优势；先发红利（成功者原本就握在手里的隐藏初始筹码）",
+      "example": "Copying a founder's launch tactic without their 50,000-subscriber head start is not the same bet.",
+      "docQuote": "Almost every viral outlier had a quiet head start",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "sanity-check",
+      "term": "sanity check",
+      "forms": [
+        "sanity check"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Estimation",
+      "ukIpa": "/ˈsæn.ə.ti ˌtʃek/",
+      "usIpa": "/ˈsæn.ə.t̬i ˌtʃek/",
+      "enDef": "a quick common-sense verification to confirm an estimate or claim is not wildly unrealistic",
+      "zhDef": "常识校验；理智核查（用简单粗算检验某项判断或吹嘘是否脱离现实）",
+      "example": "Run a quick sanity check on the missing failure count before believing any overnight success post.",
+      "docQuote": "sanity check: assume 10 to 50 silent casualties for every loud victory post.",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "shadow-mode",
+      "term": "shadow mode",
+      "forms": [
+        "shadow mode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Engineering & Risk",
+      "ukIpa": "/ˈʃæd.əʊ ˌməʊd/",
+      "usIpa": "/ˈʃæd.oʊ ˌmoʊd/",
+      "enDef": "running a new automated system silently in parallel with humans or old code to measure accuracy before giving it real control",
+      "zhDef": "影子模式（让新系统或 AI 在后台静默伴随运行并比对准确率，暂不接管真实决策）",
+      "example": "Running the AI triage bot in shadow mode for two weeks revealed edge-case hallucinations safely.",
+      "docQuote": "Run the AI in shadow mode alongside humans for 2 weeks and score accuracy",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "long-shot",
+      "term": "long shot",
+      "forms": [
+        "long shot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Probability & Systems",
+      "ukIpa": "/ˈlɒŋ ˌʃɒt/",
+      "usIpa": "/ˈlɑːŋ ˌʃɑːt/",
+      "enDef": "an attempt or venture with very low odds of succeeding",
+      "zhDef": "胜算渺茫的赌注；小概率冷门",
+      "example": "Survivorship bias makes a 1-in-50 long shot look like a repeatable career formula.",
+      "docQuote": "it tricks your brain into thinking a 1-in-50 long shot is a reliable playbook.",
+      "sourceModule": "03-CHECK-THE-GRAVEYARD-FIRST-BASE-RATES"
+    },
+    {
+      "id": "zombie-project",
+      "term": "zombie project",
+      "forms": [
+        "zombie project"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Sunk Cost",
+      "ukIpa": "/ˈzɒm.bi ˌprɒdʒ.ekt/",
+      "usIpa": "/ˈzɑːm.bi ˌprɑː.dʒekt/",
+      "enDef": "a doomed initiative kept artificially alive purely to avoid admitting past effort was wasted",
+      "zhDef": "僵尸项目（早已失去价值却因沉没成本迟迟不肯砍掉、持续消耗资源的死项目）",
+      "example": "People forget a cancelled experiment in a week, yet a dead zombie project drains morale for years.",
+      "docQuote": "They'll remember a dead zombie project for three years.",
+      "sourceModule": "04-SUNK-COST-ZERO-TEST"
+    },
+    {
+      "id": "dead-end",
+      "term": "dead-end",
+      "forms": [
+        "dead-end"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "everyday",
+      "domain": "Sunk Cost",
+      "ukIpa": "/ˌdedˈend/",
+      "usIpa": "/ˌdedˈend/",
+      "enDef": "offering no future growth, promotion, or meaningful upside no matter how long you stay",
+      "zhDef": "没有出路的；死胡同般的",
+      "example": "Refusing to leave a dead-end role because you already spent three years there is pure sunk-cost bias.",
+      "docQuote": "Staying 2 extra years in a dead-end job",
+      "sourceModule": "04-SUNK-COST-ZERO-TEST"
+    },
+    {
+      "id": "clean-slate",
+      "term": "clean-slate",
+      "forms": [
+        "clean-slate",
+        "Clean-Slate"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Sunk Cost",
+      "ukIpa": "/ˌkliːn ˈsleɪt/",
+      "usIpa": "/ˌkliːn ˈsleɪt/",
+      "enDef": "evaluated fresh as if starting today with zero prior history or sunk costs",
+      "zhDef": "白纸重启式的；剥离历史包袱重新评估的",
+      "example": "Running the clean-slate test immediately exposes which legacy services should be retired today.",
+      "docQuote": "Clean-Slate Call: Cut Losses",
+      "sourceModule": "04-SUNK-COST-ZERO-TEST"
+    },
+    {
+      "id": "runaway-loop",
+      "term": "runaway loop",
+      "forms": [
+        "runaway loop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Risk & Ruin",
+      "ukIpa": "/ˈrʌn.ə.weɪ ˌluːp/",
+      "usIpa": "/ˈrʌn.ə.weɪ ˌluːp/",
+      "enDef": "an uncontrolled retry or agent execution cycle that spins endlessly and exhausts budgets or corrupts data",
+      "zhDef": "失控死循环（无限重复调用或烧钱的异常循环）",
+      "example": "Hard cloud spend caps ensure a runaway loop in an AI agent hits a ceiling before wiping out your budget.",
+      "docQuote": "a runaway loop or hallucinated delete wipes live data or burns a quarter's budget overnight",
+      "sourceModule": "05-NEVER-BET-THE-FARM-WIPEOUT-MATH"
+    },
+    {
+      "id": "wildcard",
+      "term": "wildcard",
+      "forms": [
+        "wildcard"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Risk & Ruin",
+      "ukIpa": "/ˈwaɪld.kɑːd/",
+      "usIpa": "/ˈwaɪld.kɑːrd/",
+      "enDef": "using a broad catch-all pattern (such as *) that grants unrestricted access across all resources",
+      "zhDef": "通配符的；无限制全匹配的（如授予 * 全盘读写权限）",
+      "example": "Banning wildcard IAM credentials ensures a single compromised script cannot touch every bucket.",
+      "docQuote": "deploying wildcard IAM credentials",
+      "sourceModule": "05-NEVER-BET-THE-FARM-WIPEOUT-MATH"
+    },
+    {
+      "id": "non-negotiable",
+      "term": "non-negotiable",
+      "forms": [
+        "non-negotiables"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Resilience",
+      "ukIpa": "/ˌnɒn.nɪˈɡəʊ.ʃə.bəl/",
+      "usIpa": "/ˌnɑːn.nəˈɡoʊ.ʃə.bəl/",
+      "enDef": "a core principle, safeguard, or boundary that you refuse to compromise regardless of short-term upside",
+      "zhDef": "不可妥协的底线；绝对红线",
+      "example": "Treat integrity, sleep, and production backups as non-negotiables that you never trade for a quick sprint win.",
+      "docQuote": "Treat integrity, core relationships, and baseline health as non-negotiables",
       "sourceModule": "05-NEVER-BET-THE-FARM-WIPEOUT-MATH"
     }
   ]

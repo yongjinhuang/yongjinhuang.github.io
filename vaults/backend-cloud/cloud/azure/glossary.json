@@ -1,0 +1,1106 @@
+{
+  "category": "cloud/azure",
+  "title": "Azure Cloud Architecture Glossary",
+  "description": "Cambridge-grade bilingual lexicon of Microsoft Azure compute, storage, Cosmos DB consistency models, networking, messaging, and identity architecture.",
+  "entries": [
+    {
+      "id": "standout",
+      "term": "standout",
+      "forms": [
+        "standout"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Cloud Platform Positioning",
+      "ukIpa": "/ˈstænd.aʊt/",
+      "usIpa": "/ˈstænd.aʊt/",
+      "enDef": "exceptionally good or noticeably superior compared with other items or offerings in the same category",
+      "zhDef": "突出的；出类拔萃的；最具代表性的",
+      "example": "Global multi-write replication is the standout capability that differentiates Cosmos DB from regional NoSQL stores.",
+      "docQuote": "Its standout services are Cosmos DB (multi-model globally distributed database), Azure AD/Entra ID (identity platform), and tight integration with Microsoft 365 and GitHub.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "tight-integration",
+      "term": "tight integration",
+      "forms": [
+        "tight integration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud Platform Positioning",
+      "ukIpa": "/ˌtaɪt ˌɪn.tɪˈɡreɪ.ʃən/",
+      "usIpa": "/ˌtaɪt ˌɪn.təˈɡreɪ.ʃən/",
+      "enDef": "a close architectural coupling between systems or services so they share identity, data, and workflows seamlessly",
+      "zhDef": "紧密集成；深度耦合协同",
+      "example": "Tight integration between CI/CD pipelines and cloud IAM removes the need to store long-lived deployment secrets.",
+      "docQuote": "Its standout services are Cosmos DB (multi-model globally distributed database), Azure AD/Entra ID (identity platform), and tight integration with Microsoft 365 and GitHub.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "ecosystem",
+      "term": "ecosystem",
+      "forms": [
+        "ecosystem",
+        "ecosystems"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Cloud Platform Positioning",
+      "ukIpa": "/ˈiː.kəʊˌsɪs.təm/",
+      "usIpa": "/ˈiː.koʊˌsɪs.təm/",
+      "enDef": "an interconnected network of software tools, platforms, and services that work together within a shared environment",
+      "zhDef": "生态系统；技术生态圈",
+      "example": "Enterprises deeply invested in the Microsoft ecosystem often standardize on Entra ID for unified authentication.",
+      "docQuote": "Azure is the second-largest cloud provider, dominant in enterprises with existing Microsoft ecosystems.",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "legacy",
+      "term": "legacy",
+      "forms": [
+        "legacy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud Platform Positioning",
+      "ukIpa": "/ˈleɡ.ə.si/",
+      "usIpa": "/ˈleɡ.ə.si/",
+      "enDef": "referring to older hardware, software, or services that remain in use or supported despite newer alternatives existing",
+      "zhDef": "遗留的；旧式的（仍需维护但已有更新替代方案的系统）",
+      "example": "Migrating legacy monoliths to lift-and-shift VMs is often the first phase before containerization.",
+      "docQuote": "NoSQL key-value (legacy)",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "routing",
+      "term": "routing",
+      "forms": [
+        "routing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "networking",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/ˈruː.tɪŋ/",
+      "usIpa": "/ˈraʊ.tɪŋ/",
+      "enDef": "the process of directing network packets, requests, or events along an appropriate path to a destination",
+      "zhDef": "路由；流量或事件分发路径选择",
+      "example": "Geo-proximity routing sends European users to the Frankfurt cluster to minimize round-trip latency.",
+      "docQuote": "DNS-based traffic routing",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "passwordless",
+      "term": "passwordless",
+      "forms": [
+        "Passwordless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈpɑːs.wɜːd.ləs/",
+      "usIpa": "/ˈpæs.wɜːrd.ləs/",
+      "enDef": "authenticating users or services via cryptographic tokens, biometrics, or managed identities instead of static passwords",
+      "zhDef": "无密码的（基于令牌、生物识别或托管身份的认证方式）",
+      "example": "Switching to passwordless database connections eliminated credential rotation incidents across all microservices.",
+      "docQuote": "Passwordless identity for services",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "burstable",
+      "term": "burstable",
+      "forms": [
+        "burstable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "cloud computing",
+      "domain": "Compute & Virtualization",
+      "ukIpa": "/ˈbɜː.stə.bəl/",
+      "usIpa": "/ˈbɜːr.stə.bəl/",
+      "enDef": "capable of temporarily exceeding baseline CPU or throughput capacity by consuming accumulated credits during traffic spikes",
+      "zhDef": "可突增的（平时按基准运行、高峰期可消耗积分临时超频的）",
+      "example": "Development bastions and low-traffic cron runners are ideal workloads for burstable VM instances.",
+      "docQuote": "B (burstable), D (general), E (memory), F (compute), N (GPU)",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "evictable",
+      "term": "evictable",
+      "forms": [
+        "evictable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "cloud computing",
+      "domain": "Compute & Virtualization",
+      "ukIpa": "/ɪˈvɪk.tə.bəl/",
+      "usIpa": "/ɪˈvɪk.tə.bəl/",
+      "enDef": "subject to abrupt termination and reclamation by the cloud provider when spare capacity is needed elsewhere",
+      "zhDef": "可被驱逐回收的（当云厂商需要算力时可随时终止的）",
+      "example": "Stateless batch workers handle evictable spot capacity gracefully by checkpointing progress every minute.",
+      "docQuote": "Up to 90% discount, evictable",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "commitment",
+      "term": "commitment",
+      "forms": [
+        "commitment"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Compute & Virtualization",
+      "ukIpa": "/kəˈmɪt.mənt/",
+      "usIpa": "/kəˈmɪt.mənt/",
+      "enDef": "a binding financial or contractual pledge to pay for a specified amount of capacity over a fixed term",
+      "zhDef": "承诺；包年包月合约期",
+      "example": "A three-year compute commitment cuts baseline EC2 and VM spend by more than half compared with on-demand rates.",
+      "docQuote": "1-3 year commitment, up to 72% savings",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "zero-downtime",
+      "term": "zero-downtime",
+      "forms": [
+        "zero-downtime"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˌzɪə.rəʊ ˈdaʊn.taɪm/",
+      "usIpa": "/ˌzɪr.oʊ ˈdaʊn.taɪm/",
+      "enDef": "executed without any interruption to service availability or dropped user requests",
+      "zhDef": "零停机的；无中断的",
+      "example": "Swapping pre-warmed deployment slots enables zero-downtime releases even during peak business hours.",
+      "docQuote": "Deployment slots for staging/production swap (zero-downtime)",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "rollback",
+      "term": "rollback",
+      "forms": [
+        "rollback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deployment & Reliability",
+      "ukIpa": "/ˈrəʊl.bæk/",
+      "usIpa": "/ˈroʊl.bæk/",
+      "enDef": "the act of reverting a system, deployment, or database transaction back to a previous known-good state",
+      "zhDef": "回滚；版本回退",
+      "example": "Automated canary checks trigger an instant rollback if error rates exceed 1% within five minutes of release.",
+      "docQuote": "Instant rollback by swapping back.",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "cold-start",
+      "term": "cold start",
+      "forms": [
+        "cold starts",
+        "Cold Start"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "cloud computing",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈkəʊld stɑːt/",
+      "usIpa": "/ˈkoʊld stɑːrt/",
+      "enDef": "the extra latency incurred when a serverless runtime provisions a new container and initializes code before handling a request",
+      "zhDef": "冷启动（无服务器函数首次拉起容器并初始化的延迟）",
+      "example": "Pre-warmed instances eliminate cold starts for latency-sensitive checkout APIs.",
+      "docQuote": "Keep app warm (prevent cold starts)",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "having no fixed upper limit or predefined maximum constraint",
+      "zhDef": "无界的；没有上限的",
+      "example": "Unbounded retry queues can exhaust downstream connection pools during a partial outage.",
+      "docQuote": "30 min default (unbounded max; 230s HTTP idle timeout)",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "stateful",
+      "term": "stateful",
+      "forms": [
+        "Stateful",
+        "stateful"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈsteɪt.fəl/",
+      "usIpa": "/ˈsteɪt.fəl/",
+      "enDef": "retaining information about prior events, sessions, or execution progress across multiple steps or requests",
+      "zhDef": "有状态的（在多次调用或步骤间持久化保存上下文状态的）",
+      "example": "Durable Functions provide stateful orchestration on top of otherwise stateless serverless compute.",
+      "docQuote": "Stateful serverless workflows (unique to Azure).",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "orchestrator",
+      "term": "orchestrator",
+      "forms": [
+        "Orchestrator",
+        "orchestrator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈɔː.kɪ.streɪ.tər/",
+      "usIpa": "/ˈɔːr.kɪ.streɪ.tər/",
+      "enDef": "a coordinator component that defines, schedules, and tracks the execution order of distributed tasks or workflows",
+      "zhDef": "编排器（负责定义与调度分布式任务执行流程的协调组件）",
+      "example": "The orchestrator checkpoints each completed activity so it can resume seamlessly after a worker restart.",
+      "docQuote": "// Orchestrator function (defines the workflow)",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "Fan-out",
+        "fan-out"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "a concurrency pattern in which a single event or orchestrator dispatches multiple independent subtasks in parallel",
+      "zhDef": "扇出（单点触发并同时并发分发多个子任务的模式）",
+      "example": "Using fan-out/fan-in cut video transcoding time from twenty minutes to under ninety seconds.",
+      "docQuote": "Parallel execution, aggregate results",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "chaining",
+      "term": "chaining",
+      "forms": [
+        "chaining"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈtʃeɪ.nɪŋ/",
+      "usIpa": "/ˈtʃeɪ.nɪŋ/",
+      "enDef": "linking a sequence of operations so that the output of one step becomes the input to the next",
+      "zhDef": "链式调用（将多个步骤串联、前一步输出作为后一步输入）",
+      "example": "Function chaining keeps each stage small, testable, and independently retryable.",
+      "docQuote": "Function chaining",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "polling",
+      "term": "polling",
+      "forms": [
+        "polling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Serverless Architecture",
+      "ukIpa": "/ˈpəʊ.lɪŋ/",
+      "usIpa": "/ˈpoʊ.lɪŋ/",
+      "enDef": "repeatedly checking the status of a resource or long-running job at fixed or adaptive intervals",
+      "zhDef": "轮询（周期性地主动查询任务状态或数据变更）",
+      "example": "Replace tight status polling loops with webhooks or long-polling to reduce wasted API calls.",
+      "docQuote": "Long-running operations with status polling",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "invocation",
+      "term": "invocation",
+      "forms": [
+        "invocation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Compute & Virtualization",
+      "ukIpa": "/ˌɪn.vəˈkeɪ.ʃən/",
+      "usIpa": "/ˌɪn.vəˈkeɪ.ʃən/",
+      "enDef": "the act of calling or triggering a function, service endpoint, or remote procedure",
+      "zhDef": "调用；触发执行",
+      "example": "Dapr sidecars handle service-to-service invocation with built-in retries and mutual TLS.",
+      "docQuote": "Service-to-service invocation",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "fine-grained",
+      "term": "fine-grained",
+      "forms": [
+        "fine-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Compute & Virtualization",
+      "ukIpa": "/ˌfaɪnˈɡreɪnd/",
+      "usIpa": "/ˌfaɪnˈɡreɪnd/",
+      "enDef": "divided into very small, detailed, or precisely controllable units rather than coarse, broad ones",
+      "zhDef": "细粒度的；精细控制的",
+      "example": "Kubernetes network policies offer fine-grained control over which pods can talk to the payment database.",
+      "docQuote": "AKS for complex architectures needing full K8s control (custom operators, service mesh, fine-grained networking).",
+      "sourceModule": "01-COMPUTE"
+    },
+    {
+      "id": "unstructured",
+      "term": "unstructured",
+      "forms": [
+        "unstructured"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/ʌnˈstrʌk.tʃəd/",
+      "usIpa": "/ʌnˈstrʌk.tʃərd/",
+      "enDef": "not organized according to a predefined relational schema or tabular data model",
+      "zhDef": "非结构化的（无固定表结构的数据，如图片、视频、日志）",
+      "example": "Object stores excel at storing petabytes of unstructured media assets and raw telemetry logs.",
+      "docQuote": "It stores unstructured data (images, videos, backups, logs) with multiple access tiers for cost optimization.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "tier",
+      "term": "tier",
+      "forms": [
+        "tier",
+        "tiers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/tɪər/",
+      "usIpa": "/tɪr/",
+      "enDef": "a distinct level or class of service, storage, or pricing designed for specific performance and cost trade-offs",
+      "zhDef": "层级；存储分层（按访问频率与成本划分的等级）",
+      "example": "Moving cold compliance backups to the Archive tier cuts monthly storage bills by over 80%.",
+      "docQuote": "It stores unstructured data (images, videos, backups, logs) with multiple access tiers for cost optimization.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "append",
+      "term": "append",
+      "forms": [
+        "append"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/əˈpend/",
+      "usIpa": "/əˈpend/",
+      "enDef": "to add new data to the end of an existing file, log, or data structure without modifying earlier contents",
+      "zhDef": "追加；附加到末尾",
+      "example": "Append blobs allow multiple writers to stream audit log entries concurrently without overwriting history.",
+      "docQuote": "Optimized for append operations",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "redundancy",
+      "term": "redundancy",
+      "forms": [
+        "Redundancy",
+        "redundancy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/rɪˈdʌn.dən.si/",
+      "usIpa": "/rɪˈdʌn.dən.si/",
+      "enDef": "the deliberate duplication of data or hardware components so a system survives failures without data loss",
+      "zhDef": "冗余（通过多副本或备用组件防止单点故障导致数据丢失）",
+      "example": "Zone-redundant storage maintains three synchronous copies across separate physical datacenters.",
+      "docQuote": "LRS: 3 copies in one datacenter.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "durability",
+      "term": "durability",
+      "forms": [
+        "durability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/ˌdʒʊə.rəˈbɪl.ə.ti/",
+      "usIpa": "/ˌdʊr.əˈbɪl.ə.ti/",
+      "enDef": "the guarantee that stored data remains intact, uncorrupted, and recoverable over long periods despite hardware faults",
+      "zhDef": "持久性（数据长期保存不丢失、不损坏的可靠性指标）",
+      "example": "Eleven nines of durability means losing at most one object in ten billion over a given year.",
+      "docQuote": "GZRS: combines ZRS + GRS for highest durability.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "rehydrate",
+      "term": "rehydrate",
+      "forms": [
+        "rehydrate",
+        "rehydrated",
+        "rehydration"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "cloud computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/ˌriːˈhaɪ.dreɪt/",
+      "usIpa": "/ˌriːˈhaɪ.dreɪt/",
+      "enDef": "to restore offline archived data back into an online, immediately readable storage tier",
+      "zhDef": "解冻；数据回迁（将离线归档数据恢复至可在线读取的热/冷层）",
+      "example": "Before running analytics on last year's raw logs, you must rehydrate the archive blobs to the Cool tier.",
+      "docQuote": "Azure Archive requires rehydration (hours), similar to S3 Glacier.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "lifecycle",
+      "term": "lifecycle",
+      "forms": [
+        "Lifecycle",
+        "lifecycle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Object Storage & Durability",
+      "ukIpa": "/ˈlaɪfˌsaɪ.kəl/",
+      "usIpa": "/ˈlaɪfˌsaɪ.kəl/",
+      "enDef": "the complete sequence of stages a resource or data object passes through from creation to archival or deletion",
+      "zhDef": "生命周期（从创建、分层迁移到最终销毁的全过程）",
+      "example": "Automated lifecycle policies transition log files from Hot to Archive after ninety days.",
+      "docQuote": "Independent lifecycle",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "scoped",
+      "term": "scoped",
+      "forms": [
+        "scoped",
+        "Scoped"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/skəʊpt/",
+      "usIpa": "/skoʊpt/",
+      "enDef": "restricted to a specific boundary of permissions, resources, or time duration",
+      "zhDef": "限定作用域的；受限于特定权限或时间范围的",
+      "example": "Issue tightly scoped upload tokens so clients can write only to their own folder for fifteen minutes.",
+      "docQuote": "Scoped by: time (start/expiry), permissions (read/write/delete), resource (blob/container), and IP range.",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "delegation",
+      "term": "delegation",
+      "forms": [
+        "delegation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˌdel.ɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌdel.əˈɡeɪ.ʃən/",
+      "enDef": "the act of granting limited authority or signing power from an identity principal to another entity or token",
+      "zhDef": "委托；权限委派",
+      "example": "User delegation SAS tokens are signed with Entra ID credentials rather than static storage account keys.",
+      "docQuote": "User delegation SAS: signed with Azure AD credentials (most secure)",
+      "sourceModule": "02-STORAGE"
+    },
+    {
+      "id": "tunable",
+      "term": "tunable",
+      "forms": [
+        "tunable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˈtjuː.nə.bəl/",
+      "usIpa": "/ˈtuː.nə.bəl/",
+      "enDef": "capable of being adjusted or configured along a spectrum to balance competing trade-offs",
+      "zhDef": "可调谐的；可按需调节权衡的",
+      "example": "Tunable consistency lets engineers trade higher read latency for stronger guarantees only on critical operations.",
+      "docQuote": "Multi-model globally distributed database with tunable consistency.",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "linearizable",
+      "term": "linearizable",
+      "forms": [
+        "Linearizable",
+        "linearizable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌlɪn.i.əˈraɪ.zə.bəl/",
+      "usIpa": "/ˌlɪn.i.əˈraɪ.zə.bəl/",
+      "enDef": "satisfying the strongest single-object consistency model in which every read returns the value of the most recent completed write globally",
+      "zhDef": "可线性化的（强一致性的：任何读取都能立即看到最新已提交写入）",
+      "example": "Linearizable reads require cross-region quorum agreement, doubling request unit consumption.",
+      "docQuote": "Linearizable reads (always latest write)",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "staleness",
+      "term": "staleness",
+      "forms": [
+        "Staleness",
+        "staleness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˈsteɪl.nəs/",
+      "usIpa": "/ˈsteɪl.nəs/",
+      "enDef": "the degree to which a cached or replicated copy of data lags behind the latest authoritative write",
+      "zhDef": "陈旧度；副本数据滞后于最新写入的程度",
+      "example": "Bounded staleness guarantees that read replicas never fall more than five seconds behind the primary.",
+      "docQuote": "Strong: always latest. Bounded Staleness: lag by K versions or T seconds.",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic",
+        "Monotonic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "progressing in a single direction without ever moving backward to an older state or version",
+      "zhDef": "单调的（只前进不倒退的；在读取一致性中指不会读到比此前更旧的数据）",
+      "example": "Monotonic reads ensure a user never sees a newly posted comment disappear upon refreshing the page.",
+      "docQuote": "Within a session: read-your-writes, monotonic reads",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "lag",
+      "term": "lag",
+      "forms": [
+        "lag"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/læɡ/",
+      "usIpa": "/læɡ/",
+      "enDef": "to fall behind in time or version sequence relative to a primary source",
+      "zhDef": "滞后；落后于主节点",
+      "example": "During heavy write bursts, cross-continent read replicas may lag by several hundred milliseconds.",
+      "docQuote": "Reads lag by at most K versions or T seconds",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "cardinality",
+      "term": "cardinality",
+      "forms": [
+        "cardinality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti/",
+      "usIpa": "/ˌkɑːr.dəˈnæl.ə.ti/",
+      "enDef": "the number of distinct, unique values present in a column, field, or partition key",
+      "zhDef": "基数（某字段或分区键中不同唯一值的数量）",
+      "example": "Choosing a boolean field as a partition key yields a cardinality of two and creates severe hot partitions.",
+      "docQuote": "Rule: Choose a key with high cardinality that matches your primary query pattern.",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "skewed",
+      "term": "skewed",
+      "forms": [
+        "skewed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/skjuːd/",
+      "usIpa": "/skjuːd/",
+      "enDef": "unevenly distributed so that a disproportionate share of traffic or data concentrates on a small subset",
+      "zhDef": "倾斜的；分布极不均匀的",
+      "example": "Skewed traffic patterns caused one shard to hit 100% CPU while nineteen others sat idle.",
+      "docQuote": "/country      -- skewed distribution (US partition overloaded)",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "monotonically",
+      "term": "monotonically",
+      "forms": [
+        "monotonically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪ.kli/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪ.kli/",
+      "enDef": "in a manner that consistently increases or decreases without reversing direction",
+      "zhDef": "单调地（持续递增或递减地）",
+      "example": "Monotonically increasing primary keys concentrate all sequential inserts onto the rightmost index page.",
+      "docQuote": "/timestamp    -- monotonically increasing (all writes to one partition)",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "hot-partition",
+      "term": "hot partition",
+      "forms": [
+        "hot partition"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌhɒt pɑːˈtɪʃ.ən/",
+      "usIpa": "/ˌhɑːt pɑːrˈtɪʃ.ən/",
+      "enDef": "a single storage shard that receives a disproportionate volume of reads or writes, causing throttling and latency spikes",
+      "zhDef": "热点分区（因流量高度集中而出现限流或瓶颈的单个分片）",
+      "example": "Adding a random suffix to popular tenant keys helps spread writes and avoid a hot partition.",
+      "docQuote": "/status       -- few distinct values (hot partition)",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "provisioned",
+      "term": "provisioned",
+      "forms": [
+        "Provisioned"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "cloud computing",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/prəˈvɪʒ.ənd/",
+      "usIpa": "/prəˈvɪʒ.ənd/",
+      "enDef": "allocated and reserved in advance with a fixed or bounded capacity ready for immediate use",
+      "zhDef": "预配置的；预先分配好容量的",
+      "example": "Provisioned throughput is cheaper than serverless pricing when traffic stays steady around the clock.",
+      "docQuote": "Provisioned RU/s or serverless (auto-scale)",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "intermittent",
+      "term": "intermittent",
+      "forms": [
+        "intermittent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/ˌɪn.təˈmɪt.ənt/",
+      "usIpa": "/ˌɪn.tərˈmɪt.ənt/",
+      "enDef": "occurring at irregular intervals rather than continuously; stopping and starting repeatedly",
+      "zhDef": "间歇性的；断断续续的",
+      "example": "Serverless databases with auto-pause are ideal for intermittent internal reporting workloads.",
+      "docQuote": "Variable/intermittent workloads",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "materialized-view",
+      "term": "materialized view",
+      "forms": [
+        "materialized views"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/məˈtɪə.ri.ə.laɪzd vjuː/",
+      "usIpa": "/məˈtɪr.i.ə.laɪzd vjuː/",
+      "enDef": "a precomputed query result stored physically on disk or in memory and updated asynchronously as source data changes",
+      "zhDef": "物化视图（预先计算并持久化存储的查询结果集）",
+      "example": "Consuming the change feed to update materialized views keeps read queries fast without complex joins.",
+      "docQuote": "Use for: event-driven processing, maintaining materialized views, real-time analytics, and triggering Azure Functions.",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "acknowledge",
+      "term": "acknowledge",
+      "forms": [
+        "acknowledge"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Distributed Databases & Consistency",
+      "ukIpa": "/əkˈnɒl.ɪdʒ/",
+      "usIpa": "/əkˈnɑː.lɪdʒ/",
+      "enDef": "to send a formal confirmation signal indicating that a message or replicated write has been received and persisted",
+      "zhDef": "确认（收到或已持久化写入）",
+      "example": "Quorum writes complete as soon as a majority of replicas acknowledge the log entry.",
+      "docQuote": "- Wait for ALL replicas to acknowledge",
+      "sourceModule": "03-DATABASES"
+    },
+    {
+      "id": "span",
+      "term": "span",
+      "forms": [
+        "span"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/spæn/",
+      "usIpa": "/spæn/",
+      "enDef": "to extend across or cover the full range of multiple regions, zones, or boundaries",
+      "zhDef": "跨越；横跨（多个可用区或边界）",
+      "example": "Because Azure subnets span all availability zones in a region, cross-AZ failover needs no extra subnetting.",
+      "docQuote": "In Azure networking, both VNets and subnets are regional -- unlike AWS (where subnets are bound to a single Availability Zone), Azure subnets span all Availability Zones within a region.",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "anycast",
+      "term": "anycast",
+      "forms": [
+        "Anycast",
+        "anycast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/ˈen.i.kɑːst/",
+      "usIpa": "/ˈen.i.kæst/",
+      "enDef": "a network addressing and routing method in which a single IP address is announced from multiple locations, routing users to the nearest PoP",
+      "zhDef": "任播（多节点共享同一 IP、由路由协议将用户引导至最近节点的网络技术）",
+      "example": "Global edge networks rely on BGP anycast so every client hits the closest healthy point of presence.",
+      "docQuote": "Routes traffic to the nearest healthy backend using anycast.",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "unmetered",
+      "term": "unmetered",
+      "forms": [
+        "unmetered"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "cloud computing",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/ʌnˈmiː.təd/",
+      "usIpa": "/ʌnˈmiː.tərd/",
+      "enDef": "provided without per-unit usage charges or traffic volume caps",
+      "zhDef": "不计流量的；不按用量额外收费的",
+      "example": "Unmetered DDoS mitigation protects customers from surprise bandwidth bills during volumetric attacks.",
+      "docQuote": "Built-in (unmetered)",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "termination",
+      "term": "termination",
+      "forms": [
+        "termination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/ˌtɜː.mɪˈneɪ.ʃən/",
+      "usIpa": "/ˌtɜːr.mɪˈneɪ.ʃən/",
+      "enDef": "the decryption of incoming TLS/SSL connections at a load balancer or proxy before forwarding traffic to backends",
+      "zhDef": "（SSL/TLS）终结；卸载解密",
+      "example": "Offloading TLS termination to Application Gateway frees backend application servers from cryptographic overhead.",
+      "docQuote": "WAF, SSL termination, URL routing",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "affinity",
+      "term": "affinity",
+      "forms": [
+        "affinity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/əˈfɪn.ə.ti/",
+      "usIpa": "/əˈfɪn.ə.ti/",
+      "enDef": "a routing rule that pins a client's subsequent requests to the same backend server or zone",
+      "zhDef": "亲和性；会话粘滞（将同一客户端的后续请求固定路由到同一后端）",
+      "example": "Disable session affinity once you externalize session state into Redis so load balancing stays even.",
+      "docQuote": "URL path, header, geo, weighted, session affinity",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "backbone",
+      "term": "backbone",
+      "forms": [
+        "backbone"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Networking & Traffic Control",
+      "ukIpa": "/ˈbæk.bəʊn/",
+      "usIpa": "/ˈbæk.boʊn/",
+      "enDef": "the high-capacity, private core fiber network operated by a cloud provider to carry traffic between datacenters",
+      "zhDef": "骨干网（云厂商自建的高速私有核心光纤网络）",
+      "example": "Private Link keeps database queries entirely on the cloud provider's backbone, avoiding the public internet.",
+      "docQuote": "Traffic stays on Microsoft's backbone.",
+      "sourceModule": "04-NETWORKING"
+    },
+    {
+      "id": "deduplication",
+      "term": "deduplication",
+      "forms": [
+        "deduplication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/diːˌdjuː.plɪˈkeɪ.ʃən/",
+      "usIpa": "/diːˌduː.plɪˈkeɪ.ʃən/",
+      "enDef": "the automatic detection and elimination of duplicate messages or data blocks within a defined window",
+      "zhDef": "去重；重复消息消除",
+      "example": "Message deduplication prevents a flaky producer retry from charging the customer twice.",
+      "docQuote": "Time-window deduplication",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "batching",
+      "term": "batching",
+      "forms": [
+        "Batching",
+        "batching"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/ˈbætʃ.ɪŋ/",
+      "usIpa": "/ˈbætʃ.ɪŋ/",
+      "enDef": "grouping multiple small operations or messages together into a single network request to improve throughput",
+      "zhDef": "批处理；合并批量发送",
+      "example": "Client-side batching trades a few milliseconds of buffering delay for a tenfold jump in broker throughput.",
+      "docQuote": "Client-side batching for throughput",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "replay",
+      "term": "replay",
+      "forms": [
+        "Replay",
+        "replay"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/ˈriː.pleɪ/",
+      "usIpa": "/ˈriː.pleɪ/",
+      "enDef": "the capability to rewind an event stream's offset and reprocess historical events from an earlier point in time",
+      "zhDef": "重放（将事件流偏移量回拨并重新消费历史事件）",
+      "example": "Offset-based replay allowed the analytics team to rebuild projections after fixing a deserialization bug.",
+      "docQuote": "High throughput, replay, analytics, Kafka compatible",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "exponential-backoff",
+      "term": "exponential backoff",
+      "forms": [
+        "exponential backoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɒf/",
+      "usIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɔːf/",
+      "enDef": "a retry strategy that doubles the wait interval after each consecutive failure to avoid overwhelming a recovering service",
+      "zhDef": "指数退避（每次失败后按指数级拉长重试间隔的策略）",
+      "example": "Combine exponential backoff with random jitter so thousands of clients do not retry in lockstep.",
+      "docQuote": "Failed deliveries are retried with exponential backoff for up to 24 hours.",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same result whether an operation is executed once or multiple times with the same input",
+      "zhDef": "幂等的（同一操作执行一次与执行多次效果完全一致的）",
+      "example": "Because at-least-once delivery can send duplicates, every webhook handler must be idempotent.",
+      "docQuote": "Handlers must be idempotent.",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "dead-letter",
+      "term": "dead letter",
+      "forms": [
+        "Dead letter",
+        "dead letter"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Event-Driven Messaging",
+      "ukIpa": "/ˌded ˈlet.ər/",
+      "usIpa": "/ˌded ˈlet.ər/",
+      "enDef": "a quarantine destination for messages that repeatedly fail processing or exceed retry limits",
+      "zhDef": "死信（多次投递或消费失败后被隔离存放的消息）",
+      "example": "Inspecting the dead letter queue revealed a malformed JSON payload sent by an unvalidated mobile client.",
+      "docQuote": "After that, events go to a dead letter location (Blob Storage).",
+      "sourceModule": "05-MESSAGING"
+    },
+    {
+      "id": "differentiator",
+      "term": "differentiator",
+      "forms": [
+        "differentiator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cloud Platform Positioning",
+      "ukIpa": "/ˌdɪf.əˈren.ʃi.eɪ.tər/",
+      "usIpa": "/ˌdɪf.əˈren.ʃi.eɪ.tər/",
+      "enDef": "a distinctive feature or capability that sets a product or platform apart from its competitors",
+      "zhDef": "差异化优势；核心卖点",
+      "example": "Built-in enterprise SSO is a major differentiator when large organizations evaluate cloud providers.",
+      "docQuote": "Azure's identity story is its strongest differentiator: Entra ID (formerly Azure AD) is the world's most widely used identity platform, powering Microsoft 365, Azure, and thousands of enterprise applications.",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "just-in-time",
+      "term": "just-in-time",
+      "forms": [
+        "Just-in-time"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˌdʒʌst.ɪnˈtaɪm/",
+      "usIpa": "/ˌdʒʌst.ɪnˈtaɪm/",
+      "enDef": "granted temporarily at the exact moment needed and automatically revoked afterward to minimize standing privileges",
+      "zhDef": "即时（授权）的；按需临时授予并自动回收权限的",
+      "example": "Just-in-time admin elevation requires engineers to submit a ticket before receiving temporary production write access.",
+      "docQuote": "Just-in-time privileged access",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "compliance",
+      "term": "compliance",
+      "forms": [
+        "compliance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/kəmˈplaɪ.əns/",
+      "usIpa": "/kəmˈplaɪ.əns/",
+      "enDef": "the state of conforming to established security policies, regulatory standards, or device health rules",
+      "zhDef": "合规性；符合安全规范或监管要求",
+      "example": "Conditional Access blocks corporate sign-ins from laptops that fail disk-encryption compliance checks.",
+      "docQuote": "Intune integration for device compliance",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "inherited",
+      "term": "inherited",
+      "forms": [
+        "inherited"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ɪnˈher.ɪ.tɪd/",
+      "usIpa": "/ɪnˈher.ɪ.tɪd/",
+      "enDef": "automatically passed down from a parent scope or container to child resources beneath it",
+      "zhDef": "继承的（由上层作用域自动向下传递的）",
+      "example": "Roles assigned at the subscription level are inherited by every resource group and storage account inside it.",
+      "docQuote": "Scope hierarchy (inherited):",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "leakage",
+      "term": "leakage",
+      "forms": [
+        "leakage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈliː.kɪdʒ/",
+      "usIpa": "/ˈliː.kɪdʒ/",
+      "enDef": "the unintended exposure or escape of sensitive credentials, secrets, or private data outside authorized boundaries",
+      "zhDef": "泄露；外泄（密钥或敏感数据的意外暴露）",
+      "example": "Using Managed Identity instead of static API keys eliminates the risk of credential leakage in git commits.",
+      "docQuote": "Problem: secret management, rotation, leakage risk",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    },
+    {
+      "id": "audit",
+      "term": "audit",
+      "forms": [
+        "Audit",
+        "audit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Identity & Access Control",
+      "ukIpa": "/ˈɔː.dɪt/",
+      "usIpa": "/ˈɑː.dɪt/",
+      "enDef": "to systematically record, inspect, and verify access events and configuration changes for security and accountability",
+      "zhDef": "审计；稽核（记录并核查所有访问与变更行为）",
+      "example": "Security teams audit Key Vault access logs daily to spot anomalous secret reads.",
+      "docQuote": "Audit all access via diagnostic logs.",
+      "sourceModule": "06-IDENTITY-SECURITY"
+    }
+  ]
+}

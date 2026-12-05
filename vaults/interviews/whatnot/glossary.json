@@ -1,0 +1,1015 @@
+{
+  "category": "whatnot",
+  "title": "Whatnot Interview & Live-Commerce Architecture Glossary",
+  "description": "Cambridge-grade bilingual lexicon of live-auction concurrency, Elixir/Phoenix real-time messaging, multi-vendor video streaming, feed ranking, and Whatnot engineering culture.",
+  "entries": [
+    {
+      "id": "livestream",
+      "term": "livestream",
+      "forms": [
+        "livestream",
+        "livestreams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/ˈlaɪv.striːm/",
+      "usIpa": "/ˈlaɪv.striːm/",
+      "enDef": "a live video and audio broadcast transmitted over the internet in real time to viewers who can interact concurrently",
+      "zhDef": "网络直播（实时向观众传输音视频并支持同步互动的流媒体广播）",
+      "example": "Each seller's livestream acts as a live storefront where buyers bid and chat simultaneously.",
+      "docQuote": "Whatnot is the **largest livestream shopping platform** in North America and Europe, founded in 2019 (Y Combinator W20).",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "social-commerce",
+      "term": "social commerce",
+      "forms": [
+        "social commerce"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/ˈsəʊ.ʃəl ˈkɒm.ɜːs/",
+      "usIpa": "/ˈsoʊ.ʃəl ˈkɑː.mɝːs/",
+      "enDef": "the buying and selling of goods directly within interactive social or live-video experiences rather than static catalog pages",
+      "zhDef": "社交电商（在社交互动或直播场景中直接完成商品交易的商业模式）",
+      "example": "Live chat and instant auctions turn passive video watching into high-conversion social commerce.",
+      "docQuote": "It combines eBay-style auctions with Twitch-like live video, creating a social commerce experience where sellers broadcast live and buyers bid in real-time.",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "take-rate",
+      "term": "take rate",
+      "forms": [
+        "Take Rate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Marketplace Economics",
+      "ukIpa": "/ˈteɪk reɪt/",
+      "usIpa": "/ˈteɪk reɪt/",
+      "enDef": "the percentage of gross merchandise value retained by a marketplace operator as commissions and fees",
+      "zhDef": "抽成率；平台货币化率（平台从总交易额中抽取的佣金与手续费比例）",
+      "example": "Combining seller commissions with promoted listings raised the marketplace's blended take rate to twelve percent.",
+      "docQuote": "- **Blended Take Rate**: ~12-12.5%",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "proxy-bidding",
+      "term": "proxy bidding",
+      "forms": [
+        "proxy bidding",
+        "Proxy Bidding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˈprɒk.si ˈbɪd.ɪŋ/",
+      "usIpa": "/ˈprɑːk.si ˈbɪd.ɪŋ/",
+      "enDef": "an automated bidding mechanism where a buyer sets a confidential maximum price and the system increments bids on their behalf up to that ceiling",
+      "zhDef": "代理出价（买家预设最高心理价位，由系统自动按最小加价幅度代为出价的机制）",
+      "example": "With proxy bidding enabled, a buyer does not need to mash the bid button every second during a thirty-second auction.",
+      "docQuote": "- \"Secret Max Bid\" allows auto-bidding (proxy bidding)",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "load-shedding",
+      "term": "load shedding",
+      "forms": [
+        "load shedding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ləʊd ˈʃed.ɪŋ/",
+      "usIpa": "/loʊd ˈʃed.ɪŋ/",
+      "enDef": "intentionally dropping or rejecting excess incoming requests at the edge to protect core services from cascading overload",
+      "zhDef": "过载丢弃；主动降载（在流量洪峰超出容量时有选择地拒绝部分请求以保护核心服务）",
+      "example": "During a viral celebrity stream, the admission service applies load shedding before the auction cluster saturates.",
+      "docQuote": "| **Admission Service** | Go                    | Rate limiting, load shedding, session caps       |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "orchestration",
+      "term": "orchestration",
+      "forms": [
+        "orchestration",
+        "Orchestration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Infrastructure & Data",
+      "ukIpa": "/ˌɔː.kɪˈstreɪ.ʃən/",
+      "usIpa": "/ˌɔːr.kɪˈstreɪ.ʃən/",
+      "enDef": "the automated coordination, scheduling, and lifecycle management of distributed containers or data-pipeline tasks",
+      "zhDef": "编排（对容器或数据流水线任务的自动化调度与生命周期协调）",
+      "example": "Kubernetes handles container orchestration across regions so traffic spikes spin up additional stateless workers.",
+      "docQuote": "| **Kubernetes**               | Container orchestration                            |",
+      "sourceModule": "01-COMPANY-OVERVIEW"
+    },
+    {
+      "id": "concurrent",
+      "term": "concurrent",
+      "forms": [
+        "concurrent",
+        "Concurrent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/kənˈkʌr.ənt/",
+      "usIpa": "/kənˈkɝː.ənt/",
+      "enDef": "existing, happening, or connected at the exact same point in time",
+      "zhDef": "并发的；同时在线的",
+      "example": "Handling half a million concurrent viewers on one stream requires separating video delivery from bid processing.",
+      "docQuote": "- Keep Whatnot's scale numbers in mind ($8B GMV, 583K peak concurrent, 20M+ accounts)",
+      "sourceModule": "README"
+    },
+    {
+      "id": "back-to-back",
+      "term": "back-to-back",
+      "forms": [
+        "back-to-back"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Interview Process",
+      "ukIpa": "/ˌbæk.təˈbæk/",
+      "usIpa": "/ˌbæk.təˈbæk/",
+      "enDef": "occurring consecutively one immediately after another with little or no break in between",
+      "zhDef": "连续不断的；背靠背的",
+      "example": "Live coding and system design are frequently scheduled as a back-to-back technical block.",
+      "docQuote": "Whatnot's full engineering hiring loop consists of **4 rounds** (Rounds 2 & 3 are often scheduled back-to-back as a **2h15m** live technical block):",
+      "sourceModule": "README"
+    },
+    {
+      "id": "brute-force",
+      "term": "brute force",
+      "forms": [
+        "Brute force"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Coding Interviews",
+      "ukIpa": "/bruːt fɔːs/",
+      "usIpa": "/bruːt fɔːrs/",
+      "enDef": "a straightforward problem-solving approach that exhaustively checks all candidates without algorithmic optimization",
+      "zhDef": "暴力解法（不经优化直接穷举所有可能情况的算法思路）",
+      "example": "State the brute force baseline in two sentences first, then explain how a hash map cuts the complexity to linear time.",
+      "docQuote": "- **Start simple**: Brute force first, then optimize",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "edge-case",
+      "term": "edge case",
+      "forms": [
+        "edge cases",
+        "Edge cases"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Coding Interviews",
+      "ukIpa": "/edʒ keɪs/",
+      "usIpa": "/edʒ keɪs/",
+      "enDef": "an extreme, rare, or boundary input condition that occurs at the limits of a system's operating parameters",
+      "zhDef": "边界情况；极端输入场景",
+      "example": "Always walk through edge cases such as empty arrays, tie bids, and negative timestamps before wrapping up.",
+      "docQuote": "- **Ask clarifications**: Input size? Edge cases? Can I use built-in methods?",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "anagram",
+      "term": "anagram",
+      "forms": [
+        "anagrams",
+        "Anagrams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Coding Interviews",
+      "ukIpa": "/ˈæn.ə.ɡræm/",
+      "usIpa": "/ˈæn.ə.ɡræm/",
+      "enDef": "a word or string formed by rearranging the exact letters of another word or string",
+      "zhDef": "字母异位词（由相同字母重新排列组成的词）",
+      "example": "Using a twenty-six-element frequency tuple lets you group anagrams in linear time without sorting each string.",
+      "docQuote": "**Problem**: Given an array of strings, group the anagrams together.",
+      "sourceModule": "02-CODING-INTERVIEW"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "fan-out",
+        "Fan-out"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Real-Time Messaging",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "the multiplication of a single incoming event or message into simultaneous deliveries to a large number of recipients",
+      "zhDef": "扇出（单条消息或事件被复制并同时分发给大量订阅者的放大效应）",
+      "example": "Broadcasting a thousand chat messages per second to half a million viewers creates an unsustainable fan-out load.",
+      "docQuote": "Core challenge: fan-out at scale, priority management, real-time delivery.",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "circuit breaker",
+      "forms": [
+        "circuit breakers"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ˈsɜː.kɪt ˈbreɪ.kər/",
+      "usIpa": "/ˈsɝː.kɪt ˈbreɪ.kɚ/",
+      "enDef": "a stability pattern that trips open and fast-fails calls to a degraded dependency to prevent cascading timeouts",
+      "zhDef": "熔断器（当下游依赖持续故障时快速失败以防止级联雪崩的保护机制）",
+      "example": "Adding circuit breakers around payment webhooks stopped slow downstream retries from exhausting worker threads.",
+      "docQuote": "Tests: load balancing, replication, circuit breakers, graceful degradation.",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "graceful-degradation",
+      "term": "graceful degradation",
+      "forms": [
+        "graceful degradation",
+        "Graceful degradation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "usIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "enDef": "the ability of a system under heavy stress or partial failure to shed non-essential fidelity while keeping core functionality intact",
+      "zhDef": "优雅降级（系统在过载或部分故障时主动削减次要功能以保住核心服务的能力）",
+      "example": "Sampling chat messages during a viral spike is a classic example of graceful degradation that keeps live bidding responsive.",
+      "docQuote": "2. **Graceful degradation** - Reduce chat fidelity before dropping auction events",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "event-sourcing",
+      "term": "event sourcing",
+      "forms": [
+        "Event Sourcing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ɪˈvent ˈsɔː.sɪŋ/",
+      "usIpa": "/ɪˈvent ˈsɔːr.sɪŋ/",
+      "enDef": "an architectural pattern that persists every state change as an append-only sequence of immutable domain events rather than overwriting current state",
+      "zhDef": "事件溯源（将状态变更记录为只增不改的事件序列，作为系统唯一事实来源的架构模式）",
+      "example": "Event sourcing lets auditors replay every bid and outbid transition in exact chronological order.",
+      "docQuote": "- **Event Sourcing**: Auction events as source of truth (bid placed, bid won, item sold)",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "dead-letter-queue",
+      "term": "dead letter queue",
+      "forms": [
+        "Dead Letter Queue"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ded ˈlet.ər kjuː/",
+      "usIpa": "/ded ˈlet̬.ɚ kjuː/",
+      "enDef": "a dedicated holding queue where messages that repeatedly fail processing are routed for inspection and replay without blocking healthy traffic",
+      "zhDef": "死信队列（存放多次消费失败消息以便排查与重放、避免阻塞正常队列的隔离队列，简称 DLQ）",
+      "example": "Malformed webhook payloads are routed to a dead letter queue after three exponential-backoff retries.",
+      "docQuote": "- **Dead Letter Queue**: Handle failed event processing with retry + DLQ",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "Idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property whereby applying the same operation or request multiple times produces the exact same state and side effects as applying it once",
+      "zhDef": "幂等性（同一操作重复执行多次与执行一次产生完全相同结果的特性）",
+      "example": "Enforcing idempotency keys on bid submissions ensures mobile network retries never double-charge a buyer.",
+      "docQuote": "- **Idempotency**: Ensure duplicate bid events don't cause double charges",
+      "sourceModule": "03-SYSTEM-DESIGN"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "race conditions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/reɪs kənˈdɪʃ.ən/",
+      "usIpa": "/reɪs kənˈdɪʃ.ən/",
+      "enDef": "a concurrency flaw where a system's outcome depends unpredictably on the relative timing of interleaved operations",
+      "zhDef": "竞态条件（多并发操作交错执行顺序不可预测而导致的逻辑错误）",
+      "example": "Routing all bids for an item through a single GenServer mailbox eliminates race conditions without distributed locks.",
+      "docQuote": "- Single-process = serialized bid processing = no race conditions",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "serialized",
+      "term": "serialized",
+      "forms": [
+        "serialized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪzd/",
+      "usIpa": "/ˈsɪr.i.ə.laɪzd/",
+      "enDef": "processed strictly one after another in a single sequential order rather than concurrently",
+      "zhDef": "串行化的（按严格先后顺序逐个处理而非并行执行）",
+      "example": "Serialized bid execution guarantees that two simultaneous fifty-dollar bids have a deterministic winner.",
+      "docQuote": "- Single-process = serialized bid processing = no race conditions",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "isolated",
+      "term": "isolated",
+      "forms": [
+        "isolated"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˈaɪ.sə.leɪ.tɪd/",
+      "usIpa": "/ˈaɪ.sə.leɪ.t̬ɪd/",
+      "enDef": "separated from other components or processes so that failures or state mutations in one cannot corrupt others",
+      "zhDef": "隔离的（彼此独立，单个崩溃不会波及其他单元）",
+      "example": "Running each auction in an isolated actor means one faulty item timer never brings down the rest of the livestream.",
+      "docQuote": "Each auction item runs as an isolated Elixir GenServer process:",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "supervision-tree",
+      "term": "supervision tree",
+      "forms": [
+        "supervision tree"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˌsuː.pəˈvɪʒ.ən triː/",
+      "usIpa": "/ˌsuː.pɚˈvɪʒ.ən triː/",
+      "enDef": "a hierarchical fault-tolerance structure in Erlang/Elixir where parent supervisor processes monitor and automatically restart failed worker processes",
+      "zhDef": "监督树（Erlang/Elixir 中父进程监控并自动重启故障子进程的容错层级结构）",
+      "example": "If an auction GenServer crashes on an unexpected payload, the OTP supervision tree restarts it and recovers state from Redis.",
+      "docQuote": "- Erlang/OTP supervision tree auto-restarts crashed processes",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "outbid",
+      "term": "outbid",
+      "forms": [
+        "outbid"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˌaʊtˈbɪd/",
+      "usIpa": "/ˌaʊtˈbɪd/",
+      "enDef": "to submit a higher offer than another bidder in an auction, displacing them as the current leader",
+      "zhDef": "出价高于（某人）；在竞拍中压过对手出价",
+      "example": "As soon as Dave's bid surpassed her maximum, the server pushed an instant outbid notice to Alice's phone.",
+      "docQuote": "- Alice is outbid (her max was $100)",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "increment",
+      "term": "increment",
+      "forms": [
+        "increment",
+        "auto-increment"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Real-Time Auctions",
+      "ukIpa": "/ˈɪŋ.krə.mənt/",
+      "usIpa": "/ˈɪŋ.krə.mənt/",
+      "enDef": "a fixed minimum step by which a price, counter, or timer advances in an auction",
+      "zhDef": "加价幅度；递增步长",
+      "example": "Proxy bidding automatically raises the leading price by exactly one increment above the second-highest max bid.",
+      "docQuote": "- System auto-bids for Alice: $31 (one increment above Bob)",
+      "sourceModule": "04-LIVE-AUCTION-SYSTEM"
+    },
+    {
+      "id": "adaptive-streaming",
+      "term": "adaptive streaming",
+      "forms": [
+        "adaptive streaming"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/əˈdæp.tɪv ˈstriː.mɪŋ/",
+      "usIpa": "/əˈdæp.tɪv ˈstriː.mɪŋ/",
+      "enDef": "video delivery that dynamically switches bitrate and resolution in real time to match each viewer's available network bandwidth",
+      "zhDef": "自适应码率流媒体（根据观众网络带宽动态切换视频清晰度的传输技术）",
+      "example": "Adaptive streaming keeps mobile viewers on spotty LTE connected to the auction without constant buffering.",
+      "docQuote": "- Multi-quality adaptive streaming based on viewer's connection",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "failover",
+      "term": "failover",
+      "forms": [
+        "Auto-failover"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ˈfeɪlˌəʊ.vər/",
+      "usIpa": "/ˈfeɪlˌoʊ.vɚ/",
+      "enDef": "the automatic switching of traffic or workloads to a standby provider or replica when the primary system fails or degrades",
+      "zhDef": "故障转移；自动切备（主链路或主节点异常时自动切换至备用节点）",
+      "example": "Automated failover shifted ninety-five percent of viewers from IVS to Agora within thirty seconds of detecting packet loss.",
+      "docQuote": "- **Reliability**: Auto-failover between streaming providers",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "ingest",
+      "term": "ingest",
+      "forms": [
+        "Ingest"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/ˈɪn.dʒest/",
+      "usIpa": "/ˈɪn.dʒest/",
+      "enDef": "the entry layer of a media or data pipeline that receives raw live streams or event feeds from producers",
+      "zhDef": "推流接入；数据摄取（媒体流或事件流进入处理管道的入口层）",
+      "example": "Sellers push RTMP or WebRTC video into the regional ingest layer before it is transcoded for viewers.",
+      "docQuote": "subgraph Ingest[\"Ingest Layer\"]",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "transcode",
+      "term": "transcode",
+      "forms": [
+        "Transcode"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/trænzˈkəʊd/",
+      "usIpa": "/trænzˈkoʊd/",
+      "enDef": "to convert a live or recorded media stream from one encoding format or resolution ladder into multiple target bitrates",
+      "zhDef": "转码（将原始视频流转换为多种分辨率与码率以适配不同终端）",
+      "example": "The transcode service generates 1080p, 720p, and 480p renditions in parallel with minimal added glass-to-glass latency.",
+      "docQuote": "Ingest --> Transcode[\"Transcode Service\"]",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "degraded",
+      "term": "degraded",
+      "forms": [
+        "degraded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/dɪˈɡreɪ.dɪd/",
+      "usIpa": "/dɪˈɡreɪ.dɪd/",
+      "enDef": "operating below normal performance or reliability thresholds, such as elevated latency or error rates, without being completely down",
+      "zhDef": "性能降级的；处于亚健康状态的",
+      "example": "When health monitors flagged the primary provider as degraded, the stream router drained new joins to the backup vendor.",
+      "docQuote": "- IVS degraded -&gt; Agora takeover",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "rebuffer",
+      "term": "rebuffer",
+      "forms": [
+        "rebuffer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/ˌriːˈbʌf.ər/",
+      "usIpa": "/ˌriːˈbʌf.ɚ/",
+      "enDef": "a pause in video playback that occurs when the client buffer empties and must wait for new media segments to arrive",
+      "zhDef": "重新缓冲；卡顿（播放缓冲区耗尽而等待后续视频分片）",
+      "example": "A brief rebuffer during provider switching is acceptable as long as live bid prices remain uninterrupted.",
+      "docQuote": "**Key challenge**: Switching providers mid-stream must be seamless to viewers (brief rebuffer acceptable, no dropped auction data).",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "seamless",
+      "term": "seamless",
+      "forms": [
+        "seamless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Live Commerce & Video",
+      "ukIpa": "/ˈsiːm.ləs/",
+      "usIpa": "/ˈsiːm.ləs/",
+      "enDef": "smooth and continuous with no noticeable disruption or awkward transition for the end user",
+      "zhDef": "无缝的；平滑无感的",
+      "example": "Pre-warming the backup WebSocket connection makes provider migration nearly seamless for active bidders.",
+      "docQuote": "**Key challenge**: Switching providers mid-stream must be seamless to viewers (brief rebuffer acceptable, no dropped auction data).",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "sampling",
+      "term": "sampling",
+      "forms": [
+        "sampling",
+        "Sampling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Real-Time Messaging",
+      "ukIpa": "/ˈsɑːm.plɪŋ/",
+      "usIpa": "/ˈsæm.plɪŋ/",
+      "enDef": "deliberately forwarding only a representative fraction of high-volume events or messages to keep fan-out bounded",
+      "zhDef": "采样（在超高并发场景下按比例抽取部分消息展示以控制扇出压力）",
+      "example": "At five hundred thousand viewers, chat sampling displays one message in a hundred while preserving every auction bid.",
+      "docQuote": "- Aggressive chat sampling (show 1 in 100)",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "resilience",
+      "term": "resilience",
+      "forms": [
+        "resilience"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/rɪˈzɪl.i.əns/",
+      "usIpa": "/rɪˈzɪl.i.əns/",
+      "enDef": "the capacity of a system to withstand, adapt to, and recover rapidly from infrastructure or vendor failures",
+      "zhDef": "弹性；抗故障恢复能力",
+      "example": "Multi-vendor resilience prevents a single cloud streaming outage from halting flagship live events.",
+      "docQuote": "3. **Multi-vendor resilience** - No single vendor dependency for streaming",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "admission-control",
+      "term": "admission control",
+      "forms": [
+        "Admission Control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ədˈmɪʃ.ən kənˈtrəʊl/",
+      "usIpa": "/ədˈmɪʃ.ən kənˈtroʊl/",
+      "enDef": "a gating mechanism at the service boundary that regulates how many new connections or sessions may enter based on current capacity",
+      "zhDef": "准入控制（在入口处依据系统容量限制新连接或会话接入的保护机制）",
+      "example": "Go-based admission control caps join rates at one thousand viewers per second so downstream Elixir nodes stay healthy.",
+      "docQuote": "### Admission Control Integration",
+      "sourceModule": "05-LIVESTREAM-PLATFORM"
+    },
+    {
+      "id": "ephemeral",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ər.əl/",
+      "enDef": "lasting for only a very short time before disappearing or becoming irrelevant",
+      "zhDef": "短暂的；瞬时性的（如直播流仅在开播期间有效）",
+      "example": "Because livestreams are ephemeral, batch recommendations computed yesterday are useless when a seller goes live right now.",
+      "docQuote": "> Whatnot's unique challenge: livestreams are **ephemeral content** — you can't recommend yesterday's streams to today's users.",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "cold-start",
+      "term": "cold-start",
+      "forms": [
+        "cold-start",
+        "Cold-start",
+        "Cold-Start"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ˈkəʊld.stɑːt/",
+      "usIpa": "/ˈkoʊld.stɑːrt/",
+      "enDef": "the challenge of generating relevant recommendations for a brand-new user or seller who lacks historical interaction data",
+      "zhDef": "冷启动（针对缺乏历史行为数据的新用户或新卖家生成有效推荐的难题）",
+      "example": "Trending streams and exploration slots solve the cold-start problem until a new user watches their first three shows.",
+      "docQuote": "- Support new users with no history (cold-start)",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "freshness",
+      "term": "freshness",
+      "forms": [
+        "Freshness",
+        "freshness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ˈfreʃ.nəs/",
+      "usIpa": "/ˈfreʃ.nəs/",
+      "enDef": "how recently data, features, or index entries have been updated to reflect real-world events",
+      "zhDef": "新鲜度；时效性（数据或索引反映最新现实状态的及时程度）",
+      "example": "Moving to online inference improved feed freshness so newly started streams surface within thirty seconds.",
+      "docQuote": "- **Freshness**: New streams appear in feed within 30 seconds of going live",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "retrieval",
+      "term": "retrieval",
+      "forms": [
+        "Retrieval",
+        "RETRIEVAL"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/rɪˈtriː.vəl/",
+      "usIpa": "/rɪˈtriː.vəl/",
+      "enDef": "the fast first stage of a recommendation pipeline that narrows millions of items down to a broad candidate set",
+      "zhDef": "召回（推荐流水线中快速从海量候选中筛选出初步候选集的第一阶段）",
+      "example": "The retrieval stage pulls roughly a thousand candidate streams from following lists, category affinity, and trending indexes.",
+      "docQuote": "Retrieval[\"Retrieval Stage\"] --> Ranking[\"Ranking Stage\"] --> Reranking[\"Re-ranking Stage\"]",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "collaborative-filtering",
+      "term": "collaborative filtering",
+      "forms": [
+        "Collaborative filtering",
+        "COLLABORATIVE FILTERING"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/kəˈlæb.ə.rə.tɪv ˈfɪl.tər.ɪŋ/",
+      "usIpa": "/kəˈlæb.ə.reɪ.t̬ɪv ˈfɪl.tɚ.ɪŋ/",
+      "enDef": "a recommendation technique that predicts a user's interests by finding patterns across similar users' behavior",
+      "zhDef": "协同过滤（基于相似用户的历史行为偏好来预测当前用户兴趣的推荐算法）",
+      "example": "Once a buyer watches three sneaker streams, collaborative filtering surfaces related streetwear sellers.",
+      "docQuote": "U3[\"After 3 streams: Collaborative filtering kicks in\"]",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "affinity",
+      "term": "affinity",
+      "forms": [
+        "affinity"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/əˈfɪn.ə.ti/",
+      "usIpa": "/əˈfɪn.ə.ti/",
+      "enDef": "a measured strength of preference or inclination a user has toward a specific category, seller, or item",
+      "zhDef": "偏好度；亲和度（用户对特定品类或卖家的兴趣强度）",
+      "example": "Real-time category affinity scores update in Redis as soon as a viewer bids on a vintage trading card.",
+      "docQuote": "- User-stream affinity",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "embedding",
+      "term": "embedding",
+      "forms": [
+        "Embeddings",
+        "embedding"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ɪmˈbed.ɪŋ/",
+      "usIpa": "/ɪmˈbed.ɪŋ/",
+      "enDef": "a dense numerical vector representation of a user, seller, or item learned by a model so similarity can be computed geometrically",
+      "zhDef": "向量嵌入（将用户或商品映射为稠密数值向量以便计算相似度的表示方法）",
+      "example": "A 128-dimensional user embedding captures nuanced taste across collectibles without manual feature rules.",
+      "docQuote": "- user_embedding (128-dim vector)",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "feature-store",
+      "term": "feature store",
+      "forms": [
+        "Feature Store",
+        "feature store"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ˈfiː.tʃər stɔːr/",
+      "usIpa": "/ˈfiː.tʃɚ stɔːr/",
+      "enDef": "a centralized low-latency data layer that serves precomputed and real-time ML features consistently to both training and online inference",
+      "zhDef": "特征存储（为机器学习训练与在线推理提供统一低延迟特征读取的组件）",
+      "example": "Redis backs the real-time feature store so the ranking model reads live viewer counts in under ten milliseconds.",
+      "docQuote": "Candidates --> FS[(\"Feature Store<br/>(Redis + ClickHouse/Pinot)\")]",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "Stale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "outdated and no longer accurately reflecting the current state of the underlying data or user session",
+      "zhDef": "过时的；陈旧的（缓存或特征不再反映最新状态）",
+      "example": "Batch-only pipelines produce stale feeds that keep recommending yesterday's categories after a user shifts interests.",
+      "docQuote": "- Stale: user watched 3 card streams today but batch still",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "filter-bubble",
+      "term": "filter bubble",
+      "forms": [
+        "filter bubbles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Feed Ranking & ML",
+      "ukIpa": "/ˈfɪl.tər ˈbʌb.əl/",
+      "usIpa": "/ˈfɪl.tɚ ˈbʌb.əl/",
+      "enDef": "an algorithmic state where overly narrow personalization repeatedly shows the same type of content and hides diverse discoveries",
+      "zhDef": "信息茧房；过滤气泡（过度个性化导致推荐内容单一、缺乏新颖探索的现象）",
+      "example": "Reserving twenty percent of feed slots for exploration prevents filter bubbles and introduces buyers to new categories.",
+      "docQuote": "Heavy personalization creates filter bubbles; 20% exploration surfaces new categories",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "guard-rail",
+      "term": "guard rail",
+      "forms": [
+        "Guard rails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Experimentation & Metrics",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "a secondary safety metric monitored during an experiment to ensure optimizing a primary goal does not harm overall health",
+      "zhDef": "护栏指标（A/B 测试中用于防止核心优化指标以牺牲系统或生态健康为代价的约束指标）",
+      "example": "Watch time increased in the treatment group, but category diversity guard rails caught an unintended drop in small-seller exposure.",
+      "docQuote": "- **Guard rails**: Revenue per user, seller coverage, category diversity",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "invalidation",
+      "term": "invalidation",
+      "forms": [
+        "Invalidation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "usIpa": "/ɪnˌvæl.ɪˈdeɪ.ʃən/",
+      "enDef": "the explicit removal or marking as expired of a cached entry when the underlying data changes",
+      "zhDef": "缓存失效（底层数据变更时主动清除或使对应缓存过期的机制）",
+      "example": "Event-driven invalidation clears a user's cached feed immediately after they follow a new seller.",
+      "docQuote": "- Invalidation: on user action (watch, bid, follow)",
+      "sourceModule": "06-REAL-TIME-FEED-RANKING"
+    },
+    {
+      "id": "empathize",
+      "term": "empathize",
+      "forms": [
+        "Empathize"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˈem.pə.θaɪz/",
+      "usIpa": "/ˈem.pə.θaɪz/",
+      "enDef": "to understand and share the feelings, frustrations, and perspective of another person such as a buyer or seller",
+      "zhDef": "共情；设身处地理解",
+      "example": "Engineers who watch live breaks regularly empathize far better with seller latency pain points.",
+      "docQuote": "- Empathize deeply with sellers and buyers",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "analysis-paralysis",
+      "term": "analysis paralysis",
+      "forms": [
+        "analysis paralysis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/əˈnæl.ə.sɪs pəˈræl.ə.sɪs/",
+      "usIpa": "/əˈnæl.ə.sɪs pəˈræl.ə.sɪs/",
+      "enDef": "the inability to make a decision or ship progress caused by overthinking every possible option and edge case",
+      "zhDef": "分析瘫痪（因过度权衡与纠结细节而迟迟无法推进或交付）",
+      "example": "A bias toward shipping a small prototype breaks analysis paralysis when benchmarks are inconclusive.",
+      "docQuote": "- Bias toward action over analysis paralysis",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "ruthless",
+      "term": "ruthless",
+      "forms": [
+        "Ruthless",
+        "ruthlessly"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˈruːθ.ləs/",
+      "usIpa": "/ˈruːθ.ləs/",
+      "enDef": "decisive and uncompromising in cutting low-impact work in order to focus entirely on what matters most",
+      "zhDef": "果断无情的；毫不留情地（取舍优先级）",
+      "example": "Ruthless prioritization meant saying no to three nice-to-have admin tools before the holiday peak.",
+      "docQuote": "- Ruthless prioritization",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "pass-the-buck",
+      "term": "pass the buck",
+      "forms": [
+        "pass the buck"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˌpɑːs ðə ˈbʌk/",
+      "usIpa": "/ˌpæs ðə ˈbʌk/",
+      "enDef": "to shift blame or responsibility for a problem onto another person or team instead of owning the outcome",
+      "zhDef": "推卸责任；踢皮球",
+      "example": "When a checkout regression crosses team boundaries, owners investigate the root cause rather than pass the buck.",
+      "docQuote": "- Don't pass the buck",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "roll-up-your-sleeves",
+      "term": "roll up your sleeves",
+      "forms": [
+        "Roll up your sleeves"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˌrəʊl ʌp jɔː ˈsliːvz/",
+      "usIpa": "/ˌroʊl ʌp jʊr ˈsliːvz/",
+      "enDef": "to get ready to do hands-on, practical, or unglamorous work to solve a problem directly",
+      "zhDef": "挽起袖子大干一场；亲力亲为投入实干",
+      "example": "Senior engineers roll up their sleeves to debug production Redis locks alongside the on-call team.",
+      "docQuote": "- Roll up your sleeves",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "hand-holding",
+      "term": "hand-holding",
+      "forms": [
+        "hand-holding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˈhændˌhəʊl.dɪŋ/",
+      "usIpa": "/ˈhændˌhoʊl.dɪŋ/",
+      "enDef": "constant, step-by-step guidance and reassurance needed to complete a task",
+      "zhDef": "手把手指导；保姆式帮扶",
+      "example": "High-autonomy teams hire engineers who can navigate unfamiliar Elixir services without hand-holding.",
+      "docQuote": "- Solve ambiguous problems without hand-holding",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "deprioritization",
+      "term": "deprioritization",
+      "forms": [
+        "deprioritization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Execution & Scoping",
+      "ukIpa": "/ˌdiː.praɪˌɒr.ɪ.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌdiː.praɪˌɔːr.ə.t̬əˈzeɪ.ʃən/",
+      "enDef": "the deliberate decision to lower the priority of or defer a task so higher-impact work can proceed",
+      "zhDef": "降级排期；搁置（将低收益需求往后推的决策）",
+      "example": "Explaining the data behind deprioritization kept stakeholders supportive when we deferred custom badges.",
+      "docQuote": "- How you communicated deprioritization to stakeholders",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "scrappiness",
+      "term": "scrappiness",
+      "forms": [
+        "scrappiness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "informal",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ˈskræp.i.nəs/",
+      "usIpa": "/ˈskræp.i.nəs/",
+      "enDef": "determined, resourceful ingenuity that gets results quickly despite limited time, tooling, or precedent",
+      "zhDef": "草根韧劲；不拘一格快速解决问题的拼劲",
+      "example": "Early startup scrappiness helped the team ship a working anti-sniping timer in one sprint.",
+      "docQuote": "Prep: Show scrappiness:",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "ramp-up",
+      "term": "ramp up",
+      "forms": [
+        "ramp up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Whatnot Culture",
+      "ukIpa": "/ræmp ʌp/",
+      "usIpa": "/ræmp ʌp/",
+      "enDef": "to quickly build familiarity, productivity, or scale in a new codebase, domain, or capacity level",
+      "zhDef": "快速上手；爬坡提速",
+      "example": "Pair-programming on live auction bugs helped new hires ramp up on Elixir within two weeks.",
+      "docQuote": "- How did you ramp up quickly?",
+      "sourceModule": "07-BEHAVIORAL"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "Triage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Reliability & Scale",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "the rapid initial assessment and prioritization of incoming incidents or bugs to mitigate the worst impact first",
+      "zhDef": "分级分诊；应急定级（快速评估故障严重程度并确定处理优先级）",
+      "example": "Effective incident triage separates immediate customer mitigation from deep root-cause debugging.",
+      "docQuote": "- Triage (immediate response, communication)",
+      "sourceModule": "07-BEHAVIORAL"
+    }
+  ]
+}

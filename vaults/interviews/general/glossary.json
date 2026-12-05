@@ -1,0 +1,920 @@
+{
+  "category": "general",
+  "title": "General Interview & Suppr Case-Study Glossary",
+  "description": "Cambridge-grade bilingual lexicon of cloud operations, CDN/WAF edge routing, HikariCP/InnoDB internals, Kafka deferred commits, and production resilience.",
+  "entries": [
+    {
+      "id": "runbook",
+      "term": "runbook",
+      "forms": [
+        "runbooks",
+        "Runbook"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈrʌn.bʊk/",
+      "usIpa": "/ˈrʌn.bʊk/",
+      "enDef": "a documented set of step-by-step operational procedures for routine maintenance and incident troubleshooting",
+      "zhDef": "运维手册；标准化应急操作指南",
+      "example": "Having clear runbooks for cache purges and pod rollbacks cuts mean time to recovery during incidents.",
+      "docQuote": "Day-2 Operations Runbook: Tactical troubleshooting and CLI recipes across Xinnet DNS, EdgeOne WAF/cache purge, Tencent CDN, CLB, TKE kubectl, COS, CLS log queries, and Docker Compose stateful servers",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "Triage"
+      ],
+      "pos": "noun [U] / verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Interview Preparation",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "an initial screening or sorting process to assess fit, urgency, and priority before deeper investment",
+      "zhDef": "初步筛选；分诊评估",
+      "example": "A 30-minute recruiter triage validates scope alignment before scheduling full technical rounds.",
+      "docQuote": "HR & Recruiter Triage: 9+ YoE self-intro, candid vs. interview-ready transition narratives",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "candidly",
+      "term": "candidly",
+      "forms": [
+        "candidly",
+        "candid"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Interview Preparation",
+      "ukIpa": "/ˈkæn.dɪd.li/",
+      "usIpa": "/ˈkæn.dɪd.li/",
+      "enDef": "openly, honestly, and directly, without hiding flaws or sugarcoating trade-offs",
+      "zhDef": "坦率地；直言不讳地",
+      "example": "Candidly surfacing a known architectural weakness alongside a concrete fix earns strong Staff signal.",
+      "docQuote": "High-probability interviewer follow-ups with \"candidly surface trade-offs + propose concrete production fixes\" scripts across architecture, billing consistency, Kafka, SSE, and K8s ops",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reconcile",
+      "term": "reconcile",
+      "forms": [
+        "reconcile"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈrek.ən.saɪl/",
+      "usIpa": "/ˈrek.ən.saɪl/",
+      "enDef": "to explain or resolve an apparent contradiction between two configurations, figures, or documents",
+      "zhDef": "核对；使（配置或账目）保持一致",
+      "example": "Be ready to reconcile local YAML defaults with production Helm overrides during architecture reviews.",
+      "docQuote": "reconcile code-level defaults (application.yml) with production Helm sizing (values-production.yaml: 7 API replicas, HikariCP max=60, 128 Undertow workers).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagate"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Networking & Edge Routing",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to spread or be transmitted across distributed nodes or caches until all replicas reflect the update",
+      "zhDef": "传播；同步扩散（如 DNS 记录或配置更新）",
+      "example": "DNS record updates can take up to the full TTL window to propagate globally.",
+      "docQuote": "DNS changes can take up to the TTL duration to propagate. If you just changed a record and it's not working, wait for the old TTL to expire.",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "gotcha",
+      "term": "gotcha",
+      "forms": [
+        "Gotcha"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈɡɒtʃ.ə/",
+      "usIpa": "/ˈɡɑːtʃ.ə/",
+      "enDef": "an unexpected, subtle trap or counterintuitive behavior in a system or tool that catches operators off guard",
+      "zhDef": "暗坑；容易踩中的隐蔽陷阱",
+      "example": "A common Next.js gotcha is forgetting that assetPrefix is baked into HTML at build time.",
+      "docQuote": "Gotcha: After changing assetPrefix in next.config.ts, you must rebuild and redeploy suppr-fed. The prefix is baked into the HTML at build time.",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "purge",
+      "term": "purge",
+      "forms": [
+        "Purge",
+        "purge",
+        "Purging"
+      ],
+      "pos": "verb [T] / noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Networking & Edge Routing",
+      "ukIpa": "/pɜːdʒ/",
+      "usIpa": "/pɝːdʒ/",
+      "enDef": "to forcefully clear or invalidate cached objects from edge nodes so fresh content is fetched from origin",
+      "zhDef": "清除；刷新（CDN 边缘节点缓存）",
+      "example": "Avoid running a full CDN purge during peak traffic because it triggers an origin request spike.",
+      "docQuote": "Full purge: Everything (use sparingly — causes origin traffic spike)",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "sparingly",
+      "term": "sparingly",
+      "forms": [
+        "sparingly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈspeə.rɪŋ.li/",
+      "usIpa": "/ˈsper.ɪŋ.li/",
+      "enDef": "in small quantities or infrequently, to avoid waste or undesirable side effects",
+      "zhDef": "节制地；谨慎少量地",
+      "example": "Use global cache purges sparingly and prefer targeted URL or prefix invalidation.",
+      "docQuote": "Full purge: Everything (use sparingly — causes origin traffic spike)",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "immutable",
+      "term": "immutable",
+      "forms": [
+        "immutable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Networking & Edge Routing",
+      "ukIpa": "/ɪˈmjuː.tə.bəl/",
+      "usIpa": "/ɪˈmjuː.t̬ə.bəl/",
+      "enDef": "unchanging over time or unable to be modified once created, allowing aggressive long-lived caching",
+      "zhDef": "不可变的；一经生成永不更改的",
+      "example": "Content-hashed JS bundles are immutable, so a one-year Cache-Control TTL is completely safe.",
+      "docQuote": "Next.js static assets are immutable (content-hashed filenames), so cache invalidation is almost never needed",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "stale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Networking & Edge Routing",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "outdated and no longer reflecting the latest deployed version or live database state",
+      "zhDef": "过时的；陈旧的（缓存内容未更新）",
+      "example": "If users see stale UI text after a release, purge the EdgeOne page cache first.",
+      "docQuote": "Debugging why a page shows stale content",
+      "sourceModule": "CLOUD_SERVICES_GUIDE"
+    },
+    {
+      "id": "tedious",
+      "term": "tedious",
+      "forms": [
+        "Tedious"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Career & Communication",
+      "ukIpa": "/ˈtiː.di.əs/",
+      "usIpa": "/ˈtiː.di.əs/",
+      "enDef": "repetitive, slow, and tiresome, lacking intellectual challenge or creative engagement",
+      "zhDef": "枯燥乏味的；冗长沉闷的",
+      "example": "When an engineering role becomes mostly tedious status meetings, builders often seek hands-on architecture work.",
+      "docQuote": "Real reason: Tedious — just writing docs, sitting in meetings, reviewing code. No real coding anymore.",
+      "sourceModule": "hr-interview-checklist"
+    },
+    {
+      "id": "severance-package",
+      "term": "severance package",
+      "forms": [
+        "severance package",
+        "separation package"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Career & Communication",
+      "ukIpa": "/ˈsev.ər.əns ˌpæk.ɪdʒ/",
+      "usIpa": "/ˈsev.ɚ.əns ˌpæk.ɪdʒ/",
+      "enDef": "financial compensation and benefits provided by an employer when an employee is laid off or leaves by mutual agreement",
+      "zhDef": "离职补偿方案；裁员赔偿金",
+      "example": "Accepting a separation package during restructuring allowed a clean transition to a startup role.",
+      "docQuote": "Multiple layoffs made the vibe toxic. Left with a severance package.",
+      "sourceModule": "hr-interview-checklist"
+    },
+    {
+      "id": "monetization",
+      "term": "monetization",
+      "forms": [
+        "monetization",
+        "commercialization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Career & Communication",
+      "ukIpa": "/ˌmʌn.ɪ.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌmɑː.nə.t̬əˈzeɪ.ʃən/",
+      "enDef": "the process of converting a product, feature, or user base into sustainable revenue",
+      "zhDef": "商业变现；盈利转化",
+      "example": "Even with strong technical execution, early-stage SaaS monetization can stall without enterprise distribution.",
+      "docQuote": "Real reason: Early-stage monetization stalled; wanted larger enterprise AI platform scale.",
+      "sourceModule": "hr-interview-checklist"
+    },
+    {
+      "id": "selectively",
+      "term": "selectively",
+      "forms": [
+        "selectively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Career & Communication",
+      "ukIpa": "/sɪˈlek.tɪv.li/",
+      "usIpa": "/sɪˈlek.tɪv.li/",
+      "enDef": "carefully choosing only the best or most relevant options rather than pursuing everything indiscriminately",
+      "zhDef": "有选择地；精挑细选地",
+      "example": "Senior engineers selectively explore roles that offer direct architectural ownership and high technical leverage.",
+      "docQuote": "I'm selectively exploring direct product/platform engineering roles where I can have long-term architectural ownership.",
+      "sourceModule": "hr-interview-checklist"
+    },
+    {
+      "id": "dedicated",
+      "term": "dedicated",
+      "forms": [
+        "dedicated",
+        "Dedicated"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈded.ɪ.keɪ.tɪd/",
+      "usIpa": "/ˈded.ɪ.keɪ.t̬ɪd/",
+      "enDef": "allocated exclusively to a single purpose, workload, or domain rather than shared",
+      "zhDef": "专用的；独享的",
+      "example": "Serving Next.js static bundles from a dedicated CDN domain keeps EdgeOne traffic lean.",
+      "docQuote": "Jenkins (Dedicated Lightweight Server)",
+      "sourceModule": "OPERATIONS_ANALYSIS"
+    },
+    {
+      "id": "termination",
+      "term": "termination",
+      "forms": [
+        "Termination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Networking & Edge Routing",
+      "ukIpa": "/ˌtɜː.mɪˈneɪ.ʃən/",
+      "usIpa": "/ˌtɝː.məˈneɪ.ʃən/",
+      "enDef": "the point in a network path where an encrypted TLS/SSL connection is decrypted before forwarding traffic upstream",
+      "zhDef": "终结；卸载（SSL/TLS 加密连接在边缘节点解密）",
+      "example": "Performing SSL termination at EdgeOne edge nodes removes certificate management overhead from K8s pods.",
+      "docQuote": "Termination point: EdgeOne edge nodes (not at pod level)",
+      "sourceModule": "OPERATIONS_ANALYSIS"
+    },
+    {
+      "id": "conversely",
+      "term": "conversely",
+      "forms": [
+        "Conversely"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ˈkɒn.vɜːs.li/",
+      "usIpa": "/kənˈvɝːs.li/",
+      "enDef": "introducing a contrasting situation or opposite trade-off to the one just stated",
+      "zhDef": "相反地；反过来",
+      "example": "Too small a pool starves worker threads; conversely, oversized pools across many pods exhaust MySQL max_connections.",
+      "docQuote": "Conversely, in production (values-production.yaml), max=60 across 7 API pods + 1 Consumer pod can open up to 480 concurrent connections against a single Docker-Compose MySQL instance",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "cascading",
+      "term": "cascading",
+      "forms": [
+        "cascading"
+      ],
+      "pos": "adjective / verb",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/kæsˈkeɪ.dɪŋ/",
+      "usIpa": "/kæsˈkeɪ.dɪŋ/",
+      "enDef": "spreading sequentially from one failing component to trigger failures across dependent services",
+      "zhDef": "级联的；雪崩式蔓延的",
+      "example": "Without circuit breakers, a hanging LLM dependency can exhaust threads and trigger cascading timeouts.",
+      "docQuote": "exhausting thread pools and cascading failures to unrelated endpoints.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "overselling",
+      "term": "overselling",
+      "forms": [
+        "overselling"
+      ],
+      "pos": "noun [U] / verb",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Billing & Ledgering",
+      "ukIpa": "/ˌəʊ.vəˈsel.ɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈsel.ɪŋ/",
+      "enDef": "allowing concurrent requests to spend or reserve more credits or inventory than a user actually holds",
+      "zhDef": "超卖；超额扣减（并发下透支可用余额）",
+      "example": "Freezing credits atomically before dispatching async Kafka jobs prevents overselling under concurrent clicks.",
+      "docQuote": "Freezing prevents overselling during long-running async tasks.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "orphan",
+      "term": "orphan",
+      "forms": [
+        "orphan"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Async Pipelines",
+      "ukIpa": "/ˈɔː.fən/",
+      "usIpa": "/ˈɔːr.fən/",
+      "enDef": "describing a message or record left stranded without its corresponding parent state because a transaction rolled back",
+      "zhDef": "孤儿的（数据库回滚后却已发出的无效异步消息）",
+      "example": "Deferring Kafka sends until after DB commit guarantees consumers never process orphan messages.",
+      "docQuote": "This prevents a critical failure mode: if the transaction rolls back, no orphan Kafka message is produced.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "pessimistic-locking",
+      "term": "pessimistic locking",
+      "forms": [
+        "pessimistic locking",
+        "pessimistic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˌpes.ɪˈmɪs.tɪk ˈlɒk.ɪŋ/",
+      "usIpa": "/ˌpes.əˈmɪs.tɪk ˈlɑː.kɪŋ/",
+      "enDef": "a concurrency control strategy that acquires an exclusive database lock upfront (such as SELECT ... FOR UPDATE) before modifying rows",
+      "zhDef": "悲观锁（修改前先加排他锁以防止并发冲突）",
+      "example": "Under high contention on a single wallet row, pessimistic locking prevents concurrent double-refund races.",
+      "docQuote": "The point operations lack pessimistic locking (SELECT ... FOR UPDATE) or optimistic locking (version fields).",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "optimistic-locking",
+      "term": "optimistic locking",
+      "forms": [
+        "optimistic locking",
+        "optimistic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˌɒp.tɪˈmɪs.tɪk ˈlɒk.ɪŋ/",
+      "usIpa": "/ˌɑːp.təˈmɪs.tɪk ˈlɑː.kɪŋ/",
+      "enDef": "a concurrency strategy that reads a version number and verifies at update time that no other transaction modified the row",
+      "zhDef": "乐观锁（基于版本号校验并发冲突的无锁阻塞控制）",
+      "example": "Adding a version column enables optimistic locking with zero lock contention on low-collision updates.",
+      "docQuote": "The point operations lack pessimistic locking (SELECT ... FOR UPDATE) or optimistic locking (version fields).",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "guesswork",
+      "term": "guesswork",
+      "forms": [
+        "guesswork"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ˈɡes.wɜːk/",
+      "usIpa": "/ˈɡes.wɝːk/",
+      "enDef": "the process of making estimates or diagnoses without reliable data or telemetry",
+      "zhDef": "凭空猜测；盲目估算",
+      "example": "Distributed tracing replaces guesswork with exact span latencies across API, Kafka, and worker pods.",
+      "docQuote": "In a multi-pod K8s deployment with async Kafka flows, diagnosing latency or failures across API -> Kafka -> Consumer -> External Service is essentially guesswork.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "eviction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "the automated removal of stale, expired, or least-recently-used entries from an in-memory map or cache",
+      "zhDef": "驱逐；淘汰（从缓存或内存中清理过期对象）",
+      "example": "Periodic sweep eviction clears disconnected SSE emitters that never fired TCP FIN callbacks.",
+      "docQuote": "leaving stale emitters in memory with no periodic heartbeat or sweep eviction.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "tie-up",
+      "term": "tie up sth",
+      "forms": [
+        "tie up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Messaging & Async Pipelines",
+      "ukIpa": "/ˌtaɪ ˈʌp/",
+      "usIpa": "/ˌtaɪ ˈʌp/",
+      "enDef": "to occupy a resource, thread, or worker continuously so that it cannot be used for other tasks",
+      "zhDef": "占用；长期阻塞（线程或连接资源）",
+      "example": "Polling Redis in a busy-wait loop ties up executor threads that should be serving active translations.",
+      "docQuote": "non-premium users (limited to 1 concurrent task) whose excess tasks poll Redis every 2 seconds tie up fileTranslationExecutor threads indefinitely",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "error-prone",
+      "term": "error-prone",
+      "forms": [
+        "error-prone"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈer.ə.prəʊn/",
+      "usIpa": "/ˈer.ɚ.proʊn/",
+      "enDef": "likely to cause mistakes or failures, especially due to manual steps or lack of automation",
+      "zhDef": "容易出错的",
+      "example": "Running manual SQL DDL scripts across environments is error-prone compared to Flyway migrations.",
+      "docQuote": "Schema changes are manual, making deployments error-prone and hard to roll back.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "god-class",
+      "term": "god class",
+      "forms": [
+        "God classes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ˈɡɒd klɑːs/",
+      "usIpa": "/ˈɡɑːd klæs/",
+      "enDef": "an anti-pattern in object-oriented design where a single class accumulates too many unrelated responsibilities",
+      "zhDef": "上帝类（职责过多、违反单一职责原则的臃肿类）",
+      "example": "Splitting a 1,000-line god class into focused domain services makes unit testing straightforward.",
+      "docQuote": "FileTranslationServiceImpl is 1,003 lines; AdminController is 1,095 lines. These violate single responsibility and are hard to test/maintain.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "audit-trail",
+      "term": "audit trail",
+      "forms": [
+        "audit trail"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Billing & Ledgering",
+      "ukIpa": "/ˈɔː.dɪt treɪl/",
+      "usIpa": "/ˈɑː.dɪt treɪl/",
+      "enDef": "a chronological, immutable record of transactions or state transitions that allows every change to be traced back to its origin",
+      "zhDef": "审计追踪链；不可篡改的账务流水记录",
+      "example": "Every credit deduction links back to its source pool via an immutable audit trail.",
+      "docQuote": "Each deduction is recorded in UserConsumedPointTab with an audit trail linking back to the source pool.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "traceability",
+      "term": "traceability",
+      "forms": [
+        "traceability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Billing & Ledgering",
+      "ukIpa": "/ˌtreɪ.səˈbɪl.ə.ti/",
+      "usIpa": "/ˌtreɪ.səˈbɪl.ə.ti/",
+      "enDef": "the ability to verify the complete history, lineage, and linkage of a transaction or artifact",
+      "zhDef": "可追溯性",
+      "example": "Linking freeze, consume, and rollback rows via a shared record ID guarantees full financial traceability.",
+      "docQuote": "The uprid (point record ID) links the entire chain for traceability.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Java & Spring Stack",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "repetitive, standardized code such as getters, builders, and logger declarations",
+      "zhDef": "样板代码；重复性模板代码",
+      "example": "Lombok annotations and Java 21 records eliminate hundreds of lines of getter/setter boilerplate.",
+      "docQuote": "Lombok — @Builder, @Getter, @Slf4j, reduces boilerplate",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "fire-and-forget",
+      "term": "fire-and-forget",
+      "forms": [
+        "fire-and-forget"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Async Pipelines",
+      "ukIpa": "/ˌfaɪər.ən.fəˈɡet/",
+      "usIpa": "/ˌfaɪr.ən.fɚˈɡet/",
+      "enDef": "an asynchronous dispatch model where the sender emits a task or event without waiting for acknowledgment or delivery confirmation",
+      "zhDef": "发后即忘的（不等待确认或持久化的异步模式）",
+      "example": "Redis Pub/Sub is fire-and-forget, so clients miss events emitted while an API pod restarts.",
+      "docQuote": "@Async + Virtual threads — newVirtualThreadPerTaskExecutor(), fire-and-forget tasks",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "defer",
+      "term": "defer",
+      "forms": [
+        "Defer",
+        "Deferred"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Messaging & Async Pipelines",
+      "ukIpa": "/dɪˈfɜːr/",
+      "usIpa": "/dɪˈfɝː/",
+      "enDef": "to postpone an action or side effect until a specific precondition—such as a database commit—is safely completed",
+      "zhDef": "延迟；推迟执行",
+      "example": "Use TransactionSynchronizationManager to defer Kafka publishing until after the MySQL transaction commits.",
+      "docQuote": "TransactionSynchronizationManager — Defer side effects (Kafka send) until after DB commit",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "symmetric",
+      "term": "symmetric",
+      "forms": [
+        "symmetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Coordination",
+      "ukIpa": "/sɪˈmet.rɪk/",
+      "usIpa": "/sɪˈmet.rɪk/",
+      "enDef": "using the exact same secret key for both signing/encrypting and verifying/decrypting data",
+      "zhDef": "对称的（签名与验签共用同一密钥的）",
+      "example": "HS256 uses symmetric HMAC signing, whereas RS256 uses an asymmetric public/private key pair.",
+      "docQuote": "JWT (JJWT) — HS256 symmetric signing, X-Auth-Token header, 30-day expiry, auto-refresh < 12h",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "concatenation",
+      "term": "concatenation",
+      "forms": [
+        "concatenation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "File & Document Processing",
+      "ukIpa": "/kənˌkæt.əˈneɪ.ʃən/",
+      "usIpa": "/kənˌkæt̬.ənˈeɪ.ʃən/",
+      "enDef": "the act of linking or merging multiple files, streams, or strings end-to-end into a single sequence",
+      "zhDef": "拼接；串联合并",
+      "example": "Gotenberg supports dual-file concatenation to merge source and translated PDFs side by side.",
+      "docQuote": "Gotenberg — LibreOffice/Chromium-based PDF conversion, dual-file concatenation (source + target)",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "Declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Java & Spring Stack",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.t̬ɪv/",
+      "enDef": "specifying what behavior or interface is desired via annotations or schemas rather than writing imperative plumbing code",
+      "zhDef": "声明式的（通过注解或接口定义而非手写命令式模板代码）",
+      "example": "Spring's @HttpExchange provides declarative HTTP clients without manual WebClient boilerplate.",
+      "docQuote": "Spring @HttpExchange — Declarative HTTP clients (newer than Feign), interface-based",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "pre-emptive",
+      "term": "pre-emptive",
+      "forms": [
+        "Pre-emptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/priˈemp.tɪv/",
+      "usIpa": "/priˈemp.tɪv/",
+      "enDef": "performed proactively in advance to prevent a wasted operation or failure before it occurs",
+      "zhDef": "先发制人的；预先防护的",
+      "example": "A pre-emptive health check ensures we do not freeze credits when the translation engine is down.",
+      "docQuote": "Health check — Pre-emptive /health-check call before starting translation, 2s timeout, 5s retry",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "cooperative",
+      "term": "cooperative",
+      "forms": [
+        "Cooperative"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Security & Coordination",
+      "ukIpa": "/kəʊˈɒp.ər.ə.tɪv/",
+      "usIpa": "/koʊˈɑː.pɚ.ə.t̬ɪv/",
+      "enDef": "relying on a worker periodically checking a shared flag and voluntarily yielding rather than being forcefully killed",
+      "zhDef": "协作式的（由任务主动检查取消信号并安全退出的）",
+      "example": "Redis stop keys implement cooperative cancellation across long-running translation workers.",
+      "docQuote": "Cooperative cancellation checked at multiple lifecycle points",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "bulkhead",
+      "term": "bulkhead",
+      "forms": [
+        "bulkhead"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ˈbʌlk.hed/",
+      "usIpa": "/ˈbʌlk.hed/",
+      "enDef": "a fault-isolation pattern that partitions thread pools or semaphores per downstream service so one failing dependency cannot sink the whole app",
+      "zhDef": "舱壁隔离模式（为不同下游分配独立并发配额以防止故障蔓延）",
+      "example": "Applying a Resilience4j bulkhead caps LLM concurrency at 10 threads so PubMed searches stay responsive.",
+      "docQuote": "Resilience4j, circuit breaker, bulkhead, fallback, half-open state",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "undersized",
+      "term": "undersized",
+      "forms": [
+        "undersized"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˌʌn.dəˈsaɪzd/",
+      "usIpa": "/ˌʌn.dɚˈsaɪzd/",
+      "enDef": "provisioned with too small a capacity to handle concurrent workload demand",
+      "zhDef": "规格偏小的；容量不足的",
+      "example": "An undersized HikariCP pool of 2 connections leaves 62 Undertow worker threads starved.",
+      "docQuote": "Connection pool undersized — HikariCP max=2, should be 20-30",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "rule-of-thumb",
+      "term": "rule of thumb",
+      "forms": [
+        "rule of thumb"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˌruːl əv ˈθʌm/",
+      "usIpa": "/ˌruːl əv ˈθʌm/",
+      "enDef": "a practical, broadly accurate guideline based on experience rather than exact mathematical proof",
+      "zhDef": "经验法则；粗略实用公式",
+      "example": "A classic HikariCP rule of thumb sets pool size to twice the CPU core count plus spindle count.",
+      "docQuote": "A simpler rule of thumb: connections = (2 x CPU cores) + effective_spindle_count.",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "exhaustion",
+      "term": "exhaustion",
+      "forms": [
+        "exhaustion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ɪɡˈzɔːs.tʃən/",
+      "usIpa": "/ɪɡˈzɑːs.tʃən/",
+      "enDef": "complete depletion of a finite pool of resources such as database connections, file descriptors, or memory",
+      "zhDef": "耗尽；枯竭（连接池或资源池被占满）",
+      "example": "Missing transaction timeouts can cause silent connection leak and eventual pool exhaustion.",
+      "docQuote": "Scenario 1: Connection pool exhaustion",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "gap-locking",
+      "term": "gap locking",
+      "forms": [
+        "gap locking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈɡæp ˌlɒk.ɪŋ/",
+      "usIpa": "/ˈɡæp ˌlɑː.kɪŋ/",
+      "enDef": "an InnoDB locking mechanism that locks intervals between index records to prevent phantom inserts during range scans",
+      "zhDef": "间隙锁（InnoDB 在可重复读隔离级别下防止幻读的索引区间锁）",
+      "example": "InnoDB uses gap locking under REPEATABLE READ to block concurrent inserts into queried key ranges.",
+      "docQuote": "InnoDB uses gap locking to mostly prevent phantom reads even at REPEATABLE READ.",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "phantom-read",
+      "term": "phantom read",
+      "forms": [
+        "phantom reads",
+        "Phantom Read"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈfæn.təm riːd/",
+      "usIpa": "/ˈfæn.t̬əm riːd/",
+      "enDef": "a database transaction anomaly where re-executing a range query returns newly inserted rows from another committed transaction",
+      "zhDef": "幻读（同一事务内两次范围查询出现新插入行的并发异常）",
+      "example": "SERIALIZABLE isolation and InnoDB next-key locks eliminate phantom reads in financial ledgers.",
+      "docQuote": "InnoDB uses gap locking to mostly prevent phantom reads even at REPEATABLE READ.",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "dirty-read",
+      "term": "dirty read",
+      "forms": [
+        "Dirty Read"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈdɜː.ti riːd/",
+      "usIpa": "/ˈdɝː.t̬i riːd/",
+      "enDef": "reading uncommitted data written by another concurrent transaction that may later roll back",
+      "zhDef": "脏读（读取到其他事务尚未提交、后续可能回滚的数据）",
+      "example": "READ COMMITTED prevents dirty reads by only exposing committed row versions.",
+      "docQuote": "Non-Repeatable Read",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "relevance",
+      "term": "relevance",
+      "forms": [
+        "relevance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈrel.ə.vəns/",
+      "usIpa": "/ˈrel.ə.vəns/",
+      "enDef": "the degree to which a concept or mechanism directly applies to a specific system or problem",
+      "zhDef": "相关性；实际关联意义",
+      "example": "Understanding InnoDB locking has direct relevance to preventing double-spending in point ledgers.",
+      "docQuote": "Suppr relevance: Point freeze/consume pattern relies on transaction isolation.",
+      "sourceModule": "suppr_external_dependencies"
+    },
+    {
+      "id": "rollback",
+      "term": "rollback",
+      "forms": [
+        "Rollback",
+        "rollback"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Billing & Ledgering",
+      "ukIpa": "/ˈrəʊl.bæk/",
+      "usIpa": "/ˈroʊl.bæk/",
+      "enDef": "the restoration of database state, credit balances, or a deployment to a previous consistent version after a failure",
+      "zhDef": "回滚；还原（恢复至失败前的稳定状态）",
+      "example": "An automatic credit rollback restores frozen points to their original pools if translation fails.",
+      "docQuote": "Rollback — If the task fails, restore frozen points to their original pools and create a reversal record.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "inconsistent",
+      "term": "inconsistent",
+      "forms": [
+        "inconsistent",
+        "Inconsistent"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˌɪn.kənˈsɪs.tənt/",
+      "usIpa": "/ˌɪn.kənˈsɪs.tənt/",
+      "enDef": "containing contradictions or failing to remain uniform across concurrent operations or policies",
+      "zhDef": "不一致的；前后矛盾的",
+      "example": "Concurrent mutations without row locking can leave a user's point balance inconsistent.",
+      "docQuote": "Concurrent requests on the same user's points can produce inconsistent balances.",
+      "sourceModule": "SUPPR_SYSTEM_DESIGN_ANALYSIS"
+    },
+    {
+      "id": "graceful-shutdown",
+      "term": "graceful shutdown",
+      "forms": [
+        "Graceful shutdown"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Cloud & Day-2 Operations",
+      "ukIpa": "/ˈɡreɪs.fəl ˈʃʌt.daʊn/",
+      "usIpa": "/ˈɡreɪs.fəl ˈʃʌt.daʊn/",
+      "enDef": "an orderly termination sequence that drains active requests and finishes in-flight tasks before exiting a process",
+      "zhDef": "优雅停机（先排空在途请求再关闭进程）",
+      "example": "Consumer pods use a 30-second graceful shutdown window so long-running tasks finish cleanly.",
+      "docQuote": "Graceful shutdown — 10s grace for API, 30s for Consumer (long-running tasks)",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "write-through",
+      "term": "write-through",
+      "forms": [
+        "write-through"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Database & Storage Internals",
+      "ukIpa": "/ˈraɪt.θruː/",
+      "usIpa": "/ˈraɪt.θruː/",
+      "enDef": "a caching strategy in which data is written synchronously to both the cache and the backing store at the same time",
+      "zhDef": "直写式（同时更新缓存与底层数据库的策略）",
+      "example": "Write-through invalidation keeps Caffeine L1 and Redis L2 synchronized on policy updates.",
+      "docQuote": "Caffeine L1 + Redis L2, explicit TTL, write-through invalidation",
+      "sourceModule": "suppr_interview_keywords"
+    },
+    {
+      "id": "monolith",
+      "term": "monolith",
+      "forms": [
+        "Monolith"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Architecture & Resilience",
+      "ukIpa": "/ˈmɒn.ə.lɪθ/",
+      "usIpa": "/ˈmɑː.nə.lɪθ/",
+      "enDef": "a single unified software application in which all modules and domains are packaged and deployed together",
+      "zhDef": "单体架构；巨石应用",
+      "example": "As a monolith grows, extracting high-churn domains like billing into separate services improves isolation.",
+      "docQuote": "Service decomposition — extract Point Service, Translation Orchestrator",
+      "sourceModule": "suppr_interview_keywords"
+    }
+  ]
+}

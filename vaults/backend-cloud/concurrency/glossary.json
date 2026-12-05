@@ -1,0 +1,853 @@
+{
+  "category": "concurrency",
+  "title": "Concurrency & Multithreading Glossary",
+  "description": "Cambridge-grade bilingual lexicon of processes, threads, coroutines, mutual exclusion, Coffman deadlock conditions, lock-free CAS, OS I/O multiplexing, Go GMP scheduling, and distributed locks.",
+  "entries": [
+    {
+      "id": "diverge",
+      "term": "diverge",
+      "forms": [
+        "diverge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/daɪˈvɜːdʒ/",
+      "usIpa": "/dɪˈvɝːdʒ/",
+      "enDef": "to differ noticeably in design philosophy or implementation pattern between two languages or runtimes",
+      "zhDef": "产生分歧；显著不同（两种语言或运行时在并发模型上走向不同路径）",
+      "example": "Python's asyncio and Go's GMP scheduler diverge sharply on how tasks map onto OS threads.",
+      "docQuote": "patterns diverge significantly between the two languages.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "curated",
+      "term": "curated",
+      "forms": [
+        "curated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "editorial",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/kjʊəˈreɪ.tɪd/",
+      "usIpa": "/ˈkjʊr.eɪ.t̬ɪd/",
+      "enDef": "carefully selected, organized, and refined for high relevance and educational value",
+      "zhDef": "精选编排的",
+      "example": "Reviewing a curated set of concurrency questions builds intuition faster than memorizing random trivia.",
+      "docQuote": "30 curated questions (Easy/Medium/Hard) with key points, follow-ups, code skeletons",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "execution-unit",
+      "term": "execution unit",
+      "forms": [
+        "execution unit"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/ˌek.sɪˈkjuː.ʃən ˈjuː.nɪt/",
+      "usIpa": "/ˌek.səˈkjuː.ʃən ˈjuː.nɪt/",
+      "enDef": "an OS- or runtime-scheduled entity such as a process or thread that executes instructions independently",
+      "zhDef": "执行单元（操作系统或运行时调度的独立指令执行实体）",
+      "example": "A thread is a lightweight execution unit sharing heap memory inside its parent process.",
+      "docQuote": "A process is an **independent execution unit** with its own memory space, file descriptors,",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "memory-isolation",
+      "term": "memory isolation",
+      "forms": [
+        "memory isolation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/ˈmem.ər.i ˌaɪ.səˈleɪ.ʃən/",
+      "usIpa": "/ˈmem.ɚ.i ˌaɪ.səˈleɪ.ʃən/",
+      "enDef": "virtual-memory hardware protection ensuring one process cannot read or corrupt another process's address space",
+      "zhDef": "内存隔离（进程间各自独立虚拟地址空间的硬件级保护）",
+      "example": "Multiprocessing provides strict memory isolation at the expense of higher IPC serialization overhead.",
+      "docQuote": "- Own address space (memory isolation)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "cooperative-multitasking",
+      "term": "cooperative multitasking",
+      "forms": [
+        "cooperative multitasking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/kəʊˈɒp.ər.ə.tɪv ˌmʌl.tiˈtɑːs.kɪŋ/",
+      "usIpa": "/koʊˈɑː.pɚ.ə.t̬ɪv ˌmʌl.tiˈtæs.kɪŋ/",
+      "enDef": "a scheduling model in which coroutines voluntarily yield control at explicit await points rather than being preempted by the OS kernel",
+      "zhDef": "协作式多任务（协程在 await 处主动让出执行权而非被内核抢占）",
+      "example": "Cooperative multitasking avoids OS context-switch overhead, but a blocking CPU loop stalls the entire event loop.",
+      "docQuote": "A coroutine is a **user-space cooperative multitasking** unit. It is not managed by the OS",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "yield-control",
+      "term": "yield control",
+      "forms": [
+        "yield control"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/ˈjiːld kənˈtrəʊl/",
+      "usIpa": "/ˈjiːld kənˈtroʊl/",
+      "enDef": "to voluntarily suspend the current coroutine so the event loop can run another ready task",
+      "zhDef": "让出控制权（协程挂起自身以便事件循环调度其他就绪任务）",
+      "example": "Calling await asyncio.sleep(0) lets a long async loop yield control back to pending I/O handlers.",
+      "docQuote": "- Cooperative: must explicitly yield control (`await`, `yield`)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "syscall-overhead",
+      "term": "syscall overhead",
+      "forms": [
+        "syscall overhead"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/ˈsɪs.kɔːl ˌəʊ.və.hed/",
+      "usIpa": "/ˈsɪs.kɑːl ˌoʊ.vɚ.hed/",
+      "enDef": "the CPU cost of transitioning between user space and OS kernel space during system calls or thread switches",
+      "zhDef": "系统调用开销（用户态与内核态切换带来的 CPU 成本）",
+      "example": "User-space coroutine switching eliminates kernel syscall overhead.",
+      "docQuote": "- No OS involvement in switching (no syscall overhead)",
+      "sourceModule": "01-FUNDAMENTALS"
+    },
+    {
+      "id": "mutual-exclusion",
+      "term": "mutual exclusion",
+      "forms": [
+        "mutual exclusion",
+        "Mutual Exclusion",
+        "Mutual exclusion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Synchronization Primitives",
+      "ukIpa": "/ˈmjuː.tʃu.əl ɪkˈskluː.ʒən/",
+      "usIpa": "/ˈmjuː.tʃu.əl ɪkˈskluː.ʒən/",
+      "enDef": "the concurrency property guaranteeing that at most one thread executes a protected critical section at any instant",
+      "zhDef": "互斥（确保同一时刻至多只有一个线程进入临界区的同步性质）",
+      "example": "A mutex enforces mutual exclusion around shared in-memory balances.",
+      "docQuote": "A mutex (mutual exclusion) ensures that only one thread can execute a critical section at a",
+      "sourceModule": "02-SYNCHRONIZATION-PRIMITIVES"
+    },
+    {
+      "id": "critical-section",
+      "term": "critical section",
+      "forms": [
+        "critical section",
+        "critical sections"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Synchronization Primitives",
+      "ukIpa": "/ˈkrɪt.ɪ.kəl ˈsek.ʃən/",
+      "usIpa": "/ˈkrɪt̬.ɪ.kəl ˈsek.ʃən/",
+      "enDef": "a segment of code that accesses shared mutable state and must not be executed concurrently by multiple threads",
+      "zhDef": "临界区（访问共享可变状态、必须串行互斥执行的代码段）",
+      "example": "Keep critical sections as short as possible and never perform blocking network I/O while holding a mutex.",
+      "docQuote": "A mutex (mutual exclusion) ensures that only one thread can execute a critical section at a",
+      "sourceModule": "02-SYNCHRONIZATION-PRIMITIVES"
+    },
+    {
+      "id": "reentrant-lock",
+      "term": "reentrant lock",
+      "forms": [
+        "Reentrant Lock",
+        "reentrant lock"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Synchronization Primitives",
+      "ukIpa": "/riːˈen.trənt lɒk/",
+      "usIpa": "/riːˈen.trənt lɑːk/",
+      "enDef": "a lock that records its owning thread and recursion depth so the same thread can acquire it repeatedly without self-deadlocking",
+      "zhDef": "可重入锁（允许同一持有线程多次加锁而不自锁死锁的锁）",
+      "example": "Recursive helper methods that share a guard require a reentrant lock rather than a plain mutex.",
+      "docQuote": "An RLock can be acquired multiple times by the **same thread** without deadlocking.",
+      "sourceModule": "02-SYNCHRONIZATION-PRIMITIVES"
+    },
+    {
+      "id": "non-blocking",
+      "term": "non-blocking",
+      "forms": [
+        "Non-blocking",
+        "non-blocking"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Synchronization Primitives",
+      "ukIpa": "/ˌnɒnˈblɒk.ɪŋ/",
+      "usIpa": "/ˌnɑːnˈblɑːk.ɪŋ/",
+      "enDef": "returning immediately with success or failure status rather than suspending the calling thread until a resource frees up",
+      "zhDef": "非阻塞的（不挂起调用线程、立即返回结果或状态）",
+      "example": "Non-blocking lock attempts with short timeouts prevent request handlers from piling up behind a stalled lock.",
+      "docQuote": "\"\"\"Non-blocking attempt to acquire lock with timeout.\"\"\"",
+      "sourceModule": "02-SYNCHRONIZATION-PRIMITIVES"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invariants"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Classic Synchronization Problems",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a logical condition or safety property that must remain true before, during, and after every concurrent state transition",
+      "zhDef": "不变量（系统在任何并发状态转换前后都必须恒成立的约束条件）",
+      "example": "In Dining Philosophers, the key invariant is that no two adjacent philosophers ever hold the same fork simultaneously.",
+      "docQuote": "them from scratch, explain the invariants, and discuss trade-offs between different solutions.",
+      "sourceModule": "03-CLASSIC-PROBLEMS"
+    },
+    {
+      "id": "starve",
+      "term": "starve",
+      "forms": [
+        "starves"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Classic Synchronization Problems",
+      "ukIpa": "/stɑːv/",
+      "usIpa": "/stɑːrv/",
+      "enDef": "to be perpetually denied CPU time or locks while other greedy threads monopolize resources",
+      "zhDef": "饥饿（长期无法获得所需锁或 CPU 资源而无法推进）",
+      "example": "Fair queuing ensures no waiting thread starves even under heavy contention.",
+      "docQuote": "Design a solution where no philosopher starves and no deadlock occurs.",
+      "sourceModule": "03-CLASSIC-PROBLEMS"
+    },
+    {
+      "id": "arbitrator",
+      "term": "arbitrator",
+      "forms": [
+        "Arbitrator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Classic Synchronization Problems",
+      "ukIpa": "/ˈɑː.bɪ.treɪ.tər/",
+      "usIpa": "/ˈɑːr.bə.treɪ.t̬ɚ/",
+      "enDef": "a central coordinator or semaphore that grants permission before threads attempt to acquire multiple shared locks",
+      "zhDef": "仲裁者（统一协调多资源获取许可的中心控制者）",
+      "example": "Introducing a waiter semaphore as an arbitrator limits concurrent eaters to four and guarantees deadlock freedom.",
+      "docQuote": "### Solution 2: Arbitrator (Waiter)",
+      "sourceModule": "03-CLASSIC-PROBLEMS"
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "forms": [
+        "Deadlock",
+        "deadlock",
+        "DEADLOCK"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deadlock, Livelock & Starvation",
+      "ukIpa": "/ˈded.lɒk/",
+      "usIpa": "/ˈded.lɑːk/",
+      "enDef": "a permanent stall in which two or more threads wait indefinitely for resources held by one another",
+      "zhDef": "死锁（多个线程互相持有对方所需资源并永久阻塞的状态）",
+      "example": "Enforcing a global lock-acquisition order breaks circular wait and eliminates deadlock.",
+      "docQuote": "Deadlock occurs if and only if ALL four of the following conditions hold simultaneously.",
+      "sourceModule": "04-DEADLOCK-LIVELOCK-STARVATION"
+    },
+    {
+      "id": "circular-wait",
+      "term": "circular wait",
+      "forms": [
+        "Circular Wait",
+        "circular wait"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deadlock, Livelock & Starvation",
+      "ukIpa": "/ˈsɜː.kjə.lər weɪt/",
+      "usIpa": "/ˈsɝː.kjə.lɚ weɪt/",
+      "enDef": "a closed chain of threads where each thread waits for a lock held by the next thread in the cycle",
+      "zhDef": "循环等待（线程间形成首尾相连的锁等待闭环）",
+      "example": "Resource ordering is the simplest way to prevent circular wait across multiple locks.",
+      "docQuote": "- Requires all four Coffman conditions: mutual exclusion, hold-and-wait, no preemption,",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "hold-and-wait",
+      "term": "hold and wait",
+      "forms": [
+        "Hold and Wait",
+        "hold-and-wait"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Deadlock, Livelock & Starvation",
+      "ukIpa": "/ˌhəʊld ənd ˈweɪt/",
+      "usIpa": "/ˌhoʊld ənd ˈweɪt/",
+      "enDef": "the Coffman condition in which a thread retains ownership of at least one resource while blocking to acquire additional ones",
+      "zhDef": "占有且等待（线程持有已获资源的同时阻塞等待其他资源）",
+      "example": "Acquiring all required locks atomically up front breaks the hold-and-wait condition.",
+      "docQuote": "Thread holds one resource while waiting for another",
+      "sourceModule": "04-DEADLOCK-LIVELOCK-STARVATION"
+    },
+    {
+      "id": "forcibly",
+      "term": "forcibly",
+      "forms": [
+        "forcibly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Deadlock, Livelock & Starvation",
+      "ukIpa": "/ˈfɔː.sə.bli/",
+      "usIpa": "/ˈfɔːr.sə.bli/",
+      "enDef": "by external override rather than voluntary release by the holding thread",
+      "zhDef": "强行地；强制性地",
+      "example": "Mutexes satisfy the no-preemption condition because the OS cannot forcibly strip a lock from a running thread.",
+      "docQuote": "Resources cannot be forcibly taken away",
+      "sourceModule": "04-DEADLOCK-LIVELOCK-STARVATION"
+    },
+    {
+      "id": "reconstruct",
+      "term": "reconstruct sth",
+      "forms": [
+        "Reconstruct"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Deadlock, Livelock & Starvation",
+      "ukIpa": "/ˌriː.kənˈstrʌkt/",
+      "usIpa": "/ˌriː.kənˈstrʌkt/",
+      "enDef": "to trace back parent pointers in a wait-for graph to rebuild the exact sequence of edges forming a deadlock cycle",
+      "zhDef": "重构；还原（回溯还原死锁环路路径）",
+      "example": "When DFS hits a gray node, the detector walks parent pointers to reconstruct the cycle.",
+      "docQuote": "# Found cycle! Reconstruct it.",
+      "sourceModule": "04-DEADLOCK-LIVELOCK-STARVATION"
+    },
+    {
+      "id": "coarse-grained",
+      "term": "coarse-grained",
+      "forms": [
+        "coarse-grained",
+        "Coarse-Grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Thread-Safe Data Structures",
+      "ukIpa": "/ˈkɔːs ɡreɪnd/",
+      "usIpa": "/ˈkɔːrs ɡreɪnd/",
+      "enDef": "using a single broad lock to guard an entire data structure, trading parallel throughput for implementation simplicity",
+      "zhDef": "粗粒度的（用单一全局锁保护整个数据结构、实现简单但并发度较低的）",
+      "example": "A coarse-grained lock around a hash map serializes lookups even when threads touch disjoint keys.",
+      "docQuote": "coarse-grained locking to lock-free designs.",
+      "sourceModule": "05-THREAD-SAFE-DATA-STRUCTURES"
+    },
+    {
+      "id": "fine-grained",
+      "term": "fine-grained",
+      "forms": [
+        "Fine-Grained",
+        "fine-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Thread-Safe Data Structures",
+      "ukIpa": "/ˈfaɪn ɡreɪnd/",
+      "usIpa": "/ˈfaɪn ɡreɪnd/",
+      "enDef": "striping or partitioning locks per bucket, node, or object so disjoint operations proceed in parallel",
+      "zhDef": "细粒度的（按分片、桶或对象分别加锁以提升并发吞吐的）",
+      "example": "Lock striping gives concurrent hash maps fine-grained parallelism across buckets.",
+      "docQuote": "8. [Coarse-Grained vs Fine-Grained Locking](#8-coarse-grained-vs-fine-grained-locking)",
+      "sourceModule": "05-THREAD-SAFE-DATA-STRUCTURES"
+    },
+    {
+      "id": "lock-free",
+      "term": "lock-free",
+      "forms": [
+        "lock-free",
+        "Lock-Free"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Thread-Safe Data Structures",
+      "ukIpa": "/ˈlɒk friː/",
+      "usIpa": "/ˈlɑːk friː/",
+      "enDef": "a non-blocking concurrent algorithm built on atomic CAS loops that guarantees system-wide progress without mutexes",
+      "zhDef": "无锁的（基于原子 CAS 操作实现、无需互斥锁且保证整体推进的）",
+      "example": "A lock-free stack avoids priority inversion and lock contention under extreme core counts.",
+      "docQuote": "6. [Lock-Free Stack (CAS-Based)](#6-lock-free-stack)",
+      "sourceModule": "05-THREAD-SAFE-DATA-STRUCTURES"
+    },
+    {
+      "id": "amortized",
+      "term": "amortized",
+      "forms": [
+        "amortized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Thread-Safe Data Structures",
+      "ukIpa": "/ˈæm.ə.taɪzd/",
+      "usIpa": "/ˈæm.ɚ.taɪzd/",
+      "enDef": "averaged over a long sequence of operations so occasional expensive resizes or copies smooth out to constant cost",
+      "zhDef": "均摊的（将偶发高开销操作分摊到大量操作后的平均复杂度）",
+      "example": "Dynamic array appends run in O(1) amortized time despite periodic reallocations.",
+      "docQuote": "Time complexity: O(1) for put and get (amortized)",
+      "sourceModule": "05-THREAD-SAFE-DATA-STRUCTURES"
+    },
+    {
+      "id": "tie-breaker",
+      "term": "tie-breaker",
+      "forms": [
+        "Tie-breaker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Thread-Safe Data Structures",
+      "ukIpa": "/ˈtaɪ ˌbreɪ.kər/",
+      "usIpa": "/ˈtaɪ ˌbreɪ.kɚ/",
+      "enDef": "a secondary comparison key such as a monotonic sequence number used to order items with equal primary priority",
+      "zhDef": "平局决胜键（主优先级相同时用于决定顺序的次级字段）",
+      "example": "Adding an incrementing sequence number as a tie-breaker preserves FIFO order among equal-priority tasks.",
+      "docQuote": "sequence: int  # Tie-breaker for FIFO order within same priority",
+      "sourceModule": "05-THREAD-SAFE-DATA-STRUCTURES"
+    },
+    {
+      "id": "io-multiplexing",
+      "term": "I/O multiplexing",
+      "forms": [
+        "I/O multiplexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Async Event Loops & I/O",
+      "ukIpa": "/ˌaɪˈəʊ ˌmʌl.tɪˈplek.sɪŋ/",
+      "usIpa": "/ˌaɪˈoʊ ˌmʌl.təˈplek.sɪŋ/",
+      "enDef": "an OS kernel facility (epoll, kqueue, IOCP) enabling a single thread to monitor thousands of sockets simultaneously for readiness",
+      "zhDef": "I/O 多路复用（单线程借助 epoll/kqueue 同时监听成千上万个套接字就绪事件）",
+      "example": "OS I/O multiplexing lets an asyncio event loop serve ten thousand connections in ten megabytes of RAM.",
+      "docQuote": "The event loop uses OS-level I/O multiplexing:",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "structured-concurrency",
+      "term": "structured concurrency",
+      "forms": [
+        "structured concurrency",
+        "Structured Concurrency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Async Event Loops & I/O",
+      "ukIpa": "/ˈstrʌk.tʃəd kənˈkʌr.ən.si/",
+      "usIpa": "/ˈstrʌk.tʃɚd kənˈkɝː.ən.si/",
+      "enDef": "a paradigm tying child task lifetimes strictly to a lexical scope (such as asyncio.TaskGroup) so no background task leaks on exit or error",
+      "zhDef": "结构化并发（将子任务生命周期严格绑定到代码块作用域以防任务泄漏）",
+      "example": "Python 3.11's TaskGroup brings structured concurrency to asyncio by cancelling sibling tasks on failure.",
+      "docQuote": "It covers event loop internals, structured concurrency, backpressure, error handling with",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "pitfall",
+      "term": "pitfall",
+      "forms": [
+        "Pitfalls"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Async Event Loops & I/O",
+      "ukIpa": "/ˈpɪt.fɔːl/",
+      "usIpa": "/ˈpɪt.fɑːl/",
+      "enDef": "a subtle, unexpected trap or common mistake that causes hard-to-spot bugs in async or concurrent code",
+      "zhDef": "常见陷阱；隐蔽隐患",
+      "example": "Calling synchronous requests.get inside an async handler is a classic pitfall that freezes the event loop.",
+      "docQuote": "7. [Common Pitfalls](#7-common-pitfalls)",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "multiplex",
+      "term": "multiplex sth onto sth",
+      "forms": [
+        "multiplexed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ˈmʌl.tɪ.pleks/",
+      "usIpa": "/ˈmʌl.tə.pleks/",
+      "enDef": "to schedule many lightweight user-space goroutines onto a smaller pool of OS kernel threads",
+      "zhDef": "多路复用调度（将大量轻量级协程映射到少量 OS 线程上运行）",
+      "example": "Go's M:N scheduler multiplexes hundreds of thousands of goroutines onto a handful of OS threads.",
+      "docQuote": "Goroutines are Go's lightweight threads. They are multiplexed onto OS threads by Go's",
+      "sourceModule": "07-GO-CONCURRENCY"
+    },
+    {
+      "id": "work-stealing",
+      "term": "work stealing",
+      "forms": [
+        "Work stealing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ˈwɜːk ˌstiː.lɪŋ/",
+      "usIpa": "/ˈwɝːk ˌstiː.lɪŋ/",
+      "enDef": "a load-balancing scheduler optimization where an idle processor pulls runnable goroutines from a busy peer's local queue",
+      "zhDef": "工作窃取（空闲处理器从繁忙同伴的本地队列偷取待运行协程以均衡负载）",
+      "example": "Work stealing keeps all CPU cores busy even when goroutines spawn unevenly.",
+      "docQuote": "P2 <-.->|\"Work stealing when empty\"| P0 & P1",
+      "sourceModule": "07-GO-CONCURRENCY"
+    },
+    {
+      "id": "unbuffered",
+      "term": "unbuffered",
+      "forms": [
+        "Unbuffered",
+        "unbuffered"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ʌnˈbʌf.əd/",
+      "usIpa": "/ʌnˈbʌf.ɚd/",
+      "enDef": "having zero internal queue capacity, forcing sender and receiver to synchronize at the exact moment of handoff",
+      "zhDef": "无缓冲的（发送与接收必须同步握手配对的）",
+      "example": "An unbuffered Go channel acts as both a data pipe and a synchronization barrier.",
+      "docQuote": "// Unbuffered channel: sender blocks until receiver is ready (synchronous)",
+      "sourceModule": "07-GO-CONCURRENCY"
+    },
+    {
+      "id": "goroutine-leak",
+      "term": "goroutine leak",
+      "forms": [
+        "Goroutine Leaks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ˌɡəʊ.ruːˈtiːn liːk/",
+      "usIpa": "/ˌɡoʊ.ruːˈtiːn liːk/",
+      "enDef": "a memory and resource leak caused by spawning goroutines that block forever on unclosed or unread channels",
+      "zhDef": "Goroutine 泄漏（协程因通道永不关闭或无人接收而永久阻塞无法回收）",
+      "example": "Passing a cancellable context prevents goroutine leaks when HTTP clients disconnect early.",
+      "docQuote": "8. [Goroutine Leaks](#8-goroutine-leaks)",
+      "sourceModule": "07-GO-CONCURRENCY"
+    },
+    {
+      "id": "distributed-lock",
+      "term": "distributed lock",
+      "forms": [
+        "Distributed Locks",
+        "distributed lock",
+        "Distributed Lock"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Concurrency & Consensus",
+      "ukIpa": "/dɪˈstrɪb.juː.tɪd lɒk/",
+      "usIpa": "/dɪˈstrɪb.jə.t̬ɪd lɑːk/",
+      "enDef": "a lease-based mutual exclusion primitive coordinated via Redis, etcd, or ZooKeeper across separate machines",
+      "zhDef": "分布式锁（跨机器节点通过外部协调服务实现的互斥租约锁）",
+      "example": "A distributed lock with a bounded TTL prevents a crashed worker from holding a payment lock forever.",
+      "docQuote": "When multiple services need to coordinate access to a shared resource, a distributed lock",
+      "sourceModule": "08-DISTRIBUTED-CONCURRENCY"
+    },
+    {
+      "id": "bridge",
+      "term": "bridge sth to sth",
+      "forms": [
+        "bridges"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distributed Concurrency & Consensus",
+      "ukIpa": "/brɪdʒ/",
+      "usIpa": "/brɪdʒ/",
+      "enDef": "to connect two related domains, showing how single-machine primitives generalize to multi-node systems",
+      "zhDef": "架起桥梁；衔接（将单机并发概念延伸到分布式系统）",
+      "example": "Understanding lease TTLs bridges local mutex intuition to distributed concurrency.",
+      "docQuote": "This file bridges concurrency concepts to distributed systems.",
+      "sourceModule": "08-DISTRIBUTED-CONCURRENCY"
+    },
+    {
+      "id": "consensus",
+      "term": "consensus",
+      "forms": [
+        "consensus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Distributed Concurrency & Consensus",
+      "ukIpa": "/kənˈsen.səs/",
+      "usIpa": "/kənˈsen.səs/",
+      "enDef": "agreement among a majority quorum of independent distributed nodes on a shared state or lock ownership",
+      "zhDef": "分布式共识（多节点就同一状态或锁归属达成多数派一致）",
+      "example": "Redlock requires a majority consensus across five independent Redis instances within the lease window.",
+      "docQuote": "(typically 5) to achieve consensus.",
+      "sourceModule": "08-DISTRIBUTED-CONCURRENCY"
+    },
+    {
+      "id": "deadline",
+      "term": "deadline",
+      "forms": [
+        "deadline"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Distributed Concurrency & Consensus",
+      "ukIpa": "/ˈded.laɪn/",
+      "usIpa": "/ˈded.laɪn/",
+      "enDef": "an absolute wall-clock timestamp after which a lock acquisition or RPC must abort and fail cleanly",
+      "zhDef": "截止时间（操作必须在此绝对时刻前完成或超时的时间上限）",
+      "example": "Checking a monotonic deadline on every retry loop guarantees bounded request latency.",
+      "docQuote": "\"\"\"Try to acquire the lock within timeout seconds.\"\"\"",
+      "sourceModule": "08-DISTRIBUTED-CONCURRENCY"
+    },
+    {
+      "id": "non-deterministic",
+      "term": "non-deterministic",
+      "forms": [
+        "non-deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˌnɒn.dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/ˌnɑːn.dɪˌtɝː.məˈnɪs.tɪk/",
+      "enDef": "producing different outputs across identical runs because thread scheduling order varies unpredictably",
+      "zhDef": "非确定性的（因线程调度时序不可预测而导致结果不稳定的）",
+      "example": "Unsynchronized check-then-act increments produce non-deterministic lost updates under load.",
+      "docQuote": "- The result is non-deterministic",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "bytecode",
+      "term": "bytecode",
+      "forms": [
+        "bytecode"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˈbaɪt.kəʊd/",
+      "usIpa": "/ˈbaɪt.koʊd/",
+      "enDef": "intermediate virtual-machine instructions executed by an interpreter such as CPython",
+      "zhDef": "字节码（解释器虚拟机的中间指令集）",
+      "example": "Even self.count += 1 compiles to three separate bytecode instructions that can interleave between threads.",
+      "docQuote": "# Three bytecode operations: LOAD, ADD, STORE",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "reference-counted",
+      "term": "reference-counted",
+      "forms": [
+        "reference-counted"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˈref.ər.əns ˌkaʊn.tɪd/",
+      "usIpa": "/ˈref.ɚ.əns ˌkaʊn.t̬ɪd/",
+      "enDef": "managing object memory lifetimes by incrementing and decrementing a counter of active pointers to each object",
+      "zhDef": "引用计数的（通过追踪指向对象的引用数量来管理内存释放的）",
+      "example": "Free-threaded Python 3.14t replaces the GIL with biased reference counting and fine-grained object locks.",
+      "docQuote": "- Exists because standard CPython's reference-counted memory management was not historically thread-safe",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "daemon-thread",
+      "term": "daemon thread",
+      "forms": [
+        "daemon thread"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˈdiː.mən θred/",
+      "usIpa": "/ˈdiː.mən θred/",
+      "enDef": "a background thread that does not block process shutdown and is terminated abruptly when all non-daemon threads exit",
+      "zhDef": "守护线程（不阻塞主进程退出、随主线程结束而被强制终止的后台线程）",
+      "example": "Heartbeat monitors often run as daemon threads so they never hang process shutdown.",
+      "docQuote": "- What is a daemon thread? (Killed when main thread exits)",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "check-then-act",
+      "term": "check-then-act",
+      "forms": [
+        "check-then-act"
+      ],
+      "pos": "noun [U] / modifier",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˈtʃek ðen ækt/",
+      "usIpa": "/ˈtʃek ðen ækt/",
+      "enDef": "a classic TOCTOU race pattern where a thread reads a condition and acts on it after another thread has already invalidated it",
+      "zhDef": "先检查后执行竞态（检查与操作之间缺乏原子性导致的并发漏洞）",
+      "example": "Double-checked locking and atomic put-if-absent eliminate check-then-act races.",
+      "docQuote": "# Classic race condition: check-then-act",
+      "sourceModule": "09-INTERVIEW-QUESTIONS"
+    },
+    {
+      "id": "skeleton",
+      "term": "skeleton",
+      "forms": [
+        "skeletons"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Concurrency Models & Foundations",
+      "ukIpa": "/ˈskel.ɪ.tən/",
+      "usIpa": "/ˈskel.ə.t̬ən/",
+      "enDef": "a minimal structural code outline showing key signatures, locks, and control flow without boilerplate",
+      "zhDef": "代码骨架；结构框架",
+      "example": "Practicing clean code skeletons for blocking queues helps you write bug-free solutions under interview time pressure.",
+      "docQuote": "30 curated questions (Easy/Medium/Hard) with key points, follow-ups, code skeletons",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "coarse-to-fine",
+      "term": "bypass",
+      "forms": [
+        "Bypasses",
+        "Bypass"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Concurrency Failure Modes & Python GIL",
+      "ukIpa": "/ˈbaɪ.pɑːs/",
+      "usIpa": "/ˈbaɪ.pæs/",
+      "enDef": "to circumvent a runtime bottleneck such as Python's GIL using separate processes or native extensions",
+      "zhDef": "绕过；避开（通过多进程或原生扩展避开 GIL 限制）",
+      "example": "ProcessPoolExecutor bypasses the GIL to saturate all CPU cores on heavy numerical work.",
+      "docQuote": "(Bypasses Python GIL)",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "backpressure-handling",
+      "term": "backpressure",
+      "forms": [
+        "backpressure",
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Async Event Loops & I/O",
+      "ukIpa": "/ˈbæk.preʃ.ər/",
+      "usIpa": "/ˈbæk.preʃ.ɚ/",
+      "enDef": "applying bounded queues or semaphores in async pipelines so fast producers pause rather than exhausting memory",
+      "zhDef": "背压控制（在异步流水线中通过有界队列或信号量限制上游速率）",
+      "example": "Using asyncio.Queue(maxsize=100) provides natural backpressure between scrapers and DB writers.",
+      "docQuote": "8. [Backpressure Handling](#8-backpressure-handling)",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "offload-blocking",
+      "term": "offload sth to sth",
+      "forms": [
+        "Offload"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Async Event Loops & I/O",
+      "ukIpa": "/ˌɒfˈləʊd/",
+      "usIpa": "/ˌɑːfˈloʊd/",
+      "enDef": "to dispatch synchronous blocking library calls to a thread or process executor so the event loop stays responsive",
+      "zhDef": "卸载；分流（将同步阻塞调用交给线程池执行以免卡死事件循环）",
+      "example": "Always offload legacy synchronous database drivers via run_in_executor inside async endpoints.",
+      "docQuote": "(Offload blocking calls to thread/process pool)",
+      "sourceModule": "06-ASYNC-PROGRAMMING"
+    },
+    {
+      "id": "fan-in-fan-out",
+      "term": "fan-in / fan-out",
+      "forms": [
+        "fan-in/fan-out"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ˈfæn ɪn ˈfæn aʊt/",
+      "usIpa": "/ˈfæn ɪn ˈfæn aʊt/",
+      "enDef": "distributing work from one channel across multiple worker goroutines (fan-out) and merging their result channels back into one (fan-in)",
+      "zhDef": "扇入与扇出（多协程并行分发任务并汇总结果通道的并发模式）",
+      "example": "Go pipelines combine fan-out worker pools with a fan-in collector channel.",
+      "docQuote": "Goroutines, channels, select, sync package, fan-in/fan-out, context, race detector",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "race-detector",
+      "term": "race detector",
+      "forms": [
+        "race detector"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Go Runtime & Channel Patterns",
+      "ukIpa": "/ˈreɪs dɪˌtek.tər/",
+      "usIpa": "/ˈreɪs dɪˌtek.tɚ/",
+      "enDef": "a dynamic analysis runtime flag (go test -race) that instruments memory accesses to catch unsynchronized concurrent reads and writes",
+      "zhDef": "数据竞争检测器（在测试运行期捕获无锁并发读写的诊断工具）",
+      "example": "Running CI suites with Go's race detector catches subtle shared-map mutations before merge.",
+      "docQuote": "Goroutines, channels, select, sync package, fan-in/fan-out, context, race detector",
+      "sourceModule": "00-README"
+    }
+  ]
+}

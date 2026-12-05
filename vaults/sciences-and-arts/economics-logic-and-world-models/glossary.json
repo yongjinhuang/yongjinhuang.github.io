@@ -1,0 +1,915 @@
+{
+  "category": "economics-logic-and-world-models",
+  "title": "Economics, Logic & World Models Glossary",
+  "description": "Cambridge-grade bilingual lexicon of monetary plumbing, ergodicity, game theory, information asymmetry, and multidisciplinary decision logic.",
+  "entries": [
+    {
+      "id": "blindsided",
+      "term": "blindside",
+      "forms": [
+        "blindsided"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Risk & Decision Making",
+      "ukIpa": "/ˈblaɪnd.saɪd/",
+      "usIpa": "/ˈblaɪnd.saɪd/",
+      "enDef": "to catch someone completely unprepared with an unexpected negative event or structural shift",
+      "zhDef": "使猝不及防；打个措手不及",
+      "example": "Engineers who ignore macro interest-rate regimes are often blindsided by sudden hiring freezes.",
+      "docQuote": "Software engineers spend years mastering deterministic formal systems—compilers, consensus protocols, type systems, and ACID transactions—yet routinely get blindsided by layoffs, equity dilution, currency devaluation, failed startups, and organizational dysfunction.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dilution",
+      "term": "dilution",
+      "forms": [
+        "dilution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Equity & Corporate Finance",
+      "ukIpa": "/daɪˈluː.ʃən/",
+      "usIpa": "/daɪˈluː.ʃən/",
+      "enDef": "the reduction in existing shareholders' percentage ownership of a company when new shares or stock options are issued",
+      "zhDef": "股权稀释（增发新股或期权导致原有股东持股比例下降）",
+      "example": "Heavy annual stock-based compensation causes significant dilution unless offset by share buybacks.",
+      "docQuote": "Software engineers spend years mastering deterministic formal systems—compilers, consensus protocols, type systems, and ACID transactions—yet routinely get blindsided by layoffs, equity dilution, currency devaluation, failed startups, and organizational dysfunction.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "reflexivity",
+      "term": "reflexivity",
+      "forms": [
+        "Reflexivity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Market Epistemology",
+      "ukIpa": "/ˌriː.flekˈsɪv.ə.ti/",
+      "usIpa": "/ˌriː.flekˈsɪv.ə.t̬i/",
+      "enDef": "a two-way feedback loop in social systems where participants' beliefs alter market fundamentals, which in turn reshape beliefs",
+      "zhDef": "反身性（市场参与者的预期改变基本面并反过来强化预期的双向反馈）",
+      "example": "George Soros's concept of reflexivity explains how credit bubbles feed on rising collateral valuations.",
+      "docQuote": "In human systems, George Soros's Law of Reflexivity rules: participants' beliefs alter their actions, which mutate the underlying fundamentals, which feed back into beliefs.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ergodic",
+      "term": "ergodic",
+      "forms": [
+        "ergodic",
+        "non-ergodic",
+        "Ergodic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Probability & Risk",
+      "ukIpa": "/ɜːˈɡɒd.ɪk/",
+      "usIpa": "/ɝːˈɡɑː.dɪk/",
+      "enDef": "describing a stochastic system whose average across many parallel ensembles at one moment equals the time average of a single actor over time",
+      "zhDef": "遍历性的（系综平均等于单样本时间平均的随机系统特性）",
+      "example": "Personal wealth is non-ergodic because a single total wipeout permanently halts future compounding.",
+      "docQuote": "A system is ergodic only when the average across many parallel actors at one snapshot equals the sequential time-average of a single actor over time.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "absorbing-barrier",
+      "term": "absorbing barrier",
+      "forms": [
+        "absorbing barriers",
+        "absorbing barrier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Risk & Ruin Theory",
+      "ukIpa": "/əbˈzɔː.bɪŋ ˈbær.i.ər/",
+      "usIpa": "/əbˈzɔːr.bɪŋ ˈber.i.ɚ/",
+      "enDef": "a boundary state in a stochastic process from which the system can never recover or exit once entered, such as bankruptcy or death",
+      "zhDef": "吸收壁（一旦触及便无法恢复或逃离的破产/毁灭边界）",
+      "example": "Avoiding absorbing barriers takes priority over maximizing single-period expected return.",
+      "docQuote": "Wealth, career reputation, startup runway, and physical health are strictly non-ergodic because they contain absorbing barriers (bankruptcy, career-ending ethical breaches, irreversible health collapse) from which $0 \\times \\text{anything} = 0$.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "drawdown",
+      "term": "drawdown",
+      "forms": [
+        "drawdowns",
+        "drawdown"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Portfolio & Risk Management",
+      "ukIpa": "/ˈdrɔː.daʊn/",
+      "usIpa": "/ˈdrɑː.daʊn/",
+      "enDef": "the peak-to-trough percentage decline in the value of an investment or portfolio before a new peak is reached",
+      "zhDef": "回撤（资产净值从最高点跌至最低谷的幅度）",
+      "example": "Cutting severe drawdowns boosts long-run geometric compounding more than chasing volatile spikes.",
+      "docQuote": "Cutting catastrophic drawdowns adds more to your 20-year terminal wealth than chasing speculative upside spikes:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unhedged",
+      "term": "unhedged",
+      "forms": [
+        "unhedged"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Risk Management",
+      "ukIpa": "/ʌnˈhedʒd/",
+      "usIpa": "/ʌnˈhedʒd/",
+      "enDef": "exposed completely to downside risk without an offsetting reserve, insurance, or protective position",
+      "zhDef": "未对冲的（缺乏风险缓冲而完全暴露于下行风险的）",
+      "example": "Never bet your entire liquidity on an unhedged rollout even when expected value looks positive.",
+      "docQuote": "In engineering and life, never bet 100% of your liquidity, reputation, or database availability on a single unhedged rollout—even when $E[X] > 0$.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "survivorship-bias",
+      "term": "survivorship bias",
+      "forms": [
+        "Survivorship Bias"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Epistemic Logic",
+      "ukIpa": "/səˈvaɪ.və.ʃɪp ˌbaɪ.əs/",
+      "usIpa": "/sɚˈvaɪ.vɚ.ʃɪp ˌbaɪ.əs/",
+      "enDef": "the logical error of drawing conclusions only from visible survivors while ignoring failed or missing cases in the denominator",
+      "zhDef": "幸存者偏差（只关注成功幸存样本而忽略沉默失败分母的逻辑谬误）",
+      "example": "Studying only unicorn founders without checking failed startups is a classic case of survivorship bias.",
+      "docQuote": "2. Survivorship Bias (Abraham Wald's Bullet-Hole Inversion)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "posterior-probability",
+      "term": "posterior probability",
+      "forms": [
+        "posterior probability"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Bayesian Statistics",
+      "ukIpa": "/pɒˈstɪə.ri.ər ˌprɒb.əˈbɪl.ə.ti/",
+      "usIpa": "/pɑːˈstɪr.i.ɚ ˌprɑː.bəˈbɪl.ə.t̬i/",
+      "enDef": "the updated probability of a hypothesis after incorporating new evidence with the prior base rate via Bayes' theorem",
+      "zhDef": "后验概率（结合先验基率与新证据后更新的事件概率）",
+      "example": "Even with elite VC backing, the posterior probability of common startup options paying off remains modest.",
+      "docQuote": "Your true posterior probability is:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "illiquid",
+      "term": "illiquid",
+      "forms": [
+        "illiquid"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Finance & Compensation",
+      "ukIpa": "/ɪˈlɪk.wɪd/",
+      "usIpa": "/ɪˈlɪk.wɪd/",
+      "enDef": "not easily or quickly convertible into cash without a substantial loss in value",
+      "zhDef": "缺乏流动性的；难以快速变现的",
+      "example": "Private startup options are illiquid assets that should be heavily discounted relative to cash salary.",
+      "docQuote": "Price your base salary vs. illiquid options accordingly!",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "scar-tissue",
+      "term": "scar tissue",
+      "forms": [
+        "scar tissue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Systems & Institutional Memory",
+      "ukIpa": "/ˈskɑː ˌtɪʃ.uː/",
+      "usIpa": "/ˈskɑːr ˌtɪʃ.uː/",
+      "enDef": "awkward safeguards, rules, or legacy code accumulated in response to painful past failures",
+      "zhDef": "伤疤组织（比喻因历史故障而遗留的防御性代码或制度约束）",
+      "example": "Before deleting a seemingly pointless check, verify whether it is scar tissue from a past outage.",
+      "docQuote": "That \"ugly 80-line regex parser\" in your billing service or a seemingly bureaucratic central-bank reserve requirement is almost always scar tissue from an expensive historical outage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "convex",
+      "term": "convex",
+      "forms": [
+        "Convex"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Risk & Optionality",
+      "ukIpa": "/ˈkɒn.veks/",
+      "usIpa": "/ˈkɑːn.veks/",
+      "enDef": "having an asymmetric payoff profile where potential upside is uncapped while downside loss is strictly bounded",
+      "zhDef": "凸性的（下行损失有限而上行收益无上限的非对称回报结构）",
+      "example": "Building a small B2B product on weekends offers convex optionality with bounded time cost.",
+      "docQuote": "Convex / asymmetric upside (Barbell Strategy): cap maximum downside strictly while taking many low-cost shots at uncapped upside",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "optionality",
+      "term": "optionality",
+      "forms": [
+        "Optionality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Strategy & Finance",
+      "ukIpa": "/ˌɒp.ʃənˈæl.ə.ti/",
+      "usIpa": "/ˌɑːp.ʃənˈæl.ə.t̬i/",
+      "enDef": "the possession of asymmetric rights or choices that allow you to benefit from upside outcomes without being obligated to absorb losses",
+      "zhDef": "选择权；期权性（保有低成本试错并捕获非对称收益的能力）",
+      "example": "Holding cash reserves gives an engineer career optionality during industry downturns.",
+      "docQuote": "10%–15% Convex Uncapped Optionality: Shipping proprietary B2B Micro-SaaS software, publishing high-leverage technical writing/open-source infrastructure, or negotiating liquid/low-strike equity in high-conviction technical platforms—where the maximum loss is capped at bounded time/capital, while the upside scales via power laws without linear labor hours.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "overhang",
+      "term": "overhang",
+      "forms": [
+        "overhang"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Venture Capital & Equity",
+      "ukIpa": "/ˈəʊ.və.hæŋ/",
+      "usIpa": "/ˈoʊ.vɚ.hæŋ/",
+      "enDef": "an excess burden of senior claims, liquidation preferences, or unsold supply that depresses the value of junior claims",
+      "zhDef": "悬压；清算优先权积压（优先股等高级权益对普通股价值的压制）",
+      "example": "A 2x preferred liquidation overhang can leave common employee shares worthless in a modest exit.",
+      "docQuote": "Offer A (Hype Series-B AI Wrapper Startup): Base `USD 135,000` + nominal paper options quoted at `\"USD 120,000/yr\"` based on a 2021-style `45x ARR` valuation (`USD 900M` post-money on `USD 20M` ARR with `35%` gross margin and `2x` preferred liquidation overhang).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fiat-currency",
+      "term": "fiat currency",
+      "forms": [
+        "fiat currencies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Monetary Economics",
+      "ukIpa": "/ˈfiː.æt ˈkʌr.ən.si/",
+      "usIpa": "/ˈfiː.ɑːt ˈkɝː.ən.si/",
+      "enDef": "government-issued money that is not backed by a physical commodity such as gold and derives value from legal tender status and credit",
+      "zhDef": "法定货币（不与黄金挂钩、由国家信用背书的货币）",
+      "example": "Modern fiat currencies expand and contract primarily through commercial bank lending.",
+      "docQuote": "Most software engineers spend 40+ hours a week earning, saving, and pricing equity in fiat currencies without ever inspecting the source code of the monetary system.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "endogenous",
+      "term": "endogenous",
+      "forms": [
+        "Endogenous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Monetary Economics",
+      "ukIpa": "/enˈdɒdʒ.ɪ.nəs/",
+      "usIpa": "/enˈdɑː.dʒə.nəs/",
+      "enDef": "generated from within the internal dynamics of a system rather than injected externally",
+      "zhDef": "内生的（由系统内部机制而非外部强加产生的）",
+      "example": "Broad money supply is largely endogenous because commercial banks create deposits whenever they originate loans.",
+      "docQuote": "1. What Money Actually Is: Endogenous Credit & The Two-Tier Ledger",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "out-of-thin-air",
+      "term": "out of thin air",
+      "forms": [
+        "out of thin air"
+      ],
+      "pos": "idiom",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Monetary Mechanics",
+      "ukIpa": "/ˌaʊt əv θɪn ˈeər/",
+      "usIpa": "/ˌaʊt̬ əv θɪn ˈer/",
+      "enDef": "created suddenly from nothing, without drawing from any pre-existing physical pool",
+      "zhDef": "凭空产生",
+      "example": "When a bank approves a mortgage, it creates new spendable deposit money out of thin air via double-entry bookkeeping.",
+      "docQuote": "Issuing bank credit creates brand-new broad money (`M2`) out of thin air.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "solvent",
+      "term": "solvent",
+      "forms": [
+        "solvent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Banking & Finance",
+      "ukIpa": "/ˈsɒl.vənt/",
+      "usIpa": "/ˈsɑːl.vənt/",
+      "enDef": "having assets whose value exceeds liabilities and being able to meet financial obligations",
+      "zhDef": "有偿付能力的；资可抵债的",
+      "example": "Adequate equity buffers keep a bank solvent even if a fraction of its loan book defaults.",
+      "docQuote": "If commercial real-estate defaults wipe out `USD 5B` of bank equity, the bank must freeze or shrink lending by `USD 50B+` to stay solvent—triggering a credit crunch.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "credit-crunch",
+      "term": "credit crunch",
+      "forms": [
+        "credit crunch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Macroeconomics",
+      "ukIpa": "/ˈkred.ɪt krʌntʃ/",
+      "usIpa": "/ˈkred.ɪt krʌntʃ/",
+      "enDef": "a sudden sharp tightening in the availability of bank loans and credit across an economy",
+      "zhDef": "信贷紧缩（银行突然收紧放贷导致市场流动性骤降）",
+      "example": "Falling collateral values often trigger a credit crunch that starves otherwise healthy businesses of working capital.",
+      "docQuote": "If commercial real-estate defaults wipe out `USD 5B` of bank equity, the bank must freeze or shrink lending by `USD 50B+` to stay solvent—triggering a credit crunch.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "pushing-on-a-string",
+      "term": "push on a string",
+      "forms": [
+        "pushing on a string"
+      ],
+      "pos": "idiom",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Monetary Policy",
+      "ukIpa": "/ˌpʊʃ.ɪŋ ɒn ə ˈstrɪŋ/",
+      "usIpa": "/ˌpʊʃ.ɪŋ ɑːn ə ˈstrɪŋ/",
+      "enDef": "attempting to stimulate borrowing or economic activity with a policy lever that works only for restraint, not for forcing action",
+      "zhDef": "推绳子（比喻在需求不足时降息无法强迫企业和居民借贷）",
+      "example": "When households are focused on paying down debt, cutting policy rates feels like pushing on a string.",
+      "docQuote": "Economists call cutting rates during a debt hangover \"pushing on a string.\"",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "vaporize",
+      "term": "vaporize",
+      "forms": [
+        "vaporizes"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Valuations & Markets",
+      "ukIpa": "/ˈveɪ.pə.raɪz/",
+      "usIpa": "/ˈveɪ.pə.raɪz/",
+      "enDef": "to cause a huge amount of value or capital to disappear rapidly as if turning into gas",
+      "zhDef": "蒸发；瞬间化为乌有",
+      "example": "A 400-basis-point jump in discount rates vaporizes the present value of distant SaaS cash flows.",
+      "docQuote": "Result: Without losing a single customer or missing a single product roadmap milestone, a `400 bps` rise in central bank interest rates mathematically vaporizes `76.2%` (`USD 3.22B -> USD 767M`) of the growth tech company's rational valuation!",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "stagflation",
+      "term": "stagflation",
+      "forms": [
+        "Stagflation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Macroeconomics",
+      "ukIpa": "/stæɡˈfleɪ.ʃən/",
+      "usIpa": "/stæɡˈfleɪ.ʃən/",
+      "enDef": "a painful economic regime combining stagnant or falling real growth with persistent high consumer price inflation",
+      "zhDef": "滞胀（经济增长停滞与高通胀并存的宏观困境）",
+      "example": "During stagflation, central banks face a trap because hiking rates slows growth further while cutting rates fuels inflation.",
+      "docQuote": "3. Inflation, Disinflation, Stagflation & Debt-Deflation Spirals",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "fire-sale",
+      "term": "fire sale",
+      "forms": [
+        "fire sales"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Credit & Asset Markets",
+      "ukIpa": "/ˈfaɪər ˌseɪl/",
+      "usIpa": "/ˈfaɪr ˌseɪl/",
+      "enDef": "the forced sale of assets at heavily discounted prices to raise cash urgently during a crisis",
+      "zhDef": "贱卖；紧急抛售（危机中为回笼资金而大幅折价抛售资产）",
+      "example": "Debt-deflation spirals worsen when leveraged borrowers dump collateral in synchronized fire sales.",
+      "docQuote": "Underwater borrowers dump assets in fire sales -> asset prices fall further -> collateral values breach bank loan covenants -> banks suffer defaults and halt credit -> `M2` contracts -> deeper deflation.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "deleveraging",
+      "term": "deleveraging",
+      "forms": [
+        "Deleveraging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Macroeconomics & Debt Cycles",
+      "ukIpa": "/ˌdiːˈlev.ər.ɪdʒ.ɪŋ/",
+      "usIpa": "/ˌdiːˈlev.ɚ.ɪdʒ.ɪŋ/",
+      "enDef": "the economy-wide or institutional process of paying down debt and reducing financial leverage by selling assets or cutting spending",
+      "zhDef": "去杠杆（通过偿债或抛售资产降低整体负债率的过程）",
+      "example": "During a deflationary deleveraging, long-duration sovereign bonds tend to outperform risk assets.",
+      "docQuote": "4. Deflationary Bust / Deleveraging",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "FX & Financial Markets",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bɪ.trɑːʒ/",
+      "enDef": "the simultaneous exploitation of a price, yield, or purchasing-power discrepancy between two markets for low-risk gain",
+      "zhDef": "套利（利用不同市场间的价差、利差或购买力差异获利）",
+      "example": "Earning a US-scale remote salary while living in a low-cost city is a form of geographic arbitrage.",
+      "docQuote": "Zero friction moving capital globally; currency can swing `15%–30%` over rate cycles (e.g., weak JPY creating massive cost-of-living arbitrage in Tokyo for USD earners).",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "trilemma",
+      "term": "trilemma",
+      "forms": [
+        "Trilemma"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "International Finance",
+      "ukIpa": "/traɪˈlem.ə/",
+      "usIpa": "/traɪˈlem.ə/",
+      "enDef": "a difficult choice among three desirable objectives of which only two can be achieved simultaneously",
+      "zhDef": "三元悖论（三个目标中至多只能同时实现两个的制度约束）",
+      "example": "The Mundell-Fleming FX trilemma explains why pegged currencies cannot set independent domestic interest rates.",
+      "docQuote": "Mundell-Fleming's Impossible Trinity (The FX Trilemma)",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "confiscation",
+      "term": "confiscation",
+      "forms": [
+        "confiscation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Inflation & Purchasing Power",
+      "ukIpa": "/ˌkɒn.fɪsˈkeɪ.ʃən/",
+      "usIpa": "/ˌkɑːn.fɪsˈkeɪ.ʃən/",
+      "enDef": "the seizure or effective stripping away of private wealth or purchasing power",
+      "zhDef": "没收；变相剥夺（通胀对闲置现金购买力的隐性侵蚀）",
+      "example": "Leaving cash idle at 0.2% interest during 3% inflation amounts to slow confiscation of real wealth.",
+      "docQuote": "Guaranteed silent confiscation via inflation",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "reflation",
+      "term": "reflation",
+      "forms": [
+        "Reflation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Macroeconomics",
+      "ukIpa": "/ˌriːˈfleɪ.ʃən/",
+      "usIpa": "/ˌriːˈfleɪ.ʃən/",
+      "enDef": "a deliberate policy or economic phase aimed at reviving growth and raising price levels back up after a slump",
+      "zhDef": "再通胀（政策刺激下经济与物价水平回升的阶段）",
+      "example": "A low fixed-rate mortgage becomes a structural advantage during a multi-year reflation cycle.",
+      "docQuote": "Respect Fixed-Rate Debt in Reflation vs. Variable Debt in Tightening: A low fixed-rate 30-year mortgage (`e.g., 3.0%`) locked before an inflationary cycle is an asset—inflation erodes the real principal while nominal wages rise.",
+      "sourceModule": "01-MONEY-INTEREST-RATES-INFLATION-AND-FX"
+    },
+    {
+      "id": "deceptively",
+      "term": "deceptively",
+      "forms": [
+        "deceptively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Analytical Reasoning",
+      "ukIpa": "/dɪˈsep.tɪv.li/",
+      "usIpa": "/dɪˈsep.tɪv.li/",
+      "enDef": "in a way that appears simpler or less significant than it actually is",
+      "zhDef": "看似……实则不然地；表面上看似",
+      "example": "Thinking at the margin is deceptively simple in theory yet routinely violated in software roadmaps.",
+      "docQuote": "The foundational law of microeconomics is deceptively sharp: rational decisions are always made at the margin—never on historical totals or past averages.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "gold-plating",
+      "term": "gold-plating",
+      "forms": [
+        "Gold-plating"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Engineering Economics",
+      "ukIpa": "/ˌɡəʊldˈpleɪ.tɪŋ/",
+      "usIpa": "/ˌɡoʊldˈpleɪ.t̬ɪŋ/",
+      "enDef": "adding costly extra features or reliability beyond the point where marginal user benefit justifies marginal cost",
+      "zhDef": "镀金式过度工程（超出边际收益平衡点的无谓精雕细琢）",
+      "example": "Chasing five-nines uptime on an internal admin tool is pure gold-plating that wastes engineering capacity.",
+      "docQuote": "Gold-plating beyond the point where $\\text{MB} = \\text{MC}$ is not \"craftsmanship\"—it is destruction of organizational surplus.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "outlay",
+      "term": "outlay",
+      "forms": [
+        "outlays"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Accounting & Economics",
+      "ukIpa": "/ˈaʊt.leɪ/",
+      "usIpa": "/ˈaʊt.leɪ/",
+      "enDef": "an amount of money spent directly on purchasing goods, services, or projects",
+      "zhDef": "直接支出；经费开支",
+      "example": "Explicit cash outlays tell only half the story when senior engineering opportunity cost is ignored.",
+      "docQuote": "Accountants only record explicit outlays (AWS invoices, SaaS vendor bills, salaries).",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "sunk-cost",
+      "term": "sunk cost",
+      "forms": [
+        "sunk cost",
+        "Sunk-Cost"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Microeconomics & Decision Theory",
+      "ukIpa": "/ˌsʌŋk ˈkɒst/",
+      "usIpa": "/ˌsʌŋk ˈkɑːst/",
+      "enDef": "a past expenditure of time, money, or effort that cannot be recovered regardless of future choices",
+      "zhDef": "沉没成本（已发生且无论未来如何选择都无法收回的投入）",
+      "example": "Refusing to retire a broken internal framework because of nine months of work is a textbook sunk-cost error.",
+      "docQuote": "A sunk cost is any time, money, or emotional energy already spent that cannot be recovered regardless of your next choice.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "loss-aversion",
+      "term": "loss aversion",
+      "forms": [
+        "loss aversion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Behavioral Economics",
+      "ukIpa": "/ˈlɒs əˌvɜː.ʒən/",
+      "usIpa": "/ˈlɑːs əˌvɝː.ʒən/",
+      "enDef": "the cognitive tendency to experience the pain of a loss roughly twice as strongly as the pleasure of an equivalent gain",
+      "zhDef": "损失厌恶（人对损失的痛苦感远强于等额收益的愉悦感）",
+      "example": "Loss aversion keeps engineers clinging to obsolete stacks long after an orderly migration makes sense.",
+      "docQuote": "Yet Daniel Kahneman and Amos Tversky's Prospect Theory proved humans experience loss aversion—admitting a loss hurts `approx. 2.0x to 2.5x` more psychologically than an equal gain feels rewarding.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "comparative-advantage",
+      "term": "comparative advantage",
+      "forms": [
+        "Comparative Advantage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Microeconomics & Delegation",
+      "ukIpa": "/kəmˌpær.ə.tɪv ədˈvɑːn.tɪdʒ/",
+      "usIpa": "/kəmˌper.ə.t̬ɪv ədˈvæn.t̬ɪdʒ/",
+      "enDef": "the ability of an actor to perform a task at a lower internal opportunity cost than another actor, even if less efficient in absolute terms",
+      "zhDef": "比较优势（以更低内部机会成本完成某项任务的优势）",
+      "example": "Ricardo's law of comparative advantage proves why a Staff engineer must delegate routine migrations.",
+      "docQuote": "In 1817, economist David Ricardo proved one of the only propositions in social science that is both mathematically undeniable and completely counterintuitive: even when Actor A is strictly superior to Actor B at every single activity, both actors produce *strictly greater total output* when each specializes in the domain of their lowest internal opportunity cost (Comparative Advantage).",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "corollary",
+      "term": "corollary",
+      "forms": [
+        "Corollary"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Logic & Systems",
+      "ukIpa": "/kəˈrɒl.ər.i/",
+      "usIpa": "/ˈkɔːr.ə.ler.i/",
+      "enDef": "a direct logical consequence or practical proposition that follows immediately from a proven principle",
+      "zhDef": "推论；必然结果",
+      "example": "An engineering corollary of comparative advantage is routing routine extraction tasks to smaller, cheaper models.",
+      "docQuote": "AI Agent Architecture Corollary: Never route simple classification, JSON extraction, or boilerplate unit-test scaffolding to a slow, expensive frontier reasoning model just because it scores `2%` higher on raw benchmarks.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "unilaterally",
+      "term": "unilaterally",
+      "forms": [
+        "unilaterally"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Game Theory",
+      "ukIpa": "/ˌjuː.nɪˈlæt.ər.əl.i/",
+      "usIpa": "/ˌjuː.nəˈlæt̬.ɚ.əl.i/",
+      "enDef": "by a single party acting alone without agreement or matching action from other participants",
+      "zhDef": "单方面地",
+      "example": "At a Nash equilibrium, no player can improve their outcome by unilaterally changing strategy.",
+      "docQuote": "A Nash Equilibrium (John Nash, 1950) is a state where no player can increase their own payoff by unilaterally changing their strategy, assuming all other players keep theirs fixed.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "predatory",
+      "term": "predatory",
+      "forms": [
+        "predatory"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Competition & Game Theory",
+      "ukIpa": "/ˈpred.ə.tər.i/",
+      "usIpa": "/ˈpred.ə.tɔːr.i/",
+      "enDef": "seeking to exploit, undercut, or destroy competitors or partners for short-term unilateral gain",
+      "zhDef": "掠夺性的；恶性竞争的",
+      "example": "Predatory strategies underperform in iterated tournaments because they destroy cooperative partners.",
+      "docQuote": "Consider two SaaS competitors (or two microservice teams sharing a finite production database cluster) choosing whether to Cooperate (`C`)—maintain disciplined pricing / respect rate limits—or Defect (`D`)—slash prices in a predatory war / hog connection pools (`Payoff Order: Temptation 5 > Reward 3 > Punishment 1 > Sucker 0`):",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "doormat",
+      "term": "doormat",
+      "forms": [
+        "doormat"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Negotiation & Boundaries",
+      "ukIpa": "/ˈdɔː.mæt/",
+      "usIpa": "/ˈdɔːr.mæt/",
+      "enDef": "a person who allows others to exploit or mistreat them without pushing back",
+      "zhDef": "受气包；任人欺负的人",
+      "example": "Generous Tit-for-Tat starts cooperative yet refuses to act like a doormat when counterparties repeatedly defect.",
+      "docQuote": "Provocable (Enforce Clear Boundaries Immediately): Never confuse kindness with being a doormat.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "free-ride",
+      "term": "free-ride",
+      "forms": [
+        "free-rides"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Game Theory & Incentives",
+      "ukIpa": "/ˌfriːˈraɪd/",
+      "usIpa": "/ˌfriːˈraɪd/",
+      "enDef": "to enjoy the benefits of a shared resource or collective effort without paying a fair share of the cost",
+      "zhDef": "搭便车（只享受集体成果而不承担相应成本）",
+      "example": "Without clear boundaries, a counterparty that free-rides will keep shifting unpaid work onto your team.",
+      "docQuote": "If a vendor, client, or colleague repeatedly free-rides, breaks commitments, or shifts blame, push back immediately and proportionally (require written scope sign-off, upfront milestones, or SLA isolation).",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "retaliate",
+      "term": "retaliate",
+      "forms": [
+        "retaliating"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Game Theory",
+      "ukIpa": "/rɪˈtæl.i.eɪt/",
+      "usIpa": "/rɪˈtæl.i.eɪt/",
+      "enDef": "to respond to an uncooperative or harmful action with a proportional counter-action",
+      "zhDef": "反击；报复",
+      "example": "Noise-tolerant strategies forgive isolated slips while still retaliating against systematic abuse.",
+      "docQuote": "In noisy tournaments, strict `Tit-for-Tat` gets trapped in accidental `D -> D -> D` echo loops; Generous Tit-for-Tat absorbs isolated mistakes with charitable inquiry (*\"Hey, noticed X broke the contract—assuming this was accidental, let's add a CI check\"*) while still retaliating against systematic abuse.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "Orthogonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Metrics & Engineering Design",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "statistically or functionally independent, measuring an unrelated dimension that cannot be gamed by the same shortcut",
+      "zhDef": "正交的；彼此独立的",
+      "example": "Pairing deployment speed with escaped incident rate creates an orthogonal tension metric.",
+      "docQuote": "The cure is Paired Orthogonal Tension Metrics (popularized at Amazon and in DORA research): pair every throughput/efficiency target with a quality/outcomes counter-metric that breaks if the primary metric is gamed!",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "unravel",
+      "term": "unravel",
+      "forms": [
+        "Unravel",
+        "Unraveling"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ʌnˈræv.əl/",
+      "usIpa": "/ʌnˈræv.əl/",
+      "enDef": "to collapse or break down progressively from a coherent equilibrium into failure",
+      "zhDef": "瓦解；崩溃（市场或机制逐步失灵解体）",
+      "example": "Without verifiable quality signals, high-skill talent markets quickly unravel into low-trust lemon markets.",
+      "docQuote": "George Akerlof's Market for Lemons (How Unverified Markets Unravel)",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "adverse-selection",
+      "term": "adverse selection",
+      "forms": [
+        "Adverse Selection",
+        "adversely selected"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Information Economics",
+      "ukIpa": "/ˌæd.vɜːs sɪˈlek.ʃən/",
+      "usIpa": "/ˌæd.vɝːs sɪˈlek.ʃən/",
+      "enDef": "a pre-contractual failure where hidden quality causes a pricing or screening policy to attract the worst counterparties and drive away the best",
+      "zhDef": "逆向选择（签约前因信息不对称导致劣质对象涌入、优质对象退出的现象）",
+      "example": "Flat unlimited GPU plans suffer from adverse selection because heavy scrapers sign up while light users leave.",
+      "docQuote": "Adverse Selection (*Hidden Type Before the Contract*): Your pricing or screening policy accidentally filters *in* the worst counterparties and filters *out* the best.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "moral-hazard",
+      "term": "moral hazard",
+      "forms": [
+        "Moral Hazard"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Information Economics",
+      "ukIpa": "/ˌmɒr.əl ˈhæz.əd/",
+      "usIpa": "/ˌmɔːr.əl ˈhæz.ɚd/",
+      "enDef": "a post-contractual distortion where an actor insulated from downside losses takes excessive risks at another party's expense",
+      "zhDef": "道德风险（签约后因无需承担下行损失而采取冒险或懈怠行为）",
+      "example": "Hourly consulting with no milestone accountability creates moral hazard that drags projects out.",
+      "docQuote": "Moral Hazard (*Hidden Action After the Contract*): Insulating an actor from the downside consequences of their decisions induces reckless risk-taking.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "separating-equilibrium",
+      "term": "separating equilibrium",
+      "forms": [
+        "Separating Equilibrium"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Signaling Theory",
+      "ukIpa": "/ˈsep.ər.eɪ.tɪŋ ˌiː.kwɪˈlɪb.ri.əm/",
+      "usIpa": "/ˈsep.ə.reɪ.t̬ɪŋ ˌiː.kwəˈlɪb.ri.əm/",
+      "enDef": "a market outcome in which high-quality actors distinguish themselves cleanly from imitators using signals too costly for low-quality actors to fake",
+      "zhDef": "分离均衡（高质主体通过高成本可信信号与低质模仿者区分开来的均衡）",
+      "example": "Contractual SLA refund warranties establish a separating equilibrium between reliable and brittle SaaS vendors.",
+      "docQuote": "Nobel laureate Michael Spence proved that a signal ($s$) only creates a Separating Equilibrium if the cost of producing the signal is strictly lower for genuine high-quality actors ($C_{\\text{Plum}}$) than for low-quality imitators ($C_{\\text{Lemon}}$):",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "brain-drain",
+      "term": "brain drain",
+      "forms": [
+        "brain drain"
+      ],
+      "pos": "noun [U/S]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Organizational Economics",
+      "ukIpa": "/ˈbreɪn dreɪn/",
+      "usIpa": "/ˈbreɪn dreɪn/",
+      "enDef": "the departure of the most skilled, experienced, and mobile talent from an organization or region",
+      "zhDef": "人才流失（核心高技能人才的集中出走）",
+      "example": "Rigid mandates during a tight talent market often trigger quiet brain drain among senior architects.",
+      "docQuote": "Top `10%` independent Principal ICs with global remote USD offers resign quietly first; company achieves involuntary headcount trim at the cost of core architectural brain drain.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "pre-mortem",
+      "term": "pre-mortem",
+      "forms": [
+        "Pre-Mortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Decision Logic & Risk",
+      "ukIpa": "/ˌpriːˈmɔː.təm/",
+      "usIpa": "/ˌpriːˈmɔːr.t̬əm/",
+      "enDef": "a proactive risk exercise in which a team imagines a project has already failed catastrophically and works backward to identify and eliminate the causes",
+      "zhDef": "事前验尸（预设项目已彻底失败并倒推致命原因的风险排查法）",
+      "example": "Running a 15-minute inversion pre-mortem before launching a payment service catches missing idempotency keys early.",
+      "docQuote": "Run a 15-minute Inversion Pre-Mortem before finalizing any RFC, startup launch, or financial commitment:",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "forms": [
+        "idempotency",
+        "non-idempotent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the property of an operation whereby executing it multiple times produces the exact same state change as executing it once",
+      "zhDef": "幂等性（同一操作重复执行多次与执行一次效果相同的特性）",
+      "example": "Enforcing database-level idempotency keys prevents duplicate charges during webhook retries.",
+      "docQuote": "Enforce database-level idempotency keys, hard per-request token/timeout caps, jittered exponential backoff, and dead-letter queues on Day 1",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "obsolescence",
+      "term": "obsolescence",
+      "forms": [
+        "obsolescence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Career Strategy & Tech",
+      "ukIpa": "/ˌɒb.səlˈes.əns/",
+      "usIpa": "/ˌɑːb.səˈles.əns/",
+      "enDef": "the state of becoming outdated, no longer needed, or uncompetitive due to technological or market change",
+      "zhDef": "过时；淘汰",
+      "example": "Tying your entire career to a single proprietary framework invites rapid skill obsolescence.",
+      "docQuote": "\"What exact actions guarantee a catastrophic production outage, a dead startup, career obsolescence, and financial ruin—and how do I make those actions structurally impossible today?\"",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    },
+    {
+      "id": "foregone",
+      "term": "foregone",
+      "forms": [
+        "foregone"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Microeconomics",
+      "ukIpa": "/fɔːˈɡɒn/",
+      "usIpa": "/fɔːrˈɡɑːn/",
+      "enDef": "given up or sacrificed by choosing an alternative course of action",
+      "zhDef": "放弃的；牺牲掉的",
+      "example": "True economic cost includes the value of the best foregone engineering project.",
+      "docQuote": "Compare marginal value against marginal cost—including the best foregone alternative—and delegate via Ricardo's Comparative Advantage.",
+      "sourceModule": "02-MICROECONOMICS-GAME-THEORY-AND-MENTAL-MODELS"
+    }
+  ]
+}

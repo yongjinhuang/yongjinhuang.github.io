@@ -1,0 +1,1061 @@
+{
+  "category": "iphone-osmo-pocket3",
+  "title": "iPhone Pro & DJI Osmo Pocket 3 Glossary",
+  "description": "Cambridge-grade bilingual lexicon of optical physics, 3-axis gimbal biomechanics, 32-bit float wireless audio, and public filming psychology.",
+  "entries": [
+    {
+      "id": "activation-energy",
+      "term": "activation energy",
+      "forms": [
+        "activation energy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Workflow & Behavioral Physics",
+      "ukIpa": "/ˌæk.tɪˈveɪ.ʃən ˈen.ə.dʒi/",
+      "usIpa": "/ˌæk.təˈveɪ.ʃən ˈen.ɚ.dʒi/",
+      "enDef": "the minimum initial effort or friction required to start an action or process",
+      "zhDef": "激活能；启动门槛（开始一项行动前所需克服的最小阻力或精力）",
+      "example": "Keeping the camera charged and on your desk lowers the activation energy of filming daily life.",
+      "docQuote": "**The real enemy is activation energy**—the physical, mechanical, and social friction between noticing a meaningful moment and pressing record.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "inversely-proportional",
+      "term": "inversely proportional",
+      "forms": [
+        "inversely proportional"
+      ],
+      "pos": "adjective phrase",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Workflow & Behavioral Physics",
+      "ukIpa": "/ɪnˈvɜːs.li prəˈpɔː.ʃən.əl/",
+      "usIpa": "/ɪnˈvɝːs.li prəˈpɔːr.ʃən.əl/",
+      "enDef": "related in such a way that one quantity decreases as the other increases",
+      "zhDef": "成反比的",
+      "example": "Recording spontaneity is inversely proportional to how long it takes to unpack your gear.",
+      "docQuote": "We can model the probability $P(\\text{capture})$ that you actually record an unrepeatable everyday memory (a rainy walk home, your parents laughing over hotpot, a quiet Sunday morning coffee) as inversely proportional to four compounding friction terms:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "evaporate",
+      "term": "evaporate",
+      "forms": [
+        "evaporate"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Workflow & Behavioral Physics",
+      "ukIpa": "/ɪˈvæp.ə.reɪt/",
+      "usIpa": "/ɪˈvæp.ə.reɪt/",
+      "enDef": "to disappear quickly and completely, especially a feeling, opportunity, or fleeting moment",
+      "zhDef": "（机会、瞬间等）迅速消散；化为乌有",
+      "example": "If you spend thirty seconds balancing a gimbal, a child's spontaneous laugh will evaporate.",
+      "docQuote": "Above 5 seconds, spontaneous human moments evaporate.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "procrastination",
+      "term": "procrastination",
+      "forms": [
+        "procrastination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Workflow & Behavioral Physics",
+      "ukIpa": "/prəˌkræs.tɪˈneɪ.ʃən/",
+      "usIpa": "/proʊˌkræs.təˈneɪ.ʃən/",
+      "enDef": "the act of delaying something that must be done, often because it is tedious or unpleasant",
+      "zhDef": "拖延；拖延症",
+      "example": "Manual audio syncing creates enough friction to trigger weeks of editing procrastination.",
+      "docQuote": "Juggling V90 SD cards, separate external audio recorders that need waveform syncing, and gimbal balancing rituals creates editing procrastination.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "statistically or functionally independent; complementing one another without overlapping in the same role",
+      "zhDef": "正交的；互补且互不重叠的",
+      "example": "A wide gimbal camera and a telephoto smartphone have orthogonal strengths in the field.",
+      "docQuote": "They have **orthogonal strengths** engineered around completely different physical constraints.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "shimmer",
+      "term": "shimmer",
+      "forms": [
+        "shimmer"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ˈʃɪm.ər/",
+      "usIpa": "/ˈʃɪm.ɚ/",
+      "enDef": "a wavering, unstable visual vibration or ghosting artifact in digital video stabilization",
+      "zhDef": "（电子防抖导致的）画面抖动闪烁；拖影颤动",
+      "example": "Electronic stabilization at low shutter speeds produces an unpleasant shimmer around streetlights.",
+      "docQuote": "In an evening street or indoor restaurant where shutter speed drops to `1/48s` or `1/50s`, every footstep creates motion blur *during* the exposure, while EIS digitally shifts the frame to compensate—producing ugly **high-frequency shimmer (\"jello/ghosting trails\")** around streetlights and signage.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "falloff",
+      "term": "falloff",
+      "forms": [
+        "falloff"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ˈfɔːl.ɒf/",
+      "usIpa": "/ˈfɑːl.ɔːf/",
+      "enDef": "the gradual transition from sharp focus or bright illumination into soft blur or shadow",
+      "zhDef": "（焦外或光影的）自然衰减；过渡层次",
+      "example": "Larger sensors create a smoother optical falloff behind close-up subjects.",
+      "docQuote": "At arm's length (45 to 60 cm) or across a dining table, the Pocket 3's physical `9.4mm` focal length (`20mm` full-frame equivalent) at `f/2.0` produces genuine optical falloff behind your face or coffee cup—without computational \"Cinematic Mode\" hair-masking glitches around eyeglasses or chopsticks.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unobtrusively",
+      "term": "unobtrusively",
+      "forms": [
+        "unobtrusively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Public Filming & Composition",
+      "ukIpa": "/ˌʌn.əbˈtruː.sɪv.li/",
+      "usIpa": "/ˌʌn.əbˈtruː.sɪv.li/",
+      "enDef": "in a quiet, discreet way that does not attract unwanted attention or disrupt a setting",
+      "zhDef": "不引人注目地；低调不打扰地",
+      "example": "A palm-sized gimbal sits unobtrusively on a cafe table without alarming nearby guests.",
+      "docQuote": "Pocket 3 sits unobtrusively next to the sugar jar, tracking subtle head movements while DJI Mic 2 captures warm, intimate voice audio over cafe chatter (`15 seconds`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "vignette",
+      "term": "vignette",
+      "forms": [
+        "Vignette",
+        "vignette",
+        "vignettes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "literary",
+      "domain": "Storytelling & Sequencing",
+      "ukIpa": "/vɪnˈjet/",
+      "usIpa": "/vɪnˈjet/",
+      "enDef": "a brief, evocative scene or short descriptive episode that captures a mood or moment",
+      "zhDef": "生活小品；简短而富有画面感的片段",
+      "example": "Three short vignettes of morning coffee are more memorable than ten minutes of aimless footage.",
+      "docQuote": "Follow the **5-Second Vignette Rule**: capture 5–8 clean clips in the first 3 minutes, put the camera away, and be 100% present",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "jarring",
+      "term": "jarring",
+      "forms": [
+        "jarring"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Color Science & Editing",
+      "ukIpa": "/ˈdʒɑː.rɪŋ/",
+      "usIpa": "/ˈdʒɑːr.ɪŋ/",
+      "enDef": "incongruous in a striking or unpleasant way; causing a sudden visual or auditory shock",
+      "zhDef": "刺眼的；突兀不协调的",
+      "example": "Cutting between 24fps and 30fps footage creates a jarring visual stutter.",
+      "docQuote": "Jarring cuts between an iPhone and an Osmo Pocket 3 happen for only three reasons: **mismatched frame rates**, **auto-white-balance drift**, and **clashing contrast/sharpening curves**.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "forms": [
+        "cadence"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Motion & Frame Rate",
+      "ukIpa": "/ˈkeɪ.dəns/",
+      "usIpa": "/ˈkeɪ.dəns/",
+      "enDef": "a regular, rhythmic flow or visual pulse in motion, speech, or editing",
+      "zhDef": "节奏感；帧率韵律",
+      "example": "A 24fps shutter at 1/48s delivers the classic motion cadence of cinema.",
+      "docQuote": "Pick **`24 fps` (`23.976 fps`)** for cinematic personal films, travel essays, and moody storytelling, **OR** pick **`30 fps` (`29.97 fps`)** if 90% of your output goes straight to vertical social platforms (Instagram Reels, Xiaohongshu/RED, YouTube Shorts) where native 60Hz/120Hz phone screens favor 30/60fps cadence.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "culinary",
+      "term": "culinary",
+      "forms": [
+        "culinary",
+        "Culinary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Storytelling & Sequencing",
+      "ukIpa": "/ˈkʌl.ɪ.nər.i/",
+      "usIpa": "/ˈkʌl.ə.ner.i/",
+      "enDef": "connected with cooking, kitchens, or the preparation of food",
+      "zhDef": "烹饪的；美食的",
+      "example": "Close-up steam and sizzling sounds elevate culinary footage immediately.",
+      "docQuote": "By pairing the **iPhone Pro** (already in your trouser pocket 100% of waking hours) with a **DJI Osmo Pocket 3 Creator Combo** (179g, slips into a jacket pocket or 1.5L everyday sling), you cover **95% of real-world personal photography, travel vlogging, culinary recording, and family documentation** while keeping total added carry weight under 500g.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hoard",
+      "term": "hoard",
+      "forms": [
+        "Hoard"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/hɔːd/",
+      "usIpa": "/hɔːrd/",
+      "enDef": "to collect and keep large amounts of something, often without sorting or using it",
+      "zhDef": "囤积；舍不得删地堆积（素材）",
+      "example": "Creators who hoard every accidental floor shot end up with terabytes of unwatchable clutter.",
+      "docQuote": "Cull Immediately, Never Hoard Junk",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bloat",
+      "term": "bloat",
+      "forms": [
+        "bloats"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Data Hygiene & Archiving",
+      "ukIpa": "/bləʊt/",
+      "usIpa": "/bloʊt/",
+      "enDef": "to swell or grow excessively large in size or volume",
+      "zhDef": "膨胀；臃肿暴增",
+      "example": "Unfiltered 4K60 ProRes footage bloats a travel drive in a single afternoon.",
+      "docQuote": "Delete accidental floor shots and failed takes within 24 hours, or a single weekend trip bloats to 180GB of unsearchable noise.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Computational Photography & ISP",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "harsh, fragile, and lacking organic smoothness or tonal flexibility",
+      "zhDef": "生硬脆弱的；（图像）缺乏柔和过渡与宽容度的",
+      "example": "Over-sharpened 8-bit footage looks brittle as soon as you push contrast in grading.",
+      "docQuote": "The iPhone Pro carries one of the most sophisticated multi-camera optical arrays ever miniaturized into a consumer device—yet 90% of people point it on factory defaults and get brittle, overly bright, hyper-sharpened images that scream \"shot on a smartphone.\"",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "neutralize",
+      "term": "neutralize",
+      "forms": [
+        "neutralizes",
+        "neutralize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Computational Photography & ISP",
+      "ukIpa": "/ˈnjuː.trə.laɪz/",
+      "usIpa": "/ˈnuː.trə.laɪz/",
+      "enDef": "to counteract or cancel the effect of an unwanted force or process",
+      "zhDef": "抵消；中和；消除（不良效果）",
+      "example": "Shooting in Apple Log neutralizes the smartphone's aggressive edge sharpening.",
+      "docQuote": "Every technique in this playbook directly neutralizes one or more of those three ISP behaviors.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "discrete",
+      "term": "discrete",
+      "forms": [
+        "discrete"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/dɪˈskriːt/",
+      "usIpa": "/dɪˈskriːt/",
+      "enDef": "individually separate and distinct, rather than continuous",
+      "zhDef": "离散的；各自独立的（镜头模块）",
+      "example": "A smartphone camera array consists of three discrete prime lenses rather than one optical zoom.",
+      "docQuote": "It is three discrete prime cameras (`13mm`, `24mm`, `120mm`) supplemented by lossless center-sensor Quad-Bayer readout modes on the `48MP` main sensor.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "arbitrary",
+      "term": "arbitrary",
+      "forms": [
+        "arbitrary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ˈɑː.bɪ.trər.i/",
+      "usIpa": "/ˈɑːr.bə.trer.i/",
+      "enDef": "chosen by chance or whim rather than based on a physical rule or optical sweet spot",
+      "zhDef": "随意的；任意的",
+      "example": "Avoid zooming to arbitrary pinch values like 3.4x between prime focal lengths.",
+      "docQuote": "Zooming to arbitrary intermediate numbers like `2.4x` or `3.8x` forces the phone to upscale cropped `12MP` pixels—turning fine detail into watercolor mush.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "upscale",
+      "term": "upscale",
+      "forms": [
+        "upscale",
+        "upscaling"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Computational Photography & ISP",
+      "ukIpa": "/ʌpˈskeɪl/",
+      "usIpa": "/ʌpˈskeɪl/",
+      "enDef": "to digitally enlarge a lower-resolution image to fit a higher-resolution output grid",
+      "zhDef": "数字插值放大；超分放大",
+      "example": "Intermediate zoom ratios force the ISP to upscale cropped pixels, smearing fine textures.",
+      "docQuote": "Reads the exact central $4032 \\times 3024$ (`12MP`) unbinned pixel area (`1:1` pixel readout without digital upscaling, though individual `1.22 µm` unbinned pixels gather $4\\times$ less light per pixel in dim interiors).",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "exaggerate",
+      "term": "exaggerate",
+      "forms": [
+        "exaggerate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ɪɡˈzædʒ.ə.reɪt/",
+      "usIpa": "/ɪɡˈzædʒ.ə.reɪt/",
+      "enDef": "to make something appear larger, stronger, or more extreme than it actually is",
+      "zhDef": "夸大；夸张（透视变形）",
+      "example": "Wide-angle lenses exaggerate foreground objects and stretch faces near frame edges.",
+      "docQuote": "Wide lenses exaggerate foreground size and push backgrounds away—terrible for distant architectural geometry, candid street portraits, or isolating mountain layers.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "rationale",
+      "term": "rationale",
+      "forms": [
+        "Rationale"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Camera Configuration",
+      "ukIpa": "/ˌræʃ.əˈnɑːl/",
+      "usIpa": "/ˌræʃ.əˈnæl/",
+      "enDef": "the underlying set of logical reasons or principles explaining a decision",
+      "zhDef": "基本原理；工程依据",
+      "example": "Understanding the engineering rationale behind each setting prevents accidental resets.",
+      "docQuote": "| Menu Path | Setting | Value | Engineering Rationale |",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "clipping",
+      "term": "clipping",
+      "forms": [
+        "clipping",
+        "clip"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Exposure & Color Science",
+      "ukIpa": "/ˈklɪp.ɪŋ/",
+      "usIpa": "/ˈklɪp.ɪŋ/",
+      "enDef": "the irreversible loss of highlight, shadow, or audio waveform detail when a signal exceeds maximum capacity",
+      "zhDef": "过曝裁切；削波失真",
+      "example": "Dialing in -0.5 EV prevents highlight clipping on sunlit clouds and porcelain plates.",
+      "docQuote": "Pulling exposure down by half a stop prevents highlight clipping on skin foreheads, porcelain plates, and clouds, while forcing dark shadows back down to `10–20 IRE` where shadow noise stays invisible and natural chiaroscuro contrast returns.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "chiaroscuro",
+      "term": "chiaroscuro",
+      "forms": [
+        "chiaroscuro"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Lighting & Aesthetics",
+      "ukIpa": "/kiˌɑː.rəˈskʊə.rəʊ/",
+      "usIpa": "/kiˌɑːr.əˈskʊr.oʊ/",
+      "enDef": "the dramatic contrast between light and dark areas in an image, creating depth and mood",
+      "zhDef": "明暗对照法；光影反差层次",
+      "example": "Preserving deep shadows restores natural chiaroscuro to evening cafe scenes.",
+      "docQuote": "Pulling exposure down by half a stop prevents highlight clipping on skin foreheads, porcelain plates, and clouds, while forcing dark shadows back down to `10–20 IRE` where shadow noise stays invisible and natural chiaroscuro contrast returns.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "semantic",
+      "term": "semantic",
+      "forms": [
+        "semantic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Computational Photography & ISP",
+      "ukIpa": "/sɪˈmæn.tɪk/",
+      "usIpa": "/səˈmæn.tɪk/",
+      "enDef": "relating to meaning or object-level recognition (such as distinguishing skin, sky, and foliage)",
+      "zhDef": "语义级的（如智能识别皮肤、天空与背景）",
+      "example": "Photographic Styles apply semantic adjustments to shadows while leaving skin tones intact.",
+      "docQuote": "Unlike a post-capture filter, Photographic Styles execute **inside the semantic ISP pipeline** before HEIF encoding—protecting skin warmth while letting background shadows fall naturally dark without editing a 75MB ProRAW file.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "staccato",
+      "term": "staccato",
+      "forms": [
+        "staccato"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Motion & Frame Rate",
+      "ukIpa": "/stəˈkɑː.təʊ/",
+      "usIpa": "/stəˈkɑː.t̬oʊ/",
+      "enDef": "consisting of sharp, disconnected, abruptly separated beats or frames without smooth flow",
+      "zhDef": "断奏般的；生硬卡顿的（缺乏运动模糊的画面感）",
+      "example": "Shooting at 1/2000s shutter produces staccato motion on fast-moving subjects.",
+      "docQuote": "Step outside into sunshine at `24fps`, and stock iOS spikes the electronic shutter to `1/1500s` or `1/3000s`—freezing every water droplet and hand gesture into brittle, jittery `Saving Private Ryan` staccato motion.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "specular",
+      "term": "specular",
+      "forms": [
+        "specular"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/ˈspek.jʊ.lər/",
+      "usIpa": "/ˈspek.jə.lɚ/",
+      "enDef": "relating to mirror-like reflection of bright light points on glossy or metallic surfaces",
+      "zhDef": "镜面反射的；高光点的",
+      "example": "Set zebras to 95% to catch specular highlights on water before they clip.",
+      "docQuote": "**Zebra**: **`95%`** (warns right before Apple Log specular highlights clip).",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "umbilical",
+      "term": "umbilical",
+      "forms": [
+        "umbilical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Hardware & Rigging",
+      "ukIpa": "/ʌmˈbɪl.ɪ.kəl/",
+      "usIpa": "/ʌmˈbɪl.ɪ.kəl/",
+      "enDef": "resembling a cord connecting a device to an essential external supply or storage unit",
+      "zhDef": "脐带般的（指拖曳外接设备的连接线）",
+      "example": "Recording 10-bit HEVC Log internally eliminates the umbilical SSD cable.",
+      "docQuote": "**Blackmagic Camera** unlocks **Apple Log inside 10-bit HEVC**, shrinking files by **10x** with zero umbilical SSD cable required for everyday `4K24/30` shooting!",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "thermal-throttle"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Hardware & Rigging",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "to intentionally slow down performance or write speed to prevent overheating",
+      "zhDef": "降频限速（因过热而降低写入或运行速度）",
+      "example": "Budget USB drives often thermal-throttle mid-take once their SLC cache fills.",
+      "docQuote": "Cheap thumb drives advertise `1000 MB/s` burst speed, then thermal-throttle to `40 MB/s` after 45 seconds when SLC cache fills—dropping frames mid-take.",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "hijack",
+      "term": "hijack",
+      "forms": [
+        "hijacks"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Camera Configuration",
+      "ukIpa": "/ˈhaɪ.dʒæk/",
+      "usIpa": "/ˈhaɪ.dʒæk/",
+      "enDef": "to seize control of a process or lens selection automatically without user consent",
+      "zhDef": "强行接管；自动劫持（镜头切换）",
+      "example": "In dim interiors, the stock camera app hijacks the 5x button and crops the main sensor instead.",
+      "docQuote": "Subjects closer than `1.0m–1.2m` or dim interiors (iOS hijacks to `1x` digital crop!)",
+      "sourceModule": "01-IPHONE-PRO-PHOTO-AND-VIDEO-TRICKS"
+    },
+    {
+      "id": "twitchy",
+      "term": "twitchy",
+      "forms": [
+        "twitchy"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/ˈtwɪtʃ.i/",
+      "usIpa": "/ˈtwɪtʃ.i/",
+      "enDef": "nervously sensitive; making sudden, jerky micro-movements",
+      "zhDef": "过于敏感的；一惊一乍微抖的",
+      "example": "Setting rotational speed to Slow tames twitchy factory gimbal pans.",
+      "docQuote": "Out of the box, however, the Pocket 3 ships with **over-sharpened consumer defaults, twitchy gimbal pan speed, auto-exposure pumping, and confusing tracking behaviors**.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "damped",
+      "term": "damped",
+      "forms": [
+        "damped"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/dæmpt/",
+      "usIpa": "/dæmpt/",
+      "enDef": "having oscillation or sudden movement smoothly restrained, like a heavy fluid head",
+      "zhDef": "有阻尼感的；平稳缓动的",
+      "example": "Properly tuned gimbal motors feel smoothly damped rather than robotic.",
+      "docQuote": "Configure it properly once on Day 1, and every clip looks damped, organic, and cinema-grade.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "ringing",
+      "term": "ringing",
+      "forms": [
+        "ringing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Computational Photography & ISP",
+      "ukIpa": "/ˈrɪŋ.ɪŋ/",
+      "usIpa": "/ˈrɪŋ.ɪŋ/",
+      "enDef": "spurious dark or bright halo bands appearing along sharp edges due to over-sharpening filters",
+      "zhDef": "（过度锐化产生的）边缘振铃伪影/白边黑边",
+      "example": "Lowering sharpness to -1 eliminates digital edge ringing on tree branches.",
+      "docQuote": "Factory `0` adds harsh digital edge ringing around hair, leaves, and building rooflines.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "smear",
+      "term": "smear",
+      "forms": [
+        "smears",
+        "smear"
+      ],
+      "pos": "verb [T/I] / noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Exposure & Color Science",
+      "ukIpa": "/smɪər/",
+      "usIpa": "/smɪr/",
+      "enDef": "to blur or spread fine texture and motion details into muddy streaks",
+      "zhDef": "涂抹；糊成一片",
+      "example": "Aggressive in-camera noise reduction smears human skin into waxy plastic.",
+      "docQuote": "Factory `0` smears fine skin texture into waxy plastic in dim rooms.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "abruptly",
+      "term": "abruptly",
+      "forms": [
+        "abruptly"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Exposure & Color Science",
+      "ukIpa": "/əˈbrʌpt.li/",
+      "usIpa": "/əˈbrʌpt.li/",
+      "enDef": "suddenly and without a smooth gradual transition",
+      "zhDef": "陡然地；突然断崖式地",
+      "example": "Unlike true log curves, semi-log profiles clip abruptly if overexposed.",
+      "docQuote": "Unlike Sony `S-Log3` (where cinematographers expose `+1.3` to `+1.7 EV` to the right), DJI `D-Log M` allocates most of its 10-bit code values around middle gray and clips highlights abruptly near `95 IRE`.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "fleeting",
+      "term": "fleeting",
+      "forms": [
+        "fleeting"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "literary",
+      "domain": "Storytelling & Sequencing",
+      "ukIpa": "/ˈfliː.tɪŋ/",
+      "usIpa": "/ˈfliː.t̬ɪŋ/",
+      "enDef": "lasting for only a very short time; brief and easy to miss",
+      "zhDef": "转瞬即逝的；短暂的",
+      "example": "Fast startup times let you catch fleeting street interactions before they pass.",
+      "docQuote": "Ensures flipping the screen open instantly points outward to capture fleeting street scenes",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "fumble",
+      "term": "fumble",
+      "forms": [
+        "Fumbling"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Workflow & Behavioral Physics",
+      "ukIpa": "/ˈfʌm.bəl/",
+      "usIpa": "/ˈfʌm.bəl/",
+      "enDef": "to handle controls clumsily or nervously while searching for the right option",
+      "zhDef": "笨拙地摸索；手忙脚乱地摆弄",
+      "example": "Saving custom presets stops you from fumbling with ISO menus in the rain.",
+      "docQuote": "Fumbling with ISO, frame rate, and gimbal modes on a busy sidewalk guarantees missed moments.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "emulate",
+      "term": "emulate",
+      "forms": [
+        "emulate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/ˈem.jʊ.leɪt/",
+      "usIpa": "/ˈem.jə.leɪt/",
+      "enDef": "to imitate or reproduce the behavior and quality of a higher-end system",
+      "zhDef": "模拟；仿效（专业设备的效果）",
+      "example": "Pressing and holding the joystick lock lets you emulate a motorized camera slider.",
+      "docQuote": "Move your arm left, right, up, down, or diagonally to emulate a USD 2,000 mechanical camera slider or jib arm!",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "parallax",
+      "term": "parallax",
+      "forms": [
+        "parallax",
+        "Parallax"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/ˈpær.ə.læks/",
+      "usIpa": "/ˈper.ə.læks/",
+      "enDef": "the apparent shift in relative position between foreground and background objects as the camera moves laterally",
+      "zhDef": "视差（前景与背景因机位移动产生的相对错位感）",
+      "example": "Orbiting a coffee cup while keeping it centered creates rich background parallax.",
+      "docQuote": "Mimics a Hollywood crane jib rising into a grand establishing view with rich foreground parallax.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "singularity",
+      "term": "singularity",
+      "forms": [
+        "singularities"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/ˌsɪŋ.ɡjʊˈlær.ə.ti/",
+      "usIpa": "/ˌsɪŋ.ɡjəˈler.ə.t̬i/",
+      "enDef": "a geometric point where a mechanical axis loses a degree of freedom (gimbal lock)",
+      "zhDef": "奇点（云台轴向重合导致万向节死锁的临界位置）",
+      "example": "Locking pitch prevents gimbal-lock singularities when pointing straight down at a table.",
+      "docQuote": "Locking the trigger prevents the gimbal from hitting pitch gimbal-lock singularities when pointing straight down.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "occlusion",
+      "term": "occlusion",
+      "forms": [
+        "Occlusion"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Storytelling & Sequencing",
+      "ukIpa": "/əˈkluː.ʒən/",
+      "usIpa": "/əˈkluː.ʒən/",
+      "enDef": "the temporary blocking of the camera's view by a foreground object",
+      "zhDef": "遮挡（利用前景物体遮蔽画面实现的无缝转场）",
+      "example": "A foreground occlusion wipe behind a temple pillar hides the cut between locations.",
+      "docQuote": "### Move 5: The Foreground Occlusion Wipe (Invisible Cut)",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "splice",
+      "term": "splice",
+      "forms": [
+        "Splice"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Color Science & Editing",
+      "ukIpa": "/splaɪs/",
+      "usIpa": "/splaɪs/",
+      "enDef": "to join two separate film or video clips seamlessly end to end",
+      "zhDef": "剪接；无缝拼接（两段视频素材）",
+      "example": "Splice the incoming and outgoing clips on the exact frame the pillar fills the screen.",
+      "docQuote": "Splice the two clips on the dark middle frame in your NLE for a seamless time/location jump.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "choke",
+      "term": "choke",
+      "forms": [
+        "choke"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Hardware & Rigging",
+      "ukIpa": "/tʃəʊk/",
+      "usIpa": "/tʃoʊk/",
+      "enDef": "to fail or stall when unable to handle a heavy data rate or workload",
+      "zhDef": "卡死；吞吐阻塞（因写入速度不足而中断录制）",
+      "example": "Slow U1 memory cards choke on 130 Mbps 10-bit 4K60 streams.",
+      "docQuote": "Cheap `U1 / Class 10` cards choke on `130 Mbps` 4K60 10-bit streams and halt recording mid-take.",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "strain",
+      "term": "strain",
+      "forms": [
+        "straining"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Gimbal Mechanics",
+      "ukIpa": "/streɪn/",
+      "usIpa": "/streɪn/",
+      "enDef": "to exert excessive mechanical force on something, risking damage",
+      "zhDef": "使……承受过度负荷；拉伤/损坏（电机）",
+      "example": "Leaving a thick filter attached while powering down risks straining the gimbal motor.",
+      "docQuote": "Thin single-layer magnetic ND or Black Mist filters usually fold flat when the gimbal parks, **but thick rotating VND + CPL combo filters will jam the gimbal arm during power-off parking**, straining the roll motor!",
+      "sourceModule": "02-DJI-OSMO-POCKET-3-COMPLETE-MASTERY"
+    },
+    {
+      "id": "intimate",
+      "term": "intimate",
+      "forms": [
+        "intimate",
+        "Intimate"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Audio & Storytelling",
+      "ukIpa": "/ˈɪn.tɪ.mət/",
+      "usIpa": "/ˈɪn.t̬ə.mət/",
+      "enDef": "having a close, warm, personal atmosphere, especially in voice presence or small spaces",
+      "zhDef": "亲切贴耳的；私密温馨的",
+      "example": "A collar mic 15 cm from your mouth creates an intimate podcast-like presence.",
+      "docQuote": "Viewers will gladly watch slightly grainy handheld footage if the story feels intimate and the voice sounds warm, present, and effortless.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "crackle",
+      "term": "crackle",
+      "forms": [
+        "crackles"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈkræk.əl/",
+      "usIpa": "/ˈkræk.əl/",
+      "enDef": "to make a series of short, sharp snapping or static noises due to distortion",
+      "zhDef": "发出噼啪爆音；产生电流杂音",
+      "example": "Viewers click away immediately when digital clipping crackles on every laugh.",
+      "docQuote": "Conversely, **viewers abandon crystal-clear 4K ProRes video within five seconds** if wind roars across the capsule, espresso machines drown out speech, or digital clipping crackles on every laugh.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "redundant",
+      "term": "redundant",
+      "forms": [
+        "Redundant",
+        "redundant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/rɪˈdʌn.dənt/",
+      "usIpa": "/rɪˈdʌn.dənt/",
+      "enDef": "serving as a duplicate backup so the system continues working if one path fails",
+      "zhDef": "冗余备份的；双保险的",
+      "example": "Internal 32-bit float recording provides a redundant safety net if wireless RF drops out.",
+      "docQuote": "Every time you hit Record on Pocket 3, the Mic 2 TX automatically writes a redundant backup `.WAV` file onto its internal `8 GB` memory (`14 hours` capacity)!",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "ambient",
+      "term": "ambient",
+      "forms": [
+        "ambient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈæm.bi.ənt/",
+      "usIpa": "/ˈæm.bi.ənt/",
+      "enDef": "relating to the surrounding environment, especially background sound or room light",
+      "zhDef": "环境底噪的；周围环境的",
+      "example": "Keep a subtle stereo track of ambient street sound beneath your main voiceover.",
+      "docQuote": "Writes a `-6 dB` padded safety channel (or ambient stereo room track on the Pocket 3's internal 3 mics!) so you have both close-mic voice and stereo street ambience!",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "diaphragm",
+      "term": "diaphragm",
+      "forms": [
+        "diaphragm"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈdaɪ.ə.fræm/",
+      "usIpa": "/ˈdaɪ.ə.fræm/",
+      "enDef": "the thin vibrating membrane inside a microphone capsule that converts sound waves into electrical signals",
+      "zhDef": "（麦克风）振膜",
+      "example": "Even 32-bit float cannot rescue audio if extreme wind physically overloads the microphone diaphragm.",
+      "docQuote": "`32-bit float` eliminates **ADC digital clipping** inside the recorder electronics, *not* physical diaphragm overload of the microphone capsule (`120 dB SPL` limit).",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "droop",
+      "term": "droop",
+      "forms": [
+        "Droop"
+      ],
+      "pos": "noun [U] / verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Audio Engineering",
+      "ukIpa": "/druːp/",
+      "usIpa": "/druːp/",
+      "enDef": "a downward sag or bending under weight",
+      "zhDef": "下垂；耷拉（领口因夹麦而变形）",
+      "example": "Use a magnetic mount inside your shirt to prevent T-shirt collar droop.",
+      "docQuote": "**Defeat \"T-Shirt Collar Droop\"**: Clipping a `28g` rectangular transmitter sideways onto a thin summer cotton t-shirt pulls your neckline down in an awkward V-sag.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "clearance",
+      "term": "clearance",
+      "forms": [
+        "clearance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Audio Engineering",
+      "ukIpa": "/ˈklɪə.rəns/",
+      "usIpa": "/ˈklɪr.əns/",
+      "enDef": "the clear space or gap left between two objects so they do not touch or rub",
+      "zhDef": "间隙；安全余量",
+      "example": "Leave 1 cm of clearance above the mic grille so your jacket zipper never rustles against it.",
+      "docQuote": "Leave `1 cm` of air clearance above the capsule.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "flux",
+      "term": "flux",
+      "forms": [
+        "flux"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/flʌks/",
+      "usIpa": "/flʌks/",
+      "enDef": "the rate of flow of light particles or energy passing through a surface",
+      "zhDef": "通量；光通量",
+      "example": "A 4-stop ND16 filter cuts incoming photon flux to one-sixteenth.",
+      "docQuote": "An ND filter's optical factor reduces incoming photon flux by $2^N$, where $N$ is the number of exposure stops:",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "halation",
+      "term": "halation",
+      "forms": [
+        "halation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Optical & Mechanical Engineering",
+      "ukIpa": "/həˈleɪ.ʃən/",
+      "usIpa": "/həˈleɪ.ʃən/",
+      "enDef": "a soft glowing ring or bloom spreading around bright light sources in film or optical diffusion",
+      "zhDef": "光晕扩散；高光晕影效应",
+      "example": "A 1/4 Black Mist filter adds warm halation around cafe bulbs at night.",
+      "docQuote": "Microscopic black specks suspended inside optical glass scatter a tiny fraction of specular highlight energy into adjacent shadow regions (**halation bloom**) while softening harsh digital micro-contrast on skin pores.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "silhouette",
+      "term": "silhouette",
+      "forms": [
+        "silhouette"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Lighting & Aesthetics",
+      "ukIpa": "/ˌsɪl.uˈet/",
+      "usIpa": "/ˌsɪl.uˈet/",
+      "enDef": "a dark shape or outline of someone or something seen against a much brighter background",
+      "zhDef": "剪影；逆光暗影轮廓",
+      "example": "Sitting with your back to a bright window reduces your face to a dark silhouette.",
+      "docQuote": "Never sit *with your back* to a bright daytime window (turns your face into a dark silhouette or forces blown-out white windows behind you).",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "spotlight-effect",
+      "term": "Spotlight Effect",
+      "forms": [
+        "Spotlight Effect"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Public Filming & Psychology",
+      "ukIpa": "/ˈspɒt.laɪt ɪˈfekt/",
+      "usIpa": "/ˈspɑːt.laɪt ɪˈfekt/",
+      "enDef": "the cognitive bias in which people overestimate how much others notice their appearance or behavior",
+      "zhDef": "聚光灯效应（高估周围路人对自己的关注度）",
+      "example": "Recognizing the Spotlight Effect helps creators film calmly in crowded cafes.",
+      "docQuote": "Social psychologists Thomas Gilovich and Kenneth Savitsky demonstrated the **Spotlight Effect**: humans consistently overestimate the percentage of strangers noticing them by **`300% to 500%`**.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "furtive",
+      "term": "furtive",
+      "forms": [
+        "furtive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Public Filming & Psychology",
+      "ukIpa": "/ˈfɜː.tɪv/",
+      "usIpa": "/ˈfɝː.t̬ɪv/",
+      "enDef": "behaving secretly or nervously as if trying not to be noticed",
+      "zhDef": "鬼祟的；心虚躲闪的",
+      "example": "Furtive glances make passersby far more suspicious than relaxed, open posture.",
+      "docQuote": "People do not stare at cameras; **people stare at nervous, furtive, or performative behavior** (holding a tripod stick stiffly at full arm extension while shouting *\"HEY GUYS WELCOME BACK!\"*).",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "obnoxious",
+      "term": "obnoxious",
+      "forms": [
+        "obnoxious"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Public Filming & Psychology",
+      "ukIpa": "/əbˈnɒk.ʃəs/",
+      "usIpa": "/ɑːbˈnɑːk.ʃəs/",
+      "enDef": "extremely unpleasant, loud, or offensive to people nearby",
+      "zhDef": "讨厌的；喧闹招人反感的",
+      "example": "Speaking softly into a collar mic prevents you from sounding obnoxious in a quiet train car.",
+      "docQuote": "The remaining **5% glance for `0.8 seconds`** purely out of peripheral motion reflex—checking *\"Is this person blocking my path, filming ME without consent, or being loud and obnoxious?\"*—and immediately look away when the answer is *no*.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "contraption",
+      "term": "contraption",
+      "forms": [
+        "contraption"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Hardware & Rigging",
+      "ukIpa": "/kənˈtræp.ʃən/",
+      "usIpa": "/kənˈtræp.ʃən/",
+      "enDef": "an unnecessarily complicated, bulky, or strange-looking piece of mechanical gear",
+      "zhDef": "笨重古怪的装置；繁琐拼装器材",
+      "example": "Heavy dual-handle cages turn a pocket camera into an intimidating 900g contraption.",
+      "docQuote": "Camera brands profit endlessly from selling bulky aluminum cages, suction rigs, and plastic adapters that turn a 179g pocket camera back into an annoying 900g contraption.",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    },
+    {
+      "id": "piecemeal",
+      "term": "piecemeal",
+      "forms": [
+        "piecemeal"
+      ],
+      "pos": "adverb / adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Hardware & Rigging",
+      "ukIpa": "/ˈpiːs.miːl/",
+      "usIpa": "/ˈpiːs.miːl/",
+      "enDef": "done or bought one small piece at a time rather than as a unified whole",
+      "zhDef": "零散地；逐件单买地",
+      "example": "Buying the Creator Combo saves money compared to purchasing accessories piecemeal.",
+      "docQuote": "Saves ~USD 180 vs buying DJI Mic 2 + Battery Handle piecemeal; the Battery Handle also gives proper full-hand grip ergonomics",
+      "sourceModule": "03-WIRELESS-AUDIO-LIGHTING-AND-ACCESSORIES"
+    }
+  ]
+}

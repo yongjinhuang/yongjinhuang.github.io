@@ -1,0 +1,833 @@
+{
+  "category": "ai-coding-tools",
+  "title": "AI Coding Tools Glossary",
+  "description": "Cambridge-grade bilingual lexicon of agentic coding tools, persistent memory hierarchies, lifecycle hooks, subagent orchestration, OS-level sandboxing, and context-window discipline.",
+  "entries": [
+    {
+      "id": "agentic",
+      "term": "agentic",
+      "forms": [
+        "agentic",
+        "Agentic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agentic Architecture",
+      "ukIpa": "/eɪˈdʒen.tɪk/",
+      "usIpa": "/eɪˈdʒen.t̬ɪk/",
+      "enDef": "operating autonomously across multiple steps—reading context, invoking tools, observing outcomes, and iterating toward a goal without constant human prompting",
+      "zhDef": "智能体化的；自主代理式的（能够自主规划、调用工具并闭环迭代的）",
+      "example": "Agentic coding tools differ from inline autocomplete because they can run tests and fix their own compilation errors.",
+      "docQuote": "These tools represent the frontier of agentic software engineering -- autonomous systems that can read, write, test, debug, and deploy code across entire repositories.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "distill",
+      "term": "distill",
+      "forms": [
+        "distills"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/dɪˈstɪl/",
+      "usIpa": "/dɪˈstɪl/",
+      "enDef": "to extract and condense the most essential principles or patterns from a larger body of experience",
+      "zhDef": "提炼；浓缩（从大量实践经验中萃取出核心通用模式）",
+      "example": "The onboarding handbook distills two years of team conventions into a concise checklist.",
+      "docQuote": "3. **Study best practices** -- The comparison guide distills patterns that work across both tools",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "agentic-loop",
+      "term": "agentic loop",
+      "forms": [
+        "agentic loop",
+        "Agentic Loop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agentic Architecture",
+      "ukIpa": "/eɪˈdʒen.tɪk luːp/",
+      "usIpa": "/eɪˈdʒen.t̬ɪk luːp/",
+      "enDef": "the iterative cycle in which a coding agent reasons about a goal, selects and executes a tool, inspects the output, and repeats until completion",
+      "zhDef": "智能体循环（推理—选工具—执行—观察结果并不断迭代直至完成任务的核心闭环）",
+      "example": "The agentic loop continues autonomously until the test suite passes or a permission gate intervenes.",
+      "docQuote": "Claude Code operates in an agentic loop: it reasons about your request, selects tools,",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "auto-compaction",
+      "term": "auto-compaction",
+      "forms": [
+        "Auto-compaction",
+        "Auto-Compaction",
+        "compaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Context Management",
+      "ukIpa": "/ˈɔː.təʊ kəmˈpæk.ʃən/",
+      "usIpa": "/ˈɑː.t̬oʊ kəmˈpæk.ʃən/",
+      "enDef": "the automatic summarization of older conversation history when a context window nears capacity, preserving key decisions and file states",
+      "zhDef": "自动压缩（当上下文窗口接近上限时自动摘要早期对话并保留关键状态与决策）",
+      "example": "Auto-compaction prevents long debugging sessions from hitting hard context-limit errors.",
+      "docQuote": "**Auto-compaction** triggers at ~95% capacity, summarizing older context while preserving",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "checkpoint",
+      "term": "checkpoint",
+      "forms": [
+        "checkpoint",
+        "checkpoints"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Context Management",
+      "ukIpa": "/ˈtʃek.pɔɪnt/",
+      "usIpa": "/ˈtʃek.pɔɪnt/",
+      "enDef": "a saved snapshot of conversation and workspace state to which a developer can rewind if an agent takes a wrong turn",
+      "zhDef": "检查点（记录会话与文件状态的快照点，支持在出错时一键回退）",
+      "example": "If a refactor goes sideways, rewinding to an earlier checkpoint restores both the chat and edited files.",
+      "docQuote": "- `/rewind` -- Restore to a previous checkpoint",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "persistent-instructions",
+      "term": "persistent",
+      "forms": [
+        "persistent",
+        "Persistent"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/pəˈsɪs.tənt/",
+      "usIpa": "/pɚˈsɪs.tənt/",
+      "enDef": "retained across separate sessions or restarts rather than forgotten when a single conversation ends",
+      "zhDef": "持久化的；跨会话保留的（在每次新会话启动时自动加载而非随会话结束丢失的）",
+      "example": "Putting build commands in a persistent instruction file avoids repeating them every morning.",
+      "docQuote": "CLAUDE.md files are markdown files that give Claude persistent instructions. They're loaded",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "verifiable",
+      "term": "verifiable",
+      "forms": [
+        "verifiable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/ˈver.ɪ.faɪ.ə.bəl/",
+      "usIpa": "/ˈver.ə.faɪ.ə.bəl/",
+      "enDef": "capable of being checked objectively through tests, linters, or observable outputs rather than subjective opinion",
+      "zhDef": "可验证的（可通过测试、校验脚本或客观输出加以证实的）",
+      "example": "Verifiable instructions like exact lint commands outperform vague advice such as 'write clean code'.",
+      "docQuote": "**Specificity:** Concrete, verifiable instructions work best:",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "modular",
+      "term": "modular",
+      "forms": [
+        "modular"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/ˈmɒd.jʊ.lər/",
+      "usIpa": "/ˈmɑː.dʒə.lɚ/",
+      "enDef": "structured as separate, self-contained components or rule files that can be loaded or updated independently",
+      "zhDef": "模块化的（拆分为独立、可按需组合与维护的小型单元的）",
+      "example": "Splitting oversized instructions into modular rule files keeps the base context lean.",
+      "docQuote": "For larger projects, organize instructions into modular rule files:",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "scoped",
+      "term": "scoped",
+      "forms": [
+        "scoped",
+        "Scope",
+        "scope"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/skəʊpt/",
+      "usIpa": "/skoʊpt/",
+      "enDef": "restricted in applicability to a specific directory, file pattern, lifecycle, or permission boundary",
+      "zhDef": "限定作用域的（仅在特定目录、文件路径或生命周期内生效的）",
+      "example": "Path-scoped rules load frontend conventions only when the agent edits files under the UI directory.",
+      "docQuote": "Sub-agents can have their own MCP servers, scoped to their lifecycle:",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "accumulate",
+      "term": "accumulate",
+      "forms": [
+        "accumulate"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/əˈkjuː.mjə.leɪt/",
+      "usIpa": "/əˈkjuː.mjə.leɪt/",
+      "enDef": "to gather or build up knowledge, notes, or state gradually over successive sessions",
+      "zhDef": "累积；积淀（随会话推进逐步沉淀项目知识与经验）",
+      "example": "Auto memory lets the coding agent accumulate debugging insights across weeks of repository work.",
+      "docQuote": "Auto memory lets Claude accumulate knowledge across sessions without you writing anything.",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "on-demand",
+      "term": "on demand",
+      "forms": [
+        "on demand"
+      ],
+      "pos": "adverbial phrase",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Skills & Extensibility",
+      "ukIpa": "/ɒn dɪˈmɑːnd/",
+      "usIpa": "/ɑːn dɪˈmɑːnd/",
+      "enDef": "loaded or triggered only when specifically needed for a task rather than preloaded into every session",
+      "zhDef": "按需地（仅在任务需要时才动态加载，而非预先全量常驻内存）",
+      "example": "Detailed topic notes are fetched on demand so they do not bloat the initial system prompt.",
+      "docQuote": "- Detailed notes go into topic files (loaded on demand)",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "reusable",
+      "term": "reusable",
+      "forms": [
+        "reusable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Skills & Extensibility",
+      "ukIpa": "/ˌriːˈjuː.zə.bəl/",
+      "usIpa": "/ˌriːˈjuː.zə.bəl/",
+      "enDef": "packaged so the same workflow, prompt, or script can be invoked repeatedly across tasks and team members",
+      "zhDef": "可复用的（封装后可在不同任务或团队成员间重复调用的）",
+      "example": "Encoding release checklists as reusable skills prevents team members from skipping steps.",
+      "docQuote": "Skills extend Claude's capabilities with reusable instructions and workflows.",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "advisory",
+      "term": "advisory",
+      "forms": [
+        "advisory"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Hooks & Enforcement",
+      "ukIpa": "/ədˈvaɪ.zər.i/",
+      "usIpa": "/ədˈvaɪ.zɚ.i/",
+      "enDef": "serving as non-binding guidance that a model may occasionally overlook, rather than a hard programmatic enforcement",
+      "zhDef": "建议性的；非强制的（仅作为引导提示，不具备代码级硬性拦截保障的）",
+      "example": "Markdown instructions are advisory, whereas pre-tool hooks deterministically block forbidden shell commands.",
+      "docQuote": "lifecycle. Unlike CLAUDE.md instructions (advisory), hooks are deterministic and guaranteed.",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "deterministic-hook",
+      "term": "deterministic",
+      "forms": [
+        "deterministic",
+        "Deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Hooks & Enforcement",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk/",
+      "enDef": "guaranteed to execute identically every time a lifecycle event fires, with zero reliance on model discretion",
+      "zhDef": "确定性的（必然按规则触发执行、不依赖模型主观判断的）",
+      "example": "Deterministic post-tool hooks automatically run Prettier after every file edit.",
+      "docQuote": "- Hooks are deterministic (guaranteed to run), CLAUDE.md is advisory",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "foreground-vs-background",
+      "term": "concurrently",
+      "forms": [
+        "concurrently"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Subagent Orchestration",
+      "ukIpa": "/kənˈkʌr.ənt.li/",
+      "usIpa": "/kənˈkɝː.ənt.li/",
+      "enDef": "running in parallel at the same time as the main thread or other independent tasks",
+      "zhDef": "并发地；并行地（与主会话或其他子任务同时推进而互不阻塞）",
+      "example": "Background subagents execute research tasks concurrently while you continue editing in the main thread.",
+      "docQuote": "- **Background**: Runs concurrently, pre-approved permissions, auto-denies unapproved",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "classifier",
+      "term": "classifier",
+      "forms": [
+        "classifier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Security & Permissions",
+      "ukIpa": "/ˈklæs.ɪ.faɪ.ər/",
+      "usIpa": "/ˈklæs.ə.faɪ.ɚ/",
+      "enDef": "a dedicated model or rule engine that evaluates whether a proposed command or input is safe or hazardous before execution",
+      "zhDef": "分类器（在命令实际执行前评估其风险等级并决定放行或拦截的判别模型）",
+      "example": "A lightweight safety classifier inspects shell commands before auto-mode grants execution.",
+      "docQuote": "A separate classifier model reviews commands before execution, blocking:",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "programmatic",
+      "term": "programmatic",
+      "forms": [
+        "Programmatic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agentic Architecture",
+      "ukIpa": "/ˌprəʊ.ɡrəˈmæt.ɪk/",
+      "usIpa": "/ˌproʊ.ɡrəˈmæt̬.ɪk/",
+      "enDef": "controlled and invoked directly through code or an API rather than manual interactive typing",
+      "zhDef": "编程式的；通过代码接口控制的（由程序脚本而非人工交互驱动的）",
+      "example": "The Agent SDK gives platform teams programmatic control over tool routing and permission callbacks.",
+      "docQuote": "- Programmatic access to Claude Code's tool suite",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "triage",
+      "term": "triage",
+      "forms": [
+        "triage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈtriː.ɑːʒ/",
+      "usIpa": "/ˈtriː.ɑːʒ/",
+      "enDef": "the rapid sorting, prioritization, and initial diagnosis of incoming bug reports, issues, or alerts",
+      "zhDef": "分诊；初步排查与定级（对新提交的缺陷或告警进行快速分类、定位与优先级排序）",
+      "example": "Running headless coding agents in CI automates first-pass issue triage on every new GitHub ticket.",
+      "docQuote": "- Use `claude -p` in GitHub Actions for PR review, issue triage",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "unattended",
+      "term": "unattended",
+      "forms": [
+        "unattended"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "operations",
+      "domain": "Hooks & Enforcement",
+      "ukIpa": "/ˌʌn.əˈten.dɪd/",
+      "usIpa": "/ˌʌn.əˈten.dɪd/",
+      "enDef": "running automatically without a human operator present to click prompts or approve actions",
+      "zhDef": "无人值守的（在无人工实时确认的情况下自动运行于流水线中的）",
+      "example": "Unattended CI jobs must run inside isolated containers with tightly scoped permissions.",
+      "docQuote": "- `--permission-mode auto` for unattended execution",
+      "sourceModule": "01-CLAUDE-CODE"
+    },
+    {
+      "id": "legacy",
+      "term": "legacy",
+      "forms": [
+        "legacy"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈleɡ.ə.si/",
+      "usIpa": "/ˈleɡ.ə.si/",
+      "enDef": "referring to older, long-established codebases or systems that remain in production despite outdated patterns or missing docs",
+      "zhDef": "遗留的；老旧系统的（长期在线运行但缺乏文档或架构陈旧的）",
+      "example": "Coding agents accelerate onboarding onto unfamiliar legacy monorepos by tracing call graphs automatically.",
+      "docQuote": "- **Codebase comprehension**: Understands complex and legacy systems",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "orchestration",
+      "term": "orchestration",
+      "forms": [
+        "orchestration",
+        "orchestrate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Subagent Orchestration",
+      "ukIpa": "/ˌɔː.kɪˈstreɪ.ʃən/",
+      "usIpa": "/ˌɔːr.kəˈstreɪ.ʃən/",
+      "enDef": "the coordinated scheduling, delegation, and aggregation of multiple specialized agents or services toward a shared goal",
+      "zhDef": "编排；协同调度（统筹协调多个专用子智能体或服务分工协作并汇总结果）",
+      "example": "Multi-agent orchestration lets a planner delegate exploration, implementation, and review in parallel.",
+      "docQuote": "- **Multi-agent orchestration**: Spawn specialized subagents for parallel work",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "precedence",
+      "term": "precedence",
+      "forms": [
+        "precedence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Configuration & Governance",
+      "ukIpa": "/ˈpres.ɪ.dəns/",
+      "usIpa": "/ˈpres.ə.dəns/",
+      "enDef": "priority order determining which configuration or instruction file overrides another when settings conflict",
+      "zhDef": "优先级（多层配置或规则发生冲突时决定何者覆盖生效的先后顺序）",
+      "example": "Project-level config files take precedence over global user defaults while respecting enterprise requirements.",
+      "docQuote": "Codex reads settings from multiple layers with clear precedence:",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "analogous",
+      "term": "analogous",
+      "forms": [
+        "analogous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/əˈnæl.ə.ɡəs/",
+      "usIpa": "/əˈnæl.ə.ɡəs/",
+      "enDef": "comparable in role or function to another concept or mechanism despite surface differences",
+      "zhDef": "类似的；功能相当的（尽管实现细节不同但扮演相同角色或机制的）",
+      "example": "Codex's AGENTS.md plays a role analogous to CLAUDE.md in Claude Code.",
+      "docQuote": "analogous to Claude Code's CLAUDE.md but follows a different discovery mechanism.",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "concatenate",
+      "term": "concatenate",
+      "forms": [
+        "concatenate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/kɒnˈkæt.ɪ.neɪt/",
+      "usIpa": "/kɑːnˈkæt̬.ə.neɪt/",
+      "enDef": "to join multiple text files or strings together end-to-end in a defined sequence",
+      "zhDef": "拼接；串联（将多个文本或指令文件按序首尾连接成单一文本流）",
+      "example": "The runner concatenates instruction files from the repository root down to the working directory.",
+      "docQuote": "- Files concatenate from root downward; closer files take precedence",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "override",
+      "term": "override",
+      "forms": [
+        "overrides",
+        "override"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Configuration & Governance",
+      "ukIpa": "/ˌəʊ.vəˈraɪd/",
+      "usIpa": "/ˌoʊ.vɚˈraɪd/",
+      "enDef": "a temporary or higher-priority setting that replaces a default rule without altering the underlying base file",
+      "zhDef": "覆盖项；临时覆写（在不修改基础配置的前提下局部替换默认行为的规则）",
+      "example": "Using an override file lets a developer test local flags without polluting shared git-tracked settings.",
+      "docQuote": "Use for temporary overrides without modifying the base file.",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "friction",
+      "term": "friction",
+      "forms": [
+        "friction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Security & Permissions",
+      "ukIpa": "/ˈfrɪk.ʃən/",
+      "usIpa": "/ˈfrɪk.ʃən/",
+      "enDef": "unnecessary manual steps, interruptions, or approval prompts that slow down a developer's workflow",
+      "zhDef": "摩擦；交互阻力（打断开发心流的多余审批弹窗或繁琐手工步骤）",
+      "example": "Workspace-write mode paired with on-request approvals achieves low-friction automation safely.",
+      "docQuote": "Low-friction automation within safe boundaries.",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "elevated-permissions",
+      "term": "elevated",
+      "forms": [
+        "elevated"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "Security & Permissions",
+      "ukIpa": "/ˈel.ɪ.veɪ.tɪd/",
+      "usIpa": "/ˈel.ə.veɪ.t̬ɪd/",
+      "enDef": "having higher-than-default privileges, such as writing outside the workspace or accessing the network",
+      "zhDef": "提权的；高权限的（超出默认沙箱边界、需要额外审批的特权）",
+      "example": "When a command hits a sandbox denial, the orchestrator can prompt the user for elevated permissions.",
+      "docQuote": "When a sandbox denial is detected, the ToolOrchestrator can request elevated permissions",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "selectively",
+      "term": "selectively",
+      "forms": [
+        "selectively"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Security & Permissions",
+      "ukIpa": "/sɪˈlek.tɪv.li/",
+      "usIpa": "/sɪˈlek.tɪv.li/",
+      "enDef": "deliberately enabling a capability only for specific approved targets rather than globally",
+      "zhDef": "有选择地（仅针对特定白名单目标而非全局开放某项能力）",
+      "example": "Network access remains off by default and is enabled selectively only for package registries.",
+      "docQuote": "By default, `workspace-write` mode blocks network access. Enable selectively:",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "imperative",
+      "term": "imperative",
+      "forms": [
+        "Imperative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Skills & Extensibility",
+      "ukIpa": "/ɪmˈper.ə.tɪv/",
+      "usIpa": "/ɪmˈper.ə.t̬ɪv/",
+      "enDef": "phrased as direct, actionable commands or step-by-step directives telling the agent exactly what to do",
+      "zhDef": "祈使句式的；指令式的（以明确、直接的动作指令而非模糊描述编写的）",
+      "example": "Skill bodies should use imperative instructions with explicit inputs and verification checks.",
+      "docQuote": "**Body:** Imperative instructions with explicit inputs and outputs.",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "implicit",
+      "term": "implicit",
+      "forms": [
+        "Implicit",
+        "implicit"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Skills & Extensibility",
+      "ukIpa": "/ɪmˈplɪs.ɪt/",
+      "usIpa": "/ɪmˈplɪs.ɪt/",
+      "enDef": "triggered automatically based on matching context or intent without the user typing an explicit command",
+      "zhDef": "隐式触发的（无需用户手动输入命令，由模型根据任务语义自动匹配调用的）",
+      "example": "Disable implicit invocation for destructive deployment skills so they only run when explicitly invoked.",
+      "docQuote": "**Implicit:** Codex autonomously selects skills when task matches description",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "opinionated",
+      "term": "opinionated",
+      "forms": [
+        "opinionated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Subagent Orchestration",
+      "ukIpa": "/əˈpɪn.jə.neɪ.tɪd/",
+      "usIpa": "/əˈpɪn.jə.neɪ.t̬ɪd/",
+      "enDef": "designed with strong, explicit defaults and a narrow, well-defined way of working rather than trying to be infinitely flexible",
+      "zhDef": "有主见的；定位鲜明的（具有明确边界与强约束默认行为而非泛泛而谈的）",
+      "example": "Narrow, opinionated subagents produce far more reliable code reviews than generic do-everything prompts.",
+      "docQuote": "- **Keep agents narrow and opinionated**: One clear job per agent",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "scope-drift",
+      "term": "scope drift",
+      "forms": [
+        "scope drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Subagent Orchestration",
+      "ukIpa": "/skəʊp drɪft/",
+      "usIpa": "/skoʊp drɪft/",
+      "enDef": "the tendency of an agent or task to gradually wander beyond its assigned responsibility into unrelated edits",
+      "zhDef": "作用域漂移；越界蔓延（智能体在执行过程中逐渐偏离既定职责、擅自修改无关模块）",
+      "example": "Constraining a reviewer subagent to read-only tools prevents scope drift into unrequested refactoring.",
+      "docQuote": "- **Prevent scope drift**: Instructions should constrain the agent's focus",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "uncommitted",
+      "term": "uncommitted",
+      "forms": [
+        "uncommitted"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˌʌn.kəˈmɪt.ɪd/",
+      "usIpa": "/ˌʌn.kəˈmɪt̬.ɪd/",
+      "enDef": "referring to working-tree file modifications that have not yet been recorded in a Git commit",
+      "zhDef": "未提交的（尚停留在工作区或暂存区、尚未写入 Git 提交历史的改动）",
+      "example": "Running the review preset inspects uncommitted local diffs before you push a branch.",
+      "docQuote": "The `/review` preset activates a dedicated reviewer that assesses diffs, uncommitted changes,",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "auditable",
+      "term": "auditable",
+      "forms": [
+        "auditable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Configuration & Governance",
+      "ukIpa": "/ˈɔː.dɪ.tə.bəl/",
+      "usIpa": "/ˈɑː.dɪ.t̬ə.bəl/",
+      "enDef": "structured and logged so every action, decision, and change can be inspected and verified after the fact",
+      "zhDef": "可审计的（执行过程与变更记录完整留痕、便于事后核查追溯的）",
+      "example": "Deterministic orchestration makes large-scale 500-file migrations auditable across compliance teams.",
+      "docQuote": "- Deterministic execution for auditable rollouts",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "inherit",
+      "term": "inherit",
+      "forms": [
+        "inherit"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Security & Permissions",
+      "ukIpa": "/ɪnˈher.ɪt/",
+      "usIpa": "/ɪnˈher.ɪt/",
+      "enDef": "to automatically receive the same security boundaries, environment restrictions, or permissions from a parent process",
+      "zhDef": "继承（子进程自动沿用父进程的安全沙箱边界与权限约束）",
+      "example": "Every subprocess spawned by the coding agent inherits the parent sandbox restrictions.",
+      "docQuote": "- Commands spawned by Codex inherit sandbox boundaries",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "bounded",
+      "term": "bounded",
+      "forms": [
+        "bounded",
+        "Bounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Subagent Orchestration",
+      "ukIpa": "/ˈbaʊn.dɪd/",
+      "usIpa": "/ˈbaʊn.dɪd/",
+      "enDef": "having clear, finite limits on scope, directory access, or runtime",
+      "zhDef": "有界的；边界明确的（职责范围与资源消耗被严格限定的）",
+      "example": "Delegate bounded exploration or test-running tasks to subagents so the main thread stays uncluttered.",
+      "docQuote": "- **Use subagents** for bounded exploration, testing, or triage",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "iterative-refinement",
+      "term": "iterative refinement",
+      "forms": [
+        "iterative refinement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈɪt.ər.ə.tɪv rɪˈfaɪn.mənt/",
+      "usIpa": "/ˈɪt̬.ɚ.ə.t̬ɪv rɪˈfaɪn.mənt/",
+      "enDef": "improving a solution through repeated small cycles of editing, feedback, and verification",
+      "zhDef": "迭代精炼（通过多轮小步修改、反馈与验证持续打磨方案）",
+      "example": "A single-agent session works best when the task requires tight iterative refinement with user feedback.",
+      "docQuote": "- Single: simple changes, iterative refinement, small scope",
+      "sourceModule": "02-OPENAI-CODEX"
+    },
+    {
+      "id": "pitfall",
+      "term": "pitfall",
+      "forms": [
+        "Pitfalls",
+        "pitfalls"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈpɪt.fɔːl/",
+      "usIpa": "/ˈpɪt.fɑːl/",
+      "enDef": "a hidden trap, common mistake, or subtle hazard that frequently trips up practitioners",
+      "zhDef": "陷阱；常见误区（实践中极易踩坑的隐蔽问题）",
+      "example": "Mixing unrelated tasks in a single long thread is one of the most common agentic workflow pitfalls.",
+      "docQuote": "differences, workflow optimization, and common pitfalls across both tools.",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "pollute",
+      "term": "pollute",
+      "forms": [
+        "polluted"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Context Management",
+      "ukIpa": "/pəˈluːt/",
+      "usIpa": "/pəˈluːt/",
+      "enDef": "to contaminate a context window with failed attempts, stale errors, or irrelevant noise that degrades future reasoning",
+      "zhDef": "污染（上下文中充斥失败尝试与无效报错，从而干扰后续推理质量）",
+      "example": "After three failed corrections, the context is polluted with dead-end hypotheses and should be cleared.",
+      "docQuote": "**Problem:** Correcting the agent 3+ times on the same issue. Context polluted with failures.",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "ruthlessly",
+      "term": "ruthlessly",
+      "forms": [
+        "Ruthlessly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Memory & Instructions",
+      "ukIpa": "/ˈruːθ.ləs.li/",
+      "usIpa": "/ˈruːθ.ləs.li/",
+      "enDef": "decisively and without hesitation, removing anything that does not strictly earn its place",
+      "zhDef": "毫不留情地；大刀阔斧地（果断删减一切冗余、仅保留高价值规则）",
+      "example": "Ruthlessly prune instruction files so the model focuses on non-obvious project invariants.",
+      "docQuote": "**Fix:** Ruthlessly prune. If the agent does it correctly without the instruction, remove it.",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "plausible",
+      "term": "plausible",
+      "forms": [
+        "plausible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈplɔː.zə.bəl/",
+      "usIpa": "/ˈplɑː.zə.bəl/",
+      "enDef": "appearing reasonable, convincing, and syntactically valid at first glance, yet potentially hiding subtle edge-case bugs",
+      "zhDef": "看似合理的；似是而非的（表面正确流利但可能暗藏边界缺陷的）",
+      "example": "Without automated tests, an agent can produce plausible code that silently fails on empty inputs.",
+      "docQuote": "**Problem:** Agent produces plausible code that doesn't handle edge cases.",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "loosen",
+      "term": "loosen",
+      "forms": [
+        "Loosen",
+        "loosen"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Security & Permissions",
+      "ukIpa": "/ˈluː.sən/",
+      "usIpa": "/ˈluː.sən/",
+      "enDef": "to relax strict initial restrictions gradually once a workflow's behavior is well understood",
+      "zhDef": "放宽（在充分验证安全边界后逐步适度放开初始严格权限）",
+      "example": "Start with restrictive sandbox defaults and loosen permissions only for verified commands.",
+      "docQuote": "**Fix:** Start with defaults. Loosen permissions as you understand the workflow.",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "granular",
+      "term": "granular",
+      "forms": [
+        "granular",
+        "fine-grained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Hooks & Enforcement",
+      "ukIpa": "/ˈɡræn.jə.lər/",
+      "usIpa": "/ˈɡræn.jə.lɚ/",
+      "enDef": "operating at a detailed, fine-grained level such as individual tool invocations rather than coarse session boundaries",
+      "zhDef": "细粒度的（可精确控制到单次工具调用或具体文件路径层级的）",
+      "example": "Lifecycle hooks provide granular inspection of every tool call before it executes.",
+      "docQuote": "- Claude Code is more granular (per-tool hooks); Codex is more boundary-focused (sandbox-first)",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "paradigm",
+      "term": "paradigm",
+      "forms": [
+        "paradigm"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Agentic Architecture",
+      "ukIpa": "/ˈpær.ə.daɪm/",
+      "usIpa": "/ˈper.ə.daɪm/",
+      "enDef": "a fundamental architectural model or mental framework shaping how a system enforces rules or executes work",
+      "zhDef": "范式；根本模式（决定系统设计与治理方式的底层思维框架）",
+      "example": "Migrating from per-tool hooks to OS-level approval policies requires rethinking your security paradigm.",
+      "docQuote": "- Hooks → Approval policies (different paradigm, requires rethinking)",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    },
+    {
+      "id": "pilot",
+      "term": "pilot",
+      "forms": [
+        "pilot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "operations",
+      "domain": "Engineering Workflows",
+      "ukIpa": "/ˈpaɪ.lət/",
+      "usIpa": "/ˈpaɪ.lət/",
+      "enDef": "a small-scale initial rollout with a selected group of engineers to evaluate tooling before organization-wide adoption",
+      "zhDef": "试点（在全员推广前先由小规模核心团队试行验证的阶段）",
+      "example": "Running a two-week pilot with eight engineers revealed which MCP integrations mattered most.",
+      "docQuote": "- Evaluate both tools with a pilot group (5-10 engineers)",
+      "sourceModule": "03-COMPARISON-AND-BEST-PRACTICES"
+    }
+  ]
+}

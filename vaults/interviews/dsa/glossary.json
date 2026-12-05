@@ -1,0 +1,915 @@
+{
+  "category": "dsa",
+  "title": "Data Structures & Algorithms Glossary",
+  "description": "Cambridge-grade bilingual lexicon of algorithmic patterns, asymptotic complexity, graph traversals, dynamic programming, and Python data structure idioms.",
+  "entries": [
+    {
+      "id": "know-cold",
+      "term": "know sth cold",
+      "forms": [
+        "Know these cold"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Interview Preparation",
+      "ukIpa": "/ˌnəʊ ˈkəʊld/",
+      "usIpa": "/ˌnoʊ ˈkoʊld/",
+      "enDef": "to have memorized or mastered facts so thoroughly that you can recall them instantly without hesitation",
+      "zhDef": "烂熟于心；倒背如流",
+      "example": "You should know the time and space complexities of standard heap and graph operations cold.",
+      "docQuote": "Every solution includes time and space analysis. Know these cold.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "negate",
+      "term": "negate",
+      "forms": [
+        "negate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Heaps & Priority Queues",
+      "ukIpa": "/nɪˈɡeɪt/",
+      "usIpa": "/nɪˈɡeɪt/",
+      "enDef": "to reverse the arithmetic sign of a number (positive to negative or vice versa) to simulate a max-heap using a min-heap",
+      "zhDef": "取反；变号（如将数值取负以用最小堆模拟最大堆）",
+      "example": "Because Python's heapq only provides a min-heap, negate values before pushing to build a max-heap.",
+      "docQuote": "heapq is a min-heap; for max-heap, negate values",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "adjacent and unbroken in sequence without any gaps between elements",
+      "zhDef": "连续的；相邻不断的（无间隔子数组或子串）",
+      "example": "Sliding window algorithms operate on contiguous subarrays or substrings rather than arbitrary subsequences.",
+      "docQuote": "A sliding window maintains a \"window\" (contiguous subarray) that expands or contracts.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "cumulative",
+      "term": "cumulative",
+      "forms": [
+        "cumulative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/ˈkjuː.mjə.lə.tɪv/",
+      "usIpa": "/ˈkjuː.mjə.lə.t̬ɪv/",
+      "enDef": "increasing progressively by successive additions of preceding elements",
+      "zhDef": "累积的；累加的",
+      "example": "Storing cumulative prefix sums lets you answer any range-sum query in O(1) time.",
+      "docQuote": "A prefix sum array stores cumulative sums, enabling O(1) range sum queries after O(n) preprocessing.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "preprocessing",
+      "term": "preprocessing",
+      "forms": [
+        "preprocessing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/ˌpriːˈprəʊ.ses.ɪŋ/",
+      "usIpa": "/ˌpriːˈprɑː.ses.ɪŋ/",
+      "enDef": "an initial computation pass over input data to build an auxiliary index or table that speeds up subsequent queries",
+      "zhDef": "预处理",
+      "example": "Spending O(n) time on prefix-sum preprocessing makes repeated interval queries instantaneous.",
+      "docQuote": "A prefix sum array stores cumulative sums, enabling O(1) range sum queries after O(n) preprocessing.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "complement",
+      "term": "complement",
+      "forms": [
+        "complement"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/ˈkɒm.plɪ.mənt/",
+      "usIpa": "/ˈkɑːm.plə.mənt/",
+      "enDef": "the paired value needed to reach a target sum or complete a whole (such as target minus num in Two Sum)",
+      "zhDef": "补数；互补值",
+      "example": "At each element, check whether its complement target - num already exists in the hash map.",
+      "docQuote": "complement = target - num",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "in-place",
+      "term": "in-place",
+      "forms": [
+        "in-place"
+      ],
+      "pos": "adjective / adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Linked Lists & Pointers",
+      "ukIpa": "/ˌɪnˈpleɪs/",
+      "usIpa": "/ˌɪnˈpleɪs/",
+      "enDef": "modifying a data structure directly using O(1) extra memory without allocating a separate copy",
+      "zhDef": "原地的（仅用常数额外空间直接修改原数据结构）",
+      "example": "Reversing a linked list iteratively rewires pointers in-place with O(1) auxiliary space.",
+      "docQuote": "The key techniques are the dummy node trick, fast-slow pointers (Floyd's algorithm), and in-place reversal.",
+      "sourceModule": "02-LINKED-LISTS"
+    },
+    {
+      "id": "arbitrary",
+      "term": "arbitrary",
+      "forms": [
+        "arbitrary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Linked Lists & Pointers",
+      "ukIpa": "/ˈɑː.bɪ.trər.i/",
+      "usIpa": "/ˈɑːr.bə.trer.i/",
+      "enDef": "chosen at random or without restriction to a specific fixed position",
+      "zhDef": "任意的；不限位置的",
+      "example": "Unlike arrays, linked lists take O(n) time to reach an arbitrary middle position.",
+      "docQuote": "Insert/delete at arbitrary position: O(n) to find, O(1) to splice",
+      "sourceModule": "02-LINKED-LISTS"
+    },
+    {
+      "id": "splice",
+      "term": "splice",
+      "forms": [
+        "splice"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Linked Lists & Pointers",
+      "ukIpa": "/splaɪs/",
+      "usIpa": "/splaɪs/",
+      "enDef": "to insert or join nodes into a linked sequence by re-linking adjacent pointers in O(1) time",
+      "zhDef": "拼接；插入连接（通过修改指针将节点接入链表）",
+      "example": "Once you hold the predecessor pointer, splicing a new node into a doubly linked list is O(1).",
+      "docQuote": "Insert/delete at arbitrary position: O(n) to find, O(1) to splice",
+      "sourceModule": "02-LINKED-LISTS"
+    },
+    {
+      "id": "sentinel",
+      "term": "sentinel",
+      "forms": [
+        "sentinel"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Linked Lists & Pointers",
+      "ukIpa": "/ˈsen.tɪ.nəl/",
+      "usIpa": "/ˈsen.t̬ə.nəl/",
+      "enDef": "a dummy boundary node placed at the start or end of a structure to eliminate null-head edge cases",
+      "zhDef": "哨兵节点（用于简化边界判断的哑节点）",
+      "example": "Attaching a sentinel node before the head avoids special-case branching when deleting the first node.",
+      "docQuote": "A dummy (sentinel) node simplifies edge cases by eliminating special handling for the head.",
+      "sourceModule": "02-LINKED-LISTS"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic",
+        "monotonically"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Stacks & Queues",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "consistently non-decreasing or non-increasing in value without reversing direction",
+      "zhDef": "单调的（始终递增或递减的）",
+      "example": "A monotonic decreasing stack finds the next greater element for every index in O(n) total time.",
+      "docQuote": "The key advanced pattern here is the monotonic stack -- a stack that maintains elements in sorted order.",
+      "sourceModule": "03-STACKS-QUEUES"
+    },
+    {
+      "id": "violate",
+      "term": "violate",
+      "forms": [
+        "violate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Stacks & Queues",
+      "ukIpa": "/ˈvaɪ.ə.leɪt/",
+      "usIpa": "/ˈvaɪ.ə.leɪt/",
+      "enDef": "to break or fail to satisfy a required invariant, ordering rule, or constraint",
+      "zhDef": "违反；破坏（单调性或约束条件）",
+      "example": "Before pushing a new element, pop all stack items that violate the monotonic invariant.",
+      "docQuote": "When you push a new element, you pop all elements that violate the monotonic property.",
+      "sourceModule": "03-STACKS-QUEUES"
+    },
+    {
+      "id": "iterative",
+      "term": "iterative",
+      "forms": [
+        "iterative",
+        "iteratively"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Trees & Traversals",
+      "ukIpa": "/ˈɪt.ər.ə.tɪv/",
+      "usIpa": "/ˈɪt̬.ə.reɪ.tɪv/",
+      "enDef": "implemented using explicit loops and stacks or queues rather than recursive function calls",
+      "zhDef": "迭代的；循环实现的",
+      "example": "Iterative tree traversal with an explicit stack avoids call-stack overflow on skewed trees.",
+      "docQuote": "Recursion is typically cleaner, but iterative solutions avoid stack overflow on deep trees.",
+      "sourceModule": "04-TREES"
+    },
+    {
+      "id": "serialize",
+      "term": "serialize",
+      "forms": [
+        "serialize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Trees & Traversals",
+      "ukIpa": "/ˈsɪə.ri.ə.laɪz/",
+      "usIpa": "/ˈsɪr.i.ə.laɪz/",
+      "enDef": "to convert an in-memory data structure such as a tree into a flat string or byte sequence for storage or transmission",
+      "zhDef": "序列化（将树或对象编码为线性字符串以便存储或传输）",
+      "example": "Preorder traversal with null markers makes it easy to serialize and reconstruct a binary tree.",
+      "docQuote": "Preorder | Root, Left, Right | Copy/serialize a tree",
+      "sourceModule": "04-TREES"
+    },
+    {
+      "id": "strictly",
+      "term": "strictly",
+      "forms": [
+        "strictly"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Trees & Traversals",
+      "ukIpa": "/ˈstrɪkt.li/",
+      "usIpa": "/ˈstrɪkt.li/",
+      "enDef": "rigorously and without allowing equality or exceptions (e.g., strictly less than rather than less than or equal)",
+      "zhDef": "严格地（不包含相等情况）",
+      "example": "In a standard BST, every node in the left subtree must be strictly less than the root.",
+      "docQuote": "All nodes in the left subtree have values strictly less than the root",
+      "sourceModule": "04-TREES"
+    },
+    {
+      "id": "ascending",
+      "term": "ascending",
+      "forms": [
+        "ascending"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Trees & Traversals",
+      "ukIpa": "/əˈsen.dɪŋ/",
+      "usIpa": "/əˈsen.dɪŋ/",
+      "enDef": "arranged from smallest to largest value in increasing order",
+      "zhDef": "升序的；从小到大排列的",
+      "example": "An inorder traversal of a valid binary search tree visits keys in sorted ascending order.",
+      "docQuote": "BST inorder traversal yields elements in sorted ascending order.",
+      "sourceModule": "04-TREES"
+    },
+    {
+      "id": "versatile",
+      "term": "versatile",
+      "forms": [
+        "versatile"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Graphs & Search",
+      "ukIpa": "/ˈvɜː.sə.taɪl/",
+      "usIpa": "/ˈvɝː.sə.t̬əl/",
+      "enDef": "adaptable and capable of modeling or solving a wide variety of different problems",
+      "zhDef": "用途广泛的；灵活多变的",
+      "example": "Graphs are a versatile abstraction for dependencies, social networks, and shortest-path routing.",
+      "docQuote": "Graphs are one of the most versatile and frequently tested topics in coding interviews.",
+      "sourceModule": "05-GRAPHS"
+    },
+    {
+      "id": "adjacency",
+      "term": "adjacency",
+      "forms": [
+        "Adjacency",
+        "adjacent"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Graphs & Search",
+      "ukIpa": "/əˈdʒeɪ.sən.si/",
+      "usIpa": "/əˈdʒeɪ.sən.si/",
+      "enDef": "the relationship between two vertices or cells that are directly connected by an edge or share a boundary",
+      "zhDef": "邻接；相邻关系",
+      "example": "For sparse graphs, an adjacency list uses O(V + E) space instead of O(V^2).",
+      "docQuote": "Adjacency List (most common in interviews):",
+      "sourceModule": "05-GRAPHS"
+    },
+    {
+      "id": "sparse",
+      "term": "sparse",
+      "forms": [
+        "Sparse"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Graphs & Search",
+      "ukIpa": "/spɑːs/",
+      "usIpa": "/spɑːrs/",
+      "enDef": "having relatively few edges or non-zero entries compared to the maximum possible number",
+      "zhDef": "稀疏的（边数远小于顶点数平方的）",
+      "example": "Most real-world road and dependency graphs are sparse, making adjacency lists ideal.",
+      "docQuote": "Adjacency List | O(V+E) | O(degree) | O(1) | Sparse graphs",
+      "sourceModule": "05-GRAPHS"
+    },
+    {
+      "id": "dense",
+      "term": "dense",
+      "forms": [
+        "dense",
+        "Dense"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Graphs & Search",
+      "ukIpa": "/dens/",
+      "usIpa": "/dens/",
+      "enDef": "having edges between almost every pair of vertices, approaching V^2 total edges",
+      "zhDef": "稠密的（边数接近顶点数平方的）",
+      "example": "An adjacency matrix shines on dense graphs where O(1) edge existence checks matter.",
+      "docQuote": "Adjacency Matrix (use when graph is dense or you need O(1) edge lookup):",
+      "sourceModule": "05-GRAPHS"
+    },
+    {
+      "id": "exhaustive",
+      "term": "exhaustive",
+      "forms": [
+        "exhaustive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Graphs & Search",
+      "ukIpa": "/ɪɡˈzɔː.stɪv/",
+      "usIpa": "/ɪɡˈzɑː.stɪv/",
+      "enDef": "thoroughly exploring every possible path, state, or combination without omitting any case",
+      "zhDef": "穷举的；详尽无遗的",
+      "example": "DFS combined with backtracking performs an exhaustive search over valid candidate configurations.",
+      "docQuote": "Backtracking/exhaustive search",
+      "sourceModule": "05-GRAPHS"
+    },
+    {
+      "id": "memoization",
+      "term": "memoization",
+      "forms": [
+        "memoization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˌmem.əʊ.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌmem.oʊ.əˈzeɪ.ʃən/",
+      "enDef": "an optimization technique that caches the return values of recursive subproblem calls so each state is computed at most once",
+      "zhDef": "记忆化（缓存递归子问题结果以避免重复计算）",
+      "example": "Top-down memoization with @lru_cache turns exponential recursion into polynomial time.",
+      "docQuote": "Learn to identify the state, write the recurrence, and choose between top-down (memoization) and bottom-up (tabulation).",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "tabulation",
+      "term": "tabulation",
+      "forms": [
+        "tabulation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˌtæb.jəˈleɪ.ʃən/",
+      "usIpa": "/ˌtæb.jəˈleɪ.ʃən/",
+      "enDef": "a bottom-up dynamic programming approach that iteratively fills an array or table from base cases upward",
+      "zhDef": "制表法；自底向上填表法",
+      "example": "Bottom-up tabulation eliminates recursion stack overhead and simplifies rolling-array space optimization.",
+      "docQuote": "choose between top-down (memoization) and bottom-up (tabulation).",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "recurrence",
+      "term": "recurrence",
+      "forms": [
+        "recurrence",
+        "Recurrence"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/rɪˈkʌr.əns/",
+      "usIpa": "/rɪˈkɝː.əns/",
+      "enDef": "an equation or rule that expresses the solution to a problem state in terms of smaller subproblem states",
+      "zhDef": "递推关系；状态转移方程",
+      "example": "Write down the state definition and recurrence relation before coding any DP loop.",
+      "docQuote": "Write the recurrence: How does the current state relate to smaller states?",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "substructure",
+      "term": "substructure",
+      "forms": [
+        "substructure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˈsʌbˌstrʌk.tʃər/",
+      "usIpa": "/ˈsʌbˌstrʌk.tʃɚ/",
+      "enDef": "the property whereby an optimal solution to a problem can be constructed from optimal solutions to its subproblems",
+      "zhDef": "子结构（如最优子结构性质）",
+      "example": "Both dynamic programming and greedy algorithms require optimal substructure.",
+      "docQuote": "Every DP problem has overlapping subproblems and optimal substructure.",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "overlapping",
+      "term": "overlapping",
+      "forms": [
+        "overlapping"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˌəʊ.vəˈlæp.ɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈlæp.ɪŋ/",
+      "enDef": "sharing common subproblems or intersecting ranges with another interval or computation",
+      "zhDef": "重叠的；交叉重复的",
+      "example": "Sorting intervals by start time lets you merge all overlapping intervals in a single linear pass.",
+      "docQuote": "Every DP problem has overlapping subproblems and optimal substructure.",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "trivial",
+      "term": "trivial",
+      "forms": [
+        "trivial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˈtrɪv.i.əl/",
+      "usIpa": "/ˈtrɪv.i.əl/",
+      "enDef": "of a base case or subproblem, so small or simple that its answer is known immediately without further recursion",
+      "zhDef": "平凡的；可直接求解的（边界条件）",
+      "example": "Base cases handle trivial inputs such as an empty array or a single-node tree.",
+      "docQuote": "Identify base cases: What are the trivial subproblems?",
+      "sourceModule": "06-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "deceptively",
+      "term": "deceptively",
+      "forms": [
+        "deceptively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Binary Search",
+      "ukIpa": "/dɪˈsep.tɪv.li/",
+      "usIpa": "/dɪˈsep.tɪv.li/",
+      "enDef": "appearing much simpler or easier than it actually is in practice",
+      "zhDef": "看似……实则不然地；极具迷惑性地",
+      "example": "Binary search looks deceptively easy until subtle off-by-one boundary bugs cause infinite loops.",
+      "docQuote": "Binary search is deceptively simple but notoriously tricky to get right.",
+      "sourceModule": "07-BINARY-SEARCH"
+    },
+    {
+      "id": "notoriously",
+      "term": "notoriously",
+      "forms": [
+        "notoriously"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Binary Search",
+      "ukIpa": "/nəʊˈtɔː.ri.əs.li/",
+      "usIpa": "/noʊˈtɔːr.i.əs.li/",
+      "enDef": "widely known for being problematic, difficult, or prone to errors",
+      "zhDef": "出了名地；众所周知（易出错）地",
+      "example": "Boundary conditions in rotated-array binary search are notoriously bug-prone without disciplined templates.",
+      "docQuote": "Binary search is deceptively simple but notoriously tricky to get right.",
+      "sourceModule": "07-BINARY-SEARCH"
+    },
+    {
+      "id": "off-by-one",
+      "term": "off-by-one",
+      "forms": [
+        "Off-by-one"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Binary Search",
+      "ukIpa": "/ˌɒf.baɪˈwʌn/",
+      "usIpa": "/ˌɑːf.baɪˈwʌn/",
+      "enDef": "a logic error in loop bounds or array indexing where a counter or pointer is shifted by exactly one position",
+      "zhDef": "差一错误（边界条件多算或少算 1 的经典错误）",
+      "example": "Using half-open intervals [left, right) consistently prevents off-by-one mistakes.",
+      "docQuote": "Off-by-one errors in boundary conditions are the most common source of bugs.",
+      "sourceModule": "07-BINARY-SEARCH"
+    },
+    {
+      "id": "pivot",
+      "term": "pivot",
+      "forms": [
+        "pivot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Binary Search",
+      "ukIpa": "/ˈpɪv.ət/",
+      "usIpa": "/ˈpɪv.ət/",
+      "enDef": "a designated element or index around which an array is rotated or partitioned",
+      "zhDef": "枢轴；旋转基准点",
+      "example": "In a rotated sorted array, one half around mid is guaranteed not to contain the pivot.",
+      "docQuote": "A sorted array is rotated at an unknown pivot. Find the target's index in O(log n).",
+      "sourceModule": "07-BINARY-SEARCH"
+    },
+    {
+      "id": "tie-breaking",
+      "term": "tie-breaking",
+      "forms": [
+        "Tie-breaking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Heaps & Priority Queues",
+      "ukIpa": "/ˈtaɪˌbreɪ.kɪŋ/",
+      "usIpa": "/ˈtaɪˌbreɪ.kɪŋ/",
+      "enDef": "a secondary comparison rule used to order two elements when their primary sort keys are equal",
+      "zhDef": "平局决胜规则；主键相同时的次级比较规则",
+      "example": "Adding a monotonic counter to heap tuples provides deterministic tie-breaking and avoids TypeErrors.",
+      "docQuote": "Tie-breaking: If priorities are equal, Python compares the next element.",
+      "sourceModule": "08-HEAPS-PRIORITY-QUEUES"
+    },
+    {
+      "id": "extreme",
+      "term": "extreme",
+      "forms": [
+        "extreme"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Heaps & Priority Queues",
+      "ukIpa": "/ɪkˈstriːm/",
+      "usIpa": "/ɪkˈstriːm/",
+      "enDef": "the maximum or minimum value at the outer boundary of a dataset",
+      "zhDef": "极值的（最大或最小的）",
+      "example": "Heaps excel when a streaming algorithm repeatedly pops the extreme element in O(log n).",
+      "docQuote": "stream-based problems where you continuously need the extreme element.",
+      "sourceModule": "08-HEAPS-PRIORITY-QUEUES"
+    },
+    {
+      "id": "pruning",
+      "term": "pruning",
+      "forms": [
+        "pruning",
+        "Pruning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backtracking & Search",
+      "ukIpa": "/ˈpruː.nɪŋ/",
+      "usIpa": "/ˈpruː.nɪŋ/",
+      "enDef": "discarding invalid or suboptimal branches of a search tree early before exploring their subtrees",
+      "zhDef": "剪枝（提前终止不可能产生有效解的搜索分支）",
+      "example": "Sorting candidates first enables duplicate-skipping and early-termination pruning.",
+      "docQuote": "The key to efficiency is pruning -- eliminating branches early.",
+      "sourceModule": "09-BACKTRACKING"
+    },
+    {
+      "id": "incrementally",
+      "term": "incrementally",
+      "forms": [
+        "incrementally"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Backtracking & Search",
+      "ukIpa": "/ˌɪŋ.krəˈmen.təl.i/",
+      "usIpa": "/ˌɪŋ.krəˈmen.t̬əl.i/",
+      "enDef": "step by step in small, successive additions rather than all at once",
+      "zhDef": "逐步地；增量式地",
+      "example": "Backtracking builds candidate solutions incrementally and undoes each choice upon returning.",
+      "docQuote": "Backtracking is a systematic way to explore all possible solutions by building candidates incrementally",
+      "sourceModule": "09-BACKTRACKING"
+    },
+    {
+      "id": "abandon",
+      "term": "abandon",
+      "forms": [
+        "abandoning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Backtracking & Search",
+      "ukIpa": "/əˈbæn.dən/",
+      "usIpa": "/əˈbæn.dən/",
+      "enDef": "to stop pursuing a candidate path or partial solution once it violates constraints",
+      "zhDef": "放弃；舍弃（当前无效搜索路径）",
+      "example": "As soon as a partial path exceeds the target sum, abandon that branch immediately.",
+      "docQuote": "abandoning (\"backtracking\" from) candidates as soon as they cannot lead to a valid solution.",
+      "sourceModule": "09-BACKTRACKING"
+    },
+    {
+      "id": "permutation",
+      "term": "permutation",
+      "forms": [
+        "Permutations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Backtracking & Search",
+      "ukIpa": "/ˌpɜː.mjʊˈteɪ.ʃən/",
+      "usIpa": "/ˌpɝː.mjəˈteɪ.ʃən/",
+      "enDef": "an ordered arrangement of all elements in a set where sequence order matters",
+      "zhDef": "排列（考虑元素先后顺序的所有可能组合）",
+      "example": "Generating all permutations of n distinct integers takes O(n * n!) time.",
+      "docQuote": "Permutations | All orderings | Pick any unused element",
+      "sourceModule": "09-BACKTRACKING"
+    },
+    {
+      "id": "consecutive",
+      "term": "consecutive",
+      "forms": [
+        "consecutive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Backtracking & Search",
+      "ukIpa": "/kənˈsek.jə.tɪv/",
+      "usIpa": "/kənˈsek.jə.t̬ɪv/",
+      "enDef": "following one immediately after another in uninterrupted order",
+      "zhDef": "连续的；紧邻的",
+      "example": "After sorting, skip consecutive equal elements at the same recursion depth to avoid duplicate subsets.",
+      "docQuote": "Skip duplicates: Sort the input and skip consecutive equal elements",
+      "sourceModule": "09-BACKTRACKING"
+    },
+    {
+      "id": "excel-at",
+      "term": "excel at sth",
+      "forms": [
+        "excel at"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Tries & Bit Manipulation",
+      "ukIpa": "/ɪkˈsel æt/",
+      "usIpa": "/ɪkˈsel æt/",
+      "enDef": "to perform exceptionally well at a particular task or workload",
+      "zhDef": "擅长；在……方面表现卓越",
+      "example": "Tries excel at prefix matching and autocomplete queries where hash sets must scan every word.",
+      "docQuote": "They excel at prefix matching, autocomplete, and dictionary lookups.",
+      "sourceModule": "10-TRIES-ADVANCED"
+    },
+    {
+      "id": "wildcard",
+      "term": "wildcard",
+      "forms": [
+        "Wildcard",
+        "wildcard"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Tries & Bit Manipulation",
+      "ukIpa": "/ˈwaɪld.kɑːd/",
+      "usIpa": "/ˈwaɪld.kɑːrd/",
+      "enDef": "a special placeholder character (such as '.' or '*') that can match any character or sequence in a search pattern",
+      "zhDef": "通配符",
+      "example": "Supporting wildcard '.' search in a dictionary is straightforward via recursive DFS over trie children.",
+      "docQuote": "Use a trie when: prefix matching, autocomplete, wildcard search, or building words character by character.",
+      "sourceModule": "10-TRIES-ADVANCED"
+    },
+    {
+      "id": "feasible",
+      "term": "feasible",
+      "forms": [
+        "feasible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Tries & Bit Manipulation",
+      "ukIpa": "/ˈfiː.zə.bəl/",
+      "usIpa": "/ˈfiː.zə.bəl/",
+      "enDef": "possible and practical to accomplish within given time or resource constraints",
+      "zhDef": "可行的；行得通的",
+      "example": "Wildcard matching over a trie is feasible, whereas a hash set cannot prune invalid prefixes.",
+      "docQuote": "Wildcard search | O(26^m) but feasible | Impossible efficiently",
+      "sourceModule": "10-TRIES-ADVANCED"
+    },
+    {
+      "id": "sequentially",
+      "term": "sequentially",
+      "forms": [
+        "sequentially"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Tries & Bit Manipulation",
+      "ukIpa": "/sɪˈkwen.ʃəl.i/",
+      "usIpa": "/sɪˈkwen.ʃəl.i/",
+      "enDef": "one after another in a connected, step-by-step order",
+      "zhDef": "按顺序地；依次相连地",
+      "example": "In Word Search II, words are formed by moving through sequentially adjacent grid cells.",
+      "docQuote": "find all words that can be formed by sequentially adjacent cells (no cell reused per word).",
+      "sourceModule": "10-TRIES-ADVANCED"
+    },
+    {
+      "id": "dominate",
+      "term": "dominate",
+      "forms": [
+        "dominated"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Intervals & Greedy",
+      "ukIpa": "/ˈdɒm.ɪ.neɪt/",
+      "usIpa": "/ˈdɑː.mɪ.neɪt/",
+      "enDef": "to account for the asymptotically largest term in a time or space complexity expression",
+      "zhDef": "主导；在复杂度中占支配地位",
+      "example": "Sorting takes O(n log n) and therefore dominates the linear O(n) merge pass.",
+      "docQuote": "Time: O(n log n) -- dominated by sorting",
+      "sourceModule": "11-INTERVALS-GREEDY"
+    },
+    {
+      "id": "sweep-line",
+      "term": "sweep line",
+      "forms": [
+        "Sweep line"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Intervals & Greedy",
+      "ukIpa": "/ˈswiːp laɪn/",
+      "usIpa": "/ˈswiːp laɪn/",
+      "enDef": "an algorithmic technique that sorts interval start and end events chronologically and tracks active count as a conceptual line sweeps across them",
+      "zhDef": "扫描线算法（按时间顺序处理区间起止事件的经典技巧）",
+      "example": "A sweep line over sorted start and end timestamps computes peak concurrent meeting rooms in O(n log n).",
+      "docQuote": "Meeting rooms (max overlap) | Start/end events | Sweep line with events",
+      "sourceModule": "11-INTERVALS-GREEDY"
+    },
+    {
+      "id": "contraction",
+      "term": "contraction",
+      "forms": [
+        "contraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/kənˈtræk.ʃən/",
+      "usIpa": "/kənˈtræk.ʃən/",
+      "enDef": "shrinking a sliding window from the left boundary when its size is fixed or its invariant is violated",
+      "zhDef": "收缩（滑动窗口左边界右移）",
+      "example": "A fixed-size sliding window advances both ends in lockstep with no inner contraction loop.",
+      "docQuote": "Fixed window size: no contraction needed, slide of size k",
+      "sourceModule": "12-PATTERNS-CHEATSHEET"
+    },
+    {
+      "id": "invariant",
+      "term": "invariant",
+      "forms": [
+        "invalid"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/ɪnˈveə.ri.ənt/",
+      "usIpa": "/ɪnˈver.i.ənt/",
+      "enDef": "a logical condition that must remain true after every loop iteration or state transition (and triggers repair when invalid)",
+      "zhDef": "不变量（算法每步都必须维持的约束条件）",
+      "example": "Contract the left pointer whenever the window state becomes invalid.",
+      "docQuote": "Contract: while window is invalid",
+      "sourceModule": "12-PATTERNS-CHEATSHEET"
+    },
+    {
+      "id": "palindrome",
+      "term": "palindrome",
+      "forms": [
+        "palindrome",
+        "Palindrome"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Arrays & Sliding Window",
+      "ukIpa": "/ˈpæl.ɪn.drəʊm/",
+      "usIpa": "/ˈpæl.ɪn.droʊm/",
+      "enDef": "a string, list, or sequence that reads identically forwards and backwards",
+      "zhDef": "回文（正读和反读完全相同的序列）",
+      "example": "Use opposite-end two pointers to verify a palindrome in O(n) time and O(1) space.",
+      "docQuote": "Palindrome Check | Opposite | O(n)",
+      "sourceModule": "12-PATTERNS-CHEATSHEET"
+    },
+    {
+      "id": "negation",
+      "term": "negation",
+      "forms": [
+        "negate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Heaps & Priority Queues",
+      "ukIpa": "/nɪˈɡeɪ.ʃən/",
+      "usIpa": "/nɪˈɡeɪ.ʃən/",
+      "enDef": "multiplying numeric keys by -1 to invert min-heap ordering into max-heap ordering",
+      "zhDef": "取负操作",
+      "example": "Key negation is the idiomatic Python pattern for simulating a max-heap with heapq.",
+      "docQuote": "Python only has min-heap. For max-heap, negate the values:",
+      "sourceModule": "08-HEAPS-PRIORITY-QUEUES"
+    },
+    {
+      "id": "criterion",
+      "term": "criterion",
+      "forms": [
+        "Criteria"
+      ],
+      "pos": "noun [C] (pl. criteria)",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Intervals & Greedy",
+      "ukIpa": "/kraɪˈtɪə.ri.ən/",
+      "usIpa": "/kraɪˈtɪr.i.ən/",
+      "enDef": "a formal condition or principle by which an algorithmic property—such as greedy optimality—is judged",
+      "zhDef": "准则；判定标准",
+      "example": "Before writing a greedy loop, verify both the greedy-choice and optimal-substructure criteria.",
+      "docQuote": "1.2 Greedy Algorithm Criteria",
+      "sourceModule": "11-INTERVALS-GREEDY"
+    },
+    {
+      "id": "traverse",
+      "term": "traverse",
+      "forms": [
+        "Traverse"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Tries & Bit Manipulation",
+      "ukIpa": "/trəˈvɜːs/",
+      "usIpa": "/trəˈvɝːs/",
+      "enDef": "to walk systematically through the nodes or edges of a tree, trie, or graph",
+      "zhDef": "遍历（按序访问树、字典树或图中的节点）",
+      "example": "Traverse the trie character by character to locate the node representing a prefix.",
+      "docQuote": "Traverse the trie following the prefix. Returns the last node or None.",
+      "sourceModule": "10-TRIES-ADVANCED"
+    }
+  ]
+}

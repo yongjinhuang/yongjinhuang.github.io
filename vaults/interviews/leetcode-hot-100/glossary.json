@@ -1,0 +1,884 @@
+{
+  "category": "leetcode-hot-100",
+  "title": "LeetCode Hot 100 Glossary",
+  "description": "Cambridge-grade bilingual lexicon of LeetCode problem-solving terminology, complexity analysis, pointer manipulation, graph & tree invariants, and bit-level tricks.",
+  "entries": [
+    {
+      "id": "pitfall",
+      "term": "pitfall",
+      "forms": [
+        "pitfalls"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Problem-Solving Strategy",
+      "ukIpa": "/ˈpɪt.fɔːl/",
+      "usIpa": "/ˈpɪt.fɔːl/",
+      "enDef": "a hidden trap, common mistake, or subtle edge case that frequently trips up candidates",
+      "zhDef": "陷阱；易犯的错误",
+      "example": "Reviewing boundary pitfalls such as empty arrays and duplicate keys prevents silent test failures.",
+      "docQuote": "Review edge cases - Each problem notes common pitfalls",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "anagram",
+      "term": "anagram",
+      "forms": [
+        "anagram",
+        "Anagrams"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Arrays & Hashing",
+      "ukIpa": "/ˈæn.ə.ɡræm/",
+      "usIpa": "/ˈæn.ə.ɡræm/",
+      "enDef": "a word or string formed by rearranging the exact same letters of another string with identical character frequencies",
+      "zhDef": "字母异位词（由相同字母按不同顺序重排而成的词）",
+      "example": "Two strings are anagrams if and only if their character frequency counters match.",
+      "docQuote": "Given two strings s and t, return true if t is an anagram of s (same characters, same frequencies, rearranged).",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "distinct",
+      "term": "distinct",
+      "forms": [
+        "distinct"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Arrays & Hashing",
+      "ukIpa": "/dɪˈstɪŋkt/",
+      "usIpa": "/dɪˈstɪŋkt/",
+      "enDef": "unique and different from every other element in a collection, with no duplicates",
+      "zhDef": "互不相同的；唯一的",
+      "example": "If the set length equals the array length, all elements are distinct.",
+      "docQuote": "Given an integer array nums, return true if any value appears at least twice, and false if every element is distinct.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "brute-force",
+      "term": "brute-force",
+      "forms": [
+        "brute-force",
+        "brute force"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Complexity & Optimization",
+      "ukIpa": "/ˌbruːtˈfɔːs/",
+      "usIpa": "/ˌbruːtˈfɔːrs/",
+      "enDef": "solving a problem by exhaustively trying every possible pair or combination without algorithmic optimization",
+      "zhDef": "暴力枚举（不加剪枝或索引优化的穷举法）",
+      "example": "Using a hash map for O(1) complement lookups reduces the brute-force O(n^2) scan to O(n).",
+      "docQuote": "Core idea: use hash maps / sets for O(1) lookups to reduce brute-force O(n^2) solutions down to O(n).",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "concise",
+      "term": "concise",
+      "forms": [
+        "concise"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Python Idioms",
+      "ukIpa": "/kənˈsaɪs/",
+      "usIpa": "/kənˈsaɪs/",
+      "enDef": "expressing logic cleanly and briefly without redundant boilerplate",
+      "zhDef": "简明扼要的；精炼的",
+      "example": "Using collections.Counter produces concise, readable frequency-comparison code.",
+      "docQuote": "Use Counter for concise code. An early exit on length mismatch avoids unnecessary work.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "mismatch",
+      "term": "mismatch",
+      "forms": [
+        "mismatch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Arrays & Hashing",
+      "ukIpa": "/ˈmɪs.mætʃ/",
+      "usIpa": "/ˈmɪs.mætʃ/",
+      "enDef": "a failure of two lengths, types, or values to correspond or agree",
+      "zhDef": "不匹配；不一致",
+      "example": "Returning false immediately on a string-length mismatch saves an entire frequency pass.",
+      "docQuote": "An early exit on length mismatch avoids unnecessary work.",
+      "sourceModule": "01-ARRAYS-HASHING"
+    },
+    {
+      "id": "converge",
+      "term": "converge",
+      "forms": [
+        "Converging",
+        "converging"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/kənˈvɜːdʒ/",
+      "usIpa": "/kənˈvɝːdʒ/",
+      "enDef": "to move inward from opposite ends toward a single meeting point",
+      "zhDef": "收敛；向中心汇合（双指针从两端相向移动）",
+      "example": "Converging pointers start at index 0 and len(arr) - 1 and step inward until left == right.",
+      "docQuote": "Opposite-Direction Pointers (Converging)",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "alphanumeric",
+      "term": "alphanumeric",
+      "forms": [
+        "alphanumeric",
+        "non-alphanumeric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/ˌæl.fə.njuːˈmer.ɪk/",
+      "usIpa": "/ˌæl.fə.nuːˈmer.ɪk/",
+      "enDef": "consisting of or restricted to letters (A–Z, a–z) and digits (0–9)",
+      "zhDef": "字母数字的（仅包含英文字母与数字的）",
+      "example": "Skip non-alphanumeric punctuation with .isalnum() before comparing characters in Valid Palindrome.",
+      "docQuote": "return true if it is a palindrome after converting all uppercase letters to lowercase and removing all non-alphanumeric characters.",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "partition",
+      "term": "partition",
+      "forms": [
+        "Partitioning",
+        "partitioning"
+      ],
+      "pos": "verb [T] / noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/pɑːˈtɪʃ.ən/",
+      "usIpa": "/pɑːrˈtɪʃ.ən/",
+      "enDef": "to rearrange or divide elements into distinct contiguous groups based on a predicate",
+      "zhDef": "划分；分区重排",
+      "example": "Same-direction fast/slow pointers handle in-place array partitioning cleanly in one pass.",
+      "docQuote": "Partitioning or rearranging elements in-place",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "symmetric",
+      "term": "symmetric",
+      "forms": [
+        "symmetric"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/sɪˈmet.rɪk/",
+      "usIpa": "/sɪˈmet.rɪk/",
+      "enDef": "having corresponding elements on opposite sides of a center that mirror each other",
+      "zhDef": "对称的；镜像一致的",
+      "example": "Inverting an already symmetric binary tree leaves its structure unchanged.",
+      "docQuote": "Problems involving palindromes or symmetric structures",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "shrink",
+      "term": "shrink",
+      "forms": [
+        "shrink",
+        "Shrinking"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/ʃrɪŋk/",
+      "usIpa": "/ʃrɪŋk/",
+      "enDef": "to reduce the size of a sliding window or search range by advancing a boundary pointer",
+      "zhDef": "收缩；缩小（窗口或搜索区间）",
+      "example": "Shrink the window from the left whenever the character count violates the constraint.",
+      "docQuote": "CONTRACT: shrink window while it violates the constraint",
+      "sourceModule": "03-SLIDING-WINDOW"
+    },
+    {
+      "id": "delimiter",
+      "term": "delimiter",
+      "forms": [
+        "delimiters"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Stacks & Queues",
+      "ukIpa": "/dɪˈlɪm.ɪ.tər/",
+      "usIpa": "/dɪˈlɪm.ɪ.t̬ɚ/",
+      "enDef": "a character or bracket pair (such as (), [], {}) that marks the start and end of a grouped expression",
+      "zhDef": "分隔符；定界符",
+      "example": "A stack naturally validates nested opening and closing delimiters in LIFO order.",
+      "docQuote": "Use a stack to match opening and closing delimiters. Push openers, pop on closers, and validate the match.",
+      "sourceModule": "04-STACK"
+    },
+    {
+      "id": "auxiliary",
+      "term": "auxiliary",
+      "forms": [
+        "Auxiliary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Stacks & Queues",
+      "ukIpa": "/ɔːɡˈzɪl.i.ər.i/",
+      "usIpa": "/ɑːɡˈzɪl.jə.ri/",
+      "enDef": "additional or supplementary, used alongside a primary data structure to track extra state such as running minima",
+      "zhDef": "辅助的；附加的",
+      "example": "Min Stack uses an auxiliary stack or paired tuple to support O(1) getMin queries.",
+      "docQuote": "Pattern: Auxiliary stack / paired values",
+      "sourceModule": "04-STACK"
+    },
+    {
+      "id": "predicate",
+      "term": "predicate",
+      "forms": [
+        "predicate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Binary Search",
+      "ukIpa": "/ˈpred.ɪ.kət/",
+      "usIpa": "/ˈpred.ɪ.kət/",
+      "enDef": "a boolean-valued function that tests whether a candidate value satisfies a required condition",
+      "zhDef": "谓词；返回布尔值的判定函数",
+      "example": "Binary search on answer works on any monotonic predicate that flips from False to True at a threshold.",
+      "docQuote": "Binary search does not require a sorted array -- it requires a monotonic predicate over a search space.",
+      "sourceModule": "05-BINARY-SEARCH"
+    },
+    {
+      "id": "threshold",
+      "term": "threshold",
+      "forms": [
+        "threshold"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Binary Search",
+      "ukIpa": "/ˈθreʃ.həʊld/",
+      "usIpa": "/ˈθreʃ.hoʊld/",
+      "enDef": "the exact boundary value at which a boolean predicate transitions from false to true",
+      "zhDef": "阈值；临界点",
+      "example": "In Koko Eating Bananas, we binary search for the minimum speed threshold where all piles finish in h hours.",
+      "docQuote": "there exists a function feasible(x) that flips from False to True at some threshold, we can binary search for that threshold.",
+      "sourceModule": "05-BINARY-SEARCH"
+    },
+    {
+      "id": "discard",
+      "term": "discard",
+      "forms": [
+        "discard"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Binary Search",
+      "ukIpa": "/dɪˈskɑːd/",
+      "usIpa": "/dɪˈskɑːrd/",
+      "enDef": "to eliminate a half of the search space that cannot possibly contain the target answer",
+      "zhDef": "舍弃；排除（不可能包含答案的搜索区间）",
+      "example": "If mid is not feasible, set lo = mid + 1 to discard mid and everything smaller.",
+      "docQuote": "mid is not feasible, discard it",
+      "sourceModule": "05-BINARY-SEARCH"
+    },
+    {
+      "id": "manipulation",
+      "term": "manipulation",
+      "forms": [
+        "manipulate",
+        "manipulation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Linked Lists",
+      "ukIpa": "/məˌnɪp.jʊˈleɪ.ʃən/",
+      "usIpa": "/məˌnɪp.jəˈleɪ.ʃən/",
+      "enDef": "the careful, deliberate rewiring or adjustment of node pointers or individual bits",
+      "zhDef": "操作；精细操控（如指针或位操作）",
+      "example": "Linked list problems test pointer manipulation and careful handling of null next references.",
+      "docQuote": "Pattern: In-place reversal / Iterative pointer manipulation",
+      "sourceModule": "06-LINKED-LIST"
+    },
+    {
+      "id": "exhausted",
+      "term": "exhausted",
+      "forms": [
+        "exhausted"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Linked Lists",
+      "ukIpa": "/ɪɡˈzɔː.stɪd/",
+      "usIpa": "/ɪɡˈzɑː.stɪd/",
+      "enDef": "completely consumed or traversed to the end so no elements remain",
+      "zhDef": "耗尽的；遍历到末尾的",
+      "example": "Once one sorted list is exhausted, attach the remaining tail of the other list directly.",
+      "docQuote": "When one list is exhausted, attach the remainder of the other.",
+      "sourceModule": "06-LINKED-LIST"
+    },
+    {
+      "id": "remainder",
+      "term": "remainder",
+      "forms": [
+        "remainder"
+      ],
+      "pos": "noun [S]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Linked Lists",
+      "ukIpa": "/rɪˈmeɪn.dər/",
+      "usIpa": "/rɪˈmeɪn.dɚ/",
+      "enDef": "the remaining unvisited tail or leftover portion of a list or division operation",
+      "zhDef": "剩余部分；余数",
+      "example": "Append the non-null remainder in O(1) time without iterating node by node.",
+      "docQuote": "When one list is exhausted, attach the remainder of the other.",
+      "sourceModule": "06-LINKED-LIST"
+    },
+    {
+      "id": "invert",
+      "term": "invert",
+      "forms": [
+        "Invert",
+        "invert"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Trees",
+      "ukIpa": "/ɪnˈvɜːt/",
+      "usIpa": "/ɪnˈvɝːt/",
+      "enDef": "to reverse or mirror the left and right children of every node in a binary tree",
+      "zhDef": "翻转；镜像反转",
+      "example": "To invert a binary tree, swap left and right children at every node recursively.",
+      "docQuote": "Given the root of a binary tree, invert the tree (mirror it) and return its root.",
+      "sourceModule": "07-TREES"
+    },
+    {
+      "id": "skewed",
+      "term": "skewed",
+      "forms": [
+        "skewed"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Trees",
+      "ukIpa": "/skjuːd/",
+      "usIpa": "/skjuːd/",
+      "enDef": "unbalanced to one side, resembling a linked list of height n rather than a balanced tree of height log n",
+      "zhDef": "倾斜的；退化为链状的（二叉树）",
+      "example": "On a completely skewed tree, recursive DFS uses O(n) call-stack space.",
+      "docQuote": "Space: O(h) where h is tree height (recursion stack); O(n) worst case for skewed tree",
+      "sourceModule": "07-TREES"
+    },
+    {
+      "id": "identical",
+      "term": "identical",
+      "forms": [
+        "identical"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Trees",
+      "ukIpa": "/aɪˈden.tɪ.kəl/",
+      "usIpa": "/aɪˈden.t̬ɪ.kəl/",
+      "enDef": "exactingly alike in both structure and every corresponding node value",
+      "zhDef": "完全相同的；结构与数值一致的",
+      "example": "Two binary trees are identical only if their roots match and both left and right subtrees are identical.",
+      "docQuote": "Given the roots of two binary trees p and q, check if they are structurally identical and all nodes have the same values.",
+      "sourceModule": "07-TREES"
+    },
+    {
+      "id": "implicit",
+      "term": "implicit",
+      "forms": [
+        "Implicit",
+        "implicit"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Graphs",
+      "ukIpa": "/ɪmˈplɪs.ɪt/",
+      "usIpa": "/ɪmˈplɪs.ɪt/",
+      "enDef": "represented indirectly without constructing explicit adjacency lists (such as a 2D grid or recursion call stack)",
+      "zhDef": "隐式的（无需显式建表而天然构成的图或栈）",
+      "example": "Treat a 2D matrix as an implicit graph where each cell connects to its four orthogonal neighbors.",
+      "docQuote": "Grid as Implicit Graph — 2D grids where cells are nodes and adjacent cells are neighbors.",
+      "sourceModule": "08-GRAPHS"
+    },
+    {
+      "id": "undirected",
+      "term": "undirected",
+      "forms": [
+        "undirected"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Graphs",
+      "ukIpa": "/ˌʌn.daɪˈrek.tɪd/",
+      "usIpa": "/ˌʌn.daɪˈrek.tɪd/",
+      "enDef": "of a graph whose edges are bidirectional, allowing traversal in both directions between connected nodes",
+      "zhDef": "无向的（边为双向连通的）",
+      "example": "When building an adjacency list for an undirected graph, append both (u, v) and (v, u).",
+      "docQuote": "Unweighted undirected graph",
+      "sourceModule": "08-GRAPHS"
+    },
+    {
+      "id": "unweighted",
+      "term": "unweighted",
+      "forms": [
+        "Unweighted"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Graphs",
+      "ukIpa": "/ʌnˈweɪ.tɪd/",
+      "usIpa": "/ʌnˈweɪ.t̬ɪd/",
+      "enDef": "of a graph in which all edges have equal unit cost rather than distinct numeric weights",
+      "zhDef": "无权的（所有边权重相等或为单位长度的）",
+      "example": "In an unweighted graph, standard BFS finds the shortest path in O(V + E) time.",
+      "docQuote": "Unweighted undirected graph",
+      "sourceModule": "08-GRAPHS"
+    },
+    {
+      "id": "redundant",
+      "term": "redundant",
+      "forms": [
+        "redundant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/rɪˈdʌn.dənt/",
+      "usIpa": "/rɪˈdʌn.dənt/",
+      "enDef": "unnecessarily repeated or duplicated when cached results could be reused",
+      "zhDef": "冗余的；重复多余的",
+      "example": "Dynamic programming caches overlapping subproblems to eliminate redundant recursive calls.",
+      "docQuote": "Dynamic Programming (DP) solves problems by breaking them into overlapping subproblems and caching results to avoid redundant computation.",
+      "sourceModule": "09-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "optimizable",
+      "term": "optimizable",
+      "forms": [
+        "space-optimizable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˈɒp.tɪ.maɪ.zə.bəl/",
+      "usIpa": "/ˈɑːp.tə.maɪ.zə.bəl/",
+      "enDef": "capable of being improved to use less memory or fewer operations, such as compressing a DP table to rolling variables",
+      "zhDef": "可优化的（如可压缩空间复杂度）",
+      "example": "Bottom-up 1D DP tables are often space-optimizable down to O(1) rolling variables.",
+      "docQuote": "No recursion overhead; often space-optimizable",
+      "sourceModule": "09-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "hybrid",
+      "term": "hybrid",
+      "forms": [
+        "Hybrid"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˈhaɪ.brɪd/",
+      "usIpa": "/ˈhaɪ.brɪd/",
+      "enDef": "combining two distinct algorithmic strategies or techniques into one solution",
+      "zhDef": "混合的；融合多种策略的",
+      "example": "Jump Game starts as a DP recurrence that simplifies into a Greedy-DP hybrid linear scan.",
+      "docQuote": "Greedy-DP Hybrid: DP insight enables a greedy scan (Jump Game)",
+      "sourceModule": "09-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "variant",
+      "term": "variant",
+      "forms": [
+        "variant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Dynamic Programming",
+      "ukIpa": "/ˈveə.ri.ənt/",
+      "usIpa": "/ˈver.i.ənt/",
+      "enDef": "a modified form of a classic problem or algorithm that differs slightly in constraints or rules",
+      "zhDef": "变体；变形题",
+      "example": "Climbing Stairs is a classic Fibonacci variant where dp[i] = dp[i-1] + dp[i-2].",
+      "docQuote": "Pattern: Linear DP (Fibonacci variant)",
+      "sourceModule": "09-DYNAMIC-PROGRAMMING"
+    },
+    {
+      "id": "enumerate",
+      "term": "enumerate",
+      "forms": [
+        "enumerate",
+        "enumeration"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Backtracking",
+      "ukIpa": "/ɪˈnjuː.mə.reɪt/",
+      "usIpa": "/ɪˈnuː.mə.reɪt/",
+      "enDef": "to systematically list or generate every valid combination, subset, or permutation one by one",
+      "zhDef": "枚举；逐一列举",
+      "example": "When a problem asks you to enumerate all valid subsets, reach for backtracking.",
+      "docQuote": "Keywords: \"generate all\", \"find all\", \"all possible\", \"enumerate\".",
+      "sourceModule": "10-BACKTRACKING"
+    },
+    {
+      "id": "power-set",
+      "term": "power set",
+      "forms": [
+        "power set"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Backtracking",
+      "ukIpa": "/ˈpaʊ.ər set/",
+      "usIpa": "/ˈpaʊ.ɚ set/",
+      "enDef": "the set of all 2^n possible subsets of a given set, including both the empty set and the set itself",
+      "zhDef": "幂集（包含空集和全集在内的所有子集构成的集合）",
+      "example": "Generating the power set of n unique integers produces 2^n subsets in O(n * 2^n) time.",
+      "docQuote": "Given an integer array nums of unique elements, return all possible subsets (the power set).",
+      "sourceModule": "10-BACKTRACKING"
+    },
+    {
+      "id": "reusable",
+      "term": "reusable",
+      "forms": [
+        "reusable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Backtracking",
+      "ukIpa": "/ˌriːˈjuː.zə.bəl/",
+      "usIpa": "/ˌriːˈjuː.zə.bəl/",
+      "enDef": "allowed to be selected multiple times in the same combination (passing index i instead of i + 1)",
+      "zhDef": "可重复使用的",
+      "example": "In Combination Sum, candidates are reusable, so the recursive call passes i rather than i + 1.",
+      "docQuote": "Combination with reuse | i (same element reusable) | No",
+      "sourceModule": "10-BACKTRACKING"
+    },
+    {
+      "id": "greedy",
+      "term": "greedy",
+      "forms": [
+        "Greedy",
+        "greedily"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Heap, Greedy & Intervals",
+      "ukIpa": "/ˈɡriː.di/",
+      "usIpa": "/ˈɡriː.di/",
+      "enDef": "describing an algorithm that makes the locally optimal choice at each step without reconsidering earlier choices",
+      "zhDef": "贪心的（每步选择当前局部最优解的算法策略）",
+      "example": "Sorting intervals by end time lets a greedy algorithm select the maximum number of non-overlapping intervals.",
+      "docQuote": "Sort by end then greedily pick non-overlapping (max non-overlapping)",
+      "sourceModule": "11-HEAP-GREEDY-INTERVALS"
+    },
+    {
+      "id": "non-overlapping",
+      "term": "non-overlapping",
+      "forms": [
+        "non-overlapping",
+        "Non-overlapping"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Heap, Greedy & Intervals",
+      "ukIpa": "/ˌnɒn.əʊ.vəˈlæp.ɪŋ/",
+      "usIpa": "/ˌnɑːn.oʊ.vɚˈlæp.ɪŋ/",
+      "enDef": "disjoint in range so that no two intervals share an interior point",
+      "zhDef": "互不重叠的；不相交的",
+      "example": "After merging overlapping ranges, return the sorted list of non-overlapping intervals.",
+      "docQuote": "merge all overlapping intervals and return the non-overlapping result.",
+      "sourceModule": "11-HEAP-GREEDY-INTERVALS"
+    },
+    {
+      "id": "concentric",
+      "term": "concentric",
+      "forms": [
+        "concentric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/kənˈsen.trɪk/",
+      "usIpa": "/kənˈsen.trɪk/",
+      "enDef": "forming nested rings or layers that share the exact same center",
+      "zhDef": "同心的；由外向内层层嵌套的",
+      "example": "Rotating an N x N matrix in-place swaps four cells at a time around concentric rings.",
+      "docQuote": "For an N x N matrix, rotate elements in concentric rings from the outermost layer inward.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "outermost",
+      "term": "outermost",
+      "forms": [
+        "outermost"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ˈaʊ.tə.məʊst/",
+      "usIpa": "/ˈaʊ.t̬ɚ.moʊst/",
+      "enDef": "farthest from the center; the exterior boundary layer of a matrix or nested structure",
+      "zhDef": "最外层的",
+      "example": "Process the outermost layer of the matrix first before shrinking top, bottom, left, and right bounds.",
+      "docQuote": "rotate elements in concentric rings from the outermost layer inward.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "exponentiation",
+      "term": "exponentiation",
+      "forms": [
+        "Exponentiation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ˌek.spə.nen.ʃiˈeɪ.ʃən/",
+      "usIpa": "/ˌek.spə.nen.ʃiˈeɪ.ʃən/",
+      "enDef": "raising a base number to an integer power, computed in O(log n) via repeated squaring",
+      "zhDef": "幂运算；乘方（快速幂算法）",
+      "example": "Binary exponentiation computes x^n in O(log n) multiplications by halving n at each step.",
+      "docQuote": "Fast Exponentiation: Compute x^n in O(log n) by squaring the base and halving the exponent each step.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "halve",
+      "term": "halve",
+      "forms": [
+        "halving"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/hɑːv/",
+      "usIpa": "/hæv/",
+      "enDef": "to divide a quantity or search space by two on each iteration",
+      "zhDef": "减半；对半切分",
+      "example": "Halving the exponent on every step reduces Pow(x, n) from O(n) to O(log n).",
+      "docQuote": "Compute x^n in O(log n) by squaring the base and halving the exponent each step.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "toggle",
+      "term": "toggle",
+      "forms": [
+        "Toggle"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ˈtɒɡ.əl/",
+      "usIpa": "/ˈtɑː.ɡəl/",
+      "enDef": "to flip a binary bit or boolean flag from 0 to 1 or from 1 to 0 using XOR",
+      "zhDef": "翻转；切换（二进制位状态）",
+      "example": "Applying n ^ (1 << i) toggles the i-th bit without affecting any other bits.",
+      "docQuote": "Toggle bit i | n ^ (1 << i) | Bit flipping",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "isolate",
+      "term": "isolate",
+      "forms": [
+        "Isolate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ˈaɪ.sə.leɪt/",
+      "usIpa": "/ˈaɪ.sə.leɪt/",
+      "enDef": "to extract or separate a single bit (such as the lowest set bit via n & -n) from all other bits",
+      "zhDef": "分离；提取（如提取最低位的 1）",
+      "example": "Fenwick trees use n & (-n) to isolate the lowest set bit for prefix updates.",
+      "docQuote": "Isolate lowest set bit | n & (-n) | Fenwick trees, LSB extraction",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "inverse",
+      "term": "inverse",
+      "forms": [
+        "inverse"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ɪnˈvɜːs/",
+      "usIpa": "/ɪnˈvɝːs/",
+      "enDef": "an element or operation that reverses or cancels out another operation when combined",
+      "zhDef": "逆元；反向操作（自身与自身异或归零）",
+      "example": "Because XOR is its own inverse, XORing all array elements cancels every duplicate pair.",
+      "docQuote": "Key insight: XOR is its own inverse. XORing all elements cancels duplicates, leaving the unique value.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "overwrite",
+      "term": "overwrite",
+      "forms": [
+        "overwriting"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Matrix, Math & Bit Manipulation",
+      "ukIpa": "/ˌəʊ.vəˈraɪt/",
+      "usIpa": "/ˌoʊ.vɚˈraɪt/",
+      "enDef": "to replace existing stored data or marker flags with new values before they have been read",
+      "zhDef": "覆盖写入（在读取前意外覆写标记数据）",
+      "example": "Track first_row_zero separately to avoid overwriting row-0 marker flags prematurely.",
+      "docQuote": "Handle the first row and first column separately with dedicated boolean flags to avoid overwriting markers.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "intuition",
+      "term": "straightforward",
+      "forms": [
+        "straightforward"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Problem-Solving Strategy",
+      "ukIpa": "/ˌstreɪtˈfɔː.wəd/",
+      "usIpa": "/ˌstreɪtˈfɔːr.wɚd/",
+      "enDef": "clear, uncomplicated, and easy to implement once the underlying pattern is recognized",
+      "zhDef": "直接明了的；简单易懂的",
+      "example": "Once you master layer-by-layer bounds, spiral matrix traversal becomes completely straightforward.",
+      "docQuote": "Mastering the underlying patterns makes most problems in these categories straightforward.",
+      "sourceModule": "12-MATRIX-MATH-BIT"
+    },
+    {
+      "id": "rearrange",
+      "term": "rearrange",
+      "forms": [
+        "rearranged",
+        "rearranging"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Arrays & Hashing",
+      "ukIpa": "/ˌriː.əˈreɪndʒ/",
+      "usIpa": "/ˌriː.əˈreɪndʒ/",
+      "enDef": "to change the order or position of characters or array elements without adding or removing any",
+      "zhDef": "重新排列",
+      "example": "Moving all zeroes to the end rearranges the array in-place while preserving relative order.",
+      "docQuote": "Problems involving palindromes or symmetric structures",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "triplet",
+      "term": "triplet",
+      "forms": [
+        "triplets"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Two Pointers & Sliding Window",
+      "ukIpa": "/ˈtrɪp.lət/",
+      "usIpa": "/ˈtrɪp.lət/",
+      "enDef": "a group of three elements selected from an array, such as three numbers summing to zero in 3Sum",
+      "zhDef": "三元组",
+      "example": "Fix one number and use converging two pointers to find all unique triplets summing to zero.",
+      "docQuote": "Finding pairs or triplets that satisfy a condition",
+      "sourceModule": "02-TWO-POINTERS"
+    },
+    {
+      "id": "notation",
+      "term": "notation",
+      "forms": [
+        "Notation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Stacks & Queues",
+      "ukIpa": "/nəʊˈteɪ.ʃən/",
+      "usIpa": "/noʊˈteɪ.ʃən/",
+      "enDef": "a formal system of written symbols used to represent mathematical expressions (such as Reverse Polish Notation)",
+      "zhDef": "记法；表达式符号体系（如逆波兰表示法）",
+      "example": "Evaluating Reverse Polish Notation requires pushing operands onto a stack and popping two on each operator.",
+      "docQuote": "Evaluate Reverse Polish Notation",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "diameter",
+      "term": "diameter",
+      "forms": [
+        "Diameter"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Trees",
+      "ukIpa": "/daɪˈæm.ɪ.tər/",
+      "usIpa": "/daɪˈæm.ə.t̬ɚ/",
+      "enDef": "the length of the longest path measured in edges between any two nodes in a tree",
+      "zhDef": "直径（二叉树中任意两节点之间的最长路径边数）",
+      "example": "The diameter of a binary tree may pass through a subtree root rather than the global root.",
+      "docQuote": "Diameter of Binary Tree",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "farthest",
+      "term": "farthest",
+      "forms": [
+        "farthest"
+      ],
+      "pos": "adjective / adverb",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Trees",
+      "ukIpa": "/ˈfɑː.ðɪst/",
+      "usIpa": "/ˈfɑːr.ðɪst/",
+      "enDef": "at the greatest distance or maximum number of edges from the root node",
+      "zhDef": "最远的",
+      "example": "Maximum depth counts nodes along the path from root down to the farthest leaf.",
+      "docQuote": "Maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.",
+      "sourceModule": "07-TREES"
+    }
+  ]
+}

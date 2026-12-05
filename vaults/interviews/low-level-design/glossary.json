@@ -1,0 +1,918 @@
+{
+  "category": "low-level-design",
+  "title": "Low-Level Design (LLD) Glossary",
+  "description": "Cambridge-grade bilingual lexicon of object-oriented design, SOLID principles, GoF design patterns, clean architecture, concurrency primitives, and machine-coding domains.",
+  "entries": [
+    {
+      "id": "extensibility",
+      "term": "extensibility",
+      "forms": [
+        "extensibility",
+        "extensible"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/ɪkˌsten.səˈbɪl.ə.ti/",
+      "usIpa": "/ɪkˌsten.səˈbɪl.ə.ti/",
+      "enDef": "the architectural quality of allowing new features, types, or behaviors to be added with minimal or zero modification to existing code",
+      "zhDef": "可扩展性（无需修改既有代码即可新增功能或类型的能力）",
+      "example": "Applying the Strategy pattern gives a payment module clean extensibility for new wallets.",
+      "docQuote": "Trade-offs, extensibility, concurrency, testing strategy",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "recitation",
+      "term": "recitation",
+      "forms": [
+        "recitation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/ˌres.ɪˈteɪ.ʃən/",
+      "usIpa": "/ˌres.əˈteɪ.ʃən/",
+      "enDef": "repeating memorized definitions mechanically without demonstrating practical understanding",
+      "zhDef": "死记硬背的背诵",
+      "example": "Interviewers want to see SOLID principles applied in real code rather than textbook recitation.",
+      "docQuote": "Interviewers do not want textbook recitation -- they want to see you apply these principles to decompose problems into clean, extensible code.",
+      "sourceModule": "01-OOP-PRINCIPLES"
+    },
+    {
+      "id": "polymorphic",
+      "term": "polymorphic",
+      "forms": [
+        "polymorphic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/ˌpɒl.iˈmɔː.fɪk/",
+      "usIpa": "/ˌpɑː.liˈmɔːr.fɪk/",
+      "enDef": "allowing objects of different subclasses to be treated uniformly through a shared interface while executing type-specific behavior",
+      "zhDef": "多态的（不同子类通过统一接口呈现各自特定行为）",
+      "example": "Polymorphic move validation lets each chess piece enforce its own movement rules behind one interface.",
+      "docQuote": "Move validation should be polymorphic",
+      "sourceModule": "08-LLD-CHESS-GAME"
+    },
+    {
+      "id": "decompose",
+      "term": "decompose",
+      "forms": [
+        "decompose"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/ˌdiː.kəmˈpəʊz/",
+      "usIpa": "/ˌdiː.kəmˈpoʊz/",
+      "enDef": "to break a complex system or domain into smaller, cohesive, well-defined classes or modules",
+      "zhDef": "拆解；模块化分解",
+      "example": "Decompose a monolithic employee class into separate repository, payroll, and reporting classes.",
+      "docQuote": "It tests whether you can decompose a complex domain into well-defined objects.",
+      "sourceModule": "08-LLD-CHESS-GAME"
+    },
+    {
+      "id": "creational",
+      "term": "creational",
+      "forms": [
+        "Creational"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Design Patterns",
+      "ukIpa": "/kriˈeɪ.ʃən.əl/",
+      "usIpa": "/kriˈeɪ.ʃən.əl/",
+      "enDef": "relating to design patterns (such as Factory, Builder, Singleton) that abstract object instantiation logic",
+      "zhDef": "创建型的（封装对象实例化逻辑的设计模式类别）",
+      "example": "Creational patterns decouple callers from concrete constructors when instantiating notification channels.",
+      "docQuote": "Creational, Structural, Behavioral patterns with code",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "behavioral",
+      "term": "behavioral",
+      "forms": [
+        "Behavioral"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Design Patterns",
+      "ukIpa": "/bɪˈheɪ.vjər.əl/",
+      "usIpa": "/bɪˈheɪ.vjɚ.əl/",
+      "enDef": "relating to design patterns (such as Strategy, Observer, State, Command) that govern communication and responsibility assignment between objects",
+      "zhDef": "行为型的（定义对象间职责分配与交互机制的设计模式类别）",
+      "example": "Behavioral patterns like State and Command keep elevator and ATM transitions clean.",
+      "docQuote": "Creational, Structural, Behavioral patterns with code",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "structural",
+      "term": "structural",
+      "forms": [
+        "Structural"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Design Patterns",
+      "ukIpa": "/ˈstrʌk.tʃər.əl/",
+      "usIpa": "/ˈstrʌk.tʃɚ.əl/",
+      "enDef": "relating to design patterns (such as Adapter, Decorator, Composite, Proxy) that compose classes and objects into larger structures",
+      "zhDef": "结构型的（组合类与对象以形成更大结构的设计模式类别）",
+      "example": "Structural patterns like Composite let an in-memory file system treat files and directories uniformly.",
+      "docQuote": "Creational, Structural, Behavioral patterns with code",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "en-route",
+      "term": "en-route",
+      "forms": [
+        "en-route"
+      ],
+      "pos": "adverb / adjective",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "State Machines & Scheduling",
+      "ukIpa": "/ˌɒnˈruːt/",
+      "usIpa": "/ˌɑːnˈruːt/",
+      "enDef": "along the way during a journey or traversal in the current direction of motion",
+      "zhDef": "顺路；在途中的",
+      "example": "An elevator using the SCAN algorithm picks up en-route hall requests before reversing direction.",
+      "docQuote": "Elevator continues in one direction, picks up en-route requests",
+      "sourceModule": "05-LLD-ELEVATOR-SYSTEM"
+    },
+    {
+      "id": "obstruction",
+      "term": "obstruction",
+      "forms": [
+        "obstruction"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "State Machines & Scheduling",
+      "ukIpa": "/əbˈstrʌk.ʃən/",
+      "usIpa": "/əbˈstrʌk.ʃən/",
+      "enDef": "an obstacle or blockage that prevents a door, queue, or mechanism from closing or proceeding",
+      "zhDef": "阻碍；遮挡物",
+      "example": "The elevator state machine must reopen doors immediately if a door obstruction sensor triggers.",
+      "docQuote": "Open/close doors, handle door obstruction",
+      "sourceModule": "05-LLD-ELEVATOR-SYSTEM"
+    },
+    {
+      "id": "override",
+      "term": "override",
+      "forms": [
+        "override"
+      ],
+      "pos": "noun [C] / verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Machines & Scheduling",
+      "ukIpa": "/ˌəʊ.vəˈraɪd/",
+      "usIpa": "/ˌoʊ.vɚˈraɪd/",
+      "enDef": "a high-priority manual or emergency control that supersedes normal automated scheduling",
+      "zhDef": "强制接管；优先级覆盖",
+      "example": "Emergency and maintenance overrides bypass normal floor-request queues.",
+      "docQuote": "Emergency, VIP, maintenance override",
+      "sourceModule": "05-LLD-ELEVATOR-SYSTEM"
+    },
+    {
+      "id": "callable",
+      "term": "callable",
+      "forms": [
+        "callable",
+        "Callable"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/ˈkɔː.lə.bəl/",
+      "usIpa": "/ˈkɑː.lə.bəl/",
+      "enDef": "any object, function, or closure that can be invoked as a unit of executable work by a scheduler or thread pool",
+      "zhDef": "可调用对象（可被调度器或线程池执行的函数或任务单元）",
+      "example": "Clients submit a callable along with a priority and optional DAG dependencies to the task scheduler.",
+      "docQuote": "Submit a callable with priority and schedule",
+      "sourceModule": "06-LLD-TASK-SCHEDULER"
+    },
+    {
+      "id": "backoff",
+      "term": "backoff",
+      "forms": [
+        "backoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/ˈbæk.ɒf/",
+      "usIpa": "/ˈbæk.ɔːf/",
+      "enDef": "a retry strategy that waits progressively longer intervals between consecutive failed attempts",
+      "zhDef": "退避（重试前逐步延长等待时间的策略）",
+      "example": "Configurable retry policies pair a maximum retry count with exponential backoff and a cap.",
+      "docQuote": "Configurable retry count with backoff",
+      "sourceModule": "06-LLD-TASK-SCHEDULER"
+    },
+    {
+      "id": "topological-order",
+      "term": "topological order",
+      "forms": [
+        "topological order"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/ˌtɒp.əˈlɒdʒ.ɪ.kəl ˈɔː.dər/",
+      "usIpa": "/ˌtɑː.pəˈlɑː.dʒɪ.kəl ˈɔːr.dɚ/",
+      "enDef": "a linear ordering of nodes in a directed acyclic graph such that every dependency precedes the tasks that depend on it",
+      "zhDef": "拓扑序（有向无环图中所有前置依赖均排在后继任务之前的线性序列）",
+      "example": "A DAG task scheduler executes jobs strictly in topological order.",
+      "docQuote": "Dependencies respected (topological order)",
+      "sourceModule": "06-LLD-TASK-SCHEDULER"
+    },
+    {
+      "id": "compensate-for",
+      "term": "compensate for sth",
+      "forms": [
+        "compensates for"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Structure Design",
+      "ukIpa": "/ˈkɒm.pən.seɪt fɔːr/",
+      "usIpa": "/ˈkɑːm.pən.seɪt fɔːr/",
+      "enDef": "to make up for the limitation or weakness of one component by pairing it with a complementary one",
+      "zhDef": "弥补；补偿（以另一结构的优势补足短板）",
+      "example": "In an LRU cache, a hash map compensates for a doubly linked list's O(n) lookup time.",
+      "docQuote": "combine two data structures where each compensates for the other's weakness.",
+      "sourceModule": "04-LLD-LRU-CACHE"
+    },
+    {
+      "id": "tombstone",
+      "term": "tombstone",
+      "forms": [
+        "tombstones"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Data Structure Design",
+      "ukIpa": "/ˈtuːm.stəʊn/",
+      "usIpa": "/ˈtuːm.stoʊn/",
+      "enDef": "a dummy deleted-slot marker left behind in a hash table or log after key removal, which accumulates until compaction",
+      "zhDef": "墓碑标记（删除槽位后保留的占位符，累积过多会触发压缩整理）",
+      "example": "Repeatedly deleting and reinserting dict keys leaves tombstones that trigger periodic O(n) hash-table compaction.",
+      "docQuote": "promoting an accessed key requires del + re-insertion, which leaves tombstones and triggers occasional O(n) hash-table compaction.",
+      "sourceModule": "04-LLD-LRU-CACHE"
+    },
+    {
+      "id": "recency",
+      "term": "recency",
+      "forms": [
+        "recency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Data Structure Design",
+      "ukIpa": "/ˈriː.sən.si/",
+      "usIpa": "/ˈriː.sən.si/",
+      "enDef": "the state of how recently an item was accessed or updated",
+      "zhDef": "近期度；最近访问时间顺序",
+      "example": "Every get or put operation updates an entry's recency by moving its node to the head of the list.",
+      "docQuote": "Track recency | Every get/put makes the item \"most recent\"",
+      "sourceModule": "04-LLD-LRU-CACHE"
+    },
+    {
+      "id": "evict",
+      "term": "evict",
+      "forms": [
+        "evict",
+        "Evict"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Structure Design",
+      "ukIpa": "/ɪˈvɪkt/",
+      "usIpa": "/ɪˈvɪkt/",
+      "enDef": "to remove a cached item according to a replacement policy (such as LRU or LFU) when capacity is full",
+      "zhDef": "驱逐；淘汰（缓存满时移除最久未用或最少使用项）",
+      "example": "When inserting into a full LRU cache, evict the tail node before adding the new entry.",
+      "docQuote": "If the cache is at capacity, evict the least recently used item before inserting.",
+      "sourceModule": "04-LLD-LRU-CACHE"
+    },
+    {
+      "id": "showcase",
+      "term": "showcase",
+      "forms": [
+        "showcases"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Design Patterns",
+      "ukIpa": "/ˈʃəʊ.keɪs/",
+      "usIpa": "/ˈʃoʊ.keɪs/",
+      "enDef": "to display or demonstrate the strengths and ideal use case of a pattern or design clearly",
+      "zhDef": "充分展示；凸显",
+      "example": "Designing an in-memory file system cleanly showcases the Composite pattern over files and directories.",
+      "docQuote": "The in-memory file system is a classic LLD problem that showcases the Composite pattern perfectly.",
+      "sourceModule": "07-LLD-FILE-SYSTEM"
+    },
+    {
+      "id": "symlink",
+      "term": "symlink",
+      "forms": [
+        "symlinks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "File Systems & Trees",
+      "ukIpa": "/ˈsɪm.lɪŋk/",
+      "usIpa": "/ˈsɪm.lɪŋk/",
+      "enDef": "a symbolic link—a special file-system node that references another file or directory path by name",
+      "zhDef": "符号链接；软链接",
+      "example": "Clarify early whether the file system needs symlinks or hard links, and note cycle detection if added.",
+      "docQuote": "Do we need symlinks?",
+      "sourceModule": "07-LLD-FILE-SYSTEM"
+    },
+    {
+      "id": "stalemate",
+      "term": "stalemate",
+      "forms": [
+        "stalemate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "State Machines & Scheduling",
+      "ukIpa": "/ˈsteɪl.meɪt/",
+      "usIpa": "/ˈsteɪl.meɪt/",
+      "enDef": "a chess draw condition where the player to move is not in check yet has no legal move remaining",
+      "zhDef": "逼和；僵局（国际象棋中无子可动但未被将军的和棋状态）",
+      "example": "End-game detection in chess must distinguish between checkmate and stalemate.",
+      "docQuote": "Checkmate/stalemate | End game conditions",
+      "sourceModule": "08-LLD-CHESS-GAME"
+    },
+    {
+      "id": "alternating",
+      "term": "alternating",
+      "forms": [
+        "Alternating"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "State Machines & Scheduling",
+      "ukIpa": "/ˈɔːl.tə.neɪ.tɪŋ/",
+      "usIpa": "/ˈɑːl.tɚ.neɪ.t̬ɪŋ/",
+      "enDef": "switching back and forth in turn between two states or players",
+      "zhDef": "交替的；轮流的",
+      "example": "Turn management enforces alternating white and black moves throughout the game.",
+      "docQuote": "Turn management | Alternating white/black turns",
+      "sourceModule": "08-LLD-CHESS-GAME"
+    },
+    {
+      "id": "hexagonal",
+      "term": "hexagonal",
+      "forms": [
+        "Hexagonal",
+        "hexagonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Clean Architecture",
+      "ukIpa": "/hekˈsæɡ.ən.əl/",
+      "usIpa": "/hekˈsæɡ.ən.əl/",
+      "enDef": "referring to the Ports-and-Adapters architectural style that isolates core domain logic behind abstract interfaces",
+      "zhDef": "六边形架构（端口与适配器架构，使核心业务逻辑与外部框架解耦）",
+      "example": "Hexagonal architecture lets you swap PostgreSQL for an in-memory repository without touching domain rules.",
+      "docQuote": "Hexagonal / Ports-and-Adapters",
+      "sourceModule": "09-CLEAN-ARCHITECTURE"
+    },
+    {
+      "id": "testability",
+      "term": "testability",
+      "forms": [
+        "Testability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Clean Architecture",
+      "ukIpa": "/ˌtes.təˈbɪl.ə.ti/",
+      "usIpa": "/ˌtes.təˈbɪl.ə.ti/",
+      "enDef": "the ease with which business logic can be unit-tested in isolation without databases, networks, or HTTP servers",
+      "zhDef": "可测试性",
+      "example": "Dependency injection dramatically improves testability by letting unit tests pass mock repositories.",
+      "docQuote": "Testability | Business logic tested without database or HTTP",
+      "sourceModule": "09-CLEAN-ARCHITECTURE"
+    },
+    {
+      "id": "spin-up",
+      "term": "spin up sth",
+      "forms": [
+        "spinning up"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Clean Architecture",
+      "ukIpa": "/ˌspɪn ˈʌp/",
+      "usIpa": "/ˌspɪn ˈʌp/",
+      "enDef": "to start or launch a server, container, or database instance for testing or execution",
+      "zhDef": "启动；拉起（服务、容器或数据库实例）",
+      "example": "Tightly coupled code forces developers to spin up an entire HTTP server just to test a discount rule.",
+      "docQuote": "I can't test this function without spinning up the entire server",
+      "sourceModule": "09-CLEAN-ARCHITECTURE"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "Race Condition",
+        "Race Conditions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a concurrency bug where the correctness of shared state depends unpredictably on the interleaving timing of multiple threads",
+      "zhDef": "竞态条件（多线程交错执行顺序导致共享状态出错）",
+      "example": "An unsynchronized read-modify-write increment suffers from a classic race condition under concurrent threads.",
+      "docQuote": "Two threads read-modify-write the same data, and the final state depends on timing.",
+      "sourceModule": "10-CONCURRENCY-PATTERNS"
+    },
+    {
+      "id": "mutex",
+      "term": "mutex",
+      "forms": [
+        "Mutexes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/ˈmjuː.teks/",
+      "usIpa": "/ˈmjuː.teks/",
+      "enDef": "a mutual-exclusion lock primitive that ensures only one thread at a time can enter a critical section",
+      "zhDef": "互斥锁（保证同一时刻仅一个线程访问临界区）",
+      "example": "Wrap seat-locking mutations with a per-show mutex so two users cannot reserve the same seat.",
+      "docQuote": "Mutexes and Locks",
+      "sourceModule": "10-CONCURRENCY-PATTERNS"
+    },
+    {
+      "id": "denomination",
+      "term": "denomination",
+      "forms": [
+        "denominations",
+        "Denomination",
+        "denomination"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/dɪˌnɒm.ɪˈneɪ.ʃən/",
+      "usIpa": "/dɪˌnɑː.məˈneɪ.ʃən/",
+      "enDef": "a recognized face value of a coin or banknote (such as $5, $20, or $100)",
+      "zhDef": "面额；币值（纸币或硬币的面值单位）",
+      "example": "Both vending machines and ATMs use greedy algorithms to dispense change across available denominations.",
+      "docQuote": "What denominations are accepted?",
+      "sourceModule": "11-LLD-VENDING-MACHINE"
+    },
+    {
+      "id": "dispense",
+      "term": "dispense",
+      "forms": [
+        "Dispense",
+        "dispense"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/dɪˈspens/",
+      "usIpa": "/dɪˈspens/",
+      "enDef": "to release and deliver an item or cash from a machine to the customer",
+      "zhDef": "吐出；发放（商品或现金）",
+      "example": "Only transition to the Dispensing state to dispense the product once balance and inventory are verified.",
+      "docQuote": "Deliver product if balance is sufficient and item in stock",
+      "sourceModule": "11-LLD-VENDING-MACHINE"
+    },
+    {
+      "id": "restock",
+      "term": "restock",
+      "forms": [
+        "restock",
+        "restocking"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/ˌriːˈstɒk/",
+      "usIpa": "/ˌriːˈstɑːk/",
+      "enDef": "to replenish the inventory of products or bills inside a machine",
+      "zhDef": "补货；补充库存",
+      "example": "Expose an admin-only interface to restock slots and collect cash safely.",
+      "docQuote": "Admin can restock products and collect money",
+      "sourceModule": "11-LLD-VENDING-MACHINE"
+    },
+    {
+      "id": "overbooking",
+      "term": "overbooking",
+      "forms": [
+        "overbooking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/ˌəʊ.vəˈbʊk.ɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈbʊk.ɪŋ/",
+      "enDef": "accepting more reservations than physical room capacity to offset anticipated cancellations",
+      "zhDef": "超额预订",
+      "example": "Clarify whether the hotel reservation system permits a configurable overbooking ratio.",
+      "docQuote": "Is overbooking allowed?",
+      "sourceModule": "12-LLD-HOTEL-BOOKING"
+    },
+    {
+      "id": "surcharge",
+      "term": "surcharge",
+      "forms": [
+        "surcharge"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/ˈsɜː.tʃɑːdʒ/",
+      "usIpa": "/ˈsɝː.tʃɑːrdʒ/",
+      "enDef": "an additional fee added on top of the base price for peak times, weekends, or special services",
+      "zhDef": "附加费；溢价加收",
+      "example": "Decorator or Strategy pricing rules can layer a weekend surcharge onto seasonal base rates.",
+      "docQuote": "Base rate, seasonal pricing, weekend surcharge, dynamic pricing",
+      "sourceModule": "12-LLD-HOTEL-BOOKING"
+    },
+    {
+      "id": "cutoff",
+      "term": "cutoff",
+      "forms": [
+        "cutoff"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/ˈkʌt.ɒf/",
+      "usIpa": "/ˈkʌt.ɑːf/",
+      "enDef": "a fixed deadline or threshold time after which a rule, discount, or free cancellation no longer applies",
+      "zhDef": "截止时间；临界点",
+      "example": "Cancellations made after the 48-hour cutoff incur a 50% penalty.",
+      "docQuote": "Free cancellation window, penalties after cutoff",
+      "sourceModule": "12-LLD-HOTEL-BOOKING"
+    },
+    {
+      "id": "overdue",
+      "term": "overdue",
+      "forms": [
+        "overdue"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/ˌəʊ.vəˈdʒuː/",
+      "usIpa": "/ˌoʊ.vɚˈduː/",
+      "enDef": "past the scheduled due date and not yet returned or settled",
+      "zhDef": "逾期的；过期的",
+      "example": "Fine calculation strategies compute daily penalties for overdue library book copies.",
+      "docQuote": "Calculate fines for overdue books based on policy",
+      "sourceModule": "13-LLD-LIBRARY-SYSTEM"
+    },
+    {
+      "id": "pluggable",
+      "term": "pluggable",
+      "forms": [
+        "Pluggable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/ˈplʌɡ.ə.bəl/",
+      "usIpa": "/ˈplʌɡ.ə.bəl/",
+      "enDef": "designed so that different implementations or policies can be swapped in cleanly without altering core code",
+      "zhDef": "可插拔的（策略或组件可灵活替换的）",
+      "example": "Abstracting fine calculation behind an interface supports pluggable flat, progressive, or capped policies.",
+      "docQuote": "Pluggable fine policies (flat, progressive, capped)",
+      "sourceModule": "13-LLD-LIBRARY-SYSTEM"
+    },
+    {
+      "id": "composable",
+      "term": "composable",
+      "forms": [
+        "composable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "OOP & SOLID Principles",
+      "ukIpa": "/kəmˈpəʊ.zə.bəl/",
+      "usIpa": "/kəmˈpoʊ.zə.bəl/",
+      "enDef": "able to be combined together like building blocks (such as AND/OR search specifications) to form richer behavior",
+      "zhDef": "可组合的（可像积木一样自由拼接的）",
+      "example": "The Specification pattern enables composable search criteria across title, author, and subject.",
+      "docQuote": "Search by title, author, subject, ISBN with composable criteria",
+      "sourceModule": "13-LLD-LIBRARY-SYSTEM"
+    },
+    {
+      "id": "progressive",
+      "term": "progressive",
+      "forms": [
+        "progressive"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/prəˈɡres.ɪv/",
+      "usIpa": "/prəˈɡres.ɪv/",
+      "enDef": "increasing in rate or amount in stages as duration or quantity grows",
+      "zhDef": "累进的；阶梯递增的",
+      "example": "A progressive fine policy charges higher daily rates after the first week overdue.",
+      "docQuote": "Pluggable fine policies (flat, progressive, capped)",
+      "sourceModule": "13-LLD-LIBRARY-SYSTEM"
+    },
+    {
+      "id": "self-intersection",
+      "term": "self-intersection",
+      "forms": [
+        "self-intersection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Data Structure Design",
+      "ukIpa": "/ˌself.ɪn.təˈsek.ʃən/",
+      "usIpa": "/ˌself.ɪn.t̬ɚˈsek.ʃən/",
+      "enDef": "a collision occurring when a moving snake's head enters a cell already occupied by its own body",
+      "zhDef": "自相交；自身碰撞",
+      "example": "Maintaining a hash set of occupied cells allows O(1) self-intersection detection on every game tick.",
+      "docQuote": "Game over on wall hit or self-intersection",
+      "sourceModule": "14-LLD-SNAKE-GAME"
+    },
+    {
+      "id": "floating-point-drift",
+      "term": "floating-point drift",
+      "forms": [
+        "floating-point drift"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/ˈfləʊ.tɪŋ.pɔɪnt drɪft/",
+      "usIpa": "/ˈfloʊ.t̬ɪŋ.pɔɪnt drɪft/",
+      "enDef": "cumulative rounding inaccuracy caused by representing decimal currency values in binary floating-point numbers",
+      "zhDef": "浮点精度漂移（二进制浮点数表示十进制金额导致的累计误差）",
+      "example": "Store monetary amounts in integer cents or Decimal to prevent floating-point drift when splitting expenses.",
+      "docQuote": "Accurate to the cent (no floating-point drift)",
+      "sourceModule": "15-LLD-SPLITWISE"
+    },
+    {
+      "id": "settlement",
+      "term": "settlement",
+      "forms": [
+        "Settlement",
+        "settlements",
+        "settle"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/ˈset.əl.mənt/",
+      "usIpa": "/ˈset̬.əl.mənt/",
+      "enDef": "the payment or clearing transaction that resolves outstanding balances owed between participants",
+      "zhDef": "结算；清账",
+      "example": "Debt simplification minimizes the total number of settlement transfers needed to zero out group balances.",
+      "docQuote": "Minimize number of transactions to settle",
+      "sourceModule": "15-LLD-SPLITWISE"
+    },
+    {
+      "id": "ghost-hold",
+      "term": "ghost hold",
+      "forms": [
+        "ghost holds"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/ˈɡəʊst həʊld/",
+      "usIpa": "/ˈɡoʊst hoʊld/",
+      "enDef": "an abandoned seat or inventory lock left behind indefinitely when a user closes the checkout page without paying",
+      "zhDef": "幽灵锁座（用户放弃支付后未释放的长期占座）",
+      "example": "Expiring seat locks after a 10-minute TTL prevents ghost holds from blocking other moviegoers.",
+      "docQuote": "Seat locks expire after timeout (prevent ghost holds)",
+      "sourceModule": "16-LLD-MOVIE-TICKET"
+    },
+    {
+      "id": "promotional",
+      "term": "promotional",
+      "forms": [
+        "promotional"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Booking & Reservation Systems",
+      "ukIpa": "/prəˈməʊ.ʃən.əl/",
+      "usIpa": "/prəˈmoʊ.ʃən.əl/",
+      "enDef": "offered at a temporary discount or special rate to stimulate ticket or product sales",
+      "zhDef": "促销的；优惠推广的",
+      "example": "Wrap base ticket pricing in Decorator strategies to support coupons and promotional discounts.",
+      "docQuote": "Coupon and promotional pricing",
+      "sourceModule": "16-LLD-MOVIE-TICKET"
+    },
+    {
+      "id": "inquiry",
+      "term": "inquiry",
+      "forms": [
+        "inquiry"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/ɪnˈkwaɪə.ri/",
+      "usIpa": "/ˈɪn.kwər.i/",
+      "enDef": "a read-only request to inspect current account balance or status",
+      "zhDef": "查询（如余额查询）",
+      "example": "A balance inquiry command reads the account state without mutating cash inventory.",
+      "docQuote": "Balance inquiry | Display current balance",
+      "sourceModule": "17-LLD-ATM"
+    },
+    {
+      "id": "compliance",
+      "term": "compliance",
+      "forms": [
+        "compliance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "State Machines & Transactions",
+      "ukIpa": "/kəmˈplaɪ.əns/",
+      "usIpa": "/kəmˈplaɪ.əns/",
+      "enDef": "conformity with financial regulations, security policies, and mandatory audit standards",
+      "zhDef": "合规性；符合监管审计要求",
+      "example": "Every ATM transaction emits an immutable audit log record for banking compliance.",
+      "docQuote": "Audit logging | Log every action for compliance",
+      "sourceModule": "17-LLD-ATM"
+    },
+    {
+      "id": "hierarchical",
+      "term": "hierarchical",
+      "forms": [
+        "hierarchical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/ˌhaɪəˈrɑː.kɪ.kəl/",
+      "usIpa": "/ˌhaɪ.əˈrɑːr.kɪ.kəl/",
+      "enDef": "organized in ranked parent-child levels where child nodes inherit configuration from ancestors",
+      "zhDef": "分层的；树状层级继承的",
+      "example": "Logging frameworks use a hierarchical logger tree (root -> package -> module) for level inheritance.",
+      "docQuote": "A logging framework is a rich LLD problem that tests your ability to design hierarchical systems",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "propagation",
+      "term": "propagation",
+      "forms": [
+        "propagation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/ˌprɒp.əˈɡeɪ.ʃən/",
+      "usIpa": "/ˌprɑː.pəˈɡeɪ.ʃən/",
+      "enDef": "passing metadata or log records automatically upward or downstream across calls and handler chains",
+      "zhDef": "传播；透传（如上下文 ID 或日志向父级处理器传递）",
+      "example": "Context propagation attaches request_id and user_id to every structured log line automatically.",
+      "docQuote": "Context propagation | Request ID, user ID across log calls",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "sink",
+      "term": "sink",
+      "forms": [
+        "sink"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/sɪŋk/",
+      "usIpa": "/sɪŋk/",
+      "enDef": "a final destination or output target (such as a file, console, or HTTP endpoint) that consumes log events",
+      "zhDef": "接收端；输出目的地（日志或数据流的终点）",
+      "example": "Async background threads decouple application latency from slow HTTP log sinks.",
+      "docQuote": "Do we need remote logging (HTTP sink)?",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "foundational",
+      "term": "foundational",
+      "forms": [
+        "foundational"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/faʊnˈdeɪ.ʃən.əl/",
+      "usIpa": "/faʊnˈdeɪ.ʃən.əl/",
+      "enDef": "serving as an essential underlying building block upon which all other systems depend",
+      "zhDef": "基础性的；基石般的",
+      "example": "Structured logging is foundational to debugging concurrency issues in any production service.",
+      "docQuote": "logging is foundational to every production system.",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "rotation",
+      "term": "rotation",
+      "forms": [
+        "rotation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/rəʊˈteɪ.ʃən/",
+      "usIpa": "/roʊˈteɪ.ʃən/",
+      "enDef": "automatically archiving and replacing a log file once it exceeds a size or time threshold so disks do not fill up",
+      "zhDef": "日志轮转（按大小或时间切分并归档日志文件）",
+      "example": "Size-based log rotation prevents a single runaway error loop from exhausting disk space.",
+      "docQuote": "Do we need log rotation by size and by time?",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "concurrently",
+      "term": "concurrently",
+      "forms": [
+        "concurrently"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Concurrency & Scheduling",
+      "ukIpa": "/kənˈkʌr.ənt.li/",
+      "usIpa": "/kənˈkɝː.ənt.li/",
+      "enDef": "at the same time across multiple overlapping threads or execution contexts",
+      "zhDef": "并发地；同时地",
+      "example": "A logger must remain thread-safe when dozens of worker threads emit records concurrently.",
+      "docQuote": "Thread-safe (multiple threads log concurrently)",
+      "sourceModule": "18-LLD-LOGGER"
+    },
+    {
+      "id": "structured-logging",
+      "term": "structured logging",
+      "forms": [
+        "Structured logging"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Logging & Infrastructure",
+      "ukIpa": "/ˈstrʌk.tʃəd ˈlɒɡ.ɪŋ/",
+      "usIpa": "/ˈstrʌk.tʃɚd ˈlɑː.ɡɪŋ/",
+      "enDef": "emitting log events as machine-parseable JSON objects with typed key-value fields rather than unstructured plain text",
+      "zhDef": "结构化日志（以 JSON 键值对格式输出的可机器检索日志）",
+      "example": "Structured logging lets log aggregators filter instantly by trace_id or user_id.",
+      "docQuote": "Structured logging | JSON output with arbitrary key-value context",
+      "sourceModule": "18-LLD-LOGGER"
+    }
+  ]
+}

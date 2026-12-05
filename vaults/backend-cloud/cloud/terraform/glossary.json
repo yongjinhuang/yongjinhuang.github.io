@@ -1,0 +1,822 @@
+{
+  "category": "cloud/terraform",
+  "title": "Terraform & Infrastructure as Code Glossary",
+  "description": "Cambridge-grade bilingual lexicon of HCL declarative syntax, state locking, module composition, plan/apply workflows, brownfield imports, and policy-as-code.",
+  "entries": [
+    {
+      "id": "unreproducible",
+      "term": "unreproducible",
+      "forms": [
+        "unreproducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Infrastructure as Code Fundamentals",
+      "ukIpa": "/ˌʌn.riː.prəˈdʒuː.sə.bəl/",
+      "usIpa": "/ˌʌn.riː.prəˈduː.sə.bəl/",
+      "enDef": "impossible to recreate reliably in another environment or after a failure",
+      "zhDef": "不可复现的（无法在其他环境或灾后可靠重建的）",
+      "example": "Click-ops console changes produce unreproducible environments that diverge silently across staging and production.",
+      "docQuote": "| Manual console clicks are unreproducible | Declarative config files in version control                  |",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "domain-specific-language",
+      "term": "domain-specific language (DSL)",
+      "forms": [
+        "domain-specific language"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "HCL Syntax & Type System",
+      "ukIpa": "/dəˈmeɪn spəˌsɪf.ɪk ˈlæŋ.ɡwɪdʒ/",
+      "usIpa": "/doʊˈmeɪn spəˌsɪf.ɪk ˈlæŋ.ɡwɪdʒ/",
+      "enDef": "a specialized declarative language tailored to expressing infrastructure topology rather than general-purpose application logic",
+      "zhDef": "领域特定语言（专为描述基础设施等特定领域设计的语言）",
+      "example": "HCL is a domain-specific language focused on resource blocks and dependency graphs rather than arbitrary loops.",
+      "docQuote": "HashiCorp Configuration Language (HCL) is a declarative, domain-specific language designed for defining infrastructure.",
+      "sourceModule": "01-HCL-SYNTAX"
+    },
+    {
+      "id": "non-recursively",
+      "term": "non-recursively",
+      "forms": [
+        "non-recursively"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HCL Syntax & Type System",
+      "ukIpa": "/nɒn rɪˈkɜː.sɪv.li/",
+      "usIpa": "/nɑːn rɪˈkɝː.sɪv.li/",
+      "enDef": "scanning only the immediate directory without descending automatically into nested subdirectories",
+      "zhDef": "非递归地（仅加载当前目录而不自动遍历子目录）",
+      "example": "Terraform loads .tf files non-recursively, so child directories only execute when invoked via module blocks.",
+      "docQuote": "Terraform reads **every** `.tf` file in the current directory (non-recursively) and merges them into a single configuration.",
+      "sourceModule": "01-HCL-SYNTAX"
+    },
+    {
+      "id": "dependency-lock-file",
+      "term": "dependency lock file",
+      "forms": [
+        "Dependency lock file"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "HCL Syntax & Type System",
+      "ukIpa": "/dɪˈpen.dən.si ˈlɒk faɪl/",
+      "usIpa": "/dɪˈpen.dən.si ˈlɑːk faɪl/",
+      "enDef": "a version-controlled manifest (.terraform.lock.hcl) recording exact provider plugin versions and cryptographic hashes",
+      "zhDef": "依赖锁定文件（记录精确 Provider 版本与校验哈希以保证团队构建一致）",
+      "example": "Committing the dependency lock file ensures CI runners install the exact same provider binaries as local laptops.",
+      "docQuote": "| `.terraform.lock.hcl` | Dependency lock file (always commit this)                |",
+      "sourceModule": "01-HCL-SYNTAX"
+    },
+    {
+      "id": "orchestrator",
+      "term": "orchestrator",
+      "forms": [
+        "orchestrator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Providers & Dependency Graphs",
+      "ukIpa": "/ˈɔː.kɪ.streɪ.tər/",
+      "usIpa": "/ˈɔːr.kə.streɪ.t̬ɚ/",
+      "enDef": "the core engine that builds a resource dependency graph and coordinates execution order across provider plugins",
+      "zhDef": "编排引擎（负责构建依赖图并调度插件执行顺序的核心组件）",
+      "example": "Terraform Core acts as the orchestrator while individual provider binaries translate graph nodes into cloud API calls.",
+      "docQuote": "Your .tf files  --->  Terraform Core  --->  Provider Plugin  --->  Cloud API",
+      "sourceModule": "02-PROVIDERS"
+    },
+    {
+      "id": "delegate",
+      "term": "delegate sth to sth",
+      "forms": [
+        "delegates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Providers & Dependency Graphs",
+      "ukIpa": "/ˈdel.ɪ.ɡeɪt/",
+      "usIpa": "/ˈdel.ə.ɡeɪt/",
+      "enDef": "to assign responsibility for executing cloud-specific API calls to external provider plugins",
+      "zhDef": "委派；交由……执行",
+      "example": "Terraform Core delegates all AWS, GCP, and Datadog CRUD calls to out-of-process gRPC provider plugins.",
+      "docQuote": "Terraform Core reads your config, builds a dependency graph, and delegates actual API calls to provider plugins.",
+      "sourceModule": "02-PROVIDERS"
+    },
+    {
+      "id": "dependency-graph",
+      "term": "dependency graph",
+      "forms": [
+        "dependency graph"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Providers & Dependency Graphs",
+      "ukIpa": "/dɪˈpen.dən.si ɡrɑːf/",
+      "usIpa": "/dɪˈpen.dən.si ɡræf/",
+      "enDef": "a directed acyclic graph inferred from attribute references that dictates parallel creation and safe destruction order",
+      "zhDef": "依赖图（决定资源并行创建与有序销毁顺序的有向无环图）",
+      "example": "Because subnets reference aws_vpc.main.id, Terraform's dependency graph creates the VPC first.",
+      "docQuote": "Terraform Core reads your config, builds a dependency graph, and delegates actual API calls to provider plugins.",
+      "sourceModule": "02-PROVIDERS"
+    },
+    {
+      "id": "role-assumption",
+      "term": "role assumption",
+      "forms": [
+        "role assumption"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Providers & Dependency Graphs",
+      "ukIpa": "/ˈrəʊl əˌsʌmp.ʃən/",
+      "usIpa": "/ˈroʊl əˌsʌmp.ʃən/",
+      "enDef": "temporarily obtaining short-lived STS credentials in a target AWS account via AssumeRole rather than storing long-lived keys",
+      "zhDef": "角色扮演（跨账号临时获取目标 IAM 角色权限）",
+      "example": "Cross-account deployments use provider role assumption from a central CI identity into prod accounts.",
+      "docQuote": "# Cross-account via role assumption",
+      "sourceModule": "02-PROVIDERS"
+    },
+    {
+      "id": "counterpart",
+      "term": "counterpart",
+      "forms": [
+        "counterpart"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Resources & Data Sources",
+      "ukIpa": "/ˈkaʊn.tə.pɑːt/",
+      "usIpa": "/ˈkaʊn.t̬ɚ.pɑːrt/",
+      "enDef": "a feature or entity that serves an analogous or complementary role to another",
+      "zhDef": "对应物；互补机制",
+      "example": "Data sources act as the read-only counterpart to managed resource blocks.",
+      "docQuote": "Data sources are the read-only counterpart: they query existing infrastructure that Terraform does not manage.",
+      "sourceModule": "03-RESOURCES-DATA"
+    },
+    {
+      "id": "meta-argument",
+      "term": "meta-argument",
+      "forms": [
+        "Meta-Arguments",
+        "Meta-arguments"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Resources & Data Sources",
+      "ukIpa": "/ˈmet.ə ˌɑː.ɡjʊ.mənt/",
+      "usIpa": "/ˈmet̬.ə ˌɑːr.ɡjə.mənt/",
+      "enDef": "a special HCL construct such as count, for_each, depends_on, or lifecycle that governs Terraform's engine behavior across any resource type",
+      "zhDef": "元参数（适用于所有资源类型、控制 Terraform 引擎行为的内置参数）",
+      "example": "Meta-arguments like for_each and lifecycle work identically on S3 buckets, IAM roles, and DNS records.",
+      "docQuote": "Meta-arguments work on **any** resource type. They control Terraform's behavior, not the resource's configuration.",
+      "sourceModule": "03-RESOURCES-DATA"
+    },
+    {
+      "id": "subsequent",
+      "term": "subsequent",
+      "forms": [
+        "subsequent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Resources & Data Sources",
+      "ukIpa": "/ˈsʌb.sɪ.kwənt/",
+      "usIpa": "/ˈsʌb.sɪ.kwənt/",
+      "enDef": "coming after an earlier element in an ordered list or sequence",
+      "zhDef": "随后的；后续的",
+      "example": "Deleting item zero from a count-indexed list shifts all subsequent indices and forces unnecessary recreations.",
+      "docQuote": "Removing the second item shifts all subsequent indices, causing recreation.",
+      "sourceModule": "03-RESOURCES-DATA"
+    },
+    {
+      "id": "sparingly",
+      "term": "sparingly",
+      "forms": [
+        "sparingly"
+      ],
+      "pos": "adverb",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Resources & Data Sources",
+      "ukIpa": "/ˈspeə.rɪŋ.li/",
+      "usIpa": "/ˈsper.ɪŋ.li/",
+      "enDef": "used only rarely and cautiously when simpler implicit mechanisms do not suffice",
+      "zhDef": "审慎地；节制地（仅在必要时少量使用）",
+      "example": "Use explicit depends_on sparingly because implicit attribute references express dependencies more cleanly.",
+      "docQuote": "Use sparingly. If you add `depends_on` frequently, your architecture may need rethinking.",
+      "sourceModule": "03-RESOURCES-DATA"
+    },
+    {
+      "id": "parameterize",
+      "term": "parameterize sth",
+      "forms": [
+        "parameterize",
+        "Parameterizing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/pəˈræm.ɪ.tər.aɪz/",
+      "usIpa": "/pəˈræm.ə.t̬ə.raɪz/",
+      "enDef": "to replace hardcoded values in a configuration with typed input variables so one module can serve multiple environments",
+      "zhDef": "参数化（将硬编码值抽离为输入变量以实现模块复用）",
+      "example": "Once you parameterize instance sizes and replica counts, dev and prod can share the same module.",
+      "docQuote": "Terraform configurations become reusable the moment you parameterize them.",
+      "sourceModule": "04-VARIABLES-OUTPUTS"
+    },
+    {
+      "id": "precedence",
+      "term": "precedence",
+      "forms": [
+        "Precedence",
+        "precedence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/ˈpres.ɪ.dəns/",
+      "usIpa": "/ˈpres.ɪ.dəns/",
+      "enDef": "the strict priority order determining which variable source overrides others when multiple definitions exist",
+      "zhDef": "优先级顺序（多处赋值冲突时的覆盖顺序）",
+      "example": "CLI -var flags sit at the top of Terraform's variable precedence hierarchy, overriding .tfvars files.",
+      "docQuote": "## Variable Precedence",
+      "sourceModule": "04-VARIABLES-OUTPUTS"
+    },
+    {
+      "id": "redact",
+      "term": "redact sth",
+      "forms": [
+        "Redacts"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/rɪˈdækt/",
+      "usIpa": "/rɪˈdækt/",
+      "enDef": "to mask or obscure sensitive values such as passwords from terminal plan/apply output",
+      "zhDef": "脱敏隐藏（在终端输出中遮蔽敏感字段）",
+      "example": "Marking a variable sensitive redacts it from PR plan logs, though it remains plaintext inside state.",
+      "docQuote": "| `sensitive`   | No                     | Redacts from CLI output; does NOT encrypt state    |",
+      "sourceModule": "04-VARIABLES-OUTPUTS"
+    },
+    {
+      "id": "lexicographic",
+      "term": "lexicographic",
+      "forms": [
+        "lexicographic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/ˌlek.sɪ.kəˈɡræf.ɪk/",
+      "usIpa": "/ˌlek.sɪ.kəˈɡræf.ɪk/",
+      "enDef": "ordered alphabetically by character code, like words in a dictionary",
+      "zhDef": "字典序的（按字母顺序排列加载的）",
+      "example": "Multiple *.auto.tfvars files are loaded in lexicographic order, so z-overrides.tfvars wins over a-base.tfvars.",
+      "docQuote": "| 4           | `*.auto.tfvars` / `.json` (alphabetical)   | Auto-loaded, lexicographic order                        |",
+      "sourceModule": "04-VARIABLES-OUTPUTS"
+    },
+    {
+      "id": "shorthand",
+      "term": "shorthand",
+      "forms": [
+        "Shorthand"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/ˈʃɔːt.hænd/",
+      "usIpa": "/ˈʃɔːrt.hænd/",
+      "enDef": "a concise syntactic expression that replaces a longer, more verbose loop construct",
+      "zhDef": "简写语法；缩写形式",
+      "example": "Splat expressions provide a clean shorthand for extracting an ID attribute from every instance in a list.",
+      "docQuote": "Shorthand for extracting a single attribute from every element in a list.",
+      "sourceModule": "05-EXPRESSIONS-FUNCTIONS"
+    },
+    {
+      "id": "iterator",
+      "term": "iterator",
+      "forms": [
+        "iterator"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Variables, Expressions & Functions",
+      "ukIpa": "/ˈɪt.ər.eɪ.tər/",
+      "usIpa": "/ˈɪt̬.ə.reɪ.t̬ɚ/",
+      "enDef": "the loop variable representing the current element inside a Terraform dynamic block",
+      "zhDef": "迭代器变量（dynamic 块中代表当前遍历元素的临时变量）",
+      "example": "Setting iterator = rule makes nested dynamic security-group blocks far more readable.",
+      "docQuote": "The iterator defaults to the block label; override with `iterator`.",
+      "sourceModule": "05-EXPRESSIONS-FUNCTIONS"
+    },
+    {
+      "id": "brittle",
+      "term": "brittle",
+      "forms": [
+        "brittle"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "State Management & Locking",
+      "ukIpa": "/ˈbrɪt.əl/",
+      "usIpa": "/ˈbrɪt̬.əl/",
+      "enDef": "fragile and prone to breaking unexpectedly when naming, tags, or cloud state deviate slightly",
+      "zhDef": "脆弱的；极易出错崩溃的",
+      "example": "Guessing managed resources by name tags without a state file is slow and brittle.",
+      "docQuote": "Without state, Terraform would need to crawl your entire cloud account, attempt to match resources by name or tags, and guess which ones it manages. That approach is brittle and slow.",
+      "sourceModule": "06-STATE"
+    },
+    {
+      "id": "crawl",
+      "term": "crawl sth",
+      "forms": [
+        "crawl"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "State Management & Locking",
+      "ukIpa": "/krɔːl/",
+      "usIpa": "/krɑːl/",
+      "enDef": "to scan and enumerate every resource across an entire cloud account via slow read APIs",
+      "zhDef": "全量扫描遍历",
+      "example": "Caching resource metadata in state prevents Terraform from having to crawl thousands of cloud objects on every plan.",
+      "docQuote": "Without state, Terraform would need to crawl your entire cloud account,",
+      "sourceModule": "06-STATE"
+    },
+    {
+      "id": "advisory-lock",
+      "term": "advisory lock",
+      "forms": [
+        "advisory locks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Management & Locking",
+      "ukIpa": "/ədˈvaɪ.zər.i lɒk/",
+      "usIpa": "/ədˈvaɪ.zɚ.i lɑːk/",
+      "enDef": "a cooperative database lock that prevents concurrent Terraform runs from corrupting shared state",
+      "zhDef": "建议锁；协作式状态锁",
+      "example": "The PostgreSQL backend uses advisory locks so two CI jobs never mutate state simultaneously.",
+      "docQuote": "| **pg (PostgreSQL)** | Yes (advisory locks) | Depends on setup | Teams with existing Postgres infrastructure |",
+      "sourceModule": "06-STATE"
+    },
+    {
+      "id": "conditional-write",
+      "term": "conditional write",
+      "forms": [
+        "conditional writes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Management & Locking",
+      "ukIpa": "/kənˈdɪʃ.ən.əl raɪt/",
+      "usIpa": "/kənˈdɪʃ.ən.əl raɪt/",
+      "enDef": "an atomic storage PUT operation that succeeds only if a precondition such as If-None-Match holds",
+      "zhDef": "条件写入（基于 ETag/If-None-Match 原子校验实现分布式锁的写入）",
+      "example": "Terraform 1.10 leverages S3 conditional writes for native state locking without a DynamoDB table.",
+      "docQuote": "Starting in **Terraform 1.10+**, S3 supports **native state locking** (`use_lockfile = true`) via S3 conditional writes (`If-None-Match`),",
+      "sourceModule": "06-STATE"
+    },
+    {
+      "id": "encapsulate",
+      "term": "encapsulate sth",
+      "forms": [
+        "encapsulate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Module Composition & Versioning",
+      "ukIpa": "/ɪnˈkæp.sjʊ.leɪt/",
+      "usIpa": "/ɪnˈkæp.sə.leɪt/",
+      "enDef": "to package related infrastructure resources behind a clean, reusable input/output interface",
+      "zhDef": "封装（将一组关联资源打包为接口清晰的复用模块）",
+      "example": "Platform teams encapsulate VPCs, subnets, and NAT gateways into a single versioned networking module.",
+      "docQuote": "Modules let you encapsulate infrastructure patterns (a VPC with subnets, an ECS service with load balancing, a database with backups) into composable building blocks.",
+      "sourceModule": "07-MODULES"
+    },
+    {
+      "id": "composable",
+      "term": "composable",
+      "forms": [
+        "composable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Module Composition & Versioning",
+      "ukIpa": "/kəmˈpəʊ.zə.bəl/",
+      "usIpa": "/kəmˈpoʊ.zə.bəl/",
+      "enDef": "designed as small, independent building blocks that combine cleanly to form larger architectures",
+      "zhDef": "可组合的（可像积木一样灵活拼装复用的）",
+      "example": "Small composable modules are far easier to test and upgrade than one monolithic stack.",
+      "docQuote": "into composable building blocks.",
+      "sourceModule": "07-MODULES"
+    },
+    {
+      "id": "unpinned",
+      "term": "unpinned",
+      "forms": [
+        "unpinned"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Module Composition & Versioning",
+      "ukIpa": "/ʌnˈpɪnd/",
+      "usIpa": "/ʌnˈpɪnd/",
+      "enDef": "lacking an explicit version constraint, allowing automatic pulls of potentially breaking upstream releases",
+      "zhDef": "未锁定版本的（可能意外拉取破坏性新版代码的）",
+      "example": "An unpinned registry module can silently introduce breaking resource replacements during routine CI runs.",
+      "docQuote": "An unpinned module will pull the latest version on `terraform init`, which can break your infrastructure without any change to your code.",
+      "sourceModule": "07-MODULES"
+    },
+    {
+      "id": "in-place",
+      "term": "in-place",
+      "forms": [
+        "in-place"
+      ],
+      "pos": "adjective / adverb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Plan, Apply & Drift Safety",
+      "ukIpa": "/ˌɪn ˈpleɪs/",
+      "usIpa": "/ˌɪn ˈpleɪs/",
+      "enDef": "modifying an existing cloud resource's attributes directly without destroying and recreating it",
+      "zhDef": "原地更新的（不销毁重建而直接修改现有资源属性）",
+      "example": "Adding tags is an in-place update, whereas changing a subnet CIDR forces resource replacement.",
+      "docQuote": "| `~`    | Update in-place               | Existing resource will be modified without recreation |",
+      "sourceModule": "08-PLAN-APPLY"
+    },
+    {
+      "id": "defeat-the-purpose",
+      "term": "defeat the purpose of sth",
+      "forms": [
+        "defeats the purpose"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Plan, Apply & Drift Safety",
+      "ukIpa": "/dɪˌfiːt ðə ˈpɜː.pəs/",
+      "usIpa": "/dɪˌfiːt ðə ˈpɝː.pəs/",
+      "enDef": "to undermine or negate the very reason a safety control exists",
+      "zhDef": "违背初衷；使……失去意义",
+      "example": "Running -auto-approve blindly on a laptop defeats the purpose of Terraform's plan-review safety model.",
+      "docQuote": "Using it interactively defeats the purpose of the plan/apply safety model.",
+      "sourceModule": "08-PLAN-APPLY"
+    },
+    {
+      "id": "state-isolation",
+      "term": "state isolation",
+      "forms": [
+        "State isolation"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Workspaces & Multi-Environment Design",
+      "ukIpa": "/steɪt ˌaɪ.səˈleɪ.ʃən/",
+      "usIpa": "/steɪt ˌaɪ.səˈleɪ.ʃən/",
+      "enDef": "separating state files by environment and layer so a mistake in dev cannot corrupt production",
+      "zhDef": "状态隔离（按环境与层级拆分状态文件以限制变更影响面）",
+      "example": "Directory-per-environment layouts enforce strong state isolation across AWS accounts.",
+      "docQuote": "- **State isolation**: A bad apply in dev must not corrupt prod state",
+      "sourceModule": "09-WORKSPACES-ENVIRONMENTS"
+    },
+    {
+      "id": "blank-slate",
+      "term": "blank slate",
+      "forms": [
+        "blank slate"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Brownfield Import & Migration",
+      "ukIpa": "/ˌblæŋk ˈsleɪt/",
+      "usIpa": "/ˌblæŋk ˈsleɪt/",
+      "enDef": "a completely fresh, empty greenfield environment with no pre-existing legacy infrastructure",
+      "zhDef": "白纸一张；全新空白起点（无历史遗留资源的全新环境）",
+      "example": "Enterprise cloud migrations rarely start with a blank slate; teams almost always inherit legacy resources.",
+      "docQuote": "Most real-world Terraform adoption does not start with a blank slate.",
+      "sourceModule": "10-IMPORT-MIGRATION"
+    },
+    {
+      "id": "brownfield",
+      "term": "brownfield",
+      "forms": [
+        "brownfield",
+        "Brownfield"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Brownfield Import & Migration",
+      "ukIpa": "/ˈbraʊn.fiːld/",
+      "usIpa": "/ˈbraʊn.fiːld/",
+      "enDef": "pertaining to existing, already-running production infrastructure being brought under Terraform management",
+      "zhDef": "棕地项目的（在已有存量运行基础设施上引入 IaC 纳管的）",
+      "example": "Declarative import blocks simplify brownfield adoption by making state onboarding reviewable in PRs.",
+      "docQuote": "and the tools that make brownfield adoption practical.",
+      "sourceModule": "10-IMPORT-MIGRATION"
+    },
+    {
+      "id": "rigor",
+      "term": "rigor",
+      "forms": [
+        "rigor"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Testing & Policy-as-Code",
+      "ukIpa": "/ˈrɪɡ.ər/",
+      "usIpa": "/ˈrɪɡ.ɚ/",
+      "enDef": "strict, thorough engineering discipline applied to validation, testing, and peer review",
+      "zhDef": "严谨性；严格规范",
+      "example": "Because infra bugs cause outages, teams should test HCL modules with the same rigor as application code.",
+      "docQuote": "Treat your Terraform code with the same rigor you'd apply to application code.",
+      "sourceModule": "11-TESTING"
+    },
+    {
+      "id": "ambiguity",
+      "term": "ambiguity",
+      "forms": [
+        "ambiguity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Testing & Policy-as-Code",
+      "ukIpa": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "usIpa": "/ˌæm.bɪˈɡjuː.ə.t̬i/",
+      "enDef": "the possibility of interpreting formatting or configuration rules in more than one inconsistent way",
+      "zhDef": "歧义；二义性",
+      "example": "Running terraform fmt enforces canonical style with zero ambiguity during code reviews.",
+      "docQuote": "Enforces canonical formatting. Zero configuration, zero ambiguity.",
+      "sourceModule": "11-TESTING"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "canonical"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Testing & Policy-as-Code",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "conforming to the single official, standard formatting or representation",
+      "zhDef": "标准规范的；唯一权威的",
+      "example": "CI checks verify canonical HCL formatting before running costly integration tests.",
+      "docQuote": "Enforces canonical formatting. Zero configuration, zero ambiguity.",
+      "sourceModule": "11-TESTING"
+    },
+    {
+      "id": "misconfiguration",
+      "term": "misconfiguration",
+      "forms": [
+        "misconfigurations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Testing & Policy-as-Code",
+      "ukIpa": "/ˌmɪs.kən.fɪɡ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌmɪs.kən.fɪɡ.jəˈreɪ.ʃən/",
+      "enDef": "an erroneous or insecure setting in infrastructure code, such as an unencrypted or publicly readable bucket",
+      "zhDef": "错误配置（如暴露公网权限或未加密存储的安全配置失误）",
+      "example": "Policy-as-code scanners catch S3 encryption misconfigurations before terraform apply runs.",
+      "docQuote": "Checks for misconfigurations, compliance violations, and security issues across Terraform, CloudFormation, Kubernetes, and more.",
+      "sourceModule": "11-TESTING"
+    },
+    {
+      "id": "policy-as-code",
+      "term": "policy-as-code",
+      "forms": [
+        "Policy-as-Code"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Testing & Policy-as-Code",
+      "ukIpa": "/ˈpɒl.ə.si æz kəʊd/",
+      "usIpa": "/ˈpɑː.lə.si æz koʊd/",
+      "enDef": "encoding security and compliance guardrails as automated, version-controlled rules evaluated against Terraform plans",
+      "zhDef": "策略即代码（将安全与合规红线编写为可在 CI 中自动校验的规则）",
+      "example": "Policy-as-code frameworks like OPA and Checkov block non-compliant IAM policies at pull-request time.",
+      "docQuote": "## Policy-as-Code",
+      "sourceModule": "11-TESTING"
+    },
+    {
+      "id": "privileged",
+      "term": "privileged",
+      "forms": [
+        "privileged"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "State Security & Secret Hygiene",
+      "ukIpa": "/ˈprɪv.əl.ɪdʒd/",
+      "usIpa": "/ˈprɪv.əl.ɪdʒd/",
+      "enDef": "holding elevated administrative permissions capable of creating IAM roles, networks, and databases",
+      "zhDef": "高特权的（拥有创建账号、网络与数据库等高危权限的）",
+      "example": "Because CI runners hold privileged cloud credentials, OIDC short-lived tokens should replace static keys.",
+      "docQuote": "Terraform has privileged access to your infrastructure.",
+      "sourceModule": "13-SECURITY"
+    },
+    {
+      "id": "cardinal-rule",
+      "term": "cardinal rule",
+      "forms": [
+        "Cardinal Rule"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "State Security & Secret Hygiene",
+      "ukIpa": "/ˈkɑː.dɪ.nəl ruːl/",
+      "usIpa": "/ˈkɑːr.dɪ.nəl ruːl/",
+      "enDef": "the single most important, non-negotiable rule that must never be broken",
+      "zhDef": "首要铁律；不可违背的基本原则",
+      "example": "The cardinal rule of Terraform security is never committing plaintext passwords into .tf or .tfvars files.",
+      "docQuote": "### The Cardinal Rule",
+      "sourceModule": "13-SECURITY"
+    },
+    {
+      "id": "at-rest",
+      "term": "at rest",
+      "forms": [
+        "at Rest"
+      ],
+      "pos": "prepositional phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "State Security & Secret Hygiene",
+      "ukIpa": "/ət ˈrest/",
+      "usIpa": "/ət ˈrest/",
+      "enDef": "stored persistently on disk or in an object bucket rather than moving across a network",
+      "zhDef": "静态存储的（落盘持久化保存时的状态）",
+      "example": "Encrypting state files at rest with KMS protects embedded database secrets from unauthorized S3 reads.",
+      "docQuote": "### Protect State at Rest",
+      "sourceModule": "13-SECURITY"
+    },
+    {
+      "id": "operational-debt",
+      "term": "operational debt",
+      "forms": [
+        "operational debt"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˌɒp.ərˈeɪ.ʃən.əl det/",
+      "usIpa": "/ˌɑː.pəˈreɪ.ʃən.əl det/",
+      "enDef": "accumulated fragility and maintenance friction caused by monolithic state files, hardcoded IDs, and anti-patterns",
+      "zhDef": "运维技术债（因巨石状态文件或反模式积累的长期维护负担）",
+      "example": "Splitting monolithic configs into layered state files pays down operational debt before teams scale.",
+      "docQuote": "This guide catalogs the patterns that scale and the anti-patterns that create operational debt,",
+      "sourceModule": "14-PATTERNS"
+    },
+    {
+      "id": "layered-architecture",
+      "term": "layered architecture",
+      "forms": [
+        "Layered Architecture"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˈleɪ.əd ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ˈleɪ.ɚd ˈɑːr.kə.tek.tʃɚ/",
+      "enDef": "partitioning infrastructure into independent tiers (networking, data, compute) with separate state files to limit blast radius",
+      "zhDef": "分层架构（按网络、数据、计算拆分独立状态文件以隔离变更风险）",
+      "example": "A layered architecture ensures an ECS deploy cannot accidentally touch core VPC routing.",
+      "docQuote": "### 1. Layered Architecture: Separate State Files",
+      "sourceModule": "14-PATTERNS"
+    },
+    {
+      "id": "cross-layer",
+      "term": "cross-layer",
+      "forms": [
+        "Cross-Layer"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˌkrɒs ˈleɪ.ər/",
+      "usIpa": "/ˌkrɔːs ˈleɪ.ɚ/",
+      "enDef": "spanning between two separate Terraform state layers, typically wired via remote state outputs",
+      "zhDef": "跨层的（连接不同状态层级之间的）",
+      "example": "Compute modules read subnet IDs via cross-layer terraform_remote_state references.",
+      "docQuote": "### 4. Remote State References for Cross-Layer Dependencies",
+      "sourceModule": "14-PATTERNS"
+    },
+    {
+      "id": "hardcoded",
+      "term": "hardcoded",
+      "forms": [
+        "Hardcoded",
+        "hardcoded"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˌhɑːdˈkəʊ.dɪd/",
+      "usIpa": "/ˌhɑːrdˈkoʊ.dɪd/",
+      "enDef": "embedded directly as a fixed literal ID or string rather than looked up dynamically via data sources or variables",
+      "zhDef": "硬编码的（写死在代码中的固定字面量）",
+      "example": "Replace hardcoded AMI IDs with dynamic data source filters so modules work across every AWS region.",
+      "docQuote": "### 3. Data Source Lookups Instead of Hardcoded IDs",
+      "sourceModule": "14-PATTERNS"
+    },
+    {
+      "id": "straightforward",
+      "term": "straightforward",
+      "forms": [
+        "straightforward"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˌstreɪtˈfɔː.wəd/",
+      "usIpa": "/ˌstreɪtˈfɔːr.wɚd/",
+      "enDef": "simple, uncomplicated, and easy to manage without intricate coordination",
+      "zhDef": "简单直接的；不复杂的",
+      "example": "Managing Terraform solo is straightforward, whereas multi-team production requires strict RBAC and state locking.",
+      "docQuote": "Running Terraform solo on a side project is straightforward.",
+      "sourceModule": "15-BEST-PRACTICES"
+    },
+    {
+      "id": "hobbyist",
+      "term": "hobbyist",
+      "forms": [
+        "hobbyist"
+      ],
+      "pos": "noun [C] / modifier",
+      "cefr": "C1",
+      "register": "editorial",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/ˈhɒb.i.ɪst/",
+      "usIpa": "/ˈhɑː.bi.ɪst/",
+      "enDef": "casual or amateur usage lacking production-grade guardrails, reviews, and state protection",
+      "zhDef": "业余玩票级的（缺乏生产级防护与团队规范的）",
+      "example": "Deletion protection and PR plan reviews separate production IaC from hobbyist scripts.",
+      "docQuote": "This guide covers the operational practices that separate hobbyist Terraform usage from production-grade infrastructure-as-code:",
+      "sourceModule": "15-BEST-PRACTICES"
+    },
+    {
+      "id": "deletion-protection",
+      "term": "deletion protection",
+      "forms": [
+        "deletion_protection"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Terraform Patterns & Team Workflows",
+      "ukIpa": "/dɪˈliː.ʃən prəˈtek.ʃən/",
+      "usIpa": "/dɪˈliː.ʃən prəˈtek.ʃən/",
+      "enDef": "a cloud-provider and lifecycle safeguard that blocks accidental destruction of stateful databases or buckets",
+      "zhDef": "防删除保护（防止有状态数据库或存储被误销毁的安全开关）",
+      "example": "Code reviewers verify that every production RDS resource enables deletion_protection.",
+      "docQuote": "| Safety   | Stateful resources have `deletion_protection` or `prevent_destroy` |",
+      "sourceModule": "15-BEST-PRACTICES"
+    }
+  ]
+}

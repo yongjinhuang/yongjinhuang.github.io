@@ -743,6 +743,764 @@
       "example": "An unbounded Promise.all fan-out over ten thousand tenant seats will exhaust database connections in milliseconds.",
       "docQuote": "Enforce explicit concurrency caps and backpressure budgets at every I/O fan-out.",
       "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "marginal-cost",
+      "term": "marginal cost",
+      "forms": [
+        "marginal cost"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˌmɑː.dʒɪ.nəl ˈkɒst/",
+      "usIpa": "/ˌmɑːr.dʒɪ.nəl ˈkɑːst/",
+      "enDef": "the additional cost incurred in producing one more unit of output, such as generating another line of code",
+      "zhDef": "边际成本（多生产一单位产出所需增加的额外成本，AI 使语法生成的边际成本趋近于零）",
+      "example": "When the marginal cost of generating boilerplate drops to zero, code review capacity becomes the true bottleneck.",
+      "docQuote": "Syntax is an ephemeral costume that AI agents generate at zero marginal cost; engineering mastery now boils down to how fast you can peel back framework ceremony and X-ray the irreducible invariants, state transitions, and failure seams underneath.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ceremony",
+      "term": "ceremony",
+      "forms": [
+        "ceremony"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˈser.ə.mə.ni/",
+      "usIpa": "/ˈser.ə.moʊ.ni/",
+      "enDef": "verbose syntactic ritual, wrapper annotations, or framework scaffolding required by a tool rather than the domain problem",
+      "zhDef": "繁文缛节；框架仪式感（与核心领域逻辑无关、纯粹为了迎合框架或语言规则而编写的样板结构）",
+      "example": "Stripping away dependency-injection ceremony makes the underlying state transitions immediately visible.",
+      "docQuote": "engineering mastery now boils down to how fast you can peel back framework ceremony and X-ray the irreducible invariants, state transitions, and failure seams underneath.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˌɪr.ɪˈdʒuː.sə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈduː.sə.bəl/",
+      "enDef": "impossible to simplify or break down further without losing essential structural meaning",
+      "zhDef": "不可约简的；不可再拆分的（剥离所有语法糖后仍然必须面对的本质约束与核心不变量）",
+      "example": "Every distributed checkout flow contains an irreducible invariant: inventory cannot be committed twice.",
+      "docQuote": "X-ray the irreducible invariants, state transitions, and failure seams underneath.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "forms": [
+        "boilerplate",
+        "Boilerplate"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˈbɔɪ.lə.pleɪt/",
+      "usIpa": "/ˈbɔɪ.lɚ.pleɪt/",
+      "enDef": "repetitive, standardized code sections that must be written with little variation across modules or endpoints",
+      "zhDef": "样板代码（在各个模块中反复出现、结构高度雷同的常规代码）",
+      "example": "Coding agents excel at emitting typed DTO boilerplate, freeing engineers to audit concurrency seams.",
+      "docQuote": "Memorizing React hook rules, FastAPI dependency decorators, or ORM query builders bought career leverage because typing boilerplate was the bottleneck.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "forms": [
+        "bottleneck"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˈbɒt.əl.nek/",
+      "usIpa": "/ˈbɑː.t̬əl.nek/",
+      "enDef": "the single constrained stage or resource that limits the overall throughput of a system or workflow",
+      "zhDef": "瓶颈（限制整个系统或团队交付吞吐量的关键卡点）",
+      "example": "Once AI accelerates code generation, architectural comprehension replaces typing speed as the primary bottleneck.",
+      "docQuote": "typing boilerplate was the bottleneck.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pristine",
+      "term": "pristine",
+      "forms": [
+        "pristine"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Post-Syntax Mental Models",
+      "ukIpa": "/ˈprɪs.tiːn/",
+      "usIpa": "/ˈprɪs.tiːn/",
+      "enDef": "clean, spotless, and free of surface blemishes or formatting flaws",
+      "zhDef": "整洁无瑕的；一尘不染的（表面语法与格式无可挑剔，却未必代表底层逻辑正确）",
+      "example": "Pristine formatting and clean TypeScript types can lull reviewers into missing an unguarded TOCTOU window.",
+      "docQuote": "In 2027, coding agents emit five hundred syntactically pristine lines in four seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "forms": [
+        "race conditions",
+        "race condition"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "usIpa": "/ˈreɪs kənˌdɪʃ.ən/",
+      "enDef": "a flaw in which a system's outcome depends unpredictably on the exact timing or interleaving of concurrent operations",
+      "zhDef": "竞态条件（系统行为因并发操作的相对时序交错而产生不可预测的错误结果）",
+      "example": "Check-then-act logic across an await boundary creates a classic race condition under concurrent requests.",
+      "docQuote": "Yet production systems still grind to a halt—not from missing semicolons, but from silent race conditions, leaky abstractions, and unguarded side effects that paper over broken domain rules.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "side-effect",
+      "term": "side effect",
+      "forms": [
+        "side effects",
+        "side effect",
+        "Side-Effect"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈsaɪd ɪˌfekt/",
+      "usIpa": "/ˈsaɪd ɪˌfekt/",
+      "enDef": "any observable state mutation or external interaction—such as a database write, network call, or clock read—beyond returning a value",
+      "zhDef": "副作用（除返回值之外对外部世界或共享状态产生的任何可观测变更，如写库、发请求）",
+      "example": "Pushing side effects to the outer shell keeps core domain calculations pure and trivially testable.",
+      "docQuote": "leaky abstractions, and unguarded side effects that paper over broken domain rules.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "subtle-drift",
+      "term": "subtle drift",
+      "forms": [
+        "subtle drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˌsʌt.əl ˈdrɪft/",
+      "usIpa": "/ˌsʌt̬.əl ˈdrɪft/",
+      "enDef": "gradual, hard-to-spot divergence between an implementation's actual behavior and the system's intended invariants",
+      "zhDef": "隐蔽漂移；微妙偏离（代码实现与系统核心不变量之间悄然发生的难以察觉的偏差）",
+      "example": "Auditing structural seams catches subtle drift in AI-generated pull requests before it reaches production.",
+      "docQuote": "Audits 4 structural seams; rejects subtle drift",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "under-the-hood",
+      "term": "under the hood",
+      "forms": [
+        "under the hood",
+        "Under the hood"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌʌn.də ðə ˈhʊd/",
+      "usIpa": "/ˌʌn.dɚ ðə ˈhʊd/",
+      "enDef": "beneath the surface abstraction; in the underlying internal mechanics of a system",
+      "zhDef": "在底层；在表层封装之下（探究框架或语法糖背后的真实运行机制）",
+      "example": "Under the hood, an async function compiles into a state machine suspended across continuation frames.",
+      "docQuote": "frame budget under the hood.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dependency-injection",
+      "term": "dependency injection",
+      "forms": [
+        "dependency injection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/dɪˈpen.dən.si ɪnˌdʒek.ʃən/",
+      "usIpa": "/dɪˈpen.dən.si ɪnˌdʒek.ʃən/",
+      "enDef": "a design pattern in which an object or function receives its external collaborators from a caller rather than constructing them internally",
+      "zhDef": "依赖注入（由外部调用方或容器传入所依赖的服务实例，而非在模块内部直接硬编码创建）",
+      "example": "Even with dependency injection removed, the core data pipeline remains a sequence of pure transformations.",
+      "docQuote": "Strip away classes, controllers, and dependency injection, and every program boils down to a pipeline of data transformations",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "imperative-shell",
+      "term": "imperative shell",
+      "forms": [
+        "Imperative Shell"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ɪmˈper.ə.tɪv ˈʃel/",
+      "usIpa": "/ɪmˈper.ə.tɪv ˈʃel/",
+      "enDef": "the outer layer of an application responsible for I/O, parsing untrusted inputs, and executing side effects around a pure core",
+      "zhDef": "命令式外壳（负责处理 I/O、解析外部输入并调度副作用的外层薄壳，将纯函数内核包裹其中）",
+      "example": "Keeping database transactions in the imperative shell allows the pricing engine to stay completely pure.",
+      "docQuote": "## 1. Imperative Shell, Functional Core",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "functional-core",
+      "term": "functional core",
+      "forms": [
+        "Functional Core",
+        "functional core"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈfʌŋk.ʃən.əl ˈkɔːr/",
+      "usIpa": "/ˈfʌŋk.ʃən.əl ˈkɔːr/",
+      "enDef": "the inner decision-making layer composed solely of pure, deterministic functions operating on validated domain types",
+      "zhDef": "函数式内核（完全由纯确定性函数构成的业务核心层，不直接触发任何网络或数据库副作用）",
+      "example": "Because the functional core receives already-narrowed types, it needs zero defensive null checks.",
+      "docQuote": "concentrates rejection at a narrow perimeter gate so the functional core operates on total, invariant-preserving types.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic",
+        "deterministically"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɝː.mɪˈnɪs.tɪk/",
+      "enDef": "always producing the exact same output for a given input, with no hidden randomness or timing sensitivity",
+      "zhDef": "确定性的（给定相同输入永远产生完全相同的结果，不受随机性或外部时序干扰）",
+      "example": "Deterministic domain reducers can be replayed thousands of times in unit tests without mocks.",
+      "docQuote": "raw, hostile bytes enter at the edge, narrow into canonical domain values, flow through pure deterministic functions, and emit effects at the exit seam.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "airlock",
+      "term": "airlock",
+      "forms": [
+        "airlock"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈeə.lɒk/",
+      "usIpa": "/ˈer.lɑːk/",
+      "enDef": "a strict perimeter boundary that inspects and narrows untrusted external data before admitting it into the core system",
+      "zhDef": "气闸舱；边界隔离门（在系统入口处严格校验并收窄非受信任载荷，防止脏数据污染核心域）",
+      "example": "A schema parser at the HTTP controller acts as an airlock that turns unknown JSON into trusted domain objects.",
+      "docQuote": "Branded domain type reifies the invariant once at the boundary airlock",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "total-function",
+      "term": "total function",
+      "forms": [
+        "total function"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈtəʊ.təl ˈfʌŋk.ʃən/",
+      "usIpa": "/ˈtoʊ.təl ˈfʌŋk.ʃən/",
+      "enDef": "a function defined for every possible value of its input type, never crashing or returning unexpected nulls",
+      "zhDef": "全函数（对输入类型域内的每一个合法取值都有明确定义、绝不抛出未预期异常的函数）",
+      "example": "Narrowing raw numbers into PositiveCents turns invoice fee calculation into a total function.",
+      "docQuote": "Pure core: total function, zero null checks, deterministic under all inputs",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "litmus-test",
+      "term": "litmus test",
+      "forms": [
+        "Litmus Test"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˈlɪt.məs ˌtest/",
+      "usIpa": "/ˈlɪt.məs ˌtest/",
+      "enDef": "a simple, decisive indicator that immediately reveals the true quality or hidden flaw of a design",
+      "zhDef": "试金石；快速检验标准（只需观察单一关键指标即可迅速判断架构是否健康的准则）",
+      "example": "Counting defensive null checks inside business math is a reliable litmus test for a leaky boundary.",
+      "docQuote": "**X-Ray Litmus Test**: Open any core domain module in your repository.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "stringly-typed",
+      "term": "stringly-typed",
+      "forms": [
+        "stringly-typed"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈstrɪŋ.li ˌtaɪpt/",
+      "usIpa": "/ˈstrɪŋ.li ˌtaɪpt/",
+      "enDef": "overusing raw unvalidated strings to represent structured concepts like dates, currencies, or status enums",
+      "zhDef": "唯字符串类型的（滥用未经约束的普通字符串来表达状态、金额或标识符等本应强类型化的概念）",
+      "example": "Stringly-typed status fields allow typos like 'PAId' to compile cleanly and corrupt database queries.",
+      "docQuote": "Nullable fields and stringly-typed numbers infect every helper",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "predicate",
+      "term": "predicate",
+      "forms": [
+        "predicate"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈpred.ɪ.kət/",
+      "usIpa": "/ˈpred.ɪ.kət/",
+      "enDef": "a boolean-returning condition or expression that tests whether an input satisfies a given rule",
+      "zhDef": "谓词；条件判断式（返回真假值的逻辑条件，仅校验谓词而不收窄类型会丢失证明信息）",
+      "example": "Checking an isPositive predicate without returning a branded type forces downstream callers to re-check.",
+      "docQuote": "Validation checks a predicate and **throws away the proof**, forcing every caller down the call stack to take it on faith.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "call-stack",
+      "term": "call stack",
+      "forms": [
+        "call stack"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Boundaries, Parsing & Invariants",
+      "ukIpa": "/ˈkɔːl ˌstæk/",
+      "usIpa": "/ˈkɑːl ˌstæk/",
+      "enDef": "the active stack of function invocation frames tracking execution and return addresses in a program",
+      "zhDef": "调用栈（记录当前正在执行的嵌套函数调用层级与返回上下文的栈结构）",
+      "example": "Parsing at the entry point guarantees every function further down the call stack receives valid data.",
+      "docQuote": "forcing every caller down the call stack to take it on faith.",
+      "sourceModule": "01-DATA-TRANSFORMATION-PIPELINES-AND-INVARIANTS"
+    },
+    {
+      "id": "cardinality",
+      "term": "cardinality",
+      "forms": [
+        "Cardinality",
+        "cardinality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti/",
+      "usIpa": "/ˌkɑːr.dɪˈnæl.ə.t̬i/",
+      "enDef": "the total number of distinct possible values or states that a type or state model can inhabit",
+      "zhDef": "基数；状态空间大小（某类型或状态模型所能表达的全部不同取值组合的总数量）",
+      "example": "Replacing four booleans with a five-tag union shrinks state cardinality from sixteen down to five.",
+      "docQuote": "## 1. The Cardinality Trap: Product Types vs. Sum Types",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "discriminated-union",
+      "term": "discriminated union",
+      "forms": [
+        "Discriminated Union",
+        "discriminated unions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/dɪˈskrɪm.ɪ.neɪ.tɪd ˈjuː.njən/",
+      "usIpa": "/dɪˈskrɪm.ɪ.neɪ.t̬ɪd ˈjuː.njən/",
+      "enDef": "a composite type where each variant carries a distinct literal tag field allowing exhaustive compile-time narrowing",
+      "zhDef": "可辨识联合类型（通过显式标签字段区分互斥分支的联合类型，支持编译器穷尽检查）",
+      "example": "Modeling async requests as a discriminated union ensures receipt data exists only in the Success branch.",
+      "docQuote": "Discriminated Union",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "sum-type",
+      "term": "sum type",
+      "forms": [
+        "Sum Type",
+        "Sum Types",
+        "sum type"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˈsʌm ˌtaɪp/",
+      "usIpa": "/ˈsʌm ˌtaɪp/",
+      "enDef": "an algebraic data type whose values belong to exactly one of several mutually exclusive variants, adding rather than multiplying state counts",
+      "zhDef": "和类型（代数数据类型中的互斥分支联合，状态总数按加法而非乘法增长）",
+      "example": "Sum types keep state cardinality additive so impossible combinations cannot be constructed.",
+      "docQuote": "collapse both into a single source of truth sum type immediately.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "product-type",
+      "term": "product type",
+      "forms": [
+        "Product Type",
+        "Product Types"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˈprɒd.ʌkt ˌtaɪp/",
+      "usIpa": "/ˈprɑː.dʌkt ˌtaɪp/",
+      "enDef": "an algebraic data type that combines multiple fields simultaneously, multiplying the number of possible combinations",
+      "zhDef": "积类型（同时包含多个独立字段的结构体或元组，其状态空间为各字段基数的乘积）",
+      "example": "Storing four independent booleans in one object creates a product type where most combinations are bugs.",
+      "docQuote": "Product Types vs. Sum Types",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "finite-state-machine",
+      "term": "finite state machine",
+      "forms": [
+        "finite state machines",
+        "Finite State Machines",
+        "Finite State Automaton"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˌfaɪ.naɪt ˈsteɪt məˌʃiːn/",
+      "usIpa": "/ˌfaɪ.naɪt ˈsteɪt məˌʃiːn/",
+      "enDef": "a computational model consisting of a fixed set of states and explicit event-driven transitions between them",
+      "zhDef": "有限状态机（由有限个互斥状态以及明确的事件驱动转换规则构成的确定性行为模型）",
+      "example": "Expressing checkout lifecycles as a finite state machine prevents duplicate charges on double-clicks.",
+      "docQuote": "reifying workflows as explicit finite state machines collapses multiplicative chaos into additive determinism.",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "statechart",
+      "term": "statechart",
+      "forms": [
+        "statecharts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˈsteɪt.tʃɑːt/",
+      "usIpa": "/ˈsteɪt.tʃɑːrt/",
+      "enDef": "an extended state machine formalism supporting hierarchical nested states and shared parent-level transitions",
+      "zhDef": "状态图（支持分层嵌套子状态与父级共享转换的扩展状态机模型，避免转换规则重复）",
+      "example": "Hierarchical statecharts let a single CANCEL transition cover every sub-step of an active transfer.",
+      "docQuote": "hierarchical statecharts** nest sub-states inside a composite parent",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "no-op",
+      "term": "no-op",
+      "forms": [
+        "no-ops",
+        "No-Ops"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "State Topology & Algebraic Types",
+      "ukIpa": "/ˈnəʊ.ɒp/",
+      "usIpa": "/ˈnoʊ.ɑːp/",
+      "enDef": "an operation or event handler that intentionally performs no action and leaves state unchanged",
+      "zhDef": "空操作（在当前状态下合法忽略重复或非法事件、不产生任何状态变更的安全处理）",
+      "example": "In a well-guarded reducer, duplicate RESOLVE events on an already settled state behave as safe no-ops.",
+      "docQuote": "illegal or duplicate events become idempotent no-ops",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "rule-of-thumb",
+      "term": "rule of thumb",
+      "forms": [
+        "Rule of Thumb"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌruːl əv ˈθʌm/",
+      "usIpa": "/ˌruːl əv ˈθʌm/",
+      "enDef": "a practical, experience-based heuristic useful for making quick design judgments",
+      "zhDef": "经验法则；实用准则（源自工程实践、便于快速决策的启发式规则）",
+      "example": "A good rule of thumb is to replace two coupled booleans with a tagged union immediately.",
+      "docQuote": "The Two-Boolean Rule of Thumb",
+      "sourceModule": "02-STATE-SPACE-EXPLOSION-AND-IMPOSSIBLE-STATES"
+    },
+    {
+      "id": "temporal",
+      "term": "temporal",
+      "forms": [
+        "temporal",
+        "Temporal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈtem.pər.əl/",
+      "usIpa": "/ˈtem.pɚ.əl/",
+      "enDef": "relating to time, chronological ordering, or intervals between asynchronous events",
+      "zhDef": "时间维度上的；时序性的（涉及异步挂起、并发交错与时间窗口边界的）",
+      "example": "Every await keyword introduces a temporal gap where shared database records can change underneath you.",
+      "docQuote": "temporal fracture where the outside universe mutates out of lockstep with your local variables.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "continuation",
+      "term": "continuation",
+      "forms": [
+        "continuation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/kənˌtɪn.juˈeɪ.ʃən/",
+      "usIpa": "/kənˌtɪn.juˈeɪ.ʃən/",
+      "enDef": "the suspended remainder of a computation scheduled to resume after an asynchronous operation completes",
+      "zhDef": "续延；后续执行体（在异步挂起点之后等待恢复执行的剩余计算上下文）",
+      "example": "When an async continuation wakes up, local variables captured before the await may already be stale.",
+      "docQuote": "By the time your continuation resumes 80 milliseconds later, every value cached in local memory is no longer a fact",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "epoch",
+      "term": "epoch",
+      "forms": [
+        "epoch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈiː.pɒk/",
+      "usIpa": "/ˈep.ək/",
+      "enDef": "a distinct logical period or version generation in a distributed system's timeline",
+      "zhDef": "纪元；逻辑世代（分布式系统中用于区分新旧租约或状态快照的逻辑时间段）",
+      "example": "Fencing tokens advance monotonically with each leadership epoch so stale workers cannot overwrite newer state.",
+      "docQuote": "it is a **stale rumor** from an expired epoch.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "toctou",
+      "term": "TOCTOU",
+      "forms": [
+        "TOCTOU",
+        "Time-of-Check to Time-of-Use (TOCTOU)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈtɒk.tuː/",
+      "usIpa": "/ˈtɑːk.tuː/",
+      "enDef": "a race-condition vulnerability where a condition is verified before an operation, but the underlying state changes before the action executes",
+      "zhDef": "检查与使用时间差漏洞（先读取校验再异步更新，期间状态被并发请求篡改引发的双花或越权漏洞）",
+      "example": "Checking a wallet balance before awaiting an external payout creates a textbook TOCTOU double-spend bug.",
+      "docQuote": "Time-of-Check to Time-of-Use (TOCTOU)",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "precondition",
+      "term": "precondition",
+      "forms": [
+        "preconditions",
+        "precondition"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˌpriː.kənˈdɪʃ.ən/",
+      "usIpa": "/ˌpriː.kənˈdɪʃ.ən/",
+      "enDef": "a condition that must hold atomically at the moment an operation executes for that operation to be valid",
+      "zhDef": "前置条件（操作得以合法执行前必须在原子边界处成立的约束条件）",
+      "example": "Encoding balance >= amount directly in the SQL WHERE clause enforces the precondition atomically.",
+      "docQuote": "sealing race windows with atomic preconditions and taming retries with idempotency keys.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "compensate",
+      "term": "compensate",
+      "forms": [
+        "compensate",
+        "compensation"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈkɒm.pən.seɪt/",
+      "usIpa": "/ˈkɑːm.pən.seɪt/",
+      "enDef": "to execute a semantic undo or counterbalancing action when a distributed step fails after an earlier step committed",
+      "zhDef": "补偿；冲正（当分布式流程的后续步骤失败时，通过反向业务操作抵消先前已提交的副作用）",
+      "example": "If the external payout gateway definitively rejects the transfer, the ledger must compensate by releasing the reserved funds.",
+      "docQuote": "third, finalize or compensate.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "network-partition",
+      "term": "network partition",
+      "forms": [
+        "network partitions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈnet.wɜːk pɑːˈtɪʃ.ən/",
+      "usIpa": "/ˈnet.wɝːk pɑːrˈtɪʃ.ən/",
+      "enDef": "a communication failure that splits a distributed network into isolated groups unable to exchange packets or acknowledgements",
+      "zhDef": "网络分区（分布式节点之间的链路中断，导致请求已送达但确认回执丢失的裂脑或超时状态）",
+      "example": "During a network partition, a caller cannot distinguish a dropped request from a lost acknowledgment.",
+      "docQuote": "Because network partitions make *exactly-once delivery* physically impossible across distinct machines",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "exponential-backoff",
+      "term": "exponential backoff",
+      "forms": [
+        "Exponential backoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɒf/",
+      "usIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɑːf/",
+      "enDef": "a retry pacing strategy that doubles the wait interval after each consecutive failure to give overloaded dependencies room to recover",
+      "zhDef": "指数退避（每次重试失败后成倍延长等待间隔，为过载恢复中的下游服务留出喘息空间）",
+      "example": "Pairing exponential backoff with randomized jitter prevents synchronized retry storms.",
+      "docQuote": "Exponential backoff with full jitter, concurrency budgets, and explicit caller **backpressure**.",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Concurrency Seams & Distributed Time",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "deliberate random variation added to retry delays so concurrent clients do not wake up and strike a service at the same instant",
+      "zhDef": "随机抖动（在重试退避时间中加入随机扰动，打散大量客户端的同步重试波峰）",
+      "example": "Without full jitter, thousands of failed clients will retry on the exact same second and crush the database again.",
+      "docQuote": "Exponential backoff with full jitter, concurrency budgets",
+      "sourceModule": "03-TIME-ORDERING-AND-FAILURE-AT-EVERY-SEAM"
+    },
+    {
+      "id": "inversion-of-control",
+      "term": "inversion of control",
+      "forms": [
+        "inversion of control",
+        "Inversion of Control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ɪnˈvɜː.ʒən əv kənˈtrəʊl/",
+      "usIpa": "/ɪnˈvɝː.ʒən əv kənˈtrɔːl/",
+      "enDef": "a structural shift in which an outer framework or scanning protocol drives execution order rather than linear top-to-bottom control",
+      "zhDef": "控制反转（打破从头到尾的线性主导方式，转而由外层框架或结构化扫描协议主导流向）",
+      "example": "Applying inversion of control to code review means scanning boundaries and failure seams before reading local syntax.",
+      "docQuote": "You need an **inversion of control** in how your eyes scan diffs: ignore syntax ceremony first and X-ray four irreducible structural planes.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "pull-the-power-cord",
+      "term": "pull the power cord",
+      "forms": [
+        "pull the power cord"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Phrasal Verbs & Engineering Idioms",
+      "ukIpa": "/ˌpʊl ðə ˈpaʊə ˌkɔːd/",
+      "usIpa": "/ˌpʊl ðə ˈpaʊ.ɚ ˌkɔːrd/",
+      "enDef": "to simulate an abrupt mid-execution crash or process kill to expose partial-failure and rollback bugs",
+      "zhDef": "拔电源测试（在代码执行到一半时模拟进程骤停或断电，以暴露部分失败与状态撕裂隐患）",
+      "example": "If you pull the power cord halfway through a batch loop, an unguarded handler leaves half the tenants billed twice.",
+      "docQuote": "Mentally pull the power cord at line $N/2$.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "dead-letter",
+      "term": "dead-letter",
+      "forms": [
+        "dead-letter"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/ˈded ˌlet.ər/",
+      "usIpa": "/ˈded ˌlet̬.ɚ/",
+      "enDef": "designating a durable quarantine queue or store for failed messages that exhausted retries and require inspection or replay",
+      "zhDef": "死信（用于持久化隔离重试耗尽或无法处理的失败消息，以便后续人工排查或重放）",
+      "example": "Routing poisoned webhook payloads to a dead-letter table prevents silent data loss without blocking the main queue.",
+      "docQuote": "Forbid catch-and-log without rethrow, compensation, or dead-letter persistence.",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
+    },
+    {
+      "id": "canary-gate",
+      "term": "canary gate",
+      "forms": [
+        "Canary Gates"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "systems",
+      "domain": "Structural Auditing & Failure Modes",
+      "ukIpa": "/kəˈneə.ri ˌɡeɪt/",
+      "usIpa": "/kəˈner.i ˌɡeɪt/",
+      "enDef": "a staged rollout checkpoint that exposes a change to a tiny fraction of traffic and halts promotion if error invariants trip",
+      "zhDef": "金丝雀发布门禁（仅向极小比例流量放行变更，并在监控异常时自动阻断全量发布的防护关卡）",
+      "example": "High-blast-radius schema or feature flag changes should pass through automated canary gates before global rollout.",
+      "docQuote": "Canary Gates and Rollback Plans",
+      "sourceModule": "04-AUDITING-AI-DIFFS-BY-STRUCTURAL-LENSES"
     }
   ]
 }

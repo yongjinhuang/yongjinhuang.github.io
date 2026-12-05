@@ -1,0 +1,844 @@
+{
+  "category": "network-stack-and-protocols",
+  "title": "Network Stack & Protocols Glossary",
+  "description": "Cambridge-grade bilingual glossary for Linux packet ingress, BDP, TCP state machines, BBRv3, TLS 1.3, post-quantum handshakes, HTTP/3 QUIC, BGP Anycast, and VPC overlays.",
+  "entries": [
+    {
+      "id": "coalesced",
+      "term": "coalesced",
+      "forms": [
+        "coalesced"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "NIC & interrupts",
+      "ukIpa": "/ˌkəʊ.əˈlest/",
+      "usIpa": "/ˌkoʊ.əˈlest/",
+      "enDef": "Combined into a single batched notification or segment rather than interrupting the CPU per packet.",
+      "zhDef": "合并的；批处理聚合的（中断或数据包）",
+      "example": "Interrupt coalescing raises a single MSI-X interrupt after a batch of packets arrives via DMA.",
+      "docQuote": "Using pre-posted physical page addresses in the RX descriptor ring, the NIC's DMA engine writes packet bytes directly into host DRAM (page_pool)—updating cache lines directly in L3 via Intel DDIO / AMD Direct Cache Access—and raises a coalesced MSI-X interrupt (ethtool -C eth0 rx-usecs 16).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "opaque",
+      "term": "opaque",
+      "forms": [
+        "opaque"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "systems architecture",
+      "ukIpa": "/əʊˈpeɪk/",
+      "usIpa": "/oʊˈpeɪk/",
+      "enDef": "Treated as a black box whose internal wire structure or state is hidden from the caller.",
+      "zhDef": "不透明的；黑盒式的",
+      "example": "Treating TCP and HTTP as opaque byte pipes hides BDP starvation and PMTUD blackholes.",
+      "docQuote": "At 100 GbE to 400 GbE datacenter speeds and global multi-region AI/RPC topologies, treating TCP, TLS, and HTTP as opaque byte pipes guarantees sub-optimal throughput and mysterious P99.9 latency cliffs.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "preamble",
+      "term": "preamble",
+      "forms": [
+        "preamble"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Ethernet L1",
+      "ukIpa": "/ˈpriː.æm.bəl/",
+      "usIpa": "/ˈpriː.æm.bəl/",
+      "enDef": "The leading synchronization bit sequence prepended before an Ethernet frame's destination MAC address on the wire.",
+      "zhDef": "前导码（以太网物理层帧前的时钟同步字节序列）",
+      "example": "Counting the preamble and inter-frame gap brings a minimum 64-byte Ethernet frame to 84 bytes on wire.",
+      "docQuote": "On a 100 GbE NIC, a minimum 64-byte Ethernet frame (84 B on wire with preamble and inter-frame gap) arrives every 6.72 nanoseconds (~24 CPU cycles at 3.6 GHz).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortize-net",
+      "term": "amortize",
+      "forms": [
+        "amortizing"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "network performance",
+      "ukIpa": "/ˈæm.ə.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "To spread per-packet protocol-stack traversal overhead across a larger coalesced super-packet.",
+      "zhDef": "摊销；均摊",
+      "example": "Generic Receive Offload merges sequential TCP segments, amortizing stack overhead by up to 44x.",
+      "docQuote": "Generic Receive Offload (GRO) merges sequential TCP/UDP segments from the same flow into a single super-packet (up to 64 KiB), amortizing protocol-stack traversal by up to 44x.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "policer",
+      "term": "policer",
+      "forms": [
+        "policer"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "WAN & QoS",
+      "ukIpa": "/pəˈliː.sər/",
+      "usIpa": "/pəˈliː.sɚ/",
+      "enDef": "A network rate-limiting mechanism that immediately drops packets exceeding a configured token-bucket burst rather than queuing them.",
+      "zhDef": "流量监管器（超出令牌桶速率即直接丢包的限速组件）",
+      "example": "A shallow WAN policer dropping 0.01% of packets collapses loss-based CUBIC throughput on high-BDP links.",
+      "docQuote": "Under loss-based RENO/CUBIC behavior, if a shallow WAN policer drops just $p = 0.01\\%$ ($10^{-4}$) of packets, $R_{\\text{Mathis}} \\approx (1448 \\times 8 / 0.08) \\times 100 \\approx \\mathbf{14.5\\text{ Mbps}}$, regardless of how large tcp_rmem is tuned.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "starvation-net",
+      "term": "starvation",
+      "forms": [
+        "starvation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "flow control",
+      "ukIpa": "/stɑːˈveɪ.ʃən/",
+      "usIpa": "/stɑːrˈveɪ.ʃən/",
+      "enDef": "A condition in which a sender sits idle waiting for receive-window credits even though the physical link has ample capacity.",
+      "zhDef": "饥饿；窗口受限导致的发送停滞",
+      "example": "An undersized SO_RCVBUF causes periodic window starvation gaps across high-RTT links.",
+      "docQuote": "Adjust link bandwidth, propagation RTT, kernel tcp_rmem ceiling, and packet loss below to observe live packet flights across the wire volume, window starvation gaps, and sk_buff kernel memory footprint:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "bookkeeping",
+      "term": "bookkeeping",
+      "forms": [
+        "Bookkeeping"
+      ],
+      "pos": "n.",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "kernel memory",
+      "ukIpa": "/ˈbʊkˌkiː.pɪŋ/",
+      "usIpa": "/ˈbʊkˌkiː.pɪŋ/",
+      "enDef": "Accounting overhead for metadata structures charged alongside actual payload bytes.",
+      "zhDef": "记账开销（内核为元数据结构体预留的额外内存配额）",
+      "example": "Linux tcp_adv_win_scale reserves half of tcp_rmem for sk_buff bookkeeping overhead.",
+      "docQuote": "Linux sk_rcvbuf Bookkeeping Tax (tcp_adv_win_scale)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "pacing",
+      "term": "pacing",
+      "forms": [
+        "pacing"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "congestion control",
+      "ukIpa": "/ˈpeɪ.sɪŋ/",
+      "usIpa": "/ˈpeɪ.sɪŋ/",
+      "enDef": "Spacing packet transmissions evenly in time according to estimated bottleneck bandwidth instead of sending microbursts.",
+      "zhDef": "发送步调控制（按估计瓶颈带宽均匀间隔发包以消除突发拥塞）",
+      "example": "BBRv3 relies on Fair Queueing packet pacing to keep switch buffers near zero.",
+      "docQuote": "Crossing high-BDP links at line rate requires both 128 MiB socket buffers and model-based BBRv3 pacing (Module 01) or QUIC multi-path/pacing (Module 03).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "incarnation",
+      "term": "incarnation",
+      "forms": [
+        "incarnation"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "TCP protocol",
+      "ukIpa": "/ˌɪn.kɑːˈneɪ.ʃən/",
+      "usIpa": "/ˌɪn.kɑːrˈneɪ.ʃən/",
+      "enDef": "A previous instance of a TCP connection sharing the same 4-tuple of source and destination IP addresses and ports.",
+      "zhDef": "旧连接实例（复用同一四元组的先前 TCP 会话）",
+      "example": "TIME_WAIT prevents delayed packets from a prior incarnation from corrupting a newly opened socket.",
+      "docQuote": "TIME_WAIT performs two non-negotiable safety duties: preventing delayed duplicate segments from an old incarnation from corrupting a recycled 4-tuple (src_ip:src_port -> dst_ip:dst_port), and ensuring the passive closer receives the final ACK instead of stranding in LAST_ACK.",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "concurrency & sockets",
+      "ukIpa": "/ˈθʌn.dər.ɪŋ hɜːd/",
+      "usIpa": "/ˈθʌn.dɚ.ɪŋ hɝːd/",
+      "enDef": "Contention caused when many worker threads wake up simultaneously to compete for a single shared accept queue or lock.",
+      "zhDef": "惊群效应（大量工作线程同时被唤醒争抢同一队列或锁）",
+      "example": "SO_REUSEPORT eliminates the accept() thundering herd by giving each worker its own listening socket.",
+      "docQuote": "Instead of 64 worker threads contending on a single icsk_accept_queue spinlock (accept() thundering herd), SO_REUSEPORT lets $N$ sockets bind the identical ip:port.",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "piggyback",
+      "term": "piggyback",
+      "forms": [
+        "piggybacking"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "networking",
+      "ukIpa": "/ˈpɪɡ.i.bæk/",
+      "usIpa": "/ˈpɪɡ.i.bæk/",
+      "enDef": "To attach a TCP acknowledgment onto an outgoing data segment rather than sending a separate bare ACK packet.",
+      "zhDef": "捎带确认（将 ACK 附着在反向数据包中一并发送）",
+      "example": "Delayed ACK waits up to 40 ms hoping to piggyback the acknowledgment onto a server reply.",
+      "docQuote": "Two independent RFC optimizations from the 1980s—Nagle's Algorithm (sender coalescing) and Delayed ACK (receiver piggybacking)—form a catastrophic deadlock on modern request-response RPCs and split-write HTTP framing:",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "bufferbloat",
+      "term": "bufferbloat",
+      "forms": [
+        "Bufferbloat"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "network queuing",
+      "ukIpa": "/ˈbʌf.ə.bləʊt/",
+      "usIpa": "/ˈbʌf.ɚ.bloʊt/",
+      "enDef": "Excessive standing packet queuing inside oversized router buffers, causing huge latency spikes under loss-based congestion control.",
+      "zhDef": "缓冲区膨胀（路由器过深队列导致的延迟剧增现象）",
+      "example": "Loss-based CUBIC induces severe bufferbloat on deep WAN queues before a single drop triggers backoff.",
+      "docQuote": "Bufferbloat on Deep Buffers: On residential/WAN edge routers with deep 50 MiB buffers, CUBIC inflates standing queues until RTT balloons from 15 ms to 400+ ms.",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "sawtooth",
+      "term": "sawtooth",
+      "forms": [
+        "Sawtooth"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "congestion control",
+      "ukIpa": "/ˈsɔː.tuːθ/",
+      "usIpa": "/ˈsɑː.tuːθ/",
+      "enDef": "A repeating waveform that ramps up steadily and drops sharply on packet loss, characteristic of AIMD/CUBIC cwnd.",
+      "zhDef": "锯齿波（丢包驱动拥塞窗口周期性爬升与骤降的轨迹）",
+      "example": "Unlike CUBIC's sawtooth oscillations, BBRv3 holds inflight near 1x BDP.",
+      "docQuote": "Congestion Control: CUBIC Sawtooth vs BBRv3 Pacing Physics",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "plateau",
+      "term": "plateau",
+      "forms": [
+        "plateaus"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "performance dynamics",
+      "ukIpa": "/ˈplæt.əʊ/",
+      "usIpa": "/plæˈtoʊ/",
+      "enDef": "To level off and stop growing after a period of rapid increase.",
+      "zhDef": "趋于平稳；达到平台期",
+      "example": "BBRv3 exits STARTUP once measured delivery rate plateaus across three consecutive RTTs.",
+      "docQuote": "STARTUP (pacing_gain = 2.77): Exponentially doubles sending rate each RTT until delivery rate plateaus ($< 25\\%$ growth across 3 RTTs) or ECN/loss exceeds 2%, discovering $\\widehat{\\text{BtlBw}}$ in $O(\\log_2 \\text{BDP})$ RTTs.",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "microburst",
+      "term": "microburst",
+      "forms": [
+        "Microbursts"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "datacenter networking",
+      "ukIpa": "/ˈmaɪ.krəʊ.bɜːst/",
+      "usIpa": "/ˈmaɪ.kroʊ.bɝːst/",
+      "enDef": "A sub-millisecond spike of back-to-back packets that can overflow shallow Top-of-Rack switch SRAM buffers.",
+      "zhDef": "微突发（亚毫秒级连续包冲击浅交换机缓存的现象）",
+      "example": "Microbursts on shallow switch buffers trigger early tail drops that cripple CUBIC throughput.",
+      "docQuote": "Microbursts trigger early tail-drops, causing CUBIC to slash cwnd by 30% repeatedly while average link utilization sits below 45%.",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "monotonic",
+      "term": "monotonic",
+      "forms": [
+        "monotonic"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "protocols",
+      "ukIpa": "/ˌmɒn.əˈtɒn.ɪk/",
+      "usIpa": "/ˌmɑː.nəˈtɑː.nɪk/",
+      "enDef": "Consistently increasing without ever moving backward or reusing earlier values.",
+      "zhDef": "单调递增的",
+      "example": "QUIC assigns strictly monotonic packet numbers even on retransmissions to avoid RTT ambiguity.",
+      "docQuote": "Fix by connection pooling, expanding net.ipv4.ip_local_port_range = 10240 65535, and enabling net.ipv4.tcp_tw_reuse = 1 (safe outbound reuse when tcp_timestamps = 1 proves monotonic TSval progression; note tcp_tw_recycle was removed in Linux 4.12 because it broke NAT gateways).",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "forward-secrecy",
+      "term": "forward secrecy",
+      "forms": [
+        "Forward Secrecy",
+        "forward-secret"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "TLS & cryptography",
+      "ukIpa": "/ˈfɔː.wəd ˈsiː.krə.si/",
+      "usIpa": "/ˈfɔːr.wɚd ˈsiː.krə.si/",
+      "enDef": "The property ensuring past recorded sessions cannot be decrypted even if a server's long-term private key is later compromised.",
+      "zhDef": "前向保密性（长期私钥泄露也不影响过往已记录会话的机密性）",
+      "example": "TLS 1.3 mandates ephemeral Diffie-Hellman key exchange so every 1-RTT session has forward secrecy.",
+      "docQuote": "Compromising the server's Session Ticket Encryption Key (STEK) decrypts all captured 0-RTT payloads across that STEK's rotation window, whereas 1-RTT payloads remain protected by per-connection ephemeral X25519/ML-KEM.",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "speculative-keyshare",
+      "term": "speculative",
+      "forms": [
+        "speculative",
+        "speculatively"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "TLS 1.3",
+      "ukIpa": "/ˈspek.jə.lə.tɪv/",
+      "usIpa": "/ˈspek.jə.lə.t̬ɪv/",
+      "enDef": "Sent optimistically in the first flight before knowing whether the peer prefers that exact key-exchange group.",
+      "zhDef": "猜测性的；提前乐观发送的",
+      "example": "TLS 1.3 achieves a 1-RTT handshake by embedding a speculative key_share inside ClientHello.",
+      "docQuote": "TLS 1.3 eliminates an entire round-trip and mandates Ephemeral Diffie-Hellman (PFS) on every full handshake by embedding speculative key_share public keys (X25519 or X25519MLKEM768) directly inside the very first ClientHello flight:",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "retroactively",
+      "term": "retroactively",
+      "forms": [
+        "retroactively"
+      ],
+      "pos": "adv.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "post-quantum security",
+      "ukIpa": "/ˌret.rəʊˈæk.tɪv.li/",
+      "usIpa": "/ˌret.roʊˈæk.tɪv.li/",
+      "enDef": "Taking effect on past recorded events or sessions after the fact.",
+      "zhDef": "追溯地；事后回溯地",
+      "example": "Quantum computers can break recorded key exchanges retroactively, whereas authentication cannot be forged retroactively.",
+      "docQuote": "This packet-math asymmetry explains why industry deployed Hybrid PQ Key Exchange (X25519MLKEM768) immediately (protecting confidentiality against HNDL today at near-zero latency cost—authentication cannot be broken retroactively once a session finishes), while pairing PQ authentication (FIPS 204 ML-DSA) with RFC 8879 Brotli Certificate Compression, Merkle Tree Certificates (MTC), and ip route change default ... initcwnd 20.",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "encapsulation-kem",
+      "term": "encapsulation",
+      "forms": [
+        "Encapsulation",
+        "encapsulation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "post-quantum cryptography",
+      "ukIpa": "/ɪnˌkæp.sjəˈleɪ.ʃən/",
+      "usIpa": "/ɪnˌkæp.səˈleɪ.ʃən/",
+      "enDef": "Generating a shared secret and its corresponding ciphertext under a recipient's ML-KEM public key.",
+      "zhDef": "密钥封装（后量子 KEM 算法中用公钥生成共享密钥与密文的过程）",
+      "example": "ML-KEM-768 is a module-lattice key-encapsulation mechanism paired with X25519 in TLS 1.3.",
+      "docQuote": "To neutralize HNDL without trusting a single new mathematical assumption, Chrome, Cloudflare, AWS KMS, Go crypto/tls (1.24+), and BoringSSL/OpenSSL 3.5+ deploy Hybrid Key Exchange (X25519MLKEM768, Group 0x11EC), concatenating classical Curve25519 with NIST FIPS 203 ML-KEM-768 (Module-Lattice Key-Encapsulation Mechanism based on Module-LWE):",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "attested",
+      "term": "attested",
+      "forms": [
+        "attested"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "workload identity",
+      "ukIpa": "/əˈtes.tɪd/",
+      "usIpa": "/əˈtes.tɪd/",
+      "enDef": "Cryptographically verified against hardware or orchestrator identity evidence before issuing credentials.",
+      "zhDef": "经证明核验的（由底层节点或编排器核实身份的）",
+      "example": "SPIFFE binds short-lived X.509-SVID certificates directly to attested workload attributes.",
+      "docQuote": "SPIFFE (Secure Production Identity Framework for Everyone) binds cryptographic identity directly to attested workload attributes via short-lived (1h TTL) X.509-SVIDs carrying a URI Subject Alternative Name: spiffe://prod.corp.internal/ns/checkout/sa/payment-Authorizer.",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "transcript",
+      "term": "transcript",
+      "forms": [
+        "transcript"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "TLS handshake",
+      "ukIpa": "/ˈtræn.skrɪpt/",
+      "usIpa": "/ˈtræn.skrɪpt/",
+      "enDef": "The running sequence of all handshake messages exchanged so far, hashed to bind signatures and derived keys.",
+      "zhDef": "握手记录（参与哈希摘要以防止降级篡改的完整握手消息序列）",
+      "example": "TLS 1.3 CertificateVerify signs the full handshake transcript hash.",
+      "docQuote": "Consequently, in TLS 1.3, EncryptedExtensions, Certificate, CertificateVerify (PSS/ECDSA signature over the full handshake transcript hash), and Finished travel inside AEAD-encrypted TLS Application Data records (0x17 0x03 0x03) (AES-128-GCM or ChaCha20-Poly1305).",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "multiplex",
+      "term": "multiplex",
+      "forms": [
+        "multiplexed"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HTTP/2 & QUIC",
+      "ukIpa": "/ˈmʌl.tɪ.pleks/",
+      "usIpa": "/ˈmʌl.tɪ.pleks/",
+      "enDef": "To interleave multiple independent logical streams concurrently over a single transport connection.",
+      "zhDef": "多路复用（在单条连接上并发交织传输多条逻辑流）",
+      "example": "HTTP/2 multiplexed hundreds of logical streams over one TCP socket, creating transport HoL blocking.",
+      "docQuote": "HTTP/2 (RFC 9113) multiplexed hundreds of concurrent logical streams (Stream IDs 1, 3, 5, ... client-initiated) onto a single TCP connection using 9-byte binary frames ([24b Length][8b Type][8b Flags][1b R][31b Stream ID]) and stateful HPACK header compression.",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "head-of-line-blocking",
+      "term": "head-of-line blocking",
+      "forms": [
+        "Head-of-Line blocking",
+        "Head-of-Line (HoL) Blocking"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "transport protocols",
+      "ukIpa": "/hed əv laɪn ˈblɒk.ɪŋ/",
+      "usIpa": "/hed əv laɪn ˈblɑːk.ɪŋ/",
+      "enDef": "A stall in which one delayed or lost packet blocks delivery of all subsequent packets waiting behind it in an ordered queue.",
+      "zhDef": "队头阻塞（单个丢失数据包阻断后续所有已到达流交付的现象）",
+      "example": "QUIC eliminates transport head-of-line blocking by tracking stream offsets independently.",
+      "docQuote": "HTTP/1.1 suffered from application-layer Head-of-Line blocking: without fragile pipelining, a single TCP connection serialized requests one at a time, forcing browsers and SDKs to open 6 parallel connections per origin (multiplying TLS handshakes and competing slow-start windows by 6x).",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "ossify",
+      "term": "ossify",
+      "forms": [
+        "ossify"
+      ],
+      "pos": "v.",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "protocol evolution",
+      "ukIpa": "/ˈɒs.ɪ.faɪ/",
+      "usIpa": "/ˈɑː.sə.faɪ/",
+      "enDef": "To become rigid and unchangeable because middleboxes inspect and reject unfamiliar header extensions.",
+      "zhDef": "僵化（中间盒深度解析并丢弃新协议扩展导致协议难以演进）",
+      "example": "QUIC encrypts transport headers so enterprise middleboxes cannot inspect or ossify protocol flags.",
+      "docQuote": "To eliminate transport-layer HoL blocking without waiting two decades for middlebox firewalls and NATs to adopt a new IP protocol number, QUIC implements a reliable, congestion-controlled, multiplexed transport in userspace atop UDP, encrypting almost the entire transport header with TLS 1.3 (AES-ECB/ChaCha20 header protection) so enterprise middleboxes cannot inspect or ossify flags:",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "pipelining",
+      "term": "pipelining",
+      "forms": [
+        "pipelining"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HTTP",
+      "ukIpa": "/ˈpaɪp.laɪ.nɪŋ/",
+      "usIpa": "/ˈpaɪp.laɪ.nɪŋ/",
+      "enDef": "Sending multiple HTTP requests back-to-back on a single connection without waiting for each prior response.",
+      "zhDef": "管线化（无需等待前一响应即连续发送多个请求的机制）",
+      "example": "HTTP/1.1 pipelining proved fragile across proxies, leading to HTTP/2 binary framing.",
+      "docQuote": "HTTP/1.1 suffered from application-layer Head-of-Line blocking: without fragile pipelining, a single TCP connection serialized requests one at a time, forcing browsers and SDKs to open 6 parallel connections per origin (multiplying TLS handshakes and competing slow-start windows by 6x).",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "linkability",
+      "term": "linkability",
+      "forms": [
+        "linkability"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "privacy & QUIC",
+      "ukIpa": "/ˌlɪŋ.kəˈbɪl.ə.ti/",
+      "usIpa": "/ˌlɪŋ.kəˈbɪl.ə.t̬i/",
+      "enDef": "The ability of passive network observers to correlate a roaming device's old and new IP addresses via a constant identifier.",
+      "zhDef": "可关联性（旁路观察者借固定连接 ID 追踪漫游设备新旧 IP 的风险）",
+      "example": "QUIC rotates to a spare connection ID upon roaming to prevent passive linkability tracking.",
+      "docQuote": "When an iPhone steps out of an elevator and switches from Wi-Fi (192.168.1.42:55102) to 5G (172.56.19.8:40119), the QUIC client continues sending encrypted 1-RTT packets carrying the same DCID (or a pre-issued spare CID from NEW_CONNECTION_ID frames to prevent linkability tracking).",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "ambiguity",
+      "term": "ambiguity",
+      "forms": [
+        "ambiguity"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "transport protocols",
+      "ukIpa": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "usIpa": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "enDef": "Uncertainty over which of two possible events (such as original transmission vs retry) triggered an acknowledgment.",
+      "zhDef": "歧义；二义性",
+      "example": "TCP reusing sequence numbers on retransmissions creates Karn's RTT measurement ambiguity.",
+      "docQuote": "TCP SEQ reused on retransmit: creates Karn's RTT ambiguity (was ACK for original or retry?).",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "unidirectional",
+      "term": "unidirectional",
+      "forms": [
+        "unidirectional",
+        "Unidirectional"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "streaming & protocols",
+      "ukIpa": "/ˌjuː.nɪ.daɪˈrek.ʃən.əl/",
+      "usIpa": "/ˌjuː.nə.daɪˈrek.ʃən.əl/",
+      "enDef": "Flowing in only one direction from sender to receiver, such as Server-Sent Events.",
+      "zhDef": "单向的",
+      "example": "Server-Sent Events provide unidirectional UTF-8 token streaming over HTTP/2 or HTTP/3.",
+      "docQuote": "Server-Sent Events (SSE over HTTP/2 or HTTP/3): Unidirectional UTF-8 data: {\"delta\":\"token\"}\\n\\n framing.",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "full-duplex",
+      "term": "full-duplex",
+      "forms": [
+        "full-duplex"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "networking",
+      "ukIpa": "/fʊl ˈdjuː.pleks/",
+      "usIpa": "/fʊl ˈduː.pleks/",
+      "enDef": "Allowing simultaneous two-way transmission in both directions on the same stream or channel.",
+      "zhDef": "全双工的（双向同时收发数据的）",
+      "example": "Bidirectional gRPC enables full-duplex multimodal audio and tool-call streaming.",
+      "docQuote": "Enables full-duplex voice/multimodal agent streaming (client streams PCM audio frames upward while model streams tool calls and TTS audio downward on the same stream) with strict per-message framing boundaries.",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "stub-resolver",
+      "term": "stub resolver",
+      "forms": [
+        "stub resolver"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "DNS",
+      "ukIpa": "/stʌb rɪˈzɒl.vər/",
+      "usIpa": "/stʌb rɪˈzɑːl.vɚ/",
+      "enDef": "The lightweight DNS client library inside glibc or musl that forwards queries to a recursive resolver without walking DNS trees itself.",
+      "zhDef": "存根解析器（操作系统 C 库中负责转发 DNS 查询的轻量客户端）",
+      "example": "Because ndots:5 is configured in /etc/resolv.conf, the glibc stub resolver fires eight NXDOMAIN queries first.",
+      "docQuote": "A DNS lookup traverses four tiers: the Ring 3 stub resolver (glibc getaddrinfo or musl reading /etc/resolv.conf) -> recursive caching resolver (169.254.169.253 AWS VPC DNS / CoreDNS) -> Root nameservers (.) -> TLD (NS for .io) -> Authoritative nameservers.",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "anycast",
+      "term": "anycast",
+      "forms": [
+        "Anycast"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "BGP & edge routing",
+      "ukIpa": "/ˈen.i.kɑːst/",
+      "usIpa": "/ˈen.i.kæst/",
+      "enDef": "A routing technique where multiple global edge PoPs advertise the identical IP prefix so BGP routes users to the nearest PoP.",
+      "zhDef": "任播（多地同时宣告同一 IP 前缀并由 BGP 路由至最近节点的机制）",
+      "example": "BGP Anycast advertises the same /24 IPv4 prefix from 300+ global edge PoPs simultaneously.",
+      "docQuote": "BGP Anycast advertises the exact same /24 IPv4 prefix (minimum globally routable IPv4 block in the Default-Free Zone) and /48 IPv6 prefix simultaneously from 300+ global edge PoPs via eBGP (TCP :179).",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "unicast",
+      "term": "unicast",
+      "forms": [
+        "Unicast"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "networking",
+      "ukIpa": "/ˈjuː.nɪ.kɑːst/",
+      "usIpa": "/ˈjuː.nɪ.kæst/",
+      "enDef": "One-to-one routing where a single IP address maps to a single specific host or endpoint.",
+      "zhDef": "单播（一对一指向单一目标主机的路由方式）",
+      "example": "Unicast DNS GeoIP steering reacts slowly when client resolvers cache expired records.",
+      "docQuote": "Unicast DNS GeoIP steering reacts slowly (bound by client resolver TTL disregard).",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "rendezvous",
+      "term": "rendezvous",
+      "forms": [
+        "rendezvous"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "load balancing",
+      "ukIpa": "/ˈrɒn.deɪ.vuː/",
+      "usIpa": "/ˈrɑːn.deɪ.vuː/",
+      "enDef": "A shared deterministic hashing or meeting point used to route packets back to the owning backend server after ECMP rehashing.",
+      "zhDef": "汇合点（一致性哈希中用于重新定位目标服务器的共享映射环）",
+      "example": "An eBPF forwarder consults a shared rendezvous ring to rescue mid-flow connections after a link flap.",
+      "docQuote": "Modern L4 edge balancers (Katran / Maglev XDP consistent hashing) inspect TCP flags: if a non-SYN packet arrives with no local socket match, an eBPF/GUE forwarder looks up a shared rendezvous ring—or extracts the embedded worker Server_ID encoded directly inside bytes 1..3 of the QUIC DCID—forwarding the packet to the owning server instead of emitting a fatal TCP RST.",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "overlay",
+      "term": "overlay",
+      "forms": [
+        "Overlays",
+        "overlay"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cloud networking",
+      "ukIpa": "/ˈəʊ.və.leɪ/",
+      "usIpa": "/ˈoʊ.vɚ.leɪ/",
+      "enDef": "A virtual network built on top of an underlying physical IP network using packet encapsulation such as Geneve or VXLAN.",
+      "zhDef": "覆盖网络（构建在物理底层网络之上的虚拟隧道网络）",
+      "example": "Cloud VPC overlays subtract 36 to 66+ bytes of encapsulation overhead from the inner MTU.",
+      "docQuote": "Cloud VPC Overlays (Geneve / VXLAN) & PMTUD Blackholes",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "underlay",
+      "term": "underlay",
+      "forms": [
+        "underlay"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "cloud networking",
+      "ukIpa": "/ˈʌn.də.leɪ/",
+      "usIpa": "/ˈʌn.dɚ.leɪ/",
+      "enDef": "The physical L2/L3 host-to-host network infrastructure carrying encapsulated virtual overlay packets.",
+      "zhDef": "底层物理网络（承载虚拟隧道封装流量的宿主网络）",
+      "example": "Pod-to-pod overlay addresses remain completely invisible to underlay datacenter routers.",
+      "docQuote": "Pod-to-Pod overlay addresses invisible to underlay routers.",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "blackhole",
+      "term": "blackhole",
+      "forms": [
+        "Blackholes",
+        "Blackhole"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "network debugging",
+      "ukIpa": "/ˈblæk.həʊl/",
+      "usIpa": "/ˈblæk.hoʊl/",
+      "enDef": "A silent network failure where packets are dropped without returning an error or ICMP notification to the sender.",
+      "zhDef": "黑洞（数据包被静默丢弃且无任何 ICMP 报错返回的故障）",
+      "example": "Blocking ICMP Type 3 Code 4 creates a silent PMTUD blackhole where TCP SYN succeeds but large payloads hang.",
+      "docQuote": "Anatomy of a Silent PMTUD Blackhole (SYN Works, TLS/JSON Hangs Forever!)",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "clamping",
+      "term": "clamping",
+      "forms": [
+        "Clamping",
+        "clamping"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "tunneling & MTU",
+      "ukIpa": "/ˈklæm.pɪŋ/",
+      "usIpa": "/ˈklæm.pɪŋ/",
+      "enDef": "Rewriting the TCP Maximum Segment Size option inside SYN packets at a tunnel boundary so segments fit the inner MTU.",
+      "zhDef": "MSS 钳制（在隧道边界改写 TCP SYN 中的最大报文段长度）",
+      "example": "TCPMSS clamping prevents oversized packets from hitting tunnel MTU limits in the first place.",
+      "docQuote": "Two-Layer Cure for PMTUD Blackholes (TCPMSS Clamping + RFC 4821)",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "asymmetric",
+      "term": "asymmetric",
+      "forms": [
+        "Asymmetric"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "routing",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "usIpa": "/ˌeɪ.sɪˈmet.rɪk/",
+      "enDef": "Taking a different network path or interface on the return trip than on the outbound trip.",
+      "zhDef": "非对称的（收发流量经过不同网卡或路由路径的）",
+      "example": "Asymmetric VPC routing often trips Linux rp_filter=1 and silently drops valid inbound packets.",
+      "docQuote": "kfree_skb_reason(SKB_DROP_REASON_IP_RPFILTER) <-- Asymmetric VPC routing tripped rp_filter=1!",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "smoking-gun",
+      "term": "smoking gun",
+      "forms": [
+        "smoking gun",
+        "smoking-gun"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "debugging",
+      "ukIpa": "/ˌsməʊ.kɪŋ ˈɡʌn/",
+      "usIpa": "/ˌsmoʊ.kɪŋ ˈɡʌn/",
+      "enDef": "Conclusive, unmistakable evidence pointing directly to the root cause of an incident.",
+      "zhDef": "确凿证据；直指根因的关键线索",
+      "example": "Seeing rwnd_limited at 46.3% in ss -ti is an instant smoking gun for receiver buffer starvation.",
+      "docQuote": "Send-Q = 390960 + rwnd_limited:412ms(46.3%): Instant smoking gun! Neither CPU nor network congestion is the bottleneck—the remote receiver's SO_RCVBUF is starving this sender 46.3% of the time.",
+      "sourceModule": "04-DNS-BGP-VPC-OVERLAYS-AND-PACKET-DEBUGGING"
+    },
+    {
+      "id": "dissect",
+      "term": "dissect",
+      "forms": [
+        "dissect"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "packet analysis",
+      "ukIpa": "/dɪˈsekt/",
+      "usIpa": "/dɪˈsekt/",
+      "enDef": "To break down a raw wire packet byte-by-byte into its constituent protocol headers and flags.",
+      "zhDef": "剖析；逐字节拆解协议报文",
+      "example": "Click any flight row to dissect its raw TLS record hex header.",
+      "docQuote": "Select a handshake profile below to watch animated TCP/TLS packet flights traverse the vertical Client-Server RTT time-space ladder, compare wire byte budgets against initcwnd = 10 (14,480 B), and click any flight row to dissect its raw TLS wire record hex header:",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "unbuffered",
+      "term": "unbuffered",
+      "forms": [
+        "unbuffered"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "I/O & sockets",
+      "ukIpa": "/ʌnˈbʌf.əd/",
+      "usIpa": "/ʌnˈbʌf.ɚd/",
+      "enDef": "Writing directly to a socket syscall by syscall without batching headers and body in userspace memory first.",
+      "zhDef": "无缓冲的（未在用户态合并即直接触发系统调用写入的）",
+      "example": "An unbuffered client issuing separate writes for HTTP headers and body hits the 40 ms Nagle-Delayed-ACK trap.",
+      "docQuote": "Suppose an unbuffered client issues two sequential syscalls—write(fd, http_headers, 180) followed 5 us later by write(fd, json_body, 320):",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "ephemeral-port",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "TCP sockets",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "Short-lived client-side source ports automatically allocated by the OS kernel for outbound connections.",
+      "zhDef": "临时的（客户端发起出站连接时系统自动分配的短生命周期端口）",
+      "example": "Opening unpooled connections to a single upstream exhausts the 28,232 ephemeral ports in ip_local_port_range.",
+      "docQuote": "An Nginx/Envoy proxy opening unpooled connections to a single upstream 10.0.4.12:5432 has only ip_local_port_range (32768..60999 = 28,232 ephemeral ports).",
+      "sourceModule": "01-TCP-STATE-MACHINE-BBR-AND-SOCKET-TUNING"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "non-idempotent"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "APIs & protocols",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "Safe to execute multiple times with identical effect, unlike mutations such as fund transfers.",
+      "zhDef": "幂等的",
+      "example": "Backend services must reject non-idempotent mutations arriving with the Early-Data: 1 header.",
+      "docQuote": "Backend services must reject non-idempotent mutations (POST, DELETE, non-idempotent GET state transitions) when Early-Data: 1 is present by returning HTTP 425 Too Early, forcing the browser/SDK to transparently retry once the 1-RTT handshake completes, or enforce a cluster-wide single-use Bloom/Redis Ticket Strike Register bounded by strict ticket_age_add clock-skew windows (+-5 s).",
+      "sourceModule": "02-TLS13-MTLS-AND-POST-QUANTUM-HANDSHAKES"
+    },
+    {
+      "id": "resumption",
+      "term": "resumption",
+      "forms": [
+        "resumption"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "TLS & QUIC",
+      "ukIpa": "/rɪˈzʌmp.ʃən/",
+      "usIpa": "/rɪˈzʌmp.ʃən/",
+      "enDef": "Re-establishing an encrypted session using a previously issued Pre-Shared Key ticket without repeating full asymmetric key exchange.",
+      "zhDef": "会话恢复（利用预共享票据快速重建加密会话）",
+      "example": "QUIC supports 0-RTT resumption so returning clients can send early data on the very first flight.",
+      "docQuote": "1 RTT cold (transport + TLS 1.3 unified in Initial packet); 0 RTT resumption.",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    },
+    {
+      "id": "contiguous-net",
+      "term": "contiguous",
+      "forms": [
+        "contiguous"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "packet buffers",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "Forming an unbroken sequential byte stream or memory region.",
+      "zhDef": "连续的",
+      "example": "Kernel TCP treats an HTTP/2 connection as one undifferentiated contiguous byte stream.",
+      "docQuote": "To the Linux kernel (tcp_v4_rcv), an HTTP/2 connection is an undifferentiated contiguous byte sequence [SEQ 1 .. N].",
+      "sourceModule": "03-HTTP2-HTTP3-QUIC-AND-STREAMING-PROXIES"
+    }
+  ]
+}

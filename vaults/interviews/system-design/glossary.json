@@ -1,0 +1,1088 @@
+{
+  "category": "system-design",
+  "title": "System Design Interview Glossary",
+  "description": "Cambridge-grade bilingual lexicon of distributed storage, caching, rate limiting, consensus, streaming, search, and production architecture patterns.",
+  "entries": [
+    {
+      "id": "back-of-the-envelope",
+      "term": "back-of-the-envelope",
+      "forms": [
+        "Back-of-the-Envelope"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Capacity Estimation",
+      "ukIpa": "/ˌbæk.əv.ðiːˈen.və.ləʊp/",
+      "usIpa": "/ˌbæk.əv.ðiːˈen.və.loʊp/",
+      "enDef": "rough, rapid, and approximate, using orders-of-magnitude mental math rather than exact measurements",
+      "zhDef": "粗略估算的；信封背面估算式的（用数量级心算快速评估容量）",
+      "example": "A quick back-of-the-envelope calculation showed that ten million daily records fit in fifty gigabytes.",
+      "docQuote": "6. [Back-of-the-Envelope Estimation](#back-of-the-envelope-estimation)",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "cap-theorem",
+      "term": "CAP Theorem",
+      "forms": [
+        "CAP Theorem"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/kæp ˈθɪə.rəm/",
+      "usIpa": "/kæp ˈθɪr.əm/",
+      "enDef": "the distributed-systems principle stating that during a network partition, a data store must choose between Consistency and Availability",
+      "zhDef": "CAP 定理（分布式系统在网络分区发生时只能在强一致性与高可用性之间二选一）",
+      "example": "Understanding the CAP Theorem helps justify why a shopping cart favors AP while a payment ledger requires CP.",
+      "docQuote": "8. [CAP Theorem](#cap-theorem)",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "throttle",
+      "term": "throttle",
+      "forms": [
+        "throttled"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rate Limiting & Traffic",
+      "ukIpa": "/ˈθrɒt.əl/",
+      "usIpa": "/ˈθrɑː.t̬əl/",
+      "enDef": "to intentionally slow down, cap, or reject excess traffic or processing rates to protect downstream capacity",
+      "zhDef": "限流；节流（刻意限制请求速率以保护下游资源）",
+      "example": "Clients exceeding one hundred requests per minute are throttled with an HTTP 429 response.",
+      "docQuote": "throttled or dropped. Rate limiting is critical for protecting services from abuse,",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "resource-starvation",
+      "term": "resource starvation",
+      "forms": [
+        "resource starvation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Rate Limiting & Traffic",
+      "ukIpa": "/rɪˈzɔːs stɑːˈveɪ.ʃən/",
+      "usIpa": "/ˈriː.sɔːrs stɑːrˈveɪ.ʃən/",
+      "enDef": "a failure condition in which a greedy or abusive workload monopolizes CPU, memory, or connections, leaving legitimate requests unable to execute",
+      "zhDef": "资源饥饿（个别高消耗请求占满资源导致正常请求长期无法获得调度的状态）",
+      "example": "Per-tenant rate limits prevent a single misbehaving scraper from causing resource starvation for other users.",
+      "docQuote": "preventing resource starvation, and managing costs.",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "sliding-window",
+      "term": "Sliding Window",
+      "forms": [
+        "Sliding Window"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Rate Limiting & Traffic",
+      "ukIpa": "/ˈslaɪ.dɪŋ ˈwɪn.dəʊ/",
+      "usIpa": "/ˈslaɪ.dɪŋ ˈwɪn.doʊ/",
+      "enDef": "a rate-limiting or streaming time-interval technique whose boundary moves continuously with current time to prevent window-edge traffic bursts",
+      "zhDef": "滑动窗口（随当前时间连续推移边界以消除固定窗口边缘双倍突发毛刺的算法）",
+      "example": "Switching from a fixed minute counter to a Sliding Window log eliminated the 2x burst at minute boundaries.",
+      "docQuote": "### 2.4 Sliding Window Log",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "websocket",
+      "term": "WebSocket",
+      "forms": [
+        "WebSocket"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Networking & Protocols",
+      "ukIpa": "/ˈweb.sɒk.ɪt/",
+      "usIpa": "/ˈweb.sɑː.kɪt/",
+      "enDef": "a full-duplex, persistent TCP communication protocol that enables real-time bidirectional messaging between client and server",
+      "zhDef": "WebSocket 协议（基于单个长连接实现客户端与服务端全双工实时双向通信的协议）",
+      "example": "Chat servers maintain stateful WebSocket connections so incoming messages push to recipients in milliseconds.",
+      "docQuote": "Concurrent WebSocket connections: ~150M (30% of DAU at any moment)",
+      "sourceModule": "03-CHAT-SYSTEM"
+    },
+    {
+      "id": "fan-out",
+      "term": "fan-out",
+      "forms": [
+        "fan-out"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Feeds & Messaging",
+      "ukIpa": "/ˈfæn.aʊt/",
+      "usIpa": "/ˈfæn.aʊt/",
+      "enDef": "the amplification of one write or event into many parallel deliveries across followers, subscribers, or shards",
+      "zhDef": "扇出（单次写入或事件被扩散分发给大量订阅者或分片的放大模式）",
+      "example": "A hybrid fan-out model pushes regular users' posts on write while pulling celebrity posts at read time.",
+      "docQuote": "questions because it touches on fan-out strategies, caching, ranking, and massive scale.",
+      "sourceModule": "04-NEWS-FEED"
+    },
+    {
+      "id": "cache-aside",
+      "term": "Cache-Aside",
+      "forms": [
+        "Cache-Aside"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/kæʃ əˈsaɪd/",
+      "usIpa": "/kæʃ əˈsaɪd/",
+      "enDef": "a caching pattern in which the application checks the cache first, queries the database on a miss, and populates the cache lazily",
+      "zhDef": "旁路缓存（应用先读缓存，未命中时回源数据库并懒加载回填缓存的经典模式）",
+      "example": "Cache-Aside is the default pattern for read-heavy microservices because it keeps cache infrastructure decoupled from the database.",
+      "docQuote": "### 2.1 Cache-Aside (Lazy Loading)",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "thundering-herd",
+      "term": "thundering herd",
+      "forms": [
+        "thundering herd"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "idiomatic",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈθʌn.dər.ɪŋ hɜːd/",
+      "usIpa": "/ˈθʌn.dɚ.ɪŋ hɝːd/",
+      "enDef": "a stampede of simultaneous requests that overwhelm a backend database when a hot cache key expires or a service restarts",
+      "zhDef": "惊群效应（热点缓存失效瞬间大量并发请求同时击穿回源数据库的雪崩现象）",
+      "example": "Adding jittered TTLs and single-flight request coalescing protects PostgreSQL from a thundering herd.",
+      "docQuote": "A cache stampede (thundering herd) occurs when a popular key expires and many concurrent requests all miss the cache and hit the database simultaneously.",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "write-through",
+      "term": "Write-Through",
+      "forms": [
+        "Write-Through"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈraɪt.θruː/",
+      "usIpa": "/ˈraɪt.θruː/",
+      "enDef": "a caching strategy where every write updates the cache and the backing database synchronously before acknowledging the caller",
+      "zhDef": "直写模式（写请求同步更新缓存与底层数据库后才返回成功的缓存策略）",
+      "example": "Write-Through eliminates stale reads at the cost of slightly higher write latency.",
+      "docQuote": "### 2.3 Write-Through",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "write-behind",
+      "term": "Write-Behind",
+      "forms": [
+        "Write-Behind"
+      ],
+      "pos": "adjective / noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈraɪt.bɪˌhaɪnd/",
+      "usIpa": "/ˈraɪt.bɪˌhaɪnd/",
+      "enDef": "a caching strategy that acknowledges writes in memory immediately and flushes batched updates to persistent storage asynchronously",
+      "zhDef": "回写模式（写操作先落缓存并立即返回，随后异步批量刷盘持久化）",
+      "example": "Write-Behind absorbs bursty view-counter updates in memory, though a node crash risks losing un-flushed increments.",
+      "docQuote": "### 2.4 Write-Behind (Write-Back)",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "trie",
+      "term": "Trie",
+      "forms": [
+        "Trie"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Search & Indexing",
+      "ukIpa": "/traɪ/",
+      "usIpa": "/traɪ/",
+      "enDef": "a tree-like prefix data structure where each edge represents a character, enabling fast prefix lookups and autocomplete",
+      "zhDef": "字典树；前缀树（按字符逐层分支以实现毫秒级前缀匹配与自动补全的树形结构）",
+      "example": "Caching top-k queries at each Trie node makes search autocomplete O(prefix length) regardless of dictionary size.",
+      "docQuote": "3. [Data Structure Deep Dive: Trie](#3-data-structure-deep-dive-trie)",
+      "sourceModule": "07-SEARCH-AUTOCOMPLETE"
+    },
+    {
+      "id": "adaptive-bitrate",
+      "term": "Adaptive Bitrate",
+      "forms": [
+        "Adaptive bitrate"
+      ],
+      "pos": "noun [U] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media & Streaming",
+      "ukIpa": "/əˈdæp.tɪv ˈbɪt.reɪt/",
+      "usIpa": "/əˈdæp.tɪv ˈbɪt.reɪt/",
+      "enDef": "a video streaming technique (ABR) that dynamically switches chunk quality levels based on measured client bandwidth and buffer health",
+      "zhDef": "自适应码率（根据客户端实时网速与缓冲区状态动态切换视频清晰度分片的流媒体技术）",
+      "example": "Adaptive bitrate playback steps down from 1080p to 480p seamlessly when a commuter enters a tunnel.",
+      "docQuote": "| Streaming quality | Adaptive bitrate, no buffering on stable connections       |",
+      "sourceModule": "08-VIDEO-STREAMING"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "Backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "a flow-control signal or mechanism where slow downstream consumers throttle upstream producers to prevent unbounded queue growth",
+      "zhDef": "背压（下游消费变慢时向上游反向施压限速以防止队列内存溢出的流控机制）",
+      "example": "Pull-based consumers naturally exert backpressure by fetching only as many messages as their worker pool can process.",
+      "docQuote": "| Backpressure       | Queue depth / consumer prefetch | Consumer-controlled pull rate  |",
+      "sourceModule": "09-MESSAGE-QUEUE"
+    },
+    {
+      "id": "consumer-group",
+      "term": "Consumer Group",
+      "forms": [
+        "Consumer groups"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/kənˈsjuː.mər ɡruːp/",
+      "usIpa": "/kənˈsuː.mɚ ɡruːp/",
+      "enDef": "a logical set of worker instances that coordinate partition ownership so each message in a topic is processed once per group",
+      "zhDef": "消费者组（协同分担分区消费、确保同一条消息在组内仅被处理一次的逻辑实例集合）",
+      "example": "Scaling a Consumer group up to match the topic's partition count increases parallel ingestion throughput.",
+      "docQuote": "| Consumer groups         | Multiple consumers share work; each message delivered once/group |",
+      "sourceModule": "09-MESSAGE-QUEUE"
+    },
+    {
+      "id": "at-least-once",
+      "term": "at-least-once (delivery)",
+      "forms": [
+        "At-least-once"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Queues",
+      "ukIpa": "/æt ˈliːst wʌns/",
+      "usIpa": "/æt ˈliːst wʌns/",
+      "enDef": "a messaging guarantee ensuring every event is delivered one or more times through retries, requiring idempotent consumers",
+      "zhDef": "至少一次投递（通过确认与重试保证消息不丢失，但可能重复投递、需消费端幂等）",
+      "example": "At-least-once delivery combined with idempotent database writes gives practical reliability without distributed two-phase locks.",
+      "docQuote": "| At-least-once delivery  | Default delivery guarantee with consumer acknowledgment          |",
+      "sourceModule": "09-MESSAGE-QUEUE"
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "Consistent Hashing",
+      "forms": [
+        "Consistent Hashing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/kənˈsɪs.tənt ˈhæʃ.ɪŋ/",
+      "usIpa": "/kənˈsɪs.tənt ˈhæʃ.ɪŋ/",
+      "enDef": "a hash-ring partitioning scheme that minimizes key remapping to roughly 1/N keys when cluster nodes are added or removed",
+      "zhDef": "一致性哈希（在节点增删时仅需迁移极少比例键的环形分片算法）",
+      "example": "Consistent Hashing ensures adding a new cache shard only invalidates keys adjacent to its ring position.",
+      "docQuote": "### 3.1 Why Consistent Hashing?",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "virtual-nodes",
+      "term": "virtual nodes",
+      "forms": [
+        "Virtual Nodes"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ˈvɜː.tʃu.əl nəʊdz/",
+      "usIpa": "/ˈvɝː.tʃu.əl noʊdz/",
+      "enDef": "multiple logical tokens assigned to each physical server on a consistent hash ring to smooth out data skew and heterogeneous capacity",
+      "zhDef": "虚拟节点（每个物理节点在哈希环上映射的多个逻辑槽位，用于消除数据倾斜）",
+      "example": "Assigning two hundred Virtual Nodes per machine keeps key distribution variance under five percent.",
+      "docQuote": "### 3.3 Virtual Nodes",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "quorum",
+      "term": "quorum",
+      "forms": [
+        "quorum",
+        "Quorum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈkwɔː.rəm/",
+      "usIpa": "/ˈkwɔːr.əm/",
+      "enDef": "the minimum number of replica nodes (such as W + R > N) that must acknowledge a read or write to guarantee overlap and consistency",
+      "zhDef": "法定人数；仲裁数（分布式读写所需的最小副本确认数，如 W+R>N）",
+      "example": "Setting N=3, W=2, and R=2 ensures every read quorum overlaps with the latest committed write.",
+      "docQuote": "- **CP**: Sacrifice availability during partitions. Reject writes if quorum is unreachable.",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "vector-clock",
+      "term": "Vector Clock",
+      "forms": [
+        "Vector Clocks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ˈvek.tər klɒk/",
+      "usIpa": "/ˈvek.tɚ klɑːk/",
+      "enDef": "a logical-timestamp array of `(node, counter)` pairs used to detect causal ordering versus concurrent conflicting writes",
+      "zhDef": "向量时钟（用节点与逻辑计数器列表追踪因果顺序并检测并发写入冲突的机制）",
+      "example": "Dynamo-style stores attach Vector Clocks to values so clients can reconcile concurrent sibling writes.",
+      "docQuote": "### 5.4 Vector Clocks for Conflict Resolution",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "hinted-handoff",
+      "term": "Hinted Handoff",
+      "forms": [
+        "Hinted Handoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ˈhɪn.tɪd ˈhænd.ɒf/",
+      "usIpa": "/ˈhɪn.tɪd ˈhænd.ɑːf/",
+      "enDef": "an availability technique where a healthy node temporarily buffers writes intended for a downed peer and replays them upon recovery",
+      "zhDef": "提示移交（目标副本短暂失联时由邻近健康节点代存写入并在其恢复后回传的机制）",
+      "example": "Hinted Handoff keeps write availability high during brief node restarts without dropping durability.",
+      "docQuote": "### 4.3 Sloppy Quorum and Hinted Handoff",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "merkle-tree",
+      "term": "Merkle Tree",
+      "forms": [
+        "Merkle Trees"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ˈmɜː.kəl triː/",
+      "usIpa": "/ˈmɝː.kəl triː/",
+      "enDef": "a hierarchical tree of cryptographic hashes over key ranges that lets replicas pinpoint divergent keys in logarithmic network rounds",
+      "zhDef": "默克尔树；哈希树（通过逐层比对范围哈希快速定位副本间数据差异的树形结构）",
+      "example": "Background anti-entropy compares Merkle Trees between replicas so only differing key ranges are streamed.",
+      "docQuote": "### 6.3 Permanent Failures: Anti-Entropy with Merkle Trees",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "gossip-protocol",
+      "term": "Gossip Protocol",
+      "forms": [
+        "Gossip Protocol"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈɡɒs.ɪp ˈprəʊ.tə.kɒl/",
+      "usIpa": "/ˈɡɑː.sɪp ˈproʊ.t̬ə.kɑːl/",
+      "enDef": "a decentralized peer-to-peer communication protocol where nodes periodically exchange membership and heartbeat state with random peers",
+      "zhDef": "流言协议；Gossip 协议（节点周期性向随机对等节点扩散成员与心跳状态的去中心化协议）",
+      "example": "Cassandra uses a Gossip Protocol to propagate node liveness across clusters without a central coordinator.",
+      "docQuote": "### 6.1 Failure Detection: Gossip Protocol",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "write-ahead-log",
+      "term": "Write-Ahead Log",
+      "forms": [
+        "write-ahead log"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage Engines",
+      "ukIpa": "/ˈraɪt.əˌhed lɒɡ/",
+      "usIpa": "/ˈraɪt.əˌhed lɑːɡ/",
+      "enDef": "an append-only sequential disk log where mutations are durably recorded before updating in-memory structures to guarantee crash recovery",
+      "zhDef": "预写日志（先顺序追加写入磁盘日志再更新内存结构以确保崩溃可恢复的机制，简称 WAL）",
+      "example": "Appending to the write-ahead log ensures committed keys in an LSM MemTable survive sudden power loss.",
+      "docQuote": "self.wal = WAL()       # write-ahead log on disk",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "compaction",
+      "term": "compaction",
+      "forms": [
+        "compaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage Engines",
+      "ukIpa": "/kəmˈpæk.ʃən/",
+      "usIpa": "/kəmˈpæk.ʃən/",
+      "enDef": "the background process in LSM-tree storage engines that merges immutable SSTable files, discarding overwritten versions and tombstones",
+      "zhDef": "压缩合并（LSM 引擎后台合并多个 SSTable 文件以清理旧版本与墓碑标记的过程）",
+      "example": "Sustained compaction keeps read amplification bounded as thousands of SSTables accumulate on disk.",
+      "docQuote": "5. Background **compaction** merges SSTables to remove duplicates and tombstones.",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "bloom-filter",
+      "term": "Bloom Filter",
+      "forms": [
+        "Bloom filters"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage Engines",
+      "ukIpa": "/bluːm ˈfɪl.tər/",
+      "usIpa": "/bluːm ˈfɪl.tɚ/",
+      "enDef": "a space-efficient probabilistic bit-array data structure that tests set membership with zero false negatives and tunable false positives",
+      "zhDef": "布隆过滤器（空间极省的概率型数据结构，可零假阴性地快速排除不存在的键）",
+      "example": "Checking in-memory Bloom filters lets the storage engine skip disk reads for nonexistent keys.",
+      "docQuote": "2. Check **Bloom filters** for each SSTable (quickly skip SSTables that do not contain the key).",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "tombstone",
+      "term": "Tombstone",
+      "forms": [
+        "tombstones"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Storage Engines",
+      "ukIpa": "/ˈtuːm.stəʊn/",
+      "usIpa": "/ˈtuːm.stoʊn/",
+      "enDef": "a special deletion marker written into append-only storage or distributed replicas to indicate a key was logically deleted",
+      "zhDef": "墓碑标记（在只追加存储或分布式副本中用于表示键已被逻辑删除的特殊标记）",
+      "example": "Because SSTables are immutable, deletes write tombstones that are reclaimed during later compaction.",
+      "docQuote": "5. Background **compaction** merges SSTables to remove duplicates and tombstones.",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "politeness",
+      "term": "politeness (crawling)",
+      "forms": [
+        "Politeness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Web & Crawling",
+      "ukIpa": "/pəˈlaɪt.nəs/",
+      "usIpa": "/pəˈlaɪt.nəs/",
+      "enDef": "a web crawler discipline that spaces out requests to the same host and honors `robots.txt` directives to avoid overloading target sites",
+      "zhDef": "礼貌抓取（爬虫按域名限速并遵守 robots.txt 以避免打垮目标站点的约束）",
+      "example": "Separate per-host queues enforce Politeness without slowing down crawls across unrelated domains.",
+      "docQuote": "| Politeness      | Respect per-domain rate limits, crawl-delay, robots.txt        |",
+      "sourceModule": "11-WEB-CRAWLER"
+    },
+    {
+      "id": "geohash",
+      "term": "Geohash",
+      "forms": [
+        "geohash"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Geospatial Systems",
+      "ukIpa": "/ˈdʒiː.əʊ.hæʃ/",
+      "usIpa": "/ˈdʒiː.oʊ.hæʃ/",
+      "enDef": "a hierarchical spatial encoding that maps two-dimensional latitude and longitude coordinates into a sortable base-32 string prefix",
+      "zhDef": "地理哈希（将二维经纬度编码为可前缀匹配的一维字符串的网格索引编码）",
+      "example": "Indexing drivers by a six-character geohash prefix turns proximity search into a fast Redis range lookup.",
+      "docQuote": "- Per entry (id + geohash): ~50 bytes",
+      "sourceModule": "12-PROXIMITY-SERVICE"
+    },
+    {
+      "id": "quadtree",
+      "term": "Quadtree",
+      "forms": [
+        "Quadtree"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Geospatial Systems",
+      "ukIpa": "/ˈkwɒd.triː/",
+      "usIpa": "/ˈkwɑːd.triː/",
+      "enDef": "a tree data structure that recursively subdivides two-dimensional space into four quadrants when point density exceeds a threshold",
+      "zhDef": "四叉树（当区域点数超过阈值时递归将二维平面四等分以适应密度不均的空间索引）",
+      "example": "A Quadtree naturally adapts to dense city centers with tiny cells while keeping sparse rural areas coarse.",
+      "docQuote": "#### How Quadtree Works",
+      "sourceModule": "12-PROXIMITY-SERVICE"
+    },
+    {
+      "id": "kv-cache",
+      "term": "KV Cache",
+      "forms": [
+        "KV cache"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "AI & LLM Serving",
+      "ukIpa": "/ˌkeɪˈviː kæʃ/",
+      "usIpa": "/ˌkeɪˈviː kæʃ/",
+      "enDef": "GPU memory storing previously computed attention Key and Value tensors during autoregressive LLM decoding to avoid O(n^2) recomputation",
+      "zhDef": "键值缓存（大模型自回归生成时缓存历史 token 注意力 Key/Value 张量以加速推理的显存结构）",
+      "example": "PagedAttention reduces KV cache fragmentation so an inference server fits larger concurrent batch sizes.",
+      "docQuote": "tokens. The KV cache stores the Key and Value matrices so they do not need to be",
+      "sourceModule": "13-RAG-LLM-SERVING"
+    },
+    {
+      "id": "chunking",
+      "term": "Chunking",
+      "forms": [
+        "Chunking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI & LLM Serving",
+      "ukIpa": "/ˈtʃʌŋ.kɪŋ/",
+      "usIpa": "/ˈtʃʌŋ.kɪŋ/",
+      "enDef": "splitting long documents into bounded, semantically coherent passages before generating vector embeddings for retrieval",
+      "zhDef": "文本分块（在 RAG 中将长文档切分为语义连贯的片段以便向量化检索）",
+      "example": "Overlapping sliding-window Chunking preserves cross-paragraph context for retrieval-augmented generation.",
+      "docQuote": "| Chunking & Embedding    | Split documents into chunks, generate vector embeddings          |",
+      "sourceModule": "13-RAG-LLM-SERVING"
+    },
+    {
+      "id": "two-tower",
+      "term": "Two-Tower (architecture)",
+      "forms": [
+        "Two-Tower"
+      ],
+      "pos": "adjective / noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ML & Recommendations",
+      "ukIpa": "/ˈtuː.taʊ.ər/",
+      "usIpa": "/ˈtuː.taʊ.ɚ/",
+      "enDef": "a dual-encoder neural retrieval model that embeds users and items independently into a shared vector space for fast approximate nearest-neighbor search",
+      "zhDef": "双塔模型（分别编码用户与物品向量并在统一空间内做快速近邻召回的推荐架构）",
+      "example": "A Two-Tower retrieval model precomputes item embeddings offline so candidate generation runs in milliseconds.",
+      "docQuote": "| Two-Tower            | High       | Moderate   | Excellent  | Low     | Good    |",
+      "sourceModule": "14-ML-RECOMMENDATION"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargebacks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Payments & Fintech",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "a forced reversal of a card transaction initiated by the issuing bank after a cardholder disputes a charge",
+      "zhDef": "拒付；退单（持卡人发起争议后由发卡行强制撤销交易的资金扣回流程）",
+      "example": "Payment platforms automate evidence representment packages to help merchants contest fraudulent chargebacks.",
+      "docQuote": "- **Dispute management**: Handle chargebacks and representment",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "double-entry",
+      "term": "double-entry (ledger)",
+      "forms": [
+        "Double-Entry"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Payments & Fintech",
+      "ukIpa": "/ˌdʌb.əlˈen.tri/",
+      "usIpa": "/ˌdʌb.əlˈen.tri/",
+      "enDef": "an accounting invariant where every financial movement records balanced debit and credit entries summing to zero",
+      "zhDef": "复式记账（每笔资金变动同时记录借方与贷方且总额恒为零的财务账本原则）",
+      "example": "A Double-Entry ledger guarantees money is never created or destroyed by software bugs during transfers.",
+      "docQuote": "2. **Double-Entry Ledger**: Separate service ensures financial integrity",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "idempotency",
+      "term": "Idempotency",
+      "forms": [
+        "idempotency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Payments & Fintech",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tən.si/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tən.si/",
+      "enDef": "the guarantee that retrying an identical API request produces the same state and response without duplicating side effects",
+      "zhDef": "幂等性（同一请求因超时重试多次仍只产生一次实际业务副作用的特性）",
+      "example": "Storing a unique idempotency key per checkout attempt prevents double-charging customers on flaky mobile networks.",
+      "docQuote": "Each payment: ~8 writes (payment, ledger, audit, idempotency, etc.)",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "webhook",
+      "term": "Webhook",
+      "forms": [
+        "Webhooks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Networking & Protocols",
+      "ukIpa": "/ˈweb.hʊk/",
+      "usIpa": "/ˈweb.hʊk/",
+      "enDef": "an asynchronous HTTP POST callback sent by a server to a registered subscriber URL when a domain event occurs",
+      "zhDef": "网络钩子（服务端在特定事件发生时主动向订阅方回调 URL 发送 HTTP 通知的机制）",
+      "example": "Merchants verify HMAC signatures on incoming Webhooks before fulfilling paid orders.",
+      "docQuote": "- **Webhooks**: Event-driven notifications for payment lifecycle events",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "eta",
+      "term": "ETA (Estimated Time of Arrival)",
+      "forms": [
+        "ETA"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "neutral",
+      "domain": "Geospatial Systems",
+      "ukIpa": "/ˌiː.tiːˈeɪ/",
+      "usIpa": "/ˌiː.tiːˈeɪ/",
+      "enDef": "the predicted travel duration or clock time when a vehicle, courier, or package will reach its destination",
+      "zhDef": "预计到达时间（结合实时路况预测的行程到达时间）",
+      "example": "Combining historical road-segment speeds with live GPS probes sharpens ETA estimation during rush hour.",
+      "docQuote": "| **ETA estimation**        | Accurate arrival time incorporating live traffic                   |",
+      "sourceModule": "16-GOOGLE-MAPS"
+    },
+    {
+      "id": "surge-pricing",
+      "term": "Surge Pricing",
+      "forms": [
+        "surge pricing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Marketplace & Pricing",
+      "ukIpa": "/sɜːdʒ ˈpraɪ.sɪŋ/",
+      "usIpa": "/sɝːdʒ ˈpraɪ.sɪŋ/",
+      "enDef": "dynamic fare multipliers applied in real time when local rider demand sharply exceeds nearby driver supply",
+      "zhDef": "动态加价；溢价调度（在局部供不应求时通过动态价格系数平衡供需的机制）",
+      "example": "Geohash-based supply-demand ratios trigger localized surge pricing during concerts and rainstorms.",
+      "docQuote": "| **Pricing Service**      | Fare calculation, surge pricing                | gRPC                             |",
+      "sourceModule": "17-RIDE-SHARING"
+    },
+    {
+      "id": "clock-skew",
+      "term": "clock skew",
+      "forms": [
+        "clock skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/klɒk skjuː/",
+      "usIpa": "/klɑːk skjuː/",
+      "enDef": "the divergence in wall-clock time across independent servers caused by hardware oscillator drift or NTP adjustments",
+      "zhDef": "时钟偏移（分布式集群中不同机器物理时钟因晶振漂移或 NTP 校时产生的偏差）",
+      "example": "Relying on unsynchronized wall clocks under clock skew can break monotonic ID ordering and lease expirations.",
+      "docQuote": "even if generated after, due to clock skew)",
+      "sourceModule": "19-UNIQUE-ID-GENERATOR"
+    },
+    {
+      "id": "snowflake-id",
+      "term": "Snowflake (ID)",
+      "forms": [
+        "Snowflake"
+      ],
+      "pos": "proper noun",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˈsnəʊ.fleɪk/",
+      "usIpa": "/ˈsnoʊ.fleɪk/",
+      "enDef": "a 64-bit distributed unique ID scheme packing timestamp, datacenter/worker ID, and per-millisecond sequence bits for time-ordered generation",
+      "zhDef": "雪花算法 ID（将时间戳、机器位与毫秒内序列号拼接为 64 位趋势递增唯一 ID 的方案）",
+      "example": "Snowflake IDs index efficiently in B-tree primary keys because their leading bits increase monotonically with time.",
+      "docQuote": "# Design a Unique ID Generator (Snowflake / ULID)",
+      "sourceModule": "19-UNIQUE-ID-GENERATOR"
+    },
+    {
+      "id": "crdt",
+      "term": "CRDT (Conflict-free Replicated Data Type)",
+      "forms": [
+        "CRDT"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌsiː.ɑːr.diːˈtiː/",
+      "usIpa": "/ˌsiː.ɑːr.diːˈtiː/",
+      "enDef": "a mathematical data structure whose concurrent updates across replicas always merge deterministically without central coordination",
+      "zhDef": "无冲突复制数据类型（多副本并发离线编辑后无需中心锁即可确定性合并的数据结构）",
+      "example": "Modern collaborative editors use CRDT sequences so offline edits merge cleanly upon reconnection.",
+      "docQuote": "6. [CRDT: Conflict-free Replicated Data Types](#6-crdt-conflict-free-replicated-data-types)",
+      "sourceModule": "20-COLLABORATIVE-EDITOR"
+    },
+    {
+      "id": "erasure-coding",
+      "term": "Erasure Coding",
+      "forms": [
+        "erasure coding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ɪˈreɪ.ʒər ˈkəʊ.dɪŋ/",
+      "usIpa": "/ɪˈreɪ.ʒɚ ˈkoʊ.dɪŋ/",
+      "enDef": "a fault-tolerant storage encoding that splits data into k data shards plus m parity shards, tolerating up to m simultaneous losses at far lower overhead than 3x replication",
+      "zhDef": "纠删码（将数据切分为数据块与校验块，以远低于三副本的存储开销实现高容错的编码技术）",
+      "example": "Reed-Solomon RS(10,4) erasure coding delivers high durability with only 1.4x raw storage overhead.",
+      "docQuote": "- With RS(10,4) erasure coding: 10,000 × 1.4 overhead = 14,000 physical nodes",
+      "sourceModule": "21-OBJECT-STORAGE"
+    },
+    {
+      "id": "multipart-upload",
+      "term": "Multipart Upload",
+      "forms": [
+        "Multipart Upload"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Storage",
+      "ukIpa": "/ˌmʌl.tiˈpɑːt ˈʌp.ləʊd/",
+      "usIpa": "/ˌmʌl.tiˈpɑːrt ˈʌp.loʊd/",
+      "enDef": "an object-storage protocol that splits large files into independent chunks uploaded in parallel and assembled atomically on completion",
+      "zhDef": "分片上传（将大文件切分为多个独立分块并行上传、失败可断点续传并在服务端合并的协议）",
+      "example": "Multipart Upload lets clients resume a failed 10 GB video transfer by retrying only the missing 64 MB part.",
+      "docQuote": "| **Multipart Upload**         | Upload large objects (> 5 GB) in parallel parts                          |",
+      "sourceModule": "21-OBJECT-STORAGE"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "capable of being executed multiple times with the exact same effect as executing once",
+      "zhDef": "幂等的（多次执行与单次执行结果完全一致的）",
+      "example": "Scheduled billing jobs must be idempotent so a worker retry never invoices a customer twice.",
+      "docQuote": "| **Exactly-once**            | Yes (via idempotent SDK)                                    | Partial (idempotency not automatic)    | No (at-least-once by default)   |",
+      "sourceModule": "22-DISTRIBUTED-TASK-SCHEDULER"
+    },
+    {
+      "id": "tool-calling",
+      "term": "Tool Calling",
+      "forms": [
+        "Tool Calling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI & LLM Serving",
+      "ukIpa": "/tuːl ˈkɔː.lɪŋ/",
+      "usIpa": "/tuːl ˈkɔː.lɪŋ/",
+      "enDef": "the capability of an LLM agent to emit structured arguments invoking external APIs, databases, or sandboxed code tools",
+      "zhDef": "工具调用（大模型输出结构化参数以触发外部接口、数据库或代码沙盒的能力）",
+      "example": "Strict schema validation on Tool Calling outputs prevents malformed parameters from reaching production APIs.",
+      "docQuote": "8. [Deep Dive: Tool Calling](#deep-dive-tool-calling)",
+      "sourceModule": "23-AI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "guardrails",
+      "term": "Guardrails",
+      "forms": [
+        "Guardrails"
+      ],
+      "pos": "noun [plural]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "AI & LLM Serving",
+      "ukIpa": "/ˈɡɑːd.reɪlz/",
+      "usIpa": "/ˈɡɑːrd.reɪlz/",
+      "enDef": "runtime safety checks, policy filters, and permission boundaries that constrain automated agents or model outputs",
+      "zhDef": "安全护栏（限制 AI 代理越权操作或过滤不合规输出的运行时策略边界）",
+      "example": "Input and output Guardrails block prompt-injection attempts and redact PII before responses reach users.",
+      "docQuote": "11. [Deep Dive: Guardrails and Safety](#deep-dive-guardrails-and-safety)",
+      "sourceModule": "23-AI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "projection",
+      "term": "Projection (CQRS)",
+      "forms": [
+        "projections"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Event-Driven Architecture",
+      "ukIpa": "/prəˈdʒek.ʃən/",
+      "usIpa": "/prəˈdʒek.ʃən/",
+      "enDef": "a denormalized read-optimized view materialized asynchronously by folding a stream of domain events",
+      "zhDef": "读模型投影（通过订阅并折叠领域事件流而异步构建的查询优化视图）",
+      "example": "Rebuilding search projections from the immutable event log lets you introduce new dashboard filters without touching write tables.",
+      "docQuote": "| 4   | Serve queries from read-optimized projections    | Separate query side (CQRS)                     |",
+      "sourceModule": "24-EVENT-SOURCING-CQRS"
+    },
+    {
+      "id": "anycast",
+      "term": "Anycast",
+      "forms": [
+        "anycast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Networking & Protocols",
+      "ukIpa": "/ˈen.i.kɑːst/",
+      "usIpa": "/ˈen.i.kæst/",
+      "enDef": "a BGP network routing technique where multiple edge locations advertise the same IP address and packets route to the topologically nearest POP",
+      "zhDef": "任播路由（多个边缘节点宣告同一 IP，由 BGP 自动将用户流量路由至拓扑最近节点的技术）",
+      "example": "CDN edge POPs use anycast routing so packets automatically fail over to the next nearest datacenter during outages.",
+      "docQuote": "| 5   | DNS-based Routing    | Route clients to the nearest/fastest edge POP via GeoDNS or anycast               |",
+      "sourceModule": "25-CONTENT-DELIVERY-NETWORK"
+    },
+    {
+      "id": "origin-shield",
+      "term": "Origin Shield",
+      "forms": [
+        "Origin Shield"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Caching & Performance",
+      "ukIpa": "/ˈɒr.ɪ.dʒɪn ʃiːld/",
+      "usIpa": "/ˈɔːr.ɪ.dʒɪn ʃiːld/",
+      "enDef": "an intermediate high-capacity caching tier positioned between edge CDN POPs and the origin server to collapse cache misses",
+      "zhDef": "源站护盾（位于边缘节点与源站之间的中间大容量缓存层，用于收敛多地回源请求）",
+      "example": "Adding an Origin Shield cut origin video fetches by ninety percent when dozens of edge POPs missed simultaneously.",
+      "docQuote": "L2 -->|\"Cache MISS\"| Shield[\"Origin Shield<br/>Large Cache (HDD/SSD, ~5 TB/shield node)\"]",
+      "sourceModule": "25-CONTENT-DELIVERY-NETWORK"
+    },
+    {
+      "id": "overselling",
+      "term": "overselling",
+      "forms": [
+        "overselling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "corporate",
+      "domain": "E-Commerce & Concurrency",
+      "ukIpa": "/ˌəʊ.vəˈsel.ɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈsel.ɪŋ/",
+      "enDef": "accepting more confirmed orders for a limited-stock item than physical inventory actually holds due to concurrent race conditions",
+      "zhDef": "超卖（并发扣减库存时因竞态条件导致确认订单数超出实际库存的现象）",
+      "example": "Atomic conditional SQL updates (`WHERE stock >= qty`) prevent overselling during limited-edition sneaker drops.",
+      "docQuote": "| 2   | Inventory accuracy     | 99.99% (near-zero overselling)                                             |",
+      "sourceModule": "26-ECOMMERCE-INVENTORY"
+    },
+    {
+      "id": "optimistic-locking",
+      "term": "Optimistic Locking",
+      "forms": [
+        "Optimistic Locking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "E-Commerce & Concurrency",
+      "ukIpa": "/ˌɒp.tɪˈmɪs.tɪk ˈlɒk.ɪŋ/",
+      "usIpa": "/ˌɑːp.təˈmɪs.tɪk ˈlɑːk.ɪŋ/",
+      "enDef": "a concurrency control strategy that avoids holding locks during reads and verifies a version or timestamp column at commit time",
+      "zhDef": "乐观锁（读时不加锁，在提交更新时通过版本号校验是否发生并发修改的策略）",
+      "example": "Optimistic Locking works well under low contention, whereas hot flash-sale SKUs suffer excessive retry storms.",
+      "docQuote": "#### Option B: Optimistic Locking (Version Column)",
+      "sourceModule": "26-ECOMMERCE-INVENTORY"
+    },
+    {
+      "id": "pessimistic-locking",
+      "term": "Pessimistic Locking",
+      "forms": [
+        "Pessimistic Locking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "E-Commerce & Concurrency",
+      "ukIpa": "/ˌpes.ɪˈmɪs.tɪk ˈlɒk.ɪŋ/",
+      "usIpa": "/ˌpes.əˈmɪs.tɪk ˈlɑːk.ɪŋ/",
+      "enDef": "a concurrency control strategy that acquires an exclusive row or resource lock upfront (`SELECT FOR UPDATE`) before modifying state",
+      "zhDef": "悲观锁（在读取阶段即显式加排他锁以防止其他事务并发修改的策略）",
+      "example": "Seat reservation systems often use Pessimistic Locking during checkout to guarantee two buyers never claim the same seat.",
+      "docQuote": "### Pessimistic Locking with SELECT FOR UPDATE",
+      "sourceModule": "29-BOOKING-RESERVATION"
+    },
+    {
+      "id": "sso",
+      "term": "SSO (Single Sign-On)",
+      "forms": [
+        "SSO"
+      ],
+      "pos": "abbreviation",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Authentication & Security",
+      "ukIpa": "/ˌes.esˈəʊ/",
+      "usIpa": "/ˌes.esˈoʊ/",
+      "enDef": "an authentication scheme allowing a user to log in once with a central identity provider and access multiple independent applications",
+      "zhDef": "单点登录（用户一次认证即可访问同一身份体系下多个关联应用的机制）",
+      "example": "Enterprise customers require SAML or OIDC-based SSO so IT admins can revoke employee access centrally.",
+      "docQuote": "| 3   | Single Sign-On (SSO)        | One login grants access to multiple applications under the same identity provider |",
+      "sourceModule": "27-AUTH-SSO-SYSTEM"
+    },
+    {
+      "id": "inverted-index",
+      "term": "Inverted Index",
+      "forms": [
+        "Inverted Index"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Search & Indexing",
+      "ukIpa": "/ɪnˈvɜː.tɪd ˈɪn.deks/",
+      "usIpa": "/ɪnˈvɝː.tɪd ˈɪn.deks/",
+      "enDef": "a search-engine data structure mapping each normalized token to the posting list of document IDs and positions containing it",
+      "zhDef": "倒排索引（将每个词项映射到包含它的文档 ID 列表与位置以支持毫秒级全文检索的结构）",
+      "example": "Intersecting posting lists in an Inverted Index lets full-text search engines evaluate multi-word queries in milliseconds.",
+      "docQuote": "5. [Inverted Index](#5-inverted-index)",
+      "sourceModule": "31-SEARCH-ENGINE"
+    },
+    {
+      "id": "olap",
+      "term": "OLAP (Online Analytical Processing)",
+      "forms": [
+        "OLAP"
+      ],
+      "pos": "abbreviation",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Analytics & Data",
+      "ukIpa": "/ˈəʊ.læp/",
+      "usIpa": "/ˈoʊ.læp/",
+      "enDef": "columnar database engines optimized for high-speed aggregations, group-bys, and scans across billions of historical event rows",
+      "zhDef": "联机分析处理（面向海量历史事件做列式扫描与多维聚合分析的引擎）",
+      "example": "ClickHouse and Apache Pinot power sub-second OLAP dashboards over streaming product telemetry.",
+      "docQuote": "13. [OLAP Storage Engine](#13-olap-storage-engine)",
+      "sourceModule": "32-ANALYTICS-PLATFORM"
+    },
+    {
+      "id": "escrow",
+      "term": "Escrow",
+      "forms": [
+        "escrow"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "corporate",
+      "domain": "Payments & Fintech",
+      "ukIpa": "/ˈes.krəʊ/",
+      "usIpa": "/ˈes.kroʊ/",
+      "enDef": "a neutral holding arrangement where buyer funds are safeguarded by the platform and released to the seller only after delivery is confirmed",
+      "zhDef": "第三方资金托管（平台暂存买家货款直至确认收货后再结算给卖家的担保机制）",
+      "example": "Holding marketplace payouts in escrow until tracking confirms delivery protects buyers against non-shipment.",
+      "docQuote": "| 4   | Transaction Flow       | Buyer pays → funds held in escrow → seller ships → buyer confirms → funds released                |",
+      "sourceModule": "33-MARKETPLACE"
+    },
+    {
+      "id": "reverse-proxy",
+      "term": "Reverse Proxy",
+      "forms": [
+        "reverse proxy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Networking & Protocols",
+      "ukIpa": "/rɪˈvɜːs ˈprɒk.si/",
+      "usIpa": "/rɪˈvɝːs ˈprɑːk.si/",
+      "enDef": "an intermediary server sitting in front of backend services that terminates client connections, balances load, and enforces security policies",
+      "zhDef": "反向代理（位于后端服务前端、负责连接终止、负载均衡与安全策略的代理服务器）",
+      "example": "Envoy and Nginx act as a high-performance reverse proxy layer inside an API gateway.",
+      "docQuote": "- Simple reverse proxy / static file serving",
+      "sourceModule": "36-API-GATEWAY"
+    },
+    {
+      "id": "dunning",
+      "term": "Dunning",
+      "forms": [
+        "Dunning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "corporate",
+      "domain": "Payments & Fintech",
+      "ukIpa": "/ˈdʌn.ɪŋ/",
+      "usIpa": "/ˈdʌn.ɪŋ/",
+      "enDef": "the automated workflow of retrying failed subscription card charges and notifying customers before suspending service",
+      "zhDef": "催缴与重试流程（订阅扣款失败后自动智能重试并通知客户更新卡信息的挽回机制）",
+      "example": "Smart Dunning schedules recover up to thirty percent of involuntary churn caused by expired credit cards.",
+      "docQuote": "10. [Deep Dive: Dunning & Retry](#10-deep-dive-dunning--retry)",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "noisy-neighbor",
+      "term": "Noisy Neighbor",
+      "forms": [
+        "Noisy neighbor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Multi-Tenant Architecture",
+      "ukIpa": "/ˈnɔɪ.zi ˈneɪ.bər/",
+      "usIpa": "/ˈnɔɪ.zi ˈneɪ.bɚ/",
+      "enDef": "a co-located tenant whose sudden traffic or query spike consumes shared CPU, I/O, or buffer pool resources and degrades other tenants",
+      "zhDef": "噪声邻居（多租户环境中某个租户突发高负载抢占共享资源并拖慢其他租户的现象）",
+      "example": "Per-tenant rate quotas and separate queue partitions mitigate noisy neighbor risk in shared SaaS clusters.",
+      "docQuote": "| **Noisy neighbor risk**  | High (shared indexes)     | Medium (shared buffer pool)     | Low (dedicated resources)  |",
+      "sourceModule": "38-MULTI-TENANT-SAAS"
+    }
+  ]
+}

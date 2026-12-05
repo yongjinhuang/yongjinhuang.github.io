@@ -1,0 +1,871 @@
+{
+  "category": "quant-trading",
+  "title": "Quantitative Trading Glossary",
+  "description": "Cambridge-grade bilingual lexicon of market microstructure, stochastic calculus, statistical arbitrage, options Greeks, backtesting rigor, execution shortfall, portfolio optimization, and low-latency HFT.",
+  "entries": [
+    {
+      "id": "capital-allocation",
+      "term": "capital allocation",
+      "forms": [
+        "Capital Allocation",
+        "CAPITAL ALLOCATION"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈkæp.ɪ.təl ˌæl.əˈkeɪ.ʃən/",
+      "usIpa": "/ˈkæp.ə.t̬əl ˌæl.əˈkeɪ.ʃən/",
+      "enDef": "the economic process of channeling surplus savings from investors toward productive enterprises and assets with the highest risk-adjusted return",
+      "zhDef": "资本配置（将社会闲置资金引导至高回报生产性资产与企业的市场机制）",
+      "example": "Efficient capital allocation directs investor funds toward firms building high-margin infrastructure.",
+      "docQuote": "The market aggregates this capital and channels it to where it can be productive.",
+      "sourceModule": "01-FINANCIAL-MARKETS"
+    },
+    {
+      "id": "price-discovery",
+      "term": "price discovery",
+      "forms": [
+        "Price Discovery",
+        "price discovery",
+        "PRICE DISCOVERY"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈpraɪs dɪˌskʌv.ər.i/",
+      "usIpa": "/ˈpraɪs dɪˌskʌv.ɚ.i/",
+      "enDef": "the continuous market process by which competing buy and sell orders converge on a consensus asset valuation",
+      "zhDef": "价格发现（买卖双方订单在竞价撮合中不断收敛形成资产公允市价的过程）",
+      "example": "When a market order lifts the best ask, the limit order book updates immediately in real-time price discovery.",
+      "docQuote": "The resulting price -- say $185.42 at 2:37 PM on a Tuesday -- represents the market's consensus estimate of Apple's value at that exact moment. This is price discovery.",
+      "sourceModule": "01-FINANCIAL-MARKETS"
+    },
+    {
+      "id": "liquidity",
+      "term": "liquidity",
+      "forms": [
+        "Liquidity",
+        "liquidity",
+        "LIQUIDITY"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/lɪˈkwɪd.ə.ti/",
+      "usIpa": "/lɪˈkwɪd.ə.t̬i/",
+      "enDef": "the ease and speed with which an asset can be bought or sold in size without materially moving its market price",
+      "zhDef": "流动性（在不显著冲击价格的前提下快速大额买卖资产转化为现金的能力）",
+      "example": "Large-cap equities offer deep liquidity at tight spreads, whereas illiquid small caps suffer severe slippage.",
+      "docQuote": "Markets provide liquidity -- the ability to enter and exit positions quickly without significantly affecting the price.",
+      "sourceModule": "01-FINANCIAL-MARKETS"
+    },
+    {
+      "id": "hedge",
+      "term": "hedge",
+      "forms": [
+        "hedges"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/hedʒ/",
+      "usIpa": "/hedʒ/",
+      "enDef": "to take an offsetting derivatives or asset position in order to reduce exposure to adverse price movements",
+      "zhDef": "对冲；套期保值（建立反向头寸以抵消价格不利波动风险的操作）",
+      "example": "Grain producers sell futures contracts to hedge against falling crop prices prior to harvest.",
+      "docQuote": "The farmer sells futures (hedges against price drops), the bread company buys futures (hedges against price rises).",
+      "sourceModule": "01-FINANCIAL-MARKETS"
+    },
+    {
+      "id": "market-order",
+      "term": "market order",
+      "forms": [
+        "market order"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈmɑː.kɪt ˈɔː.dər/",
+      "usIpa": "/ˈmɑːr.kɪt ˈɔːr.dɚ/",
+      "enDef": "an instruction to buy or sell immediately at the best available resting prices on the opposite side of the order book",
+      "zhDef": "市价单（不限价格、立即按订单簿最优对手盘价格成交的指令）",
+      "example": "Sending a large market order into a thin order book walks up multiple ask levels.",
+      "docQuote": "If a buyer sends a market order to buy 300 shares, they will\n  pay $10.03 (the best ask).",
+      "sourceModule": "01-FINANCIAL-MARKETS"
+    },
+    {
+      "id": "brownian-motion",
+      "term": "Brownian motion",
+      "forms": [
+        "Brownian motion",
+        "Brownian Motion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ˈbraʊ.ni.ən ˈməʊ.ʃən/",
+      "usIpa": "/ˈbraʊ.ni.ən ˈmoʊ.ʃən/",
+      "enDef": "a continuous-time stochastic process with independent, stationary Gaussian increments whose variance grows linearly with time",
+      "zhDef": "布朗运动；维纳过程（具有独立正态增量、方差随时间线性增长的连续随机过程）",
+      "example": "Standard Brownian motion underpins geometric Brownian motion models of equity price dynamics.",
+      "docQuote": "A standard Brownian motion (Wiener process) W(t) is a continuous-time stochastic process with the following properties:",
+      "sourceModule": "03-STOCHASTIC-CALCULUS"
+    },
+    {
+      "id": "quadratic-variation",
+      "term": "quadratic variation",
+      "forms": [
+        "Quadratic Variation",
+        "quadratic variation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/kwɒdˈræt.ɪk ˌveə.riˈeɪ.ʃən/",
+      "usIpa": "/kwɑːˈdræt̬.ɪk ˌver.iˈeɪ.ʃən/",
+      "enDef": "the limit of the sum of squared increments of a stochastic process over increasingly fine time partitions, equal to T for Brownian motion",
+      "zhDef": "二次变差（随机过程增量平方和在时间细分下的极限，标准布朗运动中等于时间T）",
+      "example": "Non-zero quadratic variation (dW)^2 = dt is the exact reason Ito's lemma adds a second-derivative convexity term.",
+      "docQuote": "The quadratic variation of Brownian motion over [0, T] is:",
+      "sourceModule": "03-STOCHASTIC-CALCULUS"
+    },
+    {
+      "id": "martingale",
+      "term": "martingale",
+      "forms": [
+        "martingale"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ˈmɑː.tɪŋ.ɡeɪl/",
+      "usIpa": "/ˈmɑːr.t̬ən.ɡeɪl/",
+      "enDef": "a stochastic process whose conditional expectation of any future value, given all past information, equals its present value",
+      "zhDef": "鞅（给定全部历史信息后未来期望值恒等于当前值的随机过程）",
+      "example": "Under the risk-neutral measure, discounted derivative prices behave as a martingale.",
+      "docQuote": "A continuous martingale M(t) with M(0) = 0 and quadratic variation [M,M]\\_t = t is a standard Brownian motion.",
+      "sourceModule": "03-STOCHASTIC-CALCULUS"
+    },
+    {
+      "id": "non-differentiable",
+      "term": "non-differentiability",
+      "forms": [
+        "Non-differentiability",
+        "differentiable nowhere"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ˌnɒn ˌdɪf.ə.ren.ʃəˈbɪl.ə.ti/",
+      "usIpa": "/ˌnɑːn ˌdɪf.ə.ren.ʃəˈbɪl.ə.t̬i/",
+      "enDef": "the mathematical property of a continuous path being infinitely jagged so that no finite derivative exists at any point",
+      "zhDef": "不可微性（连续路径处处尖锐震荡从而在任何点都不存在有限导数的性质）",
+      "example": "Because Brownian paths exhibit non-differentiability almost surely, ordinary Riemann calculus breaks down.",
+      "docQuote": "Brownian motion is continuous everywhere but differentiable nowhere (almost surely). This is why we need stochastic calculus -- the usual rules of calculus do not apply.",
+      "sourceModule": "03-STOCHASTIC-CALCULUS"
+    },
+    {
+      "id": "bid-ask-spread",
+      "term": "bid-ask spread",
+      "forms": [
+        "bid-ask spread",
+        "Bid-Ask Spread"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˌbɪd ˈɑːsk spred/",
+      "usIpa": "/ˌbɪd ˈæsk spred/",
+      "enDef": "the price gap between the highest standing buy order (best bid) and lowest standing sell order (best ask) on an order book",
+      "zhDef": "买卖价差（订单簿上最高买价与最低卖价之间的差额）",
+      "example": "Market makers earn the bid-ask spread in exchange for absorbing inventory risk and adverse selection.",
+      "docQuote": "The difference between them is the **bid-ask spread**.",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    },
+    {
+      "id": "order-book",
+      "term": "order book",
+      "forms": [
+        "order book",
+        "limit order book",
+        "Order Book"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈɔː.dər bʊk/",
+      "usIpa": "/ˈɔːr.dɚ bʊk/",
+      "enDef": "an electronic exchange's real-time ledger organizing all resting buy and sell limit orders by price level and queue priority",
+      "zhDef": "限价订单簿（交易所实时记录各价位待成交买卖限价单的核心数据结构）",
+      "example": "Reconstructing Level 3 order book messages lets HFT models track queue position down to individual orders.",
+      "docQuote": "The order book (also called the limit order book or LOB) is the central data structure of modern electronic markets.",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    },
+    {
+      "id": "inventory-risk",
+      "term": "inventory risk",
+      "forms": [
+        "Inventory risk"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈɪn.vən.tər.i rɪsk/",
+      "usIpa": "/ˈɪn.vən.tɔːr.i rɪsk/",
+      "enDef": "the exposure a market maker faces from holding net long or short positions while waiting to unwind them",
+      "zhDef": "库存风险（做市商在持有净多头或净空头头寸期间因市场价格反向波动而受损的风险）",
+      "example": "Avellaneda-Stoikov quoting skews bid and ask prices downward to shed excess long inventory risk.",
+      "docQuote": "1. **Inventory risk** -- holding a position that moves against you",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    },
+    {
+      "id": "adverse-selection",
+      "term": "adverse selection",
+      "forms": [
+        "Adverse selection",
+        "Adverse Selection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "economics",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈæd.vɜːs sɪˈlek.ʃən/",
+      "usIpa": "/ˈæd.vɝːs səˈlek.ʃən/",
+      "enDef": "the loss suffered by a passive liquidity provider when picked off by better-informed traders who know the asset is mispriced",
+      "zhDef": "逆向选择（做市商的挂单被掌握更优信息或更快速度的知情交易者单边吃单导致的亏损）",
+      "example": "Stale quotes right after a macro news release expose market makers to severe adverse selection.",
+      "docQuote": "2. **Adverse selection** -- trading against someone who knows more than you",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    },
+    {
+      "id": "frictionless",
+      "term": "frictionless",
+      "forms": [
+        "frictionless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈfrɪk.ʃən.ləs/",
+      "usIpa": "/ˈfrɪk.ʃən.ləs/",
+      "enDef": "idealized as having zero transaction fees, zero bid-ask spreads, and infinite liquidity at a single uniform price",
+      "zhDef": "无摩擦的（假设无交易成本、无价差且流动性无限的理想市场模型）",
+      "example": "Black-Scholes assumes frictionless continuous hedging, which breaks down when spreads widen in crises.",
+      "docQuote": "While traditional finance assumes frictionless markets where you can buy or sell any quantity at the \"market price,\" microstructure reveals the messy reality underneath.",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    },
+    {
+      "id": "statistical-arbitrage",
+      "term": "statistical arbitrage",
+      "forms": [
+        "Statistical arbitrage",
+        "stat arb",
+        "Statistical Arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/stəˈtɪs.tɪ.kəl ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/stəˈtɪs.tɪ.kəl ˈɑːr.bə.trɑːʒ/",
+      "enDef": "systematic, market-neutral trading of relative mispricings across baskets of securities relying on statistical mean reversion over thousands of trades",
+      "zhDef": "统计套利（基于统计与计量模型捕捉大量证券间相对定价偏差的量化交易策略）",
+      "example": "Unlike risk-free pure arbitrage, statistical arbitrage relies on the law of large numbers across diversified pairs.",
+      "docQuote": "Statistical arbitrage (stat arb) is the systematic exploitation of pricing inefficiencies identified through statistical and mathematical models.",
+      "sourceModule": "05-STATISTICAL-ARBITRAGE"
+    },
+    {
+      "id": "mean-reversion",
+      "term": "mean reversion",
+      "forms": [
+        "Mean reversion",
+        "mean reversion",
+        "Mean Reversion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/miːn rɪˈvɜː.ʒən/",
+      "usIpa": "/miːn rɪˈvɝː.ʒən/",
+      "enDef": "the tendency of a stationary price spread or valuation ratio to drift back toward its long-run historical equilibrium after extreme deviations",
+      "zhDef": "均值回归（价差或估值指标在偏离后向长期均衡水平收敛的统计特性）",
+      "example": "Pairs trading enters short-spread positions at z > +2.0 to profit from expected mean reversion.",
+      "docQuote": "Mean reversion is the hypothesis that asset prices tend to revert to some long-run equilibrium.",
+      "sourceModule": "05-STATISTICAL-ARBITRAGE"
+    },
+    {
+      "id": "cointegration",
+      "term": "cointegration",
+      "forms": [
+        "Cointegration",
+        "cointegrated"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˌkəʊ.ɪn.tɪˈɡreɪ.ʃən/",
+      "usIpa": "/ˌkoʊ.ɪn.t̬əˈɡreɪ.ʃən/",
+      "enDef": "an econometric property where two individually non-stationary price series share a stationary linear combination bounded around an equilibrium",
+      "zhDef": "协整（两个各自非平稳的价格序列存在某种平稳线性组合的计量经济学关系）",
+      "example": "Unlike simple correlation, cointegration guarantees that a pairs spread will not drift apart permanently.",
+      "docQuote": "Two series are **cointegrated** if a linear combination of them is stationary, even if each individual series is non-stationary (I(1)).",
+      "sourceModule": "05-STATISTICAL-ARBITRAGE"
+    },
+    {
+      "id": "hedge-ratio",
+      "term": "hedge ratio",
+      "forms": [
+        "hedge ratio"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/hedʒ ˈreɪ.ʃi.əʊ/",
+      "usIpa": "/hedʒ ˈreɪ.ʃoʊ/",
+      "enDef": "the scaling coefficient beta determining how many units of asset B to short for each unit of asset A held long to form a stationary spread",
+      "zhDef": "对冲比率（构建配对价差时用于确定两资产多空仓位配比的比例系数）",
+      "example": "Estimating the hedge ratio with a Kalman filter lets pairs models adapt to gradual fundamental shifts.",
+      "docQuote": "where beta is the hedge ratio estimated via OLS:",
+      "sourceModule": "05-STATISTICAL-ARBITRAGE"
+    },
+    {
+      "id": "stationary",
+      "term": "stationary",
+      "forms": [
+        "stationary",
+        "stationarity"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˈsteɪ.ʃən.ər.i/",
+      "usIpa": "/ˈsteɪ.ʃə.ner.i/",
+      "enDef": "having statistical properties—mean, variance, and autocorrelation—that remain constant over time rather than wandering as a random walk",
+      "zhDef": "平稳的（均值、方差与自相关结构不随时间推移而漂移的）",
+      "example": "The Augmented Dickey-Fuller test checks whether spread residuals are stationary before deploying a pairs strategy.",
+      "docQuote": "Step 2: Test residuals for stationarity using ADF test",
+      "sourceModule": "05-STATISTICAL-ARBITRAGE"
+    },
+    {
+      "id": "convexity",
+      "term": "convexity",
+      "forms": [
+        "convexity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/kənˈvek.sə.ti/",
+      "usIpa": "/kənˈvek.sə.t̬i/",
+      "enDef": "curvature in an instrument's payoff or price response to an underlying factor, captured by second-order Greeks such as Gamma",
+      "zhDef": "凸性（期权或债券价格对标的变动呈现的非线性二阶弯曲特性）",
+      "example": "Long-gamma option positions benefit from convexity during volatile market swings.",
+      "docQuote": "They introduce nonlinearity, convexity, and a rich dependence on volatility that does not exist in linear instruments like stocks and bonds.",
+      "sourceModule": "07-OPTIONS-AND-DERIVATIVES"
+    },
+    {
+      "id": "intrinsic-value",
+      "term": "intrinsic value",
+      "forms": [
+        "Intrinsic Value",
+        "Intrinsic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ɪnˈtrɪn.zɪk ˈvæl.juː/",
+      "usIpa": "/ɪnˈtrɪn.zɪk ˈvæl.juː/",
+      "enDef": "the immediate exercise payoff of an option if exercised right now, equal to max(S - K, 0) for a call",
+      "zhDef": "内在价值（期权立即行权所能获得的即时收益）",
+      "example": "Out-of-the-money options have zero intrinsic value; their entire premium consists of extrinsic time value.",
+      "docQuote": "Option Price = Intrinsic Value + Extrinsic Value (Time Value)",
+      "sourceModule": "07-OPTIONS-AND-DERIVATIVES"
+    },
+    {
+      "id": "extrinsic-value",
+      "term": "extrinsic value",
+      "forms": [
+        "Extrinsic Value",
+        "Extrinsic"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ekˈstrɪn.zɪk ˈvæl.juː/",
+      "usIpa": "/ekˈstrɪn.zɪk ˈvæl.juː/",
+      "enDef": "the portion of an option's market premium above its intrinsic value, reflecting remaining time to expiry and implied volatility",
+      "zhDef": "时间价值；外在价值（期权权利金中超出内在价值的部分，反映剩余期限与波动率不确定性）",
+      "example": "Extrinsic value peaks for at-the-money options and decays toward zero as expiration approaches.",
+      "docQuote": "Extrinsic Value = Option Price - Intrinsic Value",
+      "sourceModule": "07-OPTIONS-AND-DERIVATIVES"
+    },
+    {
+      "id": "moneyness",
+      "term": "moneyness",
+      "forms": [
+        "Moneyness"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Stochastic Calculus & Derivatives",
+      "ukIpa": "/ˈmʌn.i.nəs/",
+      "usIpa": "/ˈmʌn.i.nəs/",
+      "enDef": "the relative position of an option's strike price compared to the current underlying price (in-, at-, or out-of-the-money)",
+      "zhDef": "实虚值状态（期权行权价相对于标的现价的位置，分为实值、平值与虚值）",
+      "example": "Plotting implied volatility across moneyness and expiry reveals the market's volatility skew.",
+      "docQuote": "### 1.3 Moneyness",
+      "sourceModule": "07-OPTIONS-AND-DERIVATIVES"
+    },
+    {
+      "id": "backtesting",
+      "term": "backtesting",
+      "forms": [
+        "Backtesting",
+        "backtesting",
+        "backtest"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˈbæk.tes.tɪŋ/",
+      "usIpa": "/ˈbæk.tes.tɪŋ/",
+      "enDef": "simulating a quantitative trading strategy against historical point-in-time market data to evaluate expected PnL, risk, and turnover",
+      "zhDef": "历史回测（在历史时点数据上模拟策略交易以评估收益、风险与换手率的过程）",
+      "example": "Rigorous backtesting uses survivorship-free datasets and realistic transaction cost models.",
+      "docQuote": "Backtesting is the process of applying a trading strategy to historical market data to evaluate how it would have performed.",
+      "sourceModule": "08-BACKTESTING-FRAMEWORKS"
+    },
+    {
+      "id": "overfitting",
+      "term": "overfitting",
+      "forms": [
+        "overfitting",
+        "Overfitting"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˌəʊ.vəˈfɪt.ɪŋ/",
+      "usIpa": "/ˌoʊ.vɚˈfɪt̬.ɪŋ/",
+      "enDef": "tuning model parameters too closely to historical noise rather than genuine structural edge, causing live out-of-sample failure",
+      "zhDef": "过拟合（策略参数过度迎合历史噪声而非真实规律导致实盘失效的现象）",
+      "example": "Purged cross-validation and the Deflated Sharpe Ratio help detect backtest overfitting.",
+      "docQuote": "3. **Optimize parameters** -- Find reasonable parameter ranges (carefully, to avoid overfitting).",
+      "sourceModule": "08-BACKTESTING-FRAMEWORKS"
+    },
+    {
+      "id": "regime-shift",
+      "term": "regime shift",
+      "forms": [
+        "regime shift",
+        "regimes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/reɪˈʒiːm ʃɪft/",
+      "usIpa": "/rəˈʒiːm ʃɪft/",
+      "enDef": "a structural break in macroeconomic policy, volatility, or market microstructure that invalidates previously profitable statistical relationships",
+      "zhDef": "市场机制切换（宏观政策、波动率结构或微结构发生根本转变从而打破历史规律的现象）",
+      "example": "A sudden regime shift from zero rates to aggressive tightening broke many momentum-carry assumptions.",
+      "docQuote": "- A regime shift occurs (e.g., zero interest rate policy post-2008)",
+      "sourceModule": "08-BACKTESTING-FRAMEWORKS"
+    },
+    {
+      "id": "crowded-trade",
+      "term": "crowded trade",
+      "forms": [
+        "crowded trade",
+        "crowding"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˈkraʊ.dɪd treɪd/",
+      "usIpa": "/ˈkraʊ.dɪd treɪd/",
+      "enDef": "a popular strategy held simultaneously by too many funds, exhausting capacity and risking violent synchronized deleveraging",
+      "zhDef": "拥挤交易（过多机构持有相同因子或头寸导致容量耗尽并在平仓时引发踩踏的交易）",
+      "example": "During the August 2007 quant meltdown, a crowded trade unwind triggered cascading factor losses.",
+      "docQuote": "- A crowded trade unwinds (e.g., the quant meltdown of August 2007)",
+      "sourceModule": "08-BACKTESTING-FRAMEWORKS"
+    },
+    {
+      "id": "leverage",
+      "term": "leverage",
+      "forms": [
+        "leverage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˈliː.vər.ɪdʒ/",
+      "usIpa": "/ˈlev.ɚ.ɪdʒ/",
+      "enDef": "using borrowed capital or derivatives margin to control a notional position larger than equity capital, magnifying both gains and losses",
+      "zhDef": "杠杆（通过融资或衍生品保证金放大名义头寸规模、同步放大收益与亏损的机制）",
+      "example": "LTCM's 25:1 leverage turned a temporary convergence spread widening into catastrophic insolvency.",
+      "docQuote": "Lesson: leverage amplifies model errors; correlations spike in crises.",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "drawdown",
+      "term": "drawdown",
+      "forms": [
+        "Drawdown",
+        "Max Drawdown"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˈdrɔː.daʊn/",
+      "usIpa": "/ˈdrɑː.daʊn/",
+      "enDef": "the peak-to-trough percentage decline in a portfolio's net asset value before a new equity high is recovered",
+      "zhDef": "回撤（投资组合净值从阶段最高点跌至后续最低点的亏损幅度）",
+      "example": "A 50% drawdown demands a 100% subsequent return just to break even.",
+      "docQuote": "L2[\"Level 2: Risk Measurement (VaR, CVaR / Expected Shortfall, Max Drawdown)\"]",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "tail-risk",
+      "term": "tail risk",
+      "forms": [
+        "Tail Risk",
+        "TAIL RISK",
+        "fat tails"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˈteɪl rɪsk/",
+      "usIpa": "/ˈteɪl rɪsk/",
+      "enDef": "the probability of extreme, multi-sigma market losses occurring far more frequently than predicted by a normal distribution",
+      "zhDef": "尾部风险（由市场肥尾分布引发的极端罕见暴跌或黑天鹅事件风险）",
+      "example": "Because equity returns exhibit fat tails, Gaussian VaR severely underestimates tail risk.",
+      "docQuote": "**Tail Risk:** Markets exhibit fat tails -- extreme moves occur far more often than a Gaussian model predicts.",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "idiosyncratic-risk",
+      "term": "idiosyncratic",
+      "forms": [
+        "IDIOSYNCRATIC"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˌɪd.i.əʊ.sɪŋˈkræt.ɪk/",
+      "usIpa": "/ˌɪd.i.oʊ.sɪŋˈkræt̬.ɪk/",
+      "enDef": "specific to an individual security or issuer—such as earnings surprises or accounting fraud—and diversifiable across a broad portfolio",
+      "zhDef": "特质性的；非系统性的（仅针对单个公司或资产、可通过分散化消除的风险）",
+      "example": "Holding 500 market-neutral stocks diversifies away idiosyncratic single-name risk.",
+      "docQuote": "|  IDIOSYNCRATIC ---> Single-name events (earnings, fraud)         |",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "counterparty-risk",
+      "term": "counterparty risk",
+      "forms": [
+        "COUNTERPARTY"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˈkaʊn.tə.pɑː.ti rɪsk/",
+      "usIpa": "/ˈkaʊn.t̬ɚ.pɑːr.t̬i rɪsk/",
+      "enDef": "the danger that a prime broker, clearinghouse, or exchange defaults on its obligations and freezes or loses client funds",
+      "zhDef": "交易对手方风险（主经纪商、清算所或交易所违约导致资产无法兑付的风险）",
+      "example": "Diversifying margin balances across multiple prime brokers mitigates counterparty risk.",
+      "docQuote": "|  COUNTERPARTY ----> Your broker/exchange defaults                |",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "kill-switch",
+      "term": "kill switch",
+      "forms": [
+        "kill switches",
+        "Kill Switches"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˈkɪl swɪtʃ/",
+      "usIpa": "/ˈkɪl swɪtʃ/",
+      "enDef": "an automated or manual emergency circuit breaker that immediately cancels all open orders and halts trading when loss or rate limits trip",
+      "zhDef": "紧急熔断开关（当异常亏损或发单速率超限触发时立即撤单并停机的安全开关）",
+      "example": "Had Knight Capital enforced an automated kill switch, its runaway deployment would have halted in seconds.",
+      "docQuote": "_Lesson: operational risk can kill faster than market risk; kill switches are non-negotiable._",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "implementation-shortfall",
+      "term": "implementation shortfall",
+      "forms": [
+        "Implementation Shortfall",
+        "Implementation shortfall"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˌɪm.plɪ.menˈteɪ.ʃən ˈʃɔːt.fɔːl/",
+      "usIpa": "/ˌɪm.plə.menˈteɪ.ʃən ˈʃɔːrt.fɑːl/",
+      "enDef": "the total performance drag between a theoretical frictionless paper portfolio and the realized live portfolio after all explicit and implicit costs",
+      "zhDef": "执行缺口（理论无摩擦纸面组合收益与扣除全部显隐性交易成本后的实盘收益之差）",
+      "example": "Measuring implementation shortfall reveals whether market impact or timing delay is eroding strategy alpha.",
+      "docQuote": "Implementation shortfall is the difference between the return of a theoretical paper portfolio and the return of the actual portfolio after all execution costs.",
+      "sourceModule": "10-EXECUTION-SYSTEMS"
+    },
+    {
+      "id": "market-impact",
+      "term": "market impact",
+      "forms": [
+        "Market Impact",
+        "Market impact"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˈmɑː.kɪt ˈɪm.pækt/",
+      "usIpa": "/ˈmɑːr.kɪt ˈɪm.pækt/",
+      "enDef": "the adverse price movement caused by one's own order consuming available liquidity and signaling institutional demand",
+      "zhDef": "市场冲击成本（自身大单消耗盘口流动性并暴露交易意图所引发的价格不利变动）",
+      "example": "Slicing parent orders with VWAP schedules reduces temporary market impact in mid-cap stocks.",
+      "docQuote": "|  | Exchange Fees      |      | Market Impact               |    |",
+      "sourceModule": "10-EXECUTION-SYSTEMS"
+    },
+    {
+      "id": "information-leakage",
+      "term": "information leakage",
+      "forms": [
+        "Information Leakage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˌɪn.fəˈmeɪ.ʃən ˈliː.kɪdʒ/",
+      "usIpa": "/ˌɪn.fɚˈmeɪ.ʃən ˈliː.kɪdʒ/",
+      "enDef": "unintended signaling of a large parent order's direction to predatory algorithms through predictable child-order footprints",
+      "zhDef": "信息泄露（大单拆单轨迹过于规律而被高频套利者嗅探并抢跑的风险）",
+      "example": "Randomizing child-order intervals minimizes information leakage across lit exchanges.",
+      "docQuote": "| Information Leakage          |",
+      "sourceModule": "10-EXECUTION-SYSTEMS"
+    },
+    {
+      "id": "turnover",
+      "term": "turnover",
+      "forms": [
+        "turnover",
+        "Turnover"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˈtɜːnˌəʊ.vər/",
+      "usIpa": "/ˈtɝːnˌoʊ.vɚ/",
+      "enDef": "the total notional dollar value traded over a period divided by portfolio capital, measuring how rapidly positions are rotated",
+      "zhDef": "换手率（一定周期内总成交金额与组合资产规模的比值，衡量调仓频率）",
+      "example": "At 50x annual turnover, even 5 bps per trade turns a 2% gross alpha into a 3% net loss.",
+      "docQuote": "annual_turnover = 50.0       # 50x annual turnover (trades frequently)",
+      "sourceModule": "10-EXECUTION-SYSTEMS"
+    },
+    {
+      "id": "co-location",
+      "term": "co-location",
+      "forms": [
+        "Co-location"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˌkəʊ.ləʊˈkeɪ.ʃən/",
+      "usIpa": "/ˌkoʊ.loʊˈkeɪ.ʃən/",
+      "enDef": "renting rack space inside the same data center hall as an exchange's matching engine to minimize fiber propagation delay",
+      "zhDef": "托管机房；同机房部署（将交易服务器放置在交易所撮合引擎同一机房内以压缩光纤延迟）",
+      "example": "Co-location cuts round-trip network latency to an exchange matching engine down to single-digit microseconds.",
+      "docQuote": "2. **Co-location** -- servers physically adjacent to exchange matching engines",
+      "sourceModule": "12-HFT-LOW-LATENCY"
+    },
+    {
+      "id": "kernel-bypass",
+      "term": "kernel bypass",
+      "forms": [
+        "Kernel Bypass"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˈkɜː.nəl ˈbaɪ.pɑːs/",
+      "usIpa": "/ˈkɝː.nəl ˈbaɪ.pæs/",
+      "enDef": "user-space networking techniques such as DPDK or Solarflare OpenOnload that read NIC ring buffers directly, avoiding OS syscalls and interrupts",
+      "zhDef": "内核旁路（用户态直接读写网卡环形缓冲区以消除系统调用与中断开销的低延迟网络技术）",
+      "example": "Deploying kernel bypass shaved 12 microseconds off p99 market-data feed processing.",
+      "docQuote": "|  | Stat Arb      |    | Kernel Bypass   |  | Microwave Links  |          |",
+      "sourceModule": "12-HFT-LOW-LATENCY"
+    },
+    {
+      "id": "order-to-trade-ratio",
+      "term": "order-to-trade ratio",
+      "forms": [
+        "order-to-trade ratios"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Execution & Low-Latency HFT",
+      "ukIpa": "/ˈɔː.dər tə ˈtreɪd ˈreɪ.ʃi.əʊ/",
+      "usIpa": "/ˈɔːr.dɚ tə ˈtreɪd ˈreɪ.ʃoʊ/",
+      "enDef": "the count of order submissions, modifications, and cancellations divided by actual executed fills, monitored by exchanges to curb messaging spam",
+      "zhDef": "报单成交比（提交与撤改委托总次数与实际成交笔数之比，交易所用于监管消息滥用）",
+      "example": "Market makers monitor their order-to-trade ratios to stay below exchange surcharge thresholds.",
+      "docQuote": "4. **High order-to-trade ratios** -- many orders submitted per fill",
+      "sourceModule": "12-HFT-LOW-LATENCY"
+    },
+    {
+      "id": "modern-portfolio-theory",
+      "term": "Modern Portfolio Theory",
+      "forms": [
+        "Modern Portfolio Theory (MPT)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˈmɒd.ən pɔːtˈfəʊ.li.əʊ ˈθɪə.ri/",
+      "usIpa": "/ˈmɑː.dɚn pɔːrtˈfoʊ.li.oʊ ˈθɪr.i/",
+      "enDef": "Markowitz's mathematical framework showing how combining imperfectly correlated assets lowers portfolio variance for a given expected return",
+      "zhDef": "现代投资组合理论（马科维茨提出通过低相关性资产组合在给定收益下降低整体方差的理论）",
+      "example": "Modern Portfolio Theory shifts focus from picking individual winners to optimizing cross-asset covariance.",
+      "docQuote": "In 1952, Harry Markowitz published \"Portfolio Selection\" in the _Journal of Finance_, launching what we now call **Modern Portfolio Theory (MPT)**.",
+      "sourceModule": "14-PORTFOLIO-CONSTRUCTION"
+    },
+    {
+      "id": "diversification",
+      "term": "diversification",
+      "forms": [
+        "Diversification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/daɪˌvɜː.sɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/dɪˌvɝː.sə.fəˈkeɪ.ʃən/",
+      "enDef": "allocating capital across multiple uncorrelated or imperfectly correlated return streams to reduce overall portfolio volatility",
+      "zhDef": "分散化投资（将资金配置于低相关性多资产或策略以平滑组合波动率的方法）",
+      "example": "True diversification fails during liquidity panics when equity correlations spike toward 1.0.",
+      "docQuote": "### Portfolio Variance: The Diversification Effect",
+      "sourceModule": "14-PORTFOLIO-CONSTRUCTION"
+    },
+    {
+      "id": "efficient-frontier",
+      "term": "efficient frontier",
+      "forms": [
+        "Efficient",
+        "Frontier"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ɪˈfɪʃ.ənt frʌnˈtɪər/",
+      "usIpa": "/ɪˈfɪʃ.ənt frʌnˈtɪr/",
+      "enDef": "the upper boundary curve of optimal portfolios offering the highest expected return for each level of portfolio risk",
+      "zhDef": "有效前沿（在每一给定风险水平下能提供最高预期收益的最优投资组合曲线）",
+      "example": "Any portfolio lying strictly below the efficient frontier is dominated by a better-diversified mix.",
+      "docQuote": "|        /  Frontier",
+      "sourceModule": "14-PORTFOLIO-CONSTRUCTION"
+    },
+    {
+      "id": "estimation-error",
+      "term": "estimation error",
+      "forms": [
+        "estimation errors"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Risk & Portfolio Construction",
+      "ukIpa": "/ˌes.tɪˈmeɪ.ʃən ˈer.ər/",
+      "usIpa": "/ˌes.təˈmeɪ.ʃən ˈer.ɚ/",
+      "enDef": "sampling noise in estimated expected returns or covariance matrices that mean-variance optimizers amplify into extreme weights",
+      "zhDef": "估计误差（样本预期收益或协方差矩阵中的统计噪声，易被均值方差优化器放大）",
+      "example": "Ledoit-Wolf shrinkage tames covariance estimation error when the number of stocks approaches sample length.",
+      "docQuote": "A brilliant signal means nothing if you allocate capital poorly, ignore correlations, or let estimation errors dominate your weights.",
+      "sourceModule": "14-PORTFOLIO-CONSTRUCTION"
+    },
+    {
+      "id": "alpha",
+      "term": "alpha",
+      "forms": [
+        "alpha",
+        "Alpha"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Statistical Arbitrage & Alpha",
+      "ukIpa": "/ˈæl.fə/",
+      "usIpa": "/ˈæl.fə/",
+      "enDef": "risk-adjusted excess return generated by predictive signals above what market beta or known risk factors explain",
+      "zhDef": "超额收益（扣除市场贝塔与已知风险因子暴露后由预测信号创造的额外回报）",
+      "example": "High-turnover alpha decays rapidly unless execution algorithms control spread and market impact.",
+      "docQuote": "In quantitative trading, alpha is fleeting but risk is permanent.",
+      "sourceModule": "09-RISK-MANAGEMENT"
+    },
+    {
+      "id": "basis-point",
+      "term": "basis point",
+      "forms": [
+        "basis point",
+        "basis points",
+        "bps"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Market Microstructure",
+      "ukIpa": "/ˈbeɪ.sɪs pɔɪnt/",
+      "usIpa": "/ˈbeɪ.sɪs pɔɪnt/",
+      "enDef": "one hundredth of one percentage point (0.01%, or 0.0001), the standard unit for quoting spreads, fees, and yield changes",
+      "zhDef": "基点（万分之一即0.01%，用于精确度量价差、费率与利率变动的单位）",
+      "example": "A two-cent spread on a $100 stock equals two basis points.",
+      "docQuote": "Every basis point of spread, every microsecond of latency, and every tick of price impact directly affects your P&L.",
+      "sourceModule": "05-MARKET-MICROSTRUCTURE"
+    }
+  ]
+}

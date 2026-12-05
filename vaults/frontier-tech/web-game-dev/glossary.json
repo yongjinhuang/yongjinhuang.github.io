@@ -1,0 +1,845 @@
+{
+  "category": "web-game-dev",
+  "title": "Web Game Development Glossary",
+  "description": "Cambridge-grade bilingual lexicon of HTML5 Canvas rendering, WebGL shader pipelines, fixed-timestep game loops, 2D collision physics, Web Audio graphs, playable ad architecture, and mobile frame optimization.",
+  "entries": [
+    {
+      "id": "drawing-buffer",
+      "term": "drawing buffer",
+      "forms": [
+        "drawing buffer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈdrɔː.ɪŋ ˈbʌf.ər/",
+      "usIpa": "/ˈdrɑː.ɪŋ ˈbʌf.ɚ/",
+      "enDef": "the underlying pixel grid of an HTML5 canvas defined by its width and height attributes, distinct from its CSS display dimensions",
+      "zhDef": "绘图缓冲区（由Canvas宽高属性决定的实际像素网格，区别于CSS显示尺寸）",
+      "example": "Multiplying the drawing buffer dimensions by devicePixelRatio prevents blurry sprites on Retina screens.",
+      "docQuote": "Attribute Size (drawing buffer size):",
+      "sourceModule": "01-HTML5-CANVAS-FUNDAMENTALS"
+    },
+    {
+      "id": "webgl-pipeline",
+      "term": "rendering pipeline",
+      "forms": [
+        "WebGL Rendering Pipeline",
+        "pipeline"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈren.dər.ɪŋ ˈpaɪp.laɪn/",
+      "usIpa": "/ˈren.dɚ.ɪŋ ˈpaɪp.laɪn/",
+      "enDef": "the ordered sequence of programmable and fixed-function GPU stages transforming vertex buffers into pixels in the framebuffer",
+      "zhDef": "渲染管线（GPU将顶点缓冲依次经着色器、光栅化与混合输出至帧缓冲的流水线）",
+      "example": "Understanding the WebGL rendering pipeline helps locate whether a frame drop is vertex-bound or fragment-bound.",
+      "docQuote": "Understanding the pipeline is fundamental to writing performant rendering code for web games.",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "vertex-shader",
+      "term": "vertex shader",
+      "forms": [
+        "Vertex Shader",
+        "vertex shader"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈvɜː.teks ˈʃeɪ.dər/",
+      "usIpa": "/ˈvɝː.teks ˈʃeɪ.dɚ/",
+      "enDef": "a programmable GPU stage executed once per vertex to project model coordinates into clip space and pass interpolated varyings",
+      "zhDef": "顶点着色器（对每个顶点运行一次以完成坐标变换并传递插值变量的GPU可编程阶段）",
+      "example": "The vertex shader multiplies each sprite corner by the camera projection matrix.",
+      "docQuote": "The vertex shader runs once per vertex. Its primary job is to transform vertex positions from model/world space into clip space.",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "clip-space",
+      "term": "clip space",
+      "forms": [
+        "clip space",
+        "clip-space"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈklɪp speɪs/",
+      "usIpa": "/ˈklɪp speɪs/",
+      "enDef": "the homogeneous coordinate space output by the vertex shader in which geometry outside the [-w, w] viewing frustum is clipped",
+      "zhDef": "裁剪空间（顶点着色器输出的齐次坐标空间，超出视锥体的图元在此被裁剪）",
+      "example": "Writing gl_Position maps 2D world coordinates into normalized clip space.",
+      "docQuote": "Its primary job is to transform vertex positions from model/world space into clip space.",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "rasterization",
+      "term": "rasterization",
+      "forms": [
+        "Rasterization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˌræs.tə.raɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌræs.tɚ.əˈzeɪ.ʃən/",
+      "enDef": "the GPU stage that converts assembled vector primitives such as triangles into discrete screen-aligned pixel fragments",
+      "zhDef": "光栅化（GPU将三角形等矢量图元离散化为屏幕像素片元的过程）",
+      "example": "During rasterization, varying attributes like UV coordinates are smoothly interpolated across each triangle.",
+      "docQuote": "VS --> PA[\"Primitive Assembly\"] --> Rast[\"Rasterization\"]",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "fragment-shader",
+      "term": "fragment shader",
+      "forms": [
+        "Fragment Shader",
+        "fragment shader"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈfræɡ.mənt ˈʃeɪ.dər/",
+      "usIpa": "/ˈfræɡ.mənt ˈʃeɪ.dɚ/",
+      "enDef": "a programmable GPU stage executed for each rasterized pixel candidate to sample textures and compute final RGBA color",
+      "zhDef": "片元着色器（为每个光栅化后的像素片元采样纹理并计算最终颜色的GPU阶段）",
+      "example": "Expensive blur loops inside a fragment shader can quickly saturate low-end mobile GPUs.",
+      "docQuote": "- `varying` variables: Data interpolated and passed to the fragment shader",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "framebuffer",
+      "term": "framebuffer",
+      "forms": [
+        "Framebuffer",
+        "framebuffer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈfreɪmˌbʌf.ər/",
+      "usIpa": "/ˈfreɪmˌbʌf.ɚ/",
+      "enDef": "the region of GPU memory holding color, depth, and stencil buffers that compose the rendered frame before display",
+      "zhDef": "帧缓冲（GPU中存储颜色、深度与模板数据以供屏幕显示或离屏渲染的内存区域）",
+      "example": "Post-processing passes render the scene into an off-screen framebuffer texture before applying bloom.",
+      "docQuote": "Ops --> FB[\"Framebuffer<br/>(Screen or Render Texture)\"]",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "buffer-object",
+      "term": "buffer object",
+      "forms": [
+        "Buffer Object"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈbʌf.ər ˈɒb.dʒekt/",
+      "usIpa": "/ˈbʌf.ɚ ˈɑːb.dʒekt/",
+      "enDef": "a GPU-side memory allocation created via WebGL to store vertex attributes or element indices for fast rendering",
+      "zhDef": "缓冲对象（在GPU显存中分配用于存放顶点属性或索引数据的高速存储块）",
+      "example": "Tagging a vertex buffer object with gl.DYNAMIC_DRAW hints the driver to optimize frequent per-frame sprite updates.",
+      "docQuote": "- **Buffer Object**: GPU memory that stores vertex data",
+      "sourceModule": "02-WEBGL-BASICS"
+    },
+    {
+      "id": "game-loop",
+      "term": "game loop",
+      "forms": [
+        "Game Loop",
+        "game loop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈɡeɪm luːp/",
+      "usIpa": "/ˈɡeɪm luːp/",
+      "enDef": "the continuous per-frame cycle that polls player input, advances simulation state, and renders the updated scene",
+      "zhDef": "游戏主循环（每帧依次处理输入、更新状态并渲染画面的核心驱动循环）",
+      "example": "Driving the game loop with requestAnimationFrame synchronizes frame updates with the display's vsync.",
+      "docQuote": "Every game is driven by a loop that repeats continuously: read input, update game state, render the result.",
+      "sourceModule": "03-GAME-LOOP-ARCHITECTURE"
+    },
+    {
+      "id": "input-lag",
+      "term": "input lag",
+      "forms": [
+        "input lag"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈɪn.pʊt læɡ/",
+      "usIpa": "/ˈɪn.pʊt læɡ/",
+      "enDef": "the perceptible delay between a player's physical tap or key press and the corresponding visual update appearing on screen",
+      "zhDef": "输入延迟（玩家操作与屏幕上出现对应画面反馈之间的时间滞后）",
+      "example": "Rendering before processing current input introduces an unnecessary frame of input lag.",
+      "docQuote": "If you render before updating, you show stale state for one frame (input lag).",
+      "sourceModule": "03-GAME-LOOP-ARCHITECTURE"
+    },
+    {
+      "id": "delta-time",
+      "term": "delta time",
+      "forms": [
+        "Delta Time"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈdel.tə taɪm/",
+      "usIpa": "/ˈdel.t̬ə taɪm/",
+      "enDef": "the elapsed wall-clock interval between the previous frame and the current frame, used to scale motion across varying refresh rates",
+      "zhDef": "帧间时间差（上一帧与当前帧之间的实际耗时，用于实现帧率无关运动）",
+      "example": "Multiplying velocity by delta time ensures a character moves at the same speed on 60Hz and 120Hz displays.",
+      "docQuote": "3. [Delta Time](#delta-time)",
+      "sourceModule": "03-GAME-LOOP-ARCHITECTURE"
+    },
+    {
+      "id": "fixed-timestep",
+      "term": "fixed timestep",
+      "forms": [
+        "Fixed Timestep"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/fɪkst ˈtaɪm.step/",
+      "usIpa": "/fɪkst ˈtaɪm.step/",
+      "enDef": "a simulation update strategy that advances physics in constant, deterministic increments using an accumulator regardless of render frame rate",
+      "zhDef": "固定时间步长（通过时间累加器以恒定步长推进物理模拟以保证确定性的机制）",
+      "example": "Using a fixed timestep of 1/60s prevents fast-moving projectiles from tunneling through walls during frame drops.",
+      "docQuote": "4. [Fixed Timestep vs Variable Timestep](#fixed-timestep-vs-variable-timestep)",
+      "sourceModule": "03-GAME-LOOP-ARCHITECTURE"
+    },
+    {
+      "id": "frame-rate-independence",
+      "term": "frame rate independence",
+      "forms": [
+        "Frame Rate Independence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈfreɪm reɪt ˌɪn.dɪˈpen.dəns/",
+      "usIpa": "/ˈfreɪm reɪt ˌɪn.dɪˈpen.dəns/",
+      "enDef": "the design property ensuring gameplay speed and physics outcomes remain identical across 30Hz, 60Hz, and 120Hz devices",
+      "zhDef": "帧率无关性（保证游戏速度与物理行为在不同刷新率设备上保持一致的设计特性）",
+      "example": "Frame rate independence prevents mobile games from running in slow motion on battery-saver 30fps modes.",
+      "docQuote": "8. [Frame Rate Independence](#frame-rate-independence)",
+      "sourceModule": "03-GAME-LOOP-ARCHITECTURE"
+    },
+    {
+      "id": "scene-based-architecture",
+      "term": "scene-based architecture",
+      "forms": [
+        "Scene-based architecture"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈsiːn beɪst ˈɑː.kɪ.tek.tʃər/",
+      "usIpa": "/ˈsiːn beɪst ˈɑːr.kə.tek.tʃɚ/",
+      "enDef": "a game engine organization pattern that isolates distinct screens—preload, menu, gameplay, end card—into self-contained lifecycle modules",
+      "zhDef": "基于场景的架构（将加载、主菜单、游玩与结算页拆分为独立生命周期模块的引擎组织方式）",
+      "example": "Phaser's scene-based architecture makes it clean to transition from a PreloadScene into GameScene.",
+      "docQuote": "Phaser follows a **Scene-based architecture**. Each scene is an independent game state (menu, gameplay, game over) with its own lifecycle.",
+      "sourceModule": "04-GAME-ENGINES"
+    },
+    {
+      "id": "sprite-sheet",
+      "term": "sprite sheet",
+      "forms": [
+        "sprite sheet",
+        "Sprite Sheets",
+        "sprite sheets"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈspraɪt ʃiːt/",
+      "usIpa": "/ˈspraɪt ʃiːt/",
+      "enDef": "a single composite image packing multiple animation frames or game sprites into indexed rectangular regions",
+      "zhDef": "精灵表（将多帧动画或贴图合并打包进单张图片以减少请求和切换开销的纹理文件）",
+      "example": "Packing character run cycles into one sprite sheet eliminates 100 separate HTTP requests.",
+      "docQuote": "A sprite sheet is a single image that contains multiple smaller images (sprites) arranged in a grid or packed layout.",
+      "sourceModule": "05-SPRITE-AND-ANIMATION"
+    },
+    {
+      "id": "draw-call",
+      "term": "draw call",
+      "forms": [
+        "draw call",
+        "Draw Call"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˈdrɔː kɔːl/",
+      "usIpa": "/ˈdrɑː kɔːl/",
+      "enDef": "a CPU command instructing the GPU to render a batch of geometry using the currently bound shader and texture state",
+      "zhDef": "绘制调用（CPU向GPU发出的一次使用当前着色器与纹理状态渲染几何体的指令）",
+      "example": "Sharing one texture atlas lets the WebGL batcher render hundreds of particles in a single draw call.",
+      "docQuote": "The sprite batcher can draw them all in a single draw call. Without an atlas, every texture change forces a batch flush (new draw call).",
+      "sourceModule": "05-SPRITE-AND-ANIMATION"
+    },
+    {
+      "id": "texture-atlas",
+      "term": "texture atlas",
+      "forms": [
+        "atlas",
+        "Texture Atlas"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈteks.tʃər ˈæt.ləs/",
+      "usIpa": "/ˈteks.tʃɚ ˈæt.ləs/",
+      "enDef": "a tightly packed, power-of-two GPU texture containing diverse UI and sprite sub-regions with padding to prevent edge bleeding",
+      "zhDef": "纹理图集（高效打包多张小贴图并预留边距以防止纹理渗色且减少绘制调用的GPU大图）",
+      "example": "Packing 17x17 icons into a 1024x1024 texture atlas avoids wasting 75% of VRAM on power-of-two padding.",
+      "docQuote": "Packing many sprites into a 1024x1024 atlas uses space efficiently.",
+      "sourceModule": "05-SPRITE-AND-ANIMATION"
+    },
+    {
+      "id": "bleeding",
+      "term": "bleeding",
+      "forms": [
+        "bleeding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˈbliː.dɪŋ/",
+      "usIpa": "/ˈbliː.dɪŋ/",
+      "enDef": "a visual artifact where bilinear texture filtering samples neighboring pixels across the border of an adjacent sprite in an atlas",
+      "zhDef": "纹理渗色（双线性过滤采样时意外混入图集中相邻精灵边缘像素的渲染瑕疵）",
+      "example": "Adding 2 pixels of extruded padding around each atlas frame prevents texture bleeding at sub-pixel positions.",
+      "docQuote": "Individual small textures can have edge artifacts during filtering (bleeding). An atlas with proper padding avoids this.",
+      "sourceModule": "05-SPRITE-AND-ANIMATION"
+    },
+    {
+      "id": "power-of-two",
+      "term": "power-of-two",
+      "forms": [
+        "power-of-two"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Canvas & WebGL Rendering",
+      "ukIpa": "/ˌpaʊər əv ˈtuː/",
+      "usIpa": "/ˌpaʊɚ əv ˈtuː/",
+      "enDef": "having pixel dimensions equal to an integer power of two (such as 256, 512, or 1024) for optimal GPU mipmapping and VRAM alignment",
+      "zhDef": "2的幂次方的（纹理尺寸为256/512/1024等以适配GPU显存对齐与Mipmap的）",
+      "example": "WebGL1 requires power-of-two textures to enable mipmap generation and repeat wrapping.",
+      "docQuote": "GPUs prefer power-of-two textures.",
+      "sourceModule": "05-SPRITE-AND-ANIMATION"
+    },
+    {
+      "id": "juice",
+      "term": "juice",
+      "forms": [
+        "Juice",
+        "juice"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/dʒuːs/",
+      "usIpa": "/dʒuːs/",
+      "enDef": "non-essential yet visceral audiovisual polish—such as screen shake, squash-and-stretch, and hit-stop—that makes game interactions feel tactile",
+      "zhDef": "游戏打击感与爽感反馈（通过屏幕震动、挤压拉伸与粒子爆发强化交互手感的细节润色）",
+      "example": "Adding subtle screen shake and particle bursts brings immediate juice to a match-3 playable ad.",
+      "docQuote": "\"Juice\" refers to the exaggerated, satisfying feedback that makes interactions feel great:",
+      "sourceModule": "06-PHYSICS-AND-COLLISION"
+    },
+    {
+      "id": "axis-aligned-bounding-box",
+      "term": "axis-aligned bounding box",
+      "forms": [
+        "axis-aligned bounding box",
+        "AABB"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "graphics",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˌæk.sɪs əˈlaɪnd ˈbaʊn.dɪŋ bɒks/",
+      "usIpa": "/ˌæk.sɪs əˈlaɪnd ˈbaʊn.dɪŋ bɑːks/",
+      "enDef": "a non-rotated rectangle or cuboid whose edges remain parallel to the coordinate axes, enabling four-comparison overlap tests",
+      "zhDef": "轴对齐包围盒（各边平行于坐标轴、可通过极简四次比较完成碰撞初筛的矩形框）",
+      "example": "Point-in-AABB checks power fast UI button hit-testing and broad-phase collision culling.",
+      "docQuote": "The simplest test: is a point inside an axis-aligned bounding box?",
+      "sourceModule": "06-PHYSICS-AND-COLLISION"
+    },
+    {
+      "id": "broad-phase",
+      "term": "broad phase",
+      "forms": [
+        "Broad Phase"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˈbrɔːd feɪz/",
+      "usIpa": "/ˈbrɑːd feɪz/",
+      "enDef": "the coarse spatial-partitioning stage of collision detection that rapidly discards distant pairs before expensive narrow-phase geometry tests",
+      "zhDef": "粗筛阶段（碰撞检测中利用空间划分快速剔除远距物体对以减少精确计算量的阶段）",
+      "example": "A spatial hash grid keeps broad-phase collision checks linear even with hundreds of bullets.",
+      "docQuote": "3. [Broad Phase: Spatial Partitioning](#broad-phase-spatial-partitioning)",
+      "sourceModule": "06-PHYSICS-AND-COLLISION"
+    },
+    {
+      "id": "hit-testing",
+      "term": "hit testing",
+      "forms": [
+        "Hit testing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˈhɪt ˌtes.tɪŋ/",
+      "usIpa": "/ˈhɪt ˌtes.tɪŋ/",
+      "enDef": "determining whether a pointer or touch coordinate falls inside the clickable bounds of a rendered sprite or UI control",
+      "zhDef": "点击命中测试（判断指针或触摸坐标是否落在特定精灵或UI控件边界内的检测）",
+      "example": "Converting clientX/clientY into canvas world coordinates is essential for accurate hit testing.",
+      "docQuote": "**Use case**: Hit testing for tap/click on rectangular UI elements or game objects.",
+      "sourceModule": "06-PHYSICS-AND-COLLISION"
+    },
+    {
+      "id": "input-buffering",
+      "term": "input buffering",
+      "forms": [
+        "Input Buffering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˈɪn.pʊt ˈbʌf.ər.ɪŋ/",
+      "usIpa": "/ˈɪn.pʊt ˈbʌf.ɚ.ɪŋ/",
+      "enDef": "storing a player's tap or jump input for a few frames before an action becomes legal so responsive controls never feel dropped",
+      "zhDef": "输入缓冲（短暂记住玩家略早于可执行时机按下的指令以提升操作响应手感的技术）",
+      "example": "A 100ms input buffering window lets a platformer jump trigger cleanly the instant the character touches ground.",
+      "docQuote": "9. [Input Buffering](#input-buffering)",
+      "sourceModule": "07-INPUT-HANDLING"
+    },
+    {
+      "id": "audio-context",
+      "term": "AudioContext",
+      "forms": [
+        "AudioContext",
+        "AudioContexts"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˈɔː.di.əʊ ˈkɒn.tekst/",
+      "usIpa": "/ˈɑː.di.oʊ ˈkɑːn.tekst/",
+      "enDef": "the Web Audio API controller object managing a modular graph of audio sources, filters, gain nodes, and speaker output",
+      "zhDef": "音频上下文（Web Audio API中管理音源、滤波器、增益节点与输出的音频图核心对象）",
+      "example": "Browsers start an AudioContext in the suspended state until the player triggers a pointer or touch gesture.",
+      "docQuote": "The `AudioContext` is the central object of the Web Audio API. It represents an audio-processing graph built from audio modules (nodes) linked together.",
+      "sourceModule": "08-AUDIO"
+    },
+    {
+      "id": "autoplay-restriction",
+      "term": "autoplay restriction",
+      "forms": [
+        "Autoplay Restrictions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Physics, Input & Audio",
+      "ukIpa": "/ˈɔː.təʊ.pleɪ rɪˈstrɪk.ʃən/",
+      "usIpa": "/ˈɑː.t̬oʊ.pleɪ rɪˈstrɪk.ʃən/",
+      "enDef": "browser security policies that mute or block programmatic audio playback until an explicit user interaction unlocks the audio graph",
+      "zhDef": "自动播放限制（浏览器禁止在用户主动交互前自动播放音频的策略）",
+      "example": "Resuming the AudioContext inside the first pointerdown handler cleanly satisfies mobile autoplay restrictions.",
+      "docQuote": "3. [Autoplay Restrictions](#autoplay-restrictions)",
+      "sourceModule": "08-AUDIO"
+    },
+    {
+      "id": "finite-state-machine",
+      "term": "finite state machine",
+      "forms": [
+        "Finite State Machine",
+        "FSM",
+        "FSMs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Game Loop & Architecture",
+      "ukIpa": "/ˈfaɪ.naɪt steɪt məˈʃiːn/",
+      "usIpa": "/ˈfaɪ.naɪt steɪt məˈʃiːn/",
+      "enDef": "a behavioral model consisting of a discrete set of states, explicit transition rules, and enter/update/exit hooks",
+      "zhDef": "有限状态机（由离散状态集合、显式转移规则与进出钩子构成的建模模式）",
+      "example": "Modeling enemy AI with a finite state machine prevents simultaneous idle and attack animations.",
+      "docQuote": "A Finite State Machine defines a set of states, the transitions between them, and the actions performed in each state.",
+      "sourceModule": "09-GAME-DESIGN-PATTERNS"
+    },
+    {
+      "id": "object-pooling",
+      "term": "object pooling",
+      "forms": [
+        "Object Pooling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˈɒb.dʒekt ˈpuː.lɪŋ/",
+      "usIpa": "/ˈɑːb.dʒekt ˈpuː.lɪŋ/",
+      "enDef": "pre-allocating and recycling short-lived entities like bullets and particles instead of creating and garbage-collecting objects every frame",
+      "zhDef": "对象池化（预先分配并复用子弹、粒子等短生命周期对象以避免GC卡顿的优化模式）",
+      "example": "Object pooling eliminates garbage-collection spikes during intense particle explosions on low-end Android phones.",
+      "docQuote": "3. [Object Pooling](#object-pooling)",
+      "sourceModule": "09-GAME-DESIGN-PATTERNS"
+    },
+    {
+      "id": "playable-ad",
+      "term": "playable ad",
+      "forms": [
+        "playable ad",
+        "Playable Ad",
+        "playable ads"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˈpleɪ.ə.bəl æd/",
+      "usIpa": "/ˈpleɪ.ə.bəl æd/",
+      "enDef": "a self-contained interactive mini-game HTML creative served inside mobile app WebViews to drive higher-intent app store installs",
+      "zhDef": "可试玩广告（嵌入移动应用WebView中的单文件互动小游戏广告形式）",
+      "example": "A playable ad bundles all code and base64 assets into a single HTML file under 2 to 5 MB.",
+      "docQuote": "A playable ad is an interactive mini-game served as an ad creative. It runs entirely in a WebView within a mobile app (e.g., inside another game or app that shows ads).",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "call-to-action",
+      "term": "call-to-action",
+      "forms": [
+        "call-to-action (CTA)",
+        "CTA"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˌkɔːl tuː ˈæk.ʃən/",
+      "usIpa": "/ˌkɑːl tuː ˈæk.ʃən/",
+      "enDef": "the prominent install button or end-card prompt in a playable ad that invokes the ad network SDK to open the app store",
+      "zhDef": "行动号召按钮（可试玩广告中引导用户跳转应用商店下载安装的触发按钮）",
+      "example": "Triggering the CTA through mraid.open() ensures store clicks are tracked across ad networks.",
+      "docQuote": "The user plays a simplified version of the game for 15-30 seconds, then sees a call-to-action (CTA) button that leads to the app store.",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "self-contained",
+      "term": "self-contained",
+      "forms": [
+        "Self-contained"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˌself.kənˈteɪnd/",
+      "usIpa": "/ˌself.kənˈteɪnd/",
+      "enDef": "bundling every required script, stylesheet, image, and sound inline with zero reliance on external network requests",
+      "zhDef": "自包含的（将所有脚本、样式与资源内联打包且不依赖外部网络请求的）",
+      "example": "Ad networks require playable creatives to be completely self-contained so they work offline in sandboxed WebViews.",
+      "docQuote": "- **Self-contained**: Everything (HTML, CSS, JavaScript, images, audio) must be in a single file or small package",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "webview",
+      "term": "WebView",
+      "forms": [
+        "WebView",
+        "WebViews"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˈweb.vjuː/",
+      "usIpa": "/ˈweb.vjuː/",
+      "enDef": "an embedded browser engine component hosted inside a native iOS or Android app to render web content and ad creatives",
+      "zhDef": "内嵌网页视图（原生移动应用内部用于渲染HTML页面与可试玩广告的浏览器组件）",
+      "example": "WKWebView on iOS behaves consistently, whereas Android WebView varies widely across OEMs.",
+      "docQuote": "- **Runs in a WebView**: Not a full browser -- limited API support, varied performance",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "retention",
+      "term": "retention",
+      "forms": [
+        "retention",
+        "Retention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "economics",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/rɪˈten.ʃən/",
+      "usIpa": "/rɪˈten.ʃən/",
+      "enDef": "the percentage of acquired players who continue returning to play a game after Day 1, Day 7, or Day 30",
+      "zhDef": "留存率（新获取玩家在次日、七日等周期后仍继续游玩的比率）",
+      "example": "Players acquired via playable ads exhibit higher Day 1 retention because they already sampled the core mechanic.",
+      "docQuote": "- Higher Day 1 retention",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "lifetime-value",
+      "term": "lifetime value",
+      "forms": [
+        "LTV (lifetime value)",
+        "LTV"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˈlaɪf.taɪm ˈvæl.juː/",
+      "usIpa": "/ˈlaɪf.taɪm ˈvæl.juː/",
+      "enDef": "the total net revenue an average player is projected to generate over their entire active lifespan in a game",
+      "zhDef": "用户生命周期总价值（单个玩家在整个活跃周期内预期贡献的净收入总额）",
+      "example": "User acquisition teams bid higher CPI when playable-ad cohorts demonstrate stronger 90-day LTV.",
+      "docQuote": "- Higher LTV (lifetime value)",
+      "sourceModule": "10-PLAYABLE-AD-ARCHITECTURE"
+    },
+    {
+      "id": "hook-play-cta",
+      "term": "Hook-Play-CTA",
+      "forms": [
+        "Hook-Play-CTA"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˌhʊk pleɪ ˌsiː.tiːˈeɪ/",
+      "usIpa": "/ˌhʊk pleɪ ˌsiː.tiːˈeɪ/",
+      "enDef": "the three-act playable ad narrative structure: an instant 3-second hook, 15–25 seconds of core gameplay, and a final conversion prompt",
+      "zhDef": "钩子-试玩-转化三幕式框架（可试玩广告在30秒内引导用户注意、体验与下载的经典结构）",
+      "example": "Following the Hook-Play-CTA framework keeps first-time users engaged before showing the end card.",
+      "docQuote": "## Hook-Play-CTA Framework",
+      "sourceModule": "11-PLAYABLE-AD-DESIGN"
+    },
+    {
+      "id": "end-card",
+      "term": "end card",
+      "forms": [
+        "end card",
+        "End Card",
+        "End cards"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˈend kɑːd/",
+      "usIpa": "/ˈend kɑːrd/",
+      "enDef": "the concluding overlay screen in a playable ad displaying the game logo, social proof, and store install button",
+      "zhDef": "结尾转化卡（可试玩广告结束时展示游戏图标、评分与下载按钮的收尾页面）",
+      "example": "We can drop frame rate to 24fps on the static end card to conserve mobile battery.",
+      "docQuote": "minPlayTime: number; // Minimum time before showing end card (seconds)",
+      "sourceModule": "11-PLAYABLE-AD-DESIGN"
+    },
+    {
+      "id": "base64-overhead",
+      "term": "base64 encoding",
+      "forms": [
+        "Base64 Encoding",
+        "base64",
+        "Base64 overhead"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˌbeɪs sɪks.tiˈfɔːr ɪnˈkəʊ.dɪŋ/",
+      "usIpa": "/ˌbeɪs sɪks.tiˈfɔːr ɪnˈkoʊ.dɪŋ/",
+      "enDef": "representing binary image or audio bytes as ASCII text inside a single HTML bundle, incurring roughly a 33% size expansion",
+      "zhDef": "Base64编码（将二进制图片或音频转为ASCII文本内联进单HTML文件，体积膨胀约33%）",
+      "example": "Because base64 encoding inflates binary assets by 33%, PNGs must be quantized aggressively before bundling.",
+      "docQuote": "├── Base64 overhead: ~33% of binary assets = ~600 KB",
+      "sourceModule": "12-ASSET-OPTIMIZATION"
+    },
+    {
+      "id": "metered-data",
+      "term": "metered",
+      "forms": [
+        "metered"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˈmiː.tərd/",
+      "usIpa": "/ˈmiː.t̬ɚd/",
+      "enDef": "billed or capped per megabyte of cellular data consumed, making bloated asset bundles costly for mobile users",
+      "zhDef": "按流量计费的（受移动数据套餐流量限制的）",
+      "example": "Keeping creatives under 2 MB respects users on metered mobile connections in emerging markets.",
+      "docQuote": "- **Data costs**: Many users are on metered mobile data",
+      "sourceModule": "12-ASSET-OPTIMIZATION"
+    },
+    {
+      "id": "procedural-audio",
+      "term": "procedural audio",
+      "forms": [
+        "procedural audio"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/prəˈsiː.dʒər.əl ˈɔː.di.əʊ/",
+      "usIpa": "/prəˈsiː.dʒɚ.əl ˈɑː.di.oʊ/",
+      "enDef": "synthesizing sound effects in real time with Web Audio oscillators and filters instead of bundling pre-recorded MP3/OGG files",
+      "zhDef": "程序化音频（使用Web Audio振荡器与滤波器实时合成音效以实现零资源体积的方案）",
+      "example": "Synthesizing coin chimes via procedural audio saves 300 KB of base64 audio inside a 2 MB TikTok playable.",
+      "docQuote": "├── Audio:          100 KB (or procedural audio = 0 KB)",
+      "sourceModule": "12-ASSET-OPTIMIZATION"
+    },
+    {
+      "id": "frame-budget",
+      "term": "frame budget",
+      "forms": [
+        "Frame Budget",
+        "budget per frame"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˈfreɪm ˈbʌdʒ.ɪt/",
+      "usIpa": "/ˈfreɪm ˈbʌdʒ.ɪt/",
+      "enDef": "the strict 16.67-millisecond time ceiling for JS logic, physics, rendering, and GC headroom required to sustain 60fps",
+      "zhDef": "帧预算（维持60fps流畅度时每帧可用16.67毫秒的时间分配上限）",
+      "example": "Allocating 4 ms of the frame budget as GC headroom prevents dropped frames on budget phones.",
+      "docQuote": "For smooth gameplay, you need to hit 60 frames per second consistently. This gives you a strict **16.67ms budget per frame**.",
+      "sourceModule": "13-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "garbage-collection-buffer",
+      "term": "safety margin",
+      "forms": [
+        "safety margin"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˈseɪf.ti ˈmɑː.dʒɪn/",
+      "usIpa": "/ˈseɪf.ti ˈmɑːr.dʒɪn/",
+      "enDef": "unallocated millisecond headroom reserved inside each frame budget to absorb OS jitter and JavaScript garbage-collection pauses",
+      "zhDef": "安全余量（每帧预算中预留用于吸收系统抖动与GC暂停的缓冲时间）",
+      "example": "Never target 16.5 ms of work per frame; leave at least a 4 ms safety margin for browser compositing.",
+      "docQuote": "readonly gc_buffer: number; // ~4.17ms (critical safety margin)",
+      "sourceModule": "13-PERFORMANCE-OPTIMIZATION"
+    },
+    {
+      "id": "real-time-bidding",
+      "term": "real-time bidding",
+      "forms": [
+        "Real-Time Bidding (RTB)"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "economics",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˌrɪəl taɪm ˈbɪd.ɪŋ/",
+      "usIpa": "/ˌrɪəl taɪm ˈbɪd.ɪŋ/",
+      "enDef": "the programmatic millisecond auction in which multiple demand-side platforms compete for an in-app ad impression as a slot opens",
+      "zhDef": "实时竞价（广告位曝光瞬间由多个需求方平台在数十毫秒内竞拍的自动化机制）",
+      "example": "Playable ads often win real-time bidding auctions because their higher conversion rates justify higher eCPMs.",
+      "docQuote": "### Real-Time Bidding (RTB)",
+      "sourceModule": "14-MONETIZATION-AND-METRICS"
+    },
+    {
+      "id": "interstitial",
+      "term": "interstitial",
+      "forms": [
+        "Interstitial"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Playable Ads & Monetization",
+      "ukIpa": "/ˌɪn.təˈstɪʃ.əl/",
+      "usIpa": "/ˌɪn.t̬ɚˈstɪʃ.əl/",
+      "enDef": "a full-screen ad unit displayed at natural transition points between game levels or app screens",
+      "zhDef": "插屏广告（在游戏关卡切换等自然停顿点弹出的全屏广告单元）",
+      "example": "Showing an interstitial between completed levels monetizes non-paying players with moderate disruption.",
+      "docQuote": "| Interstitial   | Full-screen static/video         | $5 - $15    | Medium disruption              |",
+      "sourceModule": "14-MONETIZATION-AND-METRICS"
+    },
+    {
+      "id": "device-fragmentation",
+      "term": "device fragmentation",
+      "forms": [
+        "Device Fragmentation",
+        "Android fragmentation",
+        "iOS fragmentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/dɪˈvaɪs ˌfræɡ.menˈteɪ.ʃən/",
+      "usIpa": "/dɪˈvaɪs ˌfræɡ.menˈteɪ.ʃən/",
+      "enDef": "the proliferation of thousands of distinct hardware GPUs, screen densities, OS versions, and OEM WebViews requiring broad QA coverage",
+      "zhDef": "设备碎片化（移动生态中数千种GPU型号、屏幕密度、系统版本与WebView实现带来的兼容挑战）",
+      "example": "Android device fragmentation makes testing on a low-end Galaxy A10 mandatory before shipping a playable.",
+      "docQuote": "### The Device Fragmentation Problem",
+      "sourceModule": "15-TESTING-AND-DEPLOYMENT"
+    },
+    {
+      "id": "dpi",
+      "term": "DPI",
+      "forms": [
+        "DPI"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "graphics",
+      "domain": "Asset & Frame Optimization",
+      "ukIpa": "/ˌdiː.piːˈaɪ/",
+      "usIpa": "/ˌdiː.piːˈaɪ/",
+      "enDef": "dots per inch—a measure of physical screen pixel density ranging from mdpi (160) to xxxhdpi (640) on mobile devices",
+      "zhDef": "每英寸点数；像素密度（衡量移动屏幕物理清晰度的指标）",
+      "example": "Capping canvas resolution at 2x on ultra-high-DPI displays saves fill-rate bandwidth without visible blur.",
+      "docQuote": "├── DPI: 160 (mdpi) to 640 (xxxhdpi)",
+      "sourceModule": "15-TESTING-AND-DEPLOYMENT"
+    }
+  ]
+}

@@ -1,0 +1,890 @@
+{
+  "category": "linux-kernel-and-os-internals",
+  "title": "Linux Kernel & OS Internals Glossary",
+  "description": "Cambridge-grade bilingual glossary for Linux privilege rings, multi-level page tables, TLB shootdowns, EEVDF scheduling, cgroups v2, NVMe, io_uring, and eBPF.",
+  "entries": [
+    {
+      "id": "compaction",
+      "term": "compaction",
+      "forms": [
+        "compaction"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "virtual memory",
+      "ukIpa": "/kəmˈpæk.ʃən/",
+      "usIpa": "/kəmˈpæk.ʃən/",
+      "enDef": "The kernel process of migrating fragmented physical pages to assemble contiguous 2 MiB Transparent HugePage blocks.",
+      "zhDef": "内存规整（合并碎片化物理页以形成连续大页的内核过程）",
+      "example": "Transparent HugePage compaction stalls can trigger sudden P99 tail-latency spikes on dense Kubernetes nodes.",
+      "docQuote": "Engineers who do not understand Transparent HugePage (THP) compaction stalls, cross-core TLB shootdowns, EEVDF virtual deadlines, and cgroups v2 cpu.max quota throttling routinely over-provision cluster compute by 3x–5x (wasting USD 250,000+ annually) chasing mysterious P99 latency spikes.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "marshal",
+      "term": "marshal",
+      "forms": [
+        "Marshaling"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "ABI & syscalls",
+      "ukIpa": "/ˈmɑː.ʃəl/",
+      "usIpa": "/ˈmɑːr.ʃəl/",
+      "enDef": "To arrange arguments into specific CPU registers or memory layouts before crossing a syscall or RPC boundary.",
+      "zhDef": "编排；按调用约定将参数装入指定寄存器",
+      "example": "Userspace performs register marshaling into RAX and RDI before executing the SYSCALL instruction.",
+      "docQuote": "Register Marshaling: Userspace places the syscall number in RAX (X8 on ARM64) and up to 6 arguments in RDI, RSI, RDX, R10, R8, R9 (X0–X5 on ARM64).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "eviction"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cache & memory",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "The forced removal of cached data or pages from L1/L2 CPU caches or kernel page caches to make room for other entries.",
+      "zhDef": "驱逐；缓存淘汰",
+      "example": "A context switch imposes an indirect L1 and L2 cache eviction tax that slows resumed execution.",
+      "docQuote": "Direct __switch_to (~1.5 us) + indirect L1/L2 cache eviction tax (15–60 us).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortized",
+      "term": "amortized",
+      "forms": [
+        "amortized"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "performance analysis",
+      "ukIpa": "/ˈæm.ə.taɪzd/",
+      "usIpa": "/ˈæm.ɚ.taɪzd/",
+      "enDef": "Averaged over a batch of operations rather than measured on a single isolated call.",
+      "zhDef": "摊销的；均摊计算的",
+      "example": "Batching epoll_wait yields an amortized cost across multiple ready file descriptors.",
+      "docQuote": "For a traditional epoll proxy executing 3 syscalls per packet/message (epoll_wait amortized + recvfrom + sendto, $k = 2.2$) at $\\lambda = 600,000\\text{ ops/s}$ on a $3.5\\text{ GHz}$ core where mitigated SYSCALL + sk_buff copy + cache pollution costs $C_{\\text{sys}} + C_{\\text{cache}} = 2,100\\text{ cycles}$:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "saturation",
+      "term": "saturation",
+      "forms": [
+        "saturation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "systems performance",
+      "ukIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌsætʃ.əˈreɪ.ʃən/",
+      "enDef": "The point at which a CPU core, interconnect, or queue reaches 100% capacity and additional load causes queuing delays.",
+      "zhDef": "饱和；满载极限",
+      "example": "Syscall overhead drives single-core CPU saturation long before the NVMe drive reaches peak IOPS.",
+      "docQuote": "Use the simulator below to compare how vDSO, mitigated SYSCALL, epoll ping-pong, io_uring SQPOLL, and eBPF XDP traverse hardware privilege rings and impact single-core CPU saturation as throughput scales.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hypervisor",
+      "term": "hypervisor",
+      "forms": [
+        "Hypervisor"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "virtualization",
+      "ukIpa": "/ˈhaɪ.pə.vaɪ.zər/",
+      "usIpa": "/ˈhaɪ.pɚ.vaɪ.zɚ/",
+      "enDef": "Software or firmware running at a higher hardware privilege level (VMX Root / EL2) to manage isolated guest virtual machines.",
+      "zhDef": "虚拟机监控器（运行于最高特权级以隔离客户虚拟机的组件）",
+      "example": "A KVM hypervisor manages Stage-2 page tables translating guest physical addresses to host physical addresses.",
+      "docQuote": "Hypervisor / VMM",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "radix-tree",
+      "term": "radix tree",
+      "forms": [
+        "radix tree"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "virtual memory",
+      "ukIpa": "/ˈreɪ.dɪks triː/",
+      "usIpa": "/ˈreɪ.dɪks triː/",
+      "enDef": "A space-optimized prefix tree indexed by fixed-width bit slices of a key, such as 9-bit page-table levels.",
+      "zhDef": "基数树（按虚拟地址固定位段逐级索引的稀疏多级页表结构）",
+      "example": "Modern CPUs organize virtual-to-physical mappings as a sparse 4- or 5-level radix tree.",
+      "docQuote": "Instead, x86_64 and ARM64 partition virtual addresses into a sparse multi-level radix tree, allocating interior 4 KiB directory pages (512 entries $\\times$ 8 bytes each, indexed by $9\\text{ bits}$ per level) only for populated virtual regions:",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "canonical",
+      "term": "canonical",
+      "forms": [
+        "Canonical",
+        "non-canonical"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPU architecture",
+      "ukIpa": "/kəˈnɒn.ɪ.kəl/",
+      "usIpa": "/kəˈnɑː.nɪ.kəl/",
+      "enDef": "Conforming to the hardware rule that upper unused address bits must sign-extend the highest implemented virtual address bit.",
+      "zhDef": "规范的（高阶未用地址位严格按最高有效位符号扩展的）",
+      "example": "Dereferencing a non-canonical 64-bit pointer triggers an immediate General Protection Fault.",
+      "docQuote": "Any pointer whose top 16 bits [63:48] do not all match bit 47 is non-canonical and immediately triggers a hardware General Protection Fault (#GP(0)) before the MMU even consults the TLB.",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "granularity",
+      "term": "granularity",
+      "forms": [
+        "Granularity"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "virtual memory",
+      "ukIpa": "/ˌɡræn.jəˈlær.ə.ti/",
+      "usIpa": "/ˌɡræn.jəˈler.ə.t̬i/",
+      "enDef": "The size of the smallest unit into which memory or a resource is divided, such as 4 KiB pages vs 2 MiB HugePages.",
+      "zhDef": "粒度",
+      "example": "Increasing page granularity from 4 KiB to 2 MiB dramatically expands STLB reach.",
+      "docQuote": "Page Granularity",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "amplification",
+      "term": "amplification",
+      "forms": [
+        "amplification"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "systems performance",
+      "ukIpa": "/ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌæm.plə.fəˈkeɪ.ʃən/",
+      "enDef": "The multiplication of underlying hardware operations required to complete one logical software request.",
+      "zhDef": "放大效应（单次逻辑操作引发的底层物理访问倍增）",
+      "example": "Without a TLB, a 4-level page table walk would cause a 5x memory latency amplification on every load.",
+      "docQuote": "Without caching, every single memory instruction in a 4-level page table would require 4 extra physical memory accesses (PGD $\\to$ PUD $\\to$ PMD $\\to$ PTE) before fetching the actual program data—a $5\\times$ memory latency amplification!",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "associative",
+      "term": "associative",
+      "forms": [
+        "associative"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "CPU caches",
+      "ukIpa": "/əˈsəʊ.si.ə.tɪv/",
+      "usIpa": "/əˈsoʊ.si.eɪ.t̬ɪv/",
+      "enDef": "Organized so that a cache entry can be searched in parallel across multiple slots rather than at one fixed index.",
+      "zhDef": "相联的（缓存槽位可并行匹配标签的）",
+      "example": "The L1 dTLB is small and highly associative so translations resolve in a single cycle.",
+      "docQuote": "L1 dTLB: ~64–96 entries, fully/highly associative, 0–1 cycle hit in parallel with L1 VIPT (Virtually Indexed, Physically Tagged) cache lookup.",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "shootdown",
+      "term": "shootdown",
+      "forms": [
+        "Shootdown",
+        "shootdown",
+        "shootdowns"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "kernel internals",
+      "ukIpa": "/ˈʃuːt.daʊn/",
+      "usIpa": "/ˈʃuːt.daʊn/",
+      "enDef": "A synchronous cross-core invalidation of stale TLB entries triggered via Inter-Processor Interrupts after unmapping memory.",
+      "zhDef": "TLB 击落（跨核发送中断同步刷新失效页表缓存的操作）",
+      "example": "Frequent munmap calls in a 64-thread process trigger expensive cross-core TLB shootdowns.",
+      "docQuote": "The Multi-Threaded TLB Shootdown Trap (munmap / MADV_DONTNEED)",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "preempt",
+      "term": "preempt",
+      "forms": [
+        "preempts",
+        "preempted"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "OS scheduling",
+      "ukIpa": "/priːˈempt/",
+      "usIpa": "/priːˈempt/",
+      "enDef": "To interrupt a currently running task so a higher-priority or earlier-deadline task can use the CPU.",
+      "zhDef": "抢占（中断当前任务并将 CPU 交给更紧急任务的调度动作）",
+      "example": "EEVDF preempts a long-slice batch worker immediately when an eligible short-slice RPC task wakes up.",
+      "docQuote": "An RPC worker with a short requested slice ($r_{\\text{rpc}} = 0.75\\text{ ms}$) gets a much earlier virtual deadline $v_{d}$ than a batch compactor ($r_{\\text{batch}} = 12.0\\text{ ms}$) with the exact same nice = 0 weight ($w = 1024$), so EEVDF preempts immediately for the RPC worker without giving it extra long-term CPU share!",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "ineligible",
+      "term": "ineligible",
+      "forms": [
+        "ineligible",
+        "Ineligible"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "OS scheduling",
+      "ukIpa": "/ɪnˈel.ɪ.dʒə.bəl/",
+      "usIpa": "/ɪnˈel.ɪ.dʒə.bəl/",
+      "enDef": "Disqualified from being scheduled right now because a task has consumed more than its fair share (negative service lag).",
+      "zhDef": "无资格调度的（因超额占用 CPU 导致服务滞后为负而暂不可运行的）",
+      "example": "If a task's lag drops below zero, EEVDF marks it ineligible until competing tasks catch up.",
+      "docQuote": "Conversely, if the RPC worker abuses its short slice and runs continuously, its $\\operatorname{lag}_i$ drops negative ($v_{e,i} > V(t)$), rendering it ineligible until peers catch up—preventing starvation mathematically without heuristics.",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "starvation",
+      "term": "starvation",
+      "forms": [
+        "starvation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "OS scheduling",
+      "ukIpa": "/stɑːˈveɪ.ʃən/",
+      "usIpa": "/stɑːrˈveɪ.ʃən/",
+      "enDef": "A condition where a runnable task is perpetually denied CPU time by competing tasks.",
+      "zhDef": "饥饿（任务长期无法获得 CPU 资源的调度异常）",
+      "example": "EEVDF's eligibility constraint prevents starvation mathematically without ad-hoc sleeper heuristics.",
+      "docQuote": "Conversely, if the RPC worker abuses its short slice and runs continuously, its $\\operatorname{lag}_i$ drops negative ($v_{e,i} > V(t)$), rendering it ineligible until peers catch up—preventing starvation mathematically without heuristics.",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "systems design",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "Statistically or conceptually independent, so one parameter can be tuned without altering the other.",
+      "zhDef": "正交的；相互独立的",
+      "example": "EEVDF separates throughput weight and requested latency slice into two orthogonal parameters.",
+      "docQuote": "EEVDF (Stoica & Abdel-Wahab, adapted for Linux by Peter Zijlstra) solves both fairness and latency simultaneously from two orthogonal task parameters: Weight $w_i$ (nice $\\in [-20, +19]$, controlling throughput share, $w_0 = 1024$, ~1.25x step per nice level) and Requested Slice $r_i$ (sched_setattr runtime slice / latency_nice, controlling latency responsiveness!).",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "work-conserving",
+      "term": "work-conserving",
+      "forms": [
+        "Work-Conserving",
+        "work-conserving"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "resource scheduling",
+      "ukIpa": "/wɜːk kənˈsɜː.vɪŋ/",
+      "usIpa": "/wɝːk kənˈsɝː.vɪŋ/",
+      "enDef": "Never leaving CPU cores idle when runnable tasks exist; arbitrating shares only during contention.",
+      "zhDef": "工作守恒的（只要有可运行任务就不让 CPU 空闲、仅在竞争时按权重分配的）",
+      "example": "Setting cpu.weight via Kubernetes requests.cpu is work-conserving, unlike hard cpu.max caps.",
+      "docQuote": "Work-Conserving EEVDF Group Weight",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "throttling",
+      "term": "throttling",
+      "forms": [
+        "throttling",
+        "Throttling"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cgroups & containers",
+      "ukIpa": "/ˈθrɒt.lɪŋ/",
+      "usIpa": "/ˈθrɑːt.lɪŋ/",
+      "enDef": "Forcibly pausing runnable threads in a cgroup once their cumulative CPU quota for the current period is exhausted.",
+      "zhDef": "限流冻结（cgroup CPU 配额耗尽后强制挂起线程）",
+      "example": "Multi-threaded bursts trigger cgroups v2 quota throttling even when average node utilization is low.",
+      "docQuote": "Zero artificial throttling! Pod freely bursts onto idle cores; cpu.weight only arbitrates fair share during actual contention.",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "oversubscription",
+      "term": "oversubscription",
+      "forms": [
+        "oversubscription"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "cloud compute",
+      "ukIpa": "/ˌəʊ.və.səbˈskrɪp.ʃən/",
+      "usIpa": "/ˌoʊ.vɚ.səbˈskrɪp.ʃən/",
+      "enDef": "Running more active runnable threads than physical CPU cores available, causing frequent involuntary preemptions.",
+      "zhDef": "超卖；CPU 核心过度订阅",
+      "example": "High nonvoluntary_ctxt_switches in /proc/pid/status indicate severe CPU oversubscription.",
+      "docQuote": "Monitor /proc/<pid>/status (voluntary_ctxt_switches = blocked on I/O or mutex vs nonvoluntary_ctxt_switches = preempted due to CPU oversubscription).",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "arbitrate",
+      "term": "arbitrate",
+      "forms": [
+        "arbitrates"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "scheduling",
+      "ukIpa": "/ˈɑː.bɪ.treɪt/",
+      "usIpa": "/ˈɑːr.bɪ.treɪt/",
+      "enDef": "To mediate and allocate competing access to a shared resource according to weights or fairness rules.",
+      "zhDef": "仲裁；协调分配",
+      "example": "In cgroups v2, cpu.weight arbitrates CPU time only when multiple pods compete for the same cores.",
+      "docQuote": "Zero artificial throttling! Pod freely bursts onto idle cores; cpu.weight only arbitrates fair share during actual contention.",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "prefetch",
+      "term": "prefetch",
+      "forms": [
+        "prefetches"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "storage & cache",
+      "ukIpa": "/priːˈfetʃ/",
+      "usIpa": "/priːˈfetʃ/",
+      "enDef": "To proactively read upcoming sequential file blocks into memory before the application explicitly requests them.",
+      "zhDef": "预取",
+      "example": "Buffered I/O automatically prefetches sequential file extents into the kernel page cache.",
+      "docQuote": "Kernel automatically prefetches sequential extents and caches hot pages in unused host RAM.",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "spinlock",
+      "term": "spinlock",
+      "forms": [
+        "spinlock"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "kernel synchronization",
+      "ukIpa": "/ˈspɪn.lɒk/",
+      "usIpa": "/ˈspɪn.lɑːk/",
+      "enDef": "A lock in which waiting CPU cores repeatedly poll an atomic flag in a tight loop rather than sleeping.",
+      "zhDef": "自旋锁",
+      "example": "Legacy block queues serialized all CPU cores behind a single global queue_lock spinlock.",
+      "docQuote": "Prior to Linux 3.13–5.0, the Linux block layer funneled all struct bio requests from every CPU core into a single global request queue protected by one spinlock (queue_lock)—designed for spinning SATA disks with a single mechanical actuator head.",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "doorbell",
+      "term": "doorbell",
+      "forms": [
+        "Doorbell",
+        "doorbells"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "NVMe & hardware I/O",
+      "ukIpa": "/ˈdɔː.bel/",
+      "usIpa": "/ˈdɔːr.bel/",
+      "enDef": "A memory-mapped hardware register written by the CPU to notify a PCIe device (such as an NVMe SSD) that new commands are queued.",
+      "zhDef": "门铃寄存器（CPU 写入 MMIO 通知 NVMe 控制器取指令的寄存器）",
+      "example": "After writing commands to the NVMe submission queue, the kernel rings the PCIe BAR0 doorbell register.",
+      "docQuote": "Core $k$ writes a 64-byte NVMe Command into host RAM SQ[k], then performs a 4-byte MMIO write to the NVMe controller's PCIe BAR0 Doorbell Register (SQyTDBL).",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "durability",
+      "term": "durability",
+      "forms": [
+        "Durability",
+        "durability"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "databases & storage",
+      "ukIpa": "/ˌdjʊə.rəˈbɪl.ə.ti/",
+      "usIpa": "/ˌdʊr.əˈbɪl.ə.ti/",
+      "enDef": "The guarantee that committed writes persist across crashes or sudden power loss in non-volatile storage.",
+      "zhDef": "持久性（断电或崩溃后已提交数据不丢失的保证）",
+      "example": "Achieving WAL durability without double metadata flushes relies on pre-allocating files and calling fdatasync.",
+      "docQuote": "Durability Physics: fsync vs fdatasync, PLP & Write Amplification",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "write-amplification",
+      "term": "write amplification",
+      "forms": [
+        "Write Amplification"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "SSD & storage",
+      "ukIpa": "/raɪt ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/raɪt ˌæm.plə.fəˈkeɪ.ʃən/",
+      "enDef": "The ratio of physical bytes written to NAND flash by an SSD controller compared to logical bytes written by the host.",
+      "zhDef": "写放大（SSD 实际擦写闪存的物理字节与主机逻辑写入字节之比）",
+      "example": "Random 4 KiB overwrites on a nearly full SSD drive write amplification above 4x.",
+      "docQuote": "Flash Translation Layer (FTL) & Write Amplification Factor ($\\text{WAF}$)",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "volatile",
+      "term": "volatile",
+      "forms": [
+        "volatile",
+        "non-volatile"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "hardware & storage",
+      "ukIpa": "/ˈvɒl.ə.taɪl/",
+      "usIpa": "/ˈvɑː.lə.t̬əl/",
+      "enDef": "Losing stored data immediately when electrical power is removed, such as DRAM.",
+      "zhDef": "易失性的（断电即丢失数据的）",
+      "example": "Enterprise NVMe drives use PLP capacitors to flush volatile controller DRAM into NAND on power loss.",
+      "docQuote": "A successful write(fd, buf, 4096) return value does not mean your transaction survived a power cut—it only means bytes reached volatile RAM (or volatile SSD DRAM cache).",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "scatter-gather",
+      "term": "scatter-gather",
+      "forms": [
+        "scatter-gather"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "DMA & networking",
+      "ukIpa": "/ˈskæt.ər ˈɡæð.ər/",
+      "usIpa": "/ˈskæt̬.ɚ ˈɡæð.ɚ/",
+      "enDef": "Capable of transferring data between a device and multiple non-contiguous memory buffers in a single DMA operation.",
+      "zhDef": "分散-聚集的（单次 DMA 读写多个非连续内存缓冲区的）",
+      "example": "io_uring SEND_ZC DMAs payload directly from registered user pages onto NIC scatter-gather rings.",
+      "docQuote": "A dedicated kernel thread polls sq->tail continuously in Ring 0 while SEND_ZC DMAs payload directly from registered user RAM onto NIC scatter-gather rings—achieving true 0-syscall, 0-copy I/O!",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "reap",
+      "term": "reap",
+      "forms": [
+        "Reap",
+        "reaped"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "async I/O",
+      "ukIpa": "/riːp/",
+      "usIpa": "/riːp/",
+      "enDef": "To harvest completed I/O event descriptors from a shared completion queue.",
+      "zhDef": "收割；读取已完成的队列事件",
+      "example": "Userspace can reap io_uring CQE completions directly in Ring 3 without issuing a system call.",
+      "docQuote": "Phase 4 (Ring 3 CQE Reap — 0 Syscalls!): Userspace reads cq->tail via smp_load_acquire, processes all completions in Ring 3, and advances cq->head=5!",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "kernel-panic",
+      "term": "kernel panic",
+      "forms": [
+        "Kernel Panic"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "OS reliability",
+      "ukIpa": "/ˈkɜː.nəl ˈpæn.ɪk/",
+      "usIpa": "/ˈkɝː.nəl ˈpæn.ɪk/",
+      "enDef": "An unrecoverable fatal error detected inside the OS kernel that immediately halts the entire physical host.",
+      "zhDef": "内核恐慌（内核检测到致命错误后立即宕机）",
+      "example": "Unlike out-of-tree kernel modules, verified eBPF programs cannot trigger a kernel panic via null dereferences.",
+      "docQuote": "Historically, extending the Linux kernel meant choosing between two painful extremes: waiting 3 years for an upstream kernel patch to roll across enterprise fleets, or loading an out-of-tree Linux Kernel Module (LKM .ko) where a single null-pointer dereference or infinite loop inside Ring 0 triggers an instant Kernel Panic across the entire physical host.",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "abstract-interpretation",
+      "term": "abstract interpretation",
+      "forms": [
+        "Abstract Interpretation"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "static verification",
+      "ukIpa": "/ˈæb.strækt ɪnˌtɜː.prɪˈteɪ.ʃən/",
+      "usIpa": "/ˈæb.strækt ɪnˌtɝː.prəˈteɪ.ʃən/",
+      "enDef": "A sound static analysis technique that simulates program execution over abstract value domains (such as intervals and bitmasks) to prove safety.",
+      "zhDef": "抽象解释（在抽象值域上静态模拟执行以证明程序安全性的分析方法）",
+      "example": "The eBPF verifier uses abstract interpretation with tnum bitmasks to prove every pointer access is in bounds.",
+      "docQuote": "Pass 2: Abstract Interpretation (tnum + Interval Bounds + Reference Tracking)",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "tristate",
+      "term": "tristate",
+      "forms": [
+        "Tristate"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "eBPF verifier",
+      "ukIpa": "/ˈtraɪ.steɪt/",
+      "usIpa": "/ˈtraɪ.steɪt/",
+      "enDef": "Representing each bit in a register as known-0, known-1, or unknown.",
+      "zhDef": "三态的（逐位追踪已知为 0、已知为 1 或未知的）",
+      "example": "The eBPF verifier tracks register bounds using a tristate bitmask alongside signed/unsigned intervals.",
+      "docQuote": "Value Interval & Tristate Bitmask (tnum): Tracks [smin, smax], [umin, umax], and known/unknown bits (var_off) on every arithmetic op so variable-length packet/stack indexing buf[offset] is mathematically proven never to read out-of-bounds kernel memory.",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "dereference",
+      "term": "dereference",
+      "forms": [
+        "dereference",
+        "Dereferencing"
+      ],
+      "pos": "v.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "programming & safety",
+      "ukIpa": "/diːˈref.ər.əns/",
+      "usIpa": "/diːˈref.ɚ.əns/",
+      "enDef": "To read or write the memory location pointed to by a pointer or reference.",
+      "zhDef": "解引用（访问指针所指向的内存地址）",
+      "example": "The eBPF verifier rejects dereferencing a map lookup pointer until a NULL check proves it valid.",
+      "docQuote": "Dereferencing *val immediately fails verification (R0 invalid mem access 'map_value_or_null')!",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "trampoline",
+      "term": "trampoline",
+      "forms": [
+        "Trampoline",
+        "trampoline"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "kernel instrumentation",
+      "ukIpa": "/ˈtræm.pə.liːn/",
+      "usIpa": "/ˈtræm.pə.liːn/",
+      "enDef": "A tiny generated stub of machine code that redirects execution from a patched function entry to an attached probe and back.",
+      "zhDef": "跳板指令（将函数入口直接跳转到探测程序并返回的轻量机器码桩）",
+      "example": "fentry replaces legacy INT3 kprobes with a direct BPF trampoline CALL that runs in ~20 ns.",
+      "docQuote": "Patches NOP at function entry into a direct BPF Trampoline CALL; fexit reads both input args AND return value simultaneously!",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "encapsulation",
+      "term": "encapsulation",
+      "forms": [
+        "encapsulation"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "networking",
+      "ukIpa": "/ɪnˌkæp.sjəˈleɪ.ʃən/",
+      "usIpa": "/ɪnˌkæp.səˈleɪ.ʃən/",
+      "enDef": "Wrapping a network packet inside an outer protocol header (such as IPIP or GUE) for tunnel routing or load balancing.",
+      "zhDef": "封装（在原数据包外层添加隧道或转发协议头）",
+      "example": "XDP_TX performs fast IPIP encapsulation and bounces packets straight back out the NIC.",
+      "docQuote": "XDP_TX: Rewrites MAC/IP headers (IPIP/GUE encapsulation) and bounces the packet straight back out the same NIC (Katran L4 Maglev load balancer).",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "splicing",
+      "term": "splicing",
+      "forms": [
+        "splicing",
+        "Splicing"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "kernel networking",
+      "ukIpa": "/ˈsplaɪ.sɪŋ/",
+      "usIpa": "/ˈsplaɪ.sɪŋ/",
+      "enDef": "Connecting two kernel sockets directly so payload buffers transfer from sender TX to receiver RX without TCP/IP traversal.",
+      "zhDef": "套接字拼接（绕过完整协议栈在两个本地套接字间直接转交数据）",
+      "example": "eBPF sockmap socket splicing cuts local sidecar proxy latency from 28 us down to 2.8 us.",
+      "docQuote": "XDP Line-Rate DDoS Drop & Cilium sockmap Socket Splicing",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "taxonomy",
+      "term": "taxonomy",
+      "forms": [
+        "Taxonomy"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "systems engineering",
+      "ukIpa": "/tækˈsɒn.ə.mi/",
+      "usIpa": "/tækˈsɑː.nə.mi/",
+      "enDef": "A structured classification scheme organizing related mechanisms by properties and trade-offs.",
+      "zhDef": "分类体系",
+      "example": "Knowing the eBPF hook taxonomy prevents attaching slow uprobes onto hot allocator paths.",
+      "docQuote": "Hook Taxonomy: fentry vs kprobes, uprobes Traps & BPF LSM",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    },
+    {
+      "id": "interconnect",
+      "term": "interconnect",
+      "forms": [
+        "interconnect"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "hardware architecture",
+      "ukIpa": "/ˌɪn.tə.kəˈnekt/",
+      "usIpa": "/ˌɪn.t̬ɚ.kəˈnekt/",
+      "enDef": "The high-speed on-chip or cross-socket bus fabric (such as mesh, ring, UPI, or xGMI) linking CPU cores, caches, and memory controllers.",
+      "zhDef": "互连总线（连接处理器核心、缓存与跨路内存的硬件通道）",
+      "example": "Cross-socket NUMA memory reads traverse a coherent interconnect hop that more than doubles DRAM latency.",
+      "docQuote": "Ring/mesh interconnect hop across sibling cores on the same chiplet.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "contention",
+      "term": "contention",
+      "forms": [
+        "Contention",
+        "contention"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "concurrency",
+      "ukIpa": "/kənˈten.ʃən/",
+      "usIpa": "/kənˈten.ʃən/",
+      "enDef": "Competition among multiple threads or cores for the same lock, cache line, or hardware queue.",
+      "zhDef": "争用（多线程或多核同时竞争同一锁或缓存行的现象）",
+      "example": "Cross-core futex contention triggers both kernel context switches and indirect L1/L2 cache eviction.",
+      "docQuote": "Cross-Core futex Contention / Context Switch",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "slab-allocator",
+      "term": "slab allocator",
+      "forms": [
+        "slab allocator"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "kernel memory",
+      "ukIpa": "/slæb ˈæl.ə.keɪ.tər/",
+      "usIpa": "/slæb ˈæl.ə.keɪ.t̬ɚ/",
+      "enDef": "A kernel memory allocator (SLUB/SLAB) that pre-caches fixed-size kernel objects such as struct sk_buff to avoid general page-allocator overhead.",
+      "zhDef": "Slab 分配器（内核用于缓存固定大小对象的高效内存分配器）",
+      "example": "Allocating a 256-byte sk_buff from the Linux slab allocator still exceeds a 200GbE inter-packet budget.",
+      "docQuote": "Allocating a single 256-byte struct sk_buff in the Linux slab allocator (~45 cycles) and traversing linear iptables chains makes line-rate processing mathematically impossible without eBPF XDP and sockmap.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "mitigation",
+      "term": "mitigation",
+      "forms": [
+        "mitigation",
+        "mitigations"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "kernel security",
+      "ukIpa": "/ˌmɪt.ɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌmɪt̬.əˈɡeɪ.ʃən/",
+      "enDef": "A software or microcode defense enabled to reduce the impact or exploitability of a hardware vulnerability.",
+      "zhDef": "缓解措施（针对硬件侧信道或漏洞的防护机制）",
+      "example": "Meltdown and Spectre mitigations add CR3 flips and branch-predictor scrubs to every system call.",
+      "docQuote": "The kernel executes SWAPGS to swap the user GS.base register with the kernel's per-CPU data area (cpu_current_top_of_stack), switches RSP to the thread's 16 KiB kernel stack, and—if KPTI (Kernel Page-Table Isolation) is active for Meltdown mitigation—writes CR3 to flip from the shadow user page table to the full kernel page table.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "page-walk",
+      "term": "page walk",
+      "forms": [
+        "Page Walk",
+        "page walks"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "virtual memory",
+      "ukIpa": "/peɪdʒ wɔːk/",
+      "usIpa": "/peɪdʒ wɔːk/",
+      "enDef": "A sequence of dependent physical memory reads performed by the MMU hardware to resolve a virtual address on a TLB miss.",
+      "zhDef": "页表遍历（TLB 未命中时 MMU 逐级读取多级页表的过程）",
+      "example": "A cold 4-level page walk costs up to four sequential DRAM reads before fetching program data.",
+      "docQuote": "4-Level Cold Page Walk (dTLB + STLB Miss)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "folio",
+      "term": "folio",
+      "forms": [
+        "folio"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Linux MM",
+      "ukIpa": "/ˈfəʊ.li.əʊ/",
+      "usIpa": "/ˈfoʊ.li.oʊ/",
+      "enDef": "A modern Linux kernel memory descriptor representing a power-of-two group of physically contiguous pages as a single page-cache unit.",
+      "zhDef": "页簇（Linux 内核中代表一组物理连续大页的统一内存描述符）",
+      "example": "Linux manages page-cache entries and large memory blocks through struct folio state machines.",
+      "docQuote": "Between that single instruction and a DDR5 memory channel stand hardware Translation Lookaside Buffers (TLBs), multi-level radix page tables, kernel struct folio page-cache state machines, and userspace slab allocators (jemalloc, mimalloc, tcmalloc).",
+      "sourceModule": "01-VIRTUAL-MEMORY-PAGE-TABLES-AND-ALLOCATORS"
+    },
+    {
+      "id": "non-work-conserving",
+      "term": "non-work-conserving",
+      "forms": [
+        "Non-work-conserving"
+      ],
+      "pos": "adj.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "OS scheduling",
+      "ukIpa": "/nɒn wɜːk kənˈsɜː.vɪŋ/",
+      "usIpa": "/nɑːn wɝːk kənˈsɜː.vɪŋ/",
+      "enDef": "Deliberately leaving CPU cores idle even when threads are runnable in order to enforce a strict bandwidth ceiling.",
+      "zhDef": "非工作守恒的（即使主机 CPU 空闲也按配额硬性冻结任务的）",
+      "example": "Kubernetes limits.cpu enforces a non-work-conserving cap that freezes bursty pods until the next period.",
+      "docQuote": "Non-work-conserving hard cap! Freezes every thread in the cgroup (nr_throttled++) the instant cumulative CPU time hits $MAX—even if 95% of the host node is completely idle!",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "heuristic",
+      "term": "heuristic",
+      "forms": [
+        "heuristics"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "algorithms & OS",
+      "ukIpa": "/hjʊəˈrɪs.tɪk/",
+      "usIpa": "/hjʊˈrɪs.tɪk/",
+      "enDef": "A practical rule of thumb or ad-hoc tuning threshold used instead of an exact mathematical invariant.",
+      "zhDef": "启发式规则；经验阈值",
+      "example": "EEVDF replaced CFS's brittle sleeper heuristics with formal virtual deadlines.",
+      "docQuote": "In Linux 6.6+, mainline Linux replaced CFS with EEVDF (Earliest Eligible Virtual Deadline First)—eliminating decades of brittle sleeper heuristics.",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "runqueue",
+      "term": "runqueue",
+      "forms": [
+        "runqueue",
+        "runqueues"
+      ],
+      "pos": "n.",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "OS scheduling",
+      "ukIpa": "/ˈrʌn.kjuː/",
+      "usIpa": "/ˈrʌn.kjuː/",
+      "enDef": "The per-CPU kernel data structure holding all runnable tasks eligible for scheduling on that core.",
+      "zhDef": "运行队列（每个 CPU 核心维护的可调度任务队列）",
+      "example": "Quota exhaustion rips all threads in the cgroup off the CPU runqueues until the next 100 ms period.",
+      "docQuote": "The kernel immediately invokes throttle_cfs_rq(), ripping all 16 threads off the CPU runqueues for the remaining 87.5 ms until $t = 100\\text{ ms}$!",
+      "sourceModule": "02-SCHEDULING-EEVDF-CGROUPS-AND-CONTAINERS"
+    },
+    {
+      "id": "readiness",
+      "term": "readiness",
+      "forms": [
+        "readiness",
+        "readiness-based"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "async I/O",
+      "ukIpa": "/ˈred.i.nəs/",
+      "usIpa": "/ˈred.i.nəs/",
+      "enDef": "An I/O notification model that signals when a socket can be read or written without blocking, rather than completing the transfer asynchronously.",
+      "zhDef": "就绪状态（epoll 通知句柄可读可写而非直接完成传输的模式）",
+      "example": "Unlike completion-based io_uring, readiness-based epoll still requires separate read and write syscalls.",
+      "docQuote": "Generations of network servers (Nginx, Netty, Tokio, Go netpoll) relied on readiness-based epoll.",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "double-buffering",
+      "term": "double-buffering",
+      "forms": [
+        "Double-Buffering"
+      ],
+      "pos": "n.",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "storage & databases",
+      "ukIpa": "/ˈdʌb.əl ˈbʌf.ər.ɪŋ/",
+      "usIpa": "/ˈdʌb.əl ˈbʌf.ɚ.ɪŋ/",
+      "enDef": "Storing identical disk pages simultaneously in both the kernel page cache and a database's userspace buffer pool.",
+      "zhDef": "双重缓冲（同一数据页同时驻留内核页缓存与用户态缓存池造成的浪费）",
+      "example": "Using O_DIRECT avoids double-buffering in RocksDB and InnoDB.",
+      "docQuote": "Why Double-Buffering Halves Database Cache Hit Rates",
+      "sourceModule": "03-STORAGE-VFS-NVME-AND-IO-URING"
+    },
+    {
+      "id": "ephemeral-ebpf",
+      "term": "ephemeral",
+      "forms": [
+        "ephemeral"
+      ],
+      "pos": "adj.",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "kernel programming",
+      "ukIpa": "/ɪˈfem.ər.əl/",
+      "usIpa": "/ɪˈfem.ɚ.əl/",
+      "enDef": "Existing only for the duration of a single hook invocation, such as the 512-byte eBPF stack.",
+      "zhDef": "短暂的；单次调用生命周期的",
+      "example": "Because the eBPF stack is ephemeral per invocation, persistent counters must live in eBPF maps.",
+      "docQuote": "Because the eBPF stack is capped at 512 bytes and ephemeral per invocation, persistent state and kernel-to-userspace streaming live in eBPF Maps:",
+      "sourceModule": "04-EBPF-VERIFIER-PROBES-AND-SOCKMAP-DATAPATH"
+    }
+  ]
+}

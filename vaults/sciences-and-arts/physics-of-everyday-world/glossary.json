@@ -1,0 +1,830 @@
+{
+  "category": "physics-of-everyday-world",
+  "title": "Physics of the Everyday World Glossary",
+  "description": "Cambridge-grade bilingual lexicon of classical mechanics, thermodynamics, electromagnetism, semiconductor physics, relativity, and quantum mechanics.",
+  "entries": [
+    {
+      "id": "unyielding",
+      "term": "unyielding",
+      "forms": [
+        "unyielding"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Physical Laws",
+      "ukIpa": "/ʌnˈjiːl.dɪŋ/",
+      "usIpa": "/ʌnˈjiːl.dɪŋ/",
+      "enDef": "resolute and impossible to bend, negotiate, or alter under any circumstance",
+      "zhDef": "不可动摇的；绝不妥协的",
+      "example": "Every distributed system runs atop unyielding physical constraints such as the finite speed of light.",
+      "docQuote": "Yet every instruction your code executes, every packet crossing an ocean, every watt cooled out of a datacenter, and every machine you use in daily life (electric vehicles, commercial airliners, inverter heat pumps, smartphone cameras, Wi-Fi routers, and GPS satellites) obeys an unyielding set of physical laws.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "quantum-tunneling",
+      "term": "quantum tunneling",
+      "forms": [
+        "quantum tunneling",
+        "Quantum Tunneling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Quantum & Semiconductor Physics",
+      "ukIpa": "/ˈkwɒn.təm ˈtʌn.əl.ɪŋ/",
+      "usIpa": "/ˈkwɑːn.t̬əm ˈtʌn.əl.ɪŋ/",
+      "enDef": "the quantum mechanical phenomenon where a particle's wavefunction passes straight through a thin energy barrier it lacks classical energy to cross",
+      "zhDef": "量子隧穿（粒子波函数穿过薄势垒的量子效应）",
+      "example": "Quantum tunneling causes leakage in 2 nm logic gates while enabling NVMe flash SSDs to store charge.",
+      "docQuote": "You immediately grasp why CPU clock frequencies hit a wall around $4\\text{--}5\\text{ GHz}$ in 2005 ($P_{\\text{dyn}} = \\alpha C V^2 f$), why 2 nm chips battle quantum tunneling leakage, and why AI training clusters are fundamentally constrained by transformer substations and liquid-cooling heat rejection.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "aperture",
+      "term": "aperture",
+      "forms": [
+        "apertures",
+        "aperture"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optics & Photography",
+      "ukIpa": "/ˈæp.ə.tʃər/",
+      "usIpa": "/ˈæp.ɚ.tʃɚ/",
+      "enDef": "the adjustable circular opening inside a camera lens that controls how much light enters and the angle of diffraction",
+      "zhDef": "光圈（控制镜头进光量与衍射孔径的开口）",
+      "example": "Stopping a lens aperture down to f/22 widens depth of field at the cost of Airy disk diffraction blur.",
+      "docQuote": "Whether evaluating residential heat-pump dryers, GaN USB-C chargers, EV winter range loss, camera lens apertures, or 5G wall attenuation, first-principles conservation and scaling equations let you verify claims on the back of a napkin in sixty seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "attenuation",
+      "term": "attenuation",
+      "forms": [
+        "attenuation",
+        "Attenuation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Waves & Wireless Networking",
+      "ukIpa": "/əˌten.juˈeɪ.ʃən/",
+      "usIpa": "/əˌten.juˈeɪ.ʃən/",
+      "enDef": "the gradual loss of signal amplitude or intensity as an electromagnetic or acoustic wave travels through a medium",
+      "zhDef": "衰减（信号穿过墙体或介质时的能量减弱）",
+      "example": "High-frequency 6 GHz Wi-Fi suffers much steeper concrete wall attenuation than 2.4 GHz radio.",
+      "docQuote": "Whether evaluating residential heat-pump dryers, GaN USB-C chargers, EV winter range loss, camera lens apertures, or 5G wall attenuation, first-principles conservation and scaling equations let you verify claims on the back of a napkin in sixty seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "on-the-back-of-a-napkin",
+      "term": "on the back of a napkin",
+      "forms": [
+        "on the back of a napkin"
+      ],
+      "pos": "idiom",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Fermi Estimation",
+      "ukIpa": "/ɒn ðə ˌbæk əv ə ˈnæp.kɪn/",
+      "usIpa": "/ɑːn ðə ˌbæk əv ə ˈnæp.kɪn/",
+      "enDef": "quickly and roughly calculated using basic principles without specialized tools or spreadsheets",
+      "zhDef": "信手估算（用第一性原理心算或随手纸笔快速验算）",
+      "example": "Conservation of energy lets you debunk implausible gadget claims on the back of a napkin in seconds.",
+      "docQuote": "Whether evaluating residential heat-pump dryers, GaN USB-C chargers, EV winter range loss, camera lens apertures, or 5G wall attenuation, first-principles conservation and scaling equations let you verify claims on the back of a napkin in sixty seconds.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "dissipate",
+      "term": "dissipate",
+      "forms": [
+        "dissipate"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics & Hardware",
+      "ukIpa": "/ˈdɪs.ɪ.peɪt/",
+      "usIpa": "/ˈdɪs.ə.peɪt/",
+      "enDef": "to convert kinetic or electrical energy into dispersed thermal heat and shed it to the surroundings",
+      "zhDef": "耗散；散失（将动能或电能转化为热能散发）",
+      "example": "Doubling vehicle speed quadruples the kinetic energy brake rotors must dissipate during an emergency stop.",
+      "docQuote": "Doubling vehicle speed from $50\\text{ km/h}$ to $100\\text{ km/h}$ quadruples the thermal energy your brake rotors must dissipate and quadruples tire stopping distance.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "impedance",
+      "term": "impedance",
+      "forms": [
+        "Impedance",
+        "impedance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Wave & Circuit Physics",
+      "ukIpa": "/ɪmˈpiː.dəns/",
+      "usIpa": "/ɪmˈpiː.dəns/",
+      "enDef": "the effective opposition a medium or circuit presents to the propagation of an alternating current or wave",
+      "zhDef": "阻抗（介质或电路对交变电流或波动传播的阻碍特性）",
+      "example": "Proper impedance matching on high-speed PCB traces prevents signal reflections from corrupting clock edges.",
+      "docQuote": "3.3 Impedance Matching & Boundary Reflections",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "destructive-interference",
+      "term": "destructive interference",
+      "forms": [
+        "destructive interference"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Wave Optics & Quantum",
+      "ukIpa": "/dɪˈstrʌk.tɪv ˌɪn.təˈfɪə.rəns/",
+      "usIpa": "/dɪˈstrʌk.tɪv ˌɪn.t̬ɚˈfɪr.əns/",
+      "enDef": "the cancellation of two overlapping waves that arrive out of phase so their peaks align with troughs",
+      "zhDef": "相消干涉（两束反相波叠加相互抵消的现象）",
+      "example": "Anti-reflective lens coatings use quarter-wavelength thickness to trigger destructive interference on reflected light.",
+      "docQuote": "Uncoated glass ($n \\approx 1.5$) vs. air ($n \\approx 1.0$) reflects $\\approx 4\\%$ of light per surface; multi-element camera lenses deposit quarter-wavelength anti-reflective coatings ($n_{\\text{coat}} \\approx \\sqrt{n_{\\text{air}} n_{\\text{glass}}}$) so reflected waves cancel via destructive interference.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "lithography",
+      "term": "lithography",
+      "forms": [
+        "Lithography",
+        "lithography"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Semiconductor Manufacturing",
+      "ukIpa": "/lɪˈθɒɡ.rə.fi/",
+      "usIpa": "/lɪˈθɑː.ɡrə.fi/",
+      "enDef": "the optical projection process that patterns nanoscale transistor circuits onto silicon wafers using ultraviolet light",
+      "zhDef": "光刻（利用短波长紫外光在硅晶圆上刻蚀纳米电路的工艺）",
+      "example": "Modern chip lithography uses 13.5 nm extreme ultraviolet light to beat optical diffraction limits.",
+      "docQuote": "Optical microscopes stall around $200\\text{ nm}$; EUV chip lithography uses $13.5\\text{ nm}$ light; electron microscopes use picometer matter waves",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "latent-heat",
+      "term": "latent heat",
+      "forms": [
+        "Latent Heat"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/ˌleɪ.tənt ˈhiːt/",
+      "usIpa": "/ˌleɪ.tənt ˈhiːt/",
+      "enDef": "thermal energy absorbed or released during a phase change (such as boiling or condensing) without changing temperature",
+      "zhDef": "潜热（物质发生相变时吸收或释放但不改变温度的热量）",
+      "example": "Water's huge latent heat of vaporization explains why wet steaks steam at 100 °C instead of browning.",
+      "docQuote": "Latent Heat of Water Vaporization",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "hyperscale",
+      "term": "hyperscale",
+      "forms": [
+        "hyperscale"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Datacenter Infrastructure",
+      "ukIpa": "/ˈhaɪ.pə.skeɪl/",
+      "usIpa": "/ˈhaɪ.pɚ.skeɪl/",
+      "enDef": "operating at massive cloud or AI cluster scale where power delivery and cooling physics dictate architecture",
+      "zhDef": "超大规模的（云与AI算力集群级别的）",
+      "example": "Every hyperscale AI datacenter adopted liquid cooling once rack power exceeded 50 kW.",
+      "docQuote": "That $3,470\\times$ volumetric density ratio is the exact first-principles reason every hyperscale AI datacenter transitioned to liquid cooling once rack power crossed $40\\text{--}50\\text{ kW}$.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "ionizing",
+      "term": "ionizing",
+      "forms": [
+        "ionizing",
+        "Ionizing"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Radiation & Quantum Physics",
+      "ukIpa": "/ˈaɪ.ə.naɪ.zɪŋ/",
+      "usIpa": "/ˈaɪ.ə.naɪ.zɪŋ/",
+      "enDef": "carrying sufficient energy per single photon or particle to knock tightly bound electrons out of atoms or break DNA bonds",
+      "zhDef": "电离的（单光子能量足以击出电子或打断DNA化学键的）",
+      "example": "Wi-Fi photons carry 200,000 times too little energy per photon to count as ionizing radiation.",
+      "docQuote": "Ionizing DNA requires $\\ge 3\\text{--}5\\text{ eV}$ per single photon.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "impulse",
+      "term": "impulse",
+      "forms": [
+        "Impulse"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Classical Mechanics",
+      "ukIpa": "/ˈɪm.pʌls/",
+      "usIpa": "/ˈɪm.pʌls/",
+      "enDef": "the time integral of force acting on a body, equal to the total change in its linear momentum",
+      "zhDef": "冲量（力对时间的积分，等于动量的总变化量）",
+      "example": "Airbags reduce peak crash force by stretching the fixed stopping impulse over a longer collision time.",
+      "docQuote": "Impulse ($\\Delta p = F_{\\text{avg}} \\cdot \\Delta t$)",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "torque",
+      "term": "torque",
+      "forms": [
+        "Torque",
+        "torque"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Rotational Mechanics",
+      "ukIpa": "/tɔːk/",
+      "usIpa": "/tɔːrk/",
+      "enDef": "a twisting or rotational force applied around an axis, measured in newton-meters",
+      "zhDef": "扭矩；力矩（驱动物体绕轴旋转的扭转力）",
+      "example": "Electric traction motors deliver maximum torque instantaneously from zero RPM without a gearbox.",
+      "docQuote": "Torque ($\\tau$, measured in $\\text{N}\\cdot\\text{m}$) is rotational *force*—how hard the wheels twist right now (`shoving you back into your seat at 0 km/h`).",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "viscous",
+      "term": "viscous",
+      "forms": [
+        "viscous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Fluid Dynamics",
+      "ukIpa": "/ˈvɪs.kəs/",
+      "usIpa": "/ˈvɪs.kəs/",
+      "enDef": "exhibiting internal friction and resistance to shear flow in a fluid or gas",
+      "zhDef": "黏性的（流体内部存在剪切摩擦阻力的）",
+      "example": "Because air is viscous near a wing's sharp trailing edge, airflow smoothly leaves the back without whipping around.",
+      "docQuote": "Because air is viscous at the sharp trailing edge (Kutta condition), air cannot whip around the sharp rear edge from bottom to top.",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "camber",
+      "term": "camber",
+      "forms": [
+        "Camber",
+        "camber"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Aerodynamics",
+      "ukIpa": "/ˈkæm.bər/",
+      "usIpa": "/ˈkæm.bɚ/",
+      "enDef": "the slight asymmetric arch or curvature between the upper and lower surfaces of an airplane wing airfoil",
+      "zhDef": "翼型弯度（机翼上下表面之间的不对称弧度）",
+      "example": "Wing camber and positive angle of attack accelerate upper-surface airflow to generate low-pressure suction.",
+      "docQuote": "Instead, a positive angle of attack (`迎角`) + wing camber forces upper-surface air to accelerate dramatically around the leading curve, creating a strong low-pressure suction zone across the top of the wing (contributing ~2/3 of total lift!).",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "downwash",
+      "term": "downwash",
+      "forms": [
+        "Downwash"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "Aerodynamics",
+      "ukIpa": "/ˈdaʊn.wɒʃ/",
+      "usIpa": "/ˈdaʊn.wɑːʃ/",
+      "enDef": "the downward deflection of air pushed behind a lifting wing or rotor in accordance with Newton's third law",
+      "zhDef": "下洗气流（机翼将空气向下偏转产生的反作用升力流）",
+      "example": "Every flying aircraft supports its weight by continuously accelerating a massive column of downwash air.",
+      "docQuote": "2. Downwash Momentum Conservation (Newton's 3rd Law View): Integrating that pressure difference around the wing is mathematically equivalent to the wing deflecting tonnes of air downward (`下洗气流`) every second: $F_{\\text{lift}} = \\dot{m}_{\\text{air}} \\cdot v_{\\text{downwash}}$.",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "turbulent-eddy",
+      "term": "turbulent eddy",
+      "forms": [
+        "turbulent eddies"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Fluid Dynamics",
+      "ukIpa": "/ˈtɜː.bjʊ.lənt ˈed.i/",
+      "usIpa": "/ˈtɝː.bjə.lənt ˈed.i/",
+      "enDef": "a swirling, chaotic vortex formed when smooth boundary-layer airflow separates from a surface",
+      "zhDef": "湍流涡旋（边界层气流脱离翼面后形成的混乱漩涡）",
+      "example": "Exceeding critical angle of attack breaks smooth airflow into turbulent eddies and triggers an aerodynamic stall.",
+      "docQuote": "Exceeding critical angle of attack (`~15°–18°`) causes the boundary layer to detach from the upper wing into chaotic turbulent eddies, collapsing upper-surface suction instantly regardless of airspeed.",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "transitive",
+      "term": "transitive",
+      "forms": [
+        "transitive"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics & Logic",
+      "ukIpa": "/ˈtræn.zə.tɪv/",
+      "usIpa": "/ˈtræn.sə.t̬ɪv/",
+      "enDef": "having the property that if A relates to C and B relates to C, then A must relate identically to B",
+      "zhDef": "传递性的（若 A=C 且 B=C 则 A=B 的关系性质）",
+      "example": "Because thermal equilibrium is transitive, a single thermometer can compare temperatures across distant rooms.",
+      "docQuote": "Thermal equilibrium is transitive ($A \\equiv C$ and $B \\equiv C \\implies A \\equiv B$)",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "refrigerant",
+      "term": "refrigerant",
+      "forms": [
+        "Refrigerant",
+        "refrigerant"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "HVAC & Thermodynamics",
+      "ukIpa": "/rɪˈfrɪdʒ.ər.ənt/",
+      "usIpa": "/rɪˈfrɪdʒ.ɚ.ənt/",
+      "enDef": "a working fluid with a low boiling point circulated through a heat-pump cycle to absorb and release latent heat",
+      "zhDef": "制冷剂；冷媒（在热泵循环中通过相变吸热与放热的工质）",
+      "example": "Flashing liquid refrigerant through an expansion valve drops its temperature below winter outdoor air.",
+      "docQuote": "(1) Cold Low-Pressure Liquid Refrigerant in Outdoor Coil (-5C)<br/>Colder than 5C winter outside air, absorbs 2.8 kWh FREE heat and boils into gas!",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "monopole",
+      "term": "monopole",
+      "forms": [
+        "monopoles"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Electromagnetism",
+      "ukIpa": "/ˈmɒn.ə.pəʊl/",
+      "usIpa": "/ˈmɑː.nə.poʊl/",
+      "enDef": "a hypothetical isolated single north or south magnetic pole without an opposite partner",
+      "zhDef": "磁单极子（孤立存在的单一N极或S极）",
+      "example": "Gauss's law for magnetism states that magnetic field lines always close in loops with zero magnetic monopoles.",
+      "docQuote": "Magnetic field lines always form closed loops—there are no isolated magnetic monopoles (sawing a magnet in half gives two `N-S` magnets)",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "rectify",
+      "term": "rectify",
+      "forms": [
+        "rectify"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Power Electronics",
+      "ukIpa": "/ˈrek.tɪ.faɪ/",
+      "usIpa": "/ˈrek.tə.faɪ/",
+      "enDef": "to convert alternating current (AC) into unidirectional direct current (DC)",
+      "zhDef": "整流（将交流电转换为直流电）",
+      "example": "Switching power supplies rectify 220V mains AC to DC before chopping it at hundreds of kilohertz.",
+      "docQuote": "Modern SMPS (`开关电源`) chargers first rectify `220V 50Hz` AC into DC, then use Gallium Nitride (`GaN`) wide-bandgap transistors (`3.4 eV` bandgap vs `1.1 eV` silicon!) to chop that DC at $300,000\\text{--}1,000,000\\text{ Hz}$!",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "dielectric",
+      "term": "dielectric",
+      "forms": [
+        "dielectric"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Materials & Electromagnetism",
+      "ukIpa": "/ˌdaɪ.ɪˈlek.trɪk/",
+      "usIpa": "/ˌdaɪ.əˈlek.trɪk/",
+      "enDef": "relating to an electrically insulating material that can be polarized by an electric field and absorbs high-frequency radio energy",
+      "zhDef": "介电的；电介质的",
+      "example": "Longer 2.4 GHz radio waves suffer less dielectric absorption in concrete walls than 6 GHz signals.",
+      "docQuote": "Longer wavelengths ($\\lambda = 12.5\\text{ cm}$ at `2.4 GHz` vs $5\\text{ cm}$ at `6 GHz`) diffract better around corners and suffer lower dielectric absorption in reinforced concrete and water—at the cost of narrower channel bandwidth.",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "refraction",
+      "term": "refraction",
+      "forms": [
+        "refraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Optics",
+      "ukIpa": "/rɪˈfræk.ʃən/",
+      "usIpa": "/rɪˈfræk.ʃən/",
+      "enDef": "the bending of a light or wave ray as it crosses a boundary between media with different wave propagation speeds",
+      "zhDef": "折射（光波在不同折射率介质交界处发生偏折的现象）",
+      "example": "Snell's law of refraction governs both camera glass elements and subsea fiber-optic confinement.",
+      "docQuote": "Snell refraction, subsea fiber total internal reflection, camera $f$-stops, and Airy disk diffraction limits;",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "clad",
+      "term": "clad",
+      "forms": [
+        "clad"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Optical Fiber",
+      "ukIpa": "/klæd/",
+      "usIpa": "/klæd/",
+      "enDef": "covered or jacketed with an outer layer of a different material",
+      "zhDef": "包覆；覆盖外层（光纤外围包裹低折射率包层）",
+      "example": "High-index silica cores clad in lower-index glass trap laser pulses via total internal reflection.",
+      "docQuote": "Silica glass has refractive index $n_1 \\approx 1.47$ ($v = c / 1.47 \\approx 204,000\\text{ km/s}$), clad in lower-index glass $n_2 \\approx 1.45$.",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "diffraction",
+      "term": "diffraction",
+      "forms": [
+        "diffraction",
+        "Diffraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Wave Optics",
+      "ukIpa": "/dɪˈfræk.ʃən/",
+      "usIpa": "/dɪˈfræk.ʃən/",
+      "enDef": "the spreading and interference of light or other waves when passing through a narrow opening or past an edge",
+      "zhDef": "衍射（光波穿过狭缝或小光圈时发生扩散干涉的现象）",
+      "example": "Fraunhofer diffraction blurs small-sensor smartphone photos if the lens aperture is stopped down too far.",
+      "docQuote": "Because light is a wave, squeezing light through a tiny aperture causes Fraunhofer diffraction, smearing every crisp point into a bullseye Airy Disk of diameter $d_{\\text{Airy}} = 2.44 \\lambda N$ (where $N$ is the $f$-number).",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "doping",
+      "term": "doping",
+      "forms": [
+        "Doping"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Semiconductors",
+      "ukIpa": "/ˈdəʊ.pɪŋ/",
+      "usIpa": "/ˈdoʊ.pɪŋ/",
+      "enDef": "the intentional introduction of trace impurity atoms into pure crystal silicon to create excess electrons (N-type) or holes (P-type)",
+      "zhDef": "掺杂（在纯硅晶体中掺入微量杂质原子以调节导电性）",
+      "example": "Precision phosphorus and boron doping turns insulating quartz silicon into N-type and P-type transistor regions.",
+      "docQuote": "Impurity Doping (1 part per million!)<br/>N-Type (+Phosphorus, 5e- = Free Electrons)<br/>P-Type (+Boron, 3e- = Positive Holes)",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "band-gap",
+      "term": "band gap",
+      "forms": [
+        "Band Gap",
+        "bandgap"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Solid-State Physics",
+      "ukIpa": "/ˈbænd ɡæp/",
+      "usIpa": "/ˈbænd ɡæp/",
+      "enDef": "the forbidden energy range in a solid crystal between the valence band and conduction band that electrons must cross to conduct electricity",
+      "zhDef": "带隙（半导体中价带与导带之间电子必须跃迁的禁带能量差）",
+      "example": "Gallium nitride's wide 3.4 eV band gap lets GaN chargers switch at much higher voltages and frequencies than silicon.",
+      "docQuote": "Pure Crystal Silicon (4 Valence Electrons)<br/>1.12 eV Band Gap — Insulator at Low V",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "inertial",
+      "term": "inertial",
+      "forms": [
+        "inertial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Special Relativity",
+      "ukIpa": "/ɪˈnɜː.ʃəl/",
+      "usIpa": "/ɪˈnɝː.ʃəl/",
+      "enDef": "moving at constant velocity without acceleration so Newton's first law holds",
+      "zhDef": "惯性的（作匀速直线运动、无加速参考系效应的）",
+      "example": "Every inertial observer measures the exact same vacuum speed of light regardless of relative motion.",
+      "docQuote": "Every inertial observer measures the exact same speed of light $c = 299,792,458\\text{ m/s}$ in vacuum, regardless of how fast they or the flashlight are moving.",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "time-dilation",
+      "term": "time dilation",
+      "forms": [
+        "Time Dilation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Relativity",
+      "ukIpa": "/ˈtaɪm daɪˌleɪ.ʃən/",
+      "usIpa": "/ˈtaɪm daɪˌleɪ.ʃən/",
+      "enDef": "the physical slowing of a clock's tick rate when moving rapidly relative to an observer or sitting deeper in a gravitational well",
+      "zhDef": "时间膨胀（高速运动或强引力场中时钟走时变慢的相对论效应）",
+      "example": "Both kinematic and gravitational time dilation must be corrected daily for GPS satellites to stay accurate.",
+      "docQuote": "Time Dilation via a Simple Pythagorean Triangle: Imagine a photon bouncing vertically up and down between two mirrors height $L$ apart inside a moving train ($v$).",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "geodesic",
+      "term": "geodesic",
+      "forms": [
+        "geodesics"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "General Relativity",
+      "ukIpa": "/ˌdʒiː.əʊˈdes.ɪk/",
+      "usIpa": "/ˌdʒiː.oʊˈdes.ɪk/",
+      "enDef": "the straightest possible path through curved spacetime followed by freely falling bodies and light rays",
+      "zhDef": "测地线（弯曲时空中的最短/最直自由落体轨迹）",
+      "example": "Orbiting planets and starlight follow geodesics shaped by mass-energy curving four-dimensional spacetime.",
+      "docQuote": "In 1915, Einstein realized gravity is not an invisible tether pulling across empty space—mass-energy curves the geometry of 4D spacetime itself, and planets/photons simply follow the straightest possible paths (geodesics) through curved spacetime.",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "triangulate",
+      "term": "triangulate",
+      "forms": [
+        "triangulate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "Navigation & Geometry",
+      "ukIpa": "/traɪˈæŋ.ɡjʊ.leɪt/",
+      "usIpa": "/traɪˈæŋ.ɡjə.leɪt/",
+      "enDef": "to determine an exact position in space by measuring distances or arrival times from multiple reference satellites or beacons",
+      "zhDef": "三角定位（利用多个信标的距离或时间差确定精确位置）",
+      "example": "Your phone needs nanosecond-accurate satellite clocks to triangulate your street corner within three meters.",
+      "docQuote": "To triangulate your street corner within $3\\text{ meters}$, receiver timing must stay accurate to $10\\text{ nanoseconds}$ ($3\\text{ m} / 0.3\\text{ m/ns}$).",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "detune",
+      "term": "detune",
+      "forms": [
+        "detune"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "technical",
+      "domain": "RF & Precision Timing",
+      "ukIpa": "/ˌdiːˈtjuːn/",
+      "usIpa": "/ˌdiːˈtuːn/",
+      "enDef": "to deliberately shift an oscillator or resonant circuit slightly off a target frequency",
+      "zhDef": "失谐微调（预先故意偏调晶振频率以抵消运行漂移）",
+      "example": "Engineers detune GPS master oscillators slightly downward before launch so orbital time dilation puts them on frequency.",
+      "docQuote": "Engineers physically detune satellite `10.23 MHz` master oscillators downward to `10.22999999543 MHz` before launch so orbit brings them onto exact Earth resonance!",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "duality",
+      "term": "duality",
+      "forms": [
+        "Duality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Quantum Mechanics & Signal Processing",
+      "ukIpa": "/djuːˈæl.ə.ti/",
+      "usIpa": "/duːˈæl.ə.t̬i/",
+      "enDef": "the fundamental equivalence between two complementary mathematical descriptions such as position and spatial frequency",
+      "zhDef": "对偶性（时间/空间域与频率/动量域之间互补等价的数学性质）",
+      "example": "Heisenberg's uncertainty relation is a direct consequence of Fourier duality between position and momentum.",
+      "docQuote": "2. Heisenberg Uncertainty ($\\Delta x \\cdot \\Delta p \\ge \\frac{\\hbar}{2}$) Is Pure Fourier Duality:",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "superpose",
+      "term": "superpose",
+      "forms": [
+        "superposing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Waves & Quantum Physics",
+      "ukIpa": "/ˌsuː.pəˈpəʊz/",
+      "usIpa": "/ˌsuː.pɚˈpoʊz/",
+      "enDef": "to add two or more wavefunctions or oscillation modes linearly together in the same region of space",
+      "zhDef": "叠加（将多个波函数或振动模式线性相加）",
+      "example": "Confining a particle tightly in space requires superposing a broad spectrum of momentum waves.",
+      "docQuote": "Because momentum *is* spatial wave frequency ($p = \\hbar k$), localizing a particle tightly in space ($\\Delta x \\to 0$) mathematically requires superposing a wide spread of momenta ($\\Delta p \\to \\infty$)!",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "decoherence",
+      "term": "decoherence",
+      "forms": [
+        "Decoherence",
+        "decoherence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Quantum Mechanics",
+      "ukIpa": "/ˌdiː.kəʊˈhɪə.rəns/",
+      "usIpa": "/ˌdiː.koʊˈhɪr.əns/",
+      "enDef": "the irreversible loss of quantum phase relationships when a system entangles with a surrounding thermal environment",
+      "zhDef": "退相干（量子态与环境热纠缠导致相位相干性不可逆丧失的过程）",
+      "example": "Quantum measurement is physical decoherence with ambient photons or air molecules, not human consciousness.",
+      "docQuote": "3. \"Observation\" Means Thermal Decoherence, Never Human Consciousness:",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "nucleosynthesis",
+      "term": "nucleosynthesis",
+      "forms": [
+        "Nucleosynthesis"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "scientific",
+      "domain": "Astrophysics & Cosmology",
+      "ukIpa": "/ˌnjuː.kli.əʊˈsɪn.θə.sɪs/",
+      "usIpa": "/ˌnuː.kli.oʊˈsɪn.θə.sɪs/",
+      "enDef": "the creation of new atomic nuclei from pre-existing protons and neutrons in the Big Bang or inside stars",
+      "zhDef": "核合成（宇宙大爆炸或恒星内部聚变生成新原子核的过程）",
+      "example": "Big Bang nucleosynthesis forged hydrogen and helium, while stellar cores cooked carbon, oxygen, and silicon.",
+      "docQuote": "Minutes `0 to 20` (`13.8 Billion Years Ago` — Big Bang Nucleosynthesis): Forged virtually all Hydrogen (`H`) and Helium (`He`)—leaving behind the Cosmic Microwave Background (`CMB`), cooled by cosmic expansion to $2.725\\text{ K}$ across the entire sky.",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "repulsion",
+      "term": "repulsion",
+      "forms": [
+        "repulsion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Nuclear & Electrostatic Physics",
+      "ukIpa": "/rɪˈpʌl.ʃən/",
+      "usIpa": "/rɪˈpʌl.ʃən/",
+      "enDef": "the outward force pushing two like-charged particles or poles apart",
+      "zhDef": "排斥力（同种电荷或磁极之间的推开作用力）",
+      "example": "Quantum tunneling lets solar protons fuse despite intense electrostatic Coulomb repulsion.",
+      "docQuote": "Climbing *up* the curve from light Hydrogen $\\to$ Helium (Nuclear Fusion `核聚变` in the Sun—enabled by quantum tunneling allowing protons at $1.5 \\times 10^7\\text{ K}$ to tunnel past Coulomb repulsion!) releases massive energy, AND sliding *down* toward Iron from heavy Uranium-235 (Nuclear Fission `核裂变` in power reactors) also releases massive energy!",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "fission",
+      "term": "fission",
+      "forms": [
+        "Fission"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Nuclear Physics",
+      "ukIpa": "/ˈfɪʃ.ən/",
+      "usIpa": "/ˈfɪʃ.ən/",
+      "enDef": "the splitting of a heavy atomic nucleus such as uranium-235 into lighter nuclei, releasing binding energy",
+      "zhDef": "核裂变（重原子核分裂为较轻原子核并释放能量的过程）",
+      "example": "Nuclear fission power plants harvest energy by splitting heavy uranium nuclei toward the iron-56 stability peak.",
+      "docQuote": "Climbing *up* the curve from light Hydrogen $\\to$ Helium (Nuclear Fusion `核聚变` in the Sun—enabled by quantum tunneling allowing protons at $1.5 \\times 10^7\\text{ K}$ to tunnel past Coulomb repulsion!) releases massive energy, AND sliding *down* toward Iron from heavy Uranium-235 (Nuclear Fission `核裂变` in power reactors) also releases massive energy!",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "fusion",
+      "term": "fusion",
+      "forms": [
+        "Fusion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "scientific",
+      "domain": "Nuclear & Astrophysics",
+      "ukIpa": "/ˈfjuː.ʒən/",
+      "usIpa": "/ˈfjuː.ʒən/",
+      "enDef": "the combining of two light atomic nuclei into a heavier nucleus, releasing enormous binding energy",
+      "zhDef": "核聚变（轻原子核聚合成较重原子核并释放巨大能量的过程）",
+      "example": "Solar fusion converts hydrogen into helium at 15 million Kelvin in the Sun's core.",
+      "docQuote": "Climbing *up* the curve from light Hydrogen $\\to$ Helium (Nuclear Fusion `核聚变` in the Sun—enabled by quantum tunneling allowing protons at $1.5 \\times 10^7\\text{ K}$ to tunnel past Coulomb repulsion!) releases massive energy, AND sliding *down* toward Iron from heavy Uranium-235 (Nuclear Fission `核裂变` in power reactors) also releases massive energy!",
+      "sourceModule": "03-RELATIVITY-QUANTUM-AND-COSMOLOGY-INTUITION"
+    },
+    {
+      "id": "inversion-channel",
+      "term": "inversion channel",
+      "forms": [
+        "inversion channel"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "technical",
+      "domain": "CMOS Transistors",
+      "ukIpa": "/ɪnˈvɜː.ʃən ˈtʃæn.əl/",
+      "usIpa": "/ɪnˈvɝː.ʒən ˈtʃæn.əl/",
+      "enDef": "a thin conductive layer of charge carriers induced beneath a MOSFET gate when sufficient voltage is applied",
+      "zhDef": "反型沟道（MOSFET 栅极加压后在绝缘层下感应出的导电通道）",
+      "example": "Applying voltage to the insulated gate pulls an inversion channel between source and drain without steady gate current.",
+      "docQuote": "Voltage on insulated Gate pulls conductive inversion channel<br/>between Source and Drain with near-zero steady current!",
+      "sourceModule": "02-ELECTROMAGNETISM-OPTICS-AND-SEMICONDUCTORS"
+    },
+    {
+      "id": "substation",
+      "term": "substation",
+      "forms": [
+        "substations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Power Infrastructure",
+      "ukIpa": "/ˈsʌbˌsteɪ.ʃən/",
+      "usIpa": "/ˈsʌbˌsteɪ.ʃən/",
+      "enDef": "an electrical facility with high-voltage transformers that steps transmission power up or down for local distribution",
+      "zhDef": "变电站（负责高压输电与低压配电转换的电力设施）",
+      "example": "Frontier AI training clusters are increasingly bottlenecked by utility substations and heat rejection.",
+      "docQuote": "You immediately grasp why CPU clock frequencies hit a wall around $4\\text{--}5\\text{ GHz}$ in 2005 ($P_{\\text{dyn}} = \\alpha C V^2 f$), why 2 nm chips battle quantum tunneling leakage, and why AI training clusters are fundamentally constrained by transformer substations and liquid-cooling heat rejection.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "crumple-zone",
+      "term": "crumple zone",
+      "forms": [
+        "Crumple Zones",
+        "crumple zone"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "technical",
+      "domain": "Mechanical Safety",
+      "ukIpa": "/ˈkrʌm.pəl ˌzəʊn/",
+      "usIpa": "/ˈkrʌm.pəl ˌzoʊn/",
+      "enDef": "a structural section of a vehicle engineered to deform plastically during a collision to extend stopping time and cut peak force",
+      "zhDef": "溃缩吸能区（汽车碰撞时通过可控变形延长减速时间以降低峰值冲击力的结构）",
+      "example": "A well-designed crumple zone reduces peak organ deceleration by an order of magnitude during a highway crash.",
+      "docQuote": "Extending deceleration time $\\Delta t$ from $10\\text{ ms}$ (hitting rigid steel) to $120\\text{ ms}$ (crumple zone + airbag) cuts peak lethal force $F$ on your organs by $12\\times$!",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "perpetual-motion",
+      "term": "perpetual motion",
+      "forms": [
+        "Perpetual Motion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "scientific",
+      "domain": "Thermodynamics",
+      "ukIpa": "/pəˌpetʃ.u.əl ˈməʊ.ʃən/",
+      "usIpa": "/pɚˌpetʃ.u.əl ˈmoʊ.ʃən/",
+      "enDef": "the impossible hypothetical operation of a machine that produces useful work indefinitely without external energy input",
+      "zhDef": "永动机（违背热力学第一或第二定律的幻想装置）",
+      "example": "Conservation of energy rules out perpetual motion of the first kind in any closed physical ledger.",
+      "docQuote": "No Perpetual Motion of the 1st Kind: You can convert electrical, kinetic, chemical, and thermal energy, never create it from `0`",
+      "sourceModule": "01-MECHANICS-THERMODYNAMICS-AND-ENERGY"
+    },
+    {
+      "id": "irreducible",
+      "term": "irreducible",
+      "forms": [
+        "irreducible"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "First-Principles Reasoning",
+      "ukIpa": "/ˌɪr.ɪˈdjuː.sə.bəl/",
+      "usIpa": "/ˌɪr.ɪˈduː.sə.bəl/",
+      "enDef": "impossible to simplify or break down into any more fundamental components",
+      "zhDef": "不可再简化的；最本质的",
+      "example": "First-principles engineering strips away industry habits down to irreducible physical laws.",
+      "docQuote": "First-principles reasoning decomposes a system down to its irreducible physical truths—mass, energy, momentum, charge, band gaps, and Carnot limits—and asks what the laws of nature actually permit vs. what is merely a temporary manufacturing bottleneck.",
+      "sourceModule": "00-README"
+    }
+  ]
+}

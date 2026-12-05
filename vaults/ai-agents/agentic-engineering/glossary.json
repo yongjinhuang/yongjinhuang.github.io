@@ -1,0 +1,848 @@
+{
+  "category": "agentic-engineering",
+  "title": "Agentic Engineering Glossary",
+  "description": "Cambridge-grade bilingual lexicon of agent architectures, tool schemas, hierarchical memory, deliberative planning, multi-agent orchestration, reliability guardrails, and coding agents.",
+  "entries": [
+    {
+      "id": "whiteboard",
+      "term": "whiteboard",
+      "forms": [
+        "whiteboard"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Engineering Practice",
+      "ukIpa": "/ˈwaɪt.bɔːd/",
+      "usIpa": "/ˈwaɪt.bɔːrd/",
+      "enDef": "to sketch and explain a system architecture clearly on a board during design reviews or technical interviews",
+      "zhDef": "在白板上推演绘制（在架构评审或技术面试中清晰画出并阐述系统拓扑）",
+      "example": "Every pattern in this guide is concrete enough to whiteboard in a staff systems interview.",
+      "docQuote": "Every topic emphasizes patterns you can whiteboard, code you can write, trade-offs you can articulate, and real-world failure modes you should anticipate.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "articulate",
+      "term": "articulate",
+      "forms": [
+        "articulate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Engineering Practice",
+      "ukIpa": "/ɑːˈtɪk.jə.leɪt/",
+      "usIpa": "/ɑːrˈtɪk.jə.leɪt/",
+      "enDef": "to express complex architectural trade-offs and design rationales clearly and precisely",
+      "zhDef": "清晰阐述（条理分明地表达复杂技术权衡与设计依据）",
+      "example": "Strong candidates can articulate why a stateless loop fails for multi-day approvals.",
+      "docQuote": "Every topic emphasizes patterns you can whiteboard, code you can write, trade-offs you can articulate, and real-world failure modes you should anticipate.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "build-vs-buy",
+      "term": "build-vs-buy",
+      "forms": [
+        "build-vs-buy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Engineering Practice",
+      "ukIpa": "/ˈbɪld ˌvɜː.səs ˈbaɪ/",
+      "usIpa": "/ˈbɪld ˌvɝː.səs ˈbaɪ/",
+      "enDef": "the strategic architectural decision of whether to implement custom agent infrastructure in-house or adopt a third-party framework or managed service",
+      "zhDef": "自研与采购权衡（决定核心组件是自行开发还是选用现成框架或托管服务）",
+      "example": "Tech leads must evaluate build-vs-buy trade-offs before committing to a heavy orchestration framework.",
+      "docQuote": "- Tech leads evaluating agent frameworks and making build-vs-buy decisions",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "interleave",
+      "term": "interleave",
+      "forms": [
+        "interleaves",
+        "interleaving"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Agent Architectures",
+      "ukIpa": "/ˌɪn.təˈliːv/",
+      "usIpa": "/ˌɪn.t̬ɚˈliːv/",
+      "enDef": "to alternate two distinct activities—such as chain-of-thought reasoning and external tool execution—step by step",
+      "zhDef": "交替穿插（将逐步推理与工具执行动作按回合交替衔接）",
+      "example": "ReAct interleaves explicit thought traces with concrete tool calls and environment observations.",
+      "docQuote": "**ReAct** (Reasoning + Acting) interleaves chain-of-thought reasoning with",
+      "sourceModule": "01-AGENT-ARCHITECTURES"
+    },
+    {
+      "id": "intercept",
+      "term": "intercept",
+      "forms": [
+        "intercepts"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Tool Design & MCP",
+      "ukIpa": "/ˌɪn.təˈsept/",
+      "usIpa": "/ˌɪn.t̬ɚˈsept/",
+      "enDef": "to catch and inspect a structured tool-call request emitted by the model before dispatching it to an external executor",
+      "zhDef": "拦截捕获（在模型输出结构化工具调用请求后、实际执行前由宿主程序接管校验）",
+      "example": "The application runtime intercepts every tool_use block, enforces permissions, and returns the result.",
+      "docQuote": "itself -- it produces a structured request that your application intercepts,",
+      "sourceModule": "02-TOOL-DESIGN"
+    },
+    {
+      "id": "hallucinated",
+      "term": "hallucinate",
+      "forms": [
+        "hallucinated",
+        "hallucinate"
+      ],
+      "pos": "verb [T/I]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Reliability & Guardrails",
+      "ukIpa": "/həˈluː.sɪ.neɪt/",
+      "usIpa": "/həˈluː.sə.neɪt/",
+      "enDef": "to fabricate nonexistent tool names, parameters, facts, or citations with confident fluency",
+      "zhDef": "产生幻觉；虚构（模型自信地编造不存在的工具名、参数字段或事实）",
+      "example": "Ambiguous JSON schemas cause models to hallucinate unsupported optional parameters.",
+      "docQuote": "provide correct arguments. A poorly designed schema leads to hallucinated",
+      "sourceModule": "02-TOOL-DESIGN"
+    },
+    {
+      "id": "registry",
+      "term": "registry",
+      "forms": [
+        "registry",
+        "Registries"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Tool Design & MCP",
+      "ukIpa": "/ˈredʒ.ɪ.stri/",
+      "usIpa": "/ˈredʒ.ə.stri/",
+      "enDef": "a centralized catalog managing tool schemas, versions, access permissions, and lifecycle metadata",
+      "zhDef": "注册中心；目录库（集中管理所有工具定义、版本与权限策略的目录服务）",
+      "example": "A centralized tool registry enables dynamic loading without bloating every prompt.",
+      "docQuote": "A tool registry is a centralized catalog that manages tool definitions,",
+      "sourceModule": "02-TOOL-DESIGN"
+    },
+    {
+      "id": "stateless",
+      "term": "stateless",
+      "forms": [
+        "stateless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & State",
+      "ukIpa": "/ˈsteɪt.ləs/",
+      "usIpa": "/ˈsteɪt.ləs/",
+      "enDef": "retaining no memory of past interactions between separate invocations unless state is explicitly passed in",
+      "zhDef": "无状态的（每次请求彼此独立，除非显式传入上下文否则不保留历史记忆的）",
+      "example": "Because LLMs are stateless functions, the harness must supply conversation and working memory on every turn.",
+      "docQuote": "Large language models are **stateless functions**. Every call to an LLM is independent -- it has no memory of previous interactions unless you explicitly provide that context.",
+      "sourceModule": "03-MEMORY-STATE"
+    },
+    {
+      "id": "degradation",
+      "term": "degradation",
+      "forms": [
+        "degradation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Memory & State",
+      "ukIpa": "/ˌdeɡ.rəˈdeɪ.ʃən/",
+      "usIpa": "/ˌdeɡ.rəˈdeɪ.ʃən/",
+      "enDef": "a progressive decline in attention, recall, or reasoning quality as context length or system load increases",
+      "zhDef": "退化；衰减（随上下文拉长导致模型对中段信息注意力下降的现象）",
+      "example": "Attention degradation in the middle of huge prompts makes selective retention essential.",
+      "docQuote": "3. **Attention degradation** -- models struggle with information in the middle of long contexts (\"lost in the middle\" problem)",
+      "sourceModule": "03-MEMORY-STATE"
+    },
+    {
+      "id": "selective-retention",
+      "term": "selective retention",
+      "forms": [
+        "Selective Retention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & State",
+      "ukIpa": "/sɪˈlek.tɪv rɪˈten.ʃən/",
+      "usIpa": "/sɪˈlek.tɪv rɪˈten.ʃən/",
+      "enDef": "deliberately keeping high-signal messages and key decisions in context while dropping noisy or obsolete turns",
+      "zhDef": "选择性保留（在上下文窗口受限时保留高价值决策记录并剔除低价值噪声）",
+      "example": "Selective retention keeps architectural decisions pinned while pruning verbose raw file dumps.",
+      "docQuote": "**2. Selective Retention** -- Keep high-value messages, drop low-value ones.",
+      "sourceModule": "03-MEMORY-STATE"
+    },
+    {
+      "id": "episodic-memory",
+      "term": "episodic memory",
+      "forms": [
+        "Episodic memory"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & State",
+      "ukIpa": "/ˌep.ɪˈsɒd.ɪk ˈmem.ər.i/",
+      "usIpa": "/ˌep.ɪˈsɑː.dɪk ˈmem.ɚ.i/",
+      "enDef": "long-term storage of specific past task runs, outcomes, and failure lessons so an agent learns from experience",
+      "zhDef": "情景记忆（记录过往具体任务执行经历、成功路径与失败教训的长期记忆）",
+      "example": "Episodic memory lets a support agent recall how a similar billing bug was resolved last month.",
+      "docQuote": "Episodic memory stores **specific past experiences** -- what happened during previous tasks, what worked, and what failed. It enables the agent to learn from its own history.",
+      "sourceModule": "03-MEMORY-STATE"
+    },
+    {
+      "id": "procedural-memory",
+      "term": "procedural memory",
+      "forms": [
+        "Procedural memory"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Memory & State",
+      "ukIpa": "/prəˈsiː.dʒər.əl ˈmem.ər.i/",
+      "usIpa": "/prəˈsiː.dʒɚ.əl ˈmem.ɚ.i/",
+      "enDef": "stored know-how, reusable skills, and proven tool-usage workflows that guide how an agent executes recurring tasks",
+      "zhDef": "程序性记忆（沉淀“如何操作”的可复用技能、工具组合习惯与成功策略）",
+      "example": "Saving verified migration steps into procedural memory turns one-off fixes into repeatable skills.",
+      "docQuote": "Procedural memory captures **how to do things** -- learned skills, tool usage patterns, and successful strategies that the agent can reuse.",
+      "sourceModule": "03-MEMORY-STATE"
+    },
+    {
+      "id": "reactive",
+      "term": "reactive",
+      "forms": [
+        "reactive",
+        "Reactive"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/riˈæk.tɪv/",
+      "usIpa": "/riˈæk.tɪv/",
+      "enDef": "responding immediately to the current observation without constructing an explicit multi-step plan or world model",
+      "zhDef": "反应式的（仅针对当前输入即时响应，缺乏全局规划与内部状态建模的）",
+      "example": "Purely reactive agents work for single-step lookups but thrash on multi-dependency migrations.",
+      "docQuote": "**Reactive agents** respond directly to inputs without maintaining an internal model of the world. They work well for simple, stateless tasks but fail on multi-step problems.",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "deliberative",
+      "term": "deliberative",
+      "forms": [
+        "deliberative",
+        "Deliberative"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/dɪˈlɪb.ər.ə.tɪv/",
+      "usIpa": "/dɪˈlɪb.ər.ə.t̬ɪv/",
+      "enDef": "explicitly formulating subgoals, anticipating obstacles, and evaluating alternatives before taking action",
+      "zhDef": "审慎规划式的（在行动前先拆解子目标、预判障碍并动态调整计划的）",
+      "example": "Deliberative agents build an explicit dependency graph before editing database schemas.",
+      "docQuote": "**Deliberative agents** build an internal plan before acting. They reason about goals, break them into subgoals, anticipate obstacles, and adjust plans dynamically.",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "elicit",
+      "term": "elicit",
+      "forms": [
+        "elicits"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/ɪˈlɪs.ɪt/",
+      "usIpa": "/ɪˈlɪs.ɪt/",
+      "enDef": "to draw out structured intermediate reasoning or latent capabilities from a model through careful prompting",
+      "zhDef": "激发；引导输出（通过提示词诱导模型展现出分步推理能力）",
+      "example": "Chain-of-thought prompting elicits intermediate derivations before the model commits to a final answer.",
+      "docQuote": "Chain-of-Thought prompting elicits step-by-step reasoning from an LLM before arriving at a final answer. Rather than jumping to a conclusion, the model \"shows its work.\"",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "pruning",
+      "term": "prune",
+      "forms": [
+        "pruning"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/pruːn/",
+      "usIpa": "/pruːn/",
+      "enDef": "to discard unpromising or dead-end branches early during tree or graph search",
+      "zhDef": "剪枝（在树搜索或推理分支中尽早剔除低概率或无效路径以节省算力）",
+      "example": "Scoring candidate paths early and pruning weak branches keeps Tree-of-Thought search tractable.",
+      "docQuote": "Tree-of-Thought extends CoT by exploring **multiple reasoning paths** simultaneously, evaluating them, and pruning unpromising branches. Think of it as a search tree over thought sequences.",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "converge",
+      "term": "converge",
+      "forms": [
+        "converge"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/kənˈvɜːdʒ/",
+      "usIpa": "/kənˈvɝːdʒ/",
+      "enDef": "to come together from separate parallel exploration paths into a single unified conclusion or state",
+      "zhDef": "收敛；汇合（多条并行探索分支最终合并得出统一结论）",
+      "example": "Graph-of-Thought lets independent verification branches converge into one synthesized patch.",
+      "docQuote": "Graph-of-Thought (GoT) extends ToT by allowing **non-linear reasoning**: thoughts can merge, reference earlier thoughts, form cycles, and create parallel branches that later converge.",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "decomposition",
+      "term": "decomposition",
+      "forms": [
+        "decomposition",
+        "decompose"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Planning & Reasoning",
+      "ukIpa": "/ˌdiː.kɒm.pəˈzɪʃ.ən/",
+      "usIpa": "/ˌdiː.kɑːm.pəˈzɪʃ.ən/",
+      "enDef": "breaking a large, complex goal down into a hierarchy of smaller, independently solvable subtasks",
+      "zhDef": "任务分解（将复杂宏大目标拆解为可独立求解的层级子任务）",
+      "example": "Clean task decomposition allows a supervisor agent to parallelize independent file reviews.",
+      "docQuote": "Task decomposition breaks a complex goal into a hierarchy of manageable subtasks. This is the foundation of planning in agent systems.",
+      "sourceModule": "04-PLANNING-REASONING"
+    },
+    {
+      "id": "supervisor",
+      "term": "supervisor",
+      "forms": [
+        "supervisor",
+        "supervisor-worker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "architecture",
+      "domain": "Multi-Agent Orchestration",
+      "ukIpa": "/ˈsuː.pə.vaɪ.zər/",
+      "usIpa": "/ˈsuː.pɚ.vaɪ.zɚ/",
+      "enDef": "a central orchestrating agent that breaks down incoming requests, delegates subtasks to specialist workers, and synthesizes final outputs",
+      "zhDef": "主管智能体（负责拆解任务、向专职子智能体派发工作并汇总结果的中心编排者）",
+      "example": "In a supervisor-worker topology, only the supervisor holds the user-facing conversation state.",
+      "docQuote": "The most common multi-agent architecture. A central supervisor agent receives tasks, decomposes them, delegates to specialist workers, and synthesizes results.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "delegate",
+      "term": "delegate",
+      "forms": [
+        "delegates",
+        "delegation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Multi-Agent Orchestration",
+      "ukIpa": "/ˈdel.ɪ.ɡeɪt/",
+      "usIpa": "/ˈdel.ə.ɡeɪt/",
+      "enDef": "to assign a bounded subtask and minimal context to a specialized subagent",
+      "zhDef": "委派；下放（将边界清晰的子任务连同最小必要上下文交由专用子智能体执行）",
+      "example": "Delegating repository search to a subagent keeps raw grep output out of the main window.",
+      "docQuote": "A central supervisor agent receives tasks, decomposes them, delegates to specialist workers, and synthesizes results.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "synthesize",
+      "term": "synthesize",
+      "forms": [
+        "synthesizes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Multi-Agent Orchestration",
+      "ukIpa": "/ˈsɪn.θə.saɪz/",
+      "usIpa": "/ˈsɪn.θə.saɪz/",
+      "enDef": "to combine partial findings from multiple workers or sources into a coherent, unified response",
+      "zhDef": "综合；整合（将多个子智能体的局部产出融合为完整连贯的最终结论）",
+      "example": "The orchestrator synthesizes security, database, and API findings into a single migration plan.",
+      "docQuote": "A central supervisor agent receives tasks, decomposes them, delegates to specialist workers, and synthesizes results.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "handoff",
+      "term": "handoff",
+      "forms": [
+        "handoff",
+        "Handoff",
+        "Handoffs",
+        "handoffs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Multi-Agent Orchestration",
+      "ukIpa": "/ˈhænd.ɒf/",
+      "usIpa": "/ˈhænd.ɑːf/",
+      "enDef": "the transfer of execution control and relevant conversation context from one agent to another",
+      "zhDef": "交接；控制权移交（一个智能体将执行权与上下文正式移交给另一个专职智能体）",
+      "example": "Tracking handoff chains prevents circular A-to-B-to-A loops in decentralized swarms.",
+      "docQuote": "3. **Handoff cycle detection**: Track the handoff chain (A->B->C->A). If we see the same agent appear twice in the last K handoffs without new work being done, break the cycle.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "adversarial-collaboration",
+      "term": "adversarial",
+      "forms": [
+        "adversarial"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Multi-Agent Orchestration",
+      "ukIpa": "/ˌæd.vəˈseə.ri.əl/",
+      "usIpa": "/ˌæd.vɚˈser.i.əl/",
+      "enDef": "structured around constructive opposition—such as a critic agent actively hunting flaws in a coder agent's output",
+      "zhDef": "对抗式的（通过引入持批判立场的审查者与生成者相互博弈来提升质量的）",
+      "example": "Separating implementer and critic into adversarial roles eliminates self-confirmation bias.",
+      "docQuote": "Agents critique each other's outputs to improve quality. Inspired by \"society of mind\" and adversarial collaboration.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "backstop",
+      "term": "backstop",
+      "forms": [
+        "backstop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Reliability & Guardrails",
+      "ukIpa": "/ˈbæk.stɒp/",
+      "usIpa": "/ˈbæk.stɑːp/",
+      "enDef": "a final, non-negotiable safety limit that guarantees termination even if higher-level heuristics fail",
+      "zhDef": "兜底防线；最终保险（在所有软性启发式检测失效时强制兜底终止的硬性上限）",
+      "example": "A hard global turn limit serves as the ultimate backstop against runaway multi-agent loops.",
+      "docQuote": "1. **Global turn limit**: Hard cap on total agent invocations (e.g., 50 turns total across all agents). This is the backstop that guarantees termination.",
+      "sourceModule": "05-MULTI-AGENT-ORCHESTRATION"
+    },
+    {
+      "id": "fault-tolerance",
+      "term": "fault tolerance",
+      "forms": [
+        "Fault tolerance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agent Frameworks",
+      "ukIpa": "/ˈfɔːlt ˌtɒl.ər.əns/",
+      "usIpa": "/ˈfɑːlt ˌtɑːl.ər.əns/",
+      "enDef": "the ability of an agent runtime to recover from node failures and retry failed steps without repeating completed work",
+      "zhDef": "容错能力（系统在局部节点故障时能安全重试失败步骤而不重复执行已成功节点的特性）",
+      "example": "Persisting graph checkpoints in Postgres provides true fault tolerance across worker restarts.",
+      "docQuote": "- **Fault tolerance**: Failed nodes can be retried without re-running successful ones",
+      "sourceModule": "06-AGENT-FRAMEWORKS"
+    },
+    {
+      "id": "time-travel-debugging",
+      "term": "time-travel debugging",
+      "forms": [
+        "Time-travel debugging"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agent Frameworks",
+      "ukIpa": "/ˈtaɪm ˌtræv.əl diːˈbʌɡ.ɪŋ/",
+      "usIpa": "/ˈtaɪm ˌtræv.əl diːˈbʌɡ.ɪŋ/",
+      "enDef": "rolling back a stateful agent execution to any prior checkpoint to inspect state or replay with a modified branch",
+      "zhDef": "时间旅行调试（回溯至任意历史检查点状态并从该处重放分叉以定位问题）",
+      "example": "Time-travel debugging lets engineers reproduce step-12 reasoning errors without re-running steps 1 through 11.",
+      "docQuote": "- **Time-travel debugging**: Roll back to any prior state and replay",
+      "sourceModule": "06-AGENT-FRAMEWORKS"
+    },
+    {
+      "id": "battle-tested",
+      "term": "battle-tested",
+      "forms": [
+        "battle-tested"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Agent Frameworks",
+      "ukIpa": "/ˈbæt.əl ˌtes.tɪd/",
+      "usIpa": "/ˈbæt̬.əl ˌtes.tɪd/",
+      "enDef": "proven reliable through extensive real-world production usage under demanding conditions",
+      "zhDef": "久经实战检验的（已在真实大规模生产环境中反复验证可靠的）",
+      "example": "Reusing a battle-tested agent SDK saves months of edge-case debugging on tool-call loops.",
+      "docQuote": "exposes the _battle-tested agent loop_ behind Claude Code as a programmable toolkit.",
+      "sourceModule": "06-AGENT-FRAMEWORKS"
+    },
+    {
+      "id": "guardrail",
+      "term": "guardrail",
+      "forms": [
+        "guardrails",
+        "Guardrails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Reliability & Guardrails",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "an operational boundary, validator, or safety check that constrains an agent from taking destructive or costly actions",
+      "zhDef": "安全护栏（限制智能体越界、失控或造成破坏性后果的约束与校验机制）",
+      "example": "Combine loop detection, cost caps, and sandboxing as layered guardrails in production.",
+      "docQuote": "> Production agents must be reliable, safe, and cost-effective. This guide covers failure modes, defensive patterns, and operational guardrails that separate toy demos from production-grade systems.",
+      "sourceModule": "07-RELIABILITY-GUARDRAILS"
+    },
+    {
+      "id": "watchdog",
+      "term": "watchdog",
+      "forms": [
+        "Watchdog"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Guardrails",
+      "ukIpa": "/ˈwɒtʃ.dɒɡ/",
+      "usIpa": "/ˈwɑːtʃ.dɑːɡ/",
+      "enDef": "an independent background monitor that watches for stalled, idle, or stuck execution loops and triggers recovery",
+      "zhDef": "看门狗（独立异步监控主任务是否卡死或超时空转并触发干预的守护机制）",
+      "example": "An async watchdog timer cancels hung tool calls that stop emitting progress heartbeats.",
+      "docQuote": "6. **Watchdog pattern** (separate async task that monitors for idle periods)",
+      "sourceModule": "07-RELIABILITY-GUARDRAILS"
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "circuit breaker",
+      "forms": [
+        "Circuit breaker",
+        "circuit breaker"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Reliability & Guardrails",
+      "ukIpa": "/ˈsɜː.kɪt ˌbreɪ.kər/",
+      "usIpa": "/ˈsɝː.kɪt ˌbreɪ.kɚ/",
+      "enDef": "a safety mechanism that trips open to halt further calls or spend when consecutive failures or cost thresholds are breached",
+      "zhDef": "熔断器（当连续失败或开销触及阈值时自动切断后续调用以止损的保护机制）",
+      "example": "A cost circuit breaker terminates the workflow immediately if token spend exceeds the session ceiling.",
+      "docQuote": "7. **Circuit breaker** (if external tools keep failing, stop trying)",
+      "sourceModule": "07-RELIABILITY-GUARDRAILS"
+    },
+    {
+      "id": "circular-dependency",
+      "term": "circular dependency",
+      "forms": [
+        "circular dependency"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Evaluation & Observability",
+      "ukIpa": "/ˈsɜː.kjə.lər dɪˈpen.dən.si/",
+      "usIpa": "/ˈsɝː.kjə.lɚ dɪˈpen.dən.si/",
+      "enDef": "a methodological loop in which an LLM is used to judge the quality of outputs produced by the same class of LLM",
+      "zhDef": "循环依赖（用同类大模型评审大模型的输出，导致评审者与被测者共享盲区的自指困境）",
+      "example": "Calibrating LLM judges against human gold labels breaks the circular dependency in automated evals.",
+      "docQuote": "This creates a circular dependency that must be managed carefully.",
+      "sourceModule": "08-EVALUATION-OBSERVABILITY"
+    },
+    {
+      "id": "rubric",
+      "term": "rubric",
+      "forms": [
+        "rubrics"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evaluation & Observability",
+      "ukIpa": "/ˈruː.brɪk/",
+      "usIpa": "/ˈruː.brɪk/",
+      "enDef": "an explicit set of weighted scoring criteria used to grade partial or open-ended agent outcomes",
+      "zhDef": "评分细则；评估量表（用于量化评判开放式任务部分成功程度的明确标准集）",
+      "example": "Scoring a complex auth refactor requires domain rubrics rather than a single pass-fail assertion.",
+      "docQuote": "Scoring partial success requires rubrics, weighted criteria, and domain expertise.",
+      "sourceModule": "08-EVALUATION-OBSERVABILITY"
+    },
+    {
+      "id": "trust-calibration",
+      "term": "trust calibration",
+      "forms": [
+        "Trust calibration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Evaluation & Observability",
+      "ukIpa": "/trʌst ˌkæl.ɪˈbreɪ.ʃən/",
+      "usIpa": "/trʌst ˌkæl.əˈbreɪ.ʃən/",
+      "enDef": "aligning how confident an agent sounds with how likely its answer or action is to actually be correct",
+      "zhDef": "信任校准（使智能体表达的置信度与其实际准确率相匹配，避免盲目自信误导用户）",
+      "example": "Good trust calibration ensures an agent asks for clarification instead of guessing silently.",
+      "docQuote": "- **Trust calibration**: Does the agent accurately convey its confidence?",
+      "sourceModule": "08-EVALUATION-OBSERVABILITY"
+    },
+    {
+      "id": "stumble",
+      "term": "stumble",
+      "forms": [
+        "stumble"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Evaluation & Observability",
+      "ukIpa": "/ˈstʌm.bəl/",
+      "usIpa": "/ˈstʌm.bəl/",
+      "enDef": "to arrive at a passing result accidentally through luck or trial-and-error rather than sound root-cause diagnosis",
+      "zhDef": "误打误撞（并非基于真正定位根因，而是侥幸碰巧通过测试）",
+      "example": "Checking only final test status cannot tell whether the agent understood the bug or stumbled into a hack.",
+      "docQuote": "- **Reasoning quality**: Did it identify the root cause or stumble into a fix?",
+      "sourceModule": "08-EVALUATION-OBSERVABILITY"
+    },
+    {
+      "id": "ripple",
+      "term": "ripple",
+      "forms": [
+        "ripple"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "figurative",
+      "domain": "Coding Agents",
+      "ukIpa": "/ˈrɪp.əl/",
+      "usIpa": "/ˈrɪp.əl/",
+      "enDef": "to propagate cascading side effects or breaking changes outward across dependent files in a codebase",
+      "zhDef": "波及扩散（某一文件中的接口改动如涟漪般连锁影响整个代码库中的调用方）",
+      "example": "Renaming a shared TypeScript type can ripple across forty components in a monorepo.",
+      "docQuote": "5. **Long context dependency** -- Changes in one file ripple across the codebase",
+      "sourceModule": "09-CODING-AGENTS"
+    },
+    {
+      "id": "ground-truth",
+      "term": "ground truth",
+      "forms": [
+        "ground truth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Coding Agents",
+      "ukIpa": "/ˌɡraʊnd ˈtruːθ/",
+      "usIpa": "/ˌɡraʊnd ˈtruːθ/",
+      "enDef": "objective, verifiable reality—such as compiler errors or passing unit tests—used to validate model outputs",
+      "zhDef": "客观真值；基准事实（如编译器报错或单元测试结果等不可辩驳的客观验证依据）",
+      "example": "Automated test suites give coding agents deterministic ground truth after every edit.",
+      "docQuote": "6. **Deterministic validation** -- Tests provide ground truth unlike open-ended tasks",
+      "sourceModule": "09-CODING-AGENTS"
+    },
+    {
+      "id": "sweet-spot",
+      "term": "sweet spot",
+      "forms": [
+        "sweet spot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/ˈswiːt spɒt/",
+      "usIpa": "/ˈswiːt spɑːt/",
+      "enDef": "the optimal balance point between competing constraints such as operational simplicity, isolation, and flexibility",
+      "zhDef": "最佳平衡点；甜蜜点（在运维复杂度、隔离性与灵活性之间取得最优折衷的区间）",
+      "example": "Containerized workers hit the sweet spot for most long-running production agent workloads.",
+      "docQuote": "**The sweet spot for most production agents.** Containers give you isolation, reproducibility, and enough flexibility for long-running tasks without the operational burden of managing servers.",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    },
+    {
+      "id": "io-bound",
+      "term": "I/O-bound",
+      "forms": [
+        "I/O-bound"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/ˌaɪˈəʊ baʊnd/",
+      "usIpa": "/ˌaɪˈoʊ baʊnd/",
+      "enDef": "spending most execution time waiting on external network or LLM API responses rather than local CPU computation",
+      "zhDef": "I/O 密集型的（主要耗时花在等待外部接口与大模型响应而非本地 CPU 运算上的）",
+      "example": "Because agent orchestrators are I/O-bound, async event loops can multiplex thousands of sessions per node.",
+      "docQuote": "Agents are I/O-bound: they spend most of their time waiting for LLM API responses.",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "decouples"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate two tightly linked stages—such as HTTP request intake and background agent execution—so each scales independently",
+      "zhDef": "解耦（将请求接收与耗时执行拆分为独立异步阶段以分别扩展并提升抗压能力）",
+      "example": "Inserting a message queue decouples webhook ingestion from multi-minute agent runs.",
+      "docQuote": "A queue decouples the request from execution, enabling:",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    },
+    {
+      "id": "nuanced",
+      "term": "nuanced",
+      "forms": [
+        "nuanced"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/ˈnjuː.ɑːnst/",
+      "usIpa": "/ˈnuː.ɑːnst/",
+      "enDef": "characterized by subtle distinctions and multi-dimensional considerations rather than a single simple rule",
+      "zhDef": "细致入微的；多维权衡的（需要兼顾多种细微差异而非一刀切处理的）",
+      "example": "Agent rate limiting is more nuanced than RPS caps because a single turn may consume 100k tokens.",
+      "docQuote": "Agent rate limiting is more nuanced than traditional API rate limiting. You need to limit by tokens, by cost, and by concurrent executions -- not just requests per second.",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    },
+    {
+      "id": "escape-hatch",
+      "term": "escape hatch",
+      "forms": [
+        "escape hatch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Case Studies",
+      "ukIpa": "/ɪˈskeɪp hætʃ/",
+      "usIpa": "/ɪˈskeɪp hætʃ/",
+      "enDef": "a general-purpose fallback mechanism that bypasses structured abstractions when an agent needs raw OS-level flexibility",
+      "zhDef": "逃生舱口；万能兜底通道（当专用结构化工具不足时直接退回底层 shell 执行的通用能力）",
+      "example": "Giving a coding agent a Bash escape hatch lets it run arbitrary build scripts without bespoke wrappers.",
+      "docQuote": "The `Bash` tool is the escape hatch -- it can do anything the OS can do. But it comes with guardrails:",
+      "sourceModule": "11-CASE-STUDIES"
+    },
+    {
+      "id": "surgical",
+      "term": "surgical",
+      "forms": [
+        "surgical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Case Studies",
+      "ukIpa": "/ˈsɜː.dʒɪ.kəl/",
+      "usIpa": "/ˈsɝː.dʒɪ.kəl/",
+      "enDef": "extremely precise and narrowly targeted, modifying only the exact lines required without disturbing surrounding code",
+      "zhDef": "外科手术般精准的（仅精确改动目标行而不惊动周边无关代码的）",
+      "example": "Requiring a unique old_string forces surgical edits instead of rewriting entire 800-line files.",
+      "docQuote": "2. `Edit` requires `old_string` to be unique in the file. This forces precise, surgical edits rather than ambiguous replacements.",
+      "sourceModule": "11-CASE-STUDIES"
+    },
+    {
+      "id": "offload",
+      "term": "offload",
+      "forms": [
+        "Offloads"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Case Studies",
+      "ukIpa": "/ˌɒfˈləʊd/",
+      "usIpa": "/ˌɑːfˈloʊd/",
+      "enDef": "to move state or heavy work out of the primary context window into a structured external tracker or subagent",
+      "zhDef": "卸载；外移（将任务状态或繁重探索从主上下文窗口剥离到外部结构化列表或子代理中）",
+      "example": "Writing progress to an external todo tracker offloads state from long, noisy conversations.",
+      "docQuote": "- **TodoWrite for tracking**: Offloads task state into a structured list rather than relying on the model to remember everything from earlier in the conversation.",
+      "sourceModule": "11-CASE-STUDIES"
+    },
+    {
+      "id": "speculative-execution",
+      "term": "speculative",
+      "forms": [
+        "Start likely next steps"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/ˈspek.jə.lə.tɪv/",
+      "usIpa": "/ˈspek.jə.lə.t̬ɪv/",
+      "enDef": "initiating probable next actions in advance before the preceding step has finished to hide latency",
+      "zhDef": "推测执行的（借用 CPU 思想在当前步骤完成前提前预执行高概率后续步骤以隐藏延迟）",
+      "example": "Pre-warming likely read tools while the planner streams its response shaves hundreds of milliseconds off turn latency.",
+      "docQuote": "Start likely next steps before the current step completes. This is a latency optimization borrowed from CPU architecture.",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "Unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Case Studies",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "lacking a fixed upper cap on iterations, turns, or resource consumption",
+      "zhDef": "无界的（没有预设固定轮次上限，由模型自行决定何时收敛结束的）",
+      "example": "Unbounded tool loops let a coding agent iterate 50+ times on deep refactors, provided cost caps exist.",
+      "docQuote": "- **Unbounded iterations**: The agent keeps looping until it decides to emit a final text response. There is no hard cap on turns -- a complex task might take 50+ tool calls.",
+      "sourceModule": "11-CASE-STUDIES"
+    },
+    {
+      "id": "reproducibility",
+      "term": "reproducibility",
+      "forms": [
+        "reproducibility"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Agent Infrastructure",
+      "ukIpa": "/ˌriː.prəˌdjuː.səˈbɪl.ə.ti/",
+      "usIpa": "/ˌriː.prəˌduː.səˈbɪl.ə.t̬i/",
+      "enDef": "the ability to recreate the exact same runtime environment, dependencies, and execution behavior reliably across machines",
+      "zhDef": "可复现性（在不同机器与部署周期中精确重建一致运行环境与行为的能力）",
+      "example": "Pinned container images give production agent workers strict dependency reproducibility.",
+      "docQuote": "Containers give you isolation, reproducibility, and enough flexibility for long-running tasks without the operational burden of managing servers.",
+      "sourceModule": "10-AGENT-INFRASTRUCTURE"
+    }
+  ]
+}

@@ -1,0 +1,1178 @@
+{
+  "category": "audio-video-rtc",
+  "title": "Audio, Video & RTC Glossary",
+  "description": "Cambridge-grade bilingual lexicon of digital audio and video signal processing, compression codecs, streaming protocols, WebRTC, and low-latency media delivery.",
+  "entries": [
+    {
+      "id": "decompose",
+      "term": "decompose",
+      "forms": [
+        "decomposed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Media Architecture",
+      "ukIpa": "/ˌdiː.kəmˈpəʊz/",
+      "usIpa": "/ˌdiː.kəmˈpoʊz/",
+      "enDef": "to divide a complex system, problem, or structure into smaller, more manageable constituent parts",
+      "zhDef": "分解；拆解（将复杂系统或问题拆分为更小的组成部分）",
+      "example": "We can decompose the live-streaming pipeline into capture, encoding, packaging, and edge delivery.",
+      "docQuote": "Audio, video, and RTC engineering spans a broad stack that can be decomposed into five layers:",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "perceptual",
+      "term": "perceptual",
+      "forms": [
+        "perceptual"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Media Quality & Psychoacoustics",
+      "ukIpa": "/pəˈsep.tʃu.əl/",
+      "usIpa": "/pɚˈsep.tʃu.əl/",
+      "enDef": "relating to how humans sense, interpret, and subjectively experience visual or auditory stimuli",
+      "zhDef": "感知的；知觉的（与人类主观视听体验相关的）",
+      "example": "Modern video codecs optimize for perceptual quality rather than pixel-by-pixel mathematical fidelity.",
+      "docQuote": "Unlike a database query that is either correct or not, media quality is subjective and perceptual.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "conceal",
+      "term": "conceal",
+      "forms": [
+        "Conceal"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Real-Time Error Handling",
+      "ukIpa": "/kənˈsiːl/",
+      "usIpa": "/kənˈsiːl/",
+      "enDef": "to hide or mask a defect or missing media frame so that playback appears continuous to the user",
+      "zhDef": "隐藏；掩蔽（在实时通信中掩饰丢包造成的音频或画面缺陷）",
+      "example": "When a single audio packet is lost over UDP, the decoder attempts to conceal the gap rather than stalling.",
+      "docQuote": "| **Error handling**   | Conceal and continue         | Rebuffer and retry                |",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "reconstruct",
+      "term": "reconstruct",
+      "forms": [
+        "reconstructing"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Media Decoding",
+      "ukIpa": "/ˌriː.kənˈstrʌkt/",
+      "usIpa": "/ˌriː.kənˈstrʌkt/",
+      "enDef": "to rebuild an approximate or exact representation of an original signal from compressed or sampled data",
+      "zhDef": "重建；还原（从压缩比特流或采样数据中恢复原始信号）",
+      "example": "The hardware decoder reconstructs each 1080p frame from motion vectors and residual transform coefficients.",
+      "docQuote": "The receiver reverses the encoding process, reconstructing frames and audio samples from the compressed bitstream.",
+      "sourceModule": "00-FRAMEWORK"
+    },
+    {
+      "id": "propagate",
+      "term": "propagate",
+      "forms": [
+        "propagates"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/ˈprɒp.ə.ɡeɪt/",
+      "usIpa": "/ˈprɑː.pə.ɡeɪt/",
+      "enDef": "to travel or spread outward through a physical medium such as air, water, or solid material",
+      "zhDef": "传播；传导（声波或信号在介质中扩散）",
+      "example": "Acoustic waves propagate through air at roughly 343 meters per second at room temperature.",
+      "docQuote": "Sound is a mechanical wave: a pressure disturbance that propagates through a medium",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "discretize",
+      "term": "discretize",
+      "forms": [
+        "discretize"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/dɪˈskriː.taɪz/",
+      "usIpa": "/dɪˈskriː.taɪz/",
+      "enDef": "to convert a continuous analog quantity into distinct, finite numerical values for digital representation",
+      "zhDef": "离散化（将连续的模拟信号转换为有限的离散数值）",
+      "example": "An analog-to-digital converter must discretize both time via sampling and amplitude via quantization.",
+      "docQuote": "process it digitally, we must **discretize** it in two dimensions:",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "attenuate",
+      "term": "attenuate",
+      "forms": [
+        "attenuate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/əˈten.ju.eɪt/",
+      "usIpa": "/əˈten.ju.eɪt/",
+      "enDef": "to reduce the amplitude, strength, or intensity of a signal or frequency band",
+      "zhDef": "衰减；减弱（降低信号幅度或特定频段的能量）",
+      "example": "A steep low-pass filter is used to attenuate ultrasonic frequencies before analog-to-digital conversion.",
+      "docQuote": "attenuate frequencies above 20 kHz before they cause aliasing.",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "aliasing",
+      "term": "aliasing",
+      "forms": [
+        "aliasing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/ˈeɪ.li.ə.sɪŋ/",
+      "usIpa": "/ˈeɪ.li.ə.sɪŋ/",
+      "enDef": "a distortion artifact in which high-frequency components are falsely reconstructed as lower frequencies due to an insufficient sampling rate",
+      "zhDef": "混叠；频谱混叠（因采样率不足导致高频信号折叠成虚假低频的失真现象）",
+      "example": "Sampling a 15 kHz tone at 10 kHz produces severe aliasing that folds back as a 5 kHz artifact.",
+      "docQuote": "lower frequencies. This is called **aliasing**.",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "quantization",
+      "term": "quantization",
+      "forms": [
+        "Quantization",
+        "quantization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/ˌkwɒn.tɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌkwɑːn.təˈzeɪ.ʃən/",
+      "enDef": "the process of mapping a continuous range of signal amplitudes or transform coefficients onto a finite set of discrete levels",
+      "zhDef": "量化（将连续幅值或变换系数映射到有限离散层级的过程）",
+      "example": "Coarse quantization reduces bitrate dramatically but introduces audible noise or visible blocking.",
+      "docQuote": "**Quantization** maps the continuous\namplitude range to a finite set of discrete levels.",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "dithering",
+      "term": "dithering",
+      "forms": [
+        "Dithering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/ˈdɪð.ər.ɪŋ/",
+      "usIpa": "/ˈdɪð.ɚ.ɪŋ/",
+      "enDef": "the intentional addition of low-level random noise prior to quantization to decorrelate quantization distortion",
+      "zhDef": "抖动处理（在量化前加入微量随机噪声以消除相关量化失真的技术）",
+      "example": "Audio mastering engineers apply triangular dithering when downsampling a 24-bit studio mix to 16-bit CD format.",
+      "docQuote": "**Dithering:** Adding a small amount of noise BEFORE quantization to randomize the\nquantization error.",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "contiguous",
+      "term": "contiguous",
+      "forms": [
+        "contiguous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Digital Audio & DSP",
+      "ukIpa": "/kənˈtɪɡ.ju.əs/",
+      "usIpa": "/kənˈtɪɡ.ju.əs/",
+      "enDef": "stored sequentially in adjacent memory locations without interruption or interleaving",
+      "zhDef": "连续的；邻接的（在内存中无间隔顺序排列的）",
+      "example": "Planar audio buffers store each channel in a contiguous block of memory, which simplifies SIMD vectorization.",
+      "docQuote": "**Planar (non-interleaved):** All samples for one channel are contiguous, followed by",
+      "sourceModule": "01-DIGITAL-AUDIO-FUNDAMENTALS"
+    },
+    {
+      "id": "persistence-of-vision",
+      "term": "persistence of vision",
+      "forms": [
+        "persistence of vision"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/pəˈsɪs.təns əv ˈvɪʒ.ən/",
+      "usIpa": "/pɚˈsɪs.təns əv ˈvɪʒ.ən/",
+      "enDef": "the optical phenomenon whereby the human retina retains a visual impression briefly after the stimulus ceases, creating the illusion of continuous motion",
+      "zhDef": "视觉暂留（人眼在图像消失后短暂保留影像从而产生连续运动错觉的生理现象）",
+      "example": "Cinema relies on persistence of vision to make 24 discrete photographs per second look like fluid movement.",
+      "docQuote": "This principle, called **persistence of vision**, is the foundation of all",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "interlaced",
+      "term": "interlaced",
+      "forms": [
+        "Interlaced"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/ˌɪn.təˈleɪst/",
+      "usIpa": "/ˌɪn.tɚˈleɪst/",
+      "enDef": "of a video scanning method that alternates between drawing odd-numbered and even-numbered horizontal lines in separate fields",
+      "zhDef": "隔行扫描的（将每帧画面拆分为奇偶行两场交替显示的）",
+      "example": "Legacy broadcast standards like 1080i transmit interlaced fields to halve bandwidth while preserving motion cadence.",
+      "docQuote": "**Interlaced scan (i)** splits each frame into two **fields**: odd lines first",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "deinterlacing",
+      "term": "deinterlacing",
+      "forms": [
+        "Deinterlacing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/ˌdiː.ɪn.təˈleɪ.sɪŋ/",
+      "usIpa": "/ˌdiː.ɪn.tɚˈleɪ.sɪŋ/",
+      "enDef": "the process of converting interlaced video fields into full progressive frames for modern displays",
+      "zhDef": "去隔行；反交错（将隔行扫描视频转换为逐行扫描画面的处理）",
+      "example": "Without motion-adaptive deinterlacing, fast camera pans in 1080i footage exhibit severe combing artifacts.",
+      "docQuote": "**Deinterlacing** is the process of converting interlaced content to progressive.",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "luminance",
+      "term": "luminance",
+      "forms": [
+        "luminance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/ˈluː.mɪ.nəns/",
+      "usIpa": "/ˈluː.mɪ.nəns/",
+      "enDef": "the brightness component of a video signal, representing light intensity independent of color",
+      "zhDef": "亮度（视频信号中独立于色度的明暗分量）",
+      "example": "Because human eyes resolve fine detail primarily through luminance, codecs preserve Y-channel resolution in full.",
+      "docQuote": "Human vision has much higher spatial resolution for\nluminance than for chrominance.",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "chroma-subsampling",
+      "term": "chroma subsampling",
+      "forms": [
+        "chroma subsampling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/ˈkrəʊ.mə ˌsʌbˈsɑːm.plɪŋ/",
+      "usIpa": "/ˈkroʊ.mə ˌsʌbˈsæm.plɪŋ/",
+      "enDef": "the practice of encoding color information at a lower spatial resolution than brightness information to reduce bandwidth",
+      "zhDef": "色度子采样（降低色度分量空间分辨率以节省带宽的压缩技术）",
+      "example": "Consumer streaming almost universally uses 4:2:0 chroma subsampling to cut raw video data by half.",
+      "docQuote": "(chroma subsampling) with little perceptible quality loss, saving 33-50% of data.",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "banding",
+      "term": "banding",
+      "forms": [
+        "banding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Digital Video & Color Science",
+      "ukIpa": "/ˈbæn.dɪŋ/",
+      "usIpa": "/ˈbæn.dɪŋ/",
+      "enDef": "a visual artifact where smooth color gradients break into visible, discrete stripes due to insufficient bit depth",
+      "zhDef": "色带效应（因位深不足导致平滑渐变画面出现明显条带状断层的伪影）",
+      "example": "Switching from 8-bit to 10-bit encoding eliminates sky banding in dark HDR scenes.",
+      "docQuote": "**banding** -- discrete bands of color instead of a smooth gradient.",
+      "sourceModule": "02-DIGITAL-VIDEO-FUNDAMENTALS"
+    },
+    {
+      "id": "entropy-coding",
+      "term": "entropy coding",
+      "forms": [
+        "Entropy coding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Video Compression & Codecs",
+      "ukIpa": "/ˈen.trə.pi ˈkəʊ.dɪŋ/",
+      "usIpa": "/ˈen.trə.pi ˈkoʊ.dɪŋ/",
+      "enDef": "a lossless compression stage that assigns shorter binary codes to more frequent symbols based on statistical probability",
+      "zhDef": "熵编码（依据符号出现概率分配变长二进制码的无损压缩步骤）",
+      "example": "CABAC entropy coding achieves roughly 10 to 15 percent higher compression efficiency than CAVLC.",
+      "docQuote": "| Entropy coding      | Losslessly compress quantized data (Huffman, arithmetic, ANS)     |",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "motion-compensation",
+      "term": "motion compensation",
+      "forms": [
+        "Motion compensation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Video Compression & Codecs",
+      "ukIpa": "/ˈməʊ.ʃən ˌkɒm.penˈseɪ.ʃən/",
+      "usIpa": "/ˈmoʊ.ʃən ˌkɑːm.penˈseɪ.ʃən/",
+      "enDef": "a temporal prediction technique that reconstructs a frame by shifting blocks from reference frames using motion vectors",
+      "zhDef": "运动补偿（利用运动矢量从参考帧平移图像块以重构当前帧的帧间预测技术）",
+      "example": "Inter-frame codecs rely on motion compensation so they only need to encode residual differences between frames.",
+      "docQuote": "| Motion compensation | Encode motion vectors instead of raw pixel differences            |",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "keyframe",
+      "term": "keyframe",
+      "forms": [
+        "keyframe"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Video Compression & Codecs",
+      "ukIpa": "/ˈkiː.freɪm/",
+      "usIpa": "/ˈkiː.freɪm/",
+      "enDef": "a self-contained intra-coded video frame that can be decoded independently without referencing other frames",
+      "zhDef": "关键帧（可独立解码而不依赖其他帧的帧内编码画面）",
+      "example": "Aligning keyframe intervals to two seconds across all ABR rungs enables seamless quality switching.",
+      "docQuote": "The I-frame interval (keyframe interval) affects both compression efficiency (longer\nintervals = better compression) and seek granularity (shorter intervals = faster seeking).",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "orthogonal",
+      "term": "orthogonal",
+      "forms": [
+        "orthogonal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Video Compression & Codecs",
+      "ukIpa": "/ɔːˈθɒɡ.ən.əl/",
+      "usIpa": "/ɔːrˈθɑː.ɡən.əl/",
+      "enDef": "statistically or conceptually independent so that one parameter or dimension does not determine another",
+      "zhDef": "正交的；相互独立的（两个维度或参数彼此独立、互不约束）",
+      "example": "Codec profiles and levels are orthogonal: a level caps bitrate and resolution regardless of the chosen profile.",
+      "docQuote": "They are orthogonal to profiles.",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "hamper",
+      "term": "hamper",
+      "forms": [
+        "hampered"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Codec Ecosystem & Licensing",
+      "ukIpa": "/ˈhæm.pər/",
+      "usIpa": "/ˈhæm.pɚ/",
+      "enDef": "to hinder, slow down, or obstruct the progress or widespread adoption of something",
+      "zhDef": "阻碍；妨碍（延缓技术普及或系统推进）",
+      "example": "Fragmented patent pools hampered browser adoption of HEVC for nearly a decade.",
+      "docQuote": "HEVC's adoption has been severely hampered by its fragmented patent landscape:",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "royalty-free",
+      "term": "royalty-free",
+      "forms": [
+        "royalty-free"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Codec Ecosystem & Licensing",
+      "ukIpa": "/ˈrɔɪ.əl.ti friː/",
+      "usIpa": "/ˈrɔɪ.əl.ti friː/",
+      "enDef": "available for commercial and open-source use without paying ongoing per-unit or usage-based patent licensing fees",
+      "zhDef": "免版税的（无需按使用量或设备数支付专利许可费的）",
+      "example": "The Alliance for Open Media designed AV1 as a royalty-free alternative to HEVC.",
+      "docQuote": "that plagued HEVC, which may limit its adoption against the royalty-free AV1.",
+      "sourceModule": "03-AUDIO-VIDEO-CODECS"
+    },
+    {
+      "id": "multiplexing",
+      "term": "multiplexing",
+      "forms": [
+        "multiplexing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Container Formats & Muxing",
+      "ukIpa": "/ˈmʌl.tɪ.plek.sɪŋ/",
+      "usIpa": "/ˈmʌl.tɪ.plek.sɪŋ/",
+      "enDef": "combining multiple independent audio, video, and subtitle elementary streams into a single synchronized container or transport channel",
+      "zhDef": "多路复用；混流（将多个音视频及字幕基本流封装进单一容器的过程）",
+      "example": "Multiplexing H.264 video and AAC audio into an MP4 container takes milliseconds because no re-encoding occurs.",
+      "docQuote": "The process of combining multiple elementary streams into a single container is called **muxing** (multiplexing).",
+      "sourceModule": "04-CONTAINER-FORMATS-MUXING"
+    },
+    {
+      "id": "demuxing",
+      "term": "demuxing",
+      "forms": [
+        "demuxing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Container Formats & Muxing",
+      "ukIpa": "/ˌdiːˈmʌk.sɪŋ/",
+      "usIpa": "/ˌdiːˈmʌk.sɪŋ/",
+      "enDef": "extracting individual compressed media tracks from a container file before passing them to separate decoders",
+      "zhDef": "解复用；分流（从容器格式中分离出独立音视频流的操作）",
+      "example": "After demuxing the MKV container, the player routes the video track to the GPU decoder and audio to the DSP.",
+      "docQuote": "The reverse process of extracting individual streams from a container is called **demuxing** (demultiplexing).",
+      "sourceModule": "04-CONTAINER-FORMATS-MUXING"
+    },
+    {
+      "id": "interleaving",
+      "term": "interleaving",
+      "forms": [
+        "Interleaving"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Container Formats & Muxing",
+      "ukIpa": "/ˌɪn.təˈliː.vɪŋ/",
+      "usIpa": "/ˌɪn.tɚˈliː.vɪŋ/",
+      "enDef": "arranging chunks of audio and video data in alternating chronological order within a file to enable smooth synchronized playback",
+      "zhDef": "交织（按时间顺序交替排列音视频数据块以实现同步读取）",
+      "example": "Proper interleaving prevents the disk head or HTTP client from seeking back and forth between distant audio and video offsets.",
+      "docQuote": "1. **Synchronization** - Interleaving audio and video so a player knows which audio sample corresponds to which video frame.",
+      "sourceModule": "04-CONTAINER-FORMATS-MUXING"
+    },
+    {
+      "id": "error-resilience",
+      "term": "error resilience",
+      "forms": [
+        "Error Resilience"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Container Formats & Muxing",
+      "ukIpa": "/ˈer.ər rɪˈzɪl.i.əns/",
+      "usIpa": "/ˈer.ɚ rɪˈzɪl.i.əns/",
+      "enDef": "the ability of a media format or transport stream to recover from packet loss or bit corruption without total playback failure",
+      "zhDef": "容错性；抗误码能力（在丢包或数据损坏后快速重同步并恢复播放的能力）",
+      "example": "MPEG-TS embeds sync bytes every 188 bytes to provide strong error resilience over noisy satellite links.",
+      "docQuote": "6. **Error Resilience** - Some containers (like MPEG-TS) are designed for environments where data loss is expected (broadcast), with built-in mechanisms for resynchronization.",
+      "sourceModule": "04-CONTAINER-FORMATS-MUXING"
+    },
+    {
+      "id": "hierarchical",
+      "term": "hierarchical",
+      "forms": [
+        "hierarchical"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Container Formats & Muxing",
+      "ukIpa": "/ˌhaɪəˈrɑː.kɪ.kəl/",
+      "usIpa": "/ˌhaɪ.ɚˈrɑːr.kɪ.kəl/",
+      "enDef": "organized as a nested tree of parent and child structures",
+      "zhDef": "分层的；树状层级的（由嵌套的父子节点构成的）",
+      "example": "ISO BMFF uses a hierarchical box layout where moov contains trak, which in turn contains mdia and stbl.",
+      "docQuote": "MP4 files are composed of hierarchical **boxes** (historically called **atoms** in QuickTime).",
+      "sourceModule": "04-CONTAINER-FORMATS-MUXING"
+    },
+    {
+      "id": "ingest",
+      "term": "ingest",
+      "forms": [
+        "ingest"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Streaming Protocols",
+      "ukIpa": "/ˈɪn.dʒest/",
+      "usIpa": "/ˈɪn.dʒest/",
+      "enDef": "the first-mile intake of a live media stream from a contribution encoder into a media server or cloud platform",
+      "zhDef": "推流接入；采集输入（编码器将实时媒体流上传至媒体服务器的首公里环节）",
+      "example": "Broadcasters are migrating from RTMP ingest to SRT or WHIP to gain lower latency and stronger encryption.",
+      "docQuote": "2020 killed RTMP for last-mile delivery, but it survives as the dominant ingest protocol",
+      "sourceModule": "05-STREAMING-PROTOCOLS"
+    },
+    {
+      "id": "sliding-window",
+      "term": "sliding window",
+      "forms": [
+        "sliding window"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Streaming Protocols",
+      "ukIpa": "/ˈslaɪ.dɪŋ ˈwɪn.dəʊ/",
+      "usIpa": "/ˈslaɪ.dɪŋ ˈwɪn.doʊ/",
+      "enDef": "a fixed-length moving range of recent segments maintained in a live streaming playlist as older segments expire",
+      "zhDef": "滑动窗口（直播播放列表中随新分片加入而淘汰旧分片的动态区间）",
+      "example": "A live HLS manifest typically keeps a sliding window of five to ten segments for DVR-free playback.",
+      "docQuote": "Older segments are removed as new ones are added (sliding window).",
+      "sourceModule": "05-STREAMING-PROTOCOLS"
+    },
+    {
+      "id": "proprietary",
+      "term": "proprietary",
+      "forms": [
+        "proprietary"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Streaming Protocols",
+      "ukIpa": "/prəˈpraɪ.ə.tər.i/",
+      "usIpa": "/prəˈpraɪ.ə.ter.i/",
+      "enDef": "privately owned, closed-source, and controlled by a single vendor rather than governed by an open standard",
+      "zhDef": "专有的；闭源的（由单一厂商控制而非开放标准的）",
+      "example": "Open standards like WebRTC and HLS displaced proprietary browser plugins such as Flash and Silverlight.",
+      "docQuote": "RTMPE uses broken proprietary encryption.",
+      "sourceModule": "05-STREAMING-PROTOCOLS"
+    },
+    {
+      "id": "discontinuity",
+      "term": "discontinuity",
+      "forms": [
+        "Discontinuity"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Streaming Protocols",
+      "ukIpa": "/ˌdɪs.kɒn.tɪˈnjuː.ə.ti/",
+      "usIpa": "/ˌdɪs.kɑːn.təˈnuː.ə.t̬i/",
+      "enDef": "an abrupt break in media timestamps, sequence numbers, or encoding parameters across consecutive segments",
+      "zhDef": "不连续点；断点（分片间时间戳或编码参数发生跳变的边界）",
+      "example": "Server-side ad insertion inserts an #EXT-X-DISCONTINUITY tag whenever the timeline switches from program content to an ad.",
+      "docQuote": "| `#EXT-X-DISCONTINUITY`          | Encoding parameter change                    |",
+      "sourceModule": "05-STREAMING-PROTOCOLS"
+    },
+    {
+      "id": "chunked-transfer-encoding",
+      "term": "chunked transfer encoding",
+      "forms": [
+        "chunked transfer encoding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Streaming Protocols",
+      "ukIpa": "/tʃʌŋkt ˈtræns.fɜːr ɪnˈkəʊ.dɪŋ/",
+      "usIpa": "/tʃʌŋkt ˈtræns.fɚ ɪnˈkoʊ.dɪŋ/",
+      "enDef": "an HTTP mechanism that streams a response in incremental pieces before the total content length is known",
+      "zhDef": "分块传输编码（在完整内容长度未知前分段流式发送响应的 HTTP 机制）",
+      "example": "Low-latency DASH pairs CMAF chunks with HTTP chunked transfer encoding so players can start decoding before a 6-second segment finishes encoding.",
+      "docQuote": "LL-DASH uses CMAF chunks with HTTP chunked transfer encoding to deliver sub-segments\nas they are produced:",
+      "sourceModule": "05-STREAMING-PROTOCOLS"
+    },
+    {
+      "id": "nat-traversal",
+      "term": "NAT traversal",
+      "forms": [
+        "NAT traversal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "telecommunications",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/næt trəˈvɜː.səl/",
+      "usIpa": "/næt trəˈvɝː.səl/",
+      "enDef": "the set of networking techniques used to establish direct peer-to-peer connections across Network Address Translation firewalls",
+      "zhDef": "NAT 穿透（跨越网络地址转换设备建立点对点连接的技术）",
+      "example": "ICE orchestrates STUN and TURN servers to automate NAT traversal across residential and corporate routers.",
+      "docQuote": "- **NAT traversal** may require STUN/TURN servers",
+      "sourceModule": "06-WEBRTC-FUNDAMENTALS"
+    },
+    {
+      "id": "signaling",
+      "term": "signaling",
+      "forms": [
+        "Signaling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˈsɪɡ.nəl.ɪŋ/",
+      "usIpa": "/ˈsɪɡ.nəl.ɪŋ/",
+      "enDef": "the out-of-band exchange of session metadata, codec offers, and network candidates needed to coordinate a real-time connection",
+      "zhDef": "信令（在建立实时媒体通道前交换会话描述与网络候选地址的控制过程）",
+      "example": "WebRTC intentionally leaves signaling out of the specification so developers can use WebSockets, HTTP, or SIP.",
+      "docQuote": "Signaling must convey three types of information:",
+      "sourceModule": "06-WEBRTC-FUNDAMENTALS"
+    },
+    {
+      "id": "trickle-ice",
+      "term": "Trickle ICE",
+      "forms": [
+        "Trickle ICE"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "telecommunications",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˈtrɪk.əl aɪs/",
+      "usIpa": "/ˈtrɪk.əl aɪs/",
+      "enDef": "an optimization in which ICE candidates are transmitted incrementally as soon as they are gathered rather than waiting for all candidates",
+      "zhDef": "涓流 ICE（在候选地址采集过程中逐步发送而非等待全部收集完毕的加速机制）",
+      "example": "Enabling Trickle ICE shaves hundreds of milliseconds off WebRTC call setup time.",
+      "docQuote": "- **Trickle ICE** (RFC 8838): ICE candidates are sent incrementally as they",
+      "sourceModule": "06-WEBRTC-FUNDAMENTALS"
+    },
+    {
+      "id": "deprecated",
+      "term": "deprecated",
+      "forms": [
+        "deprecated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˈdep.rə.keɪ.tɪd/",
+      "usIpa": "/ˈdep.rə.keɪ.tɪd/",
+      "enDef": "officially discouraged from use because it has been superseded by a newer standard and may be removed in future versions",
+      "zhDef": "已弃用的；不推荐使用的（已被新标准替代且未来可能移除的）",
+      "example": "Modern WebRTC applications must use Unified Plan SDP because Plan B has been deprecated in all browsers.",
+      "docQuote": "**Plan B** (Google's approach, now deprecated):",
+      "sourceModule": "06-WEBRTC-FUNDAMENTALS"
+    },
+    {
+      "id": "simulcast",
+      "term": "simulcast",
+      "forms": [
+        "Simulcast"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "telecommunications",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˈsɪm.əl.kɑːst/",
+      "usIpa": "/ˈsɪm.əl.kæst/",
+      "enDef": "the simultaneous transmission of multiple independently encoded quality layers of the same media source to an SFU",
+      "zhDef": "联播；多流同传（发送端同时编码并上传多路不同分辨率/码率视频流的技术）",
+      "example": "With three-layer simulcast, the SFU forwards 720p to the active speaker view and 180p to thumbnail tiles.",
+      "docQuote": "Simulcast means the sender encodes the same source into multiple independent streams at different resolutions and bitrates.",
+      "sourceModule": "07-WEBRTC-ADVANCED"
+    },
+    {
+      "id": "congestion-control",
+      "term": "congestion control",
+      "forms": [
+        "congestion control"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/kənˈdʒes.tʃən kənˈtrəʊl/",
+      "usIpa": "/kənˈdʒes.tʃən kənˈtroʊl/",
+      "enDef": "the feedback mechanism that dynamically adjusts sending bitrate to match available network capacity and prevent packet queuing",
+      "zhDef": "拥塞控制（根据网络反馈动态调节发送码率以避免排队延迟和丢包的机制）",
+      "example": "Google Congestion Control uses packet arrival-time deltas reported via TWCC to throttle encoder bitrate before packet loss spikes.",
+      "docQuote": "2. **Sender-side BWE** -- The SFU sends TWCC feedback to senders, enabling sender-side congestion control (GCC algorithm).",
+      "sourceModule": "07-WEBRTC-ADVANCED"
+    },
+    {
+      "id": "composite",
+      "term": "composite",
+      "forms": [
+        "composites"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˈkɒm.pə.zɪt/",
+      "usIpa": "/ˈkɑːm.pə.zɪt/",
+      "enDef": "to combine multiple decoded video streams or visual layers into a single unified frame layout",
+      "zhDef": "合成；拼合（将多路视频画面合成为单一布局画面的操作）",
+      "example": "An MCU composites every participant's camera feed into a 2x2 grid before re-encoding a single outbound stream.",
+      "docQuote": "An MCU receives media from all participants, decodes every stream, composites them into a single mixed stream (video layout + audio mix), re-encodes, and sends one stream back to each participant.",
+      "sourceModule": "07-WEBRTC-ADVANCED"
+    },
+    {
+      "id": "interdependent",
+      "term": "interdependent",
+      "forms": [
+        "interdependent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "WebRTC & Transport",
+      "ukIpa": "/ˌɪn.tə.dɪˈpen.dənt/",
+      "usIpa": "/ˌɪn.tɚ.dɪˈpen.dənt/",
+      "enDef": "mutually reliant, such that decoding a higher layer requires successfully receiving and decoding lower base layers",
+      "zhDef": "相互依赖的（高层编码数据必须依托底层基础层才能解码的）",
+      "example": "Because SVC layers are interdependent, dropping the base temporal layer renders all enhancement layers undecodable.",
+      "docQuote": "Unlike simulcast which produces independent streams, SVC layers are interdependent -- higher layers reference lower layers.",
+      "sourceModule": "07-WEBRTC-ADVANCED"
+    },
+    {
+      "id": "transcoding",
+      "term": "transcoding",
+      "forms": [
+        "transcoding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media Processing & FFmpeg",
+      "ukIpa": "/trænsˈkəʊ.dɪŋ/",
+      "usIpa": "/trænsˈkoʊ.dɪŋ/",
+      "enDef": "the full decode-and-re-encode conversion of media from one codec, resolution, or bitrate to another",
+      "zhDef": "转码（将媒体从一种编码格式、分辨率或码率解码后重新编码的过程）",
+      "example": "Hardware-accelerated transcoding with NVENC reduces per-stream CPU load by an order of magnitude.",
+      "docQuote": "**ffmpeg** -- The main transcoding tool. Reads input, applies processing, writes output.",
+      "sourceModule": "08-FFMPEG-MEDIA-PROCESSING"
+    },
+    {
+      "id": "remux",
+      "term": "remux",
+      "forms": [
+        "remuxed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Media Processing & FFmpeg",
+      "ukIpa": "/ˈriː.mʌks/",
+      "usIpa": "/ˈriː.mʌks/",
+      "enDef": "to repackage compressed elementary streams into a different container format without decoding or re-encoding the media payload",
+      "zhDef": "重封装（不重新编解码而直接将压缩音视频流换装到新容器中的操作）",
+      "example": "We remuxed the MKV recording into MP4 using FFmpeg's -c copy flag in less than two seconds.",
+      "docQuote": "Packets are remuxed directly from the demuxer to the muxer.",
+      "sourceModule": "08-FFMPEG-MEDIA-PROCESSING"
+    },
+    {
+      "id": "bypass",
+      "term": "bypass",
+      "forms": [
+        "bypassed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Media Processing & FFmpeg",
+      "ukIpa": "/ˈbaɪ.pɑːs/",
+      "usIpa": "/ˈbaɪ.pæs/",
+      "enDef": "to skip a processing stage in a pipeline and route data directly to a downstream component",
+      "zhDef": "绕过；跳过（在流水线中略过特定处理阶段直接传递数据）",
+      "example": "Stream copy mode bypasses both libavcodec and libavfilter, preserving original video quality with near-zero CPU usage.",
+      "docQuote": "When using stream copy mode (`-c copy`), the decoder and encoder are bypassed entirely.",
+      "sourceModule": "08-FFMPEG-MEDIA-PROCESSING"
+    },
+    {
+      "id": "directed-acyclic-graph",
+      "term": "directed acyclic graph",
+      "forms": [
+        "directed acyclic graph"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Media Pipelines & GStreamer",
+      "ukIpa": "/daɪˈrek.tɪd eɪˈsaɪ.klɪk ɡrɑːf/",
+      "usIpa": "/daɪˈrek.tɪd eɪˈsaɪ.klɪk ɡræf/",
+      "enDef": "a finite graph of processing nodes connected by one-way edges containing no feedback loops",
+      "zhDef": "有向无环图（数据单向流动且不存在闭环的节点拓扑结构）",
+      "example": "GStreamer validates that every media pipeline forms a directed acyclic graph from sources through filters to sinks.",
+      "docQuote": "The central idea is that media processing is modeled as a directed acyclic graph (DAG) of processing elements connected by typed links.",
+      "sourceModule": "09-GSTREAMER-PIPELINES"
+    },
+    {
+      "id": "negotiate",
+      "term": "negotiate",
+      "forms": [
+        "negotiate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media Pipelines & GStreamer",
+      "ukIpa": "/nɪˈɡəʊ.ʃi.eɪt/",
+      "usIpa": "/nɪˈɡoʊ.ʃi.eɪt/",
+      "enDef": "to automatically agree upon a mutually compatible media format, codec, or capability set between two connected components",
+      "zhDef": "协商（组件或对等端之间自动匹配并确定兼容格式与参数的过程）",
+      "example": "When linked, the decoder and video sink negotiate a shared pixel format such as NV12 or I420.",
+      "docQuote": "When elements are linked, they negotiate a compatible format.",
+      "sourceModule": "09-GSTREAMER-PIPELINES"
+    },
+    {
+      "id": "preroll",
+      "term": "preroll",
+      "forms": [
+        "pre-rolled"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Media Pipelines & GStreamer",
+      "ukIpa": "/ˈpriː.rəʊl/",
+      "usIpa": "/ˈpriː.roʊl/",
+      "enDef": "to buffer initial media frames up to the sink before starting the playback clock so rendering begins instantaneously",
+      "zhDef": "预卷；预缓冲（在启动时钟前先将首帧数据送达输出端以实现即时起播）",
+      "example": "Once the pipeline has pre-rolled in the PAUSED state, seeking updates the displayed frame immediately.",
+      "docQuote": "A key property: in the **PAUSED** state, sinks have pre-rolled (they hold one buffer).",
+      "sourceModule": "09-GSTREAMER-PIPELINES"
+    },
+    {
+      "id": "reconfiguration",
+      "term": "reconfiguration",
+      "forms": [
+        "reconfiguration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Media Pipelines & GStreamer",
+      "ukIpa": "/ˌriː.kənˌfɪɡ.əˈreɪ.ʃən/",
+      "usIpa": "/ˌriː.kənˌfɪɡ.jəˈreɪ.ʃən/",
+      "enDef": "modifying the topology or active elements of a live media pipeline without tearing down the entire session",
+      "zhDef": "动态重配置（在不中断整体会话的情况下调整媒体流水线拓扑或参数）",
+      "example": "Dynamic pipeline reconfiguration lets a live broadcaster swap camera inputs or add a recording branch on the fly.",
+      "docQuote": "Use **GStreamer** when you are building an application that needs real-time media processing, dynamic pipeline reconfiguration, or WebRTC integration.",
+      "sourceModule": "09-GSTREAMER-PIPELINES"
+    },
+    {
+      "id": "declarative",
+      "term": "declarative",
+      "forms": [
+        "declarative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Web Media APIs",
+      "ukIpa": "/dɪˈklær.ə.tɪv/",
+      "usIpa": "/dɪˈkler.ə.t̬ɪv/",
+      "enDef": "specifying desired playback behavior through markup attributes rather than imperative low-level buffer manipulation",
+      "zhDef": "声明式的（通过标签属性而非底层命令式代码来定义媒体行为的）",
+      "example": "Standard HTML5 video tags offer a declarative interface, whereas MSE requires imperative JavaScript buffer management.",
+      "docQuote": "The `<audio>` and `<video>` elements provide a declarative, standards-based approach.",
+      "sourceModule": "10-WEB-AUDIO-VIDEO-APIS"
+    },
+    {
+      "id": "stall",
+      "term": "stall",
+      "forms": [
+        "stalled"
+      ],
+      "pos": "verb [I]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Web Media APIs",
+      "ukIpa": "/stɔːl/",
+      "usIpa": "/stɑːl/",
+      "enDef": "to halt playback unexpectedly because the media buffer has run empty while waiting for network data",
+      "zhDef": "卡顿；停滞（因缓冲区耗尽等待网络数据而导致播放中断）",
+      "example": "An overly aggressive ABR algorithm can pick a bitrate too high for the link and cause playback to stall.",
+      "docQuote": "// Playback stalled waiting for data",
+      "sourceModule": "10-WEB-AUDIO-VIDEO-APIS"
+    },
+    {
+      "id": "interoperability",
+      "term": "interoperability",
+      "forms": [
+        "interoperability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Media Servers & Infrastructure",
+      "ukIpa": "/ˌɪn.tərˌɒp.ər.əˈbɪl.ə.ti/",
+      "usIpa": "/ˌɪn.t̬ɚˌɑː.pɚ.əˈbɪl.ə.t̬i/",
+      "enDef": "the capability of heterogeneous protocols, codecs, or systems to exchange media and work together seamlessly",
+      "zhDef": "互操作性（不同协议、编解码器或通信系统之间无缝协同工作的能力）",
+      "example": "Enterprise gateways bridge WebRTC to legacy SIP trunks to ensure interoperability with desk phones.",
+      "docQuote": "This interoperability is essential in enterprise communications.",
+      "sourceModule": "11-MEDIA-SERVERS"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Media Servers & Infrastructure",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "consisting of diverse devices, bandwidth profiles, and network conditions that vary widely across participants",
+      "zhDef": "异构的；多样化的（由性能、带宽与网络环境各异的终端组成的）",
+      "example": "An SFU adapts to heterogeneous networks by sending 1080p to fiber users and 360p to congested cellular clients.",
+      "docQuote": "- Quality adaptation across heterogeneous networks",
+      "sourceModule": "11-MEDIA-SERVERS"
+    },
+    {
+      "id": "offload",
+      "term": "offload",
+      "forms": [
+        "offloads"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media Servers & Infrastructure",
+      "ukIpa": "/ˌɒfˈləʊd/",
+      "usIpa": "/ˌɑːfˈloʊd/",
+      "enDef": "to transfer computationally heavy tasks from resource-constrained clients to dedicated servers or specialized hardware",
+      "zhDef": "卸载；分担（将高负载计算任务从客户端转移至服务端或专用硬件）",
+      "example": "Server-side audio mixing offloads multi-stream decoding from low-power mobile devices.",
+      "docQuote": "Mixing offloads processing from clients to the server.",
+      "sourceModule": "11-MEDIA-SERVERS"
+    },
+    {
+      "id": "failover",
+      "term": "failover",
+      "forms": [
+        "failover"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Media Servers & Infrastructure",
+      "ukIpa": "/ˈfeɪl.əʊ.vər/",
+      "usIpa": "/ˈfeɪl.oʊ.vɚ/",
+      "enDef": "the automatic redirection of active media streams or traffic to a healthy backup node when a primary server fails",
+      "zhDef": "故障转移（主节点失效时自动将媒体流切换至备用节点的容灾机制）",
+      "example": "Multi-region SFU clusters perform sub-second failover so ongoing calls survive an instance crash.",
+      "docQuote": "- Automatic failover",
+      "sourceModule": "11-MEDIA-SERVERS"
+    },
+    {
+      "id": "dissect",
+      "term": "dissect",
+      "forms": [
+        "dissects"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Low-Latency Architecture",
+      "ukIpa": "/daɪˈsekt/",
+      "usIpa": "/daɪˈsekt/",
+      "enDef": "to analyze a complex system or end-to-end latency budget piece by piece in fine detail",
+      "zhDef": "剖析；逐层拆解（细致分析系统结构或端到端延迟构成）",
+      "example": "Profiling tools dissect glass-to-glass latency into capture, encode, transport, jitter buffer, and render stages.",
+      "docQuote": "dissects the latency spectrum, identifies every source of delay, and provides",
+      "sourceModule": "12-LOW-LATENCY-ARCHITECTURE"
+    },
+    {
+      "id": "jitter",
+      "term": "jitter",
+      "forms": [
+        "Jitter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Low-Latency Architecture",
+      "ukIpa": "/ˈdʒɪt.ər/",
+      "usIpa": "/ˈdʒɪt̬.ɚ/",
+      "enDef": "the statistical variation in packet arrival intervals caused by fluctuating network queuing and routing delays",
+      "zhDef": "抖动（数据包到达时间间隔的不稳定波动）",
+      "example": "An adaptive jitter buffer expands during Wi-Fi interference to absorb packet arrival variance without audio glitches.",
+      "docQuote": "| Jitter buffer        | Smooth packet timing variation | 20-200ms     | Directly adds to latency        |",
+      "sourceModule": "12-LOW-LATENCY-ARCHITECTURE"
+    },
+    {
+      "id": "retransmission",
+      "term": "retransmission",
+      "forms": [
+        "retransmission"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "telecommunications",
+      "domain": "Low-Latency Architecture",
+      "ukIpa": "/ˌriː.trænzˈmɪʃ.ən/",
+      "usIpa": "/ˌriː.trænzˈmɪʃ.ən/",
+      "enDef": "the resending of lost or corrupted packets upon receiver feedback such as RTCP NACK or ARQ",
+      "zhDef": "重传（在接收端反馈丢包后重新发送缺失数据包的过程）",
+      "example": "Each packet retransmission adds at least one round-trip time of delay to the playout buffer.",
+      "docQuote": "│  Packet loss:         Requires retransmission (ARQ)      │",
+      "sourceModule": "12-LOW-LATENCY-ARCHITECTURE"
+    },
+    {
+      "id": "egress",
+      "term": "egress",
+      "forms": [
+        "egress"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Streaming & CDN",
+      "ukIpa": "/ˈiː.ɡres/",
+      "usIpa": "/ˈiː.ɡres/",
+      "enDef": "outbound network bandwidth or data traffic flowing out from an origin server or CDN edge node toward viewers",
+      "zhDef": "出站流量；下行带宽（从源站或边缘节点向外发送的媒体流量）",
+      "example": "Origin shields collapse duplicate edge cache misses to dramatically cut expensive cloud egress bills.",
+      "docQuote": "A popular live event with 10 million concurrent viewers at 5 Mbps each would require 50 Tbps of egress from one location, which is physically and economically impossible.",
+      "sourceModule": "13-CDN-MEDIA-DELIVERY"
+    },
+    {
+      "id": "eviction",
+      "term": "eviction",
+      "forms": [
+        "eviction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Streaming & CDN",
+      "ukIpa": "/ɪˈvɪk.ʃən/",
+      "usIpa": "/ɪˈvɪk.ʃən/",
+      "enDef": "the removal of older or less frequently accessed media segments from a bounded cache to free space for new objects",
+      "zhDef": "缓存淘汰；驱逐（从有限容量的缓存中移除旧分片以腾出空间的机制）",
+      "example": "Using LFU eviction keeps viral live segments hot in edge RAM even during massive catalog sweeps.",
+      "docQuote": "Edge servers implement cache eviction policies (LRU, LFU, or hybrid) and support HTTP range requests, which are critical for media delivery where clients request specific byte ranges of video segments.",
+      "sourceModule": "13-CDN-MEDIA-DELIVERY"
+    },
+    {
+      "id": "amortize",
+      "term": "amortize",
+      "forms": [
+        "amortized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Streaming & CDN",
+      "ukIpa": "/ˈæm.ə.taɪz/",
+      "usIpa": "/ˈæm.ɚ.taɪz/",
+      "enDef": "to spread a one-time computational or resource cost across many subsequent requests or viewers",
+      "zhDef": "摊销；分摊（将单次计算或转码成本分摊到后续大量请求中）",
+      "example": "Just-in-time transcoding is expensive for the first viewer, but the compute cost is amortized across thousands of cached edge hits.",
+      "docQuote": "- Higher compute cost per request, but amortized over subsequent viewers.",
+      "sourceModule": "13-CDN-MEDIA-DELIVERY"
+    },
+    {
+      "id": "extraneous",
+      "term": "extraneous",
+      "forms": [
+        "extraneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Streaming & CDN",
+      "ukIpa": "/ɪkˈstreɪ.ni.əs/",
+      "usIpa": "/ɪkˈstreɪ.ni.əs/",
+      "enDef": "irrelevant or unrelated to the core cacheable resource, often causing unnecessary fragmentation if included",
+      "zhDef": "无关的；冗余的（不应包含在缓存键中的多余参数）",
+      "example": "Stripping extraneous tracking query parameters from segment URLs boosts CDN cache hit ratios above 95%.",
+      "docQuote": "Every component in the path contributes to the cache key, and nothing extraneous varies between users.",
+      "sourceModule": "13-CDN-MEDIA-DELIVERY"
+    },
+    {
+      "id": "drift",
+      "term": "drift",
+      "forms": [
+        "drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Diagnostics & Debugging",
+      "ukIpa": "/drɪft/",
+      "usIpa": "/drɪft/",
+      "enDef": "a gradual, cumulative divergence between audio and video clocks or presentation timestamps over time",
+      "zhDef": "漂移；时钟偏移（音视频时钟或时间戳随时间推移逐渐产生的累积偏差）",
+      "example": "Without periodic RTCP Sender Reports, slight oscillator mismatches cause noticeable lip-sync drift after ten minutes.",
+      "docQuote": "jitter, codec negotiation failures, synchronization drift -- that cannot be diagnosed",
+      "sourceModule": "14-TOOLS-DEBUGGING"
+    },
+    {
+      "id": "granular",
+      "term": "granular",
+      "forms": [
+        "granular"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Diagnostics & Debugging",
+      "ukIpa": "/ˈɡræn.jə.lər/",
+      "usIpa": "/ˈɡræn.jə.lɚ/",
+      "enDef": "characterized by a high level of fine-grained detail, such as per-frame or per-packet inspection",
+      "zhDef": "细粒度的；精细的（精确到单帧或单个数据包级别的）",
+      "example": "FFprobe provides granular per-packet PTS and DTS dumps that help pinpoint container timestamp discontinuities.",
+      "docQuote": "| JSON output         | Native support              | Supported but less granular   |",
+      "sourceModule": "14-TOOLS-DEBUGGING"
+    },
+    {
+      "id": "progressively",
+      "term": "progressively",
+      "forms": [
+        "progressively"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Media Engineering Practice",
+      "ukIpa": "/prəˈɡres.ɪv.li/",
+      "usIpa": "/prəˈɡres.ɪv.li/",
+      "enDef": "gradually advancing in complexity, scale, or capability step by step",
+      "zhDef": "逐步地；渐进地（难度或规模逐级递增地）",
+      "example": "Teams build progressively more resilient media pipelines, starting with local playback before adding multi-CDN failover.",
+      "docQuote": "This chapter provides structured, progressively\ncomplex projects that exercise every layer of the media stack covered in this series.",
+      "sourceModule": "15-HANDS-ON-PROJECTS"
+    },
+    {
+      "id": "demonstrate",
+      "term": "demonstrate",
+      "forms": [
+        "demonstrate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "formal",
+      "domain": "Media Engineering Practice",
+      "ukIpa": "/ˈdem.ən.streɪt/",
+      "usIpa": "/ˈdem.ən.streɪt/",
+      "enDef": "to show clearly through working implementation and practical evidence",
+      "zhDef": "展示；证明（通过实际系统实现证明掌握程度）",
+      "example": "Building a custom MSE player and SFU chat app demonstrates end-to-end command of the real-time media stack.",
+      "docQuote": "will have built real systems that demonstrate mastery of audio, video, and real-time\ncommunication engineering.",
+      "sourceModule": "15-HANDS-ON-PROJECTS"
+    }
+  ]
+}

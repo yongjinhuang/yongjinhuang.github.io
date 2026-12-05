@@ -1,0 +1,1021 @@
+{
+  "category": "career-global-solopreneur",
+  "title": "Career & Global Solopreneur Glossary",
+  "description": "Cambridge-grade bilingual lexicon of global engineering career strategy, Staff-level RFC communication, international contracting, tech visas, and B2B Micro-SaaS monetization.",
+  "entries": [
+    {
+      "id": "liquidate",
+      "term": "liquidate",
+      "forms": [
+        "liquidates",
+        "liquidate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Career Strategy & Market Dynamics",
+      "ukIpa": "/ˈlɪk.wɪ.deɪt/",
+      "usIpa": "/ˈlɪk.wə.deɪt/",
+      "enDef": "to eliminate, wipe out, or convert an asset or market position into cash, often abruptly under structural pressure",
+      "zhDef": "淘汰；清算；使……彻底出局",
+      "example": "Automation tends to liquidate routine data-entry roles while raising the premium on system integrators.",
+      "docQuote": "Yet that cliff does not hit \"software engineers\" uniformly; it specifically liquidates **undifferentiated, single-market CRUD labor** priced at senior salaries.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "commoditize",
+      "term": "commoditize",
+      "forms": [
+        "Commoditized"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Career Strategy & Market Dynamics",
+      "ukIpa": "/kəˈmɒd.ɪ.taɪz/",
+      "usIpa": "/kəˈmɑː.də.taɪz/",
+      "enDef": "to make a specialized skill, product, or service so widely available and standardized that it competes primarily on price",
+      "zhDef": "使商品化；使同质化（丧失溢价能力）",
+      "example": "Cloud providers rapidly commoditized basic key-value hosting, forcing startups to compete on developer ergonomics.",
+      "docQuote": "| Dimension | Rapidly Depreciating (Commoditized in 2027) | High-Moat & Appreciating (Undefeatable in 2027+) |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "compounding",
+      "term": "compounding",
+      "forms": [
+        "Compounding",
+        "compounding",
+        "compounds"
+      ],
+      "pos": "adjective / verb",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Career Strategy & Market Dynamics",
+      "ukIpa": "/kəmˈpaʊn.dɪŋ/",
+      "usIpa": "/kəmˈpaʊn.dɪŋ/",
+      "enDef": "generating returns or advantages that build upon previously accumulated gains at an accelerating rate over time",
+      "zhDef": "复利式的；滚雪球般叠加增长的",
+      "example": "Writing public architectural notes has a compounding effect on inbound recruiting over several years.",
+      "docQuote": "At age 32 with 9+ years of production scars, you sit in the highest-leverage compounding window of your career—**provided you stop competing in the domestic feature-factory game and re-architect your career around rare intersections.**",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent",
+        "Idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems & AI Infrastructure",
+      "ukIpa": "/ˌaɪ.dɛmˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.dɛmˈpoʊ.tənt/",
+      "enDef": "denoting an operation that produces the exact same result whether it is executed once or multiple times with identical inputs",
+      "zhDef": "幂等的（多次执行与单次执行结果完全一致）",
+      "example": "Every payment webhook handler must be idempotent so network retries never double-charge a customer.",
+      "docQuote": "While writing isolated features is cheap, **operating deterministic systems around non-deterministic models**—unified LLM gateways, multi-agent sandboxes, real-time SSE token streaming, OpenTelemetry cost/latency attribution, human-in-the-loop (HITL) governance, and idempotent financial ledgers—is harder than ever.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "backpressure",
+      "term": "backpressure",
+      "forms": [
+        "backpressure"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Systems & AI Infrastructure",
+      "ukIpa": "/ˈbækˌpreʃ.ər/",
+      "usIpa": "/ˈbækˌpreʃ.ɚ/",
+      "enDef": "a flow-control mechanism or resistance in a data pipeline when a downstream consumer cannot process events as fast as an upstream producer emits them",
+      "zhDef": "背压（下游消费速度跟不上上游生产速度时的流量控制阻力）",
+      "example": "Without proper backpressure on the streaming endpoint, slow mobile clients caused gateway memory to spike.",
+      "docQuote": "Unified LLM Gateways (Responses API, SSE backpressure, fallback routing), HITL governance guardrails, agent eval harnesses, per-tenant token attribution via OpenTelemetry",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "attribution",
+      "term": "attribution",
+      "forms": [
+        "attribution"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Observability & FinOps",
+      "ukIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "usIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "enDef": "the act of accurately tracing and assigning an effect, cost, or outcome to its specific originating source or actor",
+      "zhDef": "归因；成本/责任溯源分摊",
+      "example": "Per-tenant cost attribution revealed that two enterprise accounts generated sixty percent of our inference spend.",
+      "docQuote": "OpenTelemetry cost/latency attribution, human-in-the-loop (HITL) governance, and idempotent financial ledgers—is harder than ever.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "trajectory",
+      "term": "trajectory",
+      "forms": [
+        "trajectory"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "AI Evaluation & Systems",
+      "ukIpa": "/trəˈdʒek.tər.i/",
+      "usIpa": "/trəˈdʒek.tɚ.i/",
+      "enDef": "the sequence of states, tool calls, or steps followed by an autonomous agent or process over time",
+      "zhDef": "轨迹；演进路径（如智能体多步调用路径）",
+      "example": "Even when the final answer looks right, the agent's tool-call trajectory may reveal wasted retries.",
+      "docQuote": "Build deterministic trajectory assertions + rubric-calibrated LLM-as-judge CI gates that automatically convert production OpenTelemetry failure traces into golden regression test cases.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "guardrail",
+      "term": "guardrail",
+      "forms": [
+        "guardrails",
+        "Guardrails"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI Safety & Governance",
+      "ukIpa": "/ˈɡɑːd.reɪl/",
+      "usIpa": "/ˈɡɑːrd.reɪl/",
+      "enDef": "a deterministic safety boundary, policy check, or automated constraint that prevents a system or model from taking harmful or invalid actions",
+      "zhDef": "护栏；确定性安全约束机制",
+      "example": "SQL AST guardrails blocked the model from issuing an unguarded DELETE statement against production.",
+      "docQuote": "Unified LLM Gateways (Responses API, SSE backpressure, fallback routing), HITL governance guardrails, agent eval harnesses, per-tenant token attribution via OpenTelemetry",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "arbitrage",
+      "term": "arbitrage",
+      "forms": [
+        "arbitrage",
+        "Arbitrage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Global Economics & Remote Work",
+      "ukIpa": "/ˈɑː.bɪ.trɑːʒ/",
+      "usIpa": "/ˈɑːr.bɪ.trɑːʒ/",
+      "enDef": "the practice of taking advantage of a price, wage, or cost-of-living differential between two distinct markets or geographies",
+      "zhDef": "套利；跨市场价差/地理套利",
+      "example": "Earning a US remote salary while living in a lower-cost city creates substantial geographic arbitrage.",
+      "docQuote": "| **Global Async USD Remote Senior/Staff** | USD 100k to 200k (RMB 720k to 1.45M) | **Very High** (Async 35–42h/wk, geographic arbitrage) | **Low** (Output-judged, age-blind engineering culture) | Sourcing trust, async English clarity, tax/FX setup |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "anti-fragile",
+      "term": "anti-fragile",
+      "forms": [
+        "Anti-Fragile",
+        "anti-fragile"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Career Strategy & Risk",
+      "ukIpa": "/ˌæn.tiˈfrædʒ.aɪl/",
+      "usIpa": "/ˌæn.tiˈfrædʒ.əl/",
+      "enDef": "describing a system or career structure that not only withstands shocks and volatility but grows stronger because of them",
+      "zhDef": "反脆弱的（在冲击与波动中反而受益增强的）",
+      "example": "Holding multi-currency income streams and portable skills makes an engineer anti-fragile during regional downturns.",
+      "docQuote": "| **MNC/Remote + Profitable B2B Micro-SaaS** | Base Comp + USD 3k to 25k/mo MRR | **Compounding** (Decoupled from hours) | **Anti-Fragile** (True walk-away power) | Distribution discipline & avoiding over-engineering |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "runway",
+      "term": "runway",
+      "forms": [
+        "runway",
+        "Runway"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Personal Finance & Startups",
+      "ukIpa": "/ˈrʌn.weɪ/",
+      "usIpa": "/ˈrʌn.weɪ/",
+      "enDef": "the length of time a person or startup can sustain expenses using liquid cash reserves before running out of money",
+      "zhDef": "现金跑道；资金可支撑运营的月数",
+      "example": "Keep at least eighteen months of liquid runway before leaving a salaried role for an unfunded venture.",
+      "docQuote": "### Capital, Runway & Transition Trigger Matrix (Age 32–36)",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "illiquid",
+      "term": "illiquid",
+      "forms": [
+        "illiquid"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Compensation & Equity",
+      "ukIpa": "/ɪˈlɪk.wɪd/",
+      "usIpa": "/ɪˈlɪk.wɪd/",
+      "enDef": "of assets, shares, or options that cannot be quickly sold or converted into cash without a substantial loss or waiting for an exit event",
+      "zhDef": "缺乏流动性的；难以变现的（如未上市期权）",
+      "example": "Paper options in a late-stage private company are illiquid until an IPO or secondary tender occurs.",
+      "docQuote": "| **Domestic Big-Tech Architect (P7/P8)** | RMB 800k to 1.6M | Medium (60–70h/wk, high politics) | **High** (Org reshuffles, illiquid/volatile options) | Internal politics & narrow internal infra lock-in |",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "burnout",
+      "term": "burnout",
+      "forms": [
+        "Burnout",
+        "burnout"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Sustainable Performance",
+      "ukIpa": "/ˈbɜːn.aʊt/",
+      "usIpa": "/ˈbɝːn.aʊt/",
+      "enDef": "extreme physical, mental, and emotional exhaustion caused by prolonged or chronic workplace stress",
+      "zhDef": "职业倦怠；身心透支",
+      "example": "Sustained sleep deprivation accelerates burnout and degrades architectural judgment.",
+      "docQuote": "7.5+ hours sleep, 3–4x/week resistance/zone-2 training, real cooking, social life, and creative hobbies. Burnout resets compounding to zero.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "headcount",
+      "term": "headcount",
+      "forms": [
+        "headcount"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Corporate Hiring & Organizations",
+      "ukIpa": "/ˈhed.kaʊnt/",
+      "usIpa": "/ˈhed.kaʊnt/",
+      "enDef": "the total number of approved employee positions or people on a company's payroll",
+      "zhDef": "人员编制；招聘名额（HC）",
+      "example": "Even when teams are understaffed, finance may freeze new headcount until the next fiscal quarter.",
+      "docQuote": "Internally, align with full-time Staff engineers and hiring managers 6 months before headcount cycles open so they know you want a direct badge conversion or global hub transfer.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "discretionary",
+      "term": "discretionary",
+      "forms": [
+        "discretionary"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Compensation & Budgeting",
+      "ukIpa": "/dɪˈskreʃ.ən.ər.i/",
+      "usIpa": "/dɪˈskreʃ.ə.ner.i/",
+      "enDef": "decided by individual judgment or management choice rather than guaranteed by fixed contract or rule",
+      "zhDef": "酌情决定的；非强制性的（如绩效浮动的年终奖）",
+      "example": "Treat discretionary year-end bonuses as upside rather than guaranteed fixed compensation.",
+      "docQuote": "Domestic packages frequently bundle illiquid paper options, year-end discretionary bonuses that evaporate during org restructurings, and 60-hour workweeks.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "vest",
+      "term": "vest",
+      "forms": [
+        "vest"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Compensation & Equity",
+      "ukIpa": "/vest/",
+      "usIpa": "/vest/",
+      "enDef": "to become legally owned or exercisable by an employee after completing a required period of service",
+      "zhDef": "归属；兑现（股权或期权按服务期解锁）",
+      "example": "Twenty-five percent of the RSU grant will vest after your first twelve months with the company.",
+      "docQuote": "Where $p_{\\text{vest}} \\approx 0.95$ for public NASDAQ RSUs vs. $p_{\\text{vest}} \\in [0.05, 0.25]$ for unquoted domestic startup options.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "withholding",
+      "term": "withholding",
+      "forms": [
+        "withholding",
+        "Withholding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Cross-Border Tax & Compliance",
+      "ukIpa": "/wɪðˈhəʊl.dɪŋ/",
+      "usIpa": "/wɪðˈhoʊl.dɪŋ/",
+      "enDef": "the deduction of tax at the source by a payer or employer before remitting net income to the recipient",
+      "zhDef": "预扣税；源泉扣缴",
+      "example": "Filing a valid Form W-8BEN confirms zero US federal tax withholding for non-resident contractors working abroad.",
+      "docQuote": "Under IRS rules, foreign independent contractors who are **non-US citizens/non-residents performing 100% of their engineering services physically outside the United States** owe **0% US federal income tax withholding**.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "retainer",
+      "term": "retainer",
+      "forms": [
+        "retainer",
+        "Retainer"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "International Contracting",
+      "ukIpa": "/rɪˈteɪ.nər/",
+      "usIpa": "/rɪˈteɪ.nɚ/",
+      "enDef": "a recurring fixed fee paid in advance or monthly to secure a contractor's or advisor's dedicated capacity",
+      "zhDef": "定期服务费；包月顾问费",
+      "example": "Billing on a monthly retainer simplifies invoicing compared to tracking fifteen-minute increments.",
+      "docQuote": "Targeting a USD 130,000 FTE equivalent base translates to **~USD 13,500/month retainer** or **~USD 88/hour** for full-time dedicated contracting.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "carve-out",
+      "term": "carve-out",
+      "forms": [
+        "carve-outs"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Employment Contracts & IP",
+      "ukIpa": "/ˈkɑːv.aʊt/",
+      "usIpa": "/ˈkɑːrv.aʊt/",
+      "enDef": "an explicit written exception or exclusion carved out from a broad contractual restriction such as an IP assignment clause",
+      "zhDef": "例外豁免条款（从宽泛限制条款中书面排除的特定范围）",
+      "example": "Always negotiate a written IP carve-out for open-source libraries you maintained prior to joining.",
+      "docQuote": "Keep transitions clean, or obtain explicit written carve-outs for non-competing personal software projects.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "statutory",
+      "term": "statutory",
+      "forms": [
+        "statutory"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Law & Immigration",
+      "ukIpa": "/ˈstætʃ.ə.tər.i/",
+      "usIpa": "/ˈstætʃ.ə.tɔːr.i/",
+      "enDef": "required, permitted, or enacted by written law or government regulation",
+      "zhDef": "法定的；条例规定的",
+      "example": "Applicants must meet the statutory minimum salary floor to qualify for an EU Blue Card.",
+      "docQuote": "Recognized university degree + signed tech contract meeting statutory Blue Card / HSM salary floor (~EUR 48k–65k+, target EUR 85k–115k for Senior SWE)",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "substantive",
+      "term": "substantive",
+      "forms": [
+        "substantive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Compliance & Immigration",
+      "ukIpa": "/ˈsʌb.stən.tɪv/",
+      "usIpa": "/ˈsʌb.stən.tɪv/",
+      "enDef": "having real, measurable substance and genuine operational existence rather than being merely nominal or on paper",
+      "zhDef": "实质性的；真实运营而非空壳的",
+      "example": "Immigration officers audit tax filings and office leases to verify substantive business activity.",
+      "docQuote": "Renewal at Year 2 strictly requires **verifiable HK employment at market salary** or **substantive HK company operations** (real office, MPF, audited revenue). Shell companies are rejected.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "take-home",
+      "term": "take-home",
+      "forms": [
+        "take-home",
+        "Take-Homes"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Technical Recruiting",
+      "ukIpa": "/ˈteɪk.həʊm/",
+      "usIpa": "/ˈteɪk.hoʊm/",
+      "enDef": "an asynchronous coding or system-design assignment completed by a job candidate on their own time",
+      "zhDef": "居家笔试/异步编程作业",
+      "example": "A bounded three-hour take-home on synthetic data respects the candidate's schedule.",
+      "docQuote": "**Reject Unpaid \"Build Us a Feature\" Take-Homes**: A 2-to-4 hour bounded system design or coding exercise on synthetic data is normal.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "epistemic",
+      "term": "epistemic",
+      "forms": [
+        "epistemic",
+        "Epistemic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Staff Engineering Communication",
+      "ukIpa": "/ˌep.ɪˈstiː.mɪk/",
+      "usIpa": "/ˌep.əˈstiː.mɪk/",
+      "enDef": "relating to knowledge, certainty, and the degree of justification behind a claim or belief",
+      "zhDef": "认知的；知识确定性校准的",
+      "example": "Calibrated epistemic confidence helps teams distinguish proven metrics from untested assumptions.",
+      "docQuote": "Staff-level English is not literary prose—it is **calibrated epistemic clarity, explicit trade-off pricing, and zero-roundtrip async writing**.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius",
+        "Blast Radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Reliability & Incident Management",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of users, services, or data affected when a component fails or a deployment goes wrong",
+      "zhDef": "爆炸半径；故障影响范围",
+      "example": "Canary rollouts limit the blast radius of a bad configuration push to five percent of traffic.",
+      "docQuote": "Hides who diagnosed the issue, how big the blast radius was, and whether the root cause is actually solved.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "unfalsifiable",
+      "term": "unfalsifiable",
+      "forms": [
+        "Unfalsifiable"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Engineering Telemetry & Logic",
+      "ukIpa": "/ʌnˌfɒl.sɪˈfaɪ.ə.bəl/",
+      "usIpa": "/ʌnˌfɑːl.səˈfaɪ.ə.bəl/",
+      "enDef": "stated so vaguely that no observation, metric, or test could ever prove the claim false",
+      "zhDef": "不可证伪的；无法通过数据验证的",
+      "example": "Saying the API feels sluggish is unfalsifiable; citing a P99 spike to 800ms is actionable.",
+      "docQuote": "Unfalsifiable; sounds like guesswork rather than engineering telemetry.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "dogmatism",
+      "term": "dogmatism",
+      "forms": [
+        "dogmatism"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Technical Leadership",
+      "ukIpa": "/ˈdɒɡ.mə.tɪ.zəm/",
+      "usIpa": "/ˈdɑːɡ.mə.tɪ.zəm/",
+      "enDef": "the tendency to assert opinions or architectural choices as absolute truths without weighing evidence or alternatives",
+      "zhDef": "教条主义；武断固执",
+      "example": "Senior architects avoid dogmatism by stating the exact load threshold that would invalidate their design.",
+      "docQuote": "Oscillates between rigid dogmatism and weak diffidence.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "diffidence",
+      "term": "diffidence",
+      "forms": [
+        "diffidence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Technical Leadership",
+      "ukIpa": "/ˈdɪf.ɪ.dəns/",
+      "usIpa": "/ˈdɪf.ə.dəns/",
+      "enDef": "hesitant shyness or excessive lack of confidence in asserting one's professional judgment",
+      "zhDef": "怯懦；缺乏自信的迟疑",
+      "example": "Hedging every architectural recommendation with 'maybe we can try' projects unnecessary diffidence.",
+      "docQuote": "Oscillates between rigid dogmatism and weak diffidence.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "roundtrip",
+      "term": "roundtrip",
+      "forms": [
+        "roundtrip",
+        "Zero-Roundtrip"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Async Collaboration",
+      "ukIpa": "/ˈraʊnd.trɪp/",
+      "usIpa": "/ˈraʊnd.trɪp/",
+      "enDef": "a complete back-and-forth exchange of a message and its reply across teams or timezones",
+      "zhDef": "往返沟通周期（一次提问与回复的耗时循环）",
+      "example": "Attaching trace IDs and a default option eliminates an extra 24-hour timezone roundtrip.",
+      "docQuote": "Signals your work is lower priority than theirs; forces a wasted async roundtrip before stating the question.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "sign-off",
+      "term": "sign-off",
+      "forms": [
+        "sign-off"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Engineering Governance",
+      "ukIpa": "/ˈsaɪn.ɒf/",
+      "usIpa": "/ˈsaɪn.ɑːf/",
+      "enDef": "formal approval or endorsement from an owner or stakeholder allowing work to proceed",
+      "zhDef": "正式签核；拍板批准",
+      "example": "Sections 1 and 2 already have security sign-off, so today's sync covers only the failover path.",
+      "docQuote": "Blocked 48h on Team B's schema sign-off. Unless you see a concern, I'll proceed behind a feature flag using our v1 contract and sync with their lead Monday.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "forms": [
+        "scope creep",
+        "Scope Creep"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Project & Product Management",
+      "ukIpa": "/ˈskəʊp kriːp/",
+      "usIpa": "/ˈskoʊp kriːp/",
+      "enDef": "the uncontrolled expansion of a project's requirements or deliverables after work has begun without adjusting time or resources",
+      "zhDef": "需求蔓延；范围失控",
+      "example": "Listing explicit Non-Goals at the top of an RFC is the cleanest defense against scope creep.",
+      "docQuote": "- **Non-Goals** *(Crucial Staff Signal — prevents scope creep)*:",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "forms": [
+        "Deadlock"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Consensus & Decision-Making",
+      "ukIpa": "/ˈded.lɒk/",
+      "usIpa": "/ˈded.lɑːk/",
+      "enDef": "a stalemate in which two or more parties cannot agree on a path forward and progress halts",
+      "zhDef": "僵局；死锁（意见相持不下）",
+      "example": "A timeboxed four-hour benchmark broke the deadlock between the storage and platform teams.",
+      "docQuote": "- **Breaking a Deadlock (\"Disagree and Commit\" or \"Timeboxed Spike\")**:",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "timebox",
+      "term": "timebox",
+      "forms": [
+        "timebox",
+        "Timeboxed"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Execution & Decision-Making",
+      "ukIpa": "/ˈtaɪm.bɒks/",
+      "usIpa": "/ˈtaɪm.bɑːks/",
+      "enDef": "to allocate a strict, fixed maximum amount of time to an investigation, meeting, or spike",
+      "zhDef": "限定时间盒（为探索或讨论设定严格的时间上限）",
+      "example": "Let's timebox the prototype spike to half a day before committing to a full migration.",
+      "docQuote": "Rather than debating in the abstract, let's timebox a 4-hour benchmark tomorrow with synthetic prod distribution and let the P95 curve decide.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "blameless",
+      "term": "blameless",
+      "forms": [
+        "blameless"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "SRE & Incident Culture",
+      "ukIpa": "/ˈbleɪm.ləs/",
+      "usIpa": "/ˈbleɪm.ləs/",
+      "enDef": "focused on systemic root causes and guardrails rather than punishing individuals after an incident",
+      "zhDef": "无指责的（对事不对人的复盘文化）",
+      "example": "A blameless postmortem uncovered three missing alerts that any engineer would have tripped over.",
+      "docQuote": "- Leading a blameless production postmortem that permanently eliminated a failure class.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "postmortem",
+      "term": "postmortem",
+      "forms": [
+        "postmortem"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SRE & Incident Culture",
+      "ukIpa": "/ˌpəʊstˈmɔː.təm/",
+      "usIpa": "/ˌpoʊstˈmɔːr.t̬əm/",
+      "enDef": "a structured retrospective analysis conducted after a production outage to document timeline, root cause, and preventive actions",
+      "zhDef": "事后复盘报告（线上故障分析）",
+      "example": "Every SEV-1 incident requires a written postmortem published within forty-eight hours.",
+      "docQuote": "- Leading a blameless production postmortem that permanently eliminated a failure class.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "cardinality",
+      "term": "cardinality",
+      "forms": [
+        "cardinality",
+        "high-cardinality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Observability & Databases",
+      "ukIpa": "/ˌkɑː.dɪˈnæl.ə.ti/",
+      "usIpa": "/ˌkɑːr.dənˈæl.ə.t̬i/",
+      "enDef": "the number of distinct unique values in a set, metric dimension, or database column",
+      "zhDef": "基数（指标维度或数据列中唯一值的数量）",
+      "example": "Tagging CloudWatch metrics with user IDs causes high cardinality and explodes monitoring bills.",
+      "docQuote": "CloudWatch custom metric cardinality would add ~USD 900/mo at full scale; moving high-cardinality `actor_id` attributes from EMF dimensions to structured logs on Tuesday before Phase 4 rollout.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "force-multiplication",
+      "term": "force multiplication",
+      "forms": [
+        "Force Multiplication"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "business",
+      "domain": "Staff Engineering Impact",
+      "ukIpa": "/fɔːs ˌmʌl.tɪ.plɪˈkeɪ.ʃən/",
+      "usIpa": "/fɔːrs ˌmʌl.tə.pləˈkeɪ.ʃən/",
+      "enDef": "the effect of an abstraction, tool, or standard that dramatically amplifies the productivity of many other engineers or teams",
+      "zhDef": "力量倍增效应（通过工具或标准放大整个组织的产出）",
+      "example": "Staff promotions hinge on force multiplication rather than solo heroics.",
+      "docQuote": "4. **Force Multiplication (How Others Built on Your Work)**: How many engineers, services, or external teams adopted your pattern without needing you in the loop?",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "circadian",
+      "term": "circadian",
+      "forms": [
+        "circadian"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Health & Remote Sustainability",
+      "ukIpa": "/sɜːˈkeɪ.di.ən/",
+      "usIpa": "/sɝːˈkeɪ.di.ən/",
+      "enDef": "relating to the natural 24-hour biological sleep-wake cycle of the human body",
+      "zhDef": "昼夜节律的；生物钟的",
+      "example": "Restricting US sync calls to two evenings a week protects your circadian rhythm.",
+      "docQuote": "Working from `UTC+8` with US West Coast (`UTC-8` / `UTC-7`) or Europe (`UTC+1` / `UTC+2`) can either destroy your circadian health (if you accept random midnight calls) or turn you into a **24-hour velocity engine** (if you enforce async discipline).",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "forms": [
+        "Cadence"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Communication & Rhythm",
+      "ukIpa": "/ˈkeɪ.dəns/",
+      "usIpa": "/ˈkeɪ.dəns/",
+      "enDef": "the natural rhythm, pacing, and rise-and-fall pattern of spoken delivery or recurring team workflows",
+      "zhDef": "语调停顿节奏；规律性工作节拍",
+      "example": "Shadowing Principal engineers trains your ear for executive speaking cadence and pause placement.",
+      "docQuote": "1. **Minutes 0–5 (Input Cadence Shadowing)**: Play 5 minutes of a Staff/Principal engineering talk (e.g., Strange Loop, QCon, InfoQ architecture talks, or YC founder technical deep dives) at 1.0x speed.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    },
+    {
+      "id": "churn",
+      "term": "churn",
+      "forms": [
+        "churn",
+        "Churn"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "SaaS Unit Economics",
+      "ukIpa": "/tʃɜːn/",
+      "usIpa": "/tʃɝːn/",
+      "enDef": "the rate at which paying subscribers cancel their subscriptions or stop using a service within a given period",
+      "zhDef": "客户流失率（订阅制产品的退订比率）",
+      "example": "Cutting monthly logo churn from ten percent to three percent triples the revenue ceiling of a SaaS.",
+      "docQuote": "In 2027, coding agents let anyone generate a flashy landing page and a thin ChatGPT wrapper in an afternoon—which means consumer wrappers have **zero moat, brutal churn, and negative unit economics**.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "haggle",
+      "term": "haggle",
+      "forms": [
+        "haggle"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "neutral",
+      "domain": "Pricing & Sales",
+      "ukIpa": "/ˈhæɡ.əl/",
+      "usIpa": "/ˈhæɡ.əl/",
+      "enDef": "to argue persistently over a price or deal terms, especially over small amounts",
+      "zhDef": "讨价还价；斤斤计较",
+      "example": "Prosumers often haggle over a nine-dollar plan while B2B buyers expense ninety-nine dollars without blinking.",
+      "docQuote": "Consumers and hobbyists haggle over USD 9/month and churn the week a new frontier model drops.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Data Pipelines & Architecture",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "consisting of diverse, inconsistent, or non-uniform formats, sources, or elements",
+      "zhDef": "异构的；格式五花八门不统一的",
+      "example": "Freight forwarders send heterogeneous PDF invoices that break brittle regex parsers.",
+      "docQuote": "Parsing heterogeneous freight forwarder bills of lading, commercial invoices, and customs packing lists into strict customs/ERP schemas with automated line-item sum verification and side-by-side HITL exception approval.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "reconciliation",
+      "term": "reconciliation",
+      "forms": [
+        "Reconciliation",
+        "reconciliation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Accounting & Billing",
+      "ukIpa": "/ˌrek.ənˌsɪl.iˈeɪ.ʃən/",
+      "usIpa": "/ˌrek.ənˌsɪl.iˈeɪ.ʃən/",
+      "enDef": "the process of comparing two sets of financial or operational records to verify they match and resolve discrepancies",
+      "zhDef": "对账；账目核对与平账",
+      "example": "Automated payout reconciliation flags missing marketplace settlements before month-end close.",
+      "docQuote": "- **Cross-Border Supply Chain & Trade Document Reconciliation**: Parsing heterogeneous freight forwarder bills of lading, commercial invoices, and customs packing lists into strict customs/ERP schemas with automated line-item sum verification and side-by-side HITL exception approval.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "nexus",
+      "term": "nexus",
+      "forms": [
+        "nexus"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "legal",
+      "domain": "Global Tax & Compliance",
+      "ukIpa": "/ˈnek.səs/",
+      "usIpa": "/ˈnek.səs/",
+      "enDef": "a sufficient legal or economic connection to a tax jurisdiction that obligates a seller to collect and remit sales tax there",
+      "zhDef": "税收联结度（触发某地区销售税申报义务的门槛关联）",
+      "example": "Crossing a US state's economic nexus threshold requires registering to collect state sales tax.",
+      "docQuote": "Stripe does not currently support direct Mainland China personal/company onboarding for standard global SaaS subscriptions, and selling software globally triggers complex **EU VAT, UK VAT, and US State Sales Tax** nexus rules.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "pro-forma",
+      "term": "pro-forma",
+      "forms": [
+        "pro-forma"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Corporate Tax & Compliance",
+      "ukIpa": "/ˌprəʊ ˈfɔː.mə/",
+      "usIpa": "/ˌproʊ ˈfɔːr.mə/",
+      "enDef": "prepared as a standard-form or informational filing to satisfy a regulatory requirement rather than calculate direct tax due",
+      "zhDef": "形式上的；备查申报的（如美国单人LLC随5472附带的1120表）",
+      "example": "Foreign-owned US single-member LLCs must attach a pro-forma Form 1120 to Form 5472 every April.",
+      "docQuote": "**Foreign-owned US Single-Member LLC MUST file IRS Form 5472 + pro-forma 1120 every April 15—even with USD 0 revenue! Late penalty is USD 25,000!**",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "chargeback",
+      "term": "chargeback",
+      "forms": [
+        "chargebacks",
+        "chargeback"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Payments & Risk",
+      "ukIpa": "/ˈtʃɑːdʒ.bæk/",
+      "usIpa": "/ˈtʃɑːrdʒ.bæk/",
+      "enDef": "a forced reversal of a credit or debit card transaction initiated by the cardholder's bank after a dispute",
+      "zhDef": "拒付；银行退单争议",
+      "example": "Offering a clear seven-day refund link prevents frustrated users from filing card chargebacks.",
+      "docQuote": "Publish clear `/terms`, `/privacy`, `/refund-policy` (offer a no-questions-asked 7-day or 14-day refund window to prevent chargebacks—a >0.75% chargeback rate gets any Stripe/MoR account terminated), and visible support email.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "piggyback",
+      "term": "piggyback",
+      "forms": [
+        "Piggybacking",
+        "piggybacking"
+      ],
+      "pos": "verb [I/T]",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Growth & Distribution",
+      "ukIpa": "/ˈpɪɡ.i.bæk/",
+      "usIpa": "/ˈpɪɡ.i.bæk/",
+      "enDef": "to leverage an existing platform, marketplace, or ecosystem's built-in traffic to distribute your own product",
+      "zhDef": "借势搭车；依托现有生态分发",
+      "example": "Listing an official integration in the Slack App Directory lets a new SaaS piggyback on high-intent enterprise searches.",
+      "docQuote": "**GitHub Actions Marketplace**, **Shopify App Store**, **Linear / Slack / Notion** integration directories—piggybacking on platforms that already have built-in B2B search traffic.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "gross-margin",
+      "term": "gross margin",
+      "forms": [
+        "gross margin",
+        "Gross Margin"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "SaaS Unit Economics",
+      "ukIpa": "/ˌɡrəʊs ˈmɑː.dʒɪn/",
+      "usIpa": "/ˌɡroʊs ˈmɑːr.dʒɪn/",
+      "enDef": "the percentage of revenue remaining after subtracting direct costs of goods sold, such as LLM tokens and hosting",
+      "zhDef": "毛利率",
+      "example": "Prompt caching and tiered model routing raised our AI workflow gross margin from 64% to 86%.",
+      "docQuote": "Primary revenue engine (~65% of customers); 85%+ gross margin",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "asymptotic",
+      "term": "asymptotic",
+      "forms": [
+        "Asymptotic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "SaaS Unit Economics",
+      "ukIpa": "/ˌæs.ɪmˈtɒt.ɪk/",
+      "usIpa": "/ˌæs.ɪmˈtɑː.t̬ɪk/",
+      "enDef": "approaching a fixed mathematical limit or ceiling ever more closely without exceeding it",
+      "zhDef": "渐近的；趋近于极限上限的",
+      "example": "Every subscription business with constant acquisition and churn approaches an asymptotic MRR ceiling.",
+      "docQuote": "2. **The Asymptotic MRR Ceiling Equation** (Why Churn Dictates Destiny):",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "concierge",
+      "term": "concierge",
+      "forms": [
+        "Concierge"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Product Validation",
+      "ukIpa": "/ˌkɒn.siˈeəʒ/",
+      "usIpa": "/ˌkɑːn.siˈerʒ/",
+      "enDef": "a hands-on, manual validation approach where the founder delivers the outcome personally before automating it in code",
+      "zhDef": "礼宾式/人工代办验证（先手动交付跑通需求再写自动化）",
+      "example": "Running a concierge pilot for five logistics teams exposed twenty edge cases before we wrote a single parser.",
+      "docQuote": "- **Days 5–7 (Smoke Test & Concierge Proof)**: Build a landing page with concrete before/after workflow artifacts + sample input/output downloader.",
+      "sourceModule": "03-AI-SOLOPRENEUR-GLOBAL-SAAS-MONETIZATION"
+    },
+    {
+      "id": "pedigree",
+      "term": "pedigree",
+      "forms": [
+        "Pedigree"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Global Recruiting & Signaling",
+      "ukIpa": "/ˈped.ɪ.ɡriː/",
+      "usIpa": "/ˈped.ə.ɡriː/",
+      "enDef": "a distinguished record of past institutions, employers, or achievements that signals credibility",
+      "zhDef": "履历背景；名校/名企背书",
+      "example": "Recognizable global tech pedigree dramatically increases cold recruiter reply rates abroad.",
+      "docQuote": "2. **Global-Brand Tech Pedigree (`Shopee` Senior SWE + `Apple` Ecosystem AI Platform)**:",
+      "sourceModule": "04-WORKING-ABROAD-OPPORTUNITY-RADAR"
+    },
+    {
+      "id": "boomerang",
+      "term": "boomerang",
+      "forms": [
+        "boomerang"
+      ],
+      "pos": "adjective / verb",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Global Recruiting",
+      "ukIpa": "/ˈbuː.mə.ræŋ/",
+      "usIpa": "/ˈbuː.mɚ.ræŋ/",
+      "enDef": "relating to a former employee who returns to a company, often in a higher role or different international hub",
+      "zhDef": "回流员工的（离职后再次回归原公司的）",
+      "example": "Boomerang hires skip months of domain onboarding because they already understand internal tooling.",
+      "docQuote": "- **Singapore**: **TikTok / ByteDance SG**, **Sea / Shopee SG** (*huge boomerang advantage as an ex-Shopee Senior SWE!*), **Alibaba International (`AIDC` / Lazada)**, **Ant International**, **Trip.com (`携程国际`)**, **Grab**, **OKX / Bitget**.",
+      "sourceModule": "04-WORKING-ABROAD-OPPORTUNITY-RADAR"
+    },
+    {
+      "id": "reunification",
+      "term": "reunification",
+      "forms": [
+        "reunification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "legal",
+      "domain": "Immigration & Mobility",
+      "ukIpa": "/ˌriː.juː.nɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/ˌriː.juː.nə.fəˈkeɪ.ʃən/",
+      "enDef": "the legal immigration process allowing a permit holder's spouse or family members to join and reside with them",
+      "zhDef": "家庭团聚（签证/居留许可的家属随行）",
+      "example": "EU Blue Card holders benefit from streamlined spouse reunification with immediate work rights.",
+      "docQuote": "Holding an **EU Blue Card** or **Dutch Highly Skilled Migrant (`Kennismigrant`)** residence permit gives visa-free travel across all 29 Schengen countries and straightforward **family/partner reunification** (`MVV` / EU spouse visa—no multi-year quota backlogs!).",
+      "sourceModule": "04-WORKING-ABROAD-OPPORTUNITY-RADAR"
+    },
+    {
+      "id": "sovereign",
+      "term": "sovereign",
+      "forms": [
+        "Sovereign",
+        "sovereign"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Geopolitics & AI Infrastructure",
+      "ukIpa": "/ˈsɒv.rɪn/",
+      "usIpa": "/ˈsɑːv.rɪn/",
+      "enDef": "backed or owned by an independent nation-state, especially national wealth funds or state-led AI compute initiatives",
+      "zhDef": "主权的；国家级战略资本支持的",
+      "example": "Sovereign AI compute clusters in the Gulf are hiring distributed systems architects aggressively.",
+      "docQuote": "### Wave 2: Sovereign AI & Tax-Free Tech Boom in the UAE (`迪拜 / 阿布扎比 AI 与金融科技潮`)",
+      "sourceModule": "04-WORKING-ABROAD-OPPORTUNITY-RADAR"
+    },
+    {
+      "id": "bootstrap",
+      "term": "bootstrap",
+      "forms": [
+        "bootstrapped"
+      ],
+      "pos": "verb [T] / adjective",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Entrepreneurship & SaaS",
+      "ukIpa": "/ˈbuːt.stræp/",
+      "usIpa": "/ˈbuːt.stræp/",
+      "enDef": "to build and grow a company using personal savings and customer revenue without raising external venture capital",
+      "zhDef": "自举创业；不依赖外部风投而靠自有营收滚动发展",
+      "example": "Profitable bootstrapped SaaS firms often hire senior async remote engineers with zero investor theater.",
+      "docQuote": "You must target **Global-First / Remote-Anywhere / International Contractor** companies—typically seed-to-Series-B YC startups, developer-tool companies, AI infrastructure vendors, and profitable bootstrapped SaaS businesses.",
+      "sourceModule": "01-GLOBAL-MNC-AND-USD-REMOTE-PLAYBOOK"
+    },
+    {
+      "id": "back-to-back",
+      "term": "back-to-back",
+      "forms": [
+        "back-to-back"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "informal",
+      "domain": "Executive Communication",
+      "ukIpa": "/ˌbæk.təˈbæk/",
+      "usIpa": "/ˌbæk.təˈbæk/",
+      "enDef": "occurring consecutively one immediately after another with no break in between",
+      "zhDef": "背靠背的；一场接一场无缝衔接的",
+      "example": "Executives skimming updates between back-to-back calls only read the top two bullet points.",
+      "docQuote": "Directors and VPs read status updates on their phones between back-to-back meetings.",
+      "sourceModule": "02-STAFF-ENGLISH-COMMUNICATION-AND-RFCS"
+    }
+  ]
+}

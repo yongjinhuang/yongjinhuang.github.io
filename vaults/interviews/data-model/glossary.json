@@ -1,0 +1,920 @@
+{
+  "category": "data-model",
+  "title": "Data Model Design Glossary",
+  "description": "Cambridge-grade bilingual lexicon of database schema modeling, partitioning, consistent hashing, event sourcing, double-entry ledgers, and distributed storage.",
+  "entries": [
+    {
+      "id": "denormalization",
+      "term": "denormalization",
+      "forms": [
+        "denormalization",
+        "Denormalized"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/ˌdiː.nɔː.mə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌdiː.nɔːr.mə.ləˈzeɪ.ʃən/",
+      "enDef": "the deliberate introduction of redundant data into read-optimized tables or projections to eliminate expensive joins",
+      "zhDef": "反范式化（通过适度冗余字段换取免连接的高速读取）",
+      "example": "CQRS read projections rely on denormalization so dashboard queries read a single row without joins.",
+      "docQuote": "Access pattern optimization -- partition keys, indexes, denormalization",
+      "sourceModule": "README"
+    },
+    {
+      "id": "partition-key",
+      "term": "partition key",
+      "forms": [
+        "partition keys",
+        "Partition key"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/pɑːˈtɪʃ.ən kiː/",
+      "usIpa": "/pɑːrˈtɪʃ.ən kiː/",
+      "enDef": "the column or attribute used by a distributed database to route and co-locate related rows onto the same physical shard",
+      "zhDef": "分区键（决定数据行路由到哪个物理分片的列）",
+      "example": "Using doc_id as the partition key co-locates all collaborative edit operations for a document on one shard.",
+      "docQuote": "Access pattern optimization -- partition keys, indexes, denormalization",
+      "sourceModule": "README"
+    },
+    {
+      "id": "compact",
+      "term": "compact",
+      "forms": [
+        "compact"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "general",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/kəmˈpækt/",
+      "usIpa": "/kəmˈpækt/",
+      "enDef": "concise, short, and taking up minimal space (such as a Base62 short URL key)",
+      "zhDef": "紧凑的；简短精炼的",
+      "example": "Base62 encoding maps 64-bit IDs into compact 7-character short URLs.",
+      "docQuote": "A URL shortener maps short keys (e.g., abc123) to long URLs, enabling compact sharing.",
+      "sourceModule": "01-URL-SHORTENER"
+    },
+    {
+      "id": "rotatable",
+      "term": "rotatable",
+      "forms": [
+        "rotatable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Security & Credentials",
+      "ukIpa": "/rəʊˈteɪ.tə.bəl/",
+      "usIpa": "/ˈroʊ.t̬ə.bəl/",
+      "enDef": "designed to be periodically replaced with a newly generated credential without breaking active accounts",
+      "zhDef": "可轮换的（支持定期更换而不中断服务的凭证）",
+      "example": "API keys must be rotatable so compromised tokens can be revoked immediately.",
+      "docQuote": "API authentication token. Generated on account creation, rotatable.",
+      "sourceModule": "01-URL-SHORTENER"
+    },
+    {
+      "id": "soft-delete",
+      "term": "soft delete",
+      "forms": [
+        "Soft-delete"
+      ],
+      "pos": "noun [C] / verb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/ˌsɒft dɪˈliːt/",
+      "usIpa": "/ˌsɔːft dɪˈliːt/",
+      "enDef": "marking a record as inactive with a boolean flag or timestamp instead of physically removing the row from disk",
+      "zhDef": "软删除（通过标志位标记失效而非物理删除记录）",
+      "example": "A soft-delete flag lets users deactivate a short link while preserving historical click analytics.",
+      "docQuote": "Soft-delete flag. Allows deactivation without losing analytics data.",
+      "sourceModule": "01-URL-SHORTENER"
+    },
+    {
+      "id": "sub-millisecond",
+      "term": "sub-millisecond",
+      "forms": [
+        "sub-millisecond"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Rate Limiting",
+      "ukIpa": "/ˌsʌbˈmɪl.ɪ.sek.ənd/",
+      "usIpa": "/ˌsʌbˈmɪl.ə.sek.ənd/",
+      "enDef": "completing in less than one millisecond, typically via in-memory stores like Redis",
+      "zhDef": "亚毫秒级的（延迟低于 1 毫秒的）",
+      "example": "Rate-limiting middleware relies on Redis for sub-millisecond counter checks on every request.",
+      "docQuote": "Redis is essential because rate limiting must be evaluated on every single request with sub-millisecond latency.",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "unbounded",
+      "term": "unbounded",
+      "forms": [
+        "unbounded"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Rate Limiting",
+      "ukIpa": "/ʌnˈbaʊn.dɪd/",
+      "usIpa": "/ʌnˈbaʊn.dɪd/",
+      "enDef": "having no upper limit on size or growth, creating a risk of memory exhaustion",
+      "zhDef": "无界的；无限增长的",
+      "example": "Attaching a TTL to every rate-limit window key prevents unbounded Redis memory growth.",
+      "docQuote": "Auto-deletes when the window expires, preventing unbounded memory growth.",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "floored",
+      "term": "floor",
+      "forms": [
+        "floored"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Caching & Rate Limiting",
+      "ukIpa": "/flɔːr/",
+      "usIpa": "/flɔːr/",
+      "enDef": "to round a numeric timestamp or value downward to the nearest discrete bucket boundary",
+      "zhDef": "向下取整（对齐到时间窗口起点）",
+      "example": "Timestamps floored to the minute boundary naturally group fixed-window rate-limit counters.",
+      "docQuote": "The window_start (e.g., timestamp floored to the minute) naturally partitions counters by time.",
+      "sourceModule": "02-RATE-LIMITER"
+    },
+    {
+      "id": "opt-in",
+      "term": "opt-in",
+      "forms": [
+        "opt-in/out"
+      ],
+      "pos": "noun [C] / adjective",
+      "cefr": "B2",
+      "register": "business",
+      "domain": "Notifications & Messaging",
+      "ukIpa": "/ˈɒpt.ɪn/",
+      "usIpa": "/ˈɑːpt.ɪn/",
+      "enDef": "a user preference model where recipients explicitly consent to or decline specific notification channels",
+      "zhDef": "选择加入/退出（订阅偏好控制）",
+      "example": "Check per-channel opt-in/out preferences and quiet hours before enqueueing any push or SMS alert.",
+      "docQuote": "Per-channel opt-in/out and quiet hours",
+      "sourceModule": "05-NOTIFICATION-SYSTEM"
+    },
+    {
+      "id": "deterministically",
+      "term": "deterministically",
+      "forms": [
+        "deterministically"
+      ],
+      "pos": "adverb",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk.li/",
+      "usIpa": "/dɪˌtɝː.məˈnɪs.tɪk.li/",
+      "enDef": "in a reproducible manner where the same input key always maps to the exact same hash slot or node",
+      "zhDef": "确定性地（相同输入永远映射到相同结果）",
+      "example": "CRC16(key) mod 16384 deterministically maps every Redis key to a cluster hash slot without a central proxy.",
+      "docQuote": "Redis uses hash slots (0-16383) to deterministically map keys to nodes, enabling horizontal scaling without a central coordinator.",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "gossip-protocol",
+      "term": "gossip protocol",
+      "forms": [
+        "Gossip protocol",
+        "Gossip Protocol"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈɡɒs.ɪp ˌprəʊ.tə.kɒl/",
+      "usIpa": "/ˈɡɑː.səp ˌproʊ.t̬ə.kɑːl/",
+      "enDef": "a decentralized peer-to-peer communication mechanism in which cluster nodes periodically exchange health and topology state with random peers",
+      "zhDef": "流言协议（去中心化节点间周期性同步拓扑与健康状态的协议）",
+      "example": "Redis Cluster and Cassandra use a gossip protocol to propagate node failures without a single coordinator.",
+      "docQuote": "Gossip protocol keeps nodes in sync",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "failover",
+      "term": "failover",
+      "forms": [
+        "failover"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈfeɪlˌəʊ.vər/",
+      "usIpa": "/ˈfeɪlˌoʊ.vɚ/",
+      "enDef": "automatic switching from a failed primary node to a healthy standby replica so service continues uninterrupted",
+      "zhDef": "故障转移（主节点宕机时自动切换至备用副本）",
+      "example": "During failover, a healthy replica holding the hash slot's data is promoted to master.",
+      "docQuote": "Used for failover: if the master goes down, a replica is promoted.",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "defense-in-depth",
+      "term": "defense-in-depth",
+      "forms": [
+        "defense-in-depth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Caching & Rate Limiting",
+      "ukIpa": "/dɪˌfens.ɪnˈdepθ/",
+      "usIpa": "/dɪˌfens.ɪnˈdepθ/",
+      "enDef": "layering multiple independent safeguards (such as explicit invalidation plus TTL expiry) so one missed layer does not cause a failure",
+      "zhDef": "纵深防御（多层独立防护机制叠加）",
+      "example": "Pairing explicit cache invalidation with a short TTL provides defense-in-depth against stale reads.",
+      "docQuote": "This is defense-in-depth against stale cache issues.",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "append-only",
+      "term": "append-only",
+      "forms": [
+        "append-only",
+        "Append-only"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/əˈpendˌəʊn.li/",
+      "usIpa": "/əˈpendˌoʊn.li/",
+      "enDef": "permitting new records only to be added to the end of a log or table, never updated or deleted in place",
+      "zhDef": "仅追加的（只允许尾部写入而不允许原地修改或删除）",
+      "example": "Kafka achieves high disk throughput by writing sequentially to append-only log segments.",
+      "docQuote": "Kafka is a distributed append-only log that achieves high throughput by treating messages as sequential writes to disk.",
+      "sourceModule": "09-MESSAGE-QUEUE"
+    },
+    {
+      "id": "vector-clock",
+      "term": "vector clock",
+      "forms": [
+        "Vector clock"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈvek.tər klɒk/",
+      "usIpa": "/ˈvek.tɚ klɑːk/",
+      "enDef": "a logical timestamp map of per-node write counters used to detect causal ordering and concurrent write conflicts in leaderless stores",
+      "zhDef": "向量时钟（用于分布式无主存储检测并发写入冲突的逻辑时钟）",
+      "example": "If neither version's vector clock dominates the other, the store surfaces a write conflict.",
+      "docQuote": "Vector clock for conflict detection. Each node increments its own counter on write.",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "hinted-handoff",
+      "term": "hinted handoff",
+      "forms": [
+        "hinted handoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈhɪn.tɪd ˈhænd.ɒf/",
+      "usIpa": "/ˈhɪn.t̬ɪd ˈhænd.ɔːf/",
+      "enDef": "a high-availability technique where a healthy node temporarily stores writes destined for an unreachable replica and replays them when it recovers",
+      "zhDef": "提示移交（目标副本短暂宕机时由邻近节点暂存并在恢复后重放的机制）",
+      "example": "Hinted handoff keeps write availability high during transient node restarts.",
+      "docQuote": "Temporary storage for failed writes | Local to each node | Enables hinted handoff for availability",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "decentralized",
+      "term": "decentralized",
+      "forms": [
+        "Decentralized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˌdiːˈsen.trə.laɪzd/",
+      "usIpa": "/ˌdiːˈsen.trə.laɪzd/",
+      "enDef": "operating without a single central master or coordinator, with peers sharing cluster state equally",
+      "zhDef": "去中心化的；无单一主控节点的",
+      "example": "A decentralized ring lets any node act as a request coordinator.",
+      "docQuote": "Gossip protocol state | Decentralized, no single coordinator",
+      "sourceModule": "10-KEY-VALUE-STORE"
+    },
+    {
+      "id": "ground",
+      "term": "ground",
+      "forms": [
+        "grounds"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI & Vector Search",
+      "ukIpa": "/ɡraʊnd/",
+      "usIpa": "/ɡraʊnd/",
+      "enDef": "to anchor an LLM's generated response in retrieved, verifiable source documents to reduce hallucination",
+      "zhDef": "使基于事实依据；锚定（用检索文档约束大模型输出）",
+      "example": "RAG grounds model answers in up-to-date enterprise Confluence pages and citations.",
+      "docQuote": "A Retrieval-Augmented Generation (RAG) system grounds LLM responses in factual documents by retrieving relevant context before generation.",
+      "sourceModule": "13-RAG-LLM-SERVING"
+    },
+    {
+      "id": "recall",
+      "term": "recall",
+      "forms": [
+        "recall"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI & Vector Search",
+      "ukIpa": "/rɪˈkɔːl/",
+      "usIpa": "/ˈriː.kɔːl/",
+      "enDef": "the fraction of all truly relevant documents or chunks that a retrieval system successfully returns",
+      "zhDef": "召回率（检索结果覆盖全部相关文档的比例）",
+      "example": "Combining dense vector search with BM25 keyword matching boosts recall on exact SKU codes.",
+      "docQuote": "The key challenge is balancing retrieval quality (recall) against latency.",
+      "sourceModule": "13-RAG-LLM-SERVING"
+    },
+    {
+      "id": "source-of-truth",
+      "term": "source of truth",
+      "forms": [
+        "Source of truth",
+        "source of truth"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/ˌsɔːs əv ˈtruːθ/",
+      "usIpa": "/ˌsɔːrs əv ˈtruːθ/",
+      "enDef": "the single authoritative datastore that holds the canonical, trusted state from which caches and projections derive",
+      "zhDef": "单一可信数据源（权威真相源）",
+      "example": "PostgreSQL acts as the source of truth for document metadata while Pinecone serves the ANN index.",
+      "docQuote": "Source of truth for document lifecycle",
+      "sourceModule": "13-RAG-LLM-SERVING"
+    },
+    {
+      "id": "double-entry-bookkeeping",
+      "term": "double-entry bookkeeping",
+      "forms": [
+        "double-entry bookkeeping"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˌdʌb.əl.en.tri ˈbʊkˌkiː.pɪŋ/",
+      "usIpa": "/ˌdʌb.əl.en.tri ˈbʊkˌkiː.pɪŋ/",
+      "enDef": "an accounting invariant where every financial movement records equal and opposite debit and credit entries summing to zero",
+      "zhDef": "复式记账法（每笔交易必须同时记录借贷双方且总和为零的会计准则）",
+      "example": "Double-entry bookkeeping guarantees every cent in a payment gateway is conserved and auditable.",
+      "docQuote": "every cent must be accounted for via double-entry bookkeeping, every operation must be idempotent to handle retries safely",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "tokenized",
+      "term": "tokenized",
+      "forms": [
+        "Tokenized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˈtəʊ.kə.naɪzd/",
+      "usIpa": "/ˈtoʊ.kə.naɪzd/",
+      "enDef": "replaced with a non-sensitive surrogate reference token so raw card numbers never touch application databases",
+      "zhDef": "令牌化的（用脱敏代号替代原始敏感卡号）",
+      "example": "Storing tokenized payment methods keeps the core database within PCI-DSS compliance boundaries.",
+      "docQuote": "Tokenized customer payment instruments",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "reversible",
+      "term": "reversible",
+      "forms": [
+        "reversible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Security & Credentials",
+      "ukIpa": "/rɪˈvɜː.sə.bəl/",
+      "usIpa": "/rɪˈvɝː.sə.bəl/",
+      "enDef": "capable of being undone or decrypted back to the original plaintext value",
+      "zhDef": "可逆的（可解密还原出原始明文的）",
+      "example": "Encryption is reversible, so store API keys as one-way bcrypt or SHA-256 hashes instead.",
+      "docQuote": "Encryption is reversible; if the encryption key is compromised, all API keys are exposed.",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    },
+    {
+      "id": "temporal",
+      "term": "temporal",
+      "forms": [
+        "temporal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈtem.pər.əl/",
+      "usIpa": "/ˈtem.pɚ.əl/",
+      "enDef": "relating to time ordering; monotonically increasing with wall-clock time",
+      "zhDef": "时间相关的；按时间顺序排列的",
+      "example": "Leading with a 41-bit timestamp gives Snowflake IDs temporal ordering for B-Tree index locality.",
+      "docQuote": "while maintaining temporal ordering for database index friendliness.",
+      "sourceModule": "19-UNIQUE-ID-GENERATOR"
+    },
+    {
+      "id": "draining",
+      "term": "draining",
+      "forms": [
+        "draining"
+      ],
+      "pos": "adjective / verb",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˈdreɪ.nɪŋ/",
+      "usIpa": "/ˈdreɪ.nɪŋ/",
+      "enDef": "in a graceful shutdown state where a node stops accepting new work while finishing existing requests",
+      "zhDef": "排空中的（停止接收新请求并等待存量请求处理完毕的状态）",
+      "example": "Mark a generator node as draining before pod termination so in-flight ID batches finish cleanly.",
+      "docQuote": "draining means the node is shutting down gracefully and will not accept new ID requests.",
+      "sourceModule": "19-UNIQUE-ID-GENERATOR"
+    },
+    {
+      "id": "enumeration-attack",
+      "term": "enumeration attack",
+      "forms": [
+        "enumeration attacks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Security & Credentials",
+      "ukIpa": "/ɪˌnjuː.məˈreɪ.ʃən əˈtæk/",
+      "usIpa": "/ɪˌnuː.məˈreɪ.ʃən əˈtæk/",
+      "enDef": "an attack that guesses sequential integer IDs (1, 2, 3...) to probe and scrape unauthorized resources",
+      "zhDef": "枚举攻击（通过猜测连续自增 ID 遍历探测未授权资源）",
+      "example": "Using UUIDv4 primary keys for shared document URLs prevents enumeration attacks.",
+      "docQuote": "UUID for URL safety and to prevent enumeration attacks (sequential IDs let attackers guess document URLs).",
+      "sourceModule": "20-COLLABORATIVE-EDITOR"
+    },
+    {
+      "id": "attribution",
+      "term": "attribution",
+      "forms": [
+        "attribution",
+        "attributions"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/ˌæt.rɪˈbjuː.ʃən/",
+      "usIpa": "/ˌæt.rəˈbjuː.ʃən/",
+      "enDef": "identifying and recording the exact user, actor, or marketing touchpoint responsible for an action or conversion",
+      "zhDef": "归因；责任与来源追踪",
+      "example": "Storing user_id on every edit operation provides accurate version-history attribution.",
+      "docQuote": "Used for \"who changed this?\" attribution in version history and audit logs.",
+      "sourceModule": "20-COLLABORATIVE-EDITOR"
+    },
+    {
+      "id": "erasure-coding",
+      "term": "erasure coding",
+      "forms": [
+        "erasure-coded",
+        "Erasure coding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ɪˈreɪ.ʒər ˈkəʊ.dɪŋ/",
+      "usIpa": "/ɪˈreɪ.ʒɚ ˈkoʊ.dɪŋ/",
+      "enDef": "a data-protection method that splits objects into k data fragments plus m parity fragments so any k fragments can reconstruct the object",
+      "zhDef": "纠删码（将数据切分并生成校验分片以低存储冗余实现超高持久性的编码技术）",
+      "example": "Reed-Solomon erasure coding achieves 11 nines of durability with far less storage overhead than 3x replication.",
+      "docQuote": "Objects are split into chunks and erasure-coded across multiple data nodes for durability, achieving 99.999999999% (11 nines) durability without triple replication.",
+      "sourceModule": "21-OBJECT-STORAGE"
+    },
+    {
+      "id": "sovereignty",
+      "term": "sovereignty",
+      "forms": [
+        "sovereignty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Security & Credentials",
+      "ukIpa": "/ˈsɒv.rən.ti/",
+      "usIpa": "/ˈsɑːv.rən.ti/",
+      "enDef": "the legal requirement that data stored in a cloud service remain physically inside a specific country or jurisdiction",
+      "zhDef": "数据主权（数据必须存储在特定国家或法域内的合规要求）",
+      "example": "Pinning each S3 bucket to an explicit region satisfies European data sovereignty regulations.",
+      "docQuote": "Data sovereignty laws may require data to stay in a specific region.",
+      "sourceModule": "21-OBJECT-STORAGE"
+    },
+    {
+      "id": "grantee",
+      "term": "grantee",
+      "forms": [
+        "grantees"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Security & Credentials",
+      "ukIpa": "/ˌɡrɑːnˈtiː/",
+      "usIpa": "/ˌɡrænˈtiː/",
+      "enDef": "a user, role, or account to whom access permissions are granted in an ACL",
+      "zhDef": "被授权方（ACL 权限列表中的接收主体）",
+      "example": "Bucket ACL JSON documents list multiple grantees alongside their read/write permissions.",
+      "docQuote": "JSONB because ACLs can be complex (multiple grantees with different permissions).",
+      "sourceModule": "21-OBJECT-STORAGE"
+    },
+    {
+      "id": "segregation",
+      "term": "segregation",
+      "forms": [
+        "Segregation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "enDef": "the deliberate separation of write command models from read query models (as in CQRS)",
+      "zhDef": "隔离；读写分离（CQRS 中的命令与查询职责分离）",
+      "example": "Command Query Responsibility Segregation lets write stores stay normalized while read projections stay denormalized.",
+      "docQuote": "CQRS (Command Query Responsibility Segregation) separates the write model (events) from the read model (projections).",
+      "sourceModule": "24-EVENT-SOURCING-CQRS"
+    },
+    {
+      "id": "projection",
+      "term": "projection",
+      "forms": [
+        "projections",
+        "projection"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/prəˈdʒek.ʃən/",
+      "usIpa": "/prəˈdʒek.ʃən/",
+      "enDef": "a materialized, query-optimized read view built asynchronously by consuming an append-only event stream",
+      "zhDef": "物化投影视图（由事件流异步构建的只读查询模型）",
+      "example": "Tracking a checkpoint per read projection allows safe, resumable rebuilds after a worker crash.",
+      "docQuote": "Enables reliable, resumable projection rebuilds after failures",
+      "sourceModule": "24-EVENT-SOURCING-CQRS"
+    },
+    {
+      "id": "resumable",
+      "term": "resumable",
+      "forms": [
+        "resumable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/rɪˈzjuː.mə.bəl/",
+      "usIpa": "/rɪˈzuː.mə.bəl/",
+      "enDef": "able to pause or crash and later continue cleanly from its last persisted checkpoint without starting over",
+      "zhDef": "可断点续传的；可从检查点恢复的",
+      "example": "Persisting global_position checkpoints makes event projection rebuilds resumable.",
+      "docQuote": "Enables reliable, resumable projection rebuilds after failures",
+      "sourceModule": "24-EVENT-SOURCING-CQRS"
+    },
+    {
+      "id": "causation",
+      "term": "causation",
+      "forms": [
+        "causation_id"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/kɔːˈzeɪ.ʃən/",
+      "usIpa": "/kɑːˈzeɪ.ʃən/",
+      "enDef": "the direct cause-and-effect link identifying which preceding event or command triggered the current event",
+      "zhDef": "因果关系（追踪触发当前事件的上游事件 ID）",
+      "example": "Recording both correlation_id and causation_id lets engineers trace multi-step event chains.",
+      "docQuote": "Contextual data: user_id, correlation_id, causation_id, IP address",
+      "sourceModule": "24-EVENT-SOURCING-CQRS"
+    },
+    {
+      "id": "fulfillment",
+      "term": "fulfillment",
+      "forms": [
+        "fulfillment",
+        "Fulfillment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "E-commerce & Inventory",
+      "ukIpa": "/fʊlˈfɪl.mənt/",
+      "usIpa": "/fʊlˈfɪl.mənt/",
+      "enDef": "the physical warehouse process of picking, packing, and shipping ordered items to the customer",
+      "zhDef": "履约；订单拣货发货流程",
+      "example": "Modeling warehouses separately enables proximity-based stock allocation and faster order fulfillment.",
+      "docQuote": "Physical fulfillment centers and geo-coordinates",
+      "sourceModule": "26-ECOMMERCE-INVENTORY"
+    },
+    {
+      "id": "proximity",
+      "term": "proximity",
+      "forms": [
+        "proximity-based"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "E-commerce & Inventory",
+      "ukIpa": "/prɒkˈsɪm.ə.ti/",
+      "usIpa": "/prɑːkˈsɪm.ə.t̬i/",
+      "enDef": "nearness in physical or geographic distance between a warehouse or driver and a customer",
+      "zhDef": "邻近度；地理距离接近度",
+      "example": "Proximity-based stock allocation routes orders to the nearest fulfillment center with available units.",
+      "docQuote": "Enables proximity-based stock allocation during checkout",
+      "sourceModule": "26-ECOMMERCE-INVENTORY"
+    },
+    {
+      "id": "snapshot",
+      "term": "snapshot",
+      "forms": [
+        "snapshots",
+        "snapshot"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "E-commerce & Inventory",
+      "ukIpa": "/ˈsnæp.ʃɒt/",
+      "usIpa": "/ˈsnæp.ʃɑːt/",
+      "enDef": "a frozen point-in-time copy of a price, document state, or aggregate saved so later edits do not alter historical records",
+      "zhDef": "快照（某个时间点的状态或价格冻结副本）",
+      "example": "Cart items and order lines store price snapshots so catalog price changes do not silently alter placed orders.",
+      "docQuote": "Persistent shopping cart lines with price snapshots",
+      "sourceModule": "26-ECOMMERCE-INVENTORY"
+    },
+    {
+      "id": "pacing",
+      "term": "pacing",
+      "forms": [
+        "pacing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Ad Tech & Analytics",
+      "ukIpa": "/ˈpeɪ.sɪŋ/",
+      "usIpa": "/ˈpeɪ.sɪŋ/",
+      "enDef": "throttling and distributing an advertising campaign's daily budget smoothly across flight hours instead of exhausting it in minutes",
+      "zhDef": "投放速率控制（平滑分配每日广告预算以防过早耗尽）",
+      "example": "Campaign metadata stores pacing strategy alongside daily budget caps.",
+      "docQuote": "Flight dates, pacing strategy, daily/total budgets & spend",
+      "sourceModule": "28-AD-SERVING-RTB"
+    },
+    {
+      "id": "columnar",
+      "term": "columnar",
+      "forms": [
+        "columnar"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Ad Tech & Analytics",
+      "ukIpa": "/kəˈlʌm.nər/",
+      "usIpa": "/kəˈlʌm.nɚ/",
+      "enDef": "storing table data by column rather than by row on disk to achieve high compression and fast analytical aggregations",
+      "zhDef": "列式存储的（按列存储以加速大规模聚合分析的）",
+      "example": "Ad impression analytics rely on a columnar store like ClickHouse to aggregate billions of rows quickly.",
+      "docQuote": "event analytics uses a columnar store like ClickHouse for fast aggregation over billions of rows.",
+      "sourceModule": "28-AD-SERVING-RTB"
+    },
+    {
+      "id": "proration",
+      "term": "proration",
+      "forms": [
+        "prorations"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Payments & Billing",
+      "ukIpa": "/prəʊˈreɪ.ʃən/",
+      "usIpa": "/proʊˈreɪ.ʃən/",
+      "enDef": "the proportional adjustment of a subscription charge or credit when a customer upgrades or downgrades mid-billing cycle",
+      "zhDef": "按比例折算（周期中变更套餐时的差额折算）",
+      "example": "Upgrading a plan on day 15 of a 30-day cycle triggers automatic proration credits and charges.",
+      "docQuote": "A subscription billing system must handle recurring charges, usage-based metering, prorations when plans change mid-cycle",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "dunning",
+      "term": "dunning",
+      "forms": [
+        "dunning",
+        "Dunning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "finance",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˈdʌn.ɪŋ/",
+      "usIpa": "/ˈdʌn.ɪŋ/",
+      "enDef": "the automated retry schedule and customer-notification workflow for recovering failed recurring subscription payments",
+      "zhDef": "催缴重试机制（针对订阅扣款失败的自动重试与通知流程）",
+      "example": "A dunning job retries declined cards over several days and emails the customer before canceling access.",
+      "docQuote": "and dunning (retry logic for failed payments).",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "metering",
+      "term": "metering",
+      "forms": [
+        "metering"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˈmiː.tər.ɪŋ/",
+      "usIpa": "/ˈmiː.t̬ɚ.ɪŋ/",
+      "enDef": "measuring and aggregating discrete usage events (such as API calls or tokens) to compute variable billing charges",
+      "zhDef": "计量计费（统计 API 调用或用量事件用于按量结算）",
+      "example": "Usage-based metering aggregates raw usage events into monthly invoice line items.",
+      "docQuote": "A subscription billing system must handle recurring charges, usage-based metering, prorations when plans change mid-cycle",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "graduated",
+      "term": "graduated",
+      "forms": [
+        "Graduated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˈɡrædʒ.u.eɪ.tɪd/",
+      "usIpa": "/ˈɡrædʒ.u.eɪ.t̬ɪd/",
+      "enDef": "structured in marginal volume brackets where each tier applies a progressively lower per-unit rate",
+      "zhDef": "阶梯累进的（按用量分段适用不同单价的）",
+      "example": "Graduated pricing tiers charge $0.01 for the first 100 calls and $0.005 for subsequent calls.",
+      "docQuote": "Graduated/volume pricing tiers",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "decouple",
+      "term": "decouple",
+      "forms": [
+        "Decouples"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Schema & Access Patterns",
+      "ukIpa": "/diːˈkʌp.əl/",
+      "usIpa": "/diːˈkʌp.əl/",
+      "enDef": "to separate two coupled concepts or entities into independent tables so each can vary without altering the other",
+      "zhDef": "解耦（将紧密耦合的实体拆分为独立表或模块）",
+      "example": "Separating plan_prices from plans decouples product identity from currency and billing intervals.",
+      "docQuote": "Decouples price from plan so one plan can have monthly/annual pricing, different currencies, and different pricing models",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "auditable",
+      "term": "auditable",
+      "forms": [
+        "auditable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "finance",
+      "domain": "Payments & Billing",
+      "ukIpa": "/ˈɔː.dɪ.tə.bəl/",
+      "usIpa": "/ˈɑː.dɪ.t̬ə.bəl/",
+      "enDef": "capable of being independently verified, traced, and inspected for financial accuracy",
+      "zhDef": "可审计的；可核查验证的",
+      "example": "Keeping billing state transitions deterministic and append-only makes every invoice fully auditable.",
+      "docQuote": "to support flexible pricing models while keeping billing logic deterministic and auditable.",
+      "sourceModule": "37-SUBSCRIPTION-BILLING"
+    },
+    {
+      "id": "shard",
+      "term": "shard",
+      "forms": [
+        "shard",
+        "sharded",
+        "sharding"
+      ],
+      "pos": "verb [T] / noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ʃɑːd/",
+      "usIpa": "/ʃɑːrd/",
+      "enDef": "to horizontally partition a database or cache across multiple independent nodes based on a shard key",
+      "zhDef": "分片（按分片键将数据水平切分到多台独立节点）",
+      "example": "Object metadata tables are sharded by bucket_name to scale horizontally.",
+      "docQuote": "The data model covers both the cached data structures and the cluster management metadata needed to shard data across nodes.",
+      "sourceModule": "06-DISTRIBUTED-CACHE"
+    },
+    {
+      "id": "abstraction",
+      "term": "abstraction",
+      "forms": [
+        "abstractions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/æbˈstræk.ʃən/",
+      "usIpa": "/æbˈstræk.ʃən/",
+      "enDef": "a conceptual model or interface that hides low-level implementation details behind clean primitives",
+      "zhDef": "抽象概念；高层模型",
+      "example": "Topics, partitions, and consumer groups are the core abstractions behind Kafka's log storage.",
+      "docQuote": "the core abstractions that enable Kafka's performance characteristics.",
+      "sourceModule": "09-MESSAGE-QUEUE"
+    },
+    {
+      "id": "checkpoint",
+      "term": "checkpoint",
+      "forms": [
+        "checkpoints"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Messaging & Event Sourcing",
+      "ukIpa": "/ˈtʃek.pɔɪnt/",
+      "usIpa": "/ˈtʃek.pɔɪnt/",
+      "enDef": "a durably recorded position or named revision marker from which processing or version history can resume",
+      "zhDef": "检查点；断点标记",
+      "example": "Named revisions act as user-facing checkpoints in a collaborative document's version history.",
+      "docQuote": "Named checkpoints (version history)",
+      "sourceModule": "20-COLLABORATIVE-EDITOR"
+    },
+    {
+      "id": "co-locate",
+      "term": "co-locate",
+      "forms": [
+        "co-locating"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Distributed Storage & Hashing",
+      "ukIpa": "/ˌkəʊˈləʊ.keɪt/",
+      "usIpa": "/ˌkoʊˈloʊ.keɪt/",
+      "enDef": "to store related records physically on the same storage partition or node to eliminate cross-shard reads",
+      "zhDef": "共置；同分片存储（将关联数据放在同一节点以消除跨节点查询）",
+      "example": "Co-locating all operations for a document on one partition speeds up document reconstruction.",
+      "docQuote": "Partition key for co-locating all ops for a document on the same storage partition.",
+      "sourceModule": "20-COLLABORATIVE-EDITOR"
+    },
+    {
+      "id": "retention",
+      "term": "retention",
+      "forms": [
+        "retention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "business",
+      "domain": "Payments & Billing",
+      "ukIpa": "/rɪˈten.ʃən/",
+      "usIpa": "/rɪˈten.ʃən/",
+      "enDef": "the policy governing how long financial records, logs, or audit data must be preserved before deletion",
+      "zhDef": "保留期限；留存策略",
+      "example": "SOX and PCI-DSS impose strict retention windows on payment and ledger records.",
+      "docQuote": "Financial regulations (PCI-DSS, SOX) impose strict requirements on data handling, encryption, and retention.",
+      "sourceModule": "15-PAYMENT-SYSTEM"
+    }
+  ]
+}

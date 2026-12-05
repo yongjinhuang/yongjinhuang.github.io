@@ -1,0 +1,1033 @@
+{
+  "category": "robotics",
+  "title": "Robotics Engineering Glossary",
+  "description": "Cambridge-grade bilingual lexicon of 3D rigid-body kinematics, classical and optimal control, sensor fusion, SLAM, sampling-based motion planning, ROS 2 middleware, and robot learning.",
+  "entries": [
+    {
+      "id": "coordinate-frame",
+      "term": "coordinate frame",
+      "forms": [
+        "coordinate frame",
+        "Coordinate frames",
+        "reference frame"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/kəʊˈɔː.dɪ.nət freɪm/",
+      "usIpa": "/koʊˈɔːr.dən.ət freɪm/",
+      "enDef": "an origin point paired with orthogonal basis axes used as a reference for expressing positions and orientations",
+      "zhDef": "坐标系（由原点与正交轴构成、用于描述位置和姿态的参考基准）",
+      "example": "Every LiDAR point cloud must be transformed from the sensor coordinate frame into the robot base frame.",
+      "docQuote": "A **coordinate frame** (or reference frame) anchors measurements to a\nspecific origin and set of axes.",
+      "sourceModule": "01-FOUNDATIONS"
+    },
+    {
+      "id": "rigid-body-transformation",
+      "term": "rigid-body transformation",
+      "forms": [
+        "rigid-body transformations"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˌrɪdʒ.ɪd ˈbɒd.i ˌtræns.fəˈmeɪ.ʃən/",
+      "usIpa": "/ˌrɪdʒ.ɪd ˈbɑː.di ˌtræns.fɚˈmeɪ.ʃən/",
+      "enDef": "a spatial mapping combining rotation and translation that preserves all pairwise distances and handedness between points",
+      "zhDef": "刚体变换（保持距离与手性不变的旋转与平移组合空间映射）",
+      "example": "A 4x4 homogeneous matrix encodes a 3D rigid-body transformation in SE(3).",
+      "docQuote": "The core problem: given a point described in one frame, express it in another.\nThis is the business of **rigid-body transformations**.",
+      "sourceModule": "01-FOUNDATIONS"
+    },
+    {
+      "id": "orthogonality",
+      "term": "orthogonality",
+      "forms": [
+        "orthogonality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˌɔː.θɒɡ.əˈnæl.ə.ti/",
+      "usIpa": "/ˌɔːr.θɑː.ɡəˈnæl.ə.t̬i/",
+      "enDef": "the geometric property of vectors or matrix columns being mutually perpendicular and of unit length, such that R^T R = I",
+      "zhDef": "正交性（矩阵列向量两两垂直且为单位长度的性质）",
+      "example": "Numerical drift after thousands of rotations can violate orthogonality unless the matrix is re-normalized.",
+      "docQuote": "R^T R = I      (orthogonality)",
+      "sourceModule": "01-FOUNDATIONS"
+    },
+    {
+      "id": "commutative",
+      "term": "commutative",
+      "forms": [
+        "commutative"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/kəˈmjuː.tə.tɪv/",
+      "usIpa": "/kəˈmjuː.t̬ə.tɪv/",
+      "enDef": "yielding the same result regardless of the order in which two operations are applied",
+      "zhDef": "可交换的；满足交换律的",
+      "example": "Because 3D rotations are not commutative, reversing Euler angle multiplication yields a completely different orientation.",
+      "docQuote": "Rotations compose by matrix multiplication, but **order matters** (matrix\nmultiplication is not commutative).",
+      "sourceModule": "01-FOUNDATIONS"
+    },
+    {
+      "id": "kinematics",
+      "term": "kinematics",
+      "forms": [
+        "Kinematics",
+        "kinematics"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˌkɪn.ɪˈmæt.ɪks/",
+      "usIpa": "/ˌkɪn.əˈmæt̬.ɪks/",
+      "enDef": "the branch of mechanics describing the geometry of motion—positions, velocities, and accelerations—without considering forces or torques",
+      "zhDef": "运动学（不考虑力与力矩、仅研究位置速度与姿态几何关系的学科）",
+      "example": "Before tuning torque controllers, we verify the manipulator's forward and inverse kinematics.",
+      "docQuote": "Kinematics is the study of motion without regard to the forces that cause it.",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "end-effector",
+      "term": "end-effector",
+      "forms": [
+        "end-effector"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˈend ɪˌfek.tər/",
+      "usIpa": "/ˈend ɪˌfek.tɚ/",
+      "enDef": "the gripper, tool, or sensor mounted at the distal tip of a robotic arm to interact with the environment",
+      "zhDef": "末端执行器（安装在机械臂末端的夹爪、焊枪或工具）",
+      "example": "Inverse kinematics computes the joint angles required to place the end-effector at a target grasp pose.",
+      "docQuote": "Given a vector of joint variables q = (q1, q2, ..., qn), compute the position\nand orientation of the end-effector in the base frame:",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "revolute-joint",
+      "term": "revolute joint",
+      "forms": [
+        "revolute joints",
+        "revolute"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˈrev.ə.luːt dʒɔɪnt/",
+      "usIpa": "/ˈrev.ə.luːt dʒɔɪnt/",
+      "enDef": "a one-degree-of-freedom rotary joint that allows two connected links to rotate around a single shared axis",
+      "zhDef": "旋转关节（仅允许两连杆绕单一轴线做纯转动的一自由度关节）",
+      "example": "A 6R industrial arm chains six revolute joints to achieve full 6-DOF pose control.",
+      "docQuote": "For a **revolute** joint, theta_i is the variable. For a **prismatic** joint,\nd_i is the variable.",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "prismatic-joint",
+      "term": "prismatic joint",
+      "forms": [
+        "prismatic"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/prɪzˈmæt.ɪk dʒɔɪnt/",
+      "usIpa": "/prɪzˈmæt̬.ɪk dʒɔɪnt/",
+      "enDef": "a one-degree-of-freedom linear sliding joint whose joint variable is translational offset rather than angle",
+      "zhDef": "移动关节；棱柱关节（沿单轴做纯直线伸缩运动的一自由度关节）",
+      "example": "SCARA robots pair three revolute joints with one vertical prismatic joint for fast pick-and-place.",
+      "docQuote": "For a **revolute** joint, theta_i is the variable. For a **prismatic** joint,\nd_i is the variable.",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "jacobian",
+      "term": "Jacobian",
+      "forms": [
+        "Jacobian"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/dʒəˈkəʊ.bi.ən/",
+      "usIpa": "/dʒəˈkoʊ.bi.ən/",
+      "enDef": "the matrix of partial derivatives mapping joint-space velocities to task-space linear and angular velocities of the end-effector",
+      "zhDef": "雅可比矩阵（将关节速度映射为末端执行器线速度与角速度的偏导矩阵）",
+      "example": "When the Jacobian loses rank, the robot enters a kinematic singularity and cannot move in certain directions.",
+      "docQuote": "The Jacobian is the matrix of partial derivatives that relates joint velocities\nto end-effector (task-space) velocities:",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "damped-least-squares",
+      "term": "damped least-squares",
+      "forms": [
+        "damped least-squares",
+        "Damped least-squares"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/dæmpt liːst ˈskweəz/",
+      "usIpa": "/dæmpt liːst ˈskwerz/",
+      "enDef": "a regularized numerical inverse-kinematics method that adds a small damping term to prevent unbounded joint velocities near singularities",
+      "zhDef": "阻尼最小二乘法（加入正则阻尼项以防止奇异点附近关节速度爆炸的数值逆解方法）",
+      "example": "Damped least-squares stabilizes numerical IK when the manipulator approaches full extension.",
+      "docQuote": "Numerical IK using damped least-squares (Levenberg-Marquardt style).",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "singularity",
+      "term": "singularity",
+      "forms": [
+        "Singularity",
+        "singularity",
+        "Singularities"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Kinematics & Dynamics",
+      "ukIpa": "/ˌsɪŋ.ɡjʊˈlær.ə.ti/",
+      "usIpa": "/ˌsɪŋ.ɡjəˈler.ə.t̬i/",
+      "enDef": "a robot configuration where two or more joint axes align, causing the Jacobian to lose rank and the manipulator to lose a degree of freedom",
+      "zhDef": "奇异点（关节轴共线导致雅可比矩阵降秩、局部失去自由度的位形）",
+      "example": "Near a wrist singularity, small Cartesian path corrections demand huge joint-4 and joint-6 velocities.",
+      "docQuote": "# Damped least-squares (avoids singularity explosion)",
+      "sourceModule": "02-KINEMATICS"
+    },
+    {
+      "id": "disturbance-rejection",
+      "term": "disturbance rejection",
+      "forms": [
+        "Disturbance rejection"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/dɪˈstɜː.bəns rɪˈdʒek.ʃən/",
+      "usIpa": "/dɪˈstɝː.bəns rɪˈdʒek.ʃən/",
+      "enDef": "a feedback controller's ability to suppress unexpected external loads, friction changes, or gusts without drifting from its setpoint",
+      "zhDef": "抗扰动能力（闭环控制器在外部负载或摩擦变化下维持目标值的能力）",
+      "example": "Closed-loop feedback gives a quadrotor automatic disturbance rejection against sudden crosswinds.",
+      "docQuote": "| Disturbance rejection | None            | Automatic           |",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "model-fidelity",
+      "term": "model fidelity",
+      "forms": [
+        "model fidelity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˈmɒd.əl fɪˈdel.ə.ti/",
+      "usIpa": "/ˈmɑː.dəl fəˈdel.ə.t̬i/",
+      "enDef": "the degree to which a mathematical or simulated model accurately reproduces the true physical system's behavior",
+      "zhDef": "模型保真度（数学或仿真模型逼近真实物理系统行为的精确程度）",
+      "example": "Open-loop control fails whenever real friction diverges from the assumed model fidelity.",
+      "docQuote": "Accuracy depends entirely on model fidelity.",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "transfer-function",
+      "term": "transfer function",
+      "forms": [
+        "transfer function",
+        "Transfer functions",
+        "transfer functions"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˈtræns.fɜː ˌfʌŋk.ʃən/",
+      "usIpa": "/ˈtræns.fɝː ˌfʌŋk.ʃən/",
+      "enDef": "the Laplace-domain ratio of a linear time-invariant system's output to its input under zero initial conditions",
+      "zhDef": "传递函数（线性时不变系统在零初始条件下输出与输入的拉普拉斯变换之比）",
+      "example": "Inspecting the poles of a DC motor's transfer function reveals whether the loop is overdamped or oscillatory.",
+      "docQuote": "For a linear time-invariant (LTI) system, the transfer function G(s) relates the\nLaplace transform of the output Y(s) to the input U(s):",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "overshoot",
+      "term": "overshoot",
+      "forms": [
+        "overshoot",
+        "Overshoot"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˌəʊ.vəˈʃuːt/",
+      "usIpa": "/ˌoʊ.vɚˈʃuːt/",
+      "enDef": "the amount by which a system's transient response exceeds its final target setpoint before settling",
+      "zhDef": "超调量（系统响应在稳定前超过目标设定值的最大幅度）",
+      "example": "Adding derivative damping reduces step-response overshoot when a robot arm approaches a delicate part.",
+      "docQuote": "- **Overshoot**: how far past the setpoint the output goes (as a percentage).",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "settling-time",
+      "term": "settling time",
+      "forms": [
+        "Settling time",
+        "settling time"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˈset.lɪŋ taɪm/",
+      "usIpa": "/ˈset̬.lɪŋ taɪm/",
+      "enDef": "the elapsed time after a step input until the system output enters and remains within a narrow tolerance band around the setpoint",
+      "zhDef": "调节时间；稳定时间（阶跃响应进入并保持在目标误差带内所需的时间）",
+      "example": "High-speed pick-and-place arms minimize settling time so the gripper can close immediately after motion.",
+      "docQuote": "- **Settling time**: time until the output stays within a band (e.g., 2%) of the\n  setpoint.",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "steady-state-error",
+      "term": "steady-state error",
+      "forms": [
+        "Steady-state error"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˌsted.i steɪt ˈer.ər/",
+      "usIpa": "/ˌsted.i steɪt ˈer.ɚ/",
+      "enDef": "the residual difference between the desired setpoint and the actual output after all transient oscillations have died out",
+      "zhDef": "稳态误差（系统过渡过程结束后输出与设定值之间的残余偏差）",
+      "example": "Pure proportional control leaves a steady-state error against gravity unless an integral term is added.",
+      "docQuote": "- **Steady-state error**: final offset from the setpoint.",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "oscillate",
+      "term": "oscillate",
+      "forms": [
+        "oscillate",
+        "oscillates"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˈɒs.ɪ.leɪt/",
+      "usIpa": "/ˈɑː.sə.leɪt/",
+      "enDef": "to swing or fluctuate repeatedly back and forth around an equilibrium point, often due to excessive gain or phase lag",
+      "zhDef": "振荡；来回摆动（因增益过高或相位滞后导致围绕平衡点持续波动）",
+      "example": "If proportional gain is pushed past the ultimate gain, the joint will oscillate continuously.",
+      "docQuote": "Increase Kp from zero until the system oscillates with constant amplitude.",
+      "sourceModule": "03-CONTROL-THEORY"
+    },
+    {
+      "id": "state-space",
+      "term": "state-space",
+      "forms": [
+        "state-space",
+        "State-Space",
+        "State Space"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˈsteɪt speɪs/",
+      "usIpa": "/ˈsteɪt speɪs/",
+      "enDef": "a time-domain control representation modeling a system as coupled first-order differential equations over an internal state vector",
+      "zhDef": "状态空间（用内部状态向量的一阶微分方程组统一描述多输入多输出系统的建模方法）",
+      "example": "State-space representation handles multi-input multi-output drones far more cleanly than scalar transfer functions.",
+      "docQuote": "State-space representation handles any number of inputs and outputs with a unified framework.",
+      "sourceModule": "04-ADVANCED-CONTROL"
+    },
+    {
+      "id": "controllability",
+      "term": "controllability",
+      "forms": [
+        "Controllability",
+        "controllable"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/kənˌtrəʊ.ləˈbɪl.ə.ti/",
+      "usIpa": "/kənˌtroʊ.ləˈbɪl.ə.t̬i/",
+      "enDef": "the structural property guaranteeing that finite control inputs can steer a system from any initial state to any target state",
+      "zhDef": "能控性；可控性（可用有限输入将系统从任意初态驱动至任意终态的性质）",
+      "example": "Checking the rank of the controllability matrix confirms whether an underactuated cart-pole can be stabilized.",
+      "docQuote": "A system is **controllable** if we can drive it from any initial state to any final state in finite time using the input u(t).",
+      "sourceModule": "04-ADVANCED-CONTROL"
+    },
+    {
+      "id": "observability",
+      "term": "observability",
+      "forms": [
+        "Observability",
+        "observable"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+      "usIpa": "/əbˌzɝː.vəˈbɪl.ə.t̬i/",
+      "enDef": "the structural property guaranteeing that the full internal state vector can be reconstructed from finite output measurements",
+      "zhDef": "能观性；可观测性（仅凭有限输出测量即可反推出系统完整内部状态的性质）",
+      "example": "Because a DC motor's angle output reveals velocity over time, the system maintains full observability.",
+      "docQuote": "A system is **observable** if we can determine the full state x(t) from the output history y(t).",
+      "sourceModule": "04-ADVANCED-CONTROL"
+    },
+    {
+      "id": "duality",
+      "term": "duality",
+      "forms": [
+        "duality",
+        "Duality"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/djuːˈæl.ə.ti/",
+      "usIpa": "/duːˈæl.ə.t̬i/",
+      "enDef": "the mathematical symmetry linking controller design (LQR / pole placement) and state-observer design (Kalman filter) via matrix transposition",
+      "zhDef": "对偶性（控制器设计与状态观测器设计在矩阵转置意义下的数学对称关系）",
+      "example": "By duality with pole placement, designing an observer gain reduces to the same algebraic problem as state feedback.",
+      "docQuote": "By duality with pole placement, this is the same problem as controller design.",
+      "sourceModule": "04-ADVANCED-CONTROL"
+    },
+    {
+      "id": "separation-principle",
+      "term": "separation principle",
+      "forms": [
+        "separation principle",
+        "Separation Principle"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Control Theory & Optimal Control",
+      "ukIpa": "/ˌsep.əˈreɪ.ʃən ˈprɪn.sə.pəl/",
+      "usIpa": "/ˌsep.əˈreɪ.ʃən ˈprɪn.sə.pəl/",
+      "enDef": "the theorem in linear control stating that an optimal state-feedback controller and an optimal state observer can be designed independently",
+      "zhDef": "分离原理（线性系统中状态反馈控制器与状态观测器可独立设计且闭环保持稳定的定理）",
+      "example": "Thanks to the separation principle, we tune the LQR gain K and Kalman observer gain L separately.",
+      "docQuote": "The closed-loop system remains stable with the combined controller-observer, and each can be tuned independently. This is the **separation principle**.",
+      "sourceModule": "04-ADVANCED-CONTROL"
+    },
+    {
+      "id": "proprioceptive",
+      "term": "proprioceptive",
+      "forms": [
+        "Proprioceptive",
+        "proprioceptive"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˌprəʊ.pri.əʊˈsep.tɪv/",
+      "usIpa": "/ˌproʊ.pri.oʊˈsep.tɪv/",
+      "enDef": "measuring a robot's own internal body state—such as joint angles, wheel speeds, or inertial acceleration—rather than external surroundings",
+      "zhDef": "本体感受的（测量机器人自身关节角度、速度或内力而非外部环境的）",
+      "example": "Joint encoders and IMUs are proprioceptive sensors that operate reliably even in pitch-dark smoke.",
+      "docQuote": "Proprioceptive sensors measure the robot's own internal state -- joint positions, velocities, forces. They are the robot's sense of its own body.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "quadrature",
+      "term": "quadrature",
+      "forms": [
+        "quadrature"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˈkwɒd.rə.tʃər/",
+      "usIpa": "/ˈkwɑː.drə.tʃɚ/",
+      "enDef": "a 90-degree phase offset between two encoder pulse channels that doubles-to-quadruples resolution and reveals rotation direction",
+      "zhDef": "正交编码（两路相差90度的脉冲信号以倍增分辨率并判别旋转方向）",
+      "example": "Reading both rising and falling edges in quadrature turns a 1024-CPR encoder into 4096 counts per revolution.",
+      "docQuote": "Two channels (A and B) in quadrature allow direction detection:",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "homing",
+      "term": "homing",
+      "forms": [
+        "homing"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˈhəʊ.mɪŋ/",
+      "usIpa": "/ˈhoʊ.mɪŋ/",
+      "enDef": "a startup calibration procedure where an axis moves until it triggers a reference limit switch or index pulse to establish zero position",
+      "zhDef": "回零校准（上电后驱动关节寻找机械零点以确定绝对位置的初始化过程）",
+      "example": "Unlike incremental encoders, absolute encoders report joint angle immediately on boot without requiring homing.",
+      "docQuote": "They know their position immediately on power-up, unlike incremental encoders which require homing.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "compliant",
+      "term": "compliant",
+      "forms": [
+        "compliant",
+        "Compliant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/kəmˈplaɪ.ənt/",
+      "usIpa": "/kəmˈplaɪ.ənt/",
+      "enDef": "yielding or flexing controllably in response to external contact forces rather than holding rigid position",
+      "zhDef": "柔顺的（在接触外力时能受控让步而非刚性对抗的）",
+      "example": "Six-axis force/torque sensors enable compliant manipulation when inserting tight-tolerance pegs.",
+      "docQuote": "**Applications:** Compliant manipulation (feel contact forces), force control (maintain desired contact force), collision detection, weight estimation.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "bias-drift",
+      "term": "bias drift",
+      "forms": [
+        "Bias drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˈbaɪ.əs drɪft/",
+      "usIpa": "/ˈbaɪ.əs drɪft/",
+      "enDef": "the slow, random-walk wandering of a sensor's zero-input offset over time, causing unbounded integration error",
+      "zhDef": "零偏漂移（传感器静态零点随时间缓慢游走导致积分误差累积的现象）",
+      "example": "Fusing visual features with IMU measurements bounds gyroscope bias drift during long missions.",
+      "docQuote": "**Bias drift** is the main challenge: even when stationary, a gyroscope reports a small nonzero rate that accumulates when integrated.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "disparity",
+      "term": "disparity",
+      "forms": [
+        "disparity"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/dɪˈspær.ə.ti/",
+      "usIpa": "/dɪˈsper.ə.t̬i/",
+      "enDef": "the horizontal pixel shift between the projections of the same 3D scene point in a rectified left-right stereo camera pair",
+      "zhDef": "视差（同一三维点在双目左右校正图像中的水平像素偏移量）",
+      "example": "Because depth is inversely proportional to disparity, stereo accuracy drops quadratically at long range.",
+      "docQuote": "**Key insight:** Depth is inversely proportional to disparity. Objects far away have small disparity (hard to measure accurately), objects close have large disparity.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "epipolar-constraint",
+      "term": "epipolar constraint",
+      "forms": [
+        "epipolar constraint"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˌep.ɪˈpəʊ.lər kənˈstreɪnt/",
+      "usIpa": "/ˌep.ɪˈpoʊ.lɚ kənˈstreɪnt/",
+      "enDef": "the geometric rule in stereo vision restricting the matching point in the second image to lie along a single 1D epipolar line",
+      "zhDef": "极线约束（双目视觉中将对应像素搜索从二维平面降维至一维极线的几何约束）",
+      "example": "After stereo rectification, the epipolar constraint lets block matching search along identical image rows.",
+      "docQuote": "The **epipolar constraint** reduces the search to a single line (after rectification).",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "sensor-fusion",
+      "term": "sensor fusion",
+      "forms": [
+        "sensor fusion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˈsen.sər ˈfjuː.ʒən/",
+      "usIpa": "/ˈsen.sɚ ˈfjuː.ʒən/",
+      "enDef": "combining measurements from multiple complementary sensors—such as IMU, wheel odometry, and LiDAR—to produce a more accurate state estimate",
+      "zhDef": "传感器融合（结合多类互补传感器数据以获得更精确鲁棒状态估计的技术）",
+      "example": "An Extended Kalman Filter performs sensor fusion between high-rate IMU predictions and low-rate GPS fixes.",
+      "docQuote": "The Kalman filter is the most important algorithm in sensor fusion. It optimally combines predictions from a model with noisy measurements.",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "covariance",
+      "term": "covariance",
+      "forms": [
+        "covariance"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˌkəʊˈveə.ri.əns/",
+      "usIpa": "/ˌkoʊˈver.i.əns/",
+      "enDef": "a matrix quantifying both the uncertainty variance of each state variable and the statistical correlation between pairs of variables",
+      "zhDef": "协方差（量化状态变量自身不确定度及变量间相关性的矩阵）",
+      "example": "During the Kalman predict step, process noise Q inflates the state covariance matrix P.",
+      "docQuote": "w ~ N(0, Q)    process noise covariance",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "innovation",
+      "term": "innovation",
+      "forms": [
+        "innovation"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Sensors, SLAM & Perception",
+      "ukIpa": "/ˌɪn.əˈveɪ.ʃən/",
+      "usIpa": "/ˌɪn.əˈveɪ.ʃən/",
+      "enDef": "in Kalman filtering, the discrepancy or residual between the actual sensor measurement and the measurement predicted from the prior state",
+      "zhDef": "新息；测量残差（卡尔曼滤波中实际传感器测量值与先验预测值之间的差值）",
+      "example": "A sudden spike in the innovation vector indicates either a sensor outlier or an unmodeled collision.",
+      "docQuote": "y         = z - H x_pred           (innovation / residual)",
+      "sourceModule": "05-SENSORS-AND-PERCEPTION"
+    },
+    {
+      "id": "configuration-space",
+      "term": "configuration space",
+      "forms": [
+        "Configuration Space",
+        "configuration space",
+        "C-space"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "mathematics",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/kənˌfɪɡ.əˈreɪ.ʃən speɪs/",
+      "usIpa": "/kənˌfɪɡ.jəˈreɪ.ʃən speɪs/",
+      "enDef": "the abstract multi-dimensional space where each coordinate axis corresponds to one degree of freedom of a robot",
+      "zhDef": "构型空间；位形空间（以机器人各自由度为坐标轴的抽象状态空间）",
+      "example": "Planning in configuration space reduces a 6-DOF manipulator's collision problem to moving a single point.",
+      "docQuote": "The **configuration space** (C-space) is the space of all possible robot configurations, where each axis represents one degree of freedom.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "degree-of-freedom",
+      "term": "degree of freedom",
+      "forms": [
+        "degree of freedom",
+        "DOF"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/dɪˌɡriː əv ˈfriː.dəm/",
+      "usIpa": "/dɪˌɡriː əv ˈfriː.dəm/",
+      "enDef": "an independent parameter or joint axis required to uniquely specify a mechanical system's spatial configuration",
+      "zhDef": "自由度（唯一确定机械系统空间位形所需的独立变量数）",
+      "example": "A rigid body moving freely in 3D space possesses six degrees of freedom: three translations and three rotations.",
+      "docQuote": "A 6-DOF robot arm in a cluttered environment must search a six-dimensional space, avoid collisions with every obstacle, respect joint limits and velocity constraints, and ideally do so quickly and smoothly.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "circumnavigate",
+      "term": "circumnavigate",
+      "forms": [
+        "circumnavigate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˌsɜː.kəmˈnæv.ɪ.ɡeɪt/",
+      "usIpa": "/ˌsɝː.kəmˈnæv.ə.ɡeɪt/",
+      "enDef": "to travel all the way around the perimeter of an obstacle or region",
+      "zhDef": "绕行一周；环绕（沿障碍物边界完整绕行）",
+      "example": "The Bug 1 planner must completely circumnavigate an obstacle to identify the boundary point closest to the goal.",
+      "docQuote": "2. If you hit an obstacle, circumnavigate it completely",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "suboptimal",
+      "term": "suboptimal",
+      "forms": [
+        "suboptimal"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˌsʌbˈɒp.tɪ.məl/",
+      "usIpa": "/ˌsʌbˈɑːp.tə.məl/",
+      "enDef": "valid and functional, yet falling short of the best possible path length, energy cost, or execution time",
+      "zhDef": "次优的（可行但未达到最短路径或最低代价的）",
+      "example": "Basic RRT returns quickly in high dimensions, but its raw paths are jagged and highly suboptimal.",
+      "docQuote": "**Completeness:** Bug algorithms are complete (they will find a path if one exists) but produce highly suboptimal paths.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "asymptotically-optimal",
+      "term": "asymptotically optimal",
+      "forms": [
+        "asymptotically optimal",
+        "Asymptotically Optimal"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "mathematics",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˌæs.ɪmˈtɒt.ɪ.kli ˈɒp.tɪ.məl/",
+      "usIpa": "/ˌæs.ɪmˈtɑːt̬.ɪ.kli ˈɑːp.tə.məl/",
+      "enDef": "guaranteed to converge toward the true minimum-cost solution as the number of random samples approaches infinity",
+      "zhDef": "渐近最优的（随采样数趋于无穷而收敛至全局最优解的）",
+      "example": "By rewiring nearby tree edges, RRT* upgrades standard RRT into an asymptotically optimal motion planner.",
+      "docQuote": "RRT\\* is **asymptotically optimal**: as the number of samples approaches infinity, the path converges to the true optimal path.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "rewiring",
+      "term": "rewiring",
+      "forms": [
+        "Rewiring",
+        "rewiring",
+        "rewired"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˌriːˈwaɪə.rɪŋ/",
+      "usIpa": "/ˌriːˈwaɪ.rɪŋ/",
+      "enDef": "in RRT*, the local tree-update step that reassigns nearby nodes' parent pointers through a newly added vertex whenever doing so shortens their path cost",
+      "zhDef": "重连（RRT*算法中检查并将邻近节点改挂到新节点以缩短路径代价的操作）",
+      "example": "Incremental rewiring gradually straightens out detours inside the RRT* search tree.",
+      "docQuote": "2. **Rewiring:** After adding q_new, check if any nearby nodes would have a shorter path through q_new. If so, rewire them.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "motion-primitives",
+      "term": "motion primitives",
+      "forms": [
+        "motion primitives"
+      ],
+      "pos": "noun [C, plural]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˈməʊ.ʃən ˈprɪm.ɪ.tɪvz/",
+      "usIpa": "/ˈmoʊ.ʃən ˈprɪm.ə.t̬ɪvz/",
+      "enDef": "a library of precomputed, dynamically feasible short trajectory segments used to stitch together lattice plans",
+      "zhDef": "运动基元（预先生成的满足动力学约束的局部短轨迹片段库）",
+      "example": "A state-lattice planner connects discrete vehicle headings using smooth arc motion primitives.",
+      "docQuote": "A lattice planner discretizes the C-space into a regular grid and connects grid points with motion primitives -- precomputed dynamically feasible local trajectories.",
+      "sourceModule": "06-MOTION-PLANNING"
+    },
+    {
+      "id": "middleware",
+      "term": "middleware",
+      "forms": [
+        "middleware",
+        "Middleware"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˈmɪd.əl.weər/",
+      "usIpa": "/ˈmɪd.əl.wer/",
+      "enDef": "the software communication layer that connects independent processes, handles serialization, and abstracts transport protocols",
+      "zhDef": "中间件（连接独立进程、处理消息序列化与底层传输抽象的软件层）",
+      "example": "ROS 2 delegates discovery and message delivery to DDS middleware via the rmw abstraction.",
+      "docQuote": "Before ROS, every robotics lab wrote its own middleware:",
+      "sourceModule": "07-ROS-AND-MIDDLEWARE"
+    },
+    {
+      "id": "hardware-abstraction",
+      "term": "hardware abstraction",
+      "forms": [
+        "Hardware abstraction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˈhɑːd.weər æbˈstræk.ʃən/",
+      "usIpa": "/ˈhɑːrd.wer æbˈstræk.ʃən/",
+      "enDef": "exposing uniform software interfaces for sensors and actuators so high-level algorithms remain independent of specific vendor hardware",
+      "zhDef": "硬件抽象（为传感器和执行器提供统一软件接口以屏蔽底层硬件差异）",
+      "example": "Standardized ros2_control hardware abstraction lets the same navigation stack drive either simulated or real wheels.",
+      "docQuote": "2. **Hardware abstraction** -- Standard interfaces for sensors and actuators",
+      "sourceModule": "07-ROS-AND-MIDDLEWARE"
+    },
+    {
+      "id": "decentralized",
+      "term": "decentralized",
+      "forms": [
+        "Decentralized",
+        "decentralized"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/diːˈsen.trə.laɪzd/",
+      "usIpa": "/diːˈsen.trə.laɪzd/",
+      "enDef": "operating via peer-to-peer coordination without a single central coordinator or broker point of failure",
+      "zhDef": "去中心化的（无需单一中心节点或代理即可实现节点发现与通信的）",
+      "example": "DDS gives ROS 2 decentralized peer discovery, eliminating ROS 1's rosmaster single point of failure.",
+      "docQuote": "- **Discovery**: Automatic, decentralized peer discovery (no central broker)",
+      "sourceModule": "07-ROS-AND-MIDDLEWARE"
+    },
+    {
+      "id": "durability",
+      "term": "durability",
+      "forms": [
+        "Durability",
+        "durability"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Motion Planning & ROS",
+      "ukIpa": "/ˌdjʊə.rəˈbɪl.ə.ti/",
+      "usIpa": "/ˌdʊr.əˈbɪl.ə.t̬i/",
+      "enDef": "in DDS QoS, the policy determining whether previously published messages are retained for late-joining subscribers",
+      "zhDef": "持久性（DDS服务质量策略中决定是否为后加入订阅者保留历史消息的属性）",
+      "example": "Static map topics use TRANSIENT_LOCAL durability so nodes launched later still receive the floorplan.",
+      "docQuote": "| Durability  | TRANSIENT_LOCAL / VOLATILE | Late-joining subscribers |",
+      "sourceModule": "07-ROS-AND-MIDDLEWARE"
+    },
+    {
+      "id": "imitation-learning",
+      "term": "imitation learning",
+      "forms": [
+        "imitation learning",
+        "Imitation Learning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˌɪm.ɪˈteɪ.ʃən ˈlɜː.nɪŋ/",
+      "usIpa": "/ˌɪm.əˈteɪ.ʃən ˈlɝː.nɪŋ/",
+      "enDef": "training a robot control policy directly from expert human demonstrations rather than trial-and-error reward exploration",
+      "zhDef": "模仿学习（直接从人类专家示范轨迹中学习控制策略的方法）",
+      "example": "Imitation learning avoids dangerous random exploration on physical manipulators by cloning teleoperated demos.",
+      "docQuote": "This chapter covers why\nrobotics ML is hard, the core paradigms (imitation learning, reinforcement\nlearning), sim-to-real transfer, and the emerging wave of foundation models\nfor robot control.",
+      "sourceModule": "08-LEARNING-FOR-ROBOTICS"
+    },
+    {
+      "id": "behavior-cloning",
+      "term": "behavior cloning",
+      "forms": [
+        "Behavior Cloning"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/bɪˈheɪ.vjər ˈkləʊ.nɪŋ/",
+      "usIpa": "/bɪˈheɪ.vjɚ ˈkloʊ.nɪŋ/",
+      "enDef": "the simplest form of imitation learning that casts policy learning as supervised regression from observations to expert actions",
+      "zhDef": "行为克隆（将策略学习简化为从状态到专家动作的监督学习回归）",
+      "example": "Pure behavior cloning can suffer from compounding errors whenever the robot drifts slightly off the demonstrated trajectory.",
+      "docQuote": "The simplest form: supervised learning on state-action pairs.",
+      "sourceModule": "08-LEARNING-FOR-ROBOTICS"
+    },
+    {
+      "id": "sim-to-real-transfer",
+      "term": "sim-to-real transfer",
+      "forms": [
+        "Sim-to-Real Transfer",
+        "sim-to-real transfer"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˌsɪm tə ˈrɪəl ˈtræns.fɜːr/",
+      "usIpa": "/ˌsɪm tə ˈrɪəl ˈtræns.fɝː/",
+      "enDef": "deploying a control policy trained inside a physics simulator onto physical robot hardware without losing task performance",
+      "zhDef": "仿真到现实迁移（将在物理仿真器中训练的策略部署到真实硬件上）",
+      "example": "Domain randomization bridges the reality gap and enables zero-shot sim-to-real transfer for legged locomotion.",
+      "docQuote": "Train RL in simulation with domain randomization, deploy on real robot",
+      "sourceModule": "08-LEARNING-FOR-ROBOTICS"
+    },
+    {
+      "id": "distribution-shift",
+      "term": "distribution shift",
+      "forms": [
+        "Distribution shift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˌdɪs.trɪˈbjuː.ʃən ʃɪft/",
+      "usIpa": "/ˌdɪs.trəˈbjuː.ʃən ʃɪft/",
+      "enDef": "a mismatch between the state or sensor distribution encountered during training and that experienced at deployment",
+      "zhDef": "分布偏移（训练阶段与真实部署阶段观测或状态数据分布不一致的问题）",
+      "example": "Lighting glare and unmodeled cable stiffness create severe distribution shift between lab demos and factory floors.",
+      "docQuote": "| Distribution shift | Moderate                  | Severe (sim vs. real)        |",
+      "sourceModule": "08-LEARNING-FOR-ROBOTICS"
+    },
+    {
+      "id": "teleoperate",
+      "term": "teleoperate",
+      "forms": [
+        "teleoperates"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "engineering",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˌtel.iˈɒp.ə.reɪt/",
+      "usIpa": "/ˌtel.iˈɑː.pə.reɪt/",
+      "enDef": "to remotely control a robot's joints or end-effector in real time via a handheld controller or leader arm",
+      "zhDef": "遥操作（通过手柄或主臂实时远程操控机器人收集示范数据）",
+      "example": "An operator teleoperates the bimanual arms to record 200 folding demonstrations for policy training.",
+      "docQuote": "Human teleoperates",
+      "sourceModule": "08-LEARNING-FOR-ROBOTICS"
+    },
+    {
+      "id": "emergent-behavior",
+      "term": "emergent behavior",
+      "forms": [
+        "emergent behavior"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ɪˈmɜː.dʒənt bɪˈheɪ.vjər/",
+      "usIpa": "/ɪˈmɝː.dʒənt bɪˈheɪ.vjɚ/",
+      "enDef": "system-level properties or failure modes arising from the interaction of coupled subsystems rather than any single component alone",
+      "zhDef": "涌现行为（由软硬件及物理环境耦合交互而非单一模块产生的系统级表现）",
+      "example": "Thermal throttling interacting with a 1 kHz control loop produces emergent behavior invisible in unit tests.",
+      "docQuote": "It is the emergent behavior of\n> hardware, software, and the physical world conspiring together.",
+      "sourceModule": "09-SYSTEM-INTEGRATION"
+    },
+    {
+      "id": "actuator",
+      "term": "actuator",
+      "forms": [
+        "actuators",
+        "Actuator",
+        "Actuation"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˈæk.tʃu.eɪ.tər/",
+      "usIpa": "/ˈæk.tʃu.eɪ.t̬ɚ/",
+      "enDef": "an electromechanical, pneumatic, or hydraulic device that converts energy and control signals into physical force or motion",
+      "zhDef": "执行器；作动器（将电能或流体能量转化为物理力与运动的装置）",
+      "example": "Harmonic-drive actuators deliver zero-backlash precision for six-axis collaborative robot arms.",
+      "docQuote": "A fast planner is useless with\nslow actuators.",
+      "sourceModule": "09-SYSTEM-INTEGRATION"
+    },
+    {
+      "id": "power-budget",
+      "term": "power budget",
+      "forms": [
+        "power budget",
+        "Power Budget"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˈpaʊ.ər ˈbʌdʒ.ɪt/",
+      "usIpa": "/ˈpaʊ.ɚ ˈbʌdʒ.ɪt/",
+      "enDef": "an itemized allocation of typical and peak electrical power draw across all motors, sensors, and compute boards on a mobile platform",
+      "zhDef": "功耗预算（移动平台上对各电机、传感器与计算单元典型及峰值功耗的分配清单）",
+      "example": "Adding a 25W Jetson Orin NX into the power budget reduces battery runtime from four hours to under two.",
+      "docQuote": "Every robot has a power budget. Here is a typical mobile manipulator:",
+      "sourceModule": "09-SYSTEM-INTEGRATION"
+    },
+    {
+      "id": "real-time",
+      "term": "real-time",
+      "forms": [
+        "Real-time",
+        "real-time",
+        "Real-Time"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ˌrɪəl ˈtaɪm/",
+      "usIpa": "/ˌrɪəl ˈtaɪm/",
+      "enDef": "governed by strict bounded worst-case deadlines where a late response constitutes a system failure",
+      "zhDef": "实时的（必须在确定性最坏时间上限内完成响应的）",
+      "example": "A garbage-collected runtime that averages 1 ms but spikes to 500 ms is unsuitable for real-time motor control.",
+      "docQuote": "Real-time does NOT mean \"fast.\" It means \"deterministic\" -- the system\nguarantees a response within a deadline, every time.",
+      "sourceModule": "09-SYSTEM-INTEGRATION"
+    },
+    {
+      "id": "harmonic-drive",
+      "term": "harmonic drive",
+      "forms": [
+        "Harmonic drive"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "engineering",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/hɑːˈmɒn.ɪk draɪv/",
+      "usIpa": "/hɑːrˈmɑː.nɪk draɪv/",
+      "enDef": "a compact, zero-backlash strain-wave gear reducer providing high torque multiplication for precision robotic joints",
+      "zhDef": "谐波减速器（用于精密机械臂关节的高减速比、零背隙应变波齿轮传动装置）",
+      "example": "High-ratio harmonic drives enable slim robot arms to lift heavy payloads with repeatable positioning.",
+      "docQuote": "| Harmonic drive      | Low       | Very High | High      | High     | Robot arms            |",
+      "sourceModule": "09-SYSTEM-INTEGRATION"
+    },
+    {
+      "id": "emergency-stop",
+      "term": "emergency stop (E-Stop)",
+      "forms": [
+        "E-Stop"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "engineering",
+      "domain": "Robot Learning & Integration",
+      "ukIpa": "/ɪˌmɜː.dʒən.si ˈstɒp/",
+      "usIpa": "/ɪˌmɝː.dʒən.si ˈstɑːp/",
+      "enDef": "a safety-critical emergency stop circuit or switch that immediately cuts actuator power to bring a robot to a safe halt",
+      "zhDef": "急停（立即切断执行器动力以使机器人安全停机的保护机制）",
+      "example": "A hardware E-Stop must bypass software loops and cut motor bus power directly.",
+      "docQuote": "Safety (E-Stop, SIL/ASIL), HIL testing, Fleet ops",
+      "sourceModule": "00-ROADMAP"
+    }
+  ]
+}

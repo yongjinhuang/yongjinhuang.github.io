@@ -1,0 +1,827 @@
+{
+  "category": "ai-engineering",
+  "title": "AI Engineering Glossary",
+  "description": "Cambridge-grade bilingual lexicon of LLM fundamentals, prompt engineering, RAG retrieval pipelines, parameter-efficient fine-tuning, evaluation, production deployment, and AI safety.",
+  "entries": [
+    {
+      "id": "bread-and-butter",
+      "term": "bread and butter",
+      "forms": [
+        "bread and butter"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "idiomatic",
+      "domain": "Engineering Practice",
+      "ukIpa": "/ˌbred ən ˈbʌt.ər/",
+      "usIpa": "/ˌbred ən ˈbʌt̬.ɚ/",
+      "enDef": "the core, everyday foundational skills that form the bulk of a practitioner's regular work",
+      "zhDef": "看家本领；日常核心基本功（工程师赖以立身的最常用核心技能）",
+      "example": "Prompt engineering, RAG, and tool-calling loops are the bread and butter of applied AI engineering.",
+      "docQuote": "2. **Master the Core Skills** -- Prompt engineering (02), RAG (03), and agents (04) are the bread and butter of AI engineering interviews.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "emergent",
+      "term": "emergent",
+      "forms": [
+        "emergent"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "LLM Fundamentals",
+      "ukIpa": "/ɪˈmɜː.dʒənt/",
+      "usIpa": "/ɪˈmɝː.dʒənt/",
+      "enDef": "arising unexpectedly at large scale even though the underlying training objective was simple next-token prediction",
+      "zhDef": "涌现的（在参数与数据规模突破阈值后自发显现的高阶能力）",
+      "example": "Multi-step reasoning and code synthesis are emergent properties of scaling next-token predictors.",
+      "docQuote": "billions of parameters produces emergent capabilities: reasoning, code generation,",
+      "sourceModule": "01-LLM-FUNDAMENTALS"
+    },
+    {
+      "id": "corpus",
+      "term": "corpus",
+      "forms": [
+        "corpora"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "LLM Fundamentals",
+      "ukIpa": "/ˈkɔː.pəs/",
+      "usIpa": "/ˈkɔːr.pəs/",
+      "enDef": "a massive, structured collection of written or spoken texts used to train language models",
+      "zhDef": "语料库（用于训练语言模型的大规模文本集合，复数为 corpora）",
+      "example": "Frontier models are pretrained on multi-trillion-token text corpora spanning web, books, and code.",
+      "docQuote": "A Large Language Model is a neural network trained on massive text corpora that predicts",
+      "sourceModule": "01-LLM-FUNDAMENTALS"
+    },
+    {
+      "id": "residual-connection",
+      "term": "residual connection",
+      "forms": [
+        "Residual connections"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "LLM Fundamentals",
+      "ukIpa": "/rɪˈzɪdʒ.u.əl kəˈnek.ʃən/",
+      "usIpa": "/rɪˈzɪdʒ.u.əl kəˈnek.ʃən/",
+      "enDef": "a skip pathway adding a layer's input directly to its output so gradients flow cleanly through deep networks",
+      "zhDef": "残差连接；跳跃连接（将层输入直接加到输出上以防止深层网络梯度消失的结构）",
+      "example": "Without residual connections, training 100-layer Transformers would collapse immediately.",
+      "docQuote": "- **Residual connections** prevent training collapse -- this is why deep models work at all",
+      "sourceModule": "01-LLM-FUNDAMENTALS"
+    },
+    {
+      "id": "tokenization",
+      "term": "tokenization",
+      "forms": [
+        "Tokenization",
+        "tokenization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "LLM Fundamentals",
+      "ukIpa": "/ˌtəʊ.kən.aɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌtoʊ.kən.əˈzeɪ.ʃən/",
+      "enDef": "the process of splitting raw text into subword integer IDs that a neural network can ingest",
+      "zhDef": "分词（将原始字符串切分为模型词表对应的子词 ID 序列的过程）",
+      "example": "Understanding tokenization explains why LLMs struggle with character counting and trailing whitespace.",
+      "docQuote": "Tokenization converts raw text into numbers the model can process. Understanding it is",
+      "sourceModule": "01-LLM-FUNDAMENTALS"
+    },
+    {
+      "id": "zero-shot",
+      "term": "zero-shot",
+      "forms": [
+        "zero-shot",
+        "Zero-shot"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Prompt Engineering",
+      "ukIpa": "/ˈzɪə.rəʊ ʃɒt/",
+      "usIpa": "/ˈzɪr.oʊ ʃɑːt/",
+      "enDef": "instructing a model to perform a task purely from instructions without supplying any worked input-output examples",
+      "zhDef": "零样本的（不在提示词中提供任何示例、仅靠指令描述让模型直接作答的）",
+      "example": "Zero-shot prompting works well for straightforward summarization or sentiment classification.",
+      "docQuote": "**Answer:** Zero-shot provides no examples -- you simply describe the task and let the",
+      "sourceModule": "02-PROMPT-ENGINEERING"
+    },
+    {
+      "id": "few-shot",
+      "term": "few-shot",
+      "forms": [
+        "Few-shot",
+        "few-shot"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Prompt Engineering",
+      "ukIpa": "/ˈfjuː ʃɒt/",
+      "usIpa": "/ˈfjuː ʃɑːt/",
+      "enDef": "including two to five representative input-output demonstrations inside a prompt to anchor format and behavior",
+      "zhDef": "少样本的（在提示词中附带若干典型输入输出示例以锚定格式与风格的）",
+      "example": "Adding three few-shot examples stabilized JSON field naming across edge cases.",
+      "docQuote": "### Q1: What is the difference between zero-shot, few-shot, and chain-of-thought prompting?",
+      "sourceModule": "02-PROMPT-ENGINEERING"
+    },
+    {
+      "id": "persona",
+      "term": "persona",
+      "forms": [
+        "persona"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Prompt Engineering",
+      "ukIpa": "/pəˈsəʊ.nə/",
+      "usIpa": "/pɚˈsoʊ.nə/",
+      "enDef": "an assigned domain role or professional identity given to an LLM in the system prompt to steer tone and rigor",
+      "zhDef": "角色设定（在系统提示词中赋予模型的专业身份以引导其推理视角与表达风格）",
+      "example": "Assigning a security-auditor persona sharpens the model's focus on injection and auth flaws.",
+      "docQuote": "Assign a specific expertise or persona to improve quality in domain-specific tasks.",
+      "sourceModule": "02-PROMPT-ENGINEERING"
+    },
+    {
+      "id": "variance",
+      "term": "variance",
+      "forms": [
+        "variance"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Prompt Engineering",
+      "ukIpa": "/ˈveə.ri.əns/",
+      "usIpa": "/ˈver.i.əns/",
+      "enDef": "random spread or inconsistency across repeated sampled outputs for the same prompt",
+      "zhDef": "方差；输出波动（同一提示词多次采样结果之间的随机离散程度）",
+      "example": "Self-consistency sampling reduces answer variance on tricky math problems by taking a majority vote.",
+      "docQuote": "Generate multiple responses and take the majority answer. Reduces variance at the cost",
+      "sourceModule": "02-PROMPT-ENGINEERING"
+    },
+    {
+      "id": "parseable",
+      "term": "parseable",
+      "forms": [
+        "parseable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Prompt Engineering",
+      "ukIpa": "/ˈpɑː.sə.bəl/",
+      "usIpa": "/ˈpɑːr.sə.bəl/",
+      "enDef": "formatted cleanly according to a grammar or JSON schema so downstream code can extract fields deterministically",
+      "zhDef": "可解析的（严格符合语法或 JSON Schema、可被下游代码稳定反序列化的）",
+      "example": "Structured outputs guarantee parseable JSON responses without brittle regex cleanup.",
+      "docQuote": "Getting LLMs to produce reliably parseable output is critical for production systems.",
+      "sourceModule": "02-PROMPT-ENGINEERING"
+    },
+    {
+      "id": "grounding",
+      "term": "ground",
+      "forms": [
+        "grounds"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "RAG Systems",
+      "ukIpa": "/ɡraʊnd/",
+      "usIpa": "/ɡraʊnd/",
+      "enDef": "to anchor a model's generated claims in verifiable retrieved documents rather than parametric memory",
+      "zhDef": "锚定；基于事实依据（将模型回答严格建立在检索到的权威外部文档之上）",
+      "example": "RAG grounds customer answers in today's policy docs instead of stale pretraining weights.",
+      "docQuote": "memorized during training, RAG grounds answers in specific, up-to-date sources.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "chunking",
+      "term": "chunking",
+      "forms": [
+        "Chunking",
+        "chunking"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RAG Systems",
+      "ukIpa": "/ˈtʃʌŋ.kɪŋ/",
+      "usIpa": "/ˈtʃʌŋ.kɪŋ/",
+      "enDef": "splitting long documents into smaller, semantically coherent segments for embedding and vector retrieval",
+      "zhDef": "文本分块（将长文档切分为适合向量化与检索的语义片段）",
+      "example": "Recursive character chunking respects paragraph and sentence boundaries better than fixed-width slicing.",
+      "docQuote": "Chunking determines how documents are split into pieces for embedding and retrieval.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "coherence",
+      "term": "coherence",
+      "forms": [
+        "coherence"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RAG Systems",
+      "ukIpa": "/kəʊˈhɪə.rəns/",
+      "usIpa": "/koʊˈhɪr.əns/",
+      "enDef": "logical and semantic continuity within a text chunk so its meaning remains intact when retrieved alone",
+      "zhDef": "语义连贯性（文本片段内部逻辑完整、脱离上下文后仍表意清晰的特性）",
+      "example": "Fixed-size token splitting mid-sentence destroys semantic coherence and hurts retrieval recall.",
+      "docQuote": "**Cons:** Splits mid-sentence/paragraph, loses semantic coherence.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "embedding",
+      "term": "embedding",
+      "forms": [
+        "Embeddings",
+        "embedding"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "RAG Systems",
+      "ukIpa": "/ɪmˈbed.ɪŋ/",
+      "usIpa": "/ɪmˈbed.ɪŋ/",
+      "enDef": "a dense numerical vector representing the semantic meaning of a text passage in high-dimensional space",
+      "zhDef": "向量嵌入（将文本语义映射为高维空间中稠密浮点向量的表示）",
+      "example": "Cosine similarity over normalized embeddings measures semantic closeness between a query and document chunks.",
+      "docQuote": "Embeddings convert text into dense vectors in a high-dimensional space where semantically",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "recall",
+      "term": "recall",
+      "forms": [
+        "recall"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "RAG Systems",
+      "ukIpa": "/rɪˈkɔːl/",
+      "usIpa": "/rɪˈkɔːl/",
+      "enDef": "the fraction of all truly relevant documents in the corpus that the retrieval stage successfully surfaces",
+      "zhDef": "召回率（检索阶段成功找回全部相关文档的比例）",
+      "example": "Hybrid search combining BM25 keywords with dense vectors boosts recall on exact error codes.",
+      "docQuote": "Combine semantic (dense) search with keyword (sparse) search for better recall.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "rerank",
+      "term": "rerank",
+      "forms": [
+        "rerank"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "RAG Systems",
+      "ukIpa": "/ˌriːˈræŋk/",
+      "usIpa": "/ˌriːˈræŋk/",
+      "enDef": "to re-score an initial candidate set of retrieved chunks using a slower, higher-accuracy cross-encoder model",
+      "zhDef": "重排序（用精度更高的交叉编码器对初筛候选文档重新打分排序）",
+      "example": "Reranking the top 50 vector hits down to the best 5 dramatically improves RAG precision.",
+      "docQuote": "Use a cross-encoder to rerank initial retrieval results for higher precision.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "redundancy",
+      "term": "redundancy",
+      "forms": [
+        "redundancy"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "RAG Systems",
+      "ukIpa": "/rɪˈdʌn.dən.si/",
+      "usIpa": "/rɪˈdʌn.dən.si/",
+      "enDef": "the needless repetition of near-identical passages among retrieved results, wasting prompt context",
+      "zhDef": "冗余（检索结果中充斥内容高度重复的片段，挤占宝贵上下文空间）",
+      "example": "Maximal Marginal Relevance reduces redundancy by penalizing chunks too similar to already-selected passages.",
+      "docQuote": "Reduce redundancy in retrieved results by penalizing documents similar to already",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "dispatcher",
+      "term": "dispatcher",
+      "forms": [
+        "dispatcher"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "AI Agents",
+      "ukIpa": "/dɪˈspætʃ.ər/",
+      "usIpa": "/dɪˈspætʃ.ɚ/",
+      "enDef": "a lightweight routing component that classifies incoming user intent and forwards requests to the right specialist sub-agent",
+      "zhDef": "调度分发器（根据用户意图分类并将请求路由至对应专用子智能体的入口组件）",
+      "example": "A fast intent dispatcher separates billing inquiries from technical troubleshooting.",
+      "docQuote": "A dispatcher that routes queries to specialized sub-agents based on intent.",
+      "sourceModule": "04-AI-AGENTS"
+    },
+    {
+      "id": "debuggable",
+      "term": "debuggable",
+      "forms": [
+        "debuggable"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "AI Agents",
+      "ukIpa": "/diːˈbʌɡ.ə.bəl/",
+      "usIpa": "/diːˈbʌɡ.ə.bəl/",
+      "enDef": "structured so engineers can trace intermediate reasoning steps and pinpoint where a failure occurred",
+      "zhDef": "可调试的（中间推理与决策轨迹透明、便于工程排查定位故障的）",
+      "example": "Explicit thought-action traces make ReAct agents far more debuggable than opaque end-to-end calls.",
+      "docQuote": "the agent's decision process transparent and debuggable. The typical prompt format is",
+      "sourceModule": "04-AI-AGENTS"
+    },
+    {
+      "id": "parameter-efficient",
+      "term": "freeze",
+      "forms": [
+        "freezes"
+      ],
+      "pos": "verb [T]",
+      "cefr": "B2",
+      "register": "machine learning",
+      "domain": "Fine-Tuning",
+      "ukIpa": "/friːz/",
+      "usIpa": "/friːz/",
+      "enDef": "to lock pretrained base model weights against gradient updates while training only small adapter matrices",
+      "zhDef": "冻结（锁定预训练基座权重不更新梯度，仅训练轻量适配层参数）",
+      "example": "LoRA freezes the 70B backbone and trains tiny low-rank adapter matrices in each attention layer.",
+      "docQuote": "Instead of updating all model weights (billions of parameters), LoRA freezes the",
+      "sourceModule": "05-FINE-TUNING"
+    },
+    {
+      "id": "align",
+      "term": "align",
+      "forms": [
+        "aligns"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "machine learning",
+      "domain": "Fine-Tuning",
+      "ukIpa": "/əˈlaɪn/",
+      "usIpa": "/əˈlaɪn/",
+      "enDef": "to steer a pretrained language model's behavior toward human preferences, helpfulness, and safety constraints",
+      "zhDef": "对齐（使大模型输出偏好、语气与安全性符合人类期望标准）",
+      "example": "RLHF and DPO align raw pretrained models with enterprise tone and refusal policies.",
+      "docQuote": "Reinforcement Learning from Human Feedback aligns models with human preferences.",
+      "sourceModule": "05-FINE-TUNING"
+    },
+    {
+      "id": "jargon",
+      "term": "jargon",
+      "forms": [
+        "jargon"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Fine-Tuning",
+      "ukIpa": "/ˈdʒɑː.ɡən/",
+      "usIpa": "/ˈdʒɑːr.ɡən/",
+      "enDef": "specialized technical terminology, abbreviations, and phrasing unique to a domain such as medicine or law",
+      "zhDef": "行业术语；行话（特定专业领域如医疗、法律独有的专有词汇与表达习惯）",
+      "example": "Fine-tuning excels when a model must adopt specialized clinical jargon consistently.",
+      "docQuote": "language patterns the model has not seen (legal/medical jargon), (4) latency is critical",
+      "sourceModule": "05-FINE-TUNING"
+    },
+    {
+      "id": "pairwise",
+      "term": "pairwise",
+      "forms": [
+        "pairwise"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "academic",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/ˈpeə.waɪz/",
+      "usIpa": "/ˈper.waɪz/",
+      "enDef": "comparing two candidate outputs directly side by side rather than assigning an isolated absolute score",
+      "zhDef": "成对比较的（将两个候选输出并排对比优劣而非孤立打绝对分数的）",
+      "example": "Swap A/B order during pairwise LLM-as-judge evals to cancel position bias.",
+      "docQuote": "**Answer:** Several known biases: (1) Position bias -- in pairwise comparisons, the model",
+      "sourceModule": "06-EVALUATION-TESTING"
+    },
+    {
+      "id": "inter-annotator-agreement",
+      "term": "inter-annotator agreement",
+      "forms": [
+        "inter-annotator agreement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/ˌɪn.tərˈæn.ə.teɪ.tər əˈɡriː.mənt/",
+      "usIpa": "/ˌɪn.t̬ɚˈæn.ə.teɪ.t̬ɚ əˈɡriː.mənt/",
+      "enDef": "the degree of consistency among independent human raters grading the same outputs against a rubric",
+      "zhDef": "标注者间一致性（多位独立人工评审依据同一量表对相同样本打分的一致程度）",
+      "example": "Measuring inter-annotator agreement validates that your evaluation rubric is unambiguous.",
+      "docQuote": "standardized rubric. Compute inter-annotator agreement to validate the rubric. (3)",
+      "sourceModule": "06-EVALUATION-TESTING"
+    },
+    {
+      "id": "regression",
+      "term": "regression",
+      "forms": [
+        "Regression",
+        "regression"
+      ],
+      "pos": "noun [C/U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/rɪˈɡreʃ.ən/",
+      "usIpa": "/rɪˈɡreʃ.ən/",
+      "enDef": "an unintended drop in accuracy, safety, or formatting quality introduced by a prompt, model, or retrieval change",
+      "zhDef": "质量回退；退化（因提示词、模型版本或检索链路改动导致的既有能力倒退）",
+      "example": "Run the full golden regression suite before shipping any system-prompt edit.",
+      "docQuote": "(4) Regression testing -- whenever you change a prompt",
+      "sourceModule": "06-EVALUATION-TESTING"
+    },
+    {
+      "id": "mitigate",
+      "term": "mitigate",
+      "forms": [
+        "Mitigate",
+        "Mitigation"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/ˈmɪt.ɪ.ɡeɪt/",
+      "usIpa": "/ˈmɪt̬.ɪ.ɡeɪt/",
+      "enDef": "to reduce the severity, frequency, or impact of a known bias or failure mode",
+      "zhDef": "缓解；减轻（降低已知偏差、漏洞或故障风险的严重程度）",
+      "example": "Running comparisons in both A/B and B/A orders mitigates judge position bias.",
+      "docQuote": "tends to prefer the first answer. Mitigate by running comparisons in both orders. (2)",
+      "sourceModule": "06-EVALUATION-TESTING"
+    },
+    {
+      "id": "graceful-degradation",
+      "term": "graceful degradation",
+      "forms": [
+        "Graceful degradation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Production Deployment",
+      "ukIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "usIpa": "/ˈɡreɪs.fəl ˌdeɡ.rəˈdeɪ.ʃən/",
+      "enDef": "continuing to serve useful cached or simplified fallback responses when upstream LLM providers experience an outage",
+      "zhDef": "优雅降级（上游服务全线故障时自动切回缓存或兜底响应而不向用户暴露原始报错）",
+      "example": "Graceful degradation ensures users see a helpful FAQ fallback instead of a raw 502 stack trace.",
+      "docQuote": "Graceful degradation -- if all LLM providers are down, fall back to cached responses,",
+      "sourceModule": "07-PRODUCTION-DEPLOYMENT"
+    },
+    {
+      "id": "exponential-backoff",
+      "term": "exponential backoff",
+      "forms": [
+        "exponential backoff"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Deployment",
+      "ukIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɒf/",
+      "usIpa": "/ˌek.spəˈnen.ʃəl ˈbæk.ɑːf/",
+      "enDef": "a retry algorithm that doubles wait intervals between consecutive failed attempts to avoid overwhelming a recovering API",
+      "zhDef": "指数退避（连续失败后按指数级拉长重试间隔以避免雪上加霜压垮上游接口）",
+      "example": "Async retries with exponential backoff and jitter smoothly absorb transient 429 rate limits.",
+      "docQuote": "exponential backoff for transient errors. (5) Multi-region deployment if using self-hosted",
+      "sourceModule": "07-PRODUCTION-DEPLOYMENT"
+    },
+    {
+      "id": "transient",
+      "term": "transient",
+      "forms": [
+        "transient"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Production Deployment",
+      "ukIpa": "/ˈtræn.zi.ənt/",
+      "usIpa": "/ˈtræn.ʒənt/",
+      "enDef": "temporary and self-resolving after a short interval, such as a brief network blip or rate-limit spike",
+      "zhDef": "瞬态的；短暂的（片刻后可自行恢复、适合重试的临时故障）",
+      "example": "Distinguish transient 503 timeouts from permanent 400 schema errors before retrying.",
+      "docQuote": "exponential backoff for transient errors. (5) Multi-region deployment if using self-hosted",
+      "sourceModule": "07-PRODUCTION-DEPLOYMENT"
+    },
+    {
+      "id": "stale",
+      "term": "stale",
+      "forms": [
+        "Stale",
+        "stale"
+      ],
+      "pos": "adjective",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "AI System Design",
+      "ukIpa": "/steɪl/",
+      "usIpa": "/steɪl/",
+      "enDef": "outdated relative to the latest source-of-truth document because incremental indexing has lagged",
+      "zhDef": "过时的；陈旧的（因索引更新滞后而未能反映最新源文件状态的）",
+      "example": "Track last_ingested timestamps to flag stale RAG chunks older than 24 hours.",
+      "docQuote": "- **Stale documents:** Track last_ingested timestamp, flag if >24h stale",
+      "sourceModule": "08-AI-SYSTEM-DESIGN"
+    },
+    {
+      "id": "defense-in-depth",
+      "term": "defense in depth",
+      "forms": [
+        "Defense in depth"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI System Design",
+      "ukIpa": "/dɪˈfens ɪn depθ/",
+      "usIpa": "/dɪˈfens ɪn depθ/",
+      "enDef": "layering multiple independent security checks—such as query-time ACL pre-filtering plus response validation—so a single bug cannot leak data",
+      "zhDef": "纵深防御（叠加多层相互独立的校验防线，避免单点疏漏导致越权泄露）",
+      "example": "Enterprise RAG applies defense in depth by filtering vector queries by ACL group and validating citations.",
+      "docQuote": "- **Access control bypass:** Defense in depth -- filter at query, validate at response",
+      "sourceModule": "08-AI-SYSTEM-DESIGN"
+    },
+    {
+      "id": "leakage",
+      "term": "leakage",
+      "forms": [
+        "leakage"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI System Design",
+      "ukIpa": "/ˈliː.kɪdʒ/",
+      "usIpa": "/ˈliː.kɪdʒ/",
+      "enDef": "unauthorized exposure of confidential documents or cross-tenant data inside a model's context or response",
+      "zhDef": "信息泄露（机密文档或跨租户数据意外混入上下文或模型输出中）",
+      "example": "Never mix chunks from separate ACL groups in the same prompt to prevent confidential leakage.",
+      "docQuote": "- **Confidential leakage:** Never put docs from different ACL groups in same prompt",
+      "sourceModule": "08-AI-SYSTEM-DESIGN"
+    },
+    {
+      "id": "red-teaming",
+      "term": "red teaming",
+      "forms": [
+        "Red teaming",
+        "red teaming"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/ˈred ˌtiː.mɪŋ/",
+      "usIpa": "/ˈred ˌtiː.mɪŋ/",
+      "enDef": "structured adversarial testing in which engineers deliberately try to break guardrails, extract prompts, or trigger unsafe outputs",
+      "zhDef": "红队演练；对抗测试（主动模拟攻击者尝试突破护栏、套取提示词或诱导越界输出）",
+      "example": "Pre-launch red teaming uncovered encoding-based jailbreaks that regex filters missed.",
+      "docQuote": "Red teaming is the practice of adversarial testing -- trying to make your AI system",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "redaction",
+      "term": "redaction",
+      "forms": [
+        "Redaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/rɪˈdæk.ʃən/",
+      "usIpa": "/rɪˈdæk.ʃən/",
+      "enDef": "masking or replacing sensitive personal identifiers with placeholder tokens before sending text to an external API",
+      "zhDef": "脱敏遮蔽（在发送至外部大模型接口前将个人隐私字段替换为占位符）",
+      "example": "Automated PII redaction strips SSNs and phone numbers prior to LLM inference.",
+      "docQuote": "Redaction -- replace PII with placeholder tokens ([EMAIL], [PHONE]) before sending to the",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "cross-contamination",
+      "term": "cross-contamination",
+      "forms": [
+        "cross-contamination"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/ˌkrɒs.kənˌtæm.ɪˈneɪ.ʃən/",
+      "usIpa": "/ˌkrɑːs.kənˌtæm.əˈneɪ.ʃən/",
+      "enDef": "the accidental bleeding of one user's private PII or session data into another user's response",
+      "zhDef": "交叉污染（不同用户的隐私数据或会话信息意外串台混入彼此的响应中）",
+      "example": "Output scanning blocks PII cross-contamination across multi-tenant support queues.",
+      "docQuote": "especially PII from other users (cross-contamination). (5) Logging -- never log full",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "retention",
+      "term": "retention",
+      "forms": [
+        "retention"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/rɪˈten.ʃən/",
+      "usIpa": "/rɪˈten.ʃən/",
+      "enDef": "governance rules specifying how long logs, embeddings, or user prompts are stored before mandatory deletion",
+      "zhDef": "数据留存（规定日志、向量与用户提示词在强制销毁前的保存周期）",
+      "example": "Strict data retention policies ensure deleted customer records are purged from vector indexes.",
+      "docQuote": "retention -- define clear retention policies and honor deletion requests. (7) If PII",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "jailbreak",
+      "term": "jailbreak",
+      "forms": [
+        "jailbreak"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/ˈdʒeɪl.breɪk/",
+      "usIpa": "/ˈdʒeɪl.breɪk/",
+      "enDef": "a crafted adversarial prompt—such as role-play or base64 encoding—designed to bypass a model's safety alignment",
+      "zhDef": "越狱攻击（利用角色扮演或编码混淆等手段绕过模型安全限制的对抗提示）",
+      "example": "Input moderation layers catch common role-play jailbreak templates before inference.",
+      "docQuote": "jailbreak patterns (role-play attacks, encoding attacks, prompt extraction) using regex",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "moderation",
+      "term": "moderation",
+      "forms": [
+        "Moderation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "security",
+      "domain": "AI Safety & Ethics",
+      "ukIpa": "/ˌmɒd.ərˈeɪ.ʃən/",
+      "usIpa": "/ˌmɑː.dɚˈeɪ.ʃən/",
+      "enDef": "automated screening and filtering of user inputs and model outputs against safety and policy standards",
+      "zhDef": "内容审核（对照安全与合规策略对输入输出进行自动化筛查与拦截）",
+      "example": "Dedicated moderation endpoints flag policy violations at a fraction of main-model cost.",
+      "docQuote": "4. [Content Filtering and Moderation](#content-filtering-and-moderation)",
+      "sourceModule": "09-AI-SAFETY-ETHICS"
+    },
+    {
+      "id": "incremental",
+      "term": "incremental",
+      "forms": [
+        "incremental"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "AI System Design",
+      "ukIpa": "/ˌɪŋ.krəˈmen.təl/",
+      "usIpa": "/ˌɪŋ.krəˈmen.təl/",
+      "enDef": "processing only newly added or modified documents via webhooks rather than re-crawling the entire corpus",
+      "zhDef": "增量的（仅针对新增或变更文档触发局部索引更新而非全量重爬的）",
+      "example": "Webhook-driven incremental ingestion keeps enterprise knowledge bases fresh within minutes.",
+      "docQuote": "- Change detection: hash comparison for full crawl, webhooks for incremental",
+      "sourceModule": "08-AI-SYSTEM-DESIGN"
+    },
+    {
+      "id": "ingestion",
+      "term": "ingestion",
+      "forms": [
+        "ingestion"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "RAG Systems",
+      "ukIpa": "/ɪnˈdʒes.tʃən/",
+      "usIpa": "/ɪnˈdʒes.tʃən/",
+      "enDef": "the pipeline stage that parses, cleans, chunks, and indexes raw documents into a searchable store",
+      "zhDef": "数据摄取；入库（将原始文档解析、清洗、切分并写入检索库的前置流水线）",
+      "example": "A robust RAG ingestion pipeline extracts tables cleanly before computing embeddings.",
+      "docQuote": "A complete guide to building RAG pipelines -- from document ingestion to evaluation.",
+      "sourceModule": "03-RAG-SYSTEMS"
+    },
+    {
+      "id": "latency",
+      "term": "latency",
+      "forms": [
+        "latency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Production Deployment",
+      "ukIpa": "/ˈleɪ.tən.si/",
+      "usIpa": "/ˈleɪ.tən.si/",
+      "enDef": "the elapsed delay between sending a request and receiving the first token or full completion",
+      "zhDef": "延迟（从发起请求到收到首字或完整响应所经历的时间开销）",
+      "example": "Fine-tuning a smaller model eliminates RAG retrieval latency for high-frequency classification.",
+      "docQuote": "language patterns the model has not seen (legal/medical jargon), (4) latency is critical",
+      "sourceModule": "05-FINE-TUNING"
+    },
+    {
+      "id": "trade-off",
+      "term": "trade-off",
+      "forms": [
+        "trade-offs",
+        "trade-off"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "general",
+      "domain": "Engineering Practice",
+      "ukIpa": "/ˈtreɪd ɒf/",
+      "usIpa": "/ˈtreɪd ɑːf/",
+      "enDef": "a balanced compromise where improving one property—such as accuracy—requires accepting a cost in latency or spend",
+      "zhDef": "权衡；取舍（在精度、延迟与成本等相互制约的目标之间做出的平衡选择）",
+      "example": "System design interviews focus heavily on cost-versus-latency trade-offs.",
+      "docQuote": "Every topic emphasizes Python code you can run, architecture patterns you can whiteboard, and trade-offs you can articulate in interviews.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "quota",
+      "term": "quota",
+      "forms": [
+        "Quota"
+      ],
+      "pos": "noun [C]",
+      "cefr": "B2",
+      "register": "operations",
+      "domain": "Production Deployment",
+      "ukIpa": "/ˈkwəʊ.tə/",
+      "usIpa": "/ˈkwoʊ.t̬ə/",
+      "enDef": "a fixed upper allocation of tokens, requests, or spend granted to a tenant over a billing or rate-limit window",
+      "zhDef": "配额（分配给单个租户或团队的请求数、token 或预算上限）",
+      "example": "Per-tenant quota management prevents one noisy workflow from exhausting shared API limits.",
+      "docQuote": "5. [Rate Limiting and Quota Management](#rate-limiting-and-quota-management)",
+      "sourceModule": "07-PRODUCTION-DEPLOYMENT"
+    },
+    {
+      "id": "deterministic",
+      "term": "deterministic",
+      "forms": [
+        "deterministic"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/dɪˌtɜː.mɪˈnɪs.tɪk/",
+      "usIpa": "/dɪˌtɜːr.mɪˈnɪs.tɪk/",
+      "enDef": "always producing the exact same output for a given input, enabling exact-match caching and classic unit tests",
+      "zhDef": "确定性的（相同输入恒定产生完全一致输出的）",
+      "example": "Exact-match caching works best on deterministic temperature-zero classification prompts.",
+      "docQuote": "Unlike traditional software (deterministic: same input = same output), LLMs are",
+      "sourceModule": "06-EVALUATION-TESTING"
+    },
+    {
+      "id": "stochastic",
+      "term": "stochastic",
+      "forms": [
+        "stochastic"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "academic",
+      "domain": "Evaluation & Testing",
+      "ukIpa": "/stəˈkæs.tɪk/",
+      "usIpa": "/stoʊˈkæs.tɪk/",
+      "enDef": "inherently probabilistic, producing varied valid outputs across repeated runs",
+      "zhDef": "随机性的（受概率采样支配、每次运行结果存在合理波动的）",
+      "example": "Because LLMs are stochastic, evaluation suites rely on distributions and rubrics rather than brittle string equality.",
+      "docQuote": "stochastic and produce free-form text. This makes evaluation fundamentally different.",
+      "sourceModule": "06-EVALUATION-TESTING"
+    }
+  ]
+}

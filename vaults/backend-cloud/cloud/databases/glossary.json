@@ -1,0 +1,932 @@
+{
+  "category": "cloud/databases",
+  "title": "Database Systems & Internals Glossary",
+  "description": "Cambridge-grade bilingual lexicon of SQL query optimization, PostgreSQL MVCC and WAL, MySQL InnoDB locking, NoSQL modeling, NewSQL consensus, and specialized analytics engines.",
+  "entries": [
+    {
+      "id": "battle-tested",
+      "term": "battle-tested",
+      "forms": [
+        "battle-tested"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Database Selection",
+      "ukIpa": "/ˈbæt.əlˌtes.tɪd/",
+      "usIpa": "/ˈbæt̬.əlˌtes.tɪd/",
+      "enDef": "proven reliable and resilient through extensive real-world production use under heavy load",
+      "zhDef": "久经沙场的；经过大规模生产实战检验的",
+      "example": "Teams often choose PostgreSQL or MySQL because both engines are battle-tested across decades of production workloads.",
+      "docQuote": "Most deployed RDBMS -- simple, fast, battle-tested",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "extensible",
+      "term": "extensible",
+      "forms": [
+        "extensible",
+        "extensibility"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Selection",
+      "ukIpa": "/ɪkˈsten.sə.bəl/",
+      "usIpa": "/ɪkˈsten.sə.bəl/",
+      "enDef": "designed so new data types, index methods, and plugins can be added without modifying the core engine",
+      "zhDef": "可扩展的（支持通过插件或扩展机制增强核心能力的）",
+      "example": "PostgreSQL's extensible architecture lets extensions like PostGIS and pgvector add native geospatial and vector indexes.",
+      "docQuote": "The \"Swiss Army knife\" -- extensible, ACID, JSON, GIS",
+      "sourceModule": "00-INDEX"
+    },
+    {
+      "id": "lingua-franca",
+      "term": "lingua franca",
+      "forms": [
+        "lingua franca"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "SQL & Query Optimization",
+      "ukIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "usIpa": "/ˌlɪŋ.ɡwə ˈfræŋ.kə/",
+      "enDef": "a common, universally understood language used across diverse systems, tools, and engineering teams",
+      "zhDef": "通用语；跨系统共同标准语言",
+      "example": "SQL remains the lingua franca of analytics even across modern columnar warehouses and streaming engines.",
+      "docQuote": "SQL is the lingua franca of data.",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "correlated-subquery",
+      "term": "correlated subquery",
+      "forms": [
+        "Correlated subquery",
+        "correlated subqueries"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "SQL & Query Optimization",
+      "ukIpa": "/ˈkɒr.ə.leɪ.tɪd ˈsʌbˌkwɪə.ri/",
+      "usIpa": "/ˈkɔːr.ə.leɪ.tɪd ˈsʌbˌkwɪr.i/",
+      "enDef": "a nested SQL query that references columns from the outer query and therefore executes repeatedly once per candidate outer row",
+      "zhDef": "相关子查询（依赖外层行字段、对外层每行重复执行的嵌套查询）",
+      "example": "Rewriting a correlated subquery as a hash join cut report execution time from forty seconds to 120 milliseconds.",
+      "docQuote": "-- Correlated subquery (runs once per outer row -- expensive!)",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "composable",
+      "term": "composable",
+      "forms": [
+        "composable"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SQL & Query Optimization",
+      "ukIpa": "/kəmˈpəʊ.zə.bəl/",
+      "usIpa": "/kəmˈpoʊ.zə.bəl/",
+      "enDef": "able to be combined and chained together cleanly as modular building blocks",
+      "zhDef": "可组合的（可像积木一样模块化拼接复用的）",
+      "example": "CTEs make multi-stage analytical transformations composable and far easier to debug than deeply nested subqueries.",
+      "docQuote": "CTEs make complex queries readable and composable.",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "inline",
+      "term": "inline",
+      "forms": [
+        "inline",
+        "inlined"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "SQL & Query Optimization",
+      "ukIpa": "/ˈɪn.laɪn/",
+      "usIpa": "/ˈɪn.laɪn/",
+      "enDef": "to fold a subquery or CTE directly into the main query tree so the optimizer can push predicates down",
+      "zhDef": "内联（优化器将子查询或 CTE 展开并入主查询树以进行下推优化）",
+      "example": "Modern PostgreSQL can inline non-materialized CTEs so outer WHERE filters still hit underlying table indexes.",
+      "docQuote": "From v12+, the optimizer can inline them.",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "discrepancy",
+      "term": "discrepancy",
+      "forms": [
+        "discrepancy"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "SQL & Query Optimization",
+      "ukIpa": "/dɪˈskrep.ən.si/",
+      "usIpa": "/dɪˈskrep.ən.si/",
+      "enDef": "an unexpected difference between estimated row counts and actual rows observed during execution",
+      "zhDef": "差异；偏差（估计行数与实际执行行数之间的显著出入）",
+      "example": "A large discrepancy between EXPLAIN estimated rows and actual rows usually means table statistics are stale.",
+      "docQuote": "Large discrepancy = stale stats",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "denormalization",
+      "term": "denormalization",
+      "forms": [
+        "Denormalization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Schema Design & Normalization",
+      "ukIpa": "/diːˌnɔː.mə.laɪˈzeɪ.ʃən/",
+      "usIpa": "/diːˌnɔːr.mə.ləˈzeɪ.ʃən/",
+      "enDef": "the deliberate introduction of redundant columns or pre-joined data into a schema to speed up read queries",
+      "zhDef": "反范式化（为提升读取性能而刻意引入冗余字段或预连接数据）",
+      "example": "Controlled denormalization of order totals onto the customer summary table eliminated an expensive five-table join.",
+      "docQuote": "Denormalization (intentionally violating NF for performance) is common in read-heavy systems -- but you should be able to articulate the trade-off.",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "phantom-read",
+      "term": "phantom read",
+      "forms": [
+        "Phantom Read",
+        "phantom reads",
+        "phantoms"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Transactions & Concurrency",
+      "ukIpa": "/ˈfæn.təm riːd/",
+      "usIpa": "/ˈfæn.təm riːd/",
+      "enDef": "a concurrency anomaly where re-executing a range query within a transaction returns newly inserted rows committed by another transaction",
+      "zhDef": "幻读（同一事务内两次范围查询因并发插入而读出新出现的“幻影行”）",
+      "example": "InnoDB prevents phantom reads under REPEATABLE READ by placing next-key locks across scanned index gaps.",
+      "docQuote": "Phantom Read:   T1 reads set of rows, T2 inserts new row matching criteria, T1 re-reads and sees new row",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "write-skew",
+      "term": "write skew",
+      "forms": [
+        "Write Skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Transactions & Concurrency",
+      "ukIpa": "/ˈraɪt skjuː/",
+      "usIpa": "/ˈraɪt skjuː/",
+      "enDef": "an anomaly under snapshot isolation where two concurrent transactions read an overlapping set and update disjoint rows, breaking an invariant",
+      "zhDef": "写偏斜（快照隔离下两事务读取重叠集后修改不同行导致全局约束被破坏）",
+      "example": "Preventing write skew in on-call doctor scheduling requires SERIALIZABLE isolation or explicit row locks.",
+      "docQuote": "Write Skew:     T1 and T2 read overlapping data, make decisions, write non-overlapping data (violates constraint)",
+      "sourceModule": "01-SQL-FUNDAMENTALS"
+    },
+    {
+      "id": "bloat",
+      "term": "bloat",
+      "forms": [
+        "bloat"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Internals",
+      "ukIpa": "/bləʊt/",
+      "usIpa": "/bloʊt/",
+      "enDef": "wasted disk space in tables and indexes caused by accumulated dead row versions that have not yet been reclaimed",
+      "zhDef": "（表/索引）膨胀（死元组未及时清理导致的磁盘空间虚高）",
+      "example": "Tune autovacuum aggressively on high-churn queues to keep table bloat and index scan times under control.",
+      "docQuote": "Tables grow over time (bloat) without regular vacuuming",
+      "sourceModule": "02-POSTGRESQL"
+    },
+    {
+      "id": "wraparound",
+      "term": "wraparound",
+      "forms": [
+        "wraparound"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "PostgreSQL Internals",
+      "ukIpa": "/ˈræp.ə.raʊnd/",
+      "usIpa": "/ˈræp.ə.raʊnd/",
+      "enDef": "the rollover of a finite 32-bit transaction ID counter back to zero, which can make older rows appear invisible if not frozen",
+      "zhDef": "（事务 ID）回绕（32 位计数耗尽归零导致旧数据可见性错乱的风险）",
+      "example": "Monitoring database xid_age alerts operators long before transaction ID wraparound forces a protective shutdown.",
+      "docQuote": "If autovacuum falls behind, PostgreSQL will **refuse new transactions** to prevent data loss.",
+      "sourceModule": "02-POSTGRESQL"
+    },
+    {
+      "id": "compaction",
+      "term": "compaction",
+      "forms": [
+        "compaction"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Internals",
+      "ukIpa": "/kəmˈpæk.ʃən/",
+      "usIpa": "/kəmˈpæk.ʃən/",
+      "enDef": "reclaiming fragmented or dead space by rewriting a table or merging sorted storage files online without long exclusive locks",
+      "zhDef": "压缩整理；在线表紧缩",
+      "example": "Use pg_repack for online table compaction instead of VACUUM FULL to avoid blocking production writes.",
+      "docQuote": "Use `pg_repack` for online table compaction instead.",
+      "sourceModule": "02-POSTGRESQL"
+    },
+    {
+      "id": "churn",
+      "term": "churn",
+      "forms": [
+        "high-churn"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Internals",
+      "ukIpa": "/tʃɜːn/",
+      "usIpa": "/tʃɜːrn/",
+      "enDef": "a rapid, continuous rate of row updates and deletions that constantly creates dead tuples",
+      "zhDef": "高频更替；高更新删除率",
+      "example": "High-churn job tables need lower autovacuum scale factors so dead tuples are recycled every few minutes.",
+      "docQuote": "**For high-churn tables:** Lower the scale_factor (e.g., 0.01) per table:",
+      "sourceModule": "02-POSTGRESQL"
+    },
+    {
+      "id": "containment",
+      "term": "containment",
+      "forms": [
+        "Containment"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "PostgreSQL Internals",
+      "ukIpa": "/kənˈteɪn.mənt/",
+      "usIpa": "/kənˈteɪn.mənt/",
+      "enDef": "a query predicate testing whether a JSONB document or array includes a specified nested structure or subset of elements",
+      "zhDef": "包含查询（检测 JSONB 或数组是否包含指定子结构）",
+      "example": "GIN indexes accelerate JSONB containment queries using the @> operator by orders of magnitude.",
+      "docQuote": "-- Containment queries (uses GIN index)",
+      "sourceModule": "02-POSTGRESQL"
+    },
+    {
+      "id": "clustered-index",
+      "term": "clustered index",
+      "forms": [
+        "Clustered Index",
+        "clustered index"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˈklʌs.təd ˈɪn.deks/",
+      "usIpa": "/ˈklʌs.tərd ˈɪn.deks/",
+      "enDef": "a B+tree index whose leaf pages physically store the full table rows sorted in primary-key order",
+      "zhDef": "聚簇索引（叶子节点直接按主键顺序存放完整行数据的 B+ 树索引）",
+      "example": "Because InnoDB uses a clustered index, secondary index lookups must perform a second lookup by primary key.",
+      "docQuote": "InnoDB stores data **sorted by the primary key** in a B+tree (the \"clustered index\").",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "page-split",
+      "term": "page split",
+      "forms": [
+        "page splits"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˈpeɪdʒ splɪt/",
+      "usIpa": "/ˈpeɪdʒ splɪt/",
+      "enDef": "an expensive B+tree reorganization triggered when an out-of-order insert overflows a full 16 KB index page",
+      "zhDef": "页分裂（乱序插入导致 B+ 树满页拆分的昂贵重组操作）",
+      "example": "Using time-ordered UUID v7 primary keys avoids the random page splits caused by UUID v4.",
+      "docQuote": "- Random inserts cause page splits (use auto-increment or UUID v7)",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "overflow-page",
+      "term": "overflow page",
+      "forms": [
+        "overflow pages"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˈəʊ.və.fləʊ peɪdʒ/",
+      "usIpa": "/ˈoʊ.vər.floʊ peɪdʒ/",
+      "enDef": "an auxiliary storage page used to store large variable-length columns off-page when a row exceeds the inline B+tree page limit",
+      "zhDef": "溢出页（行大小超限时用于页外存放长文本或大字段的辅助页）",
+      "example": "InnoDB's DYNAMIC row format moves oversized TEXT and JSON columns to off-page overflow pages.",
+      "docQuote": "When a row exceeds this inline limit, InnoDB's default `DYNAMIC` row format moves large variable-length columns (`VARCHAR`, `VARBINARY`, `TEXT`, `BLOB`, `JSON`) to off-page overflow pages, storing only a 20-byte pointer inline.",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "dirty-page",
+      "term": "dirty page",
+      "forms": [
+        "dirty pages",
+        "dirty"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˈdɜː.ti peɪdʒ/",
+      "usIpa": "/ˈdɜːr.ti peɪdʒ/",
+      "enDef": "an in-memory buffer pool page that has been modified by a transaction but not yet flushed to disk tablespace files",
+      "zhDef": "脏页（已在缓冲池中被修改但尚未刷写到磁盘的数据页）",
+      "example": "Background page cleaner threads continuously flush dirty pages to disk so crash recovery stays fast.",
+      "docQuote": "Modified (dirty) pages are flushed to disk",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "gap-lock",
+      "term": "gap lock",
+      "forms": [
+        "Gap lock",
+        "Gap locks",
+        "gap locks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˈɡæp lɒk/",
+      "usIpa": "/ˈɡæp lɑːk/",
+      "enDef": "an InnoDB lock placed on the open interval between two index records to prevent concurrent phantom inserts",
+      "zhDef": "间隙锁（锁住索引记录之间空隙以防止并发幻读的 InnoDB 锁）",
+      "example": "Switching isolation from REPEATABLE READ to READ COMMITTED disables gap locks and often eliminates deadlocks.",
+      "docQuote": "**Gap locks are the #1 cause of unexpected deadlocks in MySQL.**",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "deadlock",
+      "term": "deadlock",
+      "forms": [
+        "Deadlock",
+        "deadlocks"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Transactions & Concurrency",
+      "ukIpa": "/ˈded.lɒk/",
+      "usIpa": "/ˈded.lɑːk/",
+      "enDef": "a cyclic stalemate in which two or more transactions each hold a lock the other needs, halting progress until one is rolled back",
+      "zhDef": "死锁（多事务相互持有对方所需锁资源而陷入永久等待的状态）",
+      "example": "Always acquiring row locks in ascending primary-key order prevents circular deadlocks.",
+      "docQuote": "InnoDB has automatic deadlock detection. When detected, it rolls back the transaction with the fewest undo log records.",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "semi-synchronous",
+      "term": "semi-synchronous",
+      "forms": [
+        "Semi-Synchronous"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "MySQL & InnoDB",
+      "ukIpa": "/ˌsem.iˈsɪŋ.krə.nəs/",
+      "usIpa": "/ˌsem.iˈsɪŋ.krə.nəs/",
+      "enDef": "requiring at least one replica to acknowledge receipt of a replication log event before the primary confirms a commit",
+      "zhDef": "半同步的（主库提交前需至少一个备库确认收到日志的复制模式）",
+      "example": "Semi-synchronous replication prevents committed transaction loss during an unexpected primary hardware failure.",
+      "docQuote": "Source writes binlog -> at least one replica acknowledges -> source commits",
+      "sourceModule": "03-MYSQL"
+    },
+    {
+      "id": "embedding",
+      "term": "embedding",
+      "forms": [
+        "Embedding",
+        "embedding"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ɪmˈbed.ɪŋ/",
+      "usIpa": "/ɪmˈbed.ɪŋ/",
+      "enDef": "nesting related sub-documents or arrays directly inside a parent document so they can be fetched in a single read",
+      "zhDef": "内嵌建模（将关联子文档直接嵌套进父文档中以便单次读取）",
+      "example": "Embedding line items inside an order document avoids cross-collection lookups on checkout history pages.",
+      "docQuote": "Explain embedding vs referencing.",
+      "sourceModule": "04-NOSQL-MONGODB"
+    },
+    {
+      "id": "unwind",
+      "term": "unwind",
+      "forms": [
+        "Unwind",
+        "unwind"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ʌnˈwaɪnd/",
+      "usIpa": "/ʌnˈwaɪnd/",
+      "enDef": "to deconstruct an array field inside a document so each element becomes a separate output document in an aggregation pipeline",
+      "zhDef": "展开（将数组字段拆分为多条独立文档的聚合阶段）",
+      "example": "Use $unwind after $lookup to flatten the matched array before grouping revenue by country.",
+      "docQuote": "Deconstruct array field into multiple documents",
+      "sourceModule": "04-NOSQL-MONGODB"
+    },
+    {
+      "id": "oplog",
+      "term": "oplog",
+      "forms": [
+        "Oplog",
+        "oplog"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ˈɒp.lɒɡ/",
+      "usIpa": "/ˈɑːp.lɑːɡ/",
+      "enDef": "a special capped collection in MongoDB that records an idempotent history of all write operations for replica-set replication",
+      "zhDef": "操作日志（MongoDB 主节点记录所有写操作供从节点同步的固定集合）",
+      "example": "If a secondary falls offline longer than the oplog retention window, it must perform a full initial sync.",
+      "docQuote": "Capped collection of all write operations, replicated to secondaries",
+      "sourceModule": "04-NOSQL-MONGODB"
+    },
+    {
+      "id": "resync",
+      "term": "resync",
+      "forms": [
+        "resync"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ˌriːˈsɪŋk/",
+      "usIpa": "/ˌriːˈsɪŋk/",
+      "enDef": "a full re-copy of data from a primary node when a lagging replica falls past the retention window of the replication log",
+      "zhDef": "全量重新同步",
+      "example": "Size the oplog generously to survive weekend maintenance without triggering a costly full resync.",
+      "docQuote": "If a secondary falls too far behind, it needs a full resync.",
+      "sourceModule": "04-NOSQL-MONGODB"
+    },
+    {
+      "id": "junction-table",
+      "term": "junction table",
+      "forms": [
+        "junction tables"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Schema Design & Normalization",
+      "ukIpa": "/ˈdʒʌŋk.ʃən ˌteɪ.bəl/",
+      "usIpa": "/ˈdʒʌŋk.ʃən ˌteɪ.bəl/",
+      "enDef": "an associative bridge table holding foreign keys from two entities to represent a many-to-many relationship in SQL",
+      "zhDef": "关联表 / 中间表（用于在关系型数据库中表示多对多关系的桥接表）",
+      "example": "Flattening embedded tag arrays into PostgreSQL requires a junction table linking products and tags.",
+      "docQuote": "Map documents to tables, flatten embedded documents, handle arrays with junction tables, use Change Streams for live migration, run dual-writes during cutover.",
+      "sourceModule": "04-NOSQL-MONGODB"
+    },
+    {
+      "id": "upfront",
+      "term": "upfront",
+      "forms": [
+        "upfront"
+      ],
+      "pos": "adverb",
+      "cefr": "B2",
+      "register": "informal",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ˌʌpˈfrʌnt/",
+      "usIpa": "/ˌʌpˈfrʌnt/",
+      "enDef": "in advance, before designing the schema or writing application code",
+      "zhDef": "预先；提前",
+      "example": "Unlike relational modeling, DynamoDB requires knowing every query access pattern upfront.",
+      "docQuote": "As a backend engineer, understanding DynamoDB's data modeling constraints is essential -- it forces you to think about access patterns upfront.",
+      "sourceModule": "05-NOSQL-DYNAMODB"
+    },
+    {
+      "id": "overloading",
+      "term": "overloading",
+      "forms": [
+        "Overloading",
+        "overloaded"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ˌəʊ.vəˈləʊ.dɪŋ/",
+      "usIpa": "/ˌoʊ.vərˈloʊ.dɪŋ/",
+      "enDef": "reusing generic partition and sort key attributes across multiple entity types in a single DynamoDB table",
+      "zhDef": "（索引键）重载（在单表设计中让同一索引键承载多种实体查询模式）",
+      "example": "GSI overloading allows one secondary index to support user-by-email and orders-by-status lookups.",
+      "docQuote": "In single-table design, GSIs are \"overloaded\" to serve multiple access patterns:",
+      "sourceModule": "05-NOSQL-DYNAMODB"
+    },
+    {
+      "id": "sparse-index",
+      "term": "sparse index",
+      "forms": [
+        "sparse indexes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "NoSQL & Document Modeling",
+      "ukIpa": "/ˈspɑːs ˌɪn.deks/",
+      "usIpa": "/ˈspɑːrs ˌɪn.deks/",
+      "enDef": "an index that only includes items or rows containing the indexed attribute, omitting all other records",
+      "zhDef": "稀疏索引（仅收录包含特定属性的数据项、跳过其余记录的索引）",
+      "example": "Creating a sparse index on open_ticket_id keeps the index tiny and lets workers query pending jobs instantly.",
+      "docQuote": "- Use sparse indexes (GSI on attributes that only some items have)",
+      "sourceModule": "05-NOSQL-DYNAMODB"
+    },
+    {
+      "id": "scatter-gather",
+      "term": "scatter-gather",
+      "forms": [
+        "scatter-gather"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/ˌskæt.ərˈɡæð.ər/",
+      "usIpa": "/ˌskæt̬.ərˈɡæð.ər/",
+      "enDef": "a query pattern that fans a request out to all shards in parallel and merges their partial results at a coordinator",
+      "zhDef": "分散-收集（向所有分片并发广播查询并由协调节点汇总合并的模式）",
+      "example": "Queries lacking a shard key fall back to expensive scatter-gather fan-out across every partition.",
+      "docQuote": "A query that touches multiple shards requires scatter-gather:",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "consensus",
+      "term": "consensus",
+      "forms": [
+        "Consensus",
+        "consensus"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "distributed systems",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/kənˈsen.səs/",
+      "usIpa": "/kənˈsen.səs/",
+      "enDef": "agreement among a majority quorum of distributed nodes on a single ordered sequence of state changes despite failures",
+      "zhDef": "共识（分布式多节点在故障情况下就状态变更顺序达成多数派一致）",
+      "example": "Raft and Multi-Paxos consensus protocols let distributed SQL databases survive zone outages without losing writes.",
+      "docQuote": "Distributed SQL adds latency (consensus requires network round-trips) in exchange for automatic horizontal scaling with strong consistency.",
+      "sourceModule": "06-NEWSQL-DISTRIBUTED"
+    },
+    {
+      "id": "quorum",
+      "term": "quorum",
+      "forms": [
+        "quorum"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/ˈkwɔː.rəm/",
+      "usIpa": "/ˈkwɔːr.əm/",
+      "enDef": "the minimum majority number of nodes (N/2 + 1) required to acknowledge a write or elect a leader safely",
+      "zhDef": "法定多数派 / 仲裁人数（确保共识与选举安全所需的最小节点数）",
+      "example": "A three-node Raft group can tolerate one node failure and still form a two-node majority quorum.",
+      "docQuote": "Majority quorum: commit when majority (N/2 + 1) acknowledges",
+      "sourceModule": "06-NEWSQL-DISTRIBUTED"
+    },
+    {
+      "id": "bounded-uncertainty",
+      "term": "bounded uncertainty",
+      "forms": [
+        "bounded uncertainty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/ˌbaʊn.dɪd ʌnˈsɜː.tən.ti/",
+      "usIpa": "/ˌbaʊn.dɪd ʌnˈsɜːr.tən.ti/",
+      "enDef": "a guaranteed tight upper limit on clock drift across globally distributed servers, enabled by GPS and atomic clocks",
+      "zhDef": "有界时钟不确定性（通过 GPS 与原子钟将全局时钟误差控制在严格上限内）",
+      "example": "TrueTime exposes bounded uncertainty intervals so Spanner knows exactly how long to commit-wait.",
+      "docQuote": "Spanner's secret weapon: GPS + atomic clocks in every data center provide globally synchronized time with bounded uncertainty.",
+      "sourceModule": "06-NEWSQL-DISTRIBUTED"
+    },
+    {
+      "id": "interleaved",
+      "term": "interleaved",
+      "forms": [
+        "Interleaved",
+        "interleaved"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/ˌɪn.təˈliːvd/",
+      "usIpa": "/ˌɪn.tərˈliːvd/",
+      "enDef": "physically co-located on disk so child rows are stored immediately beneath their parent row within the same shard",
+      "zhDef": "交错存储的（将子表行物理上紧邻父表行存放以消除跨节点连接的）",
+      "example": "Interleaved tables keep user profiles and their orders on the same split for zero-hop local joins.",
+      "docQuote": "Spanner co-locates parent and child rows on the same split for locality:",
+      "sourceModule": "06-NEWSQL-DISTRIBUTED"
+    },
+    {
+      "id": "clock-skew",
+      "term": "clock skew",
+      "forms": [
+        "clock skew"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Sharding & Distributed SQL",
+      "ukIpa": "/ˈklɒk skjuː/",
+      "usIpa": "/ˈklɑːk skjuː/",
+      "enDef": "the time offset or drift between physical clocks on different servers in a distributed cluster",
+      "zhDef": "时钟偏移（分布式集群不同节点物理时钟之间的时间差）",
+      "example": "Never rely solely on application timestamps for ordering events because NTP clock skew can invert causality.",
+      "docQuote": "Transactions may need to retry if they hit clock skew issues",
+      "sourceModule": "06-NEWSQL-DISTRIBUTED"
+    },
+    {
+      "id": "inverted-index",
+      "term": "inverted index",
+      "forms": [
+        "Inverted Index",
+        "Inverted index",
+        "inverted index"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/ɪnˌvɜː.tɪd ˈɪn.deks/",
+      "usIpa": "/ɪnˌvɜːr.tɪd ˈɪn.deks/",
+      "enDef": "a search data structure mapping each normalized word or token to the list of document IDs containing it",
+      "zhDef": "倒排索引（将每个词项映射到包含它的文档列表的全文检索结构）",
+      "example": "Elasticsearch answers multi-word queries in milliseconds by intersecting posting lists in its inverted index.",
+      "docQuote": "Maps each term to the list of documents containing it.",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "faceted-search",
+      "term": "faceted search",
+      "forms": [
+        "Faceted search"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/ˌfæs.ɪ.tɪd ˈsɜːtʃ/",
+      "usIpa": "/ˌfæs.ə.tɪd ˈsɜːrtʃ/",
+      "enDef": "interactive search filtering that groups results by dynamic attribute counts such as brand, price range, and category",
+      "zhDef": "分面搜索（按品牌、价格区间等维度动态聚合统计并筛选的搜索）",
+      "example": "E-commerce storefronts rely on Elasticsearch aggregations to power faceted search sidebars.",
+      "docQuote": "Faceted search, auto-complete, relevance",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "columnar",
+      "term": "columnar",
+      "forms": [
+        "Columnar",
+        "columnar"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/kəˈlʌm.nər/",
+      "usIpa": "/kəˈlʌm.nər/",
+      "enDef": "storing table values contiguously by column rather than by row so analytical scans read only referenced fields",
+      "zhDef": "列式的（按列连续存储、大幅减少分析查询 I/O 与提升压缩率的）",
+      "example": "Columnar storage lets ClickHouse achieve 20x compression and scan billions of salary values per second.",
+      "docQuote": "ClickHouse is a columnar OLAP database designed for real-time analytical queries on massive datasets.",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "vectorized",
+      "term": "vectorized",
+      "forms": [
+        "Vectorized",
+        "vectorized"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/ˈvek.tə.raɪzd/",
+      "usIpa": "/ˈvek.tə.raɪzd/",
+      "enDef": "executing operations over batches of column values simultaneously using CPU SIMD instructions instead of row-by-row loops",
+      "zhDef": "向量化的（利用 CPU SIMD 指令批量并行处理列数据的）",
+      "example": "Vectorized query execution eliminates per-row virtual function call overhead in analytical aggregations.",
+      "docQuote": "Processes data in batches using SIMD instructions",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "traversal",
+      "term": "traversal",
+      "forms": [
+        "traversal"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/trəˈvɜː.səl/",
+      "usIpa": "/trəˈvɜːr.səl/",
+      "enDef": "the process of navigating along edges from node to node across a graph or tree structure",
+      "zhDef": "遍历（沿边或指针在图或树结构中逐跳访问）",
+      "example": "Graph databases keep multi-hop social-network traversal fast regardless of total table size.",
+      "docQuote": "Graph databases use index-free adjacency -- traversal time depends on local neighborhood, not total data size.",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "index-free-adjacency",
+      "term": "index-free adjacency",
+      "forms": [
+        "index-free adjacency"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Specialized Engines",
+      "ukIpa": "/ˌɪn.deks.friː əˈdʒeɪ.sən.si/",
+      "usIpa": "/ˌɪn.deks.friː əˈdʒeɪ.sən.si/",
+      "enDef": "a graph storage property where each node directly holds physical pointers to its adjacent neighbors, avoiding global index lookups",
+      "zhDef": "免索引邻接（每个图节点直接存储相邻节点物理指针以实现 O(1) 跳转）",
+      "example": "Because Neo4j provides index-free adjacency, four-hop friend recommendations do not degrade as the user base grows.",
+      "docQuote": "Graph databases use index-free adjacency -- traversal time depends on local neighborhood, not total data size.",
+      "sourceModule": "07-TIME-SERIES-SEARCH"
+    },
+    {
+      "id": "connection-pooling",
+      "term": "connection pooling",
+      "forms": [
+        "Connection Pooling",
+        "connection pooling"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/kəˈnek.ʃən ˈpuː.lɪŋ/",
+      "usIpa": "/kəˈnek.ʃən ˈpuː.lɪŋ/",
+      "enDef": "maintaining a reusable cache of open, authenticated database connections shared across incoming application requests",
+      "zhDef": "连接池化（复用已建立的数据库连接以避免频繁握手开销）",
+      "example": "Placing PgBouncer in front of PostgreSQL lets two thousand app pods share fifty backend database processes.",
+      "docQuote": "Without pooling, every request creates and destroys a connection.",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "segregation",
+      "term": "segregation",
+      "forms": [
+        "Segregation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "usIpa": "/ˌseɡ.rɪˈɡeɪ.ʃən/",
+      "enDef": "the architectural separation of read query paths and write command paths into distinct models or datastores",
+      "zhDef": "隔离；分离（将读写路径拆分为独立模型与存储的架构原则）",
+      "example": "Command Query Responsibility Segregation lets teams scale Elasticsearch read projections independently of PostgreSQL writes.",
+      "docQuote": "Command Query Responsibility Segregation: separate the read model from the write model.",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "projection",
+      "term": "projection",
+      "forms": [
+        "projection",
+        "projections"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/prəˈdʒek.ʃən/",
+      "usIpa": "/prəˈdʒek.ʃən/",
+      "enDef": "a derived read-optimized view built by replaying domain events or change streams into a queryable table or index",
+      "zhDef": "投影（通过重放事件流构建的只读视图或索引表）",
+      "example": "With event sourcing, you can spin up a new analytics projection simply by replaying historical domain events.",
+      "docQuote": "Easy to add new read models (replay events into new projection)",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "audit-trail",
+      "term": "audit trail",
+      "forms": [
+        "audit trail"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ˈɔː.dɪt treɪl/",
+      "usIpa": "/ˈɑː.dɪt treɪl/",
+      "enDef": "a chronological, immutable record of every state mutation showing who changed what and when",
+      "zhDef": "审计追踪（按时间顺序完整记录每次状态变更的不可变日志）",
+      "example": "Financial regulators require a tamper-evident audit trail for every ledger balance adjustment.",
+      "docQuote": "- Complete audit trail (every change is recorded)",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "outbox",
+      "term": "outbox",
+      "forms": [
+        "Outbox",
+        "outbox"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "distributed systems",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ˈaʊt.bɒks/",
+      "usIpa": "/ˈaʊt.bɑːks/",
+      "enDef": "a database table written in the same ACID transaction as business state so an async relay can reliably publish domain events",
+      "zhDef": "发件箱表（与业务数据在同一本地事务中原子写入的事件暂存表）",
+      "example": "The transactional outbox pattern guarantees you never update an order in SQL while failing to emit its Kafka event.",
+      "docQuote": "Write the event to an outbox table in the same database transaction as the business change.",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "backfill",
+      "term": "backfill",
+      "forms": [
+        "Backfill",
+        "backfill"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ˈbæk.fɪl/",
+      "usIpa": "/ˈbæk.fɪl/",
+      "enDef": "to populate historical rows in a newly added column or derived datastore after enabling dual-writes for new traffic",
+      "zhDef": "回填（在双写上线后将历史存量数据补齐到新字段或新库）",
+      "example": "Batch-throttle the backfill job during off-peak hours so replica lag stays under one hundred milliseconds.",
+      "docQuote": "Add new column (nullable), dual-write, backfill, switch reads, then remove old column.",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "expand-contract",
+      "term": "expand-contract",
+      "forms": [
+        "Expand-Contract",
+        "expand-contract"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ɪkˌspænd.kənˈtrækt/",
+      "usIpa": "/ɪkˌspænd.kənˈtrækt/",
+      "enDef": "a zero-downtime schema migration strategy that adds new structures alongside old ones, migrates readers, and later drops old columns",
+      "zhDef": "扩展-收缩（先增新字段并双写、切读后再删旧字段的零停机迁移模式）",
+      "example": "Following expand-contract prevents rolling deployments from crashing when old and new app pods run concurrently.",
+      "docQuote": "Use expand-contract pattern. Never remove columns directly.",
+      "sourceModule": "08-DATABASE-PATTERNS"
+    },
+    {
+      "id": "backward-compatible",
+      "term": "backward-compatible",
+      "forms": [
+        "backward-compatible"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Database Architecture Patterns",
+      "ukIpa": "/ˌbæk.wəd.kəmˈpæt.ə.bəl/",
+      "usIpa": "/ˌbæk.wərd.kəmˈpæt̬.ə.bəl/",
+      "enDef": "remaining fully usable by older application versions without errors or breaking changes",
+      "zhDef": "向后兼容的（旧版本应用代码仍可正常读写的）",
+      "example": "Every schema migration must be backward-compatible with the currently deployed API binary.",
+      "docQuote": "(blue-green, expand-contract, backward-compatible changes)",
+      "sourceModule": "00-INDEX"
+    }
+  ]
+}
