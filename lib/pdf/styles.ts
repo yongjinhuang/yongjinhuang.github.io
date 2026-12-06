@@ -3,8 +3,8 @@ import type { ResumeSchemePalette } from './config';
 
 export function createResumeStyles(
   scheme: ResumeSchemePalette,
-  mainFont: string,
-  monoFont: string
+  mainFont: string | string[],
+  monoFont: string | string[]
 ) {
   return StyleSheet.create({
     page: {
@@ -110,6 +110,7 @@ export function createResumeStyles(
     dossierLabel: {
       flexDirection: 'row',
       alignItems: 'center',
+      flexShrink: 0,
       gap: 3,
       color: '#64748b',
       fontSize: 7.1,
@@ -123,6 +124,7 @@ export function createResumeStyles(
       textAlign: 'right',
     },
     eduRightCol: {
+      flex: 1,
       flexDirection: 'column',
       alignItems: 'flex-end',
     },
@@ -159,6 +161,7 @@ export function createResumeStyles(
       fontSize: 6.4,
       color: '#64748b',
       marginTop: 0.5,
+      textAlign: 'right',
     },
     avatarWrap: {
       position: 'relative',

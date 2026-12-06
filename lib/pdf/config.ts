@@ -85,6 +85,46 @@ export const RESUME_SCHEMES: Record<string, ResumeSchemePalette> = {
   },
 };
 
+const CJK_CHAR_RE = /[⺀-⻿⼀-⿟　-〿぀-ヿ㐀-䶿一-鿿豈-﫿︐-︟︰-﹏＀-￯]/;
+const CJK_TOKEN_RE =
+  /[—‘’“”…‰⺀-⻿⼀-⿟　-〿぀-ヿ㐀-䶿一-鿿豈-﫿︐-︟︰-﹏＀-￯]|[^—‘’“”…‰⺀-⻿⼀-⿟　-〿぀-ヿ㐀-䶿一-鿿豈-﫿︐-︟︰-﹏＀-￯/]+|\//g;
+const NO_START_RE =
+  /^[\xA0，。、；：！？）》」』】〉〕〗〙〛”’‰％°′″…—·/,;:!?)}\]›»]/;
+const ONLY_NO_START_RE =
+  /^[\xA0，。、；：！？）》」』】〉〕〗〙〛”’‰％°′″…—·/,;:!?)}\]›»]+$/;
+const NO_END_RE = /[\xA0（《「『【〈〔〖〘〚“‘({[‹«¥￥$]$/;
+
+export function hyphenateResumeWord(word: string): string[] {
+  if (!word || /^\s+$/.test(word) || !CJK_CHAR_RE.test(word)) {
+    return [word];
+  }
+
+  const rawTokens = word.match(CJK_TOKEN_RE) ?? [word];
+  const merged: string[] = [];
+
+  for (const tok of rawTokens) {
+    if (merged.length > 0 && NO_START_RE.test(tok)) {
+      merged[merged.length - 1] += tok;
+    } else if (merged.length > 0 && NO_END_RE.test(merged[merged.length - 1])) {
+      merged[merged.length - 1] += tok;
+    } else {
+      merged.push(tok);
+    }
+  }
+
+  if (merged.length > 1 && ONLY_NO_START_RE.test(merged[0])) {
+    merged[1] = merged[0] + merged[1];
+    merged.shift();
+  }
+
+  const result: string[] = [];
+  for (let i = 0; i < merged.length; i += 1) {
+    if (i > 0) result.push('');
+    result.push(merged[i]);
+  }
+  return result;
+}
+
 let fontsRegistered = false;
 
 export function registerResumeFonts(baseUrl = ''): void {
@@ -141,5 +181,5 @@ export function registerResumeFonts(baseUrl = ''): void {
     ],
   });
 
-  Font.registerHyphenationCallback((word) => [word]);
+  Font.registerHyphenationCallback(hyphenateResumeWord);
 }

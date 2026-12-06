@@ -103,7 +103,7 @@ export function renderPdfIcon(
 export function renderMarkdownText(
   text: string,
   accentColor: string,
-  monoFont: string
+  monoFont: string | string[]
 ): React.ReactNode[] {
   const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
   const parts = text.split(tokenRegex);
@@ -145,7 +145,7 @@ export function renderMarkdownText(
             color: '#0f172a',
           }}
         >
-          {` ${codeMatch[1]} `}
+          {`\xA0${codeMatch[1]}\xA0`}
         </Text>
       );
     }

@@ -38,8 +38,8 @@ export function ResumePdfDocument({
   assetMap,
 }: ResumePdfDocumentProps) {
   const isZh = locale === 'zh';
-  const mainFont = isZh ? 'NotoSansSC' : 'PlusJakartaSans';
-  const monoFont = isZh ? 'NotoSansSC' : 'JetBrainsMono';
+  const mainFont = isZh ? ['NotoSansSC', 'PlusJakartaSans'] : 'PlusJakartaSans';
+  const monoFont = isZh ? ['NotoSansSC', 'JetBrainsMono'] : 'JetBrainsMono';
   const scheme = RESUME_SCHEMES[schemeName] ?? RESUME_SCHEMES.amber;
   const styles = createResumeStyles(scheme, mainFont, monoFont);
 
@@ -76,7 +76,9 @@ export function ResumePdfDocument({
                 <Text style={styles.heroName}>{fullName}</Text>
                 <Text style={styles.heroTagline}>{t.intro.tagline}</Text>
               </View>
-              <Text style={styles.heroBio}>{t.intro.introduction}</Text>
+              <Text hyphenationPenalty={10000} style={styles.heroBio}>
+                {t.intro.introduction}
+              </Text>
               <View style={styles.socialRow}>
                 {socialLinks.map((item, idx) => (
                   <Link key={idx} src={item.href} style={styles.socialIconBtn}>
@@ -106,8 +108,8 @@ export function ResumePdfDocument({
                       </Text>
                       <Text style={styles.badgeAccent}>{schoolBadge}</Text>
                     </View>
-                    <Text style={styles.eduSubText}>
-                      {t.education.major} ({t.education.period})
+                    <Text hyphenationPenalty={10000} style={styles.eduSubText}>
+                      {`${t.education.major} (${t.education.period})`}
                     </Text>
                   </View>
                 </View>
@@ -220,7 +222,12 @@ export function ResumePdfDocument({
                         </Link>
                         {renderPdfIcon(FiExternalLink, 7, '#94a3b8')}
                       </View>
-                      <Text style={styles.expPosition}>{exp.position}</Text>
+                      <Text
+                        hyphenationPenalty={10000}
+                        style={styles.expPosition}
+                      >
+                        {exp.position}
+                      </Text>
                     </View>
                   </View>
                   <View style={styles.expTechWrap}>
@@ -240,7 +247,10 @@ export function ResumePdfDocument({
                   {exp.responsibilities.map((resp, rIdx) => (
                     <View key={rIdx} style={styles.expBulletRow}>
                       <View style={styles.expDot} />
-                      <Text style={styles.expBulletText}>
+                      <Text
+                        hyphenationPenalty={10000}
+                        style={styles.expBulletText}
+                      >
                         {renderMarkdownText(resp, scheme.accent, monoFont)}
                       </Text>
                     </View>
