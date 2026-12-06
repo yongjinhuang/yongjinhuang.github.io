@@ -1,0 +1,1458 @@
+{
+  "category": "homelab-self-hosting-and-personal-ai-infra",
+  "title": "Home Lab, Self-Hosting & Personal AI Infra Glossary",
+  "description": "Cambridge-grade bilingual lexicon of home server hardware economics, ZFS copy-on-write storage, verified 3-2-1 backups, Tailscale split-horizon DNS, self-hosted Life OS stacks, and local LLM inference.",
+  "entries": [
+    {
+      "id": "digital-sovereignty",
+      "term": "digital sovereignty",
+      "forms": [
+        "digital sovereignty"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˌdɪdʒ.ɪ.təl ˈsɒv.rən.ti/",
+      "usIpa": "/ˌdɪdʒ.ə.təl ˈsɑːv.rən.ti/",
+      "enDef": "the state of having direct physical and cryptographic control over one's own data, compute, and identity without depending on third-party cloud gatekeepers",
+      "zhDef": "数字主权（对个人数据、算力与身份凭证拥有物理与密码学层面的完全自主控制权）",
+      "example": "Moving family archives from proprietary cloud drives to an encrypted home NAS is a practical step toward digital sovereignty.",
+      "docQuote": "Reclaiming **digital sovereignty (`数字主权`)** does not mean stuffing a screaming 1U datacenter blade into a bedroom closet or maintaining a brittle six-node Kubernetes cluster on weekends.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "subscription-creep",
+      "term": "subscription creep",
+      "forms": [
+        "subscription creep"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/səbˈskrɪp.ʃən kriːp/",
+      "usIpa": "/səbˈskrɪp.ʃən kriːp/",
+      "enDef": "the gradual, often unnoticed accumulation of recurring software and cloud service fees over time",
+      "zhDef": "订阅通胀；订阅蔓延（多项云服务月费随时间推移悄然叠加膨胀的现象）",
+      "example": "Auditing bank statements revealed severe subscription creep across five overlapping cloud storage plans.",
+      "docQuote": "The hidden tax is not merely financial—$150 to $400 per month in compounding subscription creep (`订阅通胀`)—it is architectural fragility: unilateral pricing hikes, opaque terms-of-service training clauses on personal data, arbitrary account lockouts triggered by automated fraud classifiers, and zero portability when a vendor sunsets a product.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "sunset-a-product",
+      "term": "sunset sth",
+      "forms": [
+        "sunsets"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˈsʌn.set/",
+      "usIpa": "/ˈsʌn.set/",
+      "enDef": "to intentionally phase out and discontinue a product, service, or API after a scheduled end-of-life date",
+      "zhDef": "下线；终止维护（有计划地关停某项产品或云服务）",
+      "example": "When the vendor decided to sunset its smart-home hub, thousands of devices became inert.",
+      "docQuote": "The hidden tax is not merely financial—$150 to $400 per month in compounding subscription creep (`订阅通胀`)—it is architectural fragility: unilateral pricing hikes, opaque terms-of-service training clauses on personal data, arbitrary account lockouts triggered by automated fraud classifiers, and zero portability when a vendor sunsets a product.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "decommissioned",
+      "term": "decommissioned",
+      "forms": [
+        "decommissioned"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˌdiː.kəˈmɪʃ.ənd/",
+      "usIpa": "/ˌdiː.kəˈmɪʃ.ənd/",
+      "enDef": "formally retired from active production service, often sold off as surplus enterprise hardware",
+      "zhDef": "退役的；淘汰下线的（从企业生产环境撤出并转入二手市场的）",
+      "example": "Decommissioned datacenter servers look inexpensive online, yet their idle power draw makes them costly in an apartment.",
+      "docQuote": "The single most common rookie mistake in homelab engineering is buying decommissioned enterprise rack servers (e.g., Dell PowerEdge R730 or HPE ProLiant DL380) because they look cheap on eBay (`$250–$400`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "idle-wattage",
+      "term": "idle wattage",
+      "forms": [
+        "idle wattage"
+      ],
+      "pos": "noun phrase",
+      "cefr": "B2",
+      "register": "computing",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˈaɪ.dəl ˈwɒt.ɪdʒ/",
+      "usIpa": "/ˈaɪ.dəl ˈwɑːt.ɪdʒ/",
+      "enDef": "the continuous electrical power consumed by a computer when it is powered on and waiting without active computational load",
+      "zhDef": "空载功耗（服务器开机待命、无业务负载时的持续电功率消耗）",
+      "example": "Measuring idle wattage at the wall outlet exposes hidden inefficiencies in legacy PCIe expansion cards.",
+      "docQuote": "In a domestic environment, **idle wattage (`空载功耗`)** and **acoustic floor (`声学底噪`)** dominate 3-year Total Cost of Ownership far more than upfront purchase price.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "amortization",
+      "term": "amortization",
+      "forms": [
+        "amortization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/əˌmɔː.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌæm.ər.təˈzeɪ.ʃən/",
+      "enDef": "the spreading of an upfront capital cost evenly across the useful operational lifespan of an asset",
+      "zhDef": "摊销；折旧分摊（将一次性硬件采购成本分摊到固定使用周期中）",
+      "example": "Over a 36-month amortization window, electricity costs often exceed the purchase price of used enterprise gear.",
+      "docQuote": "A server running 24/7 operates for $H_{\\text{yr}} = 24 \\times 365 = 8,760\\text{ hours/year}$, or $H_{3\\text{yr}} = 26,280\\text{ hours}$ over a standard 3-year hardware amortization horizon.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "corollary",
+      "term": "corollary",
+      "forms": [
+        "corollaries"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/kəˈrɒl.ər.i/",
+      "usIpa": "/ˈkɔːr.ə.ler.i/",
+      "enDef": "a direct logical consequence or practical rule that follows naturally from an established fact or equation",
+      "zhDef": "推论；必然结果（由既定物理规律直接推导出的工程结论）",
+      "example": "A direct corollary of logarithmic decibel addition is that one noisy fan negates three silent ones.",
+      "docQuote": "Two physical corollaries dictate hardware selection for an apartment or home office:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "forms": [
+        "blast radius",
+        "blast-radius"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˈblɑːst ˌreɪ.di.əs/",
+      "usIpa": "/ˈblæst ˌreɪ.di.əs/",
+      "enDef": "the maximum scope of systems, data, or users adversely affected when a single component fails or is compromised",
+      "zhDef": "爆炸半径（单个组件故障或失陷时所能波及的受影响范围）",
+      "example": "Separating the hypervisor from the router shrinks the blast radius of a failed kernel upgrade.",
+      "docQuote": "Running your services directly on bare-metal Ubuntu couples host OS upgrades, storage drivers, and application runtimes into a single fragile blast radius.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "write-amplification",
+      "term": "write amplification",
+      "forms": [
+        "write amplification"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/raɪt ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "usIpa": "/raɪt ˌæm.plɪ.fɪˈkeɪ.ʃən/",
+      "enDef": "a storage phenomenon in which the physical amount of data written to flash or disk exceeds the logical amount requested by the application",
+      "zhDef": "写放大（底层存储介质实际写入的数据量远超上层应用逻辑写入量的现象）",
+      "example": "Matching ZFS recordsize to PostgreSQL page size drastically curtails write amplification on SSDs.",
+      "docQuote": "Dataset-specific `recordsize`: **`16K`** for PostgreSQL (`Immich`, `Paperless-ngx`) matching Postgres's `8K` page clusters and reducing write amplification; **`1M`** for sequential media, photos, and backup archives.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "unsolicited",
+      "term": "unsolicited",
+      "forms": [
+        "unsolicited"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌʌn.səˈlɪs.ɪ.tɪd/",
+      "usIpa": "/ˌʌn.səˈlɪs.ə.tɪd/",
+      "enDef": "not requested or initiated by an internal host; arriving uninvited from an external network",
+      "zhDef": "未经请求的；主动探测的（非由内网主动发起、从公网外部突入的连接）",
+      "example": "A zero-port-forward firewall drops every unsolicited inbound packet at the WAN interface.",
+      "docQuote": "Test remote 5G cellular connectivity to `vault.home.example.com` and `photos.home.example.com` with router port-forwarding completely disabled",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "cognitive-half-life",
+      "term": "cognitive half-life",
+      "forms": [
+        "cognitive half-life"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "figurative",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈkɒɡ.nə.tɪv ˈhɑːf laɪf/",
+      "usIpa": "/ˈkɑːɡ.nə.tɪv ˈhæf laɪf/",
+      "enDef": "the length of time after which an engineer forgets the implicit mental model of how an undocumented system was wired together",
+      "zhDef": "认知半衰期（工程师在缺乏声明式文档时遗忘系统内部构造细节的时间尺度）",
+      "example": "Boring Docker Compose layouts extend the cognitive half-life of a personal server you only touch twice a year.",
+      "docQuote": "A Staff engineer optimizes personal infrastructure for **Mean Time to Rebuild from Scratch (`MTTR`)** and **cognitive half-life**—meaning you can ignore the server for four straight months, SSH in on a rainy Sunday, and understand the entire topology in 90 seconds:",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "circular-dependency-deadlock",
+      "term": "circular dependency deadlock",
+      "forms": [
+        "circular dependency deadlock"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈsɜː.kjə.lər dɪˈpen.dən.si ˈded.lɒk/",
+      "usIpa": "/ˈsɜːr.kjə.lər dɪˈpen.dən.si ˈded.lɑːk/",
+      "enDef": "a boot or recovery failure in which component A cannot start until component B is healthy, while component B depends on component A",
+      "zhDef": "循环依赖死锁（服务 A 依赖服务 B 启动、而 B 又反向依赖 A 就绪的架构僵局）",
+      "example": "Hosting internal DNS inside the same cluster that needs DNS to pull container images creates a circular dependency deadlock.",
+      "docQuote": "A 12-minute neighborhood power blip exhausts the UPS; two nodes boot out of order, `etcd` loses quorum or a webhook certificate expires, and `cert-manager` enters a CrashLoopBackOff because DNS itself was hosted inside the cluster (`circular dependency deadlock`).",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "fat-finger",
+      "term": "fat-finger",
+      "forms": [
+        "Fat-Finger"
+      ],
+      "pos": "noun [C] / modifier",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈfæt ˌfɪŋ.ɡər/",
+      "usIpa": "/ˈfæt ˌfɪŋ.ɡər/",
+      "enDef": "an accidental typing or command-line mistake made by a human operator that triggers unintended destructive changes",
+      "zhDef": "误操作；手误（运维人员因敲错命令或参数导致的意外破坏）",
+      "example": "Read-only ZFS snapshots turn a catastrophic fat-finger deletion into a five-second rollback.",
+      "docQuote": "**3. Ransomware & Operator Fat-Finger**",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "lateral-movement",
+      "term": "lateral movement",
+      "forms": [
+        "Lateral Movement"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈlæt.ər.əl ˈmuːv.mənt/",
+      "usIpa": "/ˈlæt̬.ɚ.əl ˈmuːv.mənt/",
+      "enDef": "techniques used by an attacker after compromising one host to pivot deeper into adjacent internal machines on the same network",
+      "zhDef": "横向移动（攻击者在攻陷一台内网设备后向同网段其他主机渗透的行为）",
+      "example": "Tailscale ACL tags block family phones from reaching SSH ports, halting lateral movement if a device is stolen.",
+      "docQuote": "**5. Credential Compromise & Lateral Movement**",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "placebo",
+      "term": "placebo",
+      "forms": [
+        "placebo"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/pləˈsiː.bəʊ/",
+      "usIpa": "/pləˈsiː.boʊ/",
+      "enDef": "a measure that provides psychological reassurance without delivering real protective or functional efficacy",
+      "zhDef": "安慰剂（仅带来心理慰藉却无实际可靠性保障的虚假防线）",
+      "example": "A nightly backup job whose restore path has never been tested is merely a reassuring placebo.",
+      "docQuote": "An untested backup is merely an expensive placebo.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "incapacitated",
+      "term": "incapacitated",
+      "forms": [
+        "incapacitated"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˌɪn.kəˈpæs.ɪ.teɪ.tɪd/",
+      "usIpa": "/ˌɪn.kəˈpæs.ə.teɪ.t̬ɪd/",
+      "enDef": "deprived of the physical or mental ability to act, operate systems, or communicate credentials",
+      "zhDef": "丧失行动能力的；无法履职的（因意外或重病无法亲自操作或传达密钥的状态）",
+      "example": "A laminated emergency binder ensures your spouse can recover family photos if you are ever incapacitated.",
+      "docQuote": "Sovereignty carries an ethical obligation: if you are hospitalized or incapacitated, your partner must not be locked out of bank logins, passports, insurance policies, and ten years of family photographs.",
+      "sourceModule": "00-README"
+    },
+    {
+      "id": "silent-bit-rot",
+      "term": "silent bit rot",
+      "forms": [
+        "silent bit rot"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈsaɪ.lənt bɪt rɒt/",
+      "usIpa": "/ˈsaɪ.lənt bɪt rɑːt/",
+      "enDef": "gradual, undetected corruption of stored bytes on disk caused by magnetic decay, firmware bugs, or controller errors without raising an I/O fault",
+      "zhDef": "静默位衰减；静默数据损坏（磁盘介质退化或总线错误导致数据悄然篡改却未触发报错的现象）",
+      "example": "Traditional RAID mirrors replicate silent bit rot onto the healthy drive because they lack end-to-end checksums.",
+      "docQuote": "OpenZFS stores 256-bit checksums in **parent** block pointers (`blkptr_t`) rather than adjacent to data sectors—defeating silent bit rot, phantom writes, and misdirected controller I/O with automatic self-healing reads.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "air-gapped",
+      "term": "air-gapped",
+      "forms": [
+        "air-gapped"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈeə.ɡæpt/",
+      "usIpa": "/ˈer.ɡæpt/",
+      "enDef": "physically or electrically disconnected from all live networks and powered hosts so remote attacks cannot reach it",
+      "zhDef": "物理隔离的；气隙隔离的（与在线网络和主机完全断开物理连接的）",
+      "example": "An air-gapped cold disk stored in a bank safe remains immune to ransomware even if root credentials are stolen.",
+      "docQuote": "Resilient personal storage separates **local availability** (surviving disk failures without downtime via OpenZFS on Enterprise CMR hardware) from **cryptographic durability** (surviving ransomware, accidental `rm -rf`, electrical surges, and house fires via an immutable, air-gapped **3-2-1-1-0** architecture verified by automated quarterly bare-metal restore drills).",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "recovery-point-objective",
+      "term": "Recovery Point Objective (RPO)",
+      "forms": [
+        "RPO (Recovery Point Objective)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/rɪˈkʌv.ər.i pɔɪnt əbˈdʒek.tɪv/",
+      "usIpa": "/rɪˈkʌv.ɚ.i pɔɪnt əbˈdʒek.tɪv/",
+      "enDef": "the maximum tolerable age of files or transactions that can be lost during an outage, defining how frequently backups must run",
+      "zhDef": "恢复点目标（灾难发生后系统可容忍的最大数据丢失时间窗口）",
+      "example": "Taking 15-minute ZFS snapshots keeps the household password vault RPO under a quarter of an hour.",
+      "docQuote": "Backups optimize for **RPO (Recovery Point Objective)** and **point-in-time recoverability (数据持久性与可回溯性)** across logical, adversarial, electrical, and geographic failure domains.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "raid-write-hole",
+      "term": "RAID write hole",
+      "forms": [
+        "RAID-5/6 Write Hole"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/reɪd raɪt həʊl/",
+      "usIpa": "/reɪd raɪt hoʊl/",
+      "enDef": "a parity inconsistency occurring when power fails mid-stripe update in traditional RAID-5/6, leaving data and parity out of sync",
+      "zhDef": "RAID 写洞（传统 RAID-5/6 在条带写入中途断电导致数据块与校验块不一致的致命缺陷）",
+      "example": "Copy-on-Write transaction groups eliminate the RAID write hole because live stripes are never overwritten in place.",
+      "docQuote": "Worse, during an unclean power loss mid-stripe update, data blocks may land on disk while parity blocks do not (**RAID-5/6 Write Hole**), silently corrupting unrelated data during a subsequent drive rebuild.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "shingled-magnetic-recording",
+      "term": "Shingled Magnetic Recording (SMR)",
+      "forms": [
+        "SMR (Shingled Magnetic Recording 叠瓦式磁记录)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈʃɪŋ.ɡəld mæɡˈnet.ɪk rɪˈkɔː.dɪŋ/",
+      "usIpa": "/ˈʃɪŋ.ɡəld mæɡˈnet.ɪk rɪˈkɔːr.dɪŋ/",
+      "enDef": "a hard-drive recording geometry that overlaps adjacent data tracks like roof shingles to increase capacity at the expense of severe random-write stalls",
+      "zhDef": "叠瓦式磁记录（通过磁道部分重叠提高存储密度、但随机写入极易触发全区重写的磁盘技术）",
+      "example": "Installing an SMR drive in a ZFS RAIDZ pool causes resilver times to stretch from hours to days.",
+      "docQuote": "**SMR (Shingled Magnetic Recording 叠瓦式磁记录)**: Because magnetic write heads are physically wider than read heads, SMR overlaps adjacent tracks like roof shingles to squeeze 15–25% more areal density onto the same platter.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "resilver",
+      "term": "resilver",
+      "forms": [
+        "resilver",
+        "Resilvers"
+      ],
+      "pos": "noun [C] / verb [I/T]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˌriːˈsɪl.vər/",
+      "usIpa": "/ˌriːˈsɪl.vɚ/",
+      "enDef": "the ZFS process of reconstructing and copying only allocated blocks onto a newly replaced drive to restore pool redundancy",
+      "zhDef": "重同步；数据重建（ZFS 向新替换硬盘仅重建已分配有效数据块的过程）",
+      "example": "Unlike legacy RAID rebuilds, a ZFS resilver skips unallocated free space, finishing much faster on half-full pools.",
+      "docQuote": "In a degraded RAIDZ1 pool, an SMR replacement drive stalling for 5–7 days multiplies the probability of a second drive failing before the resilver finishes.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "read-modify-write",
+      "term": "Read-Modify-Write (RMW)",
+      "forms": [
+        "Read-Modify-Write (RMW)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/riːd ˈmɒd.ɪ.faɪ raɪt/",
+      "usIpa": "/riːd ˈmɑː.də.faɪ raɪt/",
+      "enDef": "an I/O cycle in which a storage device must read an entire zone or stripe, alter a small portion in memory, and rewrite the whole unit",
+      "zhDef": "读-改-写（修改局部扇区前必须先读取整段区域、更新后再整段写回的低效机制）",
+      "example": "Once the media cache fills, shingled drives fall back to a 256 MB Read-Modify-Write cycle.",
+      "docQuote": "The drive must then perform an internal **Read-Modify-Write (RMW) of entire 256 MB shingled zones**:",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "it-mode",
+      "term": "IT Mode (Initiator Target)",
+      "forms": [
+        "IT Mode (Initiator Target)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/aɪ tiː məʊd/",
+      "usIpa": "/aɪ tiː moʊd/",
+      "enDef": "host bus adapter firmware mode that exposes raw physical disks directly to the operating system without RAID virtualization or caching",
+      "zhDef": "直通模式（SAS HBA 卡将底层物理硬盘原封不动透传给操作系统的固件模式）",
+      "example": "Flashing the LSI controller to IT Mode lets ZFS read native SMART telemetry and manage write barriers directly.",
+      "docQuote": "Install a dedicated **LSI / Broadcom SAS Host Bus Adapter flashed to IT Mode (Initiator Target)**—e.g., **LSI 9300-8i** (`SAS3008`, PCIe 3.0 x8, 12 Gbps SAS/6 Gbps SATA), **9400-8i** (`SAS3408`), or **9500-8i** (`SAS3808`, PCIe 4.0 x8, lower power draw & ASPM friendly)—running the mainline Linux `mpt3sas` driver.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "copy-on-write",
+      "term": "Copy-on-Write (CoW)",
+      "forms": [
+        "Copy-on-Write (CoW)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈkɒp.i ɒn raɪt/",
+      "usIpa": "/ˈkɑː.pi ɑːn raɪt/",
+      "enDef": "a storage allocation strategy that writes modified data to new free blocks and atomically swaps pointers rather than overwriting live blocks in place",
+      "zhDef": "写时复制（修改数据时始终写入空闲新块并原子更新指针，绝不原地覆写旧数据的机制）",
+      "example": "Copy-on-Write guarantees the on-disk filesystem remains consistent even if power fails mid-transaction.",
+      "docQuote": "OpenZFS merges traditional block-layer RAID (`mdadm`), volume management (`LVM`), and the POSIX filesystem (`ext4`) into one vertically integrated storage engine.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "merkle-tree",
+      "term": "Merkle tree",
+      "forms": [
+        "Merkle Tree"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈmɜː.kəl triː/",
+      "usIpa": "/ˈmɝː.kəl triː/",
+      "enDef": "a hierarchical tree of cryptographic hashes in which every parent node stores the checksums of its child blocks up to a single root",
+      "zhDef": "默克尔树（父节点保存子节点哈希校验值、逐级向上收敛至根节点的自校验树形结构）",
+      "example": "Because ZFS forms a Merkle tree rooted at the Uberblock, any phantom write fails validation at the parent pointer.",
+      "docQuote": "ZFS solves all three corruption classes simultaneously by storing each child block's checksum inside its **parent's 128-byte Block Pointer (`blkptr_t`)**, forming a self-verifying **Merkle Tree** rooted at the Uberblock:",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "phantom-write",
+      "term": "phantom write",
+      "forms": [
+        "phantom writes",
+        "Phantom Write"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈfæn.təm raɪt/",
+      "usIpa": "/ˈfæn.təm raɪt/",
+      "enDef": "a storage bug in which a drive acknowledges completion of a write command without actually persisting the new data to the platter",
+      "zhDef": "幽灵写（磁盘控制器谎报写入成功但实际未将数据落盘的隐蔽故障）",
+      "example": "Co-located checksums cannot catch phantom writes because both the stale data and its stale checksum remain matched.",
+      "docQuote": "Because co-located checksums fail against **phantom writes** (the drive silently dropped the write, leaving old data *and* its matching old checksum intact) and **misdirected writes** (the HBA wrote block $A$ onto block $B$'s LBA, leaving valid data + valid checksum at the wrong address).",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "content-defined-chunking",
+      "term": "Content-Defined Chunking (CDC)",
+      "forms": [
+        "Content-Defined Chunking (CDC)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈkɒn.tent dɪˈfaɪnd ˈtʃʌŋ.kɪŋ/",
+      "usIpa": "/ˈkɑːn.tent dɪˈfaɪnd ˈtʃʌŋ.kɪŋ/",
+      "enDef": "a deduplication technique that splits data streams at rolling-hash boundaries so insertions at the start of a file do not shift subsequent chunks",
+      "zhDef": "内容定义分块（依据滚动哈希边界切分数据流，避免文件头部插入导致后续块全部失配的去重算法）",
+      "example": "Restic uses Content-Defined Chunking so appending a byte to a large archive only uploads one modified chunk.",
+      "docQuote": "Before any byte leaves your home network for a third-party cloud provider, it must undergo **Content-Defined Chunking (CDC)** deduplication, compression, and **zero-knowledge client-side authenticated encryption**.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "object-lock",
+      "term": "Object Lock",
+      "forms": [
+        "Object Lock"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˈɒb.dʒɪkt lɒk/",
+      "usIpa": "/ˈɑːb.dʒɪkt lɑːk/",
+      "enDef": "a server-enforced Write-Once-Read-Many (WORM) retention control preventing any user or root key from deleting or overwriting objects before expiry",
+      "zhDef": "对象锁（云存储服务端强制实施的 WORM 防篡改锁定机制，到期前任何密钥均无法永久删除）",
+      "example": "Enabling S3 Object Lock in Compliance Mode stops ransomware from purging cloud backups even with stolen API keys.",
+      "docQuote": "When you enable **Object Lock in Compliance Mode** on a Backblaze B2 or AWS S3 bucket with a default retention window of e.g. **45 days**:",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "torn-page",
+      "term": "torn page / torn write",
+      "forms": [
+        "torn database pages"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/tɔːn ˈdeɪ.tə.beɪs ˈpeɪ.dʒɪz/",
+      "usIpa": "/tɔːrn ˈdeɪ.tə.beɪs ˈpeɪ.dʒɪz/",
+      "enDef": "a half-written database page captured during an uncoordinated file copy or crash, leaving old and new bytes mixed",
+      "zhDef": "页撕裂（未冻结写入时直接拷贝数据库文件导致新旧字节混杂的损坏状态）",
+      "example": "Pointing a backup tool at a live database directory without a snapshot risks archiving torn database pages.",
+      "docQuote": "Never point `restic backup` at a live mutable directory while Immich, PostgreSQL, or Syncthing is writing files—you risk capturing torn database pages or mismatched sidecar files.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "rehydrate",
+      "term": "rehydrate",
+      "forms": [
+        "Rehydrate"
+      ],
+      "pos": "verb [T]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "ZFS Storage & Data Durability",
+      "ukIpa": "/ˌriː.haɪˈdreɪt/",
+      "usIpa": "/ˌriːˈhaɪ.dreɪt/",
+      "enDef": "to restore and reconstruct live application state and databases from cold backups onto freshly provisioned infrastructure",
+      "zhDef": "数据复水；状态重建（从冷备份或逻辑转储中恢复数据库并重新激活应用状态）",
+      "example": "Practicing how to rehydrate PostgreSQL from compressed SQL dumps cuts bare-metal recovery stress in half.",
+      "docQuote": "Before launching Immich, Paperless-ngx, or Gitea containers, initialize clean PostgreSQL instances and replay the logical dump (`zstdcat postgres-latest.sql.zst | sudo -u postgres psql`).",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "bus-factor",
+      "term": "Bus Factor",
+      "forms": [
+        "Bus Factor"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Digital Sovereignty & Hardware Economics",
+      "ukIpa": "/ˈbʌs ˌfæk.tər/",
+      "usIpa": "/ˈbʌs ˌfæk.tɚ/",
+      "enDef": "the minimum number of people who would need to be incapacitated before a system becomes unrecoverable or unmaintainable",
+      "zhDef": "巴士系数（系统因核心维护者失联而陷入不可恢复状态所需的最低人员损失数）",
+      "example": "Writing a plain-English recovery binder raises your household's Bus Factor from zero to a resilient baseline.",
+      "docQuote": "Quarterly automated sandboxes decrypt, restore, checksum (`sha256sum`), and probe (`pg_restore`, `ffprobe`) real canary archives while a printed Break-Glass Binder eliminates Bus Factor = 1.",
+      "sourceModule": "01-HARDWARE-ZFS-STORAGE-AND-3-2-1-BACKUP-DRILLS"
+    },
+    {
+      "id": "carrier-grade-nat",
+      "term": "Carrier-Grade NAT (CGNAT)",
+      "forms": [
+        "Carrier-Grade NAT",
+        "CGNAT"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈkær.i.ər ɡreɪd næt/",
+      "usIpa": "/ˈker.i.ɚ ɡreɪd næt/",
+      "enDef": "large-scale network address translation operated by an ISP that shares one public IPv4 address across many residential subscribers",
+      "zhDef": "运营商级网络地址转换（ISP 将多户家庭共享同一公网 IPv4 出口并阻断入站端口转发的机制）",
+      "example": "Because fiber ISPs increasingly deploy CGNAT, traditional router port forwarding fails to receive inbound packets.",
+      "docQuote": "Exhaustion of the global IPv4 address pool has pushed fiber, cable, Starlink, and 5G home ISPs to place residential subscribers behind Carrier-Grade NAT.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "mesh-overlay",
+      "term": "mesh overlay",
+      "forms": [
+        "Mesh Overlay"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/meʃ ˈəʊ.və.leɪ/",
+      "usIpa": "/meʃ ˈoʊ.vɚ.leɪ/",
+      "enDef": "an encrypted virtual peer-to-peer network layered on top of existing physical or ISP routing infrastructure",
+      "zhDef": "网状覆盖网络（构建在底层物理或运营商网络之上的加密点对点虚拟网络层）",
+      "example": "A WireGuard mesh overlay lets roaming laptops reach home services securely without exposing router ports.",
+      "docQuote": "Remote devices reach internal services over a peer-to-peer WireGuard mesh (Tailscale or self-hosted Headscale) that punches through ISP CGNAT without manual router configuration.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "hole-punching",
+      "term": "UDP hole punching",
+      "forms": [
+        "hole-punching",
+        "hole punching"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈhəʊl ˌpʌn.tʃɪŋ/",
+      "usIpa": "/ˈhoʊl ˌpʌn.tʃɪŋ/",
+      "enDef": "a NAT traversal technique where two peers behind firewalls send simultaneous outbound UDP packets to create a direct bidirectional path",
+      "zhDef": "UDP 打洞（位于 NAT 后的两端同时向外发包以建立直连通道的穿透技术）",
+      "example": "When both endpoints sit behind cone NATs, STUN-assisted hole punching establishes a direct link in milliseconds.",
+      "docQuote": "Once a bidirectional UDP pinhole opens, WireGuard frames flow directly peer-to-peer with minimal latency.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "subnet-router",
+      "term": "subnet router",
+      "forms": [
+        "Subnet Router"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈsʌb.net ˈraʊ.tər/",
+      "usIpa": "/ˈsʌb.net ˈraʊ.t̬ɚ/",
+      "enDef": "a single mesh node that advertises internal LAN IP ranges to remote peers so agentless appliances become reachable over the tunnel",
+      "zhDef": "子网路由器（将本地局域网段广播至虚拟组网中、使无客户端设备也可远程访问的网关节点）",
+      "example": "Deploying a subnet router lets you reach IPMI boards and printers without installing VPN clients on them.",
+      "docQuote": "Instead, deploy a dedicated **Subnet Router** on `edge-proxy` (a lightweight Debian LXC or VM with 512 MB RAM and 2 vCPUs) that advertises your internal VLAN CIDRs into the tailnet.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "asymmetric-routing",
+      "term": "asymmetric routing",
+      "forms": [
+        "asymmetric routing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌeɪ.sɪˈmet.rɪk ˈruː.tɪŋ/",
+      "usIpa": "/ˌeɪ.səˈmet.rɪk ˈraʊ.t̬ɪŋ/",
+      "enDef": "a network path mismatch in which outbound packets travel through one gateway while return packets take a different path, breaking stateful firewalls",
+      "zhDef": "非对称路由（去程与回程数据包经由不同网关转发、导致状态防火墙丢包的路径异常）",
+      "example": "Disabling SNAT on a subnet router without adding a static return route on the main gateway triggers asymmetric routing.",
+      "docQuote": "Classic asymmetric routing caused by disabling Tailscale SNAT (`--snat-subnet-routes=false`) without adding the static return route (`100.64.0.0/10 -> 192.168.20.10`) on the LAN default gateway.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "bootstrap-paradox",
+      "term": "bootstrap paradox",
+      "forms": [
+        "Bootstrap Paradox"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "architecture",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈbuːt.stræp ˈpær.ə.dɒks/",
+      "usIpa": "/ˈbuːt.stræp ˈpær.ə.dɑːks/",
+      "enDef": "a self-referential dependency trap where recovering or authenticating a system requires that very system to already be online",
+      "zhDef": "自举悖论（恢复某项基础设施前提竟依赖该基础设施本身处于在线状态的死循环）",
+      "example": "Hosting your VPN control plane inside the home lab it governs creates a bootstrap paradox during an ISP outage.",
+      "docQuote": "**The Bootstrap Paradox of Headscale**: If you host Headscale *inside* your home lab and your home power or ISP drops, you cannot rotate keys or re-authenticate devices.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "microsegmentation",
+      "term": "microsegmentation",
+      "forms": [
+        "Microsegmentation"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌmaɪ.krəʊ.seɡ.menˈteɪ.ʃən/",
+      "usIpa": "/ˌmaɪ.kroʊ.seɡ.menˈteɪ.ʃən/",
+      "enDef": "fine-grained network isolation that restricts traffic between individual workloads and ports using identity-based policies",
+      "zhDef": "微隔离（基于身份标签与端口粒度对工作负载之间实施精细化访问控制的安全架构）",
+      "example": "Tag-based ACLs provide zero-trust microsegmentation so a guest phone cannot probe Proxmox management ports.",
+      "docQuote": "### Zero-Trust Microsegmentation via Tailscale ACLs (`policy.hujson`)",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "pmtud-blackhole",
+      "term": "PMTUD blackhole",
+      "forms": [
+        "PMTUD blackholes",
+        "Path MTU Discovery (PMTUD) blackhole"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌpiː.em.tiː.juːˈdiː ˈblæk.həʊl/",
+      "usIpa": "/ˌpiː.em.tiː.juːˈdiː ˈblæk.hoʊl/",
+      "enDef": "a silent packet-drop failure where oversized TCP segments are discarded without ICMP Fragmentation Needed notices reaching the sender",
+      "zhDef": "路径最大传输单元发现黑洞（超大包被丢弃且 ICMP 分片通知被防火墙拦截导致的连接假死）",
+      "example": "Small SSH prompts load while directory listings hang whenever a WireGuard tunnel hits a PMTUD blackhole.",
+      "docQuote": "If small packets (`ping`, DNS, SSH login banner) succeed over Tailscale, but large responses (TLS certificate chains, Immich thumbnails, `ls -la` over SSH) hang indefinitely, you have a **Path MTU Discovery (PMTUD) blackhole**:",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "mss-clamping",
+      "term": "TCP MSS clamping",
+      "forms": [
+        "TCP MSS Clamping"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌem.esˈes ˈklæm.pɪŋ/",
+      "usIpa": "/ˌem.esˈes ˈklæm.pɪŋ/",
+      "enDef": "rewriting the Maximum Segment Size option inside TCP SYN packets on a router so payloads fit inside encapsulated tunnel MTUs",
+      "zhDef": "TCP 最大报文段长度钳位（在网关重写 SYN 握手包中的 MSS 值以适配隧道封装开销）",
+      "example": "Enabling TCP MSS clamping on the subnet router prevents TLS handshakes from stalling over PPPoE fiber.",
+      "docQuote": "<doc-step title=\"5. Diagnose WireGuard MTU Blackholes & TCP MSS Clamping\">",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "certificate-transparency",
+      "term": "Certificate Transparency (CT)",
+      "forms": [
+        "Certificate Transparency (CT)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/səˈtɪf.ɪ.kət trænsˈpær.ən.si/",
+      "usIpa": "/sɚˈtɪf.ə.kət trænsˈper.ən.si/",
+      "enDef": "a public append-only cryptographic ledger where certificate authorities log every issued TLS certificate",
+      "zhDef": "证书透明度（公开可查的、仅追加的 TLS 证书签发审计日志体系）",
+      "example": "Minting a single wildcard certificate prevents internal service hostnames from leaking into Certificate Transparency logs.",
+      "docQuote": "**Certificate Transparency (CT) Log Leakage**: Every certificate issued by Let's Encrypt is permanently appended to public Certificate Transparency logs (searchable via `crt.sh`).",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "heterogeneous",
+      "term": "heterogeneous",
+      "forms": [
+        "heterogeneous"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "formal",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌhet.ər.əˈdʒiː.ni.əs/",
+      "usIpa": "/ˌhet̬.ɚ.əˈdʒiː.ni.əs/",
+      "enDef": "composed of diverse, non-uniform hardware, operating systems, or runtime environments rather than a single homogeneous stack",
+      "zhDef": "异构的（由多种不同硬件平台、操作系统或运行环境混合构成的）",
+      "example": "Caddy's declarative config excels at proxying a heterogeneous homelab spanning Proxmox VMs, bare-metal Macs, and NAS appliances.",
+      "docQuote": "**Prefer Caddy** when proxying a **heterogeneous homelab** (Proxmox UI on VLAN 10, Mac Studio AI on bare metal, TrueNAS on another box, plus Docker containers on `app01`).",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "split-horizon-dns",
+      "term": "Split-Horizon DNS",
+      "forms": [
+        "Split-Horizon DNS"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/splɪt həˈraɪ.zən ˌdiː.enˈes/",
+      "usIpa": "/splɪt həˈraɪ.zən ˌdiː.enˈes/",
+      "enDef": "a DNS architecture that returns private LAN addresses to internal queries while resolving differently or returning NXDOMAIN externally",
+      "zhDef": "水平分割 DNS（根据查询来源区域返回不同解析结果、内外网共用同一域名的解析架构）",
+      "example": "With Split-Horizon DNS, family phones use the exact same HTTPS bookmark at home and on cellular 5G.",
+      "docQuote": "**Split-Horizon DNS** (also called Split-Brain DNS) returns different answers for the same domain depending on *where* the query originates, while presenting the **exact same wildcard TLS certificate** on both paths.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "dns-rebinding",
+      "term": "DNS rebinding",
+      "forms": [
+        "DNS Rebinding"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "usIpa": "/ˌdiː.enˈes riːˈbaɪn.dɪŋ/",
+      "enDef": "an attack or router-blocked condition in which a public domain name resolves to a private RFC 1918 IP address",
+      "zhDef": "DNS 重绑定（公网域名被解析为内网私有 IP 地址的行为或触发的路由器防护拦截）",
+      "example": "Router DNS Rebinding Protection silently strips private IP answers unless your internal domain is explicitly exempted.",
+      "docQuote": "Hardened routers (OPNsense, pfSense, OpenWrt `dnsmasq --stop-dns-rebind`, Fritz!Box, Ubiquiti) enforce **DNS Rebinding Protection**, which silently discards any upstream DNS response that maps a public domain name to a private RFC 1918 IP (`192.168.x.y`).",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "hairpin-nat",
+      "term": "Hairpin NAT (NAT Reflection)",
+      "forms": [
+        "Hairpin NAT (NAT Reflection)",
+        "Hairpin NAT"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˈheə.pɪn næt/",
+      "usIpa": "/ˈher.pɪn næt/",
+      "enDef": "inefficient loopback routing where LAN traffic targeting a public WAN IP is rewritten twice through the router back into the same LAN",
+      "zhDef": "发夹 NAT；NAT 回流（内网设备访问公网域名时流量被迫绕行路由器再折返内网的低效路径）",
+      "example": "Split-Horizon DNS eliminates Hairpin NAT so 4K photo uploads traverse the local switch at full line rate.",
+      "docQuote": "The packet hits the router, triggers **Hairpin NAT** (double-rewriting both destination and source IPs so return traffic loops back through the router instead of going directly over L2), saturates the router's CPU and conntrack state table, and erases the real client IP in Caddy's logs.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "trunk-port",
+      "term": "trunk port",
+      "forms": [
+        "trunk port",
+        "Trunk"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "networking",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/trʌŋk pɔːt/",
+      "usIpa": "/trʌŋk pɔːrt/",
+      "enDef": "an Ethernet switch port configured to carry IEEE 802.1Q tagged frames for multiple VLANs simultaneously over one cable",
+      "zhDef": "干道端口；Trunk 口（在单根网线上同时承载多个带 802.1Q 标签的 VLAN 流量的交换机端口）",
+      "example": "Connecting the Proxmox host to a tagged trunk port lets one VLAN-aware bridge serve all four isolated subnets.",
+      "docQuote": "Enforce Layer-2 isolation using **802.1Q VLANs** on a managed switch (e.g., UniFi, MikroTik CRS/CSS, TP-Link Omada) connected to your stateful firewall router (OPNsense / OpenWrt) and your Proxmox host via a single tagged **trunk port**.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "exfiltration",
+      "term": "exfiltration",
+      "forms": [
+        "exfiltration"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Zero-Trust Mesh & Split-Horizon DNS",
+      "ukIpa": "/ˌeks.fɪlˈtreɪ.ʃən/",
+      "usIpa": "/ˌeks.fɪlˈtreɪ.ʃən/",
+      "enDef": "the unauthorized transfer or leakage of sensitive internal data outside a protected network perimeter",
+      "zhDef": "数据外泄；渗出（敏感数据未经授权从受控内网环境向外传输的行为）",
+      "example": "Denying WAN egress on the camera VLAN acts as a hard kill-switch against cloud exfiltration.",
+      "docQuote": "Hard kill-switch: prevents camera cloud exfiltration, botnet C2, and lateral LAN scanning.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
+    },
+    {
+      "id": "configuration-drift",
+      "term": "configuration drift",
+      "forms": [
+        "configuration drift"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/kənˌfɪɡ.əˈreɪ.ʃən drɪft/",
+      "usIpa": "/kənˌfɪɡ.jəˈreɪ.ʃən drɪft/",
+      "enDef": "the gradual divergence of live production servers from their documented baseline due to ad-hoc manual edits",
+      "zhDef": "配置漂移（生产节点因临时手工修改而逐渐偏离声明式基线状态的现象）",
+      "example": "Tracking every Compose stack in Git eliminates configuration drift across kernel and hardware migrations.",
+      "docQuote": "Turning bare-metal hardware and OpenZFS pools into a daily-driver **Personal Life OS** (个人数字生活操作系统) fails most engineers not at installation time, but six months later under the weight of **configuration drift** (配置漂移), brittle manual container upgrades, weak internal authentication, and silent monitoring blackouts.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "dead-mans-switch",
+      "term": "dead-man's-switch",
+      "forms": [
+        "dead-man's-switch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˌded.mænz ˈswɪtʃ/",
+      "usIpa": "/ˌded.mænz ˈswɪtʃ/",
+      "enDef": "an external watchdog that triggers an alert when an expected periodic heartbeat fails to arrive, catching total host or network blackouts",
+      "zhDef": "死人开关（依赖周期性主动心跳报活、一旦超时未收到信号即触发外部告警的倒置监控机制）",
+      "example": "Because a local Prometheus server dies during a power cut, only an external dead-man's-switch can page your phone.",
+      "docQuote": "A sovereign application plane must satisfy two seemingly opposing constraints simultaneously: **zero-friction household usability** (passkey SSO, native mobile photo backup, instant password autofill, sub-second note sync) and **deterministic, low-toil operational discipline**—where every container, reverse-proxy route, encrypted secret, and VM baseline is declaratively versioned in Git, pinned to immutable OCI digests, gated by atomic ZFS pre-upgrade snapshots, and supervised by an external **dead-man's-switch** (死人开关) that pages your phone the moment home power or ISP fiber drops.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "exit-hatch",
+      "term": "exit-hatch",
+      "forms": [
+        "Exit-Hatch"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈek.sɪt hætʃ/",
+      "usIpa": "/ˈek.zɪt hætʃ/",
+      "enDef": "an architectural design choice that keeps underlying data in open, human-readable directories so you can leave an application painlessly",
+      "zhDef": "逃生舱口；退出通道（确保底层数据以开放格式独立存放、随时可脱离当前应用的架构设计）",
+      "example": "Enabling date-based storage templates in Immich provides an exit-hatch if you ever migrate off the platform.",
+      "docQuote": "#### The Storage Template Exit-Hatch Invariant",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "breaking-regression",
+      "term": "breaking regression",
+      "forms": [
+        "breaking regression"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈbreɪ.kɪŋ rɪˈɡreʃ.ən/",
+      "usIpa": "/ˈbreɪ.kɪŋ rɪˈɡreʃ.ən/",
+      "enDef": "a software update bug that disrupts previously working functionality or corrupts compatibility with existing state",
+      "zhDef": "破坏性回归（新版本更新引入的导致既有功能失效或数据不兼容的故障）",
+      "example": "Waiting through a 72-hour soak window shields your family stack from most breaking regressions.",
+      "docQuote": "If Immich suffers a breaking regression, your entire family archive remains immediately browsable over standard SMB/SFTP without running a single export script.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "write-ahead-logging",
+      "term": "Write-Ahead Logging (WAL)",
+      "forms": [
+        "WAL (Write-Ahead Logging)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/raɪt əˈhed ˈlɒɡ.ɪŋ/",
+      "usIpa": "/raɪt əˈhed ˈlɑː.ɡɪŋ/",
+      "enDef": "a database durability mode that records uncommitted changes in a companion log file before checkpointing them into the main database",
+      "zhDef": "预写日志（先将变更写入独立日志文件再择机刷回主库文件的数据库持久化模式）",
+      "example": "Copying a WAL-mode SQLite file with plain cp can omit recent transactions still sitting in the -wal file.",
+      "docQuote": "Vaultwarden runs SQLite in **WAL (Write-Ahead Logging)** mode (`db.sqlite3`, `db.sqlite3-wal`, `db.sqlite3-shm`).",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "footgun",
+      "term": "footgun",
+      "forms": [
+        "Footgun"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈfʊt.ɡʌn/",
+      "usIpa": "/ˈfʊt.ɡʌn/",
+      "enDef": "a subtle design quirk or configuration trap that makes it remarkably easy for an engineer to break their own system",
+      "zhDef": "坑；自伤陷阱（极易诱使工程师无意中破坏自身系统的隐蔽配置陷阱）",
+      "example": "Unescaped dollar signs in Compose YAML environment blocks are a classic footgun for Argon2 hashes.",
+      "docQuote": "> [!WARNING] The Docker Compose `$` Interpolation Footgun in `ADMIN_TOKEN`",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "balloon",
+      "term": "balloon",
+      "forms": [
+        "balloon"
+      ],
+      "pos": "verb [I]",
+      "cefr": "C1",
+      "register": "figurative",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/bəˈluːn/",
+      "usIpa": "/bəˈluːn/",
+      "enDef": "to swell or expand rapidly and disproportionately in size, volume, or resource consumption",
+      "zhDef": "急剧膨胀（磁盘占用或内存消耗随时间不受控地迅速增大）",
+      "example": "Without weekly compaction, append-only CouchDB shards can balloon to tens of gigabytes.",
+      "docQuote": "Schedule a weekly cron job invoking `POST /obsidian/_compact` and setting `_revs_limit = 50` so CouchDB's append-only B-tree shards do not balloon to tens of gigabytes over a year of edits.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "identity-aware-proxying",
+      "term": "Identity-Aware Proxying (IAP)",
+      "forms": [
+        "Identity-Aware Proxying (IAP)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/aɪˈden.tə.ti əˈweər ˈprɒk.si.ɪŋ/",
+      "usIpa": "/aɪˈden.tə.t̬i əˈwer ˈprɑːk.si.ɪŋ/",
+      "enDef": "an architectural pattern where a reverse proxy verifies user identity and MFA posture before forwarding any request to backend apps",
+      "zhDef": "身份感知代理（由反向代理在转发流量前统一完成身份认证与多因素校验的安全模式）",
+      "example": "Combining Caddy with Authelia implements Identity-Aware Proxying for utilities that lack native authentication.",
+      "docQuote": "Instead of managing 12 separate passwords across 12 disparate web apps—half of which lack MFA or ship weak session cookies—centralize authentication at the reverse proxy using **Identity-Aware Proxying (IAP)** via `ForwardAuth` + **OIDC (OpenID Connect)** backed by hardware **Passkeys / WebAuthn**.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "phishing-resistant",
+      "term": "phishing-resistant",
+      "forms": [
+        "phishing-resistant"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈfɪʃ.ɪŋ rɪˈzɪs.tənt/",
+      "usIpa": "/ˈfɪʃ.ɪŋ rɪˈzɪs.tənt/",
+      "enDef": "cryptographically bound to the exact origin domain so credentials cannot be replayed on lookalike rogue websites",
+      "zhDef": "抗网络钓鱼的（将密钥签名与精确域名绑定、防止伪造站点重放凭证的）",
+      "example": "WebAuthn passkeys offer phishing-resistant authentication that one-time TOTP codes cannot match.",
+      "docQuote": "The user completes a Face ID / Touch ID / YubiKey **FIDO2 WebAuthn** assertion (phishing-resistant, origin-bound to `home.example.com`).",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "snowflake",
+      "term": "snowflake (server / config)",
+      "forms": [
+        "snowflakes"
+      ],
+      "pos": "noun [C]",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈsnəʊ.fleɪk/",
+      "usIpa": "/ˈsnoʊ.fleɪk/",
+      "enDef": "a unique, hand-crafted server or configuration file that cannot be reproduced automatically from version control",
+      "zhDef": "雪花配置；孤品主机（未经版本控制记录、难以从零自动化复现的手工定制配置）",
+      "example": "Keeping unencrypted .env files outside Git turns every host into an irreplaceable snowflake.",
+      "docQuote": "Storing `.env` files outside Git creates unversioned snowflakes that get lost during bare-metal recovery; committing plaintext `.env` files to Git creates a permanent credential breach even in private repositories.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "mutable-tag-hijacking",
+      "term": "mutable tag hijacking",
+      "forms": [
+        "Mutable Tag Hijacking"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "security",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˈmjuː.tə.bəl tæɡ ˈhaɪ.dʒæk.ɪŋ/",
+      "usIpa": "/ˈmjuː.t̬ə.bəl tæɡ ˈhaɪ.dʒæk.ɪŋ/",
+      "enDef": "a supply-chain attack in which a compromised registry tag like :latest is repointed to a malicious container image",
+      "zhDef": "可变标签劫持（攻击者篡改容器仓库中如 :latest 等可变标签指向恶意镜像的供应链攻击）",
+      "example": "Pinning immutable sha256 image digests neutralizes mutable tag hijacking.",
+      "docQuote": "**Mutable Tag Hijacking**: Docker tags like `:latest` or even `:1.32` are mutable pointers.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "soak-window",
+      "term": "soak window",
+      "forms": [
+        "Soak Window",
+        "soak-window"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/səʊk ˈwɪn.dəʊ/",
+      "usIpa": "/soʊk ˈwɪn.doʊ/",
+      "enDef": "a deliberate waiting period after an upstream release before deploying it to production, allowing early defects to surface",
+      "zhDef": "观察期；静置窗口（上游发布新版本后刻意延迟升级、等待早期缺陷暴露的缓冲期）",
+      "example": "Configuring a 72-hour Renovate soak window keeps day-zero regressions out of household services.",
+      "docQuote": "Track every stack in a directory-per-service Git monorepo with `SOPS + age` encrypted secrets, immutable `@sha256` image digests, `Renovate` soak-window PRs instead of blind auto-updates, and `cloud-init` + `Ansible` Proxmox VM provisioning.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "self-monitoring-paradox",
+      "term": "self-monitoring paradox",
+      "forms": [
+        "Self-Monitoring Paradox"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˌself ˈmɒn.ɪ.tər.ɪŋ ˈpær.ə.dɒks/",
+      "usIpa": "/ˌself ˈmɑː.nə.t̬ɚ.ɪŋ ˈpær.ə.dɑːks/",
+      "enDef": "the failure of an alerting stack hosted on the same machine or power domain as the services it monitors",
+      "zhDef": "自监控悖论（监控告警系统与被监控业务同处同一故障域、断电时双双失声的架构缺陷）",
+      "example": "Pairing local metrics with Healthchecks.io solves the self-monitoring paradox.",
+      "docQuote": "### 4.1 The Self-Monitoring Paradox (`自监控悖论`)",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "out-of-band",
+      "term": "out-of-band",
+      "forms": [
+        "Out-of-Band"
+      ],
+      "pos": "adjective",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/ˌaʊt əv ˈbænd/",
+      "usIpa": "/ˌaʊt̬ əv ˈbænd/",
+      "enDef": "operating over an independent communication path separate from the primary production data or hosting plane",
+      "zhDef": "带外的（独立于主业务通道或主宿主环境之外运行的）",
+      "example": "An out-of-band cloud heartbeat detects a residential fiber cut within minutes.",
+      "docQuote": "**Out-of-Band Offsite Dead-Man's-Switch (Liveness Truth)**: An external service (`Healthchecks.io` hosted free tier or a self-hosted instance on a `$4/mo` independent cloud VPS) that **expects periodic silence-breaking pings** from your home lab and pages your phone (`Bark` iOS Critical Alerts, `Telegram`, or `ntfy.sh`) whenever an expected ping fails to arrive.",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "alert-fatigue",
+      "term": "alert fatigue",
+      "forms": [
+        "alert fatigue"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/əˈlɜːt fəˈtiːɡ/",
+      "usIpa": "/əˈlɝːt fəˈtiːɡ/",
+      "enDef": "desensitization of operators caused by frequent false-positive or low-signal notifications, leading them to ignore real incidents",
+      "zhDef": "告警疲劳（大量误报或低价值通知导致运维人员麻木并漏掉真实故障的现象）",
+      "example": "Tuning grace intervals on backup watchdogs eliminates alert fatigue caused by brief network jitter.",
+      "docQuote": "Choose $(P, G)$ per signal class to eliminate alert fatigue while catching outages swiftly:",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "toil",
+      "term": "operational toil",
+      "forms": [
+        "Operational Toil",
+        "low-toil"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "operations",
+      "domain": "Declarative GitOps & Life OS",
+      "ukIpa": "/tɔɪl/",
+      "usIpa": "/tɔɪl/",
+      "enDef": "manual, repetitive, interrupt-driven maintenance work that scales linearly with service count and yields no lasting engineering leverage",
+      "zhDef": "运维琐务；重复劳作（随服务数量线性增长、缺乏自动化杠杆的手工维护工作）",
+      "example": "Declarative Ansible playbooks drive operational toil close to zero when replacing a failed boot SSD.",
+      "docQuote": "| Tooling Layer | RAM Footprint | Core Strength | Operational Toil | Recommended Role |",
+      "sourceModule": "03-SELF-HOSTED-LIFE-OS-STACK-AND-DECLARATIVE-OPS"
+    },
+    {
+      "id": "roofline-asymmetry",
+      "term": "roofline asymmetry",
+      "forms": [
+        "Roofline Asymmetry"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˈruːf.laɪn eɪˈsɪm.ə.tri/",
+      "usIpa": "/ˈruːf.laɪn eɪˈsɪm.ə.tri/",
+      "enDef": "the stark hardware bottleneck contrast between compute-bound parallel prompt prefill and memory-bandwidth-bound sequential token decode",
+      "zhDef": "屋顶线不对称性（大模型推理中预填充受限于算力、而单用户解码受限于显存带宽的物理失衡）",
+      "example": "Understanding roofline asymmetry explains why unified-memory laptops rival discrete GPUs on single-stream decode efficiency.",
+      "docQuote": "### 1.1 Prefill vs. Decode: The Roofline Asymmetry",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "arithmetic-intensity",
+      "term": "arithmetic intensity",
+      "forms": [
+        "arithmetic intensity"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌær.ɪθˈmet.ɪk ɪnˈten.sə.ti/",
+      "usIpa": "/ˌer.ɪθˈmet̬.ɪk ɪnˈten.sə.t̬i/",
+      "enDef": "the ratio of floating-point operations performed to total bytes transferred from memory during a kernel execution",
+      "zhDef": "算术强度（每次从内存搬运字节所执行的浮点运算次数比值）",
+      "example": "At batch size one, autoregressive decode has an arithmetic intensity below 4 FLOPs per byte, leaving Tensor Cores idle.",
+      "docQuote": "Because every loaded weight matrix is reused across $L_{\\text{prompt}}$ token vectors, arithmetic intensity (`FLOPs / Byte`) scales linearly with prompt length and easily exceeds the hardware roofline ridge point (`200–600 FLOPs/byte` on modern GPUs).",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "kv-cache",
+      "term": "KV cache",
+      "forms": [
+        "KV cache"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌkeɪˈviː kæʃ/",
+      "usIpa": "/ˌkeɪˈviː kæʃ/",
+      "enDef": "stored attention Key and Value tensors from prior context tokens kept in memory to avoid recomputing them at every decode step",
+      "zhDef": "键值缓存（在显存或统一内存中保留历史上下文 Key/Value 张量以避免重复计算的缓存）",
+      "example": "Quantizing the KV cache to Q8_0 cuts memory usage nearly in half for 32K-token PDF sessions.",
+      "docQuote": "To emit a single token, the compute units must stream **100% of the active model weights plus the entire accumulated KV cache** from memory, perform roughly $2$ FLOPs per active parameter, and immediately discard the weights from on-chip SRAM.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "pcie-spill-cliff",
+      "term": "PCIe spill cliff",
+      "forms": [
+        "PCIe Spill Cliff"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌpiː.siː.aɪˈiː spɪl klɪf/",
+      "usIpa": "/ˌpiː.siː.aɪˈiː spɪl klɪf/",
+      "enDef": "the abrupt collapse in token generation speed when a model exceeds discrete GPU VRAM and must offload layers over the PCIe bus",
+      "zhDef": "PCIe 溢出悬崖（模型略微超出独显显存而被迫通过 PCIe 总线借用系统内存导致的生成速度断崖式暴跌）",
+      "example": "Exceeding 24 GB VRAM by just two gigabytes triggers a PCIe spill cliff from 40 tok/s down to 7 tok/s.",
+      "docQuote": "> [!WARNING] The PCIe Spill Cliff",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "mixture-of-experts",
+      "term": "Mixture-of-Experts (MoE)",
+      "forms": [
+        "Mixture-of-Experts (MoE)",
+        "Mixture-of-Experts"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˈmɪks.tʃər əv ˈek.spɜːts/",
+      "usIpa": "/ˈmɪks.tʃɚ əv ˈek.spɝːts/",
+      "enDef": "a sparse neural architecture that stores broad knowledge across many sub-networks while activating only a small subset per token",
+      "zhDef": "混合专家模型（仅对每个输入 token 动态激活少量参数子集的稀疏大模型架构）",
+      "example": "A 30B-A3B Mixture-of-Experts model delivers 30B-class quality at the memory-bandwidth speed of a 3B dense model.",
+      "docQuote": "Sparse **Mixture-of-Experts (MoE)** architectures (`Qwen3-30B-A3B`, `DeepSeek-V3/R1`, `Llama-4-Scout 109B-A17B`) fundamentally inverted the personal AI hardware equation.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "plod-along",
+      "term": "plod along",
+      "forms": [
+        "plod along"
+      ],
+      "pos": "phrasal verb",
+      "cefr": "C1",
+      "register": "idiomatic",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/plɒd əˈlɒŋ/",
+      "usIpa": "/plɑːd əˈlɑːŋ/",
+      "enDef": "to progress slowly and laboriously without speed or responsiveness",
+      "zhDef": "缓慢吃力地运行（以较低的吞吐速率勉强推进）",
+      "example": "Dense 70B models plod along at single-digit tokens per second on mid-tier memory buses.",
+      "docQuote": "A dense `32B` model forces an M4 Pro (`273 GB/s`) to plod along at `~10 tok/s`—usable for background batch OCR, sluggish for interactive voice or chat.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "quantization",
+      "term": "quantization",
+      "forms": [
+        "Quantization"
+      ],
+      "pos": "noun [U]",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌkwɒn.taɪˈzeɪ.ʃən/",
+      "usIpa": "/ˌkwɑːn.t̬əˈzeɪ.ʃən/",
+      "enDef": "reducing the numerical precision of model weights or caches from 16-bit floats to 4–8 bit representations to save memory bandwidth",
+      "zhDef": "量化（将模型权重或缓存从高精度浮点压缩为 4–8 比特以降低内存带宽占用）",
+      "example": "Four-bit K-quantization cuts memory footprint by roughly 3.5x while preserving most coding fidelity.",
+      "docQuote": "Quantization choice determines whether your local model produces reliable structured tool calls or subtly hallucinates JSON keys and medical dosages:",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "swap-thrashing",
+      "term": "swap thrashing",
+      "forms": [
+        "swap thrashing"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/swɒp ˈθræʃ.ɪŋ/",
+      "usIpa": "/swɑːp ˈθræʃ.ɪŋ/",
+      "enDef": "severe system slowdown caused by the OS continuously paging memory blocks back and forth between RAM and disk",
+      "zhDef": "交换区颠簸（物理内存耗尽导致系统在内存与磁盘之间高频换页、性能崩溃的状态）",
+      "example": "Raising the wired GPU limit without leaving headroom for the OS kernel triggers instant swap thrashing.",
+      "docQuote": "Raise the wired ceiling cleanly via a root `LaunchDaemon` so `Qwen3-32B Q8_0` (`34 GB`) + `BGE-M3` (`2.2 GB`) + `mlx-whisper` (`3 GB`) + `32K` KV caches stay permanently resident in Unified Memory with zero swap thrashing:",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "head-of-line-blocking",
+      "term": "head-of-line blocking",
+      "forms": [
+        "head-of-line blocking"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌhed əv ˈlaɪn ˈblɒk.ɪŋ/",
+      "usIpa": "/ˌhed əv ˈlaɪn ˈblɑːk.ɪŋ/",
+      "enDef": "a queuing bottleneck where a long-running front request stalls all subsequent short requests waiting behind it",
+      "zhDef": "队头阻塞（队列前端的耗时请求阻塞后续所有短请求执行的并发瓶颈）",
+      "example": "Continuous batching in vLLM prevents a 10,000-token batch summary from causing head-of-line blocking for chat users.",
+      "docQuote": "**Overkill for single-user Apple Silicon; unmatched for multi-agent parallel workloads on CUDA** (e.g., 4 concurrent `n8n` + IDE + family requests without head-of-line blocking).",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "fail-closed",
+      "term": "fail closed",
+      "forms": [
+        "Fail closed"
+      ],
+      "pos": "verb phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/feɪl kləʊzd/",
+      "usIpa": "/feɪl kloʊzd/",
+      "enDef": "to reject requests or deny access when a dependency fails, rather than silently falling back to an insecure path",
+      "zhDef": "失效关闭（故障时宁可拒绝服务也绝不降级至不安全外部通道的安全原则）",
+      "example": "Private RAG workflows must fail closed with HTTP 503 if the local model server is down, never rerouting to cloud APIs.",
+      "docQuote": "Fail closed (`503 Service Unavailable`) rather than failing open to the public internet.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "reciprocal-rank-fusion",
+      "term": "Reciprocal Rank Fusion (RRF)",
+      "forms": [
+        "Reciprocal Rank Fusion (RRF)"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/rɪˈsɪp.rə.kəl ræŋk ˈfjuː.ʒən/",
+      "usIpa": "/rɪˈsɪp.rə.kəl ræŋk ˈfjuː.ʒən/",
+      "enDef": "a rank-aggregation formula combining multiple retrieval lists by summing inverse rank offsets without needing score calibration",
+      "zhDef": "倒数排名融合（无需归一化分数即可合并稠密向量与关键词检索排序列表的融合算法）",
+      "example": "Combining dense embeddings and BM25 via Reciprocal Rank Fusion captures both semantic intent and exact form numbers.",
+      "docQuote": "Combining dense semantic retrieval with lexical full-text search (**BM25 / PostgreSQL `tsvector` + trigram**) via **Reciprocal Rank Fusion (RRF)** solves both failure modes without fragile score normalization:",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "cross-encoder-reranker",
+      "term": "cross-encoder reranker",
+      "forms": [
+        "cross-encoder reranker"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/krɒs ɪnˈkəʊ.dər riːˈræŋ.kər/",
+      "usIpa": "/krɔːs ɪnˈkoʊ.dɚ riːˈræŋ.kɚ/",
+      "enDef": "a second-stage neural model that jointly attends across query and candidate passage tokens to score true relevance",
+      "zhDef": "交叉编码重排器（联合编码查询词与候选文本以精准识别否定词与细微语义的精排模型）",
+      "example": "A cross-encoder reranker catches the difference between 'no evidence of fracture' and 'evidence of fracture'.",
+      "docQuote": "Follow RRF (`top-40` candidates) with a local cross-encoder reranker (**`BAAI/bge-reranker-v2-m3`**, `~1.1 GB` VRAM, `<180 ms` for 40 pairs on Apple M4 Pro or CUDA) to select the final **`top-6`** passages.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "abstention",
+      "term": "abstention",
+      "forms": [
+        "Abstention"
+      ],
+      "pos": "noun [U/C]",
+      "cefr": "C2",
+      "register": "formal",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/æbˈsten.ʃən/",
+      "usIpa": "/æbˈsten.ʃən/",
+      "enDef": "the deliberate refusal by a retrieval or generation pipeline to answer when evidence confidence falls below a threshold",
+      "zhDef": "拒答；弃权（当检索置信度低于阈值时系统主动拒绝编造答案的安全机制）",
+      "example": "Enforcing deterministic abstention prevents medical RAG queries from fabricating non-existent lab values.",
+      "docQuote": "### 3.6 Citation Verification & Deterministic Abstention",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "forms": [
+        "idempotent"
+      ],
+      "pos": "adjective",
+      "cefr": "C2",
+      "register": "computing",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌaɪ.demˈpəʊ.tənt/",
+      "usIpa": "/ˌaɪ.demˈpoʊ.tənt/",
+      "enDef": "producing the exact same state whether an operation is executed once or repeated multiple times",
+      "zhDef": "幂等的（同一操作执行一次或重复执行多次均产生完全相同结果的）",
+      "example": "Hashing each chunk with SHA-256 makes incremental RAG indexing idempotent across retries.",
+      "docQuote": "store per-chunk `content_sha256` for idempotent incremental updates.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "term": "indirect prompt injection",
+      "forms": [
+        "indirect prompt injection"
+      ],
+      "pos": "noun phrase",
+      "cefr": "C1",
+      "register": "security",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˌɪn.dɪˈrekt prɒmpt ɪnˈdʒek.ʃən/",
+      "usIpa": "/ˌɪn.dəˈrekt prɑːmpt ɪnˈdʒek.ʃən/",
+      "enDef": "an attack in which malicious instructions hidden inside untrusted external documents hijack an LLM agent's tool calls",
+      "zhDef": "间接提示词注入（隐藏在外部文档或日志中的恶意指令劫持大模型智能体行为的攻击）",
+      "example": "Wrapping retrieved PDFs in XML boundary tags and stripping write tools neutralizes indirect prompt injection.",
+      "docQuote": "When your personal RAG pipeline indexes downloaded vendor PDFs, external email newsletters, or scraped web articles, those files become an **untrusted attack surface (`间接提示词注入`)**.",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    },
+    {
+      "id": "human-in-the-loop",
+      "term": "human-in-the-loop",
+      "forms": [
+        "human-in-the-loop"
+      ],
+      "pos": "adjective / noun phrase",
+      "cefr": "C1",
+      "register": "architecture",
+      "domain": "Local AI Inference & Personal RAG",
+      "ukIpa": "/ˈhjuː.mən ɪn ðə luːp/",
+      "usIpa": "/ˈhjuː.mən ɪn ðə luːp/",
+      "enDef": "an automation design that pauses state-mutating actions until an explicit human approval signal is received",
+      "zhDef": "人在回路；人工审批闭环（在关键状态变更或资金写入前强制暂停并等待人类确认的机制）",
+      "example": "Every ledger write in the receipt pipeline requires a cryptographic human-in-the-loop confirmation tap.",
+      "docQuote": "gating every state mutation, ledger write, or container action behind cryptographic human-in-the-loop approval tokens (`Tier 2`).",
+      "sourceModule": "04-LOCAL-AI-INFERENCE-PERSONAL-RAG-AND-AUTOMATION"
+    }
+  ]
+}
