@@ -67,7 +67,7 @@ import { CambridgeTermPopover } from './CambridgeTermPopover';
 
 const MAX_TABS = 10;
 const MAX_RECENT_DOCS = 8;
-const DEFAULT_VAULT = 'interviews';
+const DEFAULT_VAULT = 'mental-model';
 const EMPTY_FILES: readonly InterviewFileMeta[] = [];
 const EMPTY_CATEGORIES: readonly InterviewMetaCategory[] = [];
 

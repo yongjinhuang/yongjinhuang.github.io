@@ -24,21 +24,21 @@ import {
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
 const VAULT_META: Record<string, { label: string; order: number }> = {
-  interviews: { label: 'Technical Interviews', order: 1 },
   'mental-model': {
     label: 'Mental Models: Code, Decisions & Leverage',
-    order: 2,
+    order: 1,
   },
-  'ai-agents': { label: 'AI, LLM & Agent Systems', order: 3 },
-  'systems-and-security': { label: 'Systems, Networking & Security', order: 4 },
-  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 5 },
-  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 6 },
-  'product-growth': { label: 'Product, Frontend & Career', order: 7 },
-  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 8 },
-  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 9 },
-  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 10 },
-  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 11 },
-  blog: { label: 'Blog & Notes', order: 12 },
+  'ai-agents': { label: 'AI, LLM & Agent Systems', order: 2 },
+  'systems-and-security': { label: 'Systems, Networking & Security', order: 3 },
+  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 4 },
+  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 5 },
+  'product-growth': { label: 'Product, Frontend & Career', order: 6 },
+  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 7 },
+  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 8 },
+  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 9 },
+  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 10 },
+  blog: { label: 'Blog & Notes', order: 11 },
+  interviews: { label: 'Technical Interviews', order: 12 },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
