@@ -21,7 +21,7 @@ npm run lint:fix     # Auto-fix ESLint issues
 npm run typecheck    # Run TypeScript compiler checks (tsc --noEmit)
 npm run format       # Format TypeScript, JSON, and Markdown files with Prettier
 npm run format:check # Verify Prettier formatting without modifying files
-npm run deploy       # Publish ./out to the gh-pages branch
+npm run deploy       # Legacy manual command: publish ./out to the gh-pages branch
 ```
 
 ## Project Structure
@@ -54,4 +54,8 @@ types/
 
 ## Deployment
 
-Pushes to `main` automatically run lint, typecheck, and static export build via GitHub Actions (`.github/workflows/deploy.yml`) and deploy `./out` to the `gh-pages` branch.
+Pushes to `main` (or a manual `workflow_dispatch` run) run lint, typecheck, and static export build via GitHub Actions (`.github/workflows/deploy.yml`). CI uses pnpm 9.5.0 and `pnpm install --frozen-lockfile` with the committed `pnpm-lock.yaml`. After the build and postbuild finish, `actions/upload-pages-artifact` uploads `./out`, and a dependent job uses `actions/deploy-pages` to publish it directly to GitHub Pages.
+
+In the repository's **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. Allow deployments from `main` in the `github-pages` environment if branch restrictions are configured. The workflow uses the built-in `GITHUB_TOKEN` with `pages: write` and `id-token: write` for the deployment job; no PAT or additional secret is required.
+
+The existing `gh-pages` branch, `gh-pages` dependency, and `npm run deploy` command are retained for legacy manual use. Automatic deployment no longer updates that branch. With Source set to GitHub Actions, running `npm run deploy` alone does not publish the site; use the workflow instead.
