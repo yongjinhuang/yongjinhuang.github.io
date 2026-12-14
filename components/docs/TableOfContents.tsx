@@ -1,14 +1,12 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import type { RefObject } from 'react';
+import { memo, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import {
-  stripMarkdownFormatting,
-  buildHeadingIdMap,
+  parseMarkdownHeadings,
   extractHtmlHeadings,
   findHeadingBySlug,
-} from '@/lib/docs';
+} from '@/lib/docs/markdown-utils';
 
 export interface TocItem {
   readonly level: number;
@@ -16,9 +14,11 @@ export interface TocItem {
   readonly slug: string;
 }
 
+const EMPTY_TOC_ITEMS: readonly TocItem[] = [];
+
 interface TableOfContentsProps {
-  readonly content: string;
-  readonly scrollContainerRef?: RefObject<HTMLElement | null>;
+  readonly content?: string;
+  readonly items?: readonly TocItem[];
   readonly scrollElement?: HTMLElement | null;
   readonly activeSlugOverride?: string;
   readonly onItemSelect?: (slug: string) => void;
@@ -26,41 +26,19 @@ interface TableOfContentsProps {
   readonly readingMinutes?: number;
 }
 
-export function parseTocItems(markdown: string): readonly TocItem[] {
-  if (!markdown) return [];
+function parseTocItems(markdown: string): readonly TocItem[] {
+  if (!markdown) return EMPTY_TOC_ITEMS;
   if (/^\s*<!doctype\s+html/i.test(markdown) || /<html[\s>]/i.test(markdown)) {
     return extractHtmlHeadings(markdown);
   }
-  const lines = markdown.split('\n');
-  const headingIdMap = buildHeadingIdMap(markdown);
-  const items: TocItem[] = [];
-  let inCodeBlock = false;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (line.trimStart().startsWith('```')) {
-      inCodeBlock = !inCodeBlock;
-      continue;
-    }
-    if (inCodeBlock) continue;
-
-    const match = /^(#{1,4})\s+(.+)$/.exec(line);
-    if (match) {
-      const text = stripMarkdownFormatting(match[2]);
-      items.push({
-        level: match[1].length,
-        text,
-        slug: headingIdMap.get(i + 1) ?? 'heading',
-      });
-    }
-  }
-
-  return items;
+  return parseMarkdownHeadings(markdown)
+    .filter((heading) => heading.level <= 4)
+    .map(({ level, text, slug }) => ({ level, text, slug }));
 }
 
 export function getFilteredTocItems(markdown: string): readonly TocItem[] {
   const allItems = parseTocItems(markdown);
-  if (allItems.length === 0) return allItems;
+  if (allItems.length === 0) return EMPTY_TOC_ITEMS;
   const h1Count = allItems.filter((i) => i.level === 1).length;
   const hasSubheadings = allItems.some((i) => i.level >= 2);
   const bodyItems =
@@ -71,35 +49,57 @@ export function getFilteredTocItems(markdown: string): readonly TocItem[] {
   return bodyItems.filter((i) => i.level <= topLevel + 1);
 }
 
-function computeCurrentHeadingSlug(
+interface HeadingOffsetEntry {
+  readonly slug: string;
+  readonly offsetTop: number;
+}
+
+function measureHeadingOffsets(
   elements: readonly HTMLElement[],
   rootEl: HTMLElement | null
+): readonly HeadingOffsetEntry[] {
+  const rootTop = rootEl ? rootEl.getBoundingClientRect().top : 0;
+  const scrollTop = rootEl ? rootEl.scrollTop : window.scrollY;
+  const base = scrollTop - rootTop;
+  return elements.map((el) => ({
+    slug: el.id,
+    offsetTop: el.getBoundingClientRect().top + base,
+  }));
+}
+
+function findActiveHeadingSlug(
+  offsets: readonly HeadingOffsetEntry[],
+  rootEl: HTMLElement | null
 ): string {
-  if (elements.length === 0) return '';
+  if (offsets.length === 0) return '';
   if (
     rootEl &&
     rootEl.scrollHeight > rootEl.clientHeight + 24 &&
     rootEl.scrollTop + rootEl.clientHeight >= rootEl.scrollHeight - 16
   ) {
-    return elements[elements.length - 1].id;
+    return offsets[offsets.length - 1].slug;
   }
-  const rootTop = rootEl ? rootEl.getBoundingClientRect().top : 0;
-  const threshold = rootTop + 88;
-  let current = elements[0].id;
-  for (const el of elements) {
-    if (el.getBoundingClientRect().top <= threshold) {
-      current = el.id;
+  const scrollTop = rootEl ? rootEl.scrollTop : window.scrollY;
+  const threshold = scrollTop + 88;
+  if (offsets[0].offsetTop > threshold) {
+    return offsets[0].slug;
+  }
+  let lo = 0;
+  let hi = offsets.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >>> 1;
+    if (offsets[mid].offsetTop <= threshold) {
+      lo = mid;
     } else {
-      break;
+      hi = mid - 1;
     }
   }
-  return current;
+  return offsets[lo].slug;
 }
 
 export function useActiveHeading(
   items: readonly TocItem[],
-  scrollRoot: HTMLElement | null | undefined,
-  scrollContainerRef?: RefObject<HTMLElement | null>
+  scrollRoot: HTMLElement | null | undefined
 ): string {
   const [activeSlug, setActiveSlug] = useState<string>('');
 
@@ -109,10 +109,7 @@ export function useActiveHeading(
       return;
     }
 
-    const rootEl =
-      scrollRoot !== undefined
-        ? scrollRoot
-        : (scrollContainerRef?.current ?? null);
+    const rootEl = scrollRoot ?? null;
     const elements = items
       .map((item) => findHeadingBySlug(rootEl, item.slug))
       .filter((el): el is HTMLElement => el !== null);
@@ -122,42 +119,73 @@ export function useActiveHeading(
       return;
     }
 
-    setActiveSlug(computeCurrentHeadingSlug(elements, rootEl));
+    let cachedOffsets: readonly HeadingOffsetEntry[] | null = null;
+    const getOffsets = (): readonly HeadingOffsetEntry[] => {
+      if (cachedOffsets === null) {
+        cachedOffsets = measureHeadingOffsets(elements, rootEl);
+      }
+      return cachedOffsets;
+    };
+
+    const updateActive = () => {
+      const nextSlug = findActiveHeadingSlug(getOffsets(), rootEl);
+      setActiveSlug((prev) => (prev === nextSlug ? prev : nextSlug));
+    };
+
+    updateActive();
 
     let rafId: number | null = null;
-    const handleScroll = () => {
+    const scheduleUpdate = () => {
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        setActiveSlug(computeCurrentHeadingSlug(elements, rootEl));
+        updateActive();
       });
     };
 
+    const handleInvalidate = () => {
+      cachedOffsets = null;
+      scheduleUpdate();
+    };
+
     const target: HTMLElement | Window = rootEl ?? window;
-    target.addEventListener('scroll', handleScroll, { passive: true });
+    target.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', handleInvalidate, { passive: true });
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && rootEl?.firstElementChild) {
+      resizeObserver = new ResizeObserver(handleInvalidate);
+      resizeObserver.observe(rootEl.firstElementChild);
+    }
+
     return () => {
-      target.removeEventListener('scroll', handleScroll);
+      target.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', handleInvalidate);
+      resizeObserver?.disconnect();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [items, scrollRoot, scrollContainerRef]);
+  }, [items, scrollRoot]);
 
   return activeSlug;
 }
 
-export function TableOfContents({
-  content,
-  scrollContainerRef,
+export const TableOfContents = memo(function TableOfContents({
+  content = '',
+  items: providedItems,
   scrollElement,
   activeSlugOverride,
   onItemSelect,
   hideHeader = false,
   readingMinutes,
 }: TableOfContentsProps) {
-  const items = useMemo(() => getFilteredTocItems(content), [content]);
+  const parsedItems = useMemo(
+    () => (providedItems ? EMPTY_TOC_ITEMS : getFilteredTocItems(content)),
+    [providedItems, content]
+  );
+  const items = providedItems ?? parsedItems;
   const trackedSlug = useActiveHeading(
-    activeSlugOverride !== undefined ? [] : items,
-    scrollElement,
-    scrollContainerRef
+    activeSlugOverride !== undefined ? EMPTY_TOC_ITEMS : items,
+    scrollElement
   );
   const activeSlug = activeSlugOverride ?? trackedSlug;
   const tocScrollerRef = useRef<HTMLDivElement>(null);
@@ -185,17 +213,13 @@ export function TableOfContents({
     (slug: string) => {
       onItemSelect?.(slug);
       requestAnimationFrame(() => {
-        const root =
-          scrollElement !== undefined
-            ? scrollElement
-            : (scrollContainerRef?.current ?? null);
-        const el = findHeadingBySlug(root, slug);
+        const el = findHeadingBySlug(scrollElement ?? null, slug);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
     },
-    [onItemSelect, scrollContainerRef, scrollElement]
+    [onItemSelect, scrollElement]
   );
 
   if (items.length === 0) return null;
@@ -255,4 +279,4 @@ export function TableOfContents({
       </nav>
     </div>
   );
-}
+});

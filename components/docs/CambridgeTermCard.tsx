@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  memo,
   useState,
   useEffect,
   useRef,
@@ -21,12 +22,8 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type { GlossaryEntry } from '@/types';
-import {
-  cleanSpeakableTerm,
-  normalizeGlossarySurface,
-  pronounceGlossaryText,
-  stopGlossaryPronunciation,
-} from '@/lib/docs';
+import { pronounceGlossaryText, stopGlossaryPronunciation } from '@/lib/docs';
+import { buildEntryHighlightRegex } from '@/lib/docs/glossary-utils';
 
 type SpeakingTarget = 'uk' | 'us' | 'sentence' | null;
 
@@ -50,50 +47,25 @@ export interface CambridgeTermCardProps {
   readonly className?: string;
 }
 
-function escapeSurfacePattern(surface: string): string {
-  return surface
-    .split(' ')
-    .filter(Boolean)
-    .map((token) =>
-      token
-        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        .replace(/['’]/g, '[\\x27\\u2019]')
+function renderHighlightedSentence(
+  sentence: string,
+  highlightRegex: RegExp | null
+): ReactNode {
+  if (!highlightRegex || !sentence) return sentence;
+  const parts = sentence.split(highlightRegex);
+  if (parts.length <= 1) return sentence;
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <strong
+        key={idx}
+        className="font-bold text-[var(--docs-heading-fg)] underline decoration-[#fec400]/85 decoration-[1.5px] underline-offset-2"
+      >
+        {part}
+      </strong>
+    ) : (
+      part
     )
-    .join('\\s+');
-}
-
-function buildEntryHighlightRegex(entry: GlossaryEntry): RegExp | null {
-  const seen = new Set<string>();
-  const surfaces: string[] = [];
-
-  for (const form of entry.forms) {
-    const normalized = normalizeGlossarySurface(form);
-    if (normalized && !seen.has(normalized)) {
-      seen.add(normalized);
-      surfaces.push(normalized);
-    }
-  }
-
-  const cleanedHead = normalizeGlossarySurface(cleanSpeakableTerm(entry.term));
-  if (cleanedHead && !seen.has(cleanedHead)) {
-    seen.add(cleanedHead);
-    surfaces.push(cleanedHead);
-  }
-
-  if (surfaces.length === 0) return null;
-
-  surfaces.sort((a, b) => b.length - a.length || a.localeCompare(b));
-  const patterns = surfaces.map(escapeSurfacePattern).filter(Boolean);
-  if (patterns.length === 0) return null;
-
-  try {
-    return new RegExp(
-      `(?<![A-Za-z0-9\\x27\\u2019-])(${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
-      'gi'
-    );
-  } catch {
-    return null;
-  }
+  );
 }
 
 export function formatGlossaryModuleChip(
@@ -120,7 +92,7 @@ export function formatGlossaryModuleChip(
   return moduleTitle || trimmed;
 }
 
-export function CambridgeTermCard({
+export const CambridgeTermCard = memo(function CambridgeTermCard({
   entry,
   category,
   currentModuleStem,
@@ -139,12 +111,21 @@ export function CambridgeTermCard({
   const [speakingTarget, setSpeakingTarget] = useState<SpeakingTarget>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const mountedRef = useRef(true);
+  const speakingTargetRef = useRef<SpeakingTarget>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    speakingTargetRef.current = speakingTarget;
+  }, [speakingTarget]);
 
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (speakingTargetRef.current !== null) {
+        speakingTargetRef.current = null;
+        stopGlossaryPronunciation();
+      }
       if (copyTimerRef.current !== null) {
         clearTimeout(copyTimerRef.current);
       }
@@ -152,6 +133,10 @@ export function CambridgeTermCard({
   }, []);
 
   useEffect(() => {
+    if (speakingTargetRef.current !== null) {
+      speakingTargetRef.current = null;
+      stopGlossaryPronunciation();
+    }
     setSpeakingTarget(null);
   }, [entry.id]);
 
@@ -160,37 +145,31 @@ export function CambridgeTermCard({
     [entry]
   );
 
-  const renderHighlightedSentence = useCallback(
-    (sentence: string): ReactNode => {
-      if (!highlightRegex || !sentence) return sentence;
-      const parts = sentence.split(highlightRegex);
-      if (parts.length <= 1) return sentence;
-      return parts.map((part, idx) =>
-        idx % 2 === 1 ? (
-          <strong
-            key={idx}
-            className="font-bold text-[var(--docs-heading-fg)] underline decoration-[#fec400]/85 decoration-[1.5px] underline-offset-2"
-          >
-            {part}
-          </strong>
-        ) : (
-          part
-        )
-      );
-    },
-    [highlightRegex]
+  const highlightedExample = useMemo(
+    () => renderHighlightedSentence(entry.example, highlightRegex),
+    [entry.example, highlightRegex]
+  );
+
+  const highlightedQuote = useMemo(
+    () => renderHighlightedSentence(entry.docQuote, highlightRegex),
+    [entry.docQuote, highlightRegex]
   );
 
   const handleSpeak = useCallback(
     (target: Exclude<SpeakingTarget, null>) => {
       if (speakingTarget === target) {
+        speakingTargetRef.current = null;
         stopGlossaryPronunciation();
         setSpeakingTarget(null);
         return;
       }
 
+      speakingTargetRef.current = target;
       setSpeakingTarget(target);
       const handleEnded = () => {
+        if (speakingTargetRef.current === target) {
+          speakingTargetRef.current = null;
+        }
         if (!mountedRef.current) return;
         setSpeakingTarget((curr) => (curr === target ? null : curr));
       };
@@ -217,6 +196,7 @@ export function CambridgeTermCard({
       const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encodeURIComponent(hash)}`;
       try {
         await navigator.clipboard.writeText(url);
+        if (!mountedRef.current) return;
         setCopiedLink(true);
         if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
         copyTimerRef.current = setTimeout(() => {
@@ -445,7 +425,7 @@ export function CambridgeTermCard({
               Dictionary Example
             </span>
             <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--docs-body-fg)]">
-              {renderHighlightedSentence(entry.example)}
+              {highlightedExample}
             </p>
           </div>
 
@@ -474,7 +454,7 @@ export function CambridgeTermCard({
               )}
             </div>
             <p className="text-xs leading-relaxed text-[var(--docs-muted-fg)] italic">
-              &ldquo;{renderHighlightedSentence(entry.docQuote)}&rdquo;
+              &ldquo;{highlightedQuote}&rdquo;
             </p>
           </div>
         </div>
@@ -512,4 +492,4 @@ export function CambridgeTermCard({
       )}
     </div>
   );
-}
+});

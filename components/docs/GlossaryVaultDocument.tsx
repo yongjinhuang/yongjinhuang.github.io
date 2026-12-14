@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  memo,
   useState,
   useMemo,
   useEffect,
@@ -18,16 +19,11 @@ import {
   HiPlay,
   HiStop,
   HiArrowUpRight,
-  HiArrowPath,
-  HiClock,
-  HiChevronLeft,
-  HiChevronRight,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
-import type { GlossaryEntry, InterviewFileMeta } from '@/types';
+import type { FolderGlossary, GlossaryEntry, InterviewFileMeta } from '@/types';
 import {
   parseFolderGlossary,
-  prefetchDocContent,
   pronounceGlossaryText,
   stopGlossaryPronunciation,
   findHeadingBySlug,
@@ -36,6 +32,7 @@ import {
   CambridgeTermCard,
   formatGlossaryModuleChip,
 } from './CambridgeTermCard';
+import { DocArticleHeader, DocLoadError, DocPrevNextNav } from './doc-shell';
 
 type GlossaryViewMode = 'cards' | 'table';
 
@@ -44,9 +41,16 @@ interface ActiveTableSpeech {
   readonly target: 'uk' | 'us' | 'sentence';
 }
 
+interface IndexedGlossaryEntry {
+  readonly entry: GlossaryEntry;
+  readonly cefrUpper: string;
+  readonly haystack: string;
+}
+
 export interface GlossaryVaultDocumentProps {
   readonly file: InterviewFileMeta;
   readonly content?: string;
+  readonly parsedGlossary?: FolderGlossary | null;
   readonly isLoading?: boolean;
   readonly loadError?: string | null;
   readonly onRetryLoad?: () => void;
@@ -70,9 +74,10 @@ export interface GlossaryVaultDocumentProps {
 
 const CEFR_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
-export function GlossaryVaultDocument({
+export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
   file,
   content,
+  parsedGlossary,
   isLoading = false,
   loadError = null,
   onRetryLoad,
@@ -103,34 +108,71 @@ export function GlossaryVaultDocument({
 
   const articleRef = useRef<HTMLElement>(null);
   const mountedRef = useRef(true);
+  const tableSpeechRef = useRef<ActiveTableSpeech | null>(null);
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastHandledHashKeyRef = useRef<string>('');
   const pendingScrollIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    tableSpeechRef.current = tableSpeech;
+  }, [tableSpeech]);
+
+  useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (tableSpeechRef.current !== null) {
+        tableSpeechRef.current = null;
+        stopGlossaryPronunciation();
+      }
       if (highlightTimerRef.current !== null) {
         clearTimeout(highlightTimerRef.current);
       }
     };
   }, []);
 
-  // Reset filters when switching to a different folder's glossary
+  // Reset filters and stop active table speech when switching to a different folder's glossary
   useEffect(() => {
     setSearchQuery('');
     setSelectedDomain('all');
     setSelectedModule('all');
     setSelectedCefr('all');
     setHighlightedId(null);
+    if (tableSpeechRef.current !== null) {
+      tableSpeechRef.current = null;
+      stopGlossaryPronunciation();
+    }
     setTableSpeech(null);
   }, [file.slug]);
 
   const glossary = useMemo(
-    () => (content ? parseFolderGlossary(content, file.category) : null),
-    [content, file.category]
+    () =>
+      parsedGlossary ??
+      (content ? parseFolderGlossary(content, file.category) : null),
+    [parsedGlossary, content, file.category]
   );
+
+  const indexedEntries = useMemo<readonly IndexedGlossaryEntry[]>(() => {
+    if (!glossary) return [];
+    return glossary.entries.map((entry) => ({
+      entry,
+      cefrUpper: entry.cefr ? entry.cefr.toUpperCase() : '',
+      haystack: [
+        entry.term,
+        ...entry.forms,
+        entry.enDef,
+        entry.zhDef,
+        entry.example,
+        entry.docQuote,
+        entry.domain,
+        entry.pos,
+        entry.register ?? '',
+        entry.sourceModule,
+      ]
+        .join('\n')
+        .toLowerCase(),
+    }));
+  }, [glossary]);
 
   const fileTitleBySlug = useMemo(
     () => new Map(files.map((f) => [f.slug, f.title])),
@@ -166,7 +208,7 @@ export function GlossaryVaultDocument({
           count,
         };
       });
-  }, [glossary, file, fileTitleBySlug]);
+  }, [glossary, file.category, fileTitleBySlug]);
 
   const cefrOptions = useMemo(() => {
     if (!glossary) return [];
@@ -190,38 +232,34 @@ export function GlossaryVaultDocument({
   }, [glossary]);
 
   const filteredEntries = useMemo(() => {
-    if (!glossary) return [];
+    if (indexedEntries.length === 0) return [];
     const q = deferredQuery.trim().toLowerCase();
 
-    return glossary.entries.filter((entry) => {
+    const result: GlossaryEntry[] = [];
+    for (const item of indexedEntries) {
+      const { entry } = item;
       if (selectedDomain !== 'all' && entry.domain !== selectedDomain) {
-        return false;
+        continue;
       }
       if (selectedModule !== 'all' && entry.sourceModule !== selectedModule) {
-        return false;
+        continue;
       }
-      if (
-        selectedCefr !== 'all' &&
-        (entry.cefr?.toUpperCase() ?? '') !== selectedCefr
-      ) {
-        return false;
+      if (selectedCefr !== 'all' && item.cefrUpper !== selectedCefr) {
+        continue;
       }
-      if (!q) return true;
-
-      return (
-        entry.term.toLowerCase().includes(q) ||
-        entry.forms.some((f) => f.toLowerCase().includes(q)) ||
-        entry.enDef.toLowerCase().includes(q) ||
-        entry.zhDef.toLowerCase().includes(q) ||
-        entry.example.toLowerCase().includes(q) ||
-        entry.docQuote.toLowerCase().includes(q) ||
-        entry.domain.toLowerCase().includes(q) ||
-        entry.pos.toLowerCase().includes(q) ||
-        (entry.register?.toLowerCase().includes(q) ?? false) ||
-        entry.sourceModule.toLowerCase().includes(q)
-      );
-    });
-  }, [glossary, deferredQuery, selectedDomain, selectedModule, selectedCefr]);
+      if (q && !item.haystack.includes(q)) {
+        continue;
+      }
+      result.push(entry);
+    }
+    return result;
+  }, [
+    indexedEntries,
+    deferredQuery,
+    selectedDomain,
+    selectedModule,
+    selectedCefr,
+  ]);
 
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
@@ -297,15 +335,23 @@ export function GlossaryVaultDocument({
   const handleTableSpeak = useCallback(
     (entry: GlossaryEntry, target: 'uk' | 'us' | 'sentence') => {
       if (tableSpeech?.entryId === entry.id && tableSpeech.target === target) {
+        tableSpeechRef.current = null;
         stopGlossaryPronunciation();
         setTableSpeech(null);
         return;
       }
 
       const nextSpeech: ActiveTableSpeech = { entryId: entry.id, target };
+      tableSpeechRef.current = nextSpeech;
       setTableSpeech(nextSpeech);
 
       const handleEnded = () => {
+        if (
+          tableSpeechRef.current?.entryId === entry.id &&
+          tableSpeechRef.current.target === target
+        ) {
+          tableSpeechRef.current = null;
+        }
         if (!mountedRef.current) return;
         setTableSpeech((curr) =>
           curr?.entryId === entry.id && curr.target === target ? null : curr
@@ -337,67 +383,6 @@ export function GlossaryVaultDocument({
     [onFileSelect, vaultName]
   );
 
-  const renderNavBtn = (item?: InterviewFileMeta | null, isNext = false) => {
-    if (!item) return <div className="hidden sm:block" />;
-    const adjCatLabel =
-      item.category !== file.category
-        ? (categoryLabelMap?.get(item.category) ?? item.category)
-        : null;
-
-    return (
-      <button
-        type="button"
-        onClick={() => onFileSelect?.(item.slug)}
-        onMouseEnter={() => prefetchDocContent(vaultName, item)}
-        onTouchStart={() => prefetchDocContent(vaultName, item)}
-        title={item.title}
-        className={`group p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/60 hover:bg-accent/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 font-sans ${isNext ? 'text-right' : 'text-left'}`}
-      >
-        <span
-          className={`flex items-center gap-1.5 text-[11px] font-semibold text-[var(--docs-muted-fg)] group-hover:text-accent-text mb-1.5 ${isNext ? 'justify-end' : ''}`}
-        >
-          {!isNext && (
-            <HiChevronLeft
-              aria-hidden="true"
-              className="w-3.5 h-3.5 shrink-0"
-            />
-          )}
-          <span>{isNext ? 'Next' : 'Previous'}</span>
-          {adjCatLabel && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="truncate max-w-[140px]">{adjCatLabel}</span>
-            </>
-          )}
-          {item.kind === 'glossary' ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums font-mono text-[10.5px]">
-                {item.wordCount} terms
-              </span>
-            </>
-          ) : item.readingMinutes > 0 ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums font-mono text-[10.5px]">
-                {item.readingMinutes}m
-              </span>
-            </>
-          ) : null}
-          {isNext && (
-            <HiChevronRight
-              aria-hidden="true"
-              className="w-3.5 h-3.5 shrink-0"
-            />
-          )}
-        </span>
-        <span className="block text-sm font-semibold text-[var(--docs-heading-fg)] group-hover:text-accent-text line-clamp-2 leading-snug">
-          {item.title}
-        </span>
-      </button>
-    );
-  };
-
   const totalTermCount = glossary?.entries.length ?? file.wordCount;
 
   return (
@@ -412,55 +397,22 @@ export function GlossaryVaultDocument({
     >
       <div className="max-w-6xl mx-auto">
         {!compactHeader && (
-          <div
-            data-docs-ui="true"
-            className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-[var(--docs-border)] text-[11.5px] text-[var(--docs-muted-fg)]"
-          >
-            <div className="flex items-center gap-1.5 min-w-0">
-              {vaultLabel && (
-                <>
-                  <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent-text font-semibold truncate max-w-[190px] sm:max-w-none">
-                    {vaultLabel}
-                  </span>
-                  {categoryLabel && <span aria-hidden="true">/</span>}
-                </>
-              )}
-              {categoryLabel && (
-                <span className="truncate text-[var(--docs-body-fg)] font-medium">
-                  {categoryLabel}
-                </span>
-              )}
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
-              <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
-              <span>{Math.max(1, file.readingMinutes)} min study</span>
-              <span aria-hidden="true">·</span>
-              <span>{totalTermCount.toLocaleString()} terms</span>
-            </div>
-          </div>
+          <DocArticleHeader
+            vaultLabel={vaultLabel}
+            categoryLabel={categoryLabel}
+            readingMinutes={file.readingMinutes}
+            wordCount={totalTermCount}
+            kind="glossary"
+          />
         )}
 
         {loadError ? (
-          <div className="my-8 p-6 rounded-xl border-2 border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 text-center">
-            <p className="text-sm font-semibold text-red-600 dark:text-red-400 mb-1.5">
-              Failed to load folder glossary
-            </p>
-            <p className="text-xs text-[var(--docs-muted-fg)] mb-4">
-              {loadError}
-            </p>
-            {onRetryLoad && (
-              <button
-                type="button"
-                onClick={onRetryLoad}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
-              >
-                <HiArrowPath aria-hidden="true" className="w-3.5 h-3.5" />
-                Retry
-              </button>
-            )}
-          </div>
-        ) : isLoading && !content ? (
+          <DocLoadError
+            title="Failed to load folder glossary"
+            message={loadError}
+            onRetry={onRetryLoad}
+          />
+        ) : isLoading && !glossary ? (
           <div
             role="status"
             aria-live="polite"
@@ -773,7 +725,7 @@ export function GlossaryVaultDocument({
                       onNavigateModule={
                         onFileSelect ? handleNavigateModule : undefined
                       }
-                      onCopyTermLink={(termHash) => onNavigateHash?.(termHash)}
+                      onCopyTermLink={onNavigateHash}
                     />
                   );
                 })}
@@ -977,16 +929,15 @@ export function GlossaryVaultDocument({
           </>
         )}
 
-        {(prevFile || nextFile) && onFileSelect && (
-          <nav
-            aria-label="Document navigation"
-            className="mt-12 pt-6 border-t border-[var(--docs-border)] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
-          >
-            {renderNavBtn(prevFile, false)}
-            {renderNavBtn(nextFile, true)}
-          </nav>
-        )}
+        <DocPrevNextNav
+          currentCategory={file.category}
+          prevFile={prevFile}
+          nextFile={nextFile}
+          vaultName={vaultName}
+          categoryLabelMap={categoryLabelMap}
+          onFileSelect={onFileSelect}
+        />
       </div>
     </article>
   );
-}
+});

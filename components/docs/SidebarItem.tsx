@@ -1,16 +1,19 @@
 'use client';
 
 import {
+  memo,
   useRef,
   useEffect,
-  type PointerEvent as ReactPointerEvent,
-  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent, highlightMatches } from '@/lib/docs';
+import {
+  TOOLTIP_COLD_OPEN_MS,
+  TOOLTIP_FOCUS_OPEN_MS,
+} from '@/lib/docs/hooks/useSidebarTooltip';
 import {
   HiDocumentText,
   HiCodeBracketSquare,
@@ -19,7 +22,30 @@ import {
   HiXMark,
 } from 'react-icons/hi2';
 
-interface SidebarItemProps {
+function buildFileTooltipSubtitle(
+  file: InterviewFileMeta,
+  isSelected: boolean,
+  isSplit: boolean,
+  isOpenTab: boolean
+): string | undefined {
+  const parts: string[] = [];
+  if (file.kind === 'glossary') {
+    if (file.wordCount > 0) parts.push(`${file.wordCount} terms`);
+    parts.push('Glossary');
+  } else {
+    if (file.readingMinutes > 0) parts.push(`${file.readingMinutes} min read`);
+    if (file.kind === 'html') parts.push('HTML');
+  }
+  if (isSplit && !isSelected) {
+    parts.push('In Split');
+  } else if (isOpenTab && !isSelected) {
+    parts.push('Open');
+  }
+  return parts.length > 0 ? parts.join(' · ') : undefined;
+}
+
+export interface SidebarItemProps {
+  readonly nodeKey: string;
   readonly file: InterviewFileMeta;
   readonly vaultName?: string;
   readonly isSelected: boolean;
@@ -35,22 +61,29 @@ interface SidebarItemProps {
   readonly describedById?: string;
   readonly onSelect: (slug: string, options?: { split?: boolean }) => void;
   readonly onToggleSplit?: (slug: string) => void;
-  readonly onTreeKeyDown?: (e: ReactKeyboardEvent<HTMLButtonElement>) => void;
-  readonly onTreeFocus?: () => void;
-  readonly onRegisterRef?: (el: HTMLButtonElement | null) => void;
-  readonly onTooltipEnter?: (
-    e: ReactPointerEvent<HTMLButtonElement>,
-    labelEl: HTMLSpanElement | null
+  readonly onTreeKeyDown?: (
+    nodeKey: string,
+    e: ReactKeyboardEvent<HTMLButtonElement>
   ) => void;
-  readonly onTooltipLeave?: (e: ReactPointerEvent<HTMLButtonElement>) => void;
-  readonly onTooltipFocus?: (
-    e: ReactFocusEvent<HTMLButtonElement>,
-    labelEl: HTMLSpanElement | null
+  readonly onTreeFocus?: (nodeKey: string) => void;
+  readonly onRegisterRef?: (
+    nodeKey: string,
+    el: HTMLButtonElement | null
   ) => void;
-  readonly onTooltipBlur?: () => void;
+  readonly onScheduleTooltip?: (
+    nodeKey: string,
+    anchorEl: HTMLElement,
+    labelEl: HTMLSpanElement | null,
+    title: string,
+    subtitle: string | undefined,
+    delayMs: number
+  ) => void;
+  readonly onScheduleCloseTooltip?: () => void;
+  readonly onDismissTooltip?: (resetWarm?: boolean) => void;
 }
 
-export function SidebarItem({
+export const SidebarItem = memo(function SidebarItem({
+  nodeKey,
   file,
   vaultName,
   isSelected,
@@ -69,19 +102,18 @@ export function SidebarItem({
   onTreeKeyDown,
   onTreeFocus,
   onRegisterRef,
-  onTooltipEnter,
-  onTooltipLeave,
-  onTooltipFocus,
-  onTooltipBlur,
+  onScheduleTooltip,
+  onScheduleCloseTooltip,
+  onDismissTooltip,
 }: SidebarItemProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const prevLocateRef = useRef(locateTrigger);
 
   useEffect(() => {
-    onRegisterRef?.(buttonRef.current);
-    return () => onRegisterRef?.(null);
-  }, [onRegisterRef]);
+    onRegisterRef?.(nodeKey, buttonRef.current);
+    return () => onRegisterRef?.(nodeKey, null);
+  }, [nodeKey, onRegisterRef]);
 
   useEffect(() => {
     const isExplicitLocate = locateTrigger !== prevLocateRef.current;
@@ -117,18 +149,37 @@ export function SidebarItem({
         aria-current={isSelected ? 'page' : undefined}
         aria-describedby={describedById}
         onClick={handlePrimaryClick}
-        onKeyDown={onTreeKeyDown}
+        onKeyDown={(e) => onTreeKeyDown?.(nodeKey, e)}
         onPointerEnter={(e) => {
           prefetchDocContent(vaultName ?? '', file);
-          onTooltipEnter?.(e, labelRef.current);
+          if (e.pointerType !== 'mouse') return;
+          onScheduleTooltip?.(
+            nodeKey,
+            e.currentTarget,
+            labelRef.current,
+            file.title,
+            buildFileTooltipSubtitle(file, isSelected, isSplit, isOpenTab),
+            TOOLTIP_COLD_OPEN_MS
+          );
         }}
-        onPointerLeave={(e) => onTooltipLeave?.(e)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          onScheduleCloseTooltip?.();
+        }}
         onTouchStart={() => prefetchDocContent(vaultName ?? '', file)}
         onFocus={(e) => {
-          onTreeFocus?.();
-          onTooltipFocus?.(e, labelRef.current);
+          onTreeFocus?.(nodeKey);
+          if (!e.currentTarget.matches(':focus-visible')) return;
+          onScheduleTooltip?.(
+            nodeKey,
+            e.currentTarget,
+            labelRef.current,
+            file.title,
+            buildFileTooltipSubtitle(file, isSelected, isSplit, isOpenTab),
+            TOOLTIP_FOCUS_OPEN_MS
+          );
         }}
-        onBlur={() => onTooltipBlur?.()}
+        onBlur={() => onDismissTooltip?.(false)}
         className={cn(
           'relative w-full text-left px-2.5 py-2.5 lg:py-1.5 rounded-md flex items-center gap-2 transition-colors duration-150',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
@@ -254,4 +305,4 @@ export function SidebarItem({
       )}
     </div>
   );
-}
+});

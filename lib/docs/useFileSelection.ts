@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { decodeHashSlug } from './markdown-utils';
 
 interface UseFileSelectionOptions {
@@ -15,11 +15,29 @@ export interface FileSelectionState {
   readonly hash: string;
 }
 
+type HistoryMode = 'push' | 'replace';
+
+interface InternalSelectionState extends FileSelectionState {
+  readonly historyMode: HistoryMode;
+}
+
 export interface NavigateDocOptions {
   readonly vault?: string;
   readonly splitSlug?: string | null;
   readonly hash?: string;
   readonly replace?: boolean;
+}
+
+function isSameSelection(
+  a: FileSelectionState,
+  b: FileSelectionState
+): boolean {
+  return (
+    a.activeTab === b.activeTab &&
+    a.splitSlug === b.splitSlug &&
+    a.vault === b.vault &&
+    a.hash === b.hash
+  );
 }
 
 function readFromUrl(
@@ -103,35 +121,46 @@ export function useFileSelection({
   defaultSlug,
   defaultVault,
 }: UseFileSelectionOptions) {
-  const [state, setState] = useState<FileSelectionState>({
+  const [state, setState] = useState<InternalSelectionState>({
     activeTab: defaultSlug,
     splitSlug: null,
     vault: defaultVault,
     hash: '',
+    historyMode: 'replace',
   });
   const [isHydrated, setIsHydrated] = useState(false);
   const [hasExplicitUrlParams, setHasExplicitUrlParams] = useState(false);
-  const historyModeRef = useRef<'push' | 'replace'>('replace');
 
   // Read URL on mount and listen to browser Back/Forward + hash navigation
   useEffect(() => {
     const initial = readFromUrl(defaultSlug, defaultVault);
-    historyModeRef.current = 'replace';
-    setState(initial.state);
+    setState((prev) => {
+      const next: InternalSelectionState = {
+        ...initial.state,
+        historyMode: 'replace',
+      };
+      return isSameSelection(prev, next) && prev.historyMode === 'replace'
+        ? prev
+        : next;
+    });
     setHasExplicitUrlParams(initial.hasExplicitParams);
     setIsHydrated(true);
 
     const handlePopState = () => {
       const next = readFromUrl(defaultSlug, defaultVault);
-      historyModeRef.current = 'replace';
-      setState(next.state);
+      setState((prev) =>
+        isSameSelection(prev, next.state)
+          ? prev
+          : { ...next.state, historyMode: 'replace' }
+      );
     };
 
     const handleHashChange = () => {
       const nextHash = decodeHashSlug(window.location.hash);
-      historyModeRef.current = 'replace';
       setState((prev) =>
-        prev.hash === nextHash ? prev : { ...prev, hash: nextHash }
+        prev.hash === nextHash
+          ? prev
+          : { ...prev, hash: nextHash, historyMode: 'replace' }
       );
     };
 
@@ -146,27 +175,38 @@ export function useFileSelection({
   // Sync state to URL only AFTER initial URL hydration state has committed
   useEffect(() => {
     if (!isHydrated) return;
-    const mode = historyModeRef.current;
-    historyModeRef.current = 'replace';
-    writeToUrl(state, defaultVault, mode);
+    writeToUrl(state, defaultVault, state.historyMode);
   }, [isHydrated, state, defaultVault]);
 
   const setActiveTab = useCallback(
     (slug: string, options?: { hash?: string; replace?: boolean }) => {
-      historyModeRef.current = options?.replace ? 'replace' : 'push';
-      setState((prev) => ({
-        ...prev,
-        activeTab: slug,
-        hash: options?.hash ?? '',
-      }));
+      setState((prev) => {
+        const nextHash =
+          options?.hash !== undefined ? decodeHashSlug(options.hash) : '';
+        if (prev.activeTab === slug && prev.hash === nextHash) {
+          return prev;
+        }
+        return {
+          ...prev,
+          activeTab: slug,
+          hash: nextHash,
+          historyMode: options?.replace ? 'replace' : 'push',
+        };
+      });
     },
     []
   );
 
   const setSplitSlug = useCallback(
     (slug: string | null, options?: { replace?: boolean }) => {
-      historyModeRef.current = options?.replace ? 'replace' : 'push';
-      setState((prev) => ({ ...prev, splitSlug: slug }));
+      setState((prev) => {
+        if (prev.splitSlug === slug) return prev;
+        return {
+          ...prev,
+          splitSlug: slug,
+          historyMode: options?.replace ? 'replace' : 'push',
+        };
+      });
     },
     []
   );
@@ -181,12 +221,15 @@ export function useFileSelection({
         replace?: boolean;
       }
     ) => {
-      historyModeRef.current = options?.replace ? 'replace' : 'push';
-      setState({
-        activeTab: initialSlug,
-        splitSlug: options?.splitSlug ?? null,
-        vault,
-        hash: options?.hash ?? '',
+      setState((prev) => {
+        const next: InternalSelectionState = {
+          activeTab: initialSlug,
+          splitSlug: options?.splitSlug ?? null,
+          vault,
+          hash: options?.hash !== undefined ? decodeHashSlug(options.hash) : '',
+          historyMode: options?.replace ? 'replace' : 'push',
+        };
+        return isSameSelection(prev, next) ? prev : next;
       });
     },
     []
@@ -194,29 +237,40 @@ export function useFileSelection({
 
   const setHash = useCallback(
     (hash: string, options?: { replace?: boolean }) => {
-      historyModeRef.current = options?.replace ? 'replace' : 'push';
-      setState((prev) => ({ ...prev, hash: decodeHashSlug(hash) }));
+      const decoded = decodeHashSlug(hash);
+      setState((prev) => {
+        if (prev.hash === decoded) return prev;
+        return {
+          ...prev,
+          hash: decoded,
+          historyMode: options?.replace ? 'replace' : 'push',
+        };
+      });
     },
     []
   );
 
   const navigateTo = useCallback(
     (slug: string, options?: NavigateDocOptions) => {
-      historyModeRef.current = options?.replace ? 'replace' : 'push';
       setState((prev) => {
         const nextVault = options?.vault ?? prev.vault;
         const vaultChanged = nextVault !== prev.vault;
-        return {
+        const nextSplitSlug =
+          options?.splitSlug !== undefined
+            ? options.splitSlug
+            : vaultChanged
+              ? null
+              : prev.splitSlug;
+        const nextHash =
+          options?.hash !== undefined ? decodeHashSlug(options.hash) : '';
+        const next: InternalSelectionState = {
           vault: nextVault,
           activeTab: slug,
-          splitSlug:
-            options?.splitSlug !== undefined
-              ? options.splitSlug
-              : vaultChanged
-                ? null
-                : prev.splitSlug,
-          hash: options?.hash ?? '',
+          splitSlug: nextSplitSlug,
+          hash: nextHash,
+          historyMode: options?.replace ? 'replace' : 'push',
         };
+        return isSameSelection(prev, next) ? prev : next;
       });
     },
     []

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect, useMemo } from 'react';
+import { memo, useRef, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta, InterviewMetaCategory } from '@/types';
 import { prefetchDocContent } from '@/lib/docs';
@@ -19,7 +19,7 @@ interface TabBarProps {
   readonly onSplitTab: (slug: string) => void;
 }
 
-export function TabBar({
+export const TabBar = memo(function TabBar({
   tabs,
   activeTab,
   splitSlug,
@@ -228,4 +228,4 @@ export function TabBar({
       )}
     </div>
   );
-}
+});

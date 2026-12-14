@@ -17,18 +17,15 @@ const SIDEBAR_WIDTH_BOOTSTRAP_SCRIPT = `try{var p=JSON.parse(localStorage.getIte
 
 export default function DocsAppPage() {
   const vaults = getAvailableVaults();
-  const vaultMeta = Object.fromEntries(
-    vaults.map((v) => {
-      const categories = getVaultMetadataCategories(v.name);
-      return [v.name, { categories, files: [] }];
-    })
-  );
-
   const firstVault =
     vaults.find((v) => v.name === DEFAULT_VAULT)?.name ??
     vaults[0]?.name ??
     DEFAULT_VAULT;
-  const firstSlug = vaultMeta[firstVault]?.categories[0]?.files[0]?.slug ?? '';
+  const defaultCategories = getVaultMetadataCategories(firstVault);
+  const vaultMeta = {
+    [firstVault]: { categories: defaultCategories, files: [] },
+  };
+  const firstSlug = defaultCategories[0]?.files[0]?.slug ?? '';
   const firstContent = firstSlug ? getDocContent(firstVault, firstSlug) : null;
 
   return (

@@ -14,15 +14,19 @@ import type {
   VaultInfo,
   InterviewMetaCategory,
   InterviewFileMeta,
-  SearchIndexEntry,
-  SearchHeadingItem,
+  PreprocessedSearchRecord,
+  PreprocessedHeadingRecord,
   RecentDocEntry,
 } from '@/types';
 import {
-  getCachedSearchIndex,
-  loadSearchIndex,
+  getCachedVaultSearchShard,
+  loadVaultSearchShard,
+  loadAllVaultSearchShards,
+} from '@/lib/docs/content-loader';
+import {
   highlightMatches,
-} from '@/lib/docs';
+  tokenizeSearchQuery,
+} from '@/lib/docs/highlight-matches';
 import { VaultIconGlyph } from './VaultPicker';
 
 interface VaultMetaBundle {
@@ -52,27 +56,28 @@ interface RankedSearchResult {
   readonly categoryLabel: string;
   readonly slug: string;
   readonly title: string;
-  readonly matchedHeadings: readonly SearchHeadingItem[];
+  readonly matchedHeadings: readonly PreprocessedHeadingRecord[];
   readonly snippet: string | null;
   readonly score: number;
 }
 
+interface ScoredCandidate {
+  readonly record: PreprocessedSearchRecord;
+  readonly matchedHeadings: readonly PreprocessedHeadingRecord[];
+  readonly firstBodyMatchIdx: number;
+  readonly score: number;
+}
+
 const MAX_RESULTS = 30;
+const EMPTY_RECORDS: readonly PreprocessedSearchRecord[] = [];
+const EMPTY_TOKENS: readonly string[] = [];
+const EMPTY_RESULTS: readonly RankedSearchResult[] = [];
 
 function extractContextSnippet(
   fullText: string,
-  lowerText: string,
-  tokens: readonly string[]
+  firstIdx: number
 ): string | null {
-  if (!fullText) return null;
-  let firstIdx = -1;
-  for (const token of tokens) {
-    const idx = lowerText.indexOf(token);
-    if (idx >= 0 && (firstIdx === -1 || idx < firstIdx)) {
-      firstIdx = idx;
-    }
-  }
-  if (firstIdx < 0) return null;
+  if (!fullText || firstIdx < 0) return null;
 
   const radius = 64;
   let start = Math.max(0, firstIdx - 42);
@@ -103,9 +108,9 @@ export function GlobalSearchModal({
   const [query, setQuery] = useState(initialQuery);
   const [scope, setScope] = useState<string>('all');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [fullIndex, setFullIndex] = useState<
-    readonly SearchIndexEntry[] | null
-  >(() => getCachedSearchIndex());
+  const [loadedRecords, setLoadedRecords] = useState<
+    readonly PreprocessedSearchRecord[] | null
+  >(null);
   const [indexLoading, setIndexLoading] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -114,7 +119,9 @@ export function GlobalSearchModal({
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const deferredQuery = useDeferredValue(query);
 
-  // Open/close initialization — isolated from async fullIndex updates so active typing is never clobbered
+  const vaultNames = useMemo(() => vaults.map((v) => v.name), [vaults]);
+
+  // Open/close initialization — isolated from async shard updates so active typing is never clobbered
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
       wasOpenRef.current = true;
@@ -137,21 +144,68 @@ export function GlobalSearchModal({
     }
   }, [isOpen, initialQuery]);
 
-  // Background full-text search index loader
+  // Sharded full-text search index loader
   useEffect(() => {
-    if (!isOpen || fullIndex) return;
-    setIndexLoading(true);
-    loadSearchIndex()
-      .then((data) => {
-        setFullIndex(data);
+    if (!isOpen) return;
+    let cancelled = false;
+
+    if (scope !== 'all') {
+      const cached = getCachedVaultSearchShard(scope);
+      if (cached) {
+        setLoadedRecords(cached);
+        setIndexLoading(false);
+        return;
+      }
+      setIndexLoading(true);
+      loadVaultSearchShard(scope)
+        .then((records) => {
+          if (!cancelled) {
+            setLoadedRecords(records);
+          }
+        })
+        .catch(() => {
+          // Fallback metadata search stays active
+        })
+        .finally(() => {
+          if (!cancelled) {
+            setIndexLoading(false);
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const allCached = vaultNames.every(
+      (name) => getCachedVaultSearchShard(name) !== undefined
+    );
+    if (!allCached) {
+      setIndexLoading(true);
+    }
+
+    loadAllVaultSearchShards(vaultNames, currentVault, (partial) => {
+      if (!cancelled) {
+        setLoadedRecords(partial);
+      }
+    })
+      .then((all) => {
+        if (!cancelled) {
+          setLoadedRecords(all);
+        }
       })
       .catch(() => {
         // Fallback metadata search stays active
       })
       .finally(() => {
-        setIndexLoading(false);
+        if (!cancelled) {
+          setIndexLoading(false);
+        }
       });
-  }, [isOpen, fullIndex]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, scope, vaultNames, currentVault]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -166,128 +220,187 @@ export function GlobalSearchModal({
   }, [isOpen, onClose]);
 
   const totalAllDocs = useMemo(
-    () =>
-      vaults.reduce(
-        (sum, v) => sum + (vaultMeta[v.name]?.files.length ?? 0),
-        0
-      ),
-    [vaults, vaultMeta]
+    () => (isOpen ? vaults.reduce((sum, v) => sum + v.docCount, 0) : 0),
+    [isOpen, vaults]
   );
 
   const currentVaultInfo =
     vaults.find((v) => v.name === currentVault) ?? vaults[0];
 
-  // Build fallback entries from lightweight metadata before full search index resolves
-  const fallbackEntries = useMemo<readonly SearchIndexEntry[]>(() => {
-    if (fullIndex) return fullIndex;
-    const list: SearchIndexEntry[] = [];
+  // Build fallback records from lightweight metadata before full search shards resolve
+  const fallbackRecords = useMemo<readonly PreprocessedSearchRecord[]>(() => {
+    if (!isOpen) return EMPTY_RECORDS;
+    const list: PreprocessedSearchRecord[] = [];
     for (const v of vaults) {
       const categories = vaultMeta[v.name]?.categories ?? [];
+      if (categories.length === 0) continue;
+      const lowerVault = v.label.toLowerCase();
       for (const cat of categories) {
+        const lowerCategory = cat.label.toLowerCase();
         for (const f of cat.files) {
           list.push({
+            key: `${v.name}:${f.slug}`,
             vault: v.name,
             vaultLabel: v.label,
+            lowerVault,
             category: cat.name,
             categoryLabel: cat.label,
+            lowerCategory,
             slug: f.slug,
             title: f.title,
-            publicPath: f.publicPath,
+            lowerTitle: f.title.toLowerCase(),
+            kind: f.kind,
             headings: [],
             text: '',
+            lowerText: '',
           });
         }
       }
     }
     return list;
-  }, [fullIndex, vaults, vaultMeta]);
+  }, [isOpen, vaults, vaultMeta]);
 
-  const tokens = useMemo(
+  const searchableRecords = useMemo<readonly PreprocessedSearchRecord[]>(() => {
+    if (!isOpen) return EMPTY_RECORDS;
+
+    if (scope !== 'all') {
+      const cached = getCachedVaultSearchShard(scope);
+      if (cached) return cached;
+      if (
+        loadedRecords &&
+        loadedRecords.length > 0 &&
+        loadedRecords[0].vault === scope
+      ) {
+        return loadedRecords;
+      }
+      return fallbackRecords.filter((r) => r.vault === scope);
+    }
+
+    if (!loadedRecords || loadedRecords.length === 0) {
+      return fallbackRecords;
+    }
+
+    const loadedVaults = new Set<string>();
+    for (let i = 0; i < loadedRecords.length; i++) {
+      loadedVaults.add(loadedRecords[i].vault);
+    }
+    const missingFallbacks = fallbackRecords.filter(
+      (r) => !loadedVaults.has(r.vault)
+    );
+    return missingFallbacks.length > 0
+      ? [...loadedRecords, ...missingFallbacks]
+      : loadedRecords;
+  }, [isOpen, scope, loadedRecords, fallbackRecords]);
+
+  const tokens = useMemo<readonly string[]>(
+    () => (isOpen ? tokenizeSearchQuery(deferredQuery) : EMPTY_TOKENS),
+    [isOpen, deferredQuery]
+  );
+
+  const lowerTokens = useMemo<readonly string[]>(
     () =>
-      deferredQuery
-        .trim()
-        .toLowerCase()
-        .split(/\s+/)
-        .filter((t) => t.length > 0),
-    [deferredQuery]
+      tokens.length > 0 ? tokens.map((t) => t.toLowerCase()) : EMPTY_TOKENS,
+    [tokens]
   );
 
   const searchResults = useMemo<readonly RankedSearchResult[]>(() => {
-    if (tokens.length === 0) return [];
+    if (!isOpen || lowerTokens.length === 0) return EMPTY_RESULTS;
 
-    const source =
-      scope === 'all'
-        ? fallbackEntries
-        : fallbackEntries.filter((e) => e.vault === scope);
+    const joinedQuery = lowerTokens.join(' ');
+    const tokenCount = lowerTokens.length;
+    const candidates: ScoredCandidate[] = [];
 
-    const scored: RankedSearchResult[] = [];
+    for (let i = 0; i < searchableRecords.length; i++) {
+      const entry = searchableRecords[i];
+      const { lowerTitle, lowerCategory, lowerVault, lowerText, headings } =
+        entry;
 
-    for (const entry of source) {
-      const lowerTitle = entry.title.toLowerCase();
-      const lowerCat = entry.categoryLabel.toLowerCase();
-      const lowerVault = entry.vaultLabel.toLowerCase();
-      const lowerText = entry.text ? entry.text.toLowerCase() : '';
-      const headingTextsLower = entry.headings.map((h) => h.text.toLowerCase());
-
+      let tokenScore = 0;
+      let firstBodyMatchIdx = -1;
       let allMatched = true;
-      for (const token of tokens) {
+
+      for (let t = 0; t < tokenCount; t++) {
+        const token = lowerTokens[t];
         const inTitle = lowerTitle.includes(token);
-        const inCat = lowerCat.includes(token) || lowerVault.includes(token);
-        const inHeadings = headingTextsLower.some((ht) => ht.includes(token));
-        const inBody = lowerText.includes(token);
-        if (!inTitle && !inCat && !inHeadings && !inBody) {
-          allMatched = false;
-          break;
+        const inCat = lowerCategory.includes(token);
+        const inVault = !inCat && lowerVault.includes(token);
+
+        if (inTitle) tokenScore += 35;
+        if (inCat) tokenScore += 15;
+
+        let bodyIdx = -1;
+        if (lowerText.length > 0) {
+          bodyIdx = lowerText.indexOf(token);
+          if (
+            bodyIdx >= 0 &&
+            (firstBodyMatchIdx === -1 || bodyIdx < firstBodyMatchIdx)
+          ) {
+            firstBodyMatchIdx = bodyIdx;
+          }
+        }
+
+        if (!inTitle && !inCat && !inVault && bodyIdx < 0) {
+          let inHeading = false;
+          for (let h = 0; h < headings.length; h++) {
+            if (headings[h].lowerText.includes(token)) {
+              inHeading = true;
+              break;
+            }
+          }
+          if (!inHeading) {
+            allMatched = false;
+            break;
+          }
         }
       }
+
       if (!allMatched) continue;
 
-      let score = entry.vault === currentVault ? 6 : 0;
-      const joinedQuery = tokens.join(' ');
+      const matchedHeadings: PreprocessedHeadingRecord[] = [];
+      for (let h = 0; h < headings.length && matchedHeadings.length < 2; h++) {
+        const heading = headings[h];
+        for (let t = 0; t < tokenCount; t++) {
+          if (heading.lowerText.includes(lowerTokens[t])) {
+            matchedHeadings.push(heading);
+            break;
+          }
+        }
+      }
 
+      let score = (entry.vault === currentVault ? 6 : 0) + tokenScore;
       if (lowerTitle === joinedQuery) score += 150;
       else if (lowerTitle.startsWith(joinedQuery)) score += 100;
       else if (lowerTitle.includes(joinedQuery)) score += 70;
 
-      for (const token of tokens) {
-        if (lowerTitle.includes(token)) score += 35;
-        if (lowerCat.includes(token)) score += 15;
-      }
+      if (matchedHeadings.length > 0) score += 28;
+      if (firstBodyMatchIdx >= 0) score += 10;
 
-      const matchedHeadings = entry.headings
-        .filter((h) => {
-          const lh = h.text.toLowerCase();
-          return tokens.some((t) => lh.includes(t));
-        })
-        .slice(0, 2);
-
-      if (matchedHeadings.length > 0) {
-        score += 28;
-      }
-
-      const needSnippet =
-        lowerText.length > 0 && tokens.some((t) => lowerText.includes(t));
-      const snippet = needSnippet
-        ? extractContextSnippet(entry.text, lowerText, tokens)
-        : null;
-      if (snippet) score += 10;
-
-      scored.push({
-        key: `${entry.vault}:${entry.slug}`,
-        vault: entry.vault,
-        vaultLabel: entry.vaultLabel,
-        categoryLabel: entry.categoryLabel,
-        slug: entry.slug,
-        title: entry.title,
+      candidates.push({
+        record: entry,
         matchedHeadings,
-        snippet,
+        firstBodyMatchIdx,
         score,
       });
     }
 
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, MAX_RESULTS);
-  }, [tokens, scope, fallbackEntries, currentVault]);
+    candidates.sort((a, b) => b.score - a.score);
+    const top = candidates.slice(0, MAX_RESULTS);
+
+    return top.map(({ record, matchedHeadings, firstBodyMatchIdx, score }) => ({
+      key: record.key,
+      vault: record.vault,
+      vaultLabel: record.vaultLabel,
+      categoryLabel: record.categoryLabel,
+      slug: record.slug,
+      title: record.title,
+      matchedHeadings,
+      snippet:
+        firstBodyMatchIdx >= 0
+          ? extractContextSnippet(record.text, firstBodyMatchIdx)
+          : null,
+      score,
+    }));
+  }, [isOpen, lowerTokens, searchableRecords, currentVault]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -435,7 +548,7 @@ export function GlobalSearchModal({
               ...(currentVaultInfo ? [currentVaultInfo] : []),
               ...vaults.filter((v) => v.name !== currentVaultInfo?.name),
             ].map((v) => {
-              const vCount = vaultMeta[v.name]?.files.length ?? 0;
+              const vCount = v.docCount;
               const isSelectedScope = scope === v.name;
               return (
                 <button
@@ -653,7 +766,7 @@ export function GlobalSearchModal({
                   {vaults.map((v, vIdx) => {
                     const navIdx = recentDocs.length + vIdx;
                     const isActive = navIdx === activeIndex;
-                    const count = vaultMeta[v.name]?.files.length ?? 0;
+                    const count = v.docCount;
 
                     return (
                       <button

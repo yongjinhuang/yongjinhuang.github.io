@@ -39,7 +39,7 @@ const VIEWPORT_MARGIN = 12;
 const HOVER_OPEN_DELAY_MS = 140;
 const HOVER_CLOSE_DELAY_MS = 180;
 
-function computePopoverGeometry(anchorEl: HTMLElement): {
+function computePopoverGeometryFromRect(rect: DOMRect): {
   readonly left: number;
   readonly top: number;
   readonly width: number;
@@ -52,7 +52,6 @@ function computePopoverGeometry(anchorEl: HTMLElement): {
     POPOVER_MAX_WIDTH,
     Math.max(260, vw - VIEWPORT_MARGIN * 2)
   );
-  const rect = anchorEl.getBoundingClientRect();
 
   const left = Math.max(
     VIEWPORT_MARGIN,
@@ -102,6 +101,18 @@ export function CambridgeTermPopover({
     () => new Map(files.map((f) => [f.slug, f.title])),
     [files]
   );
+
+  const entryMapByCategory = useMemo(() => {
+    const byCategory = new Map<string, ReadonlyMap<string, GlossaryEntry>>();
+    for (const [cat, glossary] of Object.entries(glossariesByCategory)) {
+      const map = new Map<string, GlossaryEntry>();
+      for (const entry of glossary.entries) {
+        map.set(entry.id, entry);
+      }
+      byCategory.set(cat, map);
+    }
+    return byCategory;
+  }, [glossariesByCategory]);
 
   const clearTimers = useCallback(() => {
     if (openTimerRef.current !== null) {
@@ -162,13 +173,16 @@ export function CambridgeTermPopover({
       const category = articleEl?.getAttribute('data-glossary-category') ?? '';
       const docSlug = articleEl?.getAttribute('data-glossary-slug') ?? '';
 
-      const glossary = category
-        ? glossariesByCategory[category]
-        : Object.values(glossariesByCategory)[0];
-      if (!glossary) return null;
+      let resolvedCategory = category;
+      let entryMap = category ? entryMapByCategory.get(category) : undefined;
+      if (!category) {
+        const firstGlossary = Object.entries(glossariesByCategory)[0];
+        if (!firstGlossary) return null;
+        resolvedCategory = firstGlossary[1].category;
+        entryMap = entryMapByCategory.get(firstGlossary[0]);
+      }
 
-      const resolvedCategory = category || glossary.category;
-      const entry = glossary.entries.find((item) => item.id === entryId);
+      const entry = entryMap?.get(entryId);
       if (!entry) return null;
 
       return {
@@ -177,7 +191,7 @@ export function CambridgeTermPopover({
         currentModuleStem: extractStemFromSlug(docSlug, resolvedCategory),
       };
     },
-    [glossariesByCategory]
+    [entryMapByCategory, glossariesByCategory]
   );
 
   const openForAnchor = useCallback(
@@ -195,7 +209,9 @@ export function CambridgeTermPopover({
       termEl.setAttribute('data-glossary-open', 'true');
       termEl.setAttribute('aria-expanded', 'true');
 
-      const geom = computePopoverGeometry(termEl);
+      const geom = computePopoverGeometryFromRect(
+        termEl.getBoundingClientRect()
+      );
       setTarget({
         ...resolved,
         pinned: pin,
@@ -214,6 +230,9 @@ export function CambridgeTermPopover({
   useEffect(() => {
     return () => {
       clearTimers();
+      if (activeAnchorRef.current) {
+        stopGlossaryPronunciation();
+      }
       clearActiveAnchorAttrs();
     };
   }, [clearTimers, clearActiveAnchorAttrs]);
@@ -221,6 +240,11 @@ export function CambridgeTermPopover({
   // Delegated hover, tap/click, keyboard, outside click, and scroll/resize listeners
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return;
+
+    const hoverMediaQuery = window.matchMedia?.(
+      '(hover: hover) and (pointer: fine)'
+    );
+    let viewportRafId: number | null = null;
 
     const scheduleClose = () => {
       if (openTimerRef.current !== null) {
@@ -248,10 +272,7 @@ export function CambridgeTermPopover({
 
       if (pinnedRef.current) return;
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      const canHover =
-        window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ??
-        false;
-      if (!canHover) return;
+      if (!(hoverMediaQuery?.matches ?? false)) return;
 
       const termEl = node.closest<HTMLElement>(
         '.docs-glossary-term[data-glossary-id]'
@@ -341,7 +362,6 @@ export function CambridgeTermPopover({
       if (e.key === 'Escape' && activeAnchorRef.current) {
         e.preventDefault();
         e.stopPropagation();
-        stopGlossaryPronunciation();
         dismissPopover(true);
         return;
       }
@@ -365,24 +385,10 @@ export function CambridgeTermPopover({
       }
     };
 
-    const syncOrDismissOnViewportChange = (e?: Event) => {
-      if (
-        e &&
-        e.target instanceof Node &&
-        popoverRef.current?.contains(e.target)
-      ) {
-        return;
-      }
-
-      if (!activeAnchorRef.current) {
-        if (openTimerRef.current !== null) {
-          clearTimeout(openTimerRef.current);
-          openTimerRef.current = null;
-        }
-        return;
-      }
-
+    const runViewportSync = () => {
+      viewportRafId = null;
       const anchor = activeAnchorRef.current;
+      if (!anchor) return;
       if (!anchor.isConnected || !pinnedRef.current) {
         dismissPopover(false);
         return;
@@ -394,8 +400,52 @@ export function CambridgeTermPopover({
         return;
       }
 
-      const geom = computePopoverGeometry(anchor);
-      setTarget((prev) => (prev ? { ...prev, ...geom } : null));
+      const geom = computePopoverGeometryFromRect(rect);
+      setTarget((prev) => {
+        if (!prev) return null;
+        if (
+          prev.left === geom.left &&
+          prev.top === geom.top &&
+          prev.width === geom.width &&
+          prev.placeAbove === geom.placeAbove &&
+          prev.maxHeight === geom.maxHeight
+        ) {
+          return prev;
+        }
+        return { ...prev, ...geom };
+      });
+    };
+
+    const syncOrDismissOnViewportChange = (e?: Event) => {
+      if (
+        e &&
+        e.target instanceof Node &&
+        popoverRef.current?.contains(e.target)
+      ) {
+        return;
+      }
+
+      const anchor = activeAnchorRef.current;
+      if (!anchor) {
+        if (openTimerRef.current !== null) {
+          clearTimeout(openTimerRef.current);
+          openTimerRef.current = null;
+        }
+        return;
+      }
+
+      if (!anchor.isConnected || !pinnedRef.current) {
+        if (viewportRafId !== null) {
+          window.cancelAnimationFrame(viewportRafId);
+          viewportRafId = null;
+        }
+        dismissPopover(false);
+        return;
+      }
+
+      if (viewportRafId === null) {
+        viewportRafId = window.requestAnimationFrame(runViewportSync);
+      }
     };
 
     document.addEventListener('pointerover', handlePointerOver);
@@ -412,6 +462,9 @@ export function CambridgeTermPopover({
     });
 
     return () => {
+      if (viewportRafId !== null) {
+        window.cancelAnimationFrame(viewportRafId);
+      }
       document.removeEventListener('pointerover', handlePointerOver);
       document.removeEventListener('pointerout', handlePointerOut);
       document.removeEventListener('click', handleClick);
@@ -455,14 +508,7 @@ export function CambridgeTermPopover({
         canShowSplit={canShowSplit}
         showGlossaryFooter
         compact
-        onClose={
-          target.pinned
-            ? () => {
-                stopGlossaryPronunciation();
-                dismissPopover(true);
-              }
-            : undefined
-        }
+        onClose={target.pinned ? () => dismissPopover(true) : undefined}
         onNavigateModule={(slug, opts) => {
           dismissPopover(false);
           onNavigateDoc(slug, {

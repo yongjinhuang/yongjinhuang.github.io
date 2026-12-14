@@ -8,6 +8,7 @@ import {
   HiHashtag,
 } from 'react-icons/hi2';
 import type {
+  FolderGlossary,
   InterviewFileMeta,
   InterviewMetaCategory,
   VaultInfo,
@@ -15,11 +16,18 @@ import type {
 import {
   getCachedDocContent,
   fetchDocContent,
+  getCachedVaultManifest,
+  loadVaultManifest,
   buildHeadingIdMap,
+  nextCodeFenceState,
   stripMarkdownFormatting,
+  getCachedFolderGlossary,
   parseFolderGlossary,
 } from '@/lib/docs';
 import { VaultIconGlyph } from './VaultPicker';
+
+const DOC_LINK_SELECTOR =
+  'a[data-doc-link-vault][data-doc-link-slug], button[data-doc-link-vault][data-doc-link-slug]';
 
 interface VaultMetaBundle {
   readonly categories: readonly InterviewMetaCategory[];
@@ -49,11 +57,9 @@ interface PreviewTarget {
 }
 
 function extractGlossaryPreviewExcerpt(
-  rawJson: string,
-  category: string,
+  glossary: FolderGlossary | null,
   targetHash: string
 ): { readonly sectionTitle: string | null; readonly excerpt: string } {
-  const glossary = parseFolderGlossary(rawJson, category);
   if (!glossary) {
     return { sectionTitle: null, excerpt: '' };
   }
@@ -108,18 +114,21 @@ function extractPreviewExcerpt(
     }
   }
 
-  let inCode = false;
+  let openFence: string | null = null;
   let inMath = false;
   const collected: string[] = [];
   let charTotal = 0;
 
   for (let i = startIdx; i < lines.length; i++) {
-    const trimmed = lines[i].trim();
-    if (trimmed.startsWith('```')) {
-      inCode = !inCode;
+    const line = lines[i];
+    const nextFence = nextCodeFenceState(openFence, line);
+    if (nextFence !== openFence) {
+      openFence = nextFence;
       continue;
     }
-    if (inCode) continue;
+    if (openFence !== null) continue;
+
+    const trimmed = line.trim();
 
     if (trimmed.startsWith('$$')) {
       if (!trimmed.endsWith('$$') || trimmed === '$$') {
@@ -186,9 +195,19 @@ export function DocLinkPreviewPopover({
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeAnchorRef = useRef<HTMLElement | null>(null);
+  const pendingAnchorRef = useRef<HTMLElement | null>(null);
+  const mountedRef = useRef(true);
   const cardRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const clearTimers = useCallback(() => {
+    pendingAnchorRef.current = null;
     if (openTimerRef.current !== null) {
       clearTimeout(openTimerRef.current);
       openTimerRef.current = null;
@@ -199,26 +218,42 @@ export function DocLinkPreviewPopover({
     }
   }, []);
 
+  const dismissNow = useCallback(() => {
+    clearTimers();
+    if (activeAnchorRef.current === null) return;
+    activeAnchorRef.current = null;
+    setTarget(null);
+  }, [clearTimers]);
+
   const scheduleClose = useCallback(() => {
+    pendingAnchorRef.current = null;
     if (openTimerRef.current !== null) {
       clearTimeout(openTimerRef.current);
       openTimerRef.current = null;
     }
+    if (activeAnchorRef.current === null) return;
     if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
     closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
       activeAnchorRef.current = null;
       setTarget(null);
     }, 180);
   }, []);
 
   const resolveLinkTarget = useCallback(
-    (anchorEl: HTMLElement): PreviewTarget | null => {
+    (
+      anchorEl: HTMLElement,
+      overrideBundle?: VaultMetaBundle
+    ): PreviewTarget | null => {
       const targetVault = anchorEl.getAttribute('data-doc-link-vault') ?? '';
       const rawSlug = anchorEl.getAttribute('data-doc-link-slug') ?? '';
       const hash = anchorEl.getAttribute('data-doc-link-hash') ?? '';
       if (!targetVault || !rawSlug) return null;
 
-      const bundle = vaultMeta[targetVault];
+      const bundle =
+        overrideBundle ??
+        vaultMeta[targetVault] ??
+        getCachedVaultManifest(targetVault);
       if (!bundle) return null;
 
       const lowerSlug = rawSlug.toLowerCase();
@@ -283,9 +318,7 @@ export function DocLinkPreviewPopover({
         return;
       }
 
-      const linkBtn = node.closest<HTMLElement>(
-        'button[data-doc-link-vault][data-doc-link-slug]'
-      );
+      const linkBtn = node.closest<HTMLElement>(DOC_LINK_SELECTOR);
       if (!linkBtn) return;
 
       if (closeTimerRef.current !== null) {
@@ -293,15 +326,58 @@ export function DocLinkPreviewPopover({
         closeTimerRef.current = null;
       }
 
-      if (activeAnchorRef.current === linkBtn) return;
+      if (
+        activeAnchorRef.current === linkBtn ||
+        pendingAnchorRef.current === linkBtn
+      ) {
+        return;
+      }
 
+      pendingAnchorRef.current = null;
       if (openTimerRef.current !== null) clearTimeout(openTimerRef.current);
       openTimerRef.current = setTimeout(() => {
-        const resolved = resolveLinkTarget(linkBtn);
-        if (resolved) {
-          activeAnchorRef.current = linkBtn;
-          setTarget(resolved);
+        openTimerRef.current = null;
+        if (!linkBtn.isConnected) return;
+
+        const targetVault = linkBtn.getAttribute('data-doc-link-vault') ?? '';
+        const existingBundle =
+          vaultMeta[targetVault] ?? getCachedVaultManifest(targetVault);
+
+        if (existingBundle) {
+          const resolved = resolveLinkTarget(linkBtn, existingBundle);
+          if (resolved) {
+            activeAnchorRef.current = linkBtn;
+            setTarget(resolved);
+          }
+          return;
         }
+
+        if (!targetVault || !vaults.some((v) => v.name === targetVault)) {
+          return;
+        }
+
+        pendingAnchorRef.current = linkBtn;
+        void loadVaultManifest(targetVault)
+          .then((loadedBundle) => {
+            if (
+              !mountedRef.current ||
+              pendingAnchorRef.current !== linkBtn ||
+              !linkBtn.isConnected
+            ) {
+              return;
+            }
+            pendingAnchorRef.current = null;
+            const resolved = resolveLinkTarget(linkBtn, loadedBundle);
+            if (resolved) {
+              activeAnchorRef.current = linkBtn;
+              setTarget(resolved);
+            }
+          })
+          .catch(() => {
+            if (pendingAnchorRef.current === linkBtn) {
+              pendingAnchorRef.current = null;
+            }
+          });
       }, 250);
     };
 
@@ -312,7 +388,9 @@ export function DocLinkPreviewPopover({
         related &&
         (cardRef.current?.contains(related) ||
           (activeAnchorRef.current &&
-            activeAnchorRef.current.contains(related)))
+            activeAnchorRef.current.contains(related)) ||
+          (pendingAnchorRef.current &&
+            pendingAnchorRef.current.contains(related)))
       ) {
         return;
       }
@@ -321,16 +399,10 @@ export function DocLinkPreviewPopover({
       if (
         fromNode &&
         (cardRef.current?.contains(fromNode) ||
-          fromNode.closest('button[data-doc-link-vault][data-doc-link-slug]'))
+          fromNode.closest(DOC_LINK_SELECTOR))
       ) {
         scheduleClose();
       }
-    };
-
-    const dismissNow = () => {
-      clearTimers();
-      activeAnchorRef.current = null;
-      setTarget(null);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -352,16 +424,43 @@ export function DocLinkPreviewPopover({
       window.removeEventListener('scroll', dismissNow, { capture: true });
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [resolveLinkTarget, scheduleClose, clearTimers]);
+  }, [
+    vaultMeta,
+    vaults,
+    resolveLinkTarget,
+    scheduleClose,
+    clearTimers,
+    dismissNow,
+  ]);
 
   useEffect(() => {
     if (!target) return;
     const reqKey = `${target.vault}:${target.file.slug}#${target.hash}`;
+
+    if (target.file.kind === 'glossary') {
+      const cachedGlossary = getCachedFolderGlossary(
+        target.vault,
+        target.file.category,
+        target.file.slug
+      );
+      if (cachedGlossary) {
+        const parsed = extractGlossaryPreviewExcerpt(
+          cachedGlossary,
+          target.hash
+        );
+        setExcerptData({ key: reqKey, ...parsed });
+        return;
+      }
+    }
+
     const parseForTarget = (rawText: string) =>
       target.file.kind === 'glossary'
         ? extractGlossaryPreviewExcerpt(
-            rawText,
-            target.file.category,
+            getCachedFolderGlossary(
+              target.vault,
+              target.file.category,
+              target.file.slug
+            ) ?? parseFolderGlossary(rawText, target.file.category),
             target.hash
           )
         : extractPreviewExcerpt(rawText, target.hash);
@@ -462,7 +561,7 @@ export function DocLinkPreviewPopover({
             <button
               type="button"
               onClick={() => {
-                setTarget(null);
+                dismissNow();
                 onNavigateDoc(target.file.slug, {
                   vault: target.vault,
                   hash: target.hash || undefined,
@@ -479,7 +578,7 @@ export function DocLinkPreviewPopover({
           <button
             type="button"
             onClick={() => {
-              setTarget(null);
+              dismissNow();
               onNavigateDoc(target.file.slug, {
                 vault: target.vault,
                 hash: target.hash || undefined,

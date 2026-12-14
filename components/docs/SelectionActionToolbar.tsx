@@ -12,7 +12,6 @@ import { cn } from '@/lib/utils';
 interface SelectionSnapshot {
   readonly text: string;
   readonly startLine: number | null;
-  readonly nearestHeadingId: string;
   readonly x: number;
   readonly y: number;
   readonly placeBelow: boolean;
@@ -73,31 +72,52 @@ export function SelectionActionToolbar({
 }: SelectionActionToolbarProps) {
   const [snapshot, setSnapshot] = useState<SelectionSnapshot | null>(null);
   const [copiedQuote, setCopiedQuote] = useState(false);
-  const toolbarRef = useRef<HTMLDivElement>(null);
+  const copiedQuoteRef = useRef(false);
+  const mountedRef = useRef(true);
+  const coarsePointerQueryRef = useRef<MediaQueryList | null>(null);
+  const selectionAnchorRef = useRef<{
+    readonly article: HTMLElement;
+    readonly startContainer: Node;
+  } | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    copiedQuoteRef.current = copiedQuote;
+  }, [copiedQuote]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      coarsePointerQueryRef.current = window.matchMedia('(pointer: coarse)');
+    }
     return () => {
+      mountedRef.current = false;
+      selectionAnchorRef.current = null;
       if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
     };
   }, []);
 
+  const clearSelectionSnapshot = useCallback(() => {
+    selectionAnchorRef.current = null;
+    setSnapshot(null);
+  }, []);
+
   const measureSelection = useCallback(() => {
     if (!scrollElement || typeof window === 'undefined') {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     const rawText = sel.toString();
     const cleaned = rawText.replace(/\s+/g, ' ').trim();
     if (cleaned.length < 2 || cleaned.length > 1600) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
@@ -107,36 +127,35 @@ export function SelectionActionToolbar({
       ancestor instanceof HTMLElement ? ancestor : ancestor.parentElement;
 
     if (!ancestorEl || !scrollElement.contains(ancestorEl)) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     if (ancestorEl.closest('[data-docs-ui="true"], button, input, select')) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     const article = ancestorEl.closest('article');
     if (!article) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     const rect = range.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
     // Hide if selection scrolled out of visible pane bounds
     const containerRect = scrollElement.getBoundingClientRect();
     if (rect.bottom < containerRect.top || rect.top > containerRect.bottom) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
-    const isCoarsePointer =
-      window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const isCoarsePointer = coarsePointerQueryRef.current?.matches ?? false;
     const placeBelow = isCoarsePointer || rect.top < 76;
     const halfWidth = 132;
     const x = Math.max(
@@ -147,19 +166,37 @@ export function SelectionActionToolbar({
       ? Math.min(window.innerHeight - 54, rect.bottom + 10)
       : Math.max(12, rect.top - 10);
 
-    setSnapshot({
-      text: rawText.trim(),
-      startLine: findNearestSourceLine(range.startContainer),
-      nearestHeadingId: findNearestHeadingId(article, range.startContainer),
-      x,
-      y,
-      placeBelow,
+    const text = rawText.trim();
+    const startLine = findNearestSourceLine(range.startContainer);
+    selectionAnchorRef.current = {
+      article,
+      startContainer: range.startContainer,
+    };
+
+    setSnapshot((prev) => {
+      if (
+        prev &&
+        prev.text === text &&
+        prev.startLine === startLine &&
+        prev.x === x &&
+        prev.y === y &&
+        prev.placeBelow === placeBelow
+      ) {
+        return prev;
+      }
+      return {
+        text,
+        startLine,
+        x,
+        y,
+        placeBelow,
+      };
     });
-  }, [scrollElement]);
+  }, [scrollElement, clearSelectionSnapshot]);
 
   useEffect(() => {
     if (!scrollElement) {
-      setSnapshot(null);
+      clearSelectionSnapshot();
       return;
     }
 
@@ -175,7 +212,18 @@ export function SelectionActionToolbar({
     const handleSelectionChange = () => {
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) {
-        if (!copiedQuote) setSnapshot(null);
+        if (!copiedQuoteRef.current) clearSelectionSnapshot();
+        return;
+      }
+      scheduleMeasure();
+    };
+
+    const handleScrollOrResize = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        if (selectionAnchorRef.current !== null && !copiedQuoteRef.current) {
+          clearSelectionSnapshot();
+        }
         return;
       }
       scheduleMeasure();
@@ -183,27 +231,27 @@ export function SelectionActionToolbar({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSnapshot(null);
+        clearSelectionSnapshot();
       }
     };
 
     document.addEventListener('selectionchange', handleSelectionChange);
     scrollElement.addEventListener('pointerup', scheduleMeasure);
-    scrollElement.addEventListener('scroll', scheduleMeasure, {
+    scrollElement.addEventListener('scroll', handleScrollOrResize, {
       passive: true,
     });
-    window.addEventListener('resize', scheduleMeasure);
+    window.addEventListener('resize', handleScrollOrResize);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       document.removeEventListener('selectionchange', handleSelectionChange);
       scrollElement.removeEventListener('pointerup', scheduleMeasure);
-      scrollElement.removeEventListener('scroll', scheduleMeasure);
-      window.removeEventListener('resize', scheduleMeasure);
+      scrollElement.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [scrollElement, measureSelection, copiedQuote]);
+  }, [scrollElement, measureSelection, clearSelectionSnapshot]);
 
   if (!snapshot) return null;
 
@@ -213,17 +261,43 @@ export function SelectionActionToolbar({
       text: snapshot.text,
     };
     window.getSelection()?.removeAllRanges();
-    setSnapshot(null);
+    clearSelectionSnapshot();
     onListenFromHere(payload);
   };
 
   const handleCopyQuote = async () => {
+    let nearestHeadingId = '';
+    const anchor = selectionAnchorRef.current;
+    if (
+      anchor &&
+      anchor.article.isConnected &&
+      anchor.article.contains(anchor.startContainer)
+    ) {
+      nearestHeadingId = findNearestHeadingId(
+        anchor.article,
+        anchor.startContainer
+      );
+    } else if (typeof window !== 'undefined') {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        const startContainer = sel.getRangeAt(0).startContainer;
+        const startEl =
+          startContainer instanceof HTMLElement
+            ? startContainer
+            : startContainer.parentElement;
+        const article = startEl?.closest('article');
+        if (article) {
+          nearestHeadingId = findNearestHeadingId(article, startContainer);
+        }
+      }
+    }
+
     const quotedLines = snapshot.text
       .split('\n')
       .map((line) => `> ${line}`)
       .join('\n');
-    const hashSuffix = snapshot.nearestHeadingId
-      ? `#${encodeURIComponent(snapshot.nearestHeadingId)}`
+    const hashSuffix = nearestHeadingId
+      ? `#${encodeURIComponent(nearestHeadingId)}`
       : '';
     const shareUrl =
       typeof window !== 'undefined'
@@ -235,12 +309,16 @@ export function SelectionActionToolbar({
 
     try {
       await navigator.clipboard.writeText(citation);
+      if (!mountedRef.current) return;
+      copiedQuoteRef.current = true;
       setCopiedQuote(true);
       if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => {
+        if (!mountedRef.current) return;
+        copiedQuoteRef.current = false;
         setCopiedQuote(false);
         window.getSelection()?.removeAllRanges();
-        setSnapshot(null);
+        clearSelectionSnapshot();
         copyTimerRef.current = null;
       }, 950);
     } catch {
@@ -251,13 +329,12 @@ export function SelectionActionToolbar({
   const handleSearch = () => {
     const query = snapshot.text.replace(/\s+/g, ' ').trim().slice(0, 80);
     window.getSelection()?.removeAllRanges();
-    setSnapshot(null);
+    clearSelectionSnapshot();
     onSearchSelection(query);
   };
 
   return (
     <div
-      ref={toolbarRef}
       data-docs-ui="true"
       role="toolbar"
       aria-label="Selected text actions"

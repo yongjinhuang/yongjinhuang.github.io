@@ -1,103 +1,111 @@
-# SEO Improvements
+# SEO Architecture
 
-## Problem
+Reference documentation for the live search-engine optimization, metadata, structured data, sitemap, and crawler-control setup on `https://yongjinhuang.github.io`.
 
-The site was invisible to search engines:
+## Overview
 
-- Root page (`/`) rendered a blank page via client-side JS redirect — crawlers saw nothing
-- No `robots.txt` or `sitemap.xml`
-- No Open Graph or Twitter Card tags — social shares showed no preview
-- No per-locale metadata — both `/en` and `/zh` shared the same generic title
-- No `hreflang` tags — search engines didn't know about the Chinese version
-- No structured data (JSON-LD)
+The site is statically exported (`output: 'export'` in `next.config.ts`) and indexes only the bilingual portfolio pages (`/en` and `/zh`). The standalone documentation IDE (`/docs`) and raw Markdown vaults (`/vaults/`) are explicitly excluded from search indexing.
 
-## What Changed
-
-### Files Created
-
-| File                            | Purpose                                                                             |
-| ------------------------------- | ----------------------------------------------------------------------------------- |
-| `lib/seo.ts`                    | Shared SEO constants (`BASE_URL`, `SITE_NAME`, `OG_IMAGE`, per-locale meta strings) |
-| `components/ClientRedirect.tsx` | Client component that handles browser redirect via `useRouter`                      |
-| `components/JsonLd.tsx`         | Renders `<script type="application/ld+json">` for structured data                   |
-| `app/sitemap.ts`                | Generates `sitemap.xml` at build time with hreflang alternates                      |
-| `public/robots.txt`             | Crawl directives — allows `/`, disallows `/interviews`                              |
-| `public/manifest.json`          | Web app manifest for PWA support                                                    |
-
-### Files Modified
-
-| File                             | What Changed                                                                                |
-| -------------------------------- | ------------------------------------------------------------------------------------------- |
-| `app/layout.tsx`                 | Added `metadataBase`, Open Graph defaults, Twitter Card, title template, manifest link      |
-| `app/page.tsx`                   | Converted from blank JS redirect to server component with crawlable `<a>` link + `noindex`  |
-| `app/[lang]/page.tsx`            | Added `generateMetadata` (per-locale title/description/OG/hreflang) + JSON-LD Person schema |
-| `app/[lang]/interviews/page.tsx` | Added `robots: { index: false, follow: false }` to hide from search engines                 |
-
-## How It Works
-
-### Root Redirect Fix
-
-**Before:** `app/page.tsx` was a `'use client'` component that returned `null` and called `router.replace('/en')` inside `useEffect`. Crawlers saw an empty page.
-
-**After:** Server component that renders a visible `<a href="/en">` link (crawlers can follow it), plus a `ClientRedirect` component for browser UX. Metadata marks the root as `noindex` with `canonical` pointing to `/en`.
-
-### Per-Locale Metadata
-
-`app/[lang]/page.tsx` exports `generateMetadata()` which reads the current locale from params and returns localized title, description, canonical URL, hreflang alternates, and Open Graph tags. Meta strings are centralized in `lib/seo.ts`.
-
-### Structured Data (JSON-LD)
-
-The home page renders a `Person` schema using data from the translation files:
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Yongjin Huang",
-  "jobTitle": "Software Engineer",
-  "url": "https://yongjinhuang.github.io/en",
-  "sameAs": ["github-url", "linkedin-url"],
-  "knowsAbout": ["Golang", "Python", "TypeScript", ...]
-}
-```
-
-### Sitemap
-
-`app/sitemap.ts` generates a static `sitemap.xml` at build time containing only the home pages (`/en`, `/zh`) with hreflang alternates. Interview pages are excluded.
-
-### Interviews Hidden
-
-Interview pages are blocked from indexing via:
-
-- `robots: { index: false, follow: false }` in page metadata
-- `Disallow` rules in `robots.txt`
-- Excluded from `sitemap.xml`
-
-## Post-Deploy Steps
-
-1. **Google Search Console** — Add property, verify ownership, submit `sitemap.xml`
-2. **Bing Webmaster Tools** — Import from Google or add manually
-3. **Baidu Webmaster** — Add site at `ziyuan.baidu.com` (note: Baidu may have trouble crawling GitHub Pages)
-4. **LinkedIn / GitHub profiles** — Add website URL for backlinks
-5. **Validate** — Use [Google Rich Results Test](https://search.google.com/test/rich-results) and [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
-
-## Architecture
-
-```
-lib/seo.ts                        <-- Shared constants (BASE_URL, META, OG_IMAGE)
+```text
+lib/seo.ts                        <-- Shared constants (BASE_URL, SITE_NAME, OG_IMAGE, SELFIE_IMAGE, META)
   |
-  +-- app/layout.tsx              <-- Global defaults (metadataBase, OG, Twitter)
+  +-- app/layout.tsx              <-- Global metadata defaults (metadataBase, title template, keywords, OG, Twitter, manifest)
   |
-  +-- app/page.tsx                <-- Root redirect (noindex, canonical -> /en)
-  |     +-- components/ClientRedirect.tsx
+  +-- app/page.tsx                <-- Root / -> /en meta-refresh redirect + crawlable <a> + canonical / hreflang / OG
   |
-  +-- app/[lang]/page.tsx         <-- Per-locale metadata + JSON-LD Person schema
-  |     +-- components/JsonLd.tsx
+  +-- app/[lang]/page.tsx         <-- Localized metadata (title: { absolute }, hreflang, OG/Twitter) + Person & WebSite JSON-LD
+  |     +-- components/layout/JsonLd.tsx
   |
-  +-- app/[lang]/interviews/      <-- noindex, nofollow
+  +-- app/docs/page.tsx           <-- Standalone Docs IDE (robots: { index: false, follow: false })
   |
-  +-- app/sitemap.ts              <-- Static sitemap with hreflang
+  +-- app/sitemap.ts              <-- Static sitemap.xml (/en, /zh with hreflang alternates)
+  |     +-- public/sitemap.xsl    <-- XSLT 1.0 stylesheet for human-readable sitemap rendering
+  |     +-- scripts/postbuild.js  <-- Injects <?xml-stylesheet?> + patches <html lang="zh"> + writes .nojekyll
   |
-  +-- public/robots.txt           <-- Crawl rules + sitemap pointer
+  +-- public/robots.txt           <-- Allows /, disallows /docs, /en/docs, /zh/docs, /vaults/, links sitemap.xml
   +-- public/manifest.json        <-- Web app manifest
+  +-- public/og-image.png         <-- 1200x630 Open Graph card (generated by scripts/generate-og-image.py)
+  +-- public/googlea85a88b9192580de.html  <-- Google Search Console verification file
+  +-- public/BingSiteAuth.xml             <-- Bing Webmaster Tools verification file
 ```
+
+## Components
+
+### 1. Centralized SEO Constants (`lib/seo.ts`)
+
+`lib/seo.ts` is the single source of truth for canonical URLs, social images, and per-locale metadata copy:
+
+- `BASE_URL`: `https://yongjinhuang.github.io`
+- `SITE_NAME`: `Yongjin Huang — Full-Stack & AI Platform Engineer`
+- `OG_IMAGE`: `${BASE_URL}/og-image.png`
+- `SELFIE_IMAGE`: `${BASE_URL}/selfie.png`
+- `META`: Localized `homeTitle` and `homeDescription` for `en` and `zh`
+
+### 2. Root Layout Defaults (`app/layout.tsx`)
+
+`app/layout.tsx` defines site-wide `viewport` and `metadata` defaults:
+
+- `metadataBase: new URL(BASE_URL)` so relative asset paths resolve to absolute URLs
+- `title: { default: META.en.homeTitle, template: '%s | Yongjin Huang' }`
+- Default English `description` and `keywords`
+- Default Open Graph (`type: 'website'`, `siteName`, 1200x630 `OG_IMAGE`), Twitter Card (`summary_large_image`), and `manifest: '/manifest.json'`
+- `<html lang="en" className="dark" suppressHydrationWarning>` (non-English static HTML files are patched to their locale during post-build)
+
+### 3. Root Redirect & Canonicalization (`app/page.tsx`)
+
+Because Next.js static export does not support server-side HTTP redirects or middleware, `app/page.tsx` is a Server Component that handles `/` cleanly for both browsers and crawlers:
+
+- Renders `<meta httpEquiv="refresh" content="0;url=/en" />` plus a visible fallback `<a href="/en">portfolio</a>` link
+- Declares `alternates.canonical` pointing to `${BASE_URL}/en` and `alternates.languages` for `en` and `zh`
+- Includes complete Open Graph (`type: 'profile'`, `url: ${BASE_URL}/en`, 1200x630 `OG_IMAGE`) and Twitter Card (`summary_large_image`) tags so links shared to the bare domain still generate rich previews
+
+### 4. Per-Locale Portfolio Metadata & Structured Data (`app/[lang]/page.tsx`)
+
+`app/[lang]/page.tsx` pre-renders `/en` and `/zh` via `generateStaticParams()` and exports `generateMetadata()`:
+
+- Uses `title: { absolute: meta.homeTitle }` so each locale renders its exact title from `lib/seo.ts` without appending the root `| Yongjin Huang` template suffix
+- Sets localized `description`, self-referencing `alternates.canonical` (`${BASE_URL}/${lang}`), and bidirectional `alternates.languages` (`en`, `zh`) `hreflang` links
+- Sets Open Graph (`type: 'profile'`, `locale: 'zh_CN' | 'en_US'`, 1200x630 `OG_IMAGE`) and Twitter Card metadata
+
+Structured data is emitted via `components/layout/JsonLd.tsx` (`<script type="application/ld+json">`) for two Schema.org entities populated from the active locale's translation JSON:
+
+1. **`Person`**: `name`, `jobTitle`, `description`, `url`, `image` (`SELFIE_IMAGE`), `sameAs` (GitHub & LinkedIn), `knowsAbout` (all languages, frameworks, and tools), `alumniOf` (`CollegeOrUniversity`), and `worksFor` (`Organization` from the most recent experience entry).
+2. **`WebSite`**: `name` (`SITE_NAME`), `url` (`BASE_URL`), `inLanguage` (`['zh-CN']` or `['en']`), and `author` (`Person`).
+
+### 5. Docs IDE & Vault Crawl Exclusion (`app/docs/page.tsx` & `public/robots.txt`)
+
+The `/docs` Knowledge Base IDE and raw vault files are kept out of search indexes through three layers:
+
+1. **Page Metadata (`app/docs/page.tsx`)**: Sets `title: 'Knowledge Base & Docs'` and `robots: { index: false, follow: false }`.
+2. **Robots Directives (`public/robots.txt`)**: Allows `/` while disallowing `/docs`, `/en/docs`, `/zh/docs`, and `/vaults/`, and advertises `Sitemap: https://yongjinhuang.github.io/sitemap.xml`.
+3. **Sitemap Exclusion (`app/sitemap.ts`)**: Only locale portfolio routes (`/en`, `/zh`) are listed in `sitemap.xml`.
+
+### 6. Static Sitemap, XSLT Stylesheet & Post-Build Patching
+
+- **`app/sitemap.ts`**: Marked `export const dynamic = 'force-static'`. Emits `/en` and `/zh` entries with `changeFrequency: 'monthly'`, `priority: 1.0`, `lastModified: new Date()`, and `alternates.languages` `hreflang` links.
+- **`public/sitemap.xsl`**: An XSLT 1.0 stylesheet (`xmlns:sitemap`, `xmlns:xhtml`) that transforms `sitemap.xml` in browsers into a dark-themed table showing each URL, `hreflang` tags, priority badge, change frequency, and last-modified date, with `<meta name="robots" content="noindex,follow"/>`.
+- **`scripts/postbuild.js`**: Runs automatically as part of `pnpm build` (`next build && node scripts/postbuild.js`) and executes four post-export steps on `./out`:
+  1. Creates `out/.nojekyll` so GitHub Pages serves `_next/` static assets.
+  2. Idempotently injects `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>` right after `<?xml version="1.0" encoding="UTF-8"?>` in `out/sitemap.xml`.
+  3. Recursively rewrites `<html ... lang="en">` to `<html ... lang="zh">` via `/<html\b([^>]*?)\blang="en"/i` across `out/zh.html` and `out/zh/**/*.html` so Chinese static pages declare the proper `lang` attribute.
+  4. Recursively removes any `.DS_Store` files inside `out/`.
+
+### 7. Open Graph Image & Web Manifest
+
+- **`scripts/generate-og-image.py`**: Python + Pillow script that generates `public/og-image.png` (`1200x630`, dark slate `#0f172a` background, amber `#f59e0b` accent bars, circular-cropped `public/selfie.png`, name, title, companies, bio, and URL). Regenerate with `python3 scripts/generate-og-image.py` after updating headline copy or `public/selfie.png`.
+- **`public/manifest.json`**: Provides PWA metadata (`start_url: "/en"`, `display: "standalone"`, theme/background colors, and `/selfie.png` icon).
+
+### 8. Search Engine Ownership Verification
+
+Static verification files live in `public/` and are copied verbatim into `./out`:
+
+- **Google Search Console**: `public/googlea85a88b9192580de.html`
+- **Bing Webmaster Tools**: `public/BingSiteAuth.xml`
+
+## Verification Checklist
+
+After deploying SEO or metadata changes:
+
+1. **Local Static Output**: After `pnpm build`, confirm `out/sitemap.xml` contains the `<?xml-stylesheet ... href="/sitemap.xsl"?>` processing instruction, `out/zh.html` has `<html lang="zh"`, and `out/.nojekyll` exists.
+2. **Search Consoles**: Confirm `https://yongjinhuang.github.io/sitemap.xml` parses cleanly in Google Search Console and Bing Webmaster Tools, and verify `/docs` remains excluded.
+3. **Structured Data & Social Cards**: Validate `/en` and `/zh` with [Google Rich Results Test](https://search.google.com/test/rich-results) (`Person` and `WebSite` schemas) and check `og:image` / Twitter Card rendering with social sharing debuggers.

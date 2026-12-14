@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
   HiBars3,
@@ -23,6 +23,7 @@ import {
 import { cn } from '@/lib/utils';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
 import { CODE_THEMES, type CodeThemeId } from '@/lib/docs/code-themes';
+import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 import {
   FONT_SIZE_ORDER,
   FONT_SIZE_META,
@@ -59,7 +60,7 @@ interface DocsHeaderProps {
   readonly onExportPdf: () => void;
 }
 
-export function DocsHeader({
+export const DocsHeader = memo(function DocsHeader({
   mobileSidebarOpen,
   onToggleMobileSidebar,
   leftPanelOpen,
@@ -87,6 +88,8 @@ export function DocsHeader({
   const [portfolioHref, setPortfolioHref] = useState('/en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  const handleCloseMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   useEffect(() => {
     try {
@@ -103,26 +106,12 @@ export function DocsHeader({
     }
   }, []);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const handleOutside = (e: PointerEvent) => {
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(e.target as Node)
-      ) {
-        setMobileMenuOpen(false);
-      }
-    };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    document.addEventListener('pointerdown', handleOutside);
-    document.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('pointerdown', handleOutside);
-      document.removeEventListener('keydown', handleKey);
-    };
-  }, [mobileMenuOpen]);
+  useDismissablePopover({
+    isOpen: mobileMenuOpen,
+    containerRef: mobileMenuRef,
+    triggerRef: mobileMenuTriggerRef,
+    onClose: handleCloseMobileMenu,
+  });
 
   return (
     <header className="h-12 shrink-0 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] sm:px-3.5 flex items-center justify-between gap-1.5 sm:gap-3 z-50">
@@ -345,6 +334,7 @@ export function DocsHeader({
         {/* Mobile Secondary Reading Menu (< sm) */}
         <div ref={mobileMenuRef} className="relative sm:hidden">
           <button
+            ref={mobileMenuTriggerRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
@@ -559,4 +549,4 @@ export function DocsHeader({
       </div>
     </header>
   );
-}
+});

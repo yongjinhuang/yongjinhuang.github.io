@@ -1033,7 +1033,20 @@ export function DocsAudioPlayer({
                 if (isPlaying) {
                   void playFromIndex(nextIdx);
                 } else {
+                  playTokenRef.current += 1;
                   pausedSegmentRef.current = null;
+                  if (audioRef.current) {
+                    audioRef.current.pause();
+                    audioRef.current.removeAttribute('src');
+                  }
+                  if (
+                    typeof window !== 'undefined' &&
+                    'speechSynthesis' in window &&
+                    (window.speechSynthesis.speaking ||
+                      window.speechSynthesis.paused)
+                  ) {
+                    window.speechSynthesis.cancel();
+                  }
                   setCurrentIndex(nextIdx);
                 }
               }}
