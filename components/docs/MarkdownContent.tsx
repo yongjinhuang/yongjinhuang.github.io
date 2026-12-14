@@ -46,7 +46,7 @@ import './hljs-themes.css';
 import { cn } from '@/lib/utils';
 import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import * as md from '@/lib/docs';
-import type { CodeThemeId } from './CodeThemePicker';
+import type { CodeThemeId } from '@/lib/docs/code-themes';
 import {
   DEFAULT_READER_APPEARANCE,
   FONT_SIZE_META,

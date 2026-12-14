@@ -39,6 +39,16 @@ function applyThemeToDOM(
 ) {
   if (typeof document === 'undefined') return;
 
+  const root = document.documentElement;
+  const opposite = resolved === 'dark' ? 'light' : 'dark';
+  const alreadyApplied = root.classList.contains(resolved);
+
+  if (alreadyApplied) {
+    root.classList.remove(opposite);
+    root.style.colorScheme = resolved;
+    return;
+  }
+
   let cleanupTransition: (() => void) | null = null;
   if (disableTransitionOnChange) {
     const style = document.createElement('style');
@@ -56,8 +66,7 @@ function applyThemeToDOM(
     };
   }
 
-  const root = document.documentElement;
-  root.classList.remove('light', 'dark');
+  root.classList.remove(opposite);
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
 

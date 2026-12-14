@@ -31,6 +31,8 @@ let glossaryAudio: HTMLAudioElement | null = null;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let activeOnEnd: (() => void) | null = null;
 let pronounceToken = 0;
+let cachedBrowserVoices: SpeechSynthesisVoice[] = [];
+let browserVoicesSubscribed = false;
 
 function getOrCreateGlossaryAudio(): HTMLAudioElement {
   if (!glossaryAudio) {
@@ -40,19 +42,41 @@ function getOrCreateGlossaryAudio(): HTMLAudioElement {
   return glossaryAudio;
 }
 
+function getCachedBrowserVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return [];
+  }
+
+  if (!browserVoicesSubscribed) {
+    browserVoicesSubscribed = true;
+    try {
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+        try {
+          cachedBrowserVoices = window.speechSynthesis.getVoices();
+        } catch {
+          cachedBrowserVoices = [];
+        }
+      });
+    } catch {
+      // Ignore environments where voiceschanged is unsupported
+    }
+  }
+
+  if (cachedBrowserVoices.length === 0) {
+    try {
+      cachedBrowserVoices = window.speechSynthesis.getVoices();
+    } catch {
+      return [];
+    }
+  }
+
+  return cachedBrowserVoices;
+}
+
 function selectBestBrowserVoice(
   accent: GlossaryAccent
 ): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return null;
-  }
-
-  let voices: SpeechSynthesisVoice[] = [];
-  try {
-    voices = window.speechSynthesis.getVoices();
-  } catch {
-    return null;
-  }
+  const voices = getCachedBrowserVoices();
   if (!Array.isArray(voices) || voices.length === 0) {
     return null;
   }
@@ -106,6 +130,7 @@ export function stopGlossaryPronunciation(): void {
     try {
       glossaryAudio.pause();
       glossaryAudio.currentTime = 0;
+      glossaryAudio.removeAttribute('src');
     } catch {
       // Ignore audio reset errors
     }

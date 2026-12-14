@@ -1,9 +1,10 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import { resolveLocale, getTranslations } from '@/app/i18n/settings';
+import type { FooterTranslations, LinksTranslations } from '@/types';
 
 interface FooterProps {
-  params: Promise<{ lang: string }>;
+  readonly footer: FooterTranslations;
+  readonly links: LinksTranslations;
 }
 
 const socialLinks = [
@@ -12,10 +13,7 @@ const socialLinks = [
   { icon: SiLeetcode, key: 'leetcode' as const, label: 'LeetCode' },
 ];
 
-export async function Footer({ params }: FooterProps) {
-  const { lang: rawLang } = await params;
-  const lang = resolveLocale(rawLang);
-  const t = await getTranslations(lang);
+export function Footer({ footer, links }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -24,14 +22,14 @@ export async function Footer({ params }: FooterProps) {
         <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
           <span className="text-accent font-mono font-semibold">{year}</span>
           <span className="mx-2 text-gray-300 dark:text-white/20">/</span>
-          <span>{t.footer.name}</span>
+          <span>{footer.name}</span>
         </p>
 
         <div className="flex items-center gap-2.5">
           {socialLinks.map(({ icon: Icon, key, label }) => (
             <a
               key={label}
-              href={t.intro.links[key]}
+              href={links[key]}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}

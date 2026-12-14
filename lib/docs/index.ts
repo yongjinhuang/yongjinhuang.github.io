@@ -1,4 +1,13 @@
 export {
+  DEFAULT_VAULT,
+  DOCS_STORAGE_KEYS,
+  VAULT_META,
+  CATEGORY_LABELS,
+  formatVaultSlugLabel,
+} from './vault-registry';
+export { CODE_THEMES, isValidCodeTheme, type CodeThemeId } from './code-themes';
+export { LruCache } from './lru-cache';
+export {
   useFileSelection,
   type FileSelectionState,
   type NavigateDocOptions,
@@ -6,9 +15,11 @@ export {
 export { escapeHtml, printArticleHtml } from './print-doc';
 export {
   ESCAPED_DOLLAR_TOKEN,
+  nextCodeFenceState,
   normalizeMarkdownMath,
   stripMarkdownFormatting,
   slugify,
+  parseMarkdownHeadings,
   buildHeadingIdMap,
   getTextContent,
   resolveImageSrc,
@@ -21,6 +32,8 @@ export {
   decodeHashSlug,
   findHeadingBySlug,
   resolveRelativeDocLink,
+  hydrateVaultManifest,
+  type ParsedMarkdownHeading,
   type ResolvedDocLink,
 } from './markdown-utils';
 export {
@@ -28,6 +41,12 @@ export {
   getCachedDocContent,
   fetchDocContent,
   prefetchDocContent,
+  seedVaultManifest,
+  getCachedVaultManifest,
+  loadVaultManifest,
+  getCachedVaultSearchShard,
+  loadVaultSearchShard,
+  loadAllVaultSearchShards,
   getCachedSearchIndex,
   loadSearchIndex,
   warmSearchIndexOnIdle,
@@ -43,6 +62,7 @@ export {
   normalizeGlossarySurface,
   parseFolderGlossary,
   cleanSpeakableTerm,
+  buildEntryHighlightRegex,
   compileGlossaryMatcher,
   extractGlossarySearchData,
   findFolderGlossaryMeta,
@@ -52,7 +72,11 @@ export {
   createRehypeFolderGlossary,
   type HastNode,
 } from './rehype-folder-glossary';
-export { getCachedFolderGlossary, loadFolderGlossary } from './glossary-loader';
+export {
+  getCachedFolderGlossary,
+  loadFolderGlossary,
+  prefetchFolderGlossary,
+} from './glossary-loader';
 export {
   registerWarmKokoroSynthesizer,
   requestWarmKokoroSynthesis,

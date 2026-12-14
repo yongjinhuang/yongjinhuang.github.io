@@ -193,6 +193,15 @@ async function drainSynthesisQueue(preferCompact = false) {
         continue;
       }
 
+      if (!job.text || !/[A-Za-z0-9]/.test(job.text)) {
+        self.postMessage({
+          type: 'chunk-empty',
+          requestId: job.requestId,
+          sessionId: job.sessionId,
+        });
+        continue;
+      }
+
       try {
         const tts = await ensureKokoroLoaded(preferCompact);
         if (job.sessionId !== currentSessionId) continue;
@@ -203,6 +212,15 @@ async function drainSynthesisQueue(preferCompact = false) {
         });
 
         if (job.sessionId !== currentSessionId) continue;
+
+        if (!rawAudio?.audio || rawAudio.audio.length === 0) {
+          self.postMessage({
+            type: 'chunk-empty',
+            requestId: job.requestId,
+            sessionId: job.sessionId,
+          });
+          continue;
+        }
 
         const samples = rawAudio.audio;
         const sampleRate = rawAudio.sampling_rate || 24000;
@@ -260,6 +278,12 @@ self.addEventListener('message', (event) => {
   }
 
   if (data.type === 'synthesize') {
+    if (
+      typeof data.sessionId === 'number' &&
+      data.sessionId < currentSessionId
+    ) {
+      return;
+    }
     if (
       typeof data.sessionId === 'number' &&
       data.sessionId > currentSessionId

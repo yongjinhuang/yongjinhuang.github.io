@@ -1,10 +1,7 @@
 {
   "nav": {
-    "about": "关于",
     "skills": "技能",
-    "experience": "工作经验",
-    "education": "教育",
-    "contact": "联系"
+    "experience": "工作经验"
   },
   "intro": {
     "title": "关于我",
@@ -78,6 +75,7 @@
   "experience": {
     "title": "工作经验",
     "tagline": "我的历程",
+    "currentBadge": "在职",
     "company": {
       "cognizant": {
         "linkUrl": "https://www.cognizant.com",
@@ -141,7 +139,7 @@
         "logoUrl": "/logo/huawei.jpeg",
         "name": "华为技术有限公司",
         "position": "软件开发工程师",
-        "period": "2017 年 7 月 - 2019 年 9 月",
+        "period": "2017 年 7 月 - 2019 年 8 月",
         "responsibilities": [
           "开发并上线 `CodeHubEdge` 中间件，支持第三方服务集成",
           "优化仓库操作（创建、提交等），效率提升 **30%**",

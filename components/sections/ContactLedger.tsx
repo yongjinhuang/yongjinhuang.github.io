@@ -87,7 +87,7 @@ export function ContactLedger({
                 className="w-4 h-4 rounded-sm object-contain shrink-0 bg-white"
               />
               <span className="truncate">{education.university}</span>
-              <span className="px-1.5 py-0.2 text-[10px] font-mono font-semibold rounded bg-accent/15 text-accent border border-accent/30 shrink-0">
+              <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/15 text-accent border border-accent/30 shrink-0">
                 {schoolBadge}
               </span>
             </div>
@@ -163,7 +163,7 @@ export function ContactLedger({
           />
           <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-gray-900 dark:border-white/25 bg-white dark:bg-surface-darker">
             <Image
-              src="/selfie.png"
+              src="/selfie.webp"
               alt={fullName}
               width={180}
               height={180}

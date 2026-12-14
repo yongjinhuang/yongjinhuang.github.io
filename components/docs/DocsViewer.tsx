@@ -23,7 +23,6 @@ import {
   fetchDocContent,
   prefetchDocContent,
   findHeadingBySlug,
-  warmSearchIndexOnIdle,
   findFolderGlossaryMeta,
   getCachedFolderGlossary,
   loadFolderGlossary,
@@ -51,7 +50,7 @@ import {
   type AudioSeekRequest,
   type AudioReadingSyncState,
 } from './DocsAudioPlayer';
-import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
+import { isValidCodeTheme, type CodeThemeId } from '@/lib/docs/code-themes';
 import {
   DEFAULT_READER_APPEARANCE,
   isValidReaderFontFamily,
@@ -108,13 +107,28 @@ export interface DocsViewerProps {
   } | null;
 }
 
-function isValidCodeTheme(val: unknown): val is CodeThemeId {
-  return (
-    typeof val === 'string' && CODE_THEMES.some((theme) => theme.id === val)
+export function DocsViewer({
+  vaults,
+  vaultMeta: rawVaultMeta,
+  initialDoc,
+}: DocsViewerProps) {
+  const vaultMeta = useMemo<Readonly<Record<string, VaultMetaData>>>(
+    () =>
+      Object.fromEntries(
+        Object.entries(rawVaultMeta).map(([name, meta]) => [
+          name,
+          {
+            categories: meta.categories,
+            files:
+              meta.files.length > 0
+                ? meta.files
+                : meta.categories.flatMap((c) => c.files),
+          },
+        ])
+      ),
+    [rawVaultMeta]
   );
-}
 
-export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
   const firstVault =
     vaults.find((v) => v.name === DEFAULT_VAULT)?.name ??
     vaults[0]?.name ??
@@ -324,7 +338,6 @@ export function DocsViewer({ vaults, vaultMeta, initialDoc }: DocsViewerProps) {
       setLeftPanelOpen(false);
     }
     setPrefsHydrated(true);
-    warmSearchIndexOnIdle();
 
     return () => splitMq.removeEventListener('change', updateSplitMq);
   }, []);

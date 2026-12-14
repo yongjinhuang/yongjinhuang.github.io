@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HiChevronDown } from 'react-icons/hi2';
-import { cn } from '@/lib/utils';
+import { cn, isCJK } from '@/lib/utils';
 
 interface SectionHeaderProps {
   tagline?: string;
@@ -25,6 +24,13 @@ export function SectionHeader({
   onToggle,
 }: SectionHeaderProps) {
   const isCollapsible = typeof onToggle === 'function';
+  const toggleLabel = isCJK(title)
+    ? isExpanded
+      ? `收起${title}`
+      : `展开${title}`
+    : isExpanded
+      ? `Collapse ${title}`
+      : `Expand ${title}`;
 
   const headerContent = (
     <>
@@ -77,6 +83,7 @@ export function SectionHeader({
             onClick={onToggle}
             aria-expanded={isExpanded}
             aria-controls={controlsId}
+            aria-label={toggleLabel}
             className="w-full flex items-center justify-between gap-4 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
           >
             {headerContent}
@@ -108,15 +115,14 @@ export function CollapsibleSection({
   className,
   children,
 }: CollapsibleSectionProps) {
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-  const prefersReducedMotion = useReducedMotion();
+  const [isOpen, setIsOpen] = useState(defaultExpanded);
   const panelId = `${id}-panel`;
 
   // Auto-expand when user navigates to this section via hash link (#experience, #skills, etc.)
   useEffect(() => {
     const expandIfTargeted = () => {
       if (window.location.hash === `#${id}`) {
-        setIsExpanded(true);
+        setIsOpen(true);
       }
     };
 
@@ -130,29 +136,21 @@ export function CollapsibleSection({
       <SectionHeader
         title={title}
         tagline={tagline}
-        isExpanded={isExpanded}
+        isExpanded={isOpen}
         controlsId={panelId}
-        onToggle={() => setIsExpanded((prev) => !prev)}
+        onToggle={() => setIsOpen((prev) => !prev)}
       />
-      <AnimatePresence initial={false}>
-        {isExpanded && (
-          <motion.div
-            id={panelId}
-            initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={
-              prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
-            }
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.22,
-              ease: 'easeInOut',
-            }}
-            className="overflow-hidden flex-1 flex flex-col"
-          >
-            {children}
-          </motion.div>
+      <div
+        id={panelId}
+        className={cn(
+          'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         )}
-      </AnimatePresence>
+      >
+        <div className="overflow-hidden min-h-0" inert={!isOpen || undefined}>
+          {children}
+        </div>
+      </div>
     </section>
   );
 }

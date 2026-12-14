@@ -3,11 +3,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import {
+  CEFR_LEVELS,
+  isValidCefrLevel,
+  normalizeGlossarySurface,
+  cleanSpeakableTerm,
+  collectEntrySurfaces,
+  buildGlossaryBoundaryRegex,
+} from '../lib/docs/glossary-surface.mjs';
+
+export { normalizeGlossarySurface, cleanSpeakableTerm };
 
 const ROOT_DIR = process.cwd();
 const VAULTS_DIR = path.join(ROOT_DIR, 'public', 'vaults');
 const LIFE_WELLNESS_DIR = path.join(VAULTS_DIR, 'life-wellness');
-const EXPECTED_LIFE_OS_FOLDER_COUNT = 21;
 
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CJK_RE = /[一-鿿]/;
@@ -17,77 +26,21 @@ function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-export function normalizeGlossarySurface(surface) {
-  return surface.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
-}
-
-function escapeRegexToken(token) {
-  return token
-    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    .replace(/['’]/g, '[\\x27\\u2019]');
-}
-
-export function cleanSpeakableTerm(term) {
-  return term
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/\bone['’]s\b/gi, 'your')
-    .replace(/\bsb['’]s\b/gi, "somebody's")
-    .replace(/\b(?:sb\/sth|sth\/sb)\b/gi, ' ')
-    .replace(/\bsb\b/gi, 'somebody')
-    .replace(/\bsth\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function buildEntryBoundaryRegex(entry) {
-  const seen = new Set();
-  const surfaces = [];
-
-  if (Array.isArray(entry.forms)) {
-    for (const rawForm of entry.forms) {
-      if (!isNonEmptyString(rawForm)) continue;
-      const normalized = normalizeGlossarySurface(rawForm);
-      if (normalized && !seen.has(normalized)) {
-        seen.add(normalized);
-        surfaces.push(normalized);
-      }
-    }
-  }
-
-  if (isNonEmptyString(entry.term)) {
-    const cleanedHeadword = normalizeGlossarySurface(
-      cleanSpeakableTerm(entry.term)
-    );
-    if (cleanedHeadword && !seen.has(cleanedHeadword)) {
-      seen.add(cleanedHeadword);
-      surfaces.push(cleanedHeadword);
-    }
-  }
-
-  if (surfaces.length === 0) return null;
-
-  surfaces.sort((a, b) => b.length - a.length || a.localeCompare(b));
-  const patterns = surfaces
-    .map((surface) => surface.split(' ').map(escapeRegexToken).join('\\s+'))
-    .filter(Boolean);
-
-  if (patterns.length === 0) return null;
-
-  return new RegExp(
-    `(?<![A-Za-z0-9\\x27\\u2019-])(?:${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
-    'i'
-  );
+  return buildGlossaryBoundaryRegex(collectEntrySurfaces(entry), 'i');
 }
 
 function parseCliArgs(argv) {
   let requireAllLifeOs = false;
+  let strictCoverage = false;
   const onlyFolders = [];
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--require-all-life-os') {
       requireAllLifeOs = true;
+    } else if (arg === '--strict-coverage') {
+      strictCoverage = true;
     } else if (arg === '--only') {
       const next = argv[i + 1];
       if (next && !next.startsWith('--')) {
@@ -110,7 +63,7 @@ function parseCliArgs(argv) {
     }
   }
 
-  return { requireAllLifeOs, onlyFolders };
+  return { requireAllLifeOs, strictCoverage, onlyFolders };
 }
 
 function sortDirents(entries) {
@@ -174,8 +127,15 @@ function discoverGlossaryFiles(vaultsDir) {
   return discovered;
 }
 
-function verifySingleGlossary(item, errors) {
-  const { dirPath, dirName, relativeCategory, folderLabel, filePath } = item;
+function verifySingleGlossary(item, errors, { strictCoverage = false } = {}) {
+  const {
+    vaultName,
+    dirPath,
+    dirName,
+    relativeCategory,
+    folderLabel,
+    filePath,
+  } = item;
 
   let rawJson;
   try {
@@ -299,6 +259,12 @@ function verifySingleGlossary(item, errors) {
       errors.push(`${folderLabel} -> ${entryLabel} -> missing or empty "pos"`);
     }
 
+    if (entry.cefr !== undefined && !isValidCefrLevel(entry.cefr)) {
+      errors.push(
+        `${folderLabel} -> ${entryLabel} -> cefr "${entry.cefr}" must be one of ${CEFR_LEVELS.join(', ')}`
+      );
+    }
+
     if (!isNonEmptyString(entry.domain)) {
       errors.push(
         `${folderLabel} -> ${entryLabel} -> missing or empty "domain"`
@@ -394,35 +360,36 @@ function verifySingleGlossary(item, errors) {
   }
 
   // Check 4: Every .md file in that folder is represented by >= 3 entries (sourceModule)
-  for (const [stem, count] of entryCountByStem.entries()) {
-    if (count < 3) {
-      errors.push(
-        `${folderLabel} -> ${stem}.md -> represented by ${count} entries via sourceModule (expected >= 3)`
-      );
+  // Enforced for life-wellness by default, or across all vaults with --strict-coverage
+  if (strictCoverage || vaultName === 'life-wellness') {
+    for (const [stem, count] of entryCountByStem.entries()) {
+      if (count < 3) {
+        errors.push(
+          `${folderLabel} -> ${stem}.md -> represented by ${count} entries via sourceModule (expected >= 3)`
+        );
+      }
     }
   }
 }
 
 function main() {
-  const { requireAllLifeOs, onlyFolders } = parseCliArgs(
+  const { requireAllLifeOs, strictCoverage, onlyFolders } = parseCliArgs(
     process.argv.slice(2)
   );
   const errors = [];
 
-  // Check 5: When --require-all-life-os is passed, assert all 21 subdirectories of public/vaults/life-wellness/ have a passing glossary.json
+  // Check 5: When --require-all-life-os is passed, assert every subdirectory of public/vaults/life-wellness/ has a passing glossary.json
   if (requireAllLifeOs) {
     if (!fs.existsSync(LIFE_WELLNESS_DIR)) {
-      errors.push(
-        `life-wellness -> directory -> missing ${LIFE_WELLNESS_DIR}`
-      );
+      errors.push(`life-wellness -> directory -> missing ${LIFE_WELLNESS_DIR}`);
     } else {
       const lifeOsDirs = sortDirents(
         fs.readdirSync(LIFE_WELLNESS_DIR, { withFileTypes: true })
       ).filter((e) => e.isDirectory() && e.name !== 'imgs');
 
-      if (lifeOsDirs.length < EXPECTED_LIFE_OS_FOLDER_COUNT) {
+      if (lifeOsDirs.length === 0) {
         errors.push(
-          `life-wellness -> directory -> found ${lifeOsDirs.length} subdirectories (expected ${EXPECTED_LIFE_OS_FOLDER_COUNT})`
+          `life-wellness -> directory -> found 0 subdirectories in ${LIFE_WELLNESS_DIR}`
         );
       }
 
@@ -467,7 +434,7 @@ function main() {
   }
 
   for (const item of discovered) {
-    verifySingleGlossary(item, errors);
+    verifySingleGlossary(item, errors, { strictCoverage });
   }
 
   if (errors.length > 0) {

@@ -4,11 +4,8 @@
  */
 
 export interface NavTranslations {
-  about: string;
   skills: string;
   experience: string;
-  education: string;
-  contact: string;
 }
 
 export interface NameTranslations {
@@ -65,7 +62,7 @@ export interface CompanyExperienceTranslations {
 export interface ExperienceTranslations {
   title: string;
   tagline: string;
-  currentBadge?: string;
+  currentBadge: string;
   company: Record<string, CompanyExperienceTranslations>;
 }
 
@@ -92,7 +89,6 @@ export interface EducationTranslations {
   university: string;
   major: string;
   period: string;
-  highlights?: string[];
 }
 
 export interface FooterTranslations {

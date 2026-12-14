@@ -10,11 +10,29 @@ export function escapeHtml(value: string): string {
 function sanitizeArticleHtmlForPrint(rawHtml: string): string {
   if (typeof DOMParser === 'undefined') return rawHtml;
   const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+
+  doc
+    .querySelectorAll('button[data-doc-link-vault], button[data-doc-link-slug]')
+    .forEach((btn) => {
+      const isBlockCard =
+        btn.classList.contains('block') ||
+        btn.classList.contains('flex') ||
+        btn.classList.contains('grid') ||
+        Boolean(btn.querySelector('div, p, h1, h2, h3, h4, h5, h6'));
+      const replacement = doc.createElement(isBlockCard ? 'div' : 'span');
+      if (btn.className) {
+        replacement.className = btn.className;
+      }
+      replacement.innerHTML = btn.innerHTML;
+      btn.replaceWith(replacement);
+    });
+
   doc
     .querySelectorAll(
-      '[data-docs-ui], button, nav[aria-label="Document navigation"]'
+      '[data-docs-ui], button:not([data-doc-link-slug]), nav[aria-label="Document navigation"]'
     )
     .forEach((el) => el.remove());
+
   return doc.body.innerHTML;
 }
 
@@ -59,7 +77,7 @@ function buildPrintDocumentHtml(
     strong { color: #0f172a; }
     a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; }
     img, svg { max-width: 100%; height: auto; }
-    [data-docs-ui], button { display: none !important; }
+    [data-docs-ui], button:not([data-doc-link-slug]) { display: none !important; }
     .katex { font-size: 1.04em !important; }
     .katex-display > .katex { font-size: 1.1em !important; }
     .katex-display { overflow-x: auto; overflow-y: hidden; margin: 14px 0 !important; }
@@ -98,7 +116,15 @@ export function printArticleHtml(title: string, bodyHtml: string): void {
   iframe.style.visibility = 'hidden';
   document.body.appendChild(iframe);
 
+  let cleaned = false;
+  let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
   const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    if (fallbackTimer !== null) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
     setTimeout(() => {
       iframe.remove();
     }, 1000);
@@ -122,15 +148,20 @@ export function printArticleHtml(title: string, bodyHtml: string): void {
   frameDoc.close();
 
   let printed = false;
+  let loadTimer: ReturnType<typeof setTimeout> | null = null;
   const triggerPrint = () => {
     if (printed) return;
     printed = true;
+    if (loadTimer !== null) {
+      clearTimeout(loadTimer);
+      loadTimer = null;
+    }
     const runPrint = () => {
       try {
         frameWin.focus();
         frameWin.addEventListener('afterprint', cleanup, { once: true });
         frameWin.print();
-        setTimeout(cleanup, 60_000);
+        fallbackTimer = setTimeout(cleanup, 60_000);
       } catch {
         cleanup();
       }
@@ -146,5 +177,5 @@ export function printArticleHtml(title: string, bodyHtml: string): void {
   };
 
   iframe.addEventListener('load', triggerPrint, { once: true });
-  setTimeout(triggerPrint, 500);
+  loadTimer = setTimeout(triggerPrint, 500);
 }

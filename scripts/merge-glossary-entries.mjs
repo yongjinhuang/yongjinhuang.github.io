@@ -2,58 +2,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  CEFR_LEVELS,
+  isValidCefrLevel,
+  normalizeGlossarySurface,
+  cleanSpeakableTerm,
+  collectEntrySurfaces,
+  buildGlossaryBoundaryRegex,
+} from '../lib/docs/glossary-surface.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const LIFE_WELLNESS_DIR = path.join(
-  REPO_ROOT,
-  'public',
-  'vaults',
-  'life-wellness'
-);
+const VAULTS_DIR = path.join(REPO_ROOT, 'public', 'vaults');
+const DEFAULT_VAULT = 'life-wellness';
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const IPA_RE = /^\/.+\/$/;
 const CJK_RE = /[一-鿿]/;
-
-function normalizeSurface(s) {
-  return String(s ?? '')
-    .trim()
-    .toLowerCase()
-    .replace(/’/g, "'")
-    .replace(/\s+/g, ' ');
-}
-
-function cleanSpeakableTerm(term) {
-  return String(term ?? '')
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/\bone['’]s\b/gi, 'your')
-    .replace(/\bsb['’]s\b/gi, "somebody's")
-    .replace(/\b(?:sb\/sth|sth\/sb)\b/gi, ' ')
-    .replace(/\bsb\b/gi, 'somebody')
-    .replace(/\bsth\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function escapeRegexToken(token) {
-  return token
-    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    .replace(/['’]/g, '[\\x27\\u2019]');
-}
-
-function buildBoundaryRegex(forms) {
-  const surfaces = forms.map(normalizeSurface).filter(Boolean);
-  if (surfaces.length === 0) return null;
-  const patterns = surfaces
-    .sort((a, b) => b.length - a.length)
-    .map((s) => s.split(' ').map(escapeRegexToken).join('\\s+'));
-  return new RegExp(
-    `(?<![A-Za-z0-9\\x27\\u2019-])(?:${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
-    'i'
-  );
-}
 
 function stripPlainMarkdown(text) {
   return String(text ?? '')
@@ -63,20 +28,73 @@ function stripPlainMarkdown(text) {
     .trim();
 }
 
+function parseCliArgs(argv) {
+  let deleteInput = false;
+  let vault = null;
+  const positional = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--delete-input') {
+      deleteInput = true;
+    } else if (arg === '--vault') {
+      const next = argv[i + 1];
+      if (next && !next.startsWith('--')) {
+        vault = next.trim();
+        i++;
+      }
+    } else if (arg.startsWith('--vault=')) {
+      vault = arg.slice('--vault='.length).trim();
+    } else if (!arg.startsWith('--')) {
+      positional.push(arg);
+    }
+  }
+
+  return { deleteInput, vault, positional };
+}
+
+function resolveFolderDir(folder, vault) {
+  const normalizedFolder = folder.replace(/^\/+|\/+$/g, '');
+  let targetDir;
+
+  if (vault) {
+    targetDir = path.resolve(VAULTS_DIR, vault, normalizedFolder);
+  } else {
+    const slashIdx = normalizedFolder.indexOf('/');
+    const firstSeg = slashIdx !== -1 ? normalizedFolder.slice(0, slashIdx) : '';
+    const candidateVault = firstSeg ? path.join(VAULTS_DIR, firstSeg) : '';
+    if (
+      candidateVault &&
+      fs.existsSync(candidateVault) &&
+      fs.statSync(candidateVault).isDirectory()
+    ) {
+      targetDir = path.resolve(VAULTS_DIR, normalizedFolder);
+    } else {
+      targetDir = path.resolve(VAULTS_DIR, DEFAULT_VAULT, normalizedFolder);
+    }
+  }
+
+  const rel = path.relative(VAULTS_DIR, targetDir);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Folder resolves outside ${VAULTS_DIR}: ${folder}`);
+  }
+  return targetDir;
+}
+
 function main() {
-  const args = process.argv.slice(2);
-  const deleteInput = args.includes('--delete-input');
-  const positional = args.filter((a) => !a.startsWith('--'));
+  const { deleteInput, vault, positional } = parseCliArgs(
+    process.argv.slice(2)
+  );
   const [folder, inputFile] = positional;
 
   if (!folder || !inputFile) {
     console.error(
-      'Usage: node scripts/merge-glossary-entries.mjs <life-wellness-folder> <delta.json> [--delete-input]'
+      'Usage: node scripts/merge-glossary-entries.mjs [--vault <vault>] <folder|vault/folder> <delta.json> [--delete-input]'
     );
     process.exit(2);
   }
 
-  const folderDir = path.join(LIFE_WELLNESS_DIR, folder);
+  const folderDir = resolveFolderDir(folder, vault);
   const glossaryPath = path.join(folderDir, 'glossary.json');
   if (!fs.existsSync(glossaryPath)) {
     console.error(`Missing glossary file: ${glossaryPath}`);
@@ -103,7 +121,9 @@ function main() {
 
   const seenIds = new Set(glossary.entries.map((e) => e.id));
   const seenHeadwords = new Set(
-    glossary.entries.map((e) => normalizeSurface(cleanSpeakableTerm(e.term)))
+    glossary.entries.map((e) =>
+      normalizeGlossarySurface(cleanSpeakableTerm(e.term))
+    )
   );
 
   let added = 0;
@@ -119,7 +139,7 @@ function main() {
       .replace(/-{2,}/g, '-');
 
     const term = String(raw.term ?? '').trim();
-    const normHead = normalizeSurface(cleanSpeakableTerm(term));
+    const normHead = normalizeGlossarySurface(cleanSpeakableTerm(term));
 
     if (!id || !KEBAB_RE.test(id)) {
       skipped.push({ id: raw.id, reason: 'invalid id' });
@@ -144,6 +164,19 @@ function main() {
     const sourceModule = String(raw.sourceModule ?? '')
       .trim()
       .replace(/\.md$/i, '');
+    const rawCefr =
+      raw.cefr !== undefined && raw.cefr !== null
+        ? String(raw.cefr).trim()
+        : '';
+
+    if (rawCefr && !isValidCefrLevel(rawCefr)) {
+      skipped.push({
+        id,
+        reason: `invalid cefr "${rawCefr}" (expected one of ${CEFR_LEVELS.join(', ')})`,
+      });
+      continue;
+    }
+    const cefr = rawCefr ? rawCefr.toUpperCase() : '';
 
     if (
       !term ||
@@ -165,10 +198,10 @@ function main() {
       continue;
     }
 
-    const re = buildBoundaryRegex([
-      ...forms,
-      cleanSpeakableTerm(term),
-    ]);
+    const re = buildGlossaryBoundaryRegex(
+      collectEntrySurfaces({ term, forms }),
+      'i'
+    );
     const mdText = mdByStem.get(sourceModule);
     if (!re || !re.test(mdText)) {
       skipped.push({
@@ -183,7 +216,7 @@ function main() {
       term,
       forms,
       pos,
-      ...(raw.cefr ? { cefr: String(raw.cefr).trim() } : {}),
+      ...(cefr ? { cefr } : {}),
       ...(raw.register ? { register: String(raw.register).trim() } : {}),
       domain,
       ukIpa,
@@ -216,6 +249,10 @@ function main() {
   console.log(
     JSON.stringify({
       folder,
+      resolvedFolder: path
+        .relative(VAULTS_DIR, folderDir)
+        .split(path.sep)
+        .join('/'),
       added,
       skippedCount: skipped.length,
       skipped: skipped.slice(0, 10),

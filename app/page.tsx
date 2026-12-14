@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Yongjin Huang — Software Engineer',
+        alt: SITE_NAME,
       },
     ],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: meta.homeTitle,
     description: meta.homeDescription,
-    images: [{ url: OG_IMAGE, alt: 'Yongjin Huang — Software Engineer' }],
+    images: [{ url: OG_IMAGE, alt: SITE_NAME }],
   },
 };
 

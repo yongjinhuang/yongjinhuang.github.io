@@ -1,10 +1,7 @@
 {
   "nav": {
-    "about": "About",
     "skills": "Skills",
-    "experience": "Experience",
-    "education": "Education",
-    "contact": "Contact"
+    "experience": "Experience"
   },
   "intro": {
     "title": "About Me",
@@ -78,6 +75,7 @@
   "experience": {
     "title": "Work Experience",
     "tagline": "My Journey",
+    "currentBadge": "Current",
     "company": {
       "cognizant": {
         "techStack": "Python / FastAPI, AI Agents / LLM, LangChain, TypeScript / React, PostgreSQL, Redis, AWS S3, OpenTelemetry, K8s",
@@ -143,7 +141,7 @@
         "position": "Software Engineer",
         "period": "Jul 2017 - Aug 2019",
         "responsibilities": [
-          "Built and launched CodeHubEdge middleware for third-party service integration",
+          "Built and launched `CodeHubEdge` middleware for third-party service integration",
           "Optimized repository operations (create, commit, etc.), improving efficiency by **30%**",
           "Studied GitLab source code and published [technical blog posts](https://juejin.cn/post/6844903860033552391)"
         ]

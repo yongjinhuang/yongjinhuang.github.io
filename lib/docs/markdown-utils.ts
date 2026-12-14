@@ -1,5 +1,12 @@
 import { isValidElement, type ReactNode } from 'react';
-import type { SearchHeadingItem } from '@/types';
+import type {
+  DocFileKind,
+  InterviewFileMeta,
+  InterviewMetaCategory,
+  SearchHeadingItem,
+  VaultManifestPayload,
+  VaultMetaData,
+} from '@/types';
 
 export const ESCAPED_DOLLAR_TOKEN = 'KATEXESCAPEDDOLLAR';
 
@@ -45,9 +52,10 @@ export function normalizeMarkdownMath(markdown: string): string {
     ) => {
       const idx = placeholders.length;
       if (math) {
+        // Repair literal tab characters produced when JSON-unescaped `\t` corrupts LaTeX `\times` or `\text{`.
         const repaired = math
-          .replace(/\times\b/g, '\\times')
-          .replace(/\text\{/g, '\\text{')
+          .replace(/\u0009imes\b/g, '\\times')
+          .replace(/\u0009ext\{/g, '\\text{')
           .replace(/\\\$/g, ESCAPED_DOLLAR_TOKEN);
         placeholders.push(repaired);
       } else {
@@ -92,12 +100,19 @@ export function slugify(text: string): string {
     .trim();
 }
 
-export function buildHeadingIdMap(
+export interface ParsedMarkdownHeading {
+  readonly line: number;
+  readonly level: number;
+  readonly text: string;
+  readonly slug: string;
+}
+
+export function parseMarkdownHeadings(
   markdown: string
-): ReadonlyMap<number, string> {
+): readonly ParsedMarkdownHeading[] {
   const lines = markdown.split('\n');
   const counts = new Map<string, number>();
-  const lineToId = new Map<number, string>();
+  const headings: ParsedMarkdownHeading[] = [];
   let openFence: string | null = null;
 
   for (let i = 0; i < lines.length; i++) {
@@ -110,13 +125,29 @@ export function buildHeadingIdMap(
 
     const match = /^(#{1,6})\s+(.+)$/.exec(line);
     if (match) {
+      const text = stripMarkdownFormatting(match[2]);
       const base = slugify(match[2]) || 'heading';
       const count = counts.get(base) ?? 0;
       counts.set(base, count + 1);
-      lineToId.set(i + 1, count === 0 ? base : `${base}-${count}`);
+      headings.push({
+        line: i + 1,
+        level: match[1].length,
+        text,
+        slug: count === 0 ? base : `${base}-${count}`,
+      });
     }
   }
 
+  return headings;
+}
+
+export function buildHeadingIdMap(
+  markdown: string
+): ReadonlyMap<number, string> {
+  const lineToId = new Map<number, string>();
+  for (const heading of parseMarkdownHeadings(markdown)) {
+    lineToId.set(heading.line, heading.slug);
+  }
   return lineToId;
 }
 
@@ -173,33 +204,40 @@ export function computeReadingStats(markdown: string): {
 export function extractHeadings(
   markdown: string
 ): readonly SearchHeadingItem[] {
-  const lines = markdown.split('\n');
-  const headingIdMap = buildHeadingIdMap(markdown);
   const headings: SearchHeadingItem[] = [];
-  let openFence: string | null = null;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const nextFence = nextCodeFenceState(openFence, line);
-    if (nextFence !== openFence || openFence !== null) {
-      openFence = nextFence;
-      continue;
-    }
-
-    const match = /^(#{1,6})\s+(.+)$/.exec(line);
-    if (match) {
-      const text = stripMarkdownFormatting(match[2]);
-      if (text) {
-        headings.push({
-          level: match[1].length,
-          text,
-          slug: headingIdMap.get(i + 1) ?? 'heading',
-        });
-      }
+  for (const heading of parseMarkdownHeadings(markdown)) {
+    if (heading.text) {
+      headings.push({
+        level: heading.level,
+        text: heading.text,
+        slug: heading.slug,
+      });
     }
   }
-
   return headings;
+}
+
+const MAX_CODE_BLOCK_SEARCH_TOKENS = 120;
+const CODE_SEARCH_TOKEN_RE = /[A-Za-z_][A-Za-z0-9_.:/-]{2,}|[㐀-䶿一-鿿]{2,}/g;
+
+function extractCodeBlockSearchTokens(code: string): string {
+  const seen = new Set<string>();
+  const tokens: string[] = [];
+  CODE_SEARCH_TOKEN_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = CODE_SEARCH_TOKEN_RE.exec(code)) !== null) {
+    const cleaned = match[0].replace(/[.:/-]+$/, '');
+    if (cleaned.length < 2) continue;
+    if (/^[A-Za-z_]/.test(cleaned) && cleaned.length < 3) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tokens.push(cleaned);
+    if (tokens.length >= MAX_CODE_BLOCK_SEARCH_TOKENS) break;
+  }
+
+  return tokens.join(' ');
 }
 
 export function extractSearchablePlainText(markdown: string): string {
@@ -211,7 +249,11 @@ export function extractSearchablePlainText(markdown: string): string {
         ` ${extractHtmlPlainText(htmlBody)} `
     )
     .replace(/(`{3,})(?:mermaid|sequence|flowchart|graph)[\s\S]*?\1/g, ' ')
-    .replace(/(`{3,})[^\n]*\n([\s\S]*?)\1/g, ' $2 ')
+    .replace(
+      /(`{3,})([^\n]*)\n([\s\S]*?)\1/g,
+      (_, _ticks: string, info: string, codeBody: string) =>
+        ` ${extractCodeBlockSearchTokens(`${info}\n${codeBody}`)} `
+    )
     .replace(/^\|[\s:-]+\|$/gm, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1 ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1 ')
@@ -414,10 +456,7 @@ export function resolveRelativeDocLink(
   if (stack.length >= 2 && (!knownVaults || knownVaults.includes(stack[0]))) {
     const targetVault = stack[0];
     const rest = stack.slice(1).join('/');
-    const targetSlug =
-      stack.length === 2 && targetVault === 'blog'
-        ? `${targetVault}/${rest}`
-        : rest;
+    const targetSlug = stack.length === 2 ? `${targetVault}/${rest}` : rest;
     return {
       kind: 'doc',
       vault: targetVault,
@@ -432,4 +471,55 @@ export function resolveRelativeDocLink(
     slug: stack.join('/'),
     hash: decodeHashSlug(rawHash),
   };
+}
+
+export function hydrateVaultManifest(
+  payload: VaultManifestPayload
+): VaultMetaData {
+  const { vault } = payload;
+  const files: InterviewFileMeta[] = [];
+  const categories: InterviewMetaCategory[] = payload.categories.map((cat) => {
+    const isTopLevel = cat.n === vault;
+    const categoryPrefix = `${cat.n}/`;
+    const catFiles: InterviewFileMeta[] = cat.files.map((wire) => {
+      const kind: DocFileKind =
+        wire.k === 'h' ? 'html' : wire.k === 'g' ? 'glossary' : 'markdown';
+      const slugBase = wire.s.startsWith(categoryPrefix)
+        ? wire.s.slice(categoryPrefix.length)
+        : (wire.s.split('/').pop() ?? wire.s);
+      const canonicalFilename =
+        kind === 'glossary'
+          ? 'glossary.json'
+          : kind === 'html'
+            ? `${slugBase}.html`
+            : `${slugBase}.md`;
+      const filename = wire.f ?? canonicalFilename;
+      const publicPath =
+        wire.p ??
+        (isTopLevel
+          ? `/vaults/${vault}/${filename}`
+          : `/vaults/${vault}/${cat.n}/${filename}`);
+
+      const meta: InterviewFileMeta = {
+        slug: wire.s,
+        filename,
+        title: wire.t,
+        category: cat.n,
+        publicPath,
+        wordCount: wire.w,
+        readingMinutes: wire.r,
+        kind,
+      };
+      files.push(meta);
+      return meta;
+    });
+
+    return {
+      name: cat.n,
+      label: cat.l,
+      files: catFiles,
+    };
+  });
+
+  return { categories, files };
 }

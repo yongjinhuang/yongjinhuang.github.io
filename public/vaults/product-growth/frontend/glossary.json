@@ -780,21 +780,21 @@
       "sourceModule": "10-TESTING-FRONTEND"
     },
     {
-      "id": "gracefully",
-      "term": "gracefully",
+      "id": "flaky",
+      "term": "flaky",
       "forms": [
-        "gracefully"
+        "flaky"
       ],
-      "pos": "adverb",
+      "pos": "adjective",
       "cefr": "C1",
-      "register": "computing",
+      "register": "informal",
       "domain": "Testing & Quality Assurance",
-      "ukIpa": "/ˈɡreɪs.fəl.i/",
-      "usIpa": "/ˈɡreɪs.fəl.i/",
-      "enDef": "in a controlled, resilient manner that degrades cleanly or recovers without crashing when an error occurs",
-      "zhDef": "优雅地；平稳地（在发生异常时避免崩溃并保持可控降级状态）",
-      "example": "Error boundaries allow a broken widget to fail gracefully while keeping the rest of the dashboard usable.",
-      "docQuote": "it('handles server error gracefully', async () => {",
+      "ukIpa": "/ˈfleɪ.ki/",
+      "usIpa": "/ˈfleɪ.ki/",
+      "enDef": "unpredictable and unreliable, passing or failing inconsistently across identical runs due to timing or shared-state issues",
+      "zhDef": "不稳定的；时好时坏的（测试因异步竞态或状态泄漏而偶发失败的）",
+      "example": "Leaving unresolved timers behind after a component unmounts produces flaky tests in CI.",
+      "docQuote": "If your component starts async operations (fetches, timers), make sure they complete or are cleaned up before the test ends. Otherwise you get \"act\" warnings and flaky tests.",
       "sourceModule": "10-TESTING-FRONTEND"
     },
     {

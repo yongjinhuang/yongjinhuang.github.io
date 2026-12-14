@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { BASE_URL, OG_IMAGE, SITE_NAME } from '@/lib/seo';
+import { ThemeProvider, ColorSchemeProvider } from '@/components/theme';
+import { COLOR_SCHEME_NAMES, STORAGE_KEY } from '@/lib/color-schemes';
+import { BASE_URL, META, OG_IMAGE, SITE_NAME } from '@/lib/seo';
 import './globals.css';
+
+const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem('theme');var d=t==='light'?'light':t==='dark'?'dark':t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'dark';r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d;var s=${JSON.stringify(COLOR_SCHEME_NAMES)};var c=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var a=c&&c!=='auto'&&s.indexOf(c)!==-1?c:s[new Date().getHours()%s.length];r.setAttribute('data-color-scheme',a);}catch(e){}})();`;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -11,17 +15,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Yongjin Huang — Software Engineer',
+    default: META.en.homeTitle,
     template: '%s | Yongjin Huang',
   },
-  description:
-    'Web software engineer with experience at Shopee, Huawei & startups. Go, TypeScript, Python, React, distributed systems.',
+  description: META.en.homeDescription,
   keywords: [
     'Yongjin Huang',
     'software engineer',
-    'web software engineer',
+    'full-stack engineer',
+    'AI platform engineer',
+    'Cognizant',
     'Shopee',
     'Huawei',
+    'Python',
     'Java',
     'Go',
     'TypeScript',
@@ -37,7 +43,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Yongjin Huang — Software Engineer',
+        alt: SITE_NAME,
       },
     ],
   },
@@ -52,7 +58,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
+      </head>
+      <body>
+        <ThemeProvider defaultTheme="dark" disableTransitionOnChange>
+          <ColorSchemeProvider>{children}</ColorSchemeProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

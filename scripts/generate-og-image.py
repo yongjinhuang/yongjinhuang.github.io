@@ -16,8 +16,8 @@ BASE = os.path.join(SCRIPT_DIR, "..", "public")
 
 # --- Config (edit these) ---
 NAME = "Yongjin Huang"
-TITLE = "Software Engineer"
-COMPANIES = "Shopee  ·  Huawei  ·  Tarro  ·  WildData"
+TITLE = "Full-Stack & AI Platform Engineer"
+COMPANIES = "Cognizant  ·  Shopee  ·  Huawei  ·  Tarro  ·  WildData"
 ABOUT_LINE_1 = "Full-stack engineer passionate about distributed systems,"
 ABOUT_LINE_2 = "cloud architecture, and building products that matter."
 URL = "yongjinhuang.github.io"

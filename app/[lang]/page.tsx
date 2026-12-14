@@ -1,10 +1,5 @@
 import type { Metadata } from 'next';
-import {
-  i18n,
-  isValidLocale,
-  getTranslations,
-  type Locale,
-} from '@/app/i18n/settings';
+import { i18n, resolveLocale, getTranslations } from '@/app/i18n/settings';
 import { JsonLd, PageTransition } from '@/components/layout';
 import { CollapsibleSection } from '@/components/ui';
 import { Intro, Skills, Experience } from '@/components/sections';
@@ -17,11 +12,11 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang: rawLang } = await params;
-  const lang: Locale = isValidLocale(rawLang) ? rawLang : i18n.defaultLocale;
+  const lang = resolveLocale(rawLang);
   const meta = META[lang] ?? META.en;
 
   return {
-    title: meta.homeTitle,
+    title: { absolute: meta.homeTitle },
     description: meta.homeDescription,
     alternates: {
       canonical: `${BASE_URL}/${lang}`,
@@ -56,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Home({ params }: Props) {
   const { lang: rawLang } = await params;
-  const lang: Locale = isValidLocale(rawLang) ? rawLang : i18n.defaultLocale;
+  const lang = resolveLocale(rawLang);
   const t = await getTranslations(lang);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
@@ -109,7 +104,6 @@ export default async function Home({ params }: Props) {
           intro={t.intro}
           details={t.details}
           education={t.education}
-          translations={t}
           locale={lang}
         />
 

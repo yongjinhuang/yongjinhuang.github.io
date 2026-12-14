@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import {
   useState,
   useCallback,
@@ -18,7 +19,12 @@ import {
   HiEye,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
-import { HtmlSandboxPreview } from './HtmlSandboxPreview';
+import { useCodeBlockPrefs } from './CodeBlockPrefsContext';
+
+const LazyHtmlSandboxPreview = dynamic(
+  () => import('./HtmlSandboxPreview').then((m) => m.HtmlSandboxPreview),
+  { ssr: false }
+);
 
 const COLLAPSE_LINE_THRESHOLD = 42;
 
@@ -33,13 +39,19 @@ interface CodeBlockProps {
 export function CodeBlock({
   language,
   rawCode,
-  defaultWrap = false,
-  defaultLineNumbers = false,
+  defaultWrap,
+  defaultLineNumbers,
   children,
 }: CodeBlockProps) {
+  const { codeWrap, codeLineNumbers } = useCodeBlockPrefs();
+  const effectiveDefaultWrap = defaultWrap ?? codeWrap;
+  const effectiveDefaultLineNumbers = defaultLineNumbers ?? codeLineNumbers;
+
   const [copied, setCopied] = useState(false);
-  const [wrapped, setWrapped] = useState(defaultWrap);
-  const [showLineNumbers, setShowLineNumbers] = useState(defaultLineNumbers);
+  const [wrapped, setWrapped] = useState(effectiveDefaultWrap);
+  const [showLineNumbers, setShowLineNumbers] = useState(
+    effectiveDefaultLineNumbers
+  );
   const [showHtmlPreview, setShowHtmlPreview] = useState(false);
   const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -57,12 +69,12 @@ export function CodeBlock({
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
-    setWrapped(defaultWrap);
-  }, [defaultWrap]);
+    setWrapped(effectiveDefaultWrap);
+  }, [effectiveDefaultWrap]);
 
   useEffect(() => {
-    setShowLineNumbers(defaultLineNumbers);
-  }, [defaultLineNumbers]);
+    setShowLineNumbers(effectiveDefaultLineNumbers);
+  }, [effectiveDefaultLineNumbers]);
 
   useEffect(() => {
     return () => {
@@ -93,7 +105,7 @@ export function CodeBlock({
 
   if (canPreviewHtml && showHtmlPreview) {
     return (
-      <HtmlSandboxPreview
+      <LazyHtmlSandboxPreview
         html={trimmedCode}
         title="HTML Snippet Preview"
         defaultTab="preview"

@@ -56,10 +56,12 @@ export function LanguageSelector() {
     }
   }, []);
 
+  const isZh = activeLocale === 'zh';
+
   return (
     <div
       role="group"
-      aria-label="Language selector"
+      aria-label={isZh ? '语言选择' : 'Language selector'}
       className="inline-flex items-center p-0.5 rounded-lg bg-gray-100 dark:bg-white/5 border-2 border-gray-200 dark:border-white/15"
     >
       {i18n.locales.map((locale) => {
@@ -71,7 +73,13 @@ export function LanguageSelector() {
             onClick={() => handleLanguageChange(locale)}
             aria-pressed={isActive}
             aria-label={
-              locale === 'zh' ? 'Switch to Chinese' : 'Switch to English'
+              locale === 'zh'
+                ? isZh
+                  ? '切换到中文'
+                  : 'Switch to Chinese'
+                : isZh
+                  ? '切换到英文'
+                  : 'Switch to English'
             }
             className={`px-2.5 py-1 rounded-md text-xs font-mono leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
@@ -86,5 +94,3 @@ export function LanguageSelector() {
     </div>
   );
 }
-
-export default LanguageSelector;

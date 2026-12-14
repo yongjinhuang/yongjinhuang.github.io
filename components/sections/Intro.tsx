@@ -1,14 +1,10 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { IconButton } from '@/components/ui';
-import { useColorScheme } from '@/components/theme';
-import { exportResumePdf } from '@/lib/pdf';
-import { formatFullName, isCJK } from '@/lib/utils';
+import { formatFullName } from '@/lib/utils';
 import { ContactLedger } from './ContactLedger';
+import { ResumeDownloadButton } from './ResumeDownloadButton';
 import type {
   IntroTranslations,
   DetailsTranslations,
@@ -20,20 +16,11 @@ interface IntroProps {
   intro: IntroTranslations;
   details: DetailsTranslations;
   education: EducationTranslations;
-  translations: Translations;
+  translations?: Translations;
   locale: string;
 }
 
-export function Intro({
-  intro,
-  details,
-  education,
-  translations,
-  locale,
-}: IntroProps) {
-  const { scheme } = useColorScheme();
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
-  const hasCJKName = isCJK(intro.name.first) || isCJK(intro.name.last);
+export function Intro({ intro, details, education, locale }: IntroProps) {
   const fullName = formatFullName(intro.name.first, intro.name.last);
 
   return (
@@ -47,7 +34,7 @@ export function Intro({
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-gray-900 dark:text-white mb-2 leading-[1.08] text-balance">
-              {hasCJKName ? fullName : `${intro.name.first} ${intro.name.last}`}
+              {fullName}
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl font-bold text-accent mb-3 tracking-[-0.01em] text-balance">
@@ -67,32 +54,7 @@ export function Intro({
                 <span>{intro.hireMe}</span>
               </Link>
 
-              <button
-                type="button"
-                disabled={isGeneratingPdf}
-                aria-busy={isGeneratingPdf}
-                onClick={async () => {
-                  setIsGeneratingPdf(true);
-                  try {
-                    await exportResumePdf(translations, locale, scheme);
-                  } finally {
-                    setIsGeneratingPdf(false);
-                  }
-                }}
-                className="brutal-btn rounded-lg px-4 py-2 text-xs sm:text-sm bg-white dark:bg-surface-dark text-gray-900 dark:text-white border-gray-900 dark:border-white/30 hover:border-accent dark:hover:border-accent hover:text-accent dark:hover:text-accent inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-wait"
-              >
-                <FaDownload
-                  aria-hidden="true"
-                  className={`w-3 h-3 ${isGeneratingPdf ? 'animate-bounce' : ''}`}
-                />
-                <span>
-                  {isGeneratingPdf
-                    ? locale === 'zh'
-                      ? '正在生成…'
-                      : 'Generating…'
-                    : intro.viewResume}
-                </span>
-              </button>
+              <ResumeDownloadButton label={intro.viewResume} locale={locale} />
 
               <div className="h-5 w-px bg-gray-200 dark:bg-white/10 mx-1 hidden sm:block" />
 

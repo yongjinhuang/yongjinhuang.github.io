@@ -1,10 +1,9 @@
-import type { SearchHeadingItem } from '@/types';
 import {
-  buildHeadingIdMap,
   extractHtmlPlainText,
   nextCodeFenceState,
+  parseMarkdownHeadings,
   stripMarkdownFormatting,
-} from './markdown-utils';
+} from './markdown-utils.ts';
 
 export const KOKORO_VOICES = [
   { id: 'af_heart', label: 'Heart (US · Warm)', lang: 'en-US' },
@@ -98,6 +97,41 @@ function cleanLineForSpeech(raw: string): string {
     .trim();
 }
 
+function splitOversizedClause(clause: string, maxChars: number): string[] {
+  if (clause.length <= maxChars) return [clause];
+  const words = clause.split(/\s+/).filter(Boolean);
+  if (words.length <= 1) {
+    const hardChunks: string[] = [];
+    for (let i = 0; i < clause.length; i += maxChars) {
+      hardChunks.push(clause.slice(i, i + maxChars));
+    }
+    return hardChunks;
+  }
+
+  const out: string[] = [];
+  let buf = '';
+  for (const word of words) {
+    if (word.length > maxChars) {
+      if (buf) {
+        out.push(buf);
+        buf = '';
+      }
+      for (let i = 0; i < word.length; i += maxChars) {
+        out.push(word.slice(i, i + maxChars));
+      }
+      continue;
+    }
+    if (buf && buf.length + 1 + word.length > maxChars) {
+      out.push(buf);
+      buf = word;
+    } else {
+      buf = buf ? `${buf} ${word}` : word;
+    }
+  }
+  if (buf) out.push(buf);
+  return out;
+}
+
 function splitIntoChunks(paragraph: string): string[] {
   if (paragraph.length <= MAX_CHUNK_CHARS) {
     return [paragraph];
@@ -123,7 +157,13 @@ function splitIntoChunks(paragraph: string): string[] {
         .filter(Boolean);
       let subBuf = '';
       for (const sp of subParts) {
-        if (subBuf && subBuf.length + 1 + sp.length > MAX_CHUNK_CHARS) {
+        if (sp.length > MAX_CHUNK_CHARS) {
+          if (subBuf) {
+            chunks.push(subBuf);
+            subBuf = '';
+          }
+          chunks.push(...splitOversizedClause(sp, MAX_CHUNK_CHARS));
+        } else if (subBuf && subBuf.length + 1 + sp.length > MAX_CHUNK_CHARS) {
           chunks.push(subBuf);
           subBuf = sp;
         } else {
@@ -168,8 +208,23 @@ export function extractSpeechSegments(
     });
   }
 
-  const lines = markdown.split('\n');
-  const headingIdMap = buildHeadingIdMap(markdown);
+  let lineOffset = 0;
+  let bodyMarkdown = markdown;
+  const frontmatterMatch = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(
+    markdown
+  );
+  if (frontmatterMatch) {
+    const matched = frontmatterMatch[0];
+    lineOffset = matched.split('\n').length - (matched.endsWith('\n') ? 1 : 0);
+    bodyMarkdown = markdown.slice(matched.length);
+  }
+
+  const headingSlugByLine = new Map<number, string>();
+  for (const heading of parseMarkdownHeadings(bodyMarkdown)) {
+    headingSlugByLine.set(heading.line + lineOffset, heading.slug);
+  }
+
+  const lines = bodyMarkdown.split('\n');
   const rawBlocks: Array<{
     text: string;
     sectionTitle: string;
@@ -182,7 +237,7 @@ export function extractSpeechSegments(
   let currentSectionTitle = '';
   let currentSectionSlug = '';
   let paragraphBuf: string[] = [];
-  let paragraphStartLine = 1;
+  let paragraphStartLine = 1 + lineOffset;
 
   const flushParagraph = () => {
     if (paragraphBuf.length === 0) return;
@@ -200,7 +255,7 @@ export function extractSpeechSegments(
   };
 
   for (let i = 0; i < lines.length; i++) {
-    const lineNum = i + 1;
+    const lineNum = i + 1 + lineOffset;
     const rawLine = lines[i];
     const trimmed = rawLine.trim();
 
@@ -251,16 +306,13 @@ export function extractSpeechSegments(
     const headingMatch = /^(#{1,6})\s+(.+)$/.exec(rawLine);
     if (headingMatch) {
       flushParagraph();
-      const headingInfo: SearchHeadingItem = {
-        level: headingMatch[1].length,
-        text: cleanLineForSpeech(headingMatch[2]),
-        slug: headingIdMap.get(lineNum) ?? '',
-      };
-      if (headingInfo.text) {
-        currentSectionTitle = headingInfo.text;
-        currentSectionSlug = headingInfo.slug;
+      const headingText = cleanLineForSpeech(headingMatch[2]);
+      const headingSlug = headingSlugByLine.get(lineNum) ?? '';
+      if (headingText) {
+        currentSectionTitle = headingText;
+        currentSectionSlug = headingSlug;
         rawBlocks.push({
-          text: `${headingInfo.text}.`,
+          text: `${headingText}.`,
           sectionTitle: currentSectionTitle,
           sectionSlug: currentSectionSlug,
           startLine: lineNum,
@@ -332,42 +384,50 @@ export function findBestSpeechSegmentIndex(
     (p): p is string => Boolean(p && p.length >= 3)
   );
 
+  const lowerSegments = segments.map((s) => s.text.toLowerCase());
+  const hasTargetLine =
+    typeof query.startLine === 'number' && query.startLine > 0;
+  const targetLine = hasTargetLine ? (query.startLine as number) : 0;
+
   for (const probe of probes) {
-    if (typeof query.startLine === 'number' && query.startLine > 0) {
-      const targetLine = query.startLine;
-      const nearby = segments.find(
-        (s) =>
-          Math.abs(s.startLine - targetLine) <= 15 &&
-          s.text.toLowerCase().includes(probe)
-      );
-      if (nearby) return nearby.index;
+    if (hasTargetLine) {
+      for (let i = 0; i < segments.length; i++) {
+        if (
+          Math.abs(segments[i].startLine - targetLine) <= 15 &&
+          lowerSegments[i].includes(probe)
+        ) {
+          return segments[i].index;
+        }
+      }
     }
 
-    const anyTextMatch = segments.find((s) =>
-      s.text.toLowerCase().includes(probe)
-    );
-    if (anyTextMatch) return anyTextMatch.index;
+    for (let i = 0; i < segments.length; i++) {
+      if (lowerSegments[i].includes(probe)) {
+        return segments[i].index;
+      }
+    }
   }
 
   const firstWords = cleanedRaw.split(/\s+/).slice(0, 4).join(' ');
   if (firstWords.length >= 4) {
-    if (typeof query.startLine === 'number' && query.startLine > 0) {
-      const targetLine = query.startLine;
-      const nearbyPrefix = segments.find(
-        (s) =>
-          Math.abs(s.startLine - targetLine) <= 15 &&
-          s.text.toLowerCase().includes(firstWords)
-      );
-      if (nearbyPrefix) return nearbyPrefix.index;
+    if (hasTargetLine) {
+      for (let i = 0; i < segments.length; i++) {
+        if (
+          Math.abs(segments[i].startLine - targetLine) <= 15 &&
+          lowerSegments[i].includes(firstWords)
+        ) {
+          return segments[i].index;
+        }
+      }
     }
-    const prefixMatch = segments.find((s) =>
-      s.text.toLowerCase().includes(firstWords)
-    );
-    if (prefixMatch) return prefixMatch.index;
+    for (let i = 0; i < segments.length; i++) {
+      if (lowerSegments[i].includes(firstWords)) {
+        return segments[i].index;
+      }
+    }
   }
 
-  if (typeof query.startLine === 'number' && query.startLine > 0) {
-    const targetLine = query.startLine;
+  if (hasTargetLine) {
     const atOrAfter = segments.find((s) => s.startLine >= targetLine);
     if (atOrAfter) return atOrAfter.index;
     return segments[segments.length - 1].index;

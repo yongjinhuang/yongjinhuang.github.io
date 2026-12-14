@@ -3,43 +3,40 @@
 import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import { fetchDocContent, getCachedDocContent } from './content-loader';
 import { findFolderGlossaryMeta, parseFolderGlossary } from './glossary-utils';
+import { LruCache } from './lru-cache';
 
 export { findFolderGlossaryMeta };
 
-const MAX_GLOSSARY_CACHE_ENTRIES = 40;
-const glossaryCache = new Map<string, FolderGlossary>();
+const MAX_GLOSSARY_CACHE_ENTRIES = 48;
+const INVALID_GLOSSARY = Symbol('INVALID_GLOSSARY');
+
+type CachedGlossaryEntry = FolderGlossary | typeof INVALID_GLOSSARY;
+
+const glossaryCache = new LruCache<string, CachedGlossaryEntry>(
+  MAX_GLOSSARY_CACHE_ENTRIES
+);
 const inflightGlossaries = new Map<string, Promise<FolderGlossary | null>>();
 
 function makeGlossaryKey(vault: string, category: string): string {
   return `${vault}:${category}`;
 }
 
-function setBoundedGlossaryCache(key: string, value: FolderGlossary): void {
-  if (glossaryCache.has(key)) {
-    glossaryCache.delete(key);
-  } else if (glossaryCache.size >= MAX_GLOSSARY_CACHE_ENTRIES) {
-    const oldest = glossaryCache.keys().next().value;
-    if (oldest) glossaryCache.delete(oldest);
-  }
-  glossaryCache.set(key, value);
-}
-
 export function getCachedFolderGlossary(
   vault: string,
-  category: string
+  category: string,
+  slug?: string
 ): FolderGlossary | null {
   if (!vault || !category) return null;
   const key = makeGlossaryKey(vault, category);
   const cached = glossaryCache.get(key);
+  if (cached === INVALID_GLOSSARY) return null;
   if (cached) return cached;
 
-  const rawCached = getCachedDocContent(vault, `${category}/glossary`);
-  if (rawCached) {
+  const rawCached = getCachedDocContent(vault, slug ?? `${category}/glossary`);
+  if (rawCached !== undefined) {
     const parsed = parseFolderGlossary(rawCached, category);
-    if (parsed) {
-      setBoundedGlossaryCache(key, parsed);
-      return parsed;
-    }
+    glossaryCache.set(key, parsed ?? INVALID_GLOSSARY);
+    return parsed;
   }
 
   return null;
@@ -57,12 +54,27 @@ export async function loadFolderGlossary(
     return null;
   }
 
-  const cached = getCachedFolderGlossary(vault, category);
-  if (cached) {
-    return cached;
+  const key = makeGlossaryKey(vault, category);
+  const cachedEntry = glossaryCache.get(key);
+  if (cachedEntry === INVALID_GLOSSARY) {
+    return null;
+  }
+  if (cachedEntry) {
+    return cachedEntry;
   }
 
-  const key = makeGlossaryKey(vault, category);
+  const fromDocCache = getCachedFolderGlossary(
+    vault,
+    category,
+    glossaryMeta.slug
+  );
+  if (fromDocCache) {
+    return fromDocCache;
+  }
+  if (glossaryCache.get(key) === INVALID_GLOSSARY) {
+    return null;
+  }
+
   const existing = inflightGlossaries.get(key);
   if (existing) {
     return existing;
@@ -71,9 +83,7 @@ export async function loadFolderGlossary(
   const promise = fetchDocContent(vault, glossaryMeta)
     .then((rawJson) => {
       const parsed = parseFolderGlossary(rawJson, category);
-      if (parsed) {
-        setBoundedGlossaryCache(key, parsed);
-      }
+      glossaryCache.set(key, parsed ?? INVALID_GLOSSARY);
       return parsed;
     })
     .catch(() => null)
@@ -83,4 +93,21 @@ export async function loadFolderGlossary(
 
   inflightGlossaries.set(key, promise);
   return promise;
+}
+
+export function prefetchFolderGlossary(
+  vault: string,
+  category: string,
+  files: readonly InterviewFileMeta[]
+): void {
+  if (!vault || !category) return;
+  const glossaryMeta = findFolderGlossaryMeta(files, category);
+  if (!glossaryMeta) return;
+
+  const key = makeGlossaryKey(vault, category);
+  if (glossaryCache.has(key) || inflightGlossaries.has(key)) return;
+
+  void loadFolderGlossary(vault, category, files).catch(() => {
+    // Silent background prefetch failure
+  });
 }

@@ -3,8 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
 import { LanguageSelector } from './LanguageSelector';
 import type { NavTranslations } from '@/types';
@@ -26,9 +25,9 @@ export function Navbar({ nav }: NavbarProps) {
   const isHomePage = segments.length <= 1;
 
   const [activeSection, setActiveSection] = useState<string>('');
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const sectionPrefix = isHomePage ? '' : `/${lang}`;
 
@@ -45,22 +44,38 @@ export function Navbar({ nav }: NavbarProps) {
     },
   ];
 
-  // Track top scroll progress bar
+  // Track top scroll progress bar without React re-renders
   useEffect(() => {
+    let rafId = 0;
+
     const updateScrollProgress = () => {
+      rafId = 0;
+      const el = progressBarRef.current;
+      if (!el) return;
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        docHeight > 0
-          ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
-          : 0;
-      setScrollProgress(progress);
+      const ratio =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      el.style.transform = `scaleX(${ratio})`;
+    };
+
+    const handleScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateScrollProgress);
+      }
     };
 
     updateScrollProgress();
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    return () => window.removeEventListener('scroll', updateScrollProgress);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   // Scroll-spy for home page sections
@@ -127,15 +142,16 @@ export function Navbar({ nav }: NavbarProps) {
       className="fixed w-full top-0 z-50 transition-colors duration-300"
     >
       <div ref={navRef} className="max-w-6xl mx-auto px-4 sm:px-6 pt-3 md:pt-4">
-        <div className="glass-card glass-card-static rounded-xl hover:!translate-x-0 hover:!translate-y-0 relative px-4 py-2.5 md:px-5 md:py-3">
+        <div className="glass-card glass-card-static rounded-xl relative px-4 py-2.5 md:px-5 md:py-3">
           {/* Top Scroll Progress Bar */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rounded-t-xl overflow-hidden"
           >
             <div
-              className="h-full bg-accent transition-transform duration-150 ease-out origin-left"
-              style={{ transform: `scaleX(${scrollProgress / 100})` }}
+              ref={progressBarRef}
+              className="h-full bg-accent origin-left will-change-transform"
+              style={{ transform: 'scaleX(0)' }}
             />
           </div>
 
@@ -188,16 +204,20 @@ export function Navbar({ nav }: NavbarProps) {
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
                   className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200"
                   aria-label={
-                    mobileMenuOpen
-                      ? 'Close navigation menu'
-                      : 'Open navigation menu'
+                    lang === 'zh'
+                      ? mobileMenuOpen
+                        ? '关闭导航菜单'
+                        : '打开导航菜单'
+                      : mobileMenuOpen
+                        ? 'Close navigation menu'
+                        : 'Open navigation menu'
                   }
                   aria-expanded={mobileMenuOpen}
                 >
                   {mobileMenuOpen ? (
-                    <XMarkIcon aria-hidden="true" className="h-5 w-5" />
+                    <HiOutlineXMark aria-hidden="true" className="h-5 w-5" />
                   ) : (
-                    <Bars3Icon aria-hidden="true" className="h-5 w-5" />
+                    <HiOutlineBars3 aria-hidden="true" className="h-5 w-5" />
                   )}
                 </button>
               </div>
@@ -205,44 +225,43 @@ export function Navbar({ nav }: NavbarProps) {
           </div>
 
           {/* Mobile Dropdown Menu */}
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="md:hidden overflow-hidden overscroll-contain"
-              >
-                <div className="pt-3 mt-3 border-t border-gray-200 dark:border-white/10 flex flex-col gap-1">
-                  {navItems.map((item) => {
-                    const isActive = isHomePage && activeSection === item.id;
+          <div
+            inert={!mobileMenuOpen || undefined}
+            className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+              mobileMenuOpen
+                ? 'grid-rows-[1fr] opacity-100'
+                : 'grid-rows-[0fr] opacity-0'
+            }`}
+          >
+            <div className="overflow-hidden overscroll-contain">
+              <div className="pt-3 mt-3 border-t border-gray-200 dark:border-white/10 flex flex-col gap-1">
+                {navItems.map((item) => {
+                  const isActive = isHomePage && activeSection === item.id;
 
-                    return (
-                      <Link
-                        key={item.id}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                          isActive
-                            ? 'bg-accent/15 text-accent'
-                            : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="w-2 h-2 rounded-full bg-accent"
-                          />
-                        )}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                        isActive
+                          ? 'bg-accent/15 text-accent'
+                          : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full bg-accent"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </nav>

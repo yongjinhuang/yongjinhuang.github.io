@@ -23,14 +23,13 @@ const eslintConfig = [
     },
   },
   {
-    ignores: [
-      '.next/**',
-      'out/**',
-      'build/**',
-      'node_modules/**',
-      'public/**',
-      'scripts/**',
-    ],
+    files: ['scripts/**/*.{js,mjs}'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
+    ignores: ['.next/**', 'out/**', 'build/**', 'node_modules/**', 'public/**'],
   },
 ];
 

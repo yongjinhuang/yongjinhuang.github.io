@@ -17,17 +17,20 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import {
+  DOCS_STORAGE_KEYS,
   KOKORO_VOICES,
+  LruCache,
   extractSpeechSegments,
   findBestSpeechSegmentIndex,
   registerWarmKokoroSynthesizer,
   type KokoroVoiceId,
 } from '@/lib/docs';
+import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 
 type TtsEngine = 'kokoro' | 'browser';
 
-const TTS_PREFS_KEY = 'docs-tts-prefs-v1';
 const SPEED_OPTIONS = [0.85, 1, 1.15, 1.25, 1.5] as const;
+const CHUNK_BLOB_CACHE_MAX = 16;
 const SHORT_CLIP_CACHE_MAX = 48;
 
 interface StoredTtsPrefs {
@@ -114,6 +117,7 @@ export async function synthesizeKokoroShortClip(
     });
   })
     .then((blobUrl) => {
+      if (!blobUrl) return null;
       setShortClipCacheEntry(cacheKey, blobUrl);
       return activePlayerBusy ? null : blobUrl;
     })
@@ -157,6 +161,15 @@ function getOrCreateKokoroWorker(): Worker {
       return;
     }
 
+    if (data.type === 'chunk-empty' && typeof data.requestId === 'string') {
+      const pending = pendingWorkerRequests.get(data.requestId);
+      if (pending) {
+        pendingWorkerRequests.delete(data.requestId);
+        pending.resolve('');
+      }
+      return;
+    }
+
     if (data.type === 'chunk-error' && typeof data.requestId === 'string') {
       const pending = pendingWorkerRequests.get(data.requestId);
       if (pending) {
@@ -189,6 +202,25 @@ function getOrCreateKokoroWorker(): Worker {
       listener(data);
     }
   });
+
+  const handleWorkerCrash = () => {
+    worker.terminate();
+    if (sharedWorker === worker) {
+      sharedWorker = null;
+      sharedModelReady = false;
+    }
+    const crashMsg = 'Kokoro worker crashed — try Browser TTS mode';
+    for (const [, req] of pendingWorkerRequests) {
+      req.reject(new Error(crashMsg));
+    }
+    pendingWorkerRequests.clear();
+    for (const listener of workerListeners) {
+      listener({ type: 'init-error', error: crashMsg });
+    }
+  };
+
+  worker.addEventListener('error', handleWorkerCrash);
+  worker.addEventListener('messageerror', handleWorkerCrash);
 
   sharedWorker = worker;
   return worker;
@@ -249,14 +281,32 @@ export function DocsAudioPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pausedSegmentRef = useRef<number | null>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
-  const chunkBlobUrlsRef = useRef<Map<string, string>>(new Map());
+  const settingsTriggerRef = useRef<HTMLButtonElement>(null);
+  const chunkBlobUrlsRef = useRef<LruCache<string, string> | null>(null);
   const inflightChunksRef = useRef<Map<string, Promise<string>>>(new Map());
+  const mountedRef = useRef(true);
+  const cacheGenerationRef = useRef(0);
+  const pendingVoiceResumeRef = useRef<number | null>(null);
   const playTokenRef = useRef(0);
   const sessionIdRef = useRef(workerSessionCounter);
   const playerActiveRef = useRef(false);
   const speedRef = useRef(speed);
   const playNextRef = useRef<((idx: number) => Promise<void>) | null>(null);
   const handledSeekIdRef = useRef<number>(0);
+
+  const getChunkBlobCache = useCallback(() => {
+    if (!chunkBlobUrlsRef.current) {
+      chunkBlobUrlsRef.current = new LruCache<string, string>(
+        CHUNK_BLOB_CACHE_MAX,
+        (_key, url) => {
+          if (url && url !== audioRef.current?.src) {
+            URL.revokeObjectURL(url);
+          }
+        }
+      );
+    }
+    return chunkBlobUrlsRef.current;
+  }, []);
 
   useEffect(() => {
     registerWarmKokoroSynthesizer(synthesizeKokoroShortClip);
@@ -280,7 +330,7 @@ export function DocsAudioPlayer({
   // Hydrate saved TTS preferences
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(TTS_PREFS_KEY);
+      const raw = window.localStorage.getItem(DOCS_STORAGE_KEYS.ttsPrefs);
       if (raw) {
         const parsed = JSON.parse(raw) as StoredTtsPrefs;
         if (parsed.engine === 'kokoro' || parsed.engine === 'browser') {
@@ -318,7 +368,10 @@ export function DocsAudioPlayer({
           speed: next.speed ?? speed,
           followAlong: next.followAlong ?? followAlong,
         };
-        window.localStorage.setItem(TTS_PREFS_KEY, JSON.stringify(payload));
+        window.localStorage.setItem(
+          DOCS_STORAGE_KEYS.ttsPrefs,
+          JSON.stringify(payload)
+        );
       } catch {
         // Ignore storage errors
       }
@@ -327,10 +380,8 @@ export function DocsAudioPlayer({
   );
 
   const revokeAllCachedUrls = useCallback(() => {
-    for (const url of chunkBlobUrlsRef.current.values()) {
-      URL.revokeObjectURL(url);
-    }
-    chunkBlobUrlsRef.current.clear();
+    cacheGenerationRef.current += 1;
+    chunkBlobUrlsRef.current?.clear();
     inflightChunksRef.current.clear();
   }, []);
 
@@ -340,6 +391,7 @@ export function DocsAudioPlayer({
     activePlayerBusy = false;
     playTokenRef.current += 1;
     pausedSegmentRef.current = null;
+    pendingVoiceResumeRef.current = null;
 
     if (wasPlayerActive) {
       workerSessionCounter += 1;
@@ -371,19 +423,28 @@ export function DocsAudioPlayer({
   }, []);
 
   const pausePlayback = useCallback(() => {
-    playTokenRef.current += 1;
     activePlayerBusy = false;
-    pausedSegmentRef.current = currentIndex;
-    if (audioRef.current && !audioRef.current.paused) {
-      audioRef.current.pause();
-    }
-    if (
+    const audioPlaying = Boolean(
+      audioRef.current && !audioRef.current.paused && audioRef.current.src
+    );
+    const speechSpeaking =
       typeof window !== 'undefined' &&
       'speechSynthesis' in window &&
-      window.speechSynthesis.speaking
-    ) {
-      window.speechSynthesis.pause();
+      window.speechSynthesis.speaking;
+
+    if (audioPlaying || speechSpeaking) {
+      pausedSegmentRef.current = currentIndex;
+      if (audioPlaying && audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (speechSpeaking) {
+        window.speechSynthesis.pause();
+      }
+    } else {
+      playTokenRef.current += 1;
+      pausedSegmentRef.current = null;
     }
+
     setIsPlaying(false);
     setIsSynthesizing(false);
   }, [currentIndex]);
@@ -452,15 +513,11 @@ export function DocsAudioPlayer({
   useEffect(() => {
     if (!isOpen) {
       stopPlayback();
+      revokeAllCachedUrls();
       setCurrentIndex(0);
       setErrorMsg(null);
     }
-  }, [isOpen, stopPlayback]);
-
-  // Clear cached audio blobs when voice changes
-  useEffect(() => {
-    revokeAllCachedUrls();
-  }, [voice, revokeAllCachedUrls]);
+  }, [isOpen, stopPlayback, revokeAllCachedUrls]);
 
   // Update HTMLAudioElement playbackRate live when speed changes
   useEffect(() => {
@@ -470,23 +527,20 @@ export function DocsAudioPlayer({
     }
   }, [speed]);
 
-  // Close settings popover on outside click
-  useEffect(() => {
-    if (!settingsOpen) return;
-    const handleOutside = (e: PointerEvent) => {
-      if (
-        settingsRef.current &&
-        !settingsRef.current.contains(e.target as Node)
-      ) {
-        setSettingsOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', handleOutside);
-    return () => document.removeEventListener('pointerdown', handleOutside);
-  }, [settingsOpen]);
+  const closeSettings = useCallback(() => setSettingsOpen(false), []);
+
+  useDismissablePopover({
+    isOpen: settingsOpen,
+    containerRef: settingsRef,
+    triggerRef: settingsTriggerRef,
+    onClose: closeSettings,
+    stopEscapePropagation: true,
+  });
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       stopPlayback();
       revokeAllCachedUrls();
     };
@@ -497,9 +551,10 @@ export function DocsAudioPlayer({
       const seg = segments[segIdx];
       if (!seg) return Promise.reject(new Error('Invalid segment'));
 
+      const cache = getChunkBlobCache();
       const cacheKey = `${docKey}:${voice}:${segIdx}`;
-      const cached = chunkBlobUrlsRef.current.get(cacheKey);
-      if (cached) return Promise.resolve(cached);
+      const cached = cache.get(cacheKey);
+      if (cached !== undefined) return Promise.resolve(cached);
 
       const inflight = inflightChunksRef.current.get(cacheKey);
       if (inflight) return inflight;
@@ -507,6 +562,7 @@ export function DocsAudioPlayer({
       const worker = getOrCreateKokoroWorker();
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
       const requestId = `${sessionIdRef.current}:${cacheKey}:${Math.random().toString(36).slice(2, 8)}`;
+      const gen = cacheGenerationRef.current;
 
       const promise = new Promise<string>((resolve, reject) => {
         pendingWorkerRequests.set(requestId, { resolve, reject });
@@ -520,17 +576,25 @@ export function DocsAudioPlayer({
         });
       })
         .then((blobUrl) => {
-          chunkBlobUrlsRef.current.set(cacheKey, blobUrl);
+          if (!mountedRef.current || gen !== cacheGenerationRef.current) {
+            if (blobUrl) {
+              URL.revokeObjectURL(blobUrl);
+            }
+            throw new Error('Stale audio chunk');
+          }
+          getChunkBlobCache().set(cacheKey, blobUrl);
           return blobUrl;
         })
         .finally(() => {
-          inflightChunksRef.current.delete(cacheKey);
+          if (inflightChunksRef.current.get(cacheKey) === promise) {
+            inflightChunksRef.current.delete(cacheKey);
+          }
         });
 
       inflightChunksRef.current.set(cacheKey, promise);
       return promise;
     },
-    [segments, docKey, voice]
+    [segments, docKey, voice, getChunkBlobCache]
   );
 
   const playFromIndex = useCallback(
@@ -618,6 +682,15 @@ export function DocsAudioPlayer({
         if (playTokenRef.current !== myToken) return;
         setIsSynthesizing(false);
 
+        if (!blobUrl) {
+          if (idx + 1 < segments.length) {
+            void playNextRef.current?.(idx + 1);
+          } else {
+            setIsPlaying(false);
+          }
+          return;
+        }
+
         const audio = audioRef.current;
         if (!audio) return;
         audio.src = blobUrl;
@@ -648,6 +721,16 @@ export function DocsAudioPlayer({
   useEffect(() => {
     playNextRef.current = playFromIndex;
   }, [playFromIndex]);
+
+  // Clear cached audio blobs when voice changes and resume with the fresh voice if requested
+  useEffect(() => {
+    revokeAllCachedUrls();
+    const resumeIdx = pendingVoiceResumeRef.current;
+    if (resumeIdx !== null) {
+      pendingVoiceResumeRef.current = null;
+      void playNextRef.current?.(resumeIdx);
+    }
+  }, [voice, revokeAllCachedUrls]);
 
   // Handle "Listen from here" external seek requests from SelectionActionToolbar
   useEffect(() => {
@@ -731,6 +814,7 @@ export function DocsAudioPlayer({
     ) {
       return;
     }
+    const actions = ['play', 'pause', 'previoustrack', 'nexttrack'] as const;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: docTitle,
@@ -738,10 +822,10 @@ export function DocsAudioPlayer({
         album: 'Knowledge Base Audio Reader',
       });
       navigator.mediaSession.setActionHandler('play', () => {
-        void playFromIndex(currentIndex);
+        if (!isPlaying) togglePlayPause();
       });
       navigator.mediaSession.setActionHandler('pause', () => {
-        stopPlayback();
+        pausePlayback();
       });
       navigator.mediaSession.setActionHandler('previoustrack', () => {
         void playFromIndex(Math.max(0, currentIndex - 1));
@@ -754,14 +838,27 @@ export function DocsAudioPlayer({
     } catch {
       // Ignore MediaSession errors
     }
+
+    return () => {
+      try {
+        for (const action of actions) {
+          navigator.mediaSession.setActionHandler(action, null);
+        }
+        navigator.mediaSession.metadata = null;
+      } catch {
+        // Ignore MediaSession cleanup errors
+      }
+    };
   }, [
     isOpen,
+    isPlaying,
     docTitle,
     vaultLabel,
     currentIndex,
     segments.length,
     playFromIndex,
-    stopPlayback,
+    pausePlayback,
+    togglePlayPause,
   ]);
 
   if (!isOpen) return null;
@@ -1040,6 +1137,7 @@ export function DocsAudioPlayer({
               {/* Voice & Engine Settings Popover */}
               <div ref={settingsRef} className="relative">
                 <button
+                  ref={settingsTriggerRef}
                   type="button"
                   onClick={() => setSettingsOpen((prev) => !prev)}
                   aria-expanded={settingsOpen}
@@ -1122,17 +1220,18 @@ export function DocsAudioPlayer({
                                 key={v.id}
                                 type="button"
                                 onClick={() => {
+                                  if (v.id === voice) {
+                                    setSettingsOpen(false);
+                                    return;
+                                  }
                                   const wasPlaying = isPlaying;
                                   stopPlayback();
+                                  pendingVoiceResumeRef.current = wasPlaying
+                                    ? currentIndex
+                                    : null;
                                   setVoice(v.id);
                                   persistPrefs({ voice: v.id });
                                   setSettingsOpen(false);
-                                  if (wasPlaying) {
-                                    setTimeout(
-                                      () => void playFromIndex(currentIndex),
-                                      20
-                                    );
-                                  }
                                 }}
                                 className={cn(
                                   'w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors',

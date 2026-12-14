@@ -181,8 +181,8 @@
       "enDef": "not requested or initiated by an internal host; arriving uninvited from an external network",
       "zhDef": "未经请求的；主动探测的（非由内网主动发起、从公网外部突入的连接）",
       "example": "A zero-port-forward firewall drops every unsolicited inbound packet at the WAN interface.",
-      "docQuote": "Test remote 5G cellular connectivity to `vault.home.example.com` and `photos.home.example.com` with router port-forwarding completely disabled",
-      "sourceModule": "00-README"
+      "docQuote": "Your residential firewall drops 100% of unsolicited ingress traffic.",
+      "sourceModule": "02-NETWORKING-TAILSCALE-REVERSE-PROXY-AND-SPLIT-DNS"
     },
     {
       "id": "cognitive-half-life",

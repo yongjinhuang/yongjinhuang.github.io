@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { memo, useCallback, useState, useRef } from 'react';
 import {
   HiBars3BottomLeft,
   HiHashtag,
@@ -11,7 +10,8 @@ import {
   HiPlus,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
-import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
+import { CODE_THEMES, type CodeThemeId } from '@/lib/docs/code-themes';
+import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 
 export type ReaderFontFamily = 'sans' | 'serif' | 'mono';
 export type ReaderFontSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -149,7 +149,7 @@ interface ReaderAppearancePickerProps {
   readonly onToggleCodeWrap: () => void;
 }
 
-export function ReaderAppearancePicker({
+export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
   appearance,
   onChange,
   codeTheme,
@@ -160,34 +160,15 @@ export function ReaderAppearancePicker({
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const handleClose = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const handleOutside = (e: PointerEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('pointerdown', handleOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', handleOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [open]);
+  useDismissablePopover({
+    isOpen: open,
+    containerRef,
+    triggerRef: buttonRef,
+    onClose: handleClose,
+    stopEscapePropagation: true,
+  });
 
   const sizeIdx = FONT_SIZE_ORDER.indexOf(appearance.fontSize);
   const isModified =
@@ -231,298 +212,289 @@ export function ReaderAppearancePicker({
         </span>
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            role="dialog"
-            aria-label="Reader typography and appearance"
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.14, ease: 'easeOut' }}
-            className="absolute right-0 top-full mt-2 z-50 w-76 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-3.5 space-y-3.5 origin-top-right text-[var(--docs-heading-fg)]"
-          >
-            {/* Header + Reset */}
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold tracking-tight">
-                Reading Appearance
-              </span>
-              {isModified && (
-                <button
-                  type="button"
-                  onClick={() => onChange(DEFAULT_READER_APPEARANCE)}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1"
-                >
-                  <HiArrowPath aria-hidden="true" className="w-3 h-3" />
-                  Reset
-                </button>
-              )}
-            </div>
+      {open && (
+        <div
+          role="dialog"
+          aria-label="Reader typography and appearance"
+          className="absolute right-0 top-full mt-2 z-50 w-76 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-3.5 space-y-3.5 origin-top-right text-[var(--docs-heading-fg)]"
+        >
+          {/* Header + Reset */}
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold tracking-tight">
+              Reading Appearance
+            </span>
+            {isModified && (
+              <button
+                type="button"
+                onClick={() => onChange(DEFAULT_READER_APPEARANCE)}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1"
+              >
+                <HiArrowPath aria-hidden="true" className="w-3 h-3" />
+                Reset
+              </button>
+            )}
+          </div>
 
-            {/* Typeface Selector */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
-                Typeface
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {FONT_OPTIONS.map((opt) => {
-                  const active = appearance.fontFamily === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onChange({ fontFamily: opt.id })}
-                      className={cn(
-                        'py-2 px-2 rounded-xl border text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                        active
-                          ? 'border-accent bg-accent/10 text-accent-text'
-                          : 'border-[var(--docs-border)] hover:border-accent/40 text-[var(--docs-body-fg)]'
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          'block text-base font-semibold leading-tight',
-                          opt.sampleClass
-                        )}
-                      >
-                        Ag
-                      </span>
-                      <span className="block text-[11px] font-semibold mt-0.5">
-                        {opt.label}
-                      </span>
-                      <span className="block text-[9.5px] text-[var(--docs-muted-fg)] truncate">
-                        {opt.hint}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Typeface Selector */}
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
+              Typeface
             </div>
-
-            {/* Font Size Stepper */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[var(--docs-muted-fg)]">
-                  Text Size
-                </span>
-                <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
-                  {FONT_SIZE_META[appearance.fontSize].label} ·{' '}
-                  {FONT_SIZE_META[appearance.fontSize].px}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={sizeIdx <= 0}
-                  onClick={() => {
-                    if (sizeIdx > 0) {
-                      onChange({ fontSize: FONT_SIZE_ORDER[sizeIdx - 1] });
-                    }
-                  }}
-                  aria-label="Decrease font size"
-                  className="h-8 w-10 rounded-lg border border-[var(--docs-border)] inline-flex items-center justify-center hover:border-accent hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <HiMinus aria-hidden="true" className="w-3.5 h-3.5" />
-                </button>
-                <div className="flex-1 grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05]">
-                  {FONT_SIZE_ORDER.map((sz, i) => (
-                    <button
-                      key={sz}
-                      type="button"
-                      aria-label={`Set font size to ${FONT_SIZE_META[sz].label}`}
-                      aria-pressed={appearance.fontSize === sz}
-                      onClick={() => onChange({ fontSize: sz })}
-                      className={cn(
-                        'h-7 rounded-md font-mono text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                        appearance.fontSize === sz
-                          ? 'bg-accent text-[var(--accent-foreground,#000)] shadow-xs'
-                          : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
-                      )}
-                    >
-                      {i === 0 ? 'S' : i === 1 ? 'M' : i === 2 ? 'L' : 'XL'}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  disabled={sizeIdx >= FONT_SIZE_ORDER.length - 1}
-                  onClick={() => {
-                    if (sizeIdx < FONT_SIZE_ORDER.length - 1) {
-                      onChange({ fontSize: FONT_SIZE_ORDER[sizeIdx + 1] });
-                    }
-                  }}
-                  aria-label="Increase font size"
-                  className="h-8 w-10 rounded-lg border border-[var(--docs-border)] inline-flex items-center justify-center hover:border-accent hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <HiPlus aria-hidden="true" className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Measure / Column Width */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-[var(--docs-muted-fg)]">
-                  Column Width
-                </span>
-                <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
-                  {LINE_WIDTH_META[appearance.lineWidth].proseMax}
-                </span>
-              </div>
-              <div className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05]">
-                {(
-                  Object.keys(LINE_WIDTH_META) as Array<
-                    keyof typeof LINE_WIDTH_META
+            <div className="grid grid-cols-3 gap-1.5">
+              {FONT_OPTIONS.map((opt) => {
+                const active = appearance.fontFamily === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onChange({ fontFamily: opt.id })}
+                    className={cn(
+                      'py-2 px-2 rounded-xl border text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      active
+                        ? 'border-accent bg-accent/10 text-accent-text'
+                        : 'border-[var(--docs-border)] hover:border-accent/40 text-[var(--docs-body-fg)]'
+                    )}
                   >
-                ).map((w) => {
-                  const active = appearance.lineWidth === w;
-                  return (
-                    <button
-                      key={w}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onChange({ lineWidth: w })}
+                    <span
                       className={cn(
-                        'py-1.5 rounded-md text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                        active
-                          ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-xs border border-[var(--docs-border)]'
-                          : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
+                        'block text-base font-semibold leading-tight',
+                        opt.sampleClass
                       )}
                     >
-                      {LINE_WIDTH_META[w].label}
-                    </button>
-                  );
-                })}
-              </div>
+                      Ag
+                    </span>
+                    <span className="block text-[11px] font-semibold mt-0.5">
+                      {opt.label}
+                    </span>
+                    <span className="block text-[9.5px] text-[var(--docs-muted-fg)] truncate">
+                      {opt.hint}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            {/* Ambient Paper Surface */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
-                Paper Surface
+          {/* Font Size Stepper */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-medium text-[var(--docs-muted-fg)]">
+                Text Size
+              </span>
+              <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
+                {FONT_SIZE_META[appearance.fontSize].label} ·{' '}
+                {FONT_SIZE_META[appearance.fontSize].px}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={sizeIdx <= 0}
+                onClick={() => {
+                  if (sizeIdx > 0) {
+                    onChange({ fontSize: FONT_SIZE_ORDER[sizeIdx - 1] });
+                  }
+                }}
+                aria-label="Decrease font size"
+                className="h-8 w-10 rounded-lg border border-[var(--docs-border)] inline-flex items-center justify-center hover:border-accent hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <HiMinus aria-hidden="true" className="w-3.5 h-3.5" />
+              </button>
+              <div className="flex-1 grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05]">
+                {FONT_SIZE_ORDER.map((sz, i) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    aria-label={`Set font size to ${FONT_SIZE_META[sz].label}`}
+                    aria-pressed={appearance.fontSize === sz}
+                    onClick={() => onChange({ fontSize: sz })}
+                    className={cn(
+                      'h-7 rounded-md font-mono text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      appearance.fontSize === sz
+                        ? 'bg-accent text-[var(--accent-foreground,#000)] shadow-xs'
+                        : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
+                    )}
+                  >
+                    {i === 0 ? 'S' : i === 1 ? 'M' : i === 2 ? 'L' : 'XL'}
+                  </button>
+                ))}
               </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {PAPER_OPTIONS.map((p) => {
-                  const active = appearance.paperTheme === p.id;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onChange({ paperTheme: p.id })}
+              <button
+                type="button"
+                disabled={sizeIdx >= FONT_SIZE_ORDER.length - 1}
+                onClick={() => {
+                  if (sizeIdx < FONT_SIZE_ORDER.length - 1) {
+                    onChange({ fontSize: FONT_SIZE_ORDER[sizeIdx + 1] });
+                  }
+                }}
+                aria-label="Increase font size"
+                className="h-8 w-10 rounded-lg border border-[var(--docs-border)] inline-flex items-center justify-center hover:border-accent hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <HiPlus aria-hidden="true" className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Measure / Column Width */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-medium text-[var(--docs-muted-fg)]">
+                Column Width
+              </span>
+              <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
+                {LINE_WIDTH_META[appearance.lineWidth].proseMax}
+              </span>
+            </div>
+            <div className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05]">
+              {(
+                Object.keys(LINE_WIDTH_META) as Array<
+                  keyof typeof LINE_WIDTH_META
+                >
+              ).map((w) => {
+                const active = appearance.lineWidth === w;
+                return (
+                  <button
+                    key={w}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onChange({ lineWidth: w })}
+                    className={cn(
+                      'py-1.5 rounded-md text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      active
+                        ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-xs border border-[var(--docs-border)]'
+                        : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
+                    )}
+                  >
+                    {LINE_WIDTH_META[w].label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Ambient Paper Surface */}
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
+              Paper Surface
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {PAPER_OPTIONS.map((p) => {
+                const active = appearance.paperTheme === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onChange({ paperTheme: p.id })}
+                    className={cn(
+                      'py-1.5 px-1.5 rounded-lg border flex flex-col items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      active
+                        ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                        : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
                       className={cn(
-                        'py-1.5 px-1.5 rounded-lg border flex flex-col items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                        active
-                          ? 'border-accent bg-accent/10 text-accent-text font-semibold'
-                          : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                        'w-4 h-4 rounded-full border',
+                        p.swatchClass
                       )}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'w-4 h-4 rounded-full border',
-                          p.swatchClass
-                        )}
-                      />
-                      <span className="text-[10.5px] leading-none">
-                        {p.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                    />
+                    <span className="text-[10.5px] leading-none">
+                      {p.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="h-px bg-[var(--docs-border)]" />
+
+          {/* Code Blocks Preferences */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="docs-code-theme-select"
+                className="text-[11px] font-medium text-[var(--docs-muted-fg)]"
+              >
+                Code Theme
+              </label>
+              <select
+                id="docs-code-theme-select"
+                value={codeTheme}
+                onChange={(e) =>
+                  onCodeThemeChange(e.target.value as CodeThemeId)
+                }
+                className="h-7 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                {CODE_THEMES.map((t) => (
+                  <option
+                    key={t.id}
+                    value={t.id}
+                    className="bg-white dark:bg-[#171923] text-gray-900 dark:text-gray-100"
+                  >
+                    {t.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div className="h-px bg-[var(--docs-border)]" />
-
-            {/* Code Blocks Preferences */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="docs-code-theme-select"
-                  className="text-[11px] font-medium text-[var(--docs-muted-fg)]"
-                >
-                  Code Theme
-                </label>
-                <select
-                  id="docs-code-theme-select"
-                  value={codeTheme}
-                  onChange={(e) =>
-                    onCodeThemeChange(e.target.value as CodeThemeId)
-                  }
-                  className="h-7 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] focus:outline-none focus:ring-2 focus:ring-accent"
-                >
-                  {CODE_THEMES.map((t) => (
-                    <option
-                      key={t.id}
-                      value={t.id}
-                      className="bg-white dark:bg-[#171923] text-gray-900 dark:text-gray-100"
-                    >
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  aria-pressed={codeWrap}
-                  onClick={onToggleCodeWrap}
-                  className={cn(
-                    'px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                    codeWrap
-                      ? 'border-accent bg-accent/10 text-accent-text font-semibold'
-                      : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
-                  )}
-                >
-                  <HiBars3BottomLeft
-                    aria-hidden="true"
-                    className="w-3.5 h-3.5"
-                  />
-                  Wrap Code
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={appearance.codeLineNumbers}
-                  onClick={() =>
-                    onChange({ codeLineNumbers: !appearance.codeLineNumbers })
-                  }
-                  className={cn(
-                    'px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                    appearance.codeLineNumbers
-                      ? 'border-accent bg-accent/10 text-accent-text font-semibold'
-                      : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
-                  )}
-                >
-                  <HiHashtag aria-hidden="true" className="w-3.5 h-3.5" />
-                  Line Nos
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={appearance.glossaryHighlights}
-                  onClick={() =>
-                    onChange({
-                      glossaryHighlights: !appearance.glossaryHighlights,
-                    })
-                  }
-                  title="Toggle inline Cambridge vocabulary & idiom underlines"
-                  className={cn(
-                    'col-span-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                    appearance.glossaryHighlights
-                      ? 'border-accent bg-accent/10 text-accent-text font-semibold'
-                      : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
-                  )}
-                >
-                  <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
-                  Inline Glossary
-                </button>
-              </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                aria-pressed={codeWrap}
+                onClick={onToggleCodeWrap}
+                className={cn(
+                  'px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  codeWrap
+                    ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                    : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                )}
+              >
+                <HiBars3BottomLeft aria-hidden="true" className="w-3.5 h-3.5" />
+                Wrap Code
+              </button>
+              <button
+                type="button"
+                aria-pressed={appearance.codeLineNumbers}
+                onClick={() =>
+                  onChange({ codeLineNumbers: !appearance.codeLineNumbers })
+                }
+                className={cn(
+                  'px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  appearance.codeLineNumbers
+                    ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                    : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                )}
+              >
+                <HiHashtag aria-hidden="true" className="w-3.5 h-3.5" />
+                Line Nos
+              </button>
+              <button
+                type="button"
+                aria-pressed={appearance.glossaryHighlights}
+                onClick={() =>
+                  onChange({
+                    glossaryHighlights: !appearance.glossaryHighlights,
+                  })
+                }
+                title="Toggle inline Cambridge vocabulary & idiom underlines"
+                className={cn(
+                  'col-span-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  appearance.glossaryHighlights
+                    ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                    : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/40'
+                )}
+              >
+                <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
+                Inline Glossary
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </div>
   );
-}
+});

@@ -1,28 +1,31 @@
 import type {
+  CefrLevel,
   FolderGlossary,
   GlossaryEntry,
   InterviewFileMeta,
   SearchHeadingItem,
 } from '../../types/docs';
+import {
+  buildGlossaryBoundaryRegex,
+  cleanSpeakableTerm,
+  collectEntrySurfaces,
+  escapeRegexToken,
+  isValidCefrLevel,
+  normalizeGlossarySurface,
+} from './glossary-surface.mjs';
+
+export { cleanSpeakableTerm, normalizeGlossarySurface };
 
 export interface GlossaryMatcher {
   readonly regex: RegExp;
   readonly formToEntryId: ReadonlyMap<string, string>;
   readonly entryMap: ReadonlyMap<string, GlossaryEntry>;
+  readonly minSurfaceLength: number;
+  readonly requiresAsciiLetter: boolean;
 }
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
-}
-
-export function normalizeGlossarySurface(surface: string): string {
-  return surface.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
-}
-
-function escapeRegexToken(token: string): string {
-  return token
-    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    .replace(/['’]/g, '[\\x27\\u2019]');
 }
 
 export function parseFolderGlossary(
@@ -74,13 +77,21 @@ export function parseFolderGlossary(
     const forms = raw.forms.filter(isNonEmptyString).map((form) => form.trim());
     if (forms.length === 0) continue;
 
+    const normalizedCefr = isNonEmptyString(raw.cefr)
+      ? raw.cefr.trim().toUpperCase()
+      : undefined;
+    const cefr: CefrLevel | undefined =
+      normalizedCefr && isValidCefrLevel(normalizedCefr)
+        ? normalizedCefr
+        : undefined;
+
     seenIds.add(id);
     entries.push({
       id,
       term: raw.term.trim(),
       forms,
       pos: raw.pos.trim(),
-      ...(isNonEmptyString(raw.cefr) ? { cefr: raw.cefr.trim() } : {}),
+      ...(cefr ? { cefr } : {}),
       ...(isNonEmptyString(raw.register)
         ? { register: raw.register.trim() }
         : {}),
@@ -115,20 +126,29 @@ export function parseFolderGlossary(
   };
 }
 
-export function cleanSpeakableTerm(term: string): string {
-  return term
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/\bone['’]s\b/gi, 'your')
-    .replace(/\bsb['’]s\b/gi, "somebody's")
-    .replace(/\b(?:sb\/sth|sth\/sb)\b/gi, ' ')
-    .replace(/\bsb\b/gi, 'somebody')
-    .replace(/\bsth\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 const matcherCache = new WeakMap<FolderGlossary, GlossaryMatcher>();
+
+export function buildEntryHighlightRegex(entry: GlossaryEntry): RegExp | null {
+  const surfaces = collectEntrySurfaces(entry);
+  if (surfaces.length === 0) return null;
+
+  surfaces.sort((a, b) => b.length - a.length || a.localeCompare(b));
+  const patterns = surfaces
+    .map((surface) =>
+      surface.split(' ').filter(Boolean).map(escapeRegexToken).join('\\s+')
+    )
+    .filter(Boolean);
+  if (patterns.length === 0) return null;
+
+  try {
+    return new RegExp(
+      `(?<![A-Za-z0-9\\x27\\u2019-])(${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
+      'gi'
+    );
+  } catch {
+    return null;
+  }
+}
 
 export function compileGlossaryMatcher(
   glossary: FolderGlossary | null | undefined
@@ -165,19 +185,22 @@ export function compileGlossaryMatcher(
   );
   if (sortedSurfaces.length === 0) return null;
 
-  const patterns = sortedSurfaces.map((surface) =>
-    surface.split(' ').map(escapeRegexToken).join('\\s+')
-  );
+  const regex = buildGlossaryBoundaryRegex(sortedSurfaces, 'gi');
+  if (!regex) return null;
 
-  const regex = new RegExp(
-    `(?<![A-Za-z0-9\\x27\\u2019-])(?:${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
-    'gi'
-  );
+  let minSurfaceLength = Infinity;
+  for (let i = 0; i < sortedSurfaces.length; i++) {
+    const len = sortedSurfaces[i].length;
+    if (len < minSurfaceLength) minSurfaceLength = len;
+  }
+  const requiresAsciiLetter = sortedSurfaces.every((s) => /[a-z]/i.test(s));
 
   const matcher: GlossaryMatcher = {
     regex,
     formToEntryId,
     entryMap,
+    minSurfaceLength,
+    requiresAsciiLetter,
   };
   matcherCache.set(glossary, matcher);
   return matcher;
@@ -202,12 +225,9 @@ export function extractGlossarySearchData(glossary: FolderGlossary): {
     textParts.push(
       entry.term,
       entry.forms.join(' '),
-      entry.pos,
       entry.domain,
       entry.enDef,
-      entry.zhDef,
-      entry.example,
-      entry.docQuote
+      entry.zhDef
     );
   }
 

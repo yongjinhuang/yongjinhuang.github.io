@@ -1,4 +1,5 @@
 import type { GlossaryMatcher } from './glossary-utils';
+import { normalizeGlossarySurface } from './glossary-surface.mjs';
 
 export interface HastNode {
   type?: string;
@@ -42,20 +43,34 @@ const SKIP_CLASSES = new Set([
   'docs-glossary-term',
 ]);
 
-function extractClassTokens(className: unknown): string[] {
+function stringHasSkipClass(value: string): boolean {
+  const len = value.length;
+  let i = 0;
+  while (i < len) {
+    while (i < len && value.charCodeAt(i) <= 32) i++;
+    if (i >= len) break;
+    let j = i;
+    while (j < len && value.charCodeAt(j) > 32) j++;
+    const token = i === 0 && j === len ? value : value.slice(i, j);
+    if (SKIP_CLASSES.has(token)) return true;
+    i = j;
+  }
+  return false;
+}
+
+function hasSkipClass(className: unknown): boolean {
   if (typeof className === 'string') {
-    return className.split(/\s+/).filter(Boolean);
+    return stringHasSkipClass(className);
   }
   if (Array.isArray(className)) {
-    const tokens: string[] = [];
-    for (const item of className) {
-      if (typeof item === 'string') {
-        tokens.push(...item.split(/\s+/).filter(Boolean));
+    for (let i = 0; i < className.length; i++) {
+      const item = className[i];
+      if (typeof item === 'string' && stringHasSkipClass(item)) {
+        return true;
       }
     }
-    return tokens;
   }
-  return [];
+  return false;
 }
 
 function shouldSkipElement(node: HastNode): boolean {
@@ -74,16 +89,7 @@ function shouldSkipElement(node: HastNode): boolean {
     return true;
   }
 
-  const classTokens = extractClassTokens(props.className);
-  for (const token of classTokens) {
-    if (SKIP_CLASSES.has(token)) return true;
-  }
-
-  return false;
-}
-
-function normalizeMatchedSurface(value: string): string {
-  return value.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  return hasSkipClass(props.className);
 }
 
 function splitTextNode(
@@ -91,14 +97,27 @@ function splitTextNode(
   matcher: GlossaryMatcher,
   seenInBlock: Set<string>
 ): HastNode[] | null {
-  const re = new RegExp(matcher.regex.source, matcher.regex.flags);
+  if (
+    text.length < matcher.minSurfaceLength ||
+    (matcher.requiresAsciiLetter && !/[A-Za-z]/.test(text))
+  ) {
+    return null;
+  }
+
+  const re = matcher.regex;
+  re.lastIndex = 0;
   let match: RegExpExecArray | null;
   let lastIndex = 0;
   let nodes: HastNode[] | null = null;
 
   while ((match = re.exec(text)) !== null) {
     const matchedText = match[0];
-    const normalized = normalizeMatchedSurface(matchedText);
+    if (matchedText.length === 0) {
+      re.lastIndex += 1;
+      continue;
+    }
+
+    const normalized = normalizeGlossarySurface(matchedText);
     const entryId = matcher.formToEntryId.get(normalized);
     if (!entryId || seenInBlock.has(entryId)) {
       continue;
@@ -159,6 +178,8 @@ export function createRehypeFolderGlossary(matcher: GlossaryMatcher | null) {
       const children = node.children;
       if (!Array.isArray(children) || children.length === 0) return;
 
+      let nextChildren: HastNode[] | null = null;
+
       for (let i = 0; i < children.length; i++) {
         const child = children[i];
         if (
@@ -168,12 +189,25 @@ export function createRehypeFolderGlossary(matcher: GlossaryMatcher | null) {
         ) {
           const replacement = splitTextNode(child.value, matcher, seenInBlock);
           if (replacement) {
-            children.splice(i, 1, ...replacement);
-            i += replacement.length - 1;
+            if (!nextChildren) {
+              nextChildren = children.slice(0, i);
+            }
+            for (let r = 0; r < replacement.length; r++) {
+              nextChildren.push(replacement[r]);
+            }
+            continue;
           }
         } else {
           walk(child, seenInBlock);
         }
+
+        if (nextChildren) {
+          nextChildren.push(child);
+        }
+      }
+
+      if (nextChildren) {
+        node.children = nextChildren;
       }
     };
 

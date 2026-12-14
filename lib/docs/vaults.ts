@@ -1,12 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 import type {
+  CompactCategoryWire,
+  CompactFileWire,
+  CompactSearchEntryWire,
+  DocFileKind,
+  FolderGlossary,
   InterviewFile,
   InterviewFileMeta,
   InterviewCategory,
   InterviewMetaCategory,
+  SearchHeadingTuple,
   SearchIndexEntry,
   VaultInfo,
+  VaultManifestPayload,
+  VaultSearchShardPayload,
 } from '@/types';
 import {
   computeReadingStats,
@@ -20,193 +28,28 @@ import {
   extractGlossarySearchData,
   parseFolderGlossary,
 } from './glossary-utils';
+import {
+  CATEGORY_LABELS,
+  VAULT_META,
+  formatVaultSlugLabel,
+} from './vault-registry';
 
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
-const VAULT_META: Record<string, { label: string; order: number }> = {
-  'mental-model': {
-    label: 'Mental Models: Code, Decisions & Leverage',
-    order: 1,
-  },
-  'ai-agents': { label: 'AI, LLM & Agent Systems', order: 2 },
-  'systems-and-security': { label: 'Systems, Networking & Security', order: 3 },
-  'backend-cloud': { label: 'Backend, Cloud & Infra', order: 4 },
-  'developer-craft': { label: '2027 Developer Craft & Workflows', order: 5 },
-  'product-growth': { label: 'Product, Frontend & Career', order: 6 },
-  'frontier-tech': { label: 'Frontier & Specialized Tech', order: 7 },
-  'sciences-and-arts': { label: 'Science, Math & Music Foundations', order: 8 },
-  'life-wellness': { label: 'Life OS: Health, Mind & Living', order: 9 },
-  'creator-studio': { label: 'Creator Studio: Camera & Vlog', order: 10 },
-  blog: { label: 'Blog & Notes', order: 11 },
-  interviews: { label: 'Technical Interviews', order: 12 },
-};
+interface ServerVaultFile extends InterviewFile {
+  readonly parsedGlossary?: FolderGlossary;
+}
 
-const CATEGORY_LABELS: Record<string, string> = {
-  // Technical Interviews
-  'ai-staff-interview-prep': '2027 AI & Staff Interview Prep',
+interface ServerVaultCategory {
+  readonly name: string;
+  readonly label: string;
+  readonly files: readonly ServerVaultFile[];
+}
 
-  // Mental Models: Code, Decisions & Leverage
-  'ai-era-code-xray': 'Post-Syntax Code X-Ray & Invariants',
-  'auth-security-and-trust-boundaries':
-    'Auth & Security: Keys, Valets & Bouncers',
-  'bets-luck-and-power-laws':
-    'Bets, Luck & Power Laws: Stop Playing for Averages',
-  'business-domain-primitives': 'Business Logic: Ledgers, Sagas & Permissions',
-  'engineering-judgment-and-evolution':
-    'Engineering Judgment: Fences, Doors & Simplicity',
-  'frontend-and-ui-physics': 'Frontend Frameworks, Reactivity & Frame Physics',
-  'git-docker-and-infra-intuition':
-    'Git, Docker & Cloud: Snapshots, Apartments & Thermostats',
-  'http-network-and-browser-boundaries': 'Network, HTTP & Browser Boundaries',
-  'incentives-games-and-signals':
-    'Incentives, Games & Signals: Why People Do Weird Things',
-  'js-ts-runtime-intuition': 'JS & TS Runtime: Wires, Backpacks & Sets',
-  'leverage-deletion-and-focus':
-    'Leverage, Deletion & Inversion: Do 10x Less, Win 10x More',
-  'library-and-runtime-archetypes':
-    'Library Archetypes: Onions, Hooks, ASTs & Streams',
-  'reality-checks-and-ai-taste': 'Reality Checks, Napkin Math & AI Taste',
-  'sql-and-database-intuition': 'Databases & SQL: Indexes, Locks & N+1',
-  'state-caching-and-sync': 'State, Caching, Logs & Local-First Sync',
-  'systems-thinking-and-tradeoffs':
-    'Systems Thinking, Feedback Loops & Trade-Offs',
-  general: 'Project Deep-Dives & HR Prep',
-  'system-design': 'System Design',
-  'system-design-zh': 'System Design (中文)',
-  'data-model': 'System Design Data Models',
-  'low-level-design': 'Low-Level Design',
-  dsa: 'DSA (Python)',
-  'leetcode-hot-100': 'LeetCode Hot 100',
-  behavioral: 'Behavioral (STAR)',
-  'staff-leadership': 'Staff+ Leadership',
-  shopback: 'Company Prep - ShopBack',
-  'shopback-zh': 'Company Prep - ShopBack (中文)',
-  whatnot: 'Company Prep - Whatnot',
+const vaultFilesCache = new Map<string, readonly ServerVaultFile[]>();
 
-  // AI, LLM & Agent Systems
-  'llm-pretraining-posttraining': 'LLM Pretraining, RLHF/GRPO & Multimodal',
-  'llm-inference-gateway': 'LLM Inference, Gateways & FinOps',
-  'agent-sandboxes-evals-security': 'Durable Agents, MCP, Sandboxes & Security',
-  'agentic-engineering': 'Agentic Engineering',
-  'ai-engineering': 'AI/ML Engineering',
-  'ai-coding-tools': 'AI Coding Agents & Workflows',
-  'doc-processing': 'Document Processing & Multimodal RAG',
-
-  // Systems, Networking & Security
-  'linux-kernel-and-os-internals': 'Linux Kernel, Memory & io_uring',
-  'network-stack-and-protocols': 'Network Stack, QUIC & Packet Debugging',
-  'vpn-tunnels-mesh-and-proxy-internals':
-    'VPN Internals, WireGuard, Mesh & TUN Proxies',
-  'homelab-self-hosting-and-personal-ai-infra':
-    'Home Lab, Self-Hosting, NAS & Personal AI Infra',
-  'appsec-cryptography-and-zero-trust': 'Applied Crypto, AppSec & Zero-Trust',
-  'compilers-runtimes-and-memory-models': 'Compilers, GC & Memory Models',
-
-  // 2027 Developer Craft & Workflows
-  'macos-terminal-and-2027-toolchain': 'macOS, Ghostty & 2027 Native Toolchain',
-  'git-internals-jujutsu-and-worktrees':
-    'Git Internals, Worktrees & Jujutsu (jj)',
-  'agentic-coding-workflows-2027': '2027 Agentic Harnesses, Hooks & MCP',
-  'software-craft-refactoring-and-reliability':
-    'Zero-Downtime Refactoring, DST & RFCs',
-  'production-postmortems-and-legacy-rescue':
-    'Production War Stories, Incident Playbooks & Legacy Rescue',
-
-  // Backend, Cloud & Infra
-  'database-runtime-internals': 'DB Internals, pgvector & Runtime Perf',
-  'modern-backend': 'Modern Backend Architecture',
-  concurrency: 'Concurrency & Multithreading',
-  'observability-monitoring': 'Observability & OpenTelemetry',
-  'platform-engineering': 'Platform Engineering & IDPs',
-  'data-engineering': 'Data & Streaming Engineering',
-  fullstack: 'Full-Stack Foundations',
-  'cloud/aws': 'Cloud - AWS',
-  'cloud/terraform': 'Cloud - Terraform',
-  'cloud/cloudflare': 'Cloud - Cloudflare',
-  'cloud/databases': 'Cloud - Databases',
-  'cloud/caching': 'Cloud - Caching',
-  'cloud/message-queues': 'Cloud - Message Queues',
-  'cloud/gcp': 'Cloud - GCP',
-  'cloud/azure': 'Cloud - Azure',
-  'cloud/operations': 'Cloud - Operations',
-  'cloud/docker': 'Cloud - Docker',
-  'cloud/kubernetes': 'Cloud - Kubernetes',
-
-  // Product, Frontend & Career
-  'career-global-solopreneur': '2027 Career Moat, Global & Solopreneur',
-  'b2b-sales-pricing-distribution-and-geo':
-    'B2B Sales, Pricing, 0→1 Distribution & GEO/AEO',
-  frontend: 'Frontend Core',
-  'modern-frontend': 'Modern Frontend',
-  'ui-ux-design': 'UI/UX & Design Systems',
-  'web-business': 'Web Business Domains',
-  'web-business-zh': 'Web Business Domains (中文)',
-
-  // Frontier & Specialized Tech
-  'cpu-gpu-programming': 'CPU/GPU & CUDA Programming',
-  'quant-trading': 'Quantitative Trading',
-  'audio-video-rtc': 'Audio/Video & WebRTC',
-  robotics: 'Robotics & Control Systems',
-  'embedded-iot': 'Embedded Systems & IoT',
-  web3: 'Web3 & Smart Contracts',
-  'web-game-dev': 'Web Game Development',
-
-  // Science, Math & Music Foundations
-  'mathematics-for-engineers': 'Applied Mathematics & Probability',
-  'physics-of-everyday-world': 'Physics of the Everyday & Digital World',
-  'chemistry-of-daily-life': 'Chemistry of Materials, Food & Life',
-  'biology-genetics-and-evolution': 'Biology, Genetics, Immunity & Evolution',
-  'music-theory-and-hiphop-science':
-    'Music Theory, Acoustics & Hip-Hop Science',
-  'economics-logic-and-world-models': 'Economics, Game Theory & World Models',
-  'world-history-civilizations-and-art':
-    'World History, Civilizations & Art Literacy',
-  'global-languages-english-french-darija':
-    'Global Languages: English, French & Darija',
-
-  // Life OS: Health, Mind & Living
-  'character-ethics-and-life-philosophy':
-    'Character, Kindness & Life Philosophy (修身)',
-  'deep-love-and-cross-cultural-partnership':
-    'Deep Love & Cross-Cultural Partnership',
-  'future-marriage-pregnancy-and-parenting':
-    'Cross-Border Marriage, Pregnancy & Parenting',
-  'social-warmth-charisma-and-humor': 'Social Warmth, Deep Listening & Humor',
-  'personal-wealth-investing-and-housing':
-    'Personal Wealth, Index Investing & Housing',
-  'family-stewardship-and-legal-literacy':
-    'Aging Parents Care & Adult Legal Shield',
-  'home-maintenance-and-living-craft':
-    'Apartment Hunting, Decluttering & DIY Fixes',
-  'smooth-driving-car-math-and-roadtrips':
-    'Smooth Driving, Car Math & Road Trips (丝滑驾驶与用车)',
-  'everyday-pain-rehab-ent-dental-and-hospitals':
-    'Pain Rehab, Eyes/Teeth/Hair & Hospitals (疼痛康复与三甲就医)',
-  'chinese-etiquette-gifting-and-family-boundaries':
-    'Chinese Etiquette, Gifting & Family Firewall (人情体面与边界)',
-  'sensory-aesthetics-tea-scent-plants-and-pets':
-    'Tea Science, Scent Aesthetics, Plants & Pets (茶香绿植与养宠)',
-  'live-younger-enjoy-life': 'Live Younger & Enjoy Life (32+ 少年感)',
-  'smart-life-hacks-and-deals': 'Smart Flights, Deals & Money-Saving Apps',
-  'body-health-longevity': 'Human Body, Health & Longevity (32+)',
-  'lean-muscle-and-physique': 'Lean Muscle & V-Taper Physique (薄肌塑形)',
-  'intimacy-and-reproductive-health': 'Intimacy, Female Anatomy & Sex Ed',
-  'psychology-positive-mindset': 'Psychology, Resilience & Mindset',
-  'mens-ootd-style-guide': "Men's OOTD, Hip-Hop & Style System",
-  'chinese-cooking': 'Chinese Cooking Mastery (中餐烹饪)',
-  'self-care-smart-buying': 'Self-Care & High-ROI Buying Guide',
-  'going-abroad-guide': 'Going Abroad Guide (中国人出国全攻略)',
-
-  // Creator Studio: Camera & Vlog
-  'iphone-osmo-pocket3': 'iPhone Pro & Osmo Pocket 3 Tricks',
-  'portrait-photography-for-partner':
-    'Photographing Your Partner (给女友拍照指南)',
-  'personal-vlog-editing': 'Personal Vlogging, Editing & Archive',
-  lifestyle: 'Video Production & Creator Craft',
-};
-
-function formatLabel(slug: string): string {
-  return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+function isBuildCacheEnabled(): boolean {
+  return process.env.NODE_ENV !== 'development';
 }
 
 function extractTitle(
@@ -214,7 +57,7 @@ function extractTitle(
   filename: string,
   isHtml: boolean
 ): string {
-  const fallback = formatLabel(filename.replace(/\.(md|html?)$/i, ''));
+  const fallback = formatVaultSlugLabel(filename.replace(/\.(md|html?)$/i, ''));
   if (isHtml) {
     return extractHtmlTitle(content, fallback);
   }
@@ -230,7 +73,7 @@ function readMarkdownFiles(
   category: string,
   vaultName: string,
   isTopLevel = false
-): readonly InterviewFile[] {
+): readonly ServerVaultFile[] {
   try {
     const filenames = fs
       .readdirSync(dir)
@@ -274,7 +117,7 @@ function readCategoryGlossary(
   category: string,
   vaultName: string,
   isTopLevel = false
-): InterviewFile | null {
+): ServerVaultFile | null {
   try {
     const filePath = path.join(dir, 'glossary.json');
     if (!fs.existsSync(filePath)) {
@@ -300,6 +143,7 @@ function readCategoryGlossary(
       wordCount: glossary.entries.length,
       readingMinutes: Math.max(1, Math.ceil(glossary.entries.length / 18)),
       kind: 'glossary',
+      parsedGlossary: glossary,
     };
   } catch {
     return null;
@@ -322,121 +166,116 @@ function resolveSafeVaultDir(vaultName: string): string | null {
   return resolved;
 }
 
-export function getAvailableVaults(): readonly VaultInfo[] {
-  try {
-    const entries = fs.readdirSync(VAULTS_DIR, { withFileTypes: true });
-    return entries
-      .filter((e) => e.isDirectory())
-      .map((e) => ({
-        name: e.name,
-        label: VAULT_META[e.name]?.label ?? formatLabel(e.name),
-      }))
-      .sort((a, b) => {
-        const orderA = VAULT_META[a.name]?.order ?? 999;
-        const orderB = VAULT_META[b.name]?.order ?? 999;
-        return orderA !== orderB
-          ? orderA - orderB
-          : a.label.localeCompare(b.label);
-      });
-  } catch {
-    return [];
-  }
-}
-
-export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
-  const vaultDir = resolveSafeVaultDir(vaultName);
-  if (!vaultDir) {
-    return [];
+function walkCategoryDir(
+  dir: string,
+  category: string,
+  vaultName: string,
+  out: ServerVaultFile[]
+): void {
+  const mdFiles = readMarkdownFiles(dir, category, vaultName, false);
+  for (const file of mdFiles) {
+    out.push(file);
   }
 
-  try {
-    // Top-level .md files (flat vault structure)
-    const topLevelMdFiles = readMarkdownFiles(
-      vaultDir,
-      vaultName,
-      vaultName,
-      true
-    );
-    const topLevelGlossary = readCategoryGlossary(
-      vaultDir,
-      vaultName,
-      vaultName,
-      true
-    );
-    const topLevelFiles = topLevelGlossary
-      ? [...topLevelMdFiles, topLevelGlossary]
-      : topLevelMdFiles;
+  const glossary = readCategoryGlossary(dir, category, vaultName, false);
+  if (glossary) {
+    out.push(glossary);
+  }
 
-    const entries = fs
-      .readdirSync(vaultDir, { withFileTypes: true })
+  let entries: fs.Dirent[];
+  try {
+    entries = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && e.name !== 'imgs')
       .sort((a, b) =>
         a.name.localeCompare(b.name, undefined, {
           numeric: true,
           sensitivity: 'base',
         })
       );
-    const subdirFiles = entries
+  } catch {
+    return;
+  }
+
+  for (const entry of entries) {
+    walkCategoryDir(
+      path.join(dir, entry.name),
+      `${category}/${entry.name}`,
+      vaultName,
+      out
+    );
+  }
+}
+
+function getServerVaultFiles(vaultName: string): readonly ServerVaultFile[] {
+  const useCache = isBuildCacheEnabled();
+  if (useCache) {
+    const cached = vaultFilesCache.get(vaultName);
+    if (cached) return cached;
+  }
+
+  const vaultDir = resolveSafeVaultDir(vaultName);
+  if (!vaultDir) {
+    return [];
+  }
+
+  try {
+    const collected: ServerVaultFile[] = [];
+
+    // Top-level files (flat vault structure or overview docs)
+    const topLevelMdFiles = readMarkdownFiles(
+      vaultDir,
+      vaultName,
+      vaultName,
+      true
+    );
+    for (const file of topLevelMdFiles) {
+      collected.push(file);
+    }
+    const topLevelGlossary = readCategoryGlossary(
+      vaultDir,
+      vaultName,
+      vaultName,
+      true
+    );
+    if (topLevelGlossary) {
+      collected.push(topLevelGlossary);
+    }
+
+    const entries = fs
+      .readdirSync(vaultDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && entry.name !== 'imgs')
-      .flatMap((entry) => {
-        const subDir = path.join(vaultDir, entry.name);
-        const mdFiles = readMarkdownFiles(subDir, entry.name, vaultName, false);
-        const subGlossary = readCategoryGlossary(
-          subDir,
-          entry.name,
-          vaultName,
-          false
-        );
-        const directFiles = subGlossary ? [...mdFiles, subGlossary] : mdFiles;
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        })
+      );
 
-        let nestedFiles: readonly InterviewFile[] = [];
-        try {
-          const nestedEntries = fs
-            .readdirSync(subDir, { withFileTypes: true })
-            .filter((e) => e.isDirectory())
-            .sort((a, b) =>
-              a.name.localeCompare(b.name, undefined, {
-                numeric: true,
-                sensitivity: 'base',
-              })
-            );
-          nestedFiles = nestedEntries.flatMap((nested) => {
-            const nestedDir = path.join(subDir, nested.name);
-            const category = `${entry.name}/${nested.name}`;
-            const nestedMdFiles = readMarkdownFiles(
-              nestedDir,
-              category,
-              vaultName,
-              false
-            );
-            const nestedGlossary = readCategoryGlossary(
-              nestedDir,
-              category,
-              vaultName,
-              false
-            );
-            return nestedGlossary
-              ? [...nestedMdFiles, nestedGlossary]
-              : nestedMdFiles;
-          });
-        } catch {
-          nestedFiles = [];
-        }
+    for (const entry of entries) {
+      walkCategoryDir(
+        path.join(vaultDir, entry.name),
+        entry.name,
+        vaultName,
+        collected
+      );
+    }
 
-        return [...directFiles, ...nestedFiles];
-      });
-
-    return [...topLevelFiles, ...subdirFiles];
+    if (useCache) {
+      vaultFilesCache.set(vaultName, collected);
+    }
+    return collected;
   } catch (error) {
     console.error(`Failed to read vault "${vaultName}":`, error);
     return [];
   }
 }
 
-export function getVaultCategories(
+function getServerVaultCategories(
   vaultName: string
-): readonly InterviewCategory[] {
-  const files = getVaultFiles(vaultName);
-  const categoryMap = new Map<string, InterviewFile[]>();
+): readonly ServerVaultCategory[] {
+  const files = getServerVaultFiles(vaultName);
+  const categoryMap = new Map<string, ServerVaultFile[]>();
 
   for (const file of files) {
     let existing = categoryMap.get(file.category);
@@ -453,15 +292,47 @@ export function getVaultCategories(
       CATEGORY_LABELS[name] ??
       (name === vaultName && categoryMap.size > 1
         ? 'Overview & Interactive Maps'
-        : formatLabel(name)),
+        : formatVaultSlugLabel(name)),
     files: catFiles,
   }));
+}
+
+export function getAvailableVaults(): readonly VaultInfo[] {
+  try {
+    const entries = fs.readdirSync(VAULTS_DIR, { withFileTypes: true });
+    return entries
+      .filter((e) => e.isDirectory())
+      .map((e) => ({
+        name: e.name,
+        label: VAULT_META[e.name]?.label ?? formatVaultSlugLabel(e.name),
+        docCount: getServerVaultFiles(e.name).length,
+      }))
+      .sort((a, b) => {
+        const orderA = VAULT_META[a.name]?.order ?? 999;
+        const orderB = VAULT_META[b.name]?.order ?? 999;
+        return orderA !== orderB
+          ? orderA - orderB
+          : a.label.localeCompare(b.label);
+      });
+  } catch {
+    return [];
+  }
+}
+
+export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
+  return getServerVaultFiles(vaultName);
+}
+
+export function getVaultCategories(
+  vaultName: string
+): readonly InterviewCategory[] {
+  return getServerVaultCategories(vaultName);
 }
 
 export function getVaultMetadataCategories(
   vaultName: string
 ): readonly InterviewMetaCategory[] {
-  return getVaultCategories(vaultName).map((cat) => ({
+  return getServerVaultCategories(vaultName).map((cat) => ({
     name: cat.name,
     label: cat.label,
     files: cat.files.map((f): InterviewFileMeta => ({
@@ -478,8 +349,118 @@ export function getVaultMetadataCategories(
 }
 
 export function getDocContent(vaultName: string, slug: string): string | null {
-  const files = getVaultFiles(vaultName);
+  const files = getServerVaultFiles(vaultName);
   return files.find((f) => f.slug === slug)?.content ?? null;
+}
+
+function getCanonicalFilename(
+  category: string,
+  slug: string,
+  kind: DocFileKind
+): string {
+  const prefix = `${category}/`;
+  const slugBase = slug.startsWith(prefix)
+    ? slug.slice(prefix.length)
+    : (slug.split('/').pop() ?? slug);
+  if (kind === 'glossary') return 'glossary.json';
+  return kind === 'html' ? `${slugBase}.html` : `${slugBase}.md`;
+}
+
+export function buildVaultManifest(vaultName: string): VaultManifestPayload {
+  const categories = getServerVaultCategories(vaultName);
+  return {
+    vault: vaultName,
+    categories: categories.map((cat): CompactCategoryWire => ({
+      n: cat.name,
+      l: cat.label,
+      files: cat.files.map((f): CompactFileWire => {
+        const kindCode =
+          f.kind === 'html' ? 'h' : f.kind === 'glossary' ? 'g' : undefined;
+        const canonicalFilename = getCanonicalFilename(
+          cat.name,
+          f.slug,
+          f.kind
+        );
+        const filenameOverride =
+          f.filename !== canonicalFilename ? f.filename : undefined;
+        const canonicalPublicPath =
+          cat.name === vaultName
+            ? `/vaults/${vaultName}/${f.filename}`
+            : `/vaults/${vaultName}/${cat.name}/${f.filename}`;
+        const publicPathOverride =
+          f.publicPath !== canonicalPublicPath ? f.publicPath : undefined;
+
+        return {
+          s: f.slug,
+          t: f.title,
+          w: f.wordCount,
+          r: f.readingMinutes,
+          ...(kindCode ? { k: kindCode } : {}),
+          ...(filenameOverride ? { f: filenameOverride } : {}),
+          ...(publicPathOverride ? { p: publicPathOverride } : {}),
+        };
+      }),
+    })),
+  };
+}
+
+export function buildVaultSearchShard(
+  vaultName: string
+): VaultSearchShardPayload {
+  const vaultLabel =
+    VAULT_META[vaultName]?.label ?? formatVaultSlugLabel(vaultName);
+  const categories = getServerVaultCategories(vaultName);
+  const categoryLabels: Record<string, string> = {};
+  const entries: CompactSearchEntryWire[] = [];
+
+  for (const cat of categories) {
+    categoryLabels[cat.name] = cat.label;
+    for (const file of cat.files) {
+      if (file.kind === 'glossary') {
+        const parsedGlossary =
+          file.parsedGlossary ?? parseFolderGlossary(file.content, cat.name);
+        const glossarySearch = parsedGlossary
+          ? extractGlossarySearchData(parsedGlossary)
+          : { headings: [], text: '' };
+        entries.push({
+          c: cat.name,
+          s: file.slug,
+          t: file.title,
+          k: 'g',
+          h: glossarySearch.headings.map((h): SearchHeadingTuple => [
+            h.text,
+            h.slug,
+          ]),
+          x: glossarySearch.text,
+        });
+        continue;
+      }
+
+      const isHtml = file.kind === 'html';
+      const headings = isHtml
+        ? extractHtmlHeadings(file.content)
+        : extractHeadings(file.content);
+      const text = isHtml
+        ? extractHtmlPlainText(file.content)
+        : extractSearchablePlainText(file.content);
+
+      entries.push({
+        c: cat.name,
+        s: file.slug,
+        t: file.title,
+        ...(isHtml ? { k: 'h' as const } : {}),
+        h: headings.map((h): SearchHeadingTuple => [h.text, h.slug]),
+        x: text,
+      });
+    }
+  }
+
+  return {
+    vault: vaultName,
+    vaultLabel,
+    categoryLabels,
+    entries,
+  };
 }
 
 export function buildSearchIndex(): readonly SearchIndexEntry[] {
@@ -487,11 +468,12 @@ export function buildSearchIndex(): readonly SearchIndexEntry[] {
   const entries: SearchIndexEntry[] = [];
 
   for (const vault of vaults) {
-    const categories = getVaultCategories(vault.name);
+    const categories = getServerVaultCategories(vault.name);
     for (const cat of categories) {
       for (const file of cat.files) {
         if (file.kind === 'glossary') {
-          const parsedGlossary = parseFolderGlossary(file.content, cat.name);
+          const parsedGlossary =
+            file.parsedGlossary ?? parseFolderGlossary(file.content, cat.name);
           const glossarySearch = parsedGlossary
             ? extractGlossarySearchData(parsedGlossary)
             : { headings: [], text: '' };

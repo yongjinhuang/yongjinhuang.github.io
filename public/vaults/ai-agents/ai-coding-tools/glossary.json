@@ -468,6 +468,8 @@
       "id": "friction",
       "term": "friction",
       "forms": [
+        "Low-friction",
+        "low-friction",
         "friction"
       ],
       "pos": "noun [U]",

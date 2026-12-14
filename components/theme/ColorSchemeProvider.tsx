@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
   useCallback,
+  useMemo,
   type ReactNode,
 } from 'react';
 import {
@@ -32,7 +33,7 @@ function getMillisUntilNextHour(): number {
   const now = new Date();
   const next = new Date(now);
   next.setHours(now.getHours() + 1, 0, 0, 0);
-  return next.getTime() - now.getTime();
+  return Math.max(1000, next.getTime() - now.getTime());
 }
 
 function applyScheme(scheme: ColorSchemeName): void {
@@ -45,7 +46,13 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
 
   // Initialize from localStorage or hour
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+
     if (
       stored &&
       stored !== 'auto' &&
@@ -63,30 +70,49 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Hourly rotation timer (only when auto)
+  // Hourly rotation timer + visibilitychange sync (only when auto)
   useEffect(() => {
     if (!isAuto) return;
 
+    let timerId: ReturnType<typeof setTimeout>;
+
     const scheduleNext = () => {
       const ms = getMillisUntilNextHour();
-      return setTimeout(() => {
+      timerId = setTimeout(() => {
         const nextScheme = getSchemeForHour();
         setSchemeState(nextScheme);
         applyScheme(nextScheme);
-        // Schedule the next rotation
-        timerRef = scheduleNext();
+        scheduleNext();
       }, ms);
     };
 
-    let timerRef = scheduleNext();
-    return () => clearTimeout(timerRef);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        clearTimeout(timerId);
+        const currentScheme = getSchemeForHour();
+        setSchemeState(currentScheme);
+        applyScheme(currentScheme);
+        scheduleNext();
+      }
+    };
+
+    scheduleNext();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      clearTimeout(timerId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, [isAuto]);
 
   const setScheme = useCallback((newScheme: ColorSchemeName) => {
     setSchemeState(newScheme);
     setIsAuto(false);
     applyScheme(newScheme);
-    localStorage.setItem(STORAGE_KEY, newScheme);
+    try {
+      localStorage.setItem(STORAGE_KEY, newScheme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
   }, []);
 
   const setAuto = useCallback(() => {
@@ -94,11 +120,20 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     setSchemeState(hourScheme);
     setIsAuto(true);
     applyScheme(hourScheme);
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
   }, []);
 
+  const value = useMemo(
+    () => ({ scheme, isAuto, setScheme, setAuto }),
+    [scheme, isAuto, setScheme, setAuto]
+  );
+
   return (
-    <ColorSchemeContext.Provider value={{ scheme, isAuto, setScheme, setAuto }}>
+    <ColorSchemeContext.Provider value={value}>
       {children}
     </ColorSchemeContext.Provider>
   );

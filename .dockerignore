@@ -1,0 +1,9 @@
+.git
+node_modules
+.next
+out
+.superpowers
+docs/superpowers
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*

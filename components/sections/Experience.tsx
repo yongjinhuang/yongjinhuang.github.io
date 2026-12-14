@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Image from 'next/image';
-import ReactMarkdown, { type Components } from 'react-markdown';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FiExternalLink } from 'react-icons/fi';
 import { HiChevronDown } from 'react-icons/hi2';
 import { CollapsibleSection, Card } from '@/components/ui';
+import { tokenizeInlineMarkdown } from '@/lib/inline-markdown';
 import { cn, isCJK } from '@/lib/utils';
 import type {
   ExperienceTranslations,
@@ -17,45 +16,81 @@ interface ExperienceProps {
   experience: ExperienceTranslations;
 }
 
-const markdownComponents: Components = {
-  p: ({ ...props }) => <span {...props} />,
-  a: ({ ...props }) => (
-    <a
-      {...props}
-      className="break-words text-accent font-medium underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-      target="_blank"
-      rel="noopener noreferrer"
-    />
-  ),
-  strong: ({ ...props }) => (
-    <strong {...props} className="font-semibold text-accent" />
-  ),
-  code: ({ ...props }) => (
-    <code
-      {...props}
-      className="break-words rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.84em] text-gray-800 dark:bg-white/10 dark:text-gray-100"
-    />
-  ),
-};
+function InlineMarkdown({ text }: { readonly text: string }) {
+  return (
+    <>
+      {tokenizeInlineMarkdown(text).map((token, idx) => {
+        switch (token.type) {
+          case 'link':
+            return (
+              <a
+                key={idx}
+                href={token.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="break-words text-accent font-medium underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+              >
+                {token.label}
+              </a>
+            );
+          case 'bold':
+            return (
+              <strong key={idx} className="font-semibold text-accent">
+                {token.value}
+              </strong>
+            );
+          case 'code':
+            return (
+              <code
+                key={idx}
+                className="break-words rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.84em] text-gray-800 dark:bg-white/10 dark:text-gray-100"
+              >
+                {token.value}
+              </code>
+            );
+          case 'text':
+            return <Fragment key={idx}>{token.value}</Fragment>;
+        }
+      })}
+    </>
+  );
+}
 
 function ExperienceCard({
   id,
   exp,
   isCurrent,
   currentLabel,
+  isZh,
 }: {
   readonly id: string;
   readonly exp: CompanyExperienceTranslations;
   readonly isCurrent: boolean;
   readonly currentLabel: string;
+  readonly isZh: boolean;
 }) {
   const [isExpanded, setIsExpanded] = useState(true);
-  const prefersReducedMotion = useReducedMotion();
   const detailsId = `experience-${id}-details`;
   const techItems = exp.techStack
     .split(',')
     .map((t) => t.trim())
     .filter(Boolean);
+
+  const toggleAriaLabel = isZh
+    ? isExpanded
+      ? `收起 ${exp.name} 详情`
+      : `展开 ${exp.name} 详情`
+    : isExpanded
+      ? `Collapse ${exp.name} details`
+      : `Expand ${exp.name} details`;
+
+  const toggleTitle = isZh
+    ? isExpanded
+      ? '收起详情'
+      : '展开详情'
+    : isExpanded
+      ? 'Collapse details'
+      : 'Expand details';
 
   return (
     <Card
@@ -65,11 +100,11 @@ function ExperienceCard({
         isCurrent && 'border-l-4 !border-l-accent'
       )}
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-8 items-start">
         {/* Left Column: Tenure, Company Identity & Stack */}
         <div
           className={cn(
-            ' flex flex-col gap-3',
+            'flex flex-col gap-3',
             isExpanded
               ? 'md:col-span-4 md:border-r md:border-gray-200/80 md:dark:border-white/10 md:pr-6'
               : 'md:col-span-12'
@@ -96,12 +131,8 @@ function ExperienceCard({
               onClick={() => setIsExpanded((prev) => !prev)}
               aria-expanded={isExpanded}
               aria-controls={detailsId}
-              aria-label={
-                isExpanded
-                  ? `Collapse ${exp.name} details`
-                  : `Expand ${exp.name} details`
-              }
-              title={isExpanded ? 'Collapse details' : 'Expand details'}
+              aria-label={toggleAriaLabel}
+              title={toggleTitle}
               className="w-7 h-7 rounded-md border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-white/5 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
             >
               <HiChevronDown
@@ -158,44 +189,37 @@ function ExperienceCard({
         </div>
 
         {/* Right Column: Engineering Impact (Collapsible) */}
-        <AnimatePresence initial={false}>
-          {isExpanded && (
-            <motion.div
-              id={detailsId}
-              initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={
-                prefersReducedMotion
-                  ? { opacity: 0 }
-                  : { height: 0, opacity: 0 }
-              }
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.2,
-                ease: 'easeInOut',
-              }}
-              className="md:col-span-8 overflow-hidden"
-            >
-              <ul className="space-y-3">
-                {exp.responsibilities.map((responsibility, respIndex) => (
-                  <li
-                    key={respIndex}
-                    className="flex items-start gap-3 text-[14.5px] md:text-[15px] leading-[1.7] text-gray-700 dark:text-gray-200 max-w-[68ch]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex-shrink-0 w-1.5 h-1.5 mt-2.5 bg-accent rounded-full"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <ReactMarkdown components={markdownComponents}>
-                        {responsibility}
-                      </ReactMarkdown>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+        <div
+          id={detailsId}
+          className={cn(
+            'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+            isExpanded
+              ? 'md:col-span-8 grid-rows-[1fr] opacity-100'
+              : 'md:col-span-12 grid-rows-[0fr] opacity-0 pointer-events-none'
           )}
-        </AnimatePresence>
+        >
+          <div
+            className="overflow-hidden min-h-0"
+            inert={!isExpanded || undefined}
+          >
+            <ul className="space-y-3 pt-5 md:pt-0">
+              {exp.responsibilities.map((responsibility, respIndex) => (
+                <li
+                  key={respIndex}
+                  className="flex items-start gap-3 text-[14.5px] md:text-[15px] leading-[1.7] text-gray-700 dark:text-gray-200 max-w-[68ch]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex-shrink-0 w-1.5 h-1.5 mt-2.5 bg-accent rounded-full"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <InlineMarkdown text={responsibility} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </Card>
   );
@@ -207,7 +231,7 @@ export function Experience({ experience }: ExperienceProps) {
     data,
   }));
 
-  const defaultCurrentLabel = isCJK(experience.title) ? '在职' : 'Current';
+  const isZh = isCJK(experience.title);
 
   return (
     <CollapsibleSection
@@ -222,7 +246,8 @@ export function Experience({ experience }: ExperienceProps) {
             id={id}
             exp={exp}
             isCurrent={/present|至今/i.test(exp.period)}
-            currentLabel={experience.currentBadge ?? defaultCurrentLabel}
+            currentLabel={experience.currentBadge}
+            isZh={isZh}
           />
         ))}
       </div>

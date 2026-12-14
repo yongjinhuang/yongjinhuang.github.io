@@ -22,7 +22,7 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
-import { CODE_THEMES, type CodeThemeId } from './CodeThemePicker';
+import { CODE_THEMES, type CodeThemeId } from '@/lib/docs/code-themes';
 import {
   FONT_SIZE_ORDER,
   FONT_SIZE_META,

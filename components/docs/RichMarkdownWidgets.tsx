@@ -25,12 +25,16 @@ import {
   HiHeart,
   HiInformationCircle,
   HiLightBulb,
-  HiShieldExclamation,
   HiChevronRight,
   HiArrowUpRight,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
-import * as md from '@/lib/docs';
+import {
+  findHeadingBySlug,
+  resolveRelativeDocLink,
+} from '@/lib/docs/markdown-utils';
+import { DEFAULT_VAULT } from '@/lib/docs/vault-registry';
+import { CALLOUT_META, type CalloutKind } from './markdown/SmartBlockquote';
 
 const CARD_ICONS: Readonly<Record<string, IconType>> = {
   cpu: HiCpuChip,
@@ -162,7 +166,7 @@ export function DocCard({
   href,
   children,
   fileCategory,
-  vaultName = 'interviews',
+  vaultName = DEFAULT_VAULT,
   knownVaults,
   onFileSelect,
   onAnchorClick,
@@ -184,7 +188,7 @@ export function DocCard({
 }) {
   const Icon = icon ? CARD_ICONS[icon.toLowerCase()] : undefined;
   const resolved = href
-    ? md.resolveRelativeDocLink(href, fileCategory, vaultName, knownVaults)
+    ? resolveRelativeDocLink(href, fileCategory, vaultName, knownVaults)
     : null;
 
   const inner = (
@@ -231,26 +235,39 @@ export function DocCard({
   const cardClasses =
     'group/doccard block w-full text-left p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] transition-colors';
 
-  if (resolved?.kind === 'doc' && onFileSelect) {
+  if (resolved?.kind === 'doc') {
+    const docHref = `/docs?${resolved.vault !== DEFAULT_VAULT ? `vault=${encodeURIComponent(resolved.vault)}&` : ''}file=${encodeURIComponent(resolved.slug)}${resolved.hash ? `#${encodeURIComponent(resolved.hash)}` : ''}`;
     return (
-      <button
-        type="button"
+      <a
+        href={docHref}
         data-doc-link-vault={resolved.vault}
         data-doc-link-slug={resolved.slug}
         data-doc-link-hash={resolved.hash || undefined}
-        onClick={() =>
+        onClick={(e) => {
+          if (
+            !onFileSelect ||
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            e.altKey
+          ) {
+            return;
+          }
+          e.preventDefault();
           onFileSelect(resolved.slug, {
             vault: resolved.vault,
             hash: resolved.hash || undefined,
-          })
-        }
+          });
+        }}
         className={cn(
           cardClasses,
-          'hover:border-accent/60 hover:bg-accent/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer'
+          'no-underline hover:border-accent/60 hover:bg-accent/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer'
         )}
       >
         {inner}
-      </button>
+      </a>
     );
   }
 
@@ -261,7 +278,7 @@ export function DocCard({
         onClick={(e) => {
           e.preventDefault();
           const root = e.currentTarget.closest('article');
-          const el = md.findHeadingBySlug(root, resolved.hash);
+          const el = findHeadingBySlug(root, resolved.hash);
           el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           onAnchorClick?.(resolved.hash);
         }}
@@ -409,58 +426,29 @@ export function DocCalloutTag({
   readonly title?: string;
   readonly children?: ReactNode;
 }) {
-  const kind = type.toLowerCase();
-  const config =
-    kind === 'tip'
-      ? {
-          label: 'Tip',
-          Icon: HiLightBulb,
-          box: 'border-emerald-500/40 bg-emerald-500/[0.05] dark:bg-emerald-400/[0.07]',
-          hdr: 'text-emerald-700 dark:text-emerald-300',
-        }
-      : kind === 'warning'
-        ? {
-            label: 'Warning',
-            Icon: HiExclamationTriangle,
-            box: 'border-amber-500/45 bg-amber-500/[0.06] dark:bg-amber-400/[0.08]',
-            hdr: 'text-amber-800 dark:text-amber-300',
-          }
-        : kind === 'caution' || kind === 'danger'
-          ? {
-              label: 'Caution',
-              Icon: HiShieldExclamation,
-              box: 'border-rose-500/45 bg-rose-500/[0.06] dark:bg-rose-400/[0.08]',
-              hdr: 'text-rose-700 dark:text-rose-300',
-            }
-          : kind === 'important'
-            ? {
-                label: 'Important',
-                Icon: HiSparkles,
-                box: 'border-purple-500/40 bg-purple-500/[0.05] dark:bg-purple-400/[0.07]',
-                hdr: 'text-purple-700 dark:text-purple-300',
-              }
-            : {
-                label: 'Note',
-                Icon: HiInformationCircle,
-                box: 'border-blue-500/40 bg-blue-500/[0.05] dark:bg-blue-400/[0.07]',
-                hdr: 'text-blue-700 dark:text-blue-300',
-              };
-
-  const Icon = config.Icon;
-  const heading = title || config.label;
+  const normalized = type.trim().toUpperCase();
+  const kind: CalloutKind =
+    normalized === 'DANGER'
+      ? 'CAUTION'
+      : normalized in CALLOUT_META
+        ? (normalized as CalloutKind)
+        : 'NOTE';
+  const meta = CALLOUT_META[kind];
+  const Icon = meta.Icon;
+  const heading = title || meta.label;
 
   return (
     <aside
       aria-label={heading}
       className={cn(
         'my-5 rounded-xl border border-l-4 px-4 py-3.5',
-        config.box
+        meta.containerClass
       )}
     >
       <div
         className={cn(
           'flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider mb-1.5',
-          config.hdr
+          meta.headerClass
         )}
       >
         <Icon aria-hidden="true" className="w-4 h-4 shrink-0" />

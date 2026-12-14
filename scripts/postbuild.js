@@ -27,9 +27,17 @@ if (fs.existsSync(sitemapPath)) {
 }
 
 // 3. Recursively fix html lang attribute for non-English locales
+const HTML_LANG_EN_RE = /<html\b([^>]*?)\blang="en"/i;
+
 function patchHtmlLangFile(filePath, lang) {
   const html = fs.readFileSync(filePath, 'utf8');
-  const updated = html.replace('<html lang="en">', `<html lang="${lang}">`);
+  if (!HTML_LANG_EN_RE.test(html)) {
+    console.warn(
+      `postbuild: expected lang="en" attribute not found in ${filePath}`
+    );
+    return;
+  }
+  const updated = html.replace(HTML_LANG_EN_RE, `<html$1lang="${lang}">`);
   if (updated !== html) {
     fs.writeFileSync(filePath, updated);
   }
@@ -58,4 +66,26 @@ for (const [locale, lang] of Object.entries(localeMap)) {
   patchHtmlLangInDir(path.join(outDir, locale), lang);
 }
 
-console.log('postbuild: .nojekyll, sitemap XSL, lang attributes done');
+// 4. Recursively remove any .DS_Store files inside out/
+function removeDsStoreInDir(dirPath) {
+  if (!fs.existsSync(dirPath) || !fs.statSync(dirPath).isDirectory()) {
+    return 0;
+  }
+  let removed = 0;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      removed += removeDsStoreInDir(fullPath);
+    } else if (entry.isFile() && entry.name === '.DS_Store') {
+      fs.unlinkSync(fullPath);
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
+const removedDsStore = removeDsStoreInDir(outDir);
+
+console.log(
+  `postbuild: .nojekyll, sitemap XSL, lang attributes done (removed ${removedDsStore} .DS_Store files)`
+);

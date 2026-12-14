@@ -1,5 +1,3 @@
-'use client';
-
 import { FaCode, FaTools, FaLayerGroup } from 'react-icons/fa';
 import { Card, SkillTag } from '@/components/ui';
 import { getSkillIcon } from '@/lib/skills';

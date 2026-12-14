@@ -1,4 +1,5 @@
 import { Font } from '@react-pdf/renderer';
+import type { ColorSchemeName } from '@/lib/color-schemes';
 import { SKILL_ICONS, getSkillIcon } from '@/lib/skills';
 
 export { SKILL_ICONS, getSkillIcon };
@@ -10,7 +11,7 @@ export interface ResumeSchemePalette {
   readonly accentBorder: string;
 }
 
-export const RESUME_SCHEMES: Record<string, ResumeSchemePalette> = {
+export const RESUME_SCHEMES: Record<ColorSchemeName, ResumeSchemePalette> = {
   amber: {
     accent: '#b45309',
     accentVivid: '#d97706',

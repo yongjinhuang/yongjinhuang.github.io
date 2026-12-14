@@ -1,0 +1,227 @@
+/* ================================
+   Newsreader Variable Editorial Serif (opsz 6..72, 400–700)
+   ================================ */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/newsreader-v26-latin-variable.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/newsreader-v26-latin-ext-variable.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/newsreader-v26-latin-italic-variable.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/newsreader-v26-latin-ext-italic-variable.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ================================
+   KATEX MATH DISPLAY
+   ================================ */
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display > .katex {
+  font-size: 1.12em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 0.45rem 0.25rem;
+  margin: 1.1em 0 !important;
+}
+
+/* ================================
+   DOCS READER AMBIENT PAPER SURFACES & TYPOGRAPHY
+   ================================ */
+[data-docs-root] {
+  --docs-chrome-bg: #f6f7f9;
+  --docs-canvas-bg: #ffffff;
+  --docs-elevated-bg: #ffffff;
+  --docs-heading-fg: #111827;
+  --docs-body-fg: #27303f;
+  --docs-muted-fg: #5b6475;
+  --docs-border: rgba(15, 23, 42, 0.1);
+}
+
+.dark [data-docs-root],
+.dark[data-docs-root] {
+  --docs-chrome-bg: #0b0c11;
+  --docs-canvas-bg: #11131a;
+  --docs-elevated-bg: #171923;
+  --docs-heading-fg: #f3f4f8;
+  --docs-body-fg: #d7dbe6;
+  --docs-muted-fg: #949db0;
+  --docs-border: rgba(255, 255, 255, 0.09);
+}
+
+/* Warm Sepia Archival Paper */
+[data-docs-root][data-reader-paper='sepia'] {
+  --docs-chrome-bg: #f2eadc;
+  --docs-canvas-bg: #fbf6ec;
+  --docs-elevated-bg: #fdfaf3;
+  --docs-heading-fg: #231b12;
+  --docs-body-fg: #3b3024;
+  --docs-muted-fg: #6b5b49;
+  --docs-border: rgba(68, 49, 27, 0.13);
+}
+
+.dark [data-docs-root][data-reader-paper='sepia'] {
+  --docs-chrome-bg: #14110e;
+  --docs-canvas-bg: #1c1814;
+  --docs-elevated-bg: #241f1a;
+  --docs-heading-fg: #f2e9dc;
+  --docs-body-fg: #dfd4c3;
+  --docs-muted-fg: #a69884;
+  --docs-border: rgba(242, 233, 220, 0.1);
+}
+
+/* Nordic Dusk Low-Halation Slate */
+[data-docs-root][data-reader-paper='dusk'] {
+  --docs-chrome-bg: #e9eef4;
+  --docs-canvas-bg: #f4f7fa;
+  --docs-elevated-bg: #ffffff;
+  --docs-heading-fg: #142030;
+  --docs-body-fg: #2a394d;
+  --docs-muted-fg: #58697f;
+  --docs-border: rgba(20, 32, 48, 0.11);
+}
+
+.dark [data-docs-root][data-reader-paper='dusk'] {
+  --docs-chrome-bg: #161b24;
+  --docs-canvas-bg: #1d2430;
+  --docs-elevated-bg: #252e3d;
+  --docs-heading-fg: #eceff4;
+  --docs-body-fg: #d8dee9;
+  --docs-muted-fg: #9aa7bd;
+  --docs-border: rgba(216, 222, 233, 0.1);
+}
+
+/* High-Contrast Crisp / OLED True Black */
+[data-docs-root][data-reader-paper='oled'] {
+  --docs-chrome-bg: #f3f4f6;
+  --docs-canvas-bg: #ffffff;
+  --docs-elevated-bg: #ffffff;
+  --docs-heading-fg: #030712;
+  --docs-body-fg: #111827;
+  --docs-muted-fg: #4b5563;
+  --docs-border: rgba(0, 0, 0, 0.13);
+}
+
+.dark [data-docs-root][data-reader-paper='oled'] {
+  --docs-chrome-bg: #000000;
+  --docs-canvas-bg: #050507;
+  --docs-elevated-bg: #0d0d12;
+  --docs-heading-fg: #fafafa;
+  --docs-body-fg: #e4e4e7;
+  --docs-muted-fg: #a1a1aa;
+  --docs-border: rgba(255, 255, 255, 0.12);
+}
+
+.docs-prose {
+  font-optical-sizing: auto;
+  text-autospace: normal;
+}
+
+[data-resizing='true'] iframe {
+  pointer-events: none !important;
+}
+
+.docs-prose [data-tts-active='true'] {
+  background-color: color-mix(in srgb, var(--accent) 11%, transparent);
+  box-shadow:
+    -3px 0 0 0 var(--accent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 11%, transparent);
+  border-radius: 0.375rem;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* ================================
+   CAMBRIDGE INLINE GLOSSARY TERMS
+   ================================ */
+[data-docs-root] {
+  --docs-glossary-underline: rgba(180, 110, 12, 0.72);
+  --docs-glossary-underline-active: #92400e;
+  --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.22);
+}
+
+.dark [data-docs-root],
+.dark[data-docs-root] {
+  --docs-glossary-underline: rgba(254, 196, 0, 0.65);
+  --docs-glossary-underline-active: #fec400;
+  --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.16);
+}
+
+[data-docs-root][data-reader-paper='sepia'] {
+  --docs-glossary-underline: rgba(154, 88, 12, 0.76);
+  --docs-glossary-underline-active: #78350f;
+  --docs-glossary-highlight-bg: rgba(245, 158, 11, 0.2);
+}
+
+.dark [data-docs-root][data-reader-paper='sepia'] {
+  --docs-glossary-underline: rgba(252, 211, 77, 0.65);
+  --docs-glossary-underline-active: #fcd34d;
+  --docs-glossary-highlight-bg: rgba(252, 211, 77, 0.15);
+}
+
+.docs-prose .docs-glossary-term {
+  border-bottom: 1.5px dotted var(--docs-glossary-underline);
+  border-radius: 0.1875rem;
+  padding-inline: 1px;
+  margin-inline: -1px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.docs-prose .docs-glossary-term:hover,
+.docs-prose .docs-glossary-term:focus-visible,
+.docs-prose .docs-glossary-term[data-glossary-open='true'] {
+  background-color: var(--docs-glossary-highlight-bg);
+  border-bottom-style: solid;
+  border-bottom-color: var(--docs-glossary-underline-active);
+}
+
+.docs-prose .docs-glossary-term:focus-visible {
+  outline: 2px solid var(--docs-glossary-underline-active);
+  outline-offset: 2px;
+}
+
+@media print {
+  .docs-prose .docs-glossary-term {
+    border-bottom: none !important;
+    background-color: transparent !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+  }
+}

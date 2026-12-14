@@ -236,3 +236,100 @@ test('kokoro-bridge returns null when unregistered or failing, and delegates to 
   );
   registerWarmKokoroSynthesizer(null);
 });
+
+test('GlossaryMatcher precomputes minSurfaceLength/requiresAsciiLetter and safely reuses regex.lastIndex across text nodes', () => {
+  const glossary = parseFolderGlossary(SAMPLE_JSON)!;
+  const matcher = compileGlossaryMatcher(glossary)!;
+
+  assert.equal(matcher.minSurfaceLength, 3); // "ram"
+  assert.equal(matcher.requiresAsciiLetter, true);
+
+  const numericGlossary = parseFolderGlossary(
+    JSON.stringify({
+      category: 'ops',
+      title: 'Ops Glossary',
+      entries: [
+        {
+          id: 'always-on',
+          term: '24/7',
+          forms: ['24/7'],
+          pos: 'adverb',
+          domain: 'Operations',
+          ukIpa: '/ˌtwen.ti.fɔː ˈsev.ən/',
+          usIpa: '/ˌtwen.ti.fɔːr ˈsev.ən/',
+          enDef: 'all the time without stopping',
+          zhDef: '全天候',
+          example: 'The service runs 24/7.',
+          docQuote: '24/7',
+          sourceModule: '00-README',
+        },
+      ],
+    })
+  )!;
+  const numericMatcher = compileGlossaryMatcher(numericGlossary)!;
+  assert.equal(numericMatcher.minSurfaceLength, 4);
+  assert.equal(numericMatcher.requiresAsciiLetter, false);
+
+  // Poison matcher.regex.lastIndex before transforming multiple sibling/block text nodes
+  matcher.regex.lastIndex = 999;
+  const transform = createRehypeFolderGlossary(matcher);
+
+  const tree = {
+    type: 'root',
+    children: [
+      {
+        type: 'element',
+        tagName: 'p',
+        properties: {},
+        children: [
+          { type: 'text', value: 'A ram hits hard.' },
+          {
+            type: 'element',
+            tagName: 'em',
+            properties: {},
+            children: [{ type: 'text', value: 'Pride curdles into doubt.' }],
+          },
+          { type: 'text', value: 'Milk curdles fast.' },
+        ],
+      },
+      {
+        type: 'element',
+        tagName: 'p',
+        properties: {},
+        children: [{ type: 'text', value: 'Another ram in block two.' }],
+      },
+    ],
+  };
+
+  transform(tree as never);
+
+  const p1 = tree.children[0].children as Array<{
+    type?: string;
+    tagName?: string;
+    properties?: Record<string, unknown>;
+    children?: Array<{
+      tagName?: string;
+      properties?: Record<string, unknown>;
+    }>;
+  }>;
+  const p1DirectIds = p1
+    .filter((n) => n.tagName === 'span' && n.properties?.['data-glossary-id'])
+    .map((n) => n.properties?.['data-glossary-id']);
+  assert.deepEqual(p1DirectIds, ['ram', 'curdle']);
+
+  const emNode = p1.find((n) => n.tagName === 'em');
+  const emIds = (emNode?.children ?? [])
+    .filter((n) => n.tagName === 'span' && n.properties?.['data-glossary-id'])
+    .map((n) => n.properties?.['data-glossary-id']);
+  assert.deepEqual(emIds, ['curdle-into']);
+
+  const p2Ids = (
+    tree.children[1].children as Array<{
+      tagName?: string;
+      properties?: Record<string, unknown>;
+    }>
+  )
+    .filter((n) => n.tagName === 'span' && n.properties?.['data-glossary-id'])
+    .map((n) => n.properties?.['data-glossary-id']);
+  assert.deepEqual(p2Ids, ['ram']);
+});

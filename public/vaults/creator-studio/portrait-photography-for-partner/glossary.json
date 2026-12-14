@@ -153,6 +153,8 @@
       "id": "guillotine",
       "term": "guillotine",
       "forms": [
+        "Ankle-Guillotine",
+        "ankle-guillotine",
         "Guillotine"
       ],
       "pos": "noun [C]",
@@ -700,6 +702,8 @@
       "id": "cliche",
       "term": "cliché",
       "forms": [
+        "Zero-Cliché",
+        "zero-cliché",
         "Cliché"
       ],
       "pos": "noun [C]",

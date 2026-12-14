@@ -11,6 +11,7 @@ import {
   Polygon,
 } from '@react-pdf/renderer';
 import type { IconType } from 'react-icons';
+import { tokenizeInlineMarkdown } from '@/lib/inline-markdown';
 
 interface IconVNode {
   type: string;
@@ -105,50 +106,44 @@ export function renderMarkdownText(
   accentColor: string,
   monoFont: string | string[]
 ): React.ReactNode[] {
-  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
-  const parts = text.split(tokenRegex);
-
-  return parts.filter(Boolean).map((part, i) => {
-    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    if (linkMatch) {
-      return (
-        <Link
-          key={i}
-          src={linkMatch[2]}
-          style={{
-            color: accentColor,
-            fontWeight: 700,
-            textDecoration: 'none',
-          }}
-        >
-          {linkMatch[1]}
-        </Link>
-      );
+  return tokenizeInlineMarkdown(text).map((token, i) => {
+    switch (token.type) {
+      case 'link':
+        return (
+          <Link
+            key={i}
+            src={token.href}
+            style={{
+              color: accentColor,
+              fontWeight: 700,
+              textDecoration: 'none',
+            }}
+          >
+            {token.label}
+          </Link>
+        );
+      case 'bold':
+        return (
+          <Text key={i} style={{ color: accentColor, fontWeight: 700 }}>
+            {token.value}
+          </Text>
+        );
+      case 'code':
+        return (
+          <Text
+            key={i}
+            style={{
+              fontFamily: monoFont,
+              fontSize: 6.7,
+              backgroundColor: '#f1f5f9',
+              color: '#0f172a',
+            }}
+          >
+            {`\xA0${token.value}\xA0`}
+          </Text>
+        );
+      case 'text':
+        return <Text key={i}>{token.value}</Text>;
     }
-    const boldMatch = /^\*\*([^*]+)\*\*$/.exec(part);
-    if (boldMatch) {
-      return (
-        <Text key={i} style={{ color: accentColor, fontWeight: 700 }}>
-          {boldMatch[1]}
-        </Text>
-      );
-    }
-    const codeMatch = /^`([^`]+)`$/.exec(part);
-    if (codeMatch) {
-      return (
-        <Text
-          key={i}
-          style={{
-            fontFamily: monoFont,
-            fontSize: 6.7,
-            backgroundColor: '#f1f5f9',
-            color: '#0f172a',
-          }}
-        >
-          {`\xA0${codeMatch[1]}\xA0`}
-        </Text>
-      );
-    }
-    return <Text key={i}>{part}</Text>;
   });
 }

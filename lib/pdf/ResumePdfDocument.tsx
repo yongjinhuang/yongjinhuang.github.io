@@ -17,8 +17,9 @@ import {
 } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import type { Translations } from '@/types';
+import type { ColorSchemeName } from '@/lib/color-schemes';
 import { formatFullName } from '../utils';
-import { RESUME_SCHEMES, SKILL_ICONS, registerResumeFonts } from './config';
+import { RESUME_SCHEMES, getSkillIcon, registerResumeFonts } from './config';
 import { renderPdfIcon, renderMarkdownText } from './helpers';
 import { createResumeStyles } from './styles';
 
@@ -40,12 +41,17 @@ export function ResumePdfDocument({
   const isZh = locale === 'zh';
   const mainFont = isZh ? ['NotoSansSC', 'PlusJakartaSans'] : 'PlusJakartaSans';
   const monoFont = isZh ? ['NotoSansSC', 'JetBrainsMono'] : 'JetBrainsMono';
-  const scheme = RESUME_SCHEMES[schemeName] ?? RESUME_SCHEMES.amber;
+  const scheme = Object.prototype.hasOwnProperty.call(
+    RESUME_SCHEMES,
+    schemeName
+  )
+    ? RESUME_SCHEMES[schemeName as ColorSchemeName]
+    : RESUME_SCHEMES.amber;
   const styles = createResumeStyles(scheme, mainFont, monoFont);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
   const schoolBadge = isZh ? '985 / 双一流' : '985';
-  const currentLabel = isZh ? '在职' : 'Current';
+  const currentLabel = t.experience.currentBadge;
 
   const experiences = Object.entries(t.experience.company).map(([id, exp]) => ({
     id,
@@ -283,9 +289,7 @@ export function ResumePdfDocument({
                 </View>
                 <View style={styles.skillsDd}>
                   {cat.value.map((skill) => {
-                    const SkillIcon =
-                      SKILL_ICONS[skill.trim().toLowerCase()] ||
-                      SKILL_ICONS.default;
+                    const SkillIcon = getSkillIcon(skill);
                     return (
                       <View key={skill} style={styles.skillBadge}>
                         {renderPdfIcon(SkillIcon, 7.5, scheme.accentVivid)}
