@@ -7,6 +7,7 @@ export const DOCS_STORAGE_KEYS = {
   highlightedFolders: 'docs-highlighted-folders-v1',
   sidebarExpanded: 'docs-sidebar-expanded-v1',
   ttsPrefs: 'docs-tts-prefs-v1',
+  scrollPositions: 'docs-scroll-positions-v1',
 } as const;
 
 export const VAULT_META: Readonly<

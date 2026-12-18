@@ -95,6 +95,21 @@ export {
   type HighlightMatchesOptions,
 } from './highlight-matches';
 export {
+  MAX_SCROLL_PROGRESS_ENTRIES,
+  MIN_SCROLLABLE_DELTA_PX,
+  TOP_SNAP_THRESHOLD_PX,
+  parseScrollProgressMap,
+  serializeScrollProgressMap,
+  recordDocScrollProgress,
+  resolveRestoredScrollTop,
+  createScrollProgressStore,
+  type DocScrollProgress,
+  type DocScrollProgressMap,
+  type ScrollProgressStorage,
+  type ScrollProgressStore,
+  type CreateScrollProgressStoreOptions,
+} from './scroll-progress';
+export {
   MIN_SIDEBAR_WIDTH,
   DEFAULT_SIDEBAR_WIDTH,
   MAX_SIDEBAR_WIDTH,

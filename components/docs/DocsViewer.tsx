@@ -26,6 +26,10 @@ import { useDocsWorkspaces } from '@/lib/docs/hooks/useDocsWorkspaces';
 import { useDocContentLoader } from '@/lib/docs/hooks/useDocContentLoader';
 import { useDocsKeyboardShortcuts } from '@/lib/docs/hooks/useDocsKeyboardShortcuts';
 import { useTtsLineHighlight } from '@/lib/docs/hooks/useTtsLineHighlight';
+import {
+  useDocsScrollProgressStore,
+  usePaneScrollProgress,
+} from '@/lib/docs/hooks/useDocScrollProgress';
 import { DocsHeader } from './DocsHeader';
 import { Sidebar } from './Sidebar';
 import { TableOfContents, getFilteredTocItems } from './TableOfContents';
@@ -248,19 +252,14 @@ export function DocsViewer({
   // DOM & scroll tracking refs
   const docsRootRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
   const [singleScrollEl, setSingleScrollEl] = useState<HTMLDivElement | null>(
     null
   );
   const [splitScrollEl, setSplitScrollEl] = useState<HTMLElement | null>(null);
-  const scrollPositionsRef = useRef<Record<string, number>>({});
+  const scrollProgressStore = useDocsScrollProgressStore();
+  const scrollProgressReady = isHydrated && prefsHydrated;
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
-
-  const setSingleContainerRef = useCallback((el: HTMLDivElement | null) => {
-    contentRef.current = el;
-    setSingleScrollEl(el);
-  }, []);
 
   // Update browser document.title & recent documents history
   useEffect(() => {
@@ -330,8 +329,7 @@ export function DocsViewer({
     contentVersion: activeTocContent,
   });
 
-  // Track reading progress ratio via GPU-composited scaleX (0 React re-renders) + ResizeObserver
-  useEffect(() => {
+  const syncReadingProgress = useCallback(() => {
     const el = activeScrollElement;
     if (!el) {
       if (progressBarRef.current) {
@@ -341,69 +339,140 @@ export function DocsViewer({
       return;
     }
 
-    const computeProgress = () => {
-      const maxScroll = el.scrollHeight - el.clientHeight;
-      const ratio =
-        maxScroll > 8 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${ratio})`;
-      }
-      const nextBackToTop = el.scrollTop > 560;
-      setShowBackToTop((prev) =>
-        prev === nextBackToTop ? prev : nextBackToTop
-      );
-    };
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const ratio =
+      maxScroll > 8 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${ratio})`;
+    }
+    const nextBackToTop = el.scrollTop > 560;
+    setShowBackToTop((prev) => (prev === nextBackToTop ? prev : nextBackToTop));
+  }, [activeScrollElement]);
 
-    computeProgress();
+  // Persist & restore single-pane document reading progress across switches and reloads
+  usePaneScrollProgress({
+    store: scrollProgressStore,
+    scrollElement: isSplitActive ? null : singleScrollEl,
+    docKey: mainDocKey,
+    isReady: scrollProgressReady,
+    isContentReady: mainContent !== undefined && !mainLoading,
+    hasHash: Boolean(hash),
+    onRestored: syncReadingProgress,
+  });
+
+  // Track reading progress ratio via GPU-composited scaleX (0 React re-renders) + ResizeObserver
+  useEffect(() => {
+    const el = activeScrollElement;
+    if (!el) {
+      syncReadingProgress();
+      return;
+    }
+
+    syncReadingProgress();
     let rafId: number | null = null;
     const onScroll = () => {
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        computeProgress();
+        syncReadingProgress();
       });
     };
 
     el.addEventListener('scroll', onScroll, { passive: true });
     let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && el.firstElementChild) {
+    let mo: MutationObserver | null = null;
+    let observedChild: Element | null = null;
+
+    const syncObservedChild = () => {
+      if (!ro) return;
+      const nextChild = el.firstElementChild;
+      if (nextChild === observedChild) return;
+      if (observedChild) ro.unobserve(observedChild);
+      observedChild = nextChild;
+      if (observedChild) ro.observe(observedChild);
+    };
+
+    if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => onScroll());
-      ro.observe(el.firstElementChild);
+      ro.observe(el);
+      syncObservedChild();
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver(() => {
+        syncObservedChild();
+        onScroll();
+      });
+      mo.observe(el, { childList: true });
     }
     return () => {
       el.removeEventListener('scroll', onScroll);
       ro?.disconnect();
+      mo?.disconnect();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [activeScrollElement, rawActiveContent]);
+  }, [activeScrollElement, rawActiveContent, syncReadingProgress]);
 
-  // Scroll restoration or #hash deep-link scrolling when document or hash changes
+  // Clear stale #hash once the user manually scrolls away so refresh restores reading progress
+  useEffect(() => {
+    const el = activeScrollElement;
+    if (!el || !hash) return;
+
+    let userScrolled = false;
+    const armUserScroll = () => {
+      userScrolled = true;
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key === 'ArrowDown' ||
+        event.key === 'ArrowUp' ||
+        event.key === 'PageDown' ||
+        event.key === 'PageUp' ||
+        event.key === 'Home' ||
+        event.key === 'End' ||
+        event.key === ' '
+      ) {
+        userScrolled = true;
+      }
+    };
+    const handleScroll = () => {
+      if (!userScrolled) return;
+      userScrolled = false;
+      setHash('', { replace: true });
+    };
+
+    el.addEventListener('wheel', armUserScroll, { passive: true });
+    el.addEventListener('touchmove', armUserScroll, { passive: true });
+    el.addEventListener('pointerdown', armUserScroll, { passive: true });
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('keydown', handleKeyDown, { passive: true });
+
+    return () => {
+      el.removeEventListener('wheel', armUserScroll);
+      el.removeEventListener('touchmove', armUserScroll);
+      el.removeEventListener('pointerdown', armUserScroll);
+      el.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeScrollElement, hash, setHash]);
+
+  // Close mobile TOC & handle #hash deep-link scrolling when document or hash changes
   useEffect(() => {
     setMobileTocOpen(false);
+    if (!hash) return;
     const scrollRoot = activeScrollElement ?? singleScrollEl;
     if (!scrollRoot) return;
 
-    if (hash) {
-      const targetContent =
-        isSplitActive && activeSplitPane === 'right'
-          ? splitContent
-          : mainContent;
-      if (!targetContent) return;
-      const raf = window.requestAnimationFrame(() => {
-        const target = findHeadingBySlug(scrollRoot, hash);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-      return () => window.cancelAnimationFrame(raf);
-    }
+    const targetContent =
+      isSplitActive && activeSplitPane === 'right' ? splitContent : mainContent;
+    if (!targetContent) return;
 
-    if (singleScrollEl) {
-      singleScrollEl.scrollTo({
-        top: scrollPositionsRef.current[`${vault}:${activeTab}`] ?? 0,
-        behavior: 'instant',
-      });
-    }
+    const raf = window.requestAnimationFrame(() => {
+      const target = findHeadingBySlug(scrollRoot, hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [
     vault,
     activeTab,
@@ -416,31 +485,22 @@ export function DocsViewer({
     singleScrollEl,
   ]);
 
-  const saveCurrentScrollPosition = useCallback(() => {
-    if (contentRef.current && activeTab) {
-      scrollPositionsRef.current[`${vault}:${activeTab}`] =
-        contentRef.current.scrollTop;
-    }
-  }, [vault, activeTab]);
-
   const handleNavigateDoc = useCallback(
     (
       slug: string,
       options?: { vault?: string; hash?: string; split?: boolean }
     ) => {
       const targetVault = options?.vault ?? vault;
-      saveCurrentScrollPosition();
 
       if (options?.hash) {
         setHashTrigger((n) => n + 1);
       }
 
       if (options?.split && canShowSplit && targetVault === vault) {
-        if (options.hash !== undefined) {
-          navigateTo(activeTab, { splitSlug: slug, hash: options.hash });
-        } else {
-          setSplitSlug(slug);
-        }
+        navigateTo(activeTab, {
+          splitSlug: slug,
+          hash: options.hash ?? '',
+        });
         setActiveSplitPane('right');
         setMobileSidebarOpen(false);
         return;
@@ -464,15 +524,7 @@ export function DocsViewer({
       });
       setMobileSidebarOpen(false);
     },
-    [
-      vault,
-      activeTab,
-      activeScrollElement,
-      canShowSplit,
-      saveCurrentScrollPosition,
-      setSplitSlug,
-      navigateTo,
-    ]
+    [vault, activeTab, activeScrollElement, canShowSplit, navigateTo]
   );
 
   const handleSelectTab = useCallback(
@@ -493,11 +545,10 @@ export function DocsViewer({
         setMobileSidebarOpen(false);
         return;
       }
-      saveCurrentScrollPosition();
       selectVault(nextVault);
       setMobileSidebarOpen(false);
     },
-    [vault, saveCurrentScrollPosition, selectVault]
+    [vault, selectVault]
   );
 
   const handleToggleHighlightFolder = useCallback(
@@ -533,12 +584,10 @@ export function DocsViewer({
       }
       if (opts?.hash !== undefined) {
         setHashTrigger((n) => n + 1);
-        navigateTo(activeTab, { splitSlug: slug, hash: opts.hash });
-      } else {
-        setSplitSlug(slug);
       }
+      navigateTo(activeTab, { splitSlug: slug, hash: opts?.hash ?? '' });
     },
-    [vault, activeTab, handleNavigateDoc, navigateTo, setSplitSlug]
+    [vault, activeTab, handleNavigateDoc, navigateTo]
   );
 
   const handleOpenCategoryGlossary = useCallback(
@@ -574,11 +623,10 @@ export function DocsViewer({
       }
 
       if ((options?.preferSplit ?? true) && canShowSplit) {
-        if (nextHash !== undefined) {
-          navigateTo(activeTab, { splitSlug: glossarySlug, hash: nextHash });
-        } else {
-          setSplitSlug(glossarySlug);
-        }
+        navigateTo(activeTab, {
+          splitSlug: glossarySlug,
+          hash: nextHash ?? '',
+        });
         setActiveSplitPane('right');
         return;
       }
@@ -593,7 +641,6 @@ export function DocsViewer({
       isSplitActive,
       canShowSplit,
       navigateTo,
-      setSplitSlug,
       setHash,
       handleNavigateDoc,
     ]
@@ -748,28 +795,24 @@ export function DocsViewer({
   }, [selectedFile, splitFile, navigateTo]);
 
   const handleCloseSplit = useCallback(() => {
-    setSplitSlug(null);
-  }, [setSplitSlug]);
+    navigateTo(activeTab, { splitSlug: null, hash: '' });
+  }, [activeTab, navigateTo]);
 
   const handleToggleSplitFromSidebar = useCallback(
     (slug: string) => {
       const nextSplit = splitSlug === slug ? null : slug;
-      setSplitSlug(nextSplit);
+      navigateTo(activeTab, { splitSlug: nextSplit, hash: '' });
       if (nextSplit) setActiveSplitPane('right');
     },
-    [splitSlug, setSplitSlug]
+    [activeTab, splitSlug, navigateTo]
   );
 
   const handleScrollToTop = useCallback(() => {
-    activeScrollElement?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeScrollElement]);
-
-  const handleSinglePaneScroll = useCallback(() => {
-    if (contentRef.current && activeTab) {
-      scrollPositionsRef.current[`${vault}:${activeTab}`] =
-        contentRef.current.scrollTop;
+    if (hash) {
+      setHash('', { replace: true });
     }
-  }, [vault, activeTab]);
+    activeScrollElement?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeScrollElement, hash, setHash]);
 
   const handleExportPdf = useCallback(() => {
     const activeArticle = activeScrollElement?.querySelector('article');
@@ -1127,6 +1170,9 @@ export function DocsViewer({
                 activePane={activeSplitPane}
                 onActivePaneChange={setActiveSplitPane}
                 onActiveScrollElChange={setSplitScrollEl}
+                scrollProgressStore={scrollProgressStore}
+                isScrollProgressReady={scrollProgressReady}
+                onScrollRestored={syncReadingProgress}
                 onMainFileSelect={handleNavigateDoc}
                 onSplitFileSelect={handleSplitPaneFileSelect}
                 onNavigateHash={handleNavigateHash}
@@ -1143,8 +1189,7 @@ export function DocsViewer({
               />
             ) : selectedFile ? (
               <div
-                ref={setSingleContainerRef}
-                onScroll={handleSinglePaneScroll}
+                ref={setSingleScrollEl}
                 className="h-full overflow-y-auto scrollbar-thin"
               >
                 <DocRenderer

@@ -8,10 +8,12 @@ import {
   useEffect,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
-  type RefObject,
+  type Ref,
 } from 'react';
 import { cn } from '@/lib/utils';
 import type { FolderGlossary, InterviewFileMeta } from '@/types';
+import type { ScrollProgressStore } from '@/lib/docs';
+import { usePaneScrollProgress } from '@/lib/docs/hooks/useDocScrollProgress';
 import { DocRenderer } from './doc-shell/DocRenderer';
 import type { ReaderAppearancePrefs } from './ReaderAppearancePicker';
 import { HiXMark, HiArrowsRightLeft, HiBookOpen } from 'react-icons/hi2';
@@ -45,6 +47,9 @@ export interface SplitPaneViewerProps {
   readonly activePane: 'left' | 'right';
   readonly onActivePaneChange: (pane: 'left' | 'right') => void;
   readonly onActiveScrollElChange?: (el: HTMLElement | null) => void;
+  readonly scrollProgressStore: ScrollProgressStore;
+  readonly isScrollProgressReady: boolean;
+  readonly onScrollRestored?: () => void;
   readonly onMainFileSelect: (
     slug: string,
     options?: { vault?: string; hash?: string; split?: boolean }
@@ -76,7 +81,7 @@ function clampPct(value: number): number {
 
 interface SplitPaneColumnProps {
   readonly side: 'left' | 'right';
-  readonly paneRef: RefObject<HTMLDivElement | null>;
+  readonly paneRef: Ref<HTMLDivElement>;
   readonly file: InterviewFileMeta;
   readonly content?: string;
   readonly isLoading?: boolean;
@@ -259,11 +264,7 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
           )}
         </div>
       </div>
-      <div
-        ref={paneRef}
-        onScroll={isActive ? undefined : onActivate}
-        className="flex-1 overflow-y-auto scrollbar-thin"
-      >
+      <div ref={paneRef} className="flex-1 overflow-y-auto scrollbar-thin">
         <DocRenderer
           file={file}
           content={content}
@@ -325,6 +326,9 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
   activePane,
   onActivePaneChange,
   onActiveScrollElChange,
+  scrollProgressStore,
+  isScrollProgressReady,
+  onScrollRestored,
   onMainFileSelect,
   onSplitFileSelect,
   onNavigateHash,
@@ -345,28 +349,49 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
   const rafIdRef = useRef<number | null>(null);
   const activePointerIdRef = useRef<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const leftPaneRef = useRef<HTMLDivElement>(null);
-  const rightPaneRef = useRef<HTMLDivElement>(null);
+  const [leftPaneEl, setLeftPaneEl] = useState<HTMLDivElement | null>(null);
+  const [rightPaneEl, setRightPaneEl] = useState<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
 
   const resolvedVaultName = vaultName ?? 'interviews';
 
-  useEffect(() => {
-    leftPaneRef.current?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [mainFile.slug]);
+  const handleActivateLeft = useCallback(() => {
+    onActivePaneChange('left');
+  }, [onActivePaneChange]);
+
+  const handleActivateRight = useCallback(() => {
+    onActivePaneChange('right');
+  }, [onActivePaneChange]);
+
+  usePaneScrollProgress({
+    store: scrollProgressStore,
+    scrollElement: leftPaneEl,
+    docKey: `${resolvedVaultName}:${mainFile.slug}`,
+    isReady: isScrollProgressReady,
+    isContentReady: mainContent !== undefined && !mainLoading,
+    hasHash: activePane === 'left' && Boolean(activeHash),
+    onRestored: activePane === 'left' ? onScrollRestored : undefined,
+    onUserScroll: activePane === 'left' ? undefined : handleActivateLeft,
+  });
+
+  usePaneScrollProgress({
+    store: scrollProgressStore,
+    scrollElement: rightPaneEl,
+    docKey: `${resolvedVaultName}:${splitFile.slug}`,
+    isReady: isScrollProgressReady,
+    isContentReady: splitContent !== undefined && !splitLoading,
+    hasHash: activePane === 'right' && Boolean(activeHash),
+    onRestored: activePane === 'right' ? onScrollRestored : undefined,
+    onUserScroll: activePane === 'right' ? undefined : handleActivateRight,
+  });
 
   useEffect(() => {
-    rightPaneRef.current?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [splitFile.slug]);
-
-  useEffect(() => {
-    const activeEl =
-      activePane === 'right' ? rightPaneRef.current : leftPaneRef.current;
+    const activeEl = activePane === 'right' ? rightPaneEl : leftPaneEl;
     onActiveScrollElChange?.(activeEl);
     return () => {
       onActiveScrollElChange?.(null);
     };
-  }, [activePane, onActiveScrollElChange, mainFile.slug, splitFile.slug]);
+  }, [activePane, leftPaneEl, rightPaneEl, onActiveScrollElChange]);
 
   // Cleanup any in-flight drag styles/rAF if unmounted mid-resize
   useEffect(() => {
@@ -461,14 +486,6 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
     []
   );
 
-  const handleActivateLeft = useCallback(() => {
-    onActivePaneChange('left');
-  }, [onActivePaneChange]);
-
-  const handleActivateRight = useCallback(() => {
-    onActivePaneChange('right');
-  }, [onActivePaneChange]);
-
   const containerStyle = {
     '--split-left-pct': `${committedPct}%`,
   } as CSSProperties;
@@ -481,7 +498,7 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
     >
       <SplitPaneColumn
         side="left"
-        paneRef={leftPaneRef}
+        paneRef={setLeftPaneEl}
         file={mainFile}
         content={mainContent}
         isLoading={mainLoading}
@@ -558,7 +575,7 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
 
       <SplitPaneColumn
         side="right"
-        paneRef={rightPaneRef}
+        paneRef={setRightPaneEl}
         file={splitFile}
         content={splitContent}
         isLoading={splitLoading}
