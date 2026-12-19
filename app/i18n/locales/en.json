@@ -4,7 +4,6 @@
     "experience": "Experience"
   },
   "intro": {
-    "title": "About Me",
     "greeting": "Hello, I'm",
     "name": {
       "first": "Yongjin",
@@ -149,8 +148,6 @@
     }
   },
   "details": {
-    "title": "Details",
-    "tagline": "Get To Know",
     "clickToReveal": "Click to reveal",
     "copyToClipboard": "Copy to clipboard",
     "copied": "Copied!",
@@ -173,7 +170,6 @@
   },
   "education": {
     "title": "Education",
-    "tagline": "Academic Background",
     "university": "Sun Yat-sen University",
     "major": "Software Engineering - Bachelor",
     "period": "Aug 2013 - June 2017"

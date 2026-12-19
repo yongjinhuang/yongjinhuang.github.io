@@ -18,15 +18,17 @@ import {
   HiCheck,
   HiMoon,
   HiArrowTopRightOnSquare,
-  HiClock,
-  HiChevronLeft,
-  HiChevronRight,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import { useTheme, useColorScheme } from '@/components/theme';
 import { SCHEME_DISPLAY_COLORS, SCHEME_DARK_COLORS } from '@/lib/color-schemes';
 import type { InterviewFileMeta } from '@/types';
-import * as md from '@/lib/docs';
+import { resolveRelativeDocLink } from '@/lib/docs/markdown-utils';
+import { DEFAULT_VAULT } from '@/lib/docs/vault-registry';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
+import { DocArticleHeader } from './doc-shell/DocArticleHeader';
+import { DocLoadError } from './doc-shell/DocLoadError';
+import { DocPrevNextNav } from './doc-shell/DocPrevNextNav';
 
 interface SandboxThemeSnapshot {
   readonly isDark: boolean;
@@ -100,9 +102,6 @@ function buildSandboxedSrcDoc(
     if (d.type === 'docs-host-theme') {
       applyHostTheme(d.theme);
       reportHeight();
-    } else if (d.type === 'docs-scroll-hash' && typeof d.hash === 'string') {
-      var target = document.getElementById(d.hash);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
 
@@ -213,7 +212,7 @@ export function HtmlSandboxPreview({
     fullDocument ? 680 : 220
   );
   const [fullscreen, setFullscreen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copyText } = useClipboardCopy(1600);
   const [smartDarkInvert, setSmartDarkInvert] = useState(false);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -259,17 +258,39 @@ export function HtmlSandboxPreview({
   // Freeze seed theme per reloadNonce so toggling theme uses postMessage instead of resetting iframe DOM state!
   const [seedTheme, setSeedTheme] =
     useState<SandboxThemeSnapshot>(themeSnapshot);
+  const [modalSeedTheme, setModalSeedTheme] =
+    useState<SandboxThemeSnapshot>(themeSnapshot);
+  const themeSnapshotRef = useRef<SandboxThemeSnapshot>(themeSnapshot);
   const srcDoc = useMemo(
     () => buildSandboxedSrcDoc(html, frameId, seedTheme, fullDocument),
     [html, frameId, seedTheme, fullDocument]
   );
+  const modalSrcDoc = useMemo(
+    () =>
+      fullscreen
+        ? buildSandboxedSrcDoc(html, frameId, modalSeedTheme, fullDocument)
+        : '',
+    [fullscreen, html, frameId, modalSeedTheme, fullDocument]
+  );
 
   // Push live theme updates to running iframe(s) via postMessage
   useEffect(() => {
+    themeSnapshotRef.current = themeSnapshot;
     const msg = { type: 'docs-host-theme', theme: themeSnapshot };
     iframeRef.current?.contentWindow?.postMessage(msg, '*');
     modalIframeRef.current?.contentWindow?.postMessage(msg, '*');
   }, [themeSnapshot]);
+
+  // Re-sync live theme whenever an iframe finishes loading (fullscreen open, Code->Preview, doc switch)
+  const handleIframeLoad = useCallback(
+    (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+      e.currentTarget.contentWindow?.postMessage(
+        { type: 'docs-host-theme', theme: themeSnapshotRef.current },
+        '*'
+      );
+    },
+    []
+  );
 
   // Listen for auto-resize & internal link navigation messages from this sandbox frame
   useEffect(() => {
@@ -315,15 +336,9 @@ export function HtmlSandboxPreview({
     return () => window.removeEventListener('keydown', onKey);
   }, [fullscreen]);
 
-  const handleCopy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(html.replace(/\n$/, ''));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // Ignore clipboard error
-    }
-  }, [html]);
+  const handleCopy = useCallback(() => {
+    void copyText(html.replace(/\n$/, ''));
+  }, [copyText, html]);
 
   const renderHeader = (inModal: boolean) => (
     <div
@@ -346,7 +361,13 @@ export function HtmlSandboxPreview({
         <div className="inline-flex items-center p-0.5 rounded-lg bg-black/[0.045] dark:bg-white/[0.06] border border-[var(--docs-border)]">
           <button
             type="button"
-            onClick={() => setActiveTab('preview')}
+            onClick={() => {
+              if (activeTab !== 'preview') {
+                setSeedTheme(themeSnapshot);
+                setModalSeedTheme(themeSnapshot);
+              }
+              setActiveTab('preview');
+            }}
             aria-pressed={activeTab === 'preview'}
             className={cn(
               'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors',
@@ -397,6 +418,7 @@ export function HtmlSandboxPreview({
             type="button"
             onClick={() => {
               setSeedTheme(themeSnapshot);
+              setModalSeedTheme(themeSnapshot);
               setReloadNonce((n) => n + 1);
             }}
             aria-label="Reset interactive preview"
@@ -450,7 +472,12 @@ export function HtmlSandboxPreview({
 
         <button
           type="button"
-          onClick={() => setFullscreen((p) => !p)}
+          onClick={() => {
+            if (!fullscreen) {
+              setModalSeedTheme(themeSnapshot);
+            }
+            setFullscreen((p) => !p);
+          }}
           aria-label={inModal ? 'Close fullscreen' : 'Expand fullscreen'}
           title={inModal ? 'Close fullscreen (Esc)' : 'Expand fullscreen'}
           className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors"
@@ -487,6 +514,7 @@ export function HtmlSandboxPreview({
             title={title || 'Interactive HTML preview'}
             sandbox="allow-scripts"
             srcDoc={srcDoc}
+            onLoad={handleIframeLoad}
             style={{ height: `${measuredHeight}px` }}
             className={cn(
               'w-full border-0 block transition-[height] duration-150 bg-transparent',
@@ -519,7 +547,8 @@ export function HtmlSandboxPreview({
                 ref={modalIframeRef}
                 title={title || 'Expanded interactive HTML preview'}
                 sandbox="allow-scripts"
-                srcDoc={srcDoc}
+                srcDoc={modalSrcDoc}
+                onLoad={handleIframeLoad}
                 className={cn(
                   'flex-1 w-full border-0 block bg-transparent',
                   iframeFilterClass
@@ -543,7 +572,7 @@ interface HtmlVaultDocumentProps {
   readonly isLoading?: boolean;
   readonly loadError?: string | null;
   readonly onRetryLoad?: () => void;
-  readonly vaultName: string;
+  readonly vaultName?: string;
   readonly vaultLabel?: string;
   readonly categoryLabel?: string;
   readonly categoryLabelMap?: ReadonlyMap<string, string>;
@@ -564,7 +593,7 @@ export function HtmlVaultDocument({
   isLoading = false,
   loadError = null,
   onRetryLoad,
-  vaultName,
+  vaultName = DEFAULT_VAULT,
   vaultLabel,
   categoryLabel,
   categoryLabelMap,
@@ -577,7 +606,7 @@ export function HtmlVaultDocument({
 }: HtmlVaultDocumentProps) {
   const handleRelativeHref = useCallback(
     (href: string, split: boolean) => {
-      const resolved = md.resolveRelativeDocLink(
+      const resolved = resolveRelativeDocLink(
         href,
         file.category,
         vaultName,
@@ -594,52 +623,6 @@ export function HtmlVaultDocument({
     [file.category, vaultName, knownVaults, onFileSelect]
   );
 
-  const renderNavBtn = (item?: InterviewFileMeta | null, isNext = false) => {
-    if (!item) return <div className="hidden sm:block" />;
-    const adjCatLabel =
-      item.category !== file.category
-        ? (categoryLabelMap?.get(item.category) ?? item.category)
-        : null;
-
-    return (
-      <button
-        type="button"
-        onClick={() => onFileSelect?.(item.slug)}
-        onMouseEnter={() => md.prefetchDocContent(vaultName, item)}
-        onTouchStart={() => md.prefetchDocContent(vaultName, item)}
-        title={item.title}
-        className={`group p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/60 hover:bg-accent/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 font-sans ${isNext ? 'text-right' : 'text-left'}`}
-      >
-        <span
-          className={`flex items-center gap-1.5 text-[11px] font-semibold text-[var(--docs-muted-fg)] group-hover:text-accent-text mb-1.5 ${isNext ? 'justify-end' : ''}`}
-        >
-          {!isNext && (
-            <HiChevronLeft
-              aria-hidden="true"
-              className="w-3.5 h-3.5 shrink-0"
-            />
-          )}
-          <span>{isNext ? 'Next' : 'Previous'}</span>
-          {adjCatLabel && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="truncate max-w-[140px]">{adjCatLabel}</span>
-            </>
-          )}
-          {isNext && (
-            <HiChevronRight
-              aria-hidden="true"
-              className="w-3.5 h-3.5 shrink-0"
-            />
-          )}
-        </span>
-        <span className="block text-sm font-semibold text-[var(--docs-heading-fg)] group-hover:text-accent-text line-clamp-2 leading-snug">
-          {item.title}
-        </span>
-      </button>
-    );
-  };
-
   return (
     <article
       className={cn(
@@ -651,59 +634,27 @@ export function HtmlVaultDocument({
     >
       <div className="max-w-6xl mx-auto">
         {!compactHeader && (
-          <div
-            data-docs-ui="true"
-            className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[var(--docs-border)] text-[11.5px] font-sans text-[var(--docs-muted-fg)]"
-          >
-            <div className="flex items-center gap-1.5 min-w-0">
-              {vaultLabel && (
-                <>
-                  <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent-text font-semibold truncate">
-                    {vaultLabel}
-                  </span>
-                  {categoryLabel && <span aria-hidden="true">/</span>}
-                </>
-              )}
-              {categoryLabel && (
-                <span className="truncate text-[var(--docs-body-fg)] font-medium">
-                  {categoryLabel}
-                </span>
-              )}
-            </div>
-            {file.readingMinutes > 0 && (
-              <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
-                <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
-                <span>{file.readingMinutes} min read</span>
-                <span aria-hidden="true">·</span>
-                <span>{file.wordCount.toLocaleString()} words</span>
-              </div>
-            )}
-          </div>
+          <DocArticleHeader
+            vaultLabel={vaultLabel}
+            categoryLabel={categoryLabel}
+            readingMinutes={file.readingMinutes}
+            wordCount={file.wordCount}
+            kind={file.kind}
+            className="mb-4"
+          />
         )}
 
         {loadError ? (
-          <div className="my-8 p-6 rounded-xl border border-red-300 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 text-center font-sans">
-            <p className="text-sm font-semibold text-red-600 dark:text-red-400 mb-1.5">
-              Failed to load HTML document
-            </p>
-            <p className="text-xs text-[var(--docs-muted-fg)] mb-4">
-              {loadError}
-            </p>
-            {onRetryLoad && (
-              <button
-                type="button"
-                onClick={onRetryLoad}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-[var(--accent-foreground,#000)]"
-              >
-                <HiArrowPath aria-hidden="true" className="w-3.5 h-3.5" />
-                Retry
-              </button>
-            )}
-          </div>
+          <DocLoadError
+            title="Failed to load HTML document"
+            message={loadError}
+            onRetry={onRetryLoad}
+          />
         ) : isLoading && !content ? (
           <div className="h-96 rounded-xl border border-[var(--docs-border)] bg-black/[0.03] dark:bg-white/[0.03] animate-pulse" />
         ) : content ? (
           <HtmlSandboxPreview
+            key={file.slug}
             html={content}
             title={file.title}
             fullDocument
@@ -712,15 +663,14 @@ export function HtmlVaultDocument({
           />
         ) : null}
 
-        {(prevFile || nextFile) && onFileSelect && (
-          <nav
-            aria-label="Document navigation"
-            className="mt-10 pt-6 border-t border-[var(--docs-border)] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
-          >
-            {renderNavBtn(prevFile, false)}
-            {renderNavBtn(nextFile, true)}
-          </nav>
-        )}
+        <DocPrevNextNav
+          currentCategory={file.category}
+          prevFile={prevFile}
+          nextFile={nextFile}
+          vaultName={vaultName}
+          categoryLabelMap={categoryLabelMap}
+          onFileSelect={onFileSelect}
+        />
       </div>
     </article>
   );

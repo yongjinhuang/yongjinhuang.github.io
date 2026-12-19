@@ -3,6 +3,6 @@ node_modules/
 out/
 build/
 public/vaults/
+public/workers/**
 pnpm-lock.yaml
-package-lock.json
 *.tsbuildinfo

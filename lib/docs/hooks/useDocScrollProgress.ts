@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import {
   createScrollProgressStore,
   resolveRestoredScrollTop,
@@ -43,14 +44,14 @@ export function useDocsScrollProgressStore(): ScrollProgressStore {
       window.removeEventListener('beforeunload', flush);
       window.removeEventListener('storage', handleStorage);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      store.flush();
+      store.dispose();
     };
   }, [store]);
 
   return store;
 }
 
-export interface UsePaneScrollProgressOptions {
+interface UsePaneScrollProgressOptions {
   readonly store: ScrollProgressStore;
   readonly scrollElement: HTMLElement | null;
   readonly docKey: string;
@@ -81,11 +82,11 @@ export function usePaneScrollProgress({
   const onRestoredRef = useRef(onRestored);
   const onUserScrollRef = useRef(onUserScroll);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     onRestoredRef.current = onRestored;
   }, [onRestored]);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     onUserScrollRef.current = onUserScroll;
   }, [onUserScroll]);
 
@@ -96,22 +97,12 @@ export function usePaneScrollProgress({
     }
   }, [hasHash]);
 
-  // Reset scroll container to top while switching to an unloaded document (without recording)
-  useEffect(() => {
-    if (!scrollElement || !docKey || !isReady || isContentReady) {
-      return;
-    }
-    const alreadyHandled =
-      handledRef.current?.el === scrollElement &&
-      handledRef.current.docKey === docKey;
-    if (alreadyHandled) return;
-    handledRef.current = null;
-    cancelRestoreRef.current?.();
-
+  const resetScrollToTop = useCallback((el: HTMLElement) => {
+    restoringRef.current = false;
     suppressResetRef.current = true;
-    scrollElement.scrollTo({ top: 0, behavior: 'instant' });
-    expectedTopRef.current = scrollElement.scrollTop;
-    expectedScrollHeightRef.current = scrollElement.scrollHeight;
+    el.scrollTo({ top: 0, behavior: 'instant' });
+    expectedTopRef.current = el.scrollTop;
+    expectedScrollHeightRef.current = el.scrollHeight;
     onRestoredRef.current?.();
 
     if (resetRafRef.current !== null) {
@@ -125,10 +116,25 @@ export function usePaneScrollProgress({
         expectedScrollHeightRef.current = null;
       }
     });
-  }, [scrollElement, docKey, isReady, isContentReady]);
+  }, []);
 
-  // Restore saved progress once per (scrollElement, docKey) after content is ready
-  useEffect(() => {
+  // Reset scroll container to top while switching to an unloaded document (without recording)
+  useIsomorphicLayoutEffect(() => {
+    if (!scrollElement || !docKey || !isReady || isContentReady) {
+      return;
+    }
+    const alreadyHandled =
+      handledRef.current?.el === scrollElement &&
+      handledRef.current.docKey === docKey;
+    if (alreadyHandled) return;
+    handledRef.current = null;
+    cancelRestoreRef.current?.();
+
+    resetScrollToTop(scrollElement);
+  }, [scrollElement, docKey, isReady, isContentReady, resetScrollToTop]);
+
+  // Restore saved progress synchronously before paint once per (scrollElement, docKey) after content is ready
+  useIsomorphicLayoutEffect(() => {
     if (!scrollElement || !docKey || !isReady || !isContentReady) {
       return;
     }
@@ -141,35 +147,15 @@ export function usePaneScrollProgress({
     handledRef.current = { el: scrollElement, docKey };
     cancelRestoreRef.current?.();
 
-    const programmaticResetToTop = () => {
-      restoringRef.current = false;
-      suppressResetRef.current = true;
-      scrollElement.scrollTo({ top: 0, behavior: 'instant' });
-      expectedTopRef.current = scrollElement.scrollTop;
-      expectedScrollHeightRef.current = scrollElement.scrollHeight;
-      onRestoredRef.current?.();
-      if (resetRafRef.current !== null) {
-        window.cancelAnimationFrame(resetRafRef.current);
-      }
-      resetRafRef.current = window.requestAnimationFrame(() => {
-        resetRafRef.current = null;
-        suppressResetRef.current = false;
-        if (!restoringRef.current) {
-          expectedTopRef.current = null;
-          expectedScrollHeightRef.current = null;
-        }
-      });
-    };
-
     if (hasHash) {
       // Clear previous document's stale scroll offset so browser clamping cannot clobber target progress
-      programmaticResetToTop();
+      resetScrollToTop(scrollElement);
       return;
     }
 
     const saved = store.get(docKey);
     if (!saved) {
-      programmaticResetToTop();
+      resetScrollToTop(scrollElement);
       return;
     }
 
@@ -286,7 +272,15 @@ export function usePaneScrollProgress({
         handledRef.current = null;
       }
     };
-  }, [store, scrollElement, docKey, isReady, isContentReady, hasHash]);
+  }, [
+    store,
+    scrollElement,
+    docKey,
+    isReady,
+    isContentReady,
+    hasHash,
+    resetScrollToTop,
+  ]);
 
   // Cancel pending reset rAF on unmount
   useEffect(() => {

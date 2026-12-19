@@ -25,7 +25,6 @@ export interface StatItemTranslations {
 }
 
 export interface IntroTranslations {
-  title: string;
   greeting: string;
   name: NameTranslations;
   tagline: string;
@@ -72,8 +71,6 @@ export interface ContactDetailTranslations {
 }
 
 export interface DetailsTranslations {
-  title: string;
-  tagline: string;
   clickToReveal: string;
   copyToClipboard: string;
   copied: string;
@@ -85,7 +82,6 @@ export interface DetailsTranslations {
 
 export interface EducationTranslations {
   title: string;
-  tagline: string;
   university: string;
   major: string;
   period: string;

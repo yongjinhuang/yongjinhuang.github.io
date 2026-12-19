@@ -9,16 +9,17 @@ import {
   type PointerEvent as ReactPointerEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import {
+  MIN_SIDEBAR_WIDTH,
+  DEFAULT_SIDEBAR_WIDTH,
+  MAX_SIDEBAR_WIDTH,
+  SIDEBAR_CSS_WIDTH_VAR,
+} from '../vault-registry';
 
-export const MIN_SIDEBAR_WIDTH = 200;
-export const DEFAULT_SIDEBAR_WIDTH = 272;
-export const MAX_SIDEBAR_WIDTH = 460;
-export const COLLAPSE_THRESHOLD_PX = 130;
-
+const COLLAPSE_THRESHOLD_PX = 130;
 const DRAG_DEADZONE_PX = 3;
 const KEY_STEP_PX = 16;
 const KEY_SHIFT_STEP_PX = 48;
-const CSS_WIDTH_VAR = '--docs-sidebar-w';
 
 export function clampSidebarWidth(width: number): number {
   if (!Number.isFinite(width)) return DEFAULT_SIDEBAR_WIDTH;
@@ -49,7 +50,7 @@ function computeEffectiveMaxWidth(
   );
 }
 
-export interface UseSidebarResizeOptions {
+interface UseSidebarResizeOptions {
   readonly preferredWidth: number;
   readonly onCommitWidth: (width: number) => void;
   readonly onCollapse: () => void;
@@ -60,7 +61,7 @@ export interface UseSidebarResizeOptions {
   readonly isEnabled: boolean;
 }
 
-export interface SidebarSeparatorProps {
+interface SidebarSeparatorProps {
   readonly role: 'separator';
   readonly tabIndex: number;
   readonly 'aria-orientation': 'vertical';
@@ -79,11 +80,9 @@ export interface SidebarSeparatorProps {
   readonly onKeyDown: (e: ReactKeyboardEvent<HTMLDivElement>) => void;
 }
 
-export interface UseSidebarResizeResult {
+interface UseSidebarResizeResult {
   readonly isResizing: boolean;
   readonly willCollapse: boolean;
-  readonly displayedWidth: number;
-  readonly effectiveMaxWidth: number;
   readonly separatorProps: SidebarSeparatorProps;
 }
 
@@ -144,7 +143,7 @@ export function useSidebarResize({
   const applyWidthCssVar = useCallback((px: number) => {
     if (typeof document === 'undefined') return;
     document.documentElement.style.setProperty(
-      CSS_WIDTH_VAR,
+      SIDEBAR_CSS_WIDTH_VAR,
       `${Math.round(px)}px`
     );
   }, []);
@@ -397,8 +396,6 @@ export function useSidebarResize({
   return {
     isResizing,
     willCollapse,
-    displayedWidth,
-    effectiveMaxWidth,
     separatorProps: {
       role: 'separator',
       tabIndex: 0,

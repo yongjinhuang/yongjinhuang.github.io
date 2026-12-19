@@ -11,16 +11,18 @@ import {
 import dynamic from 'next/dynamic';
 import { HiArrowUp, HiArrowsPointingIn } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import type { VaultInfo, VaultMetaData } from '@/types';
 import {
   DEFAULT_VAULT,
-  useFileSelection,
   printArticleHtml,
   findHeadingBySlug,
   findFolderGlossaryMeta,
   parseFolderGlossary,
-  useSidebarResize,
 } from '@/lib/docs';
+import { useFileSelection } from '@/lib/docs/hooks/useFileSelection';
+import { useSidebarResize } from '@/lib/docs/hooks/useSidebarResize';
+import { useDocsScrollAndHash } from '@/lib/docs/hooks/useDocsScrollAndHash';
 import { useDocsPreferences } from '@/lib/docs/hooks/useDocsPreferences';
 import { useDocsWorkspaces } from '@/lib/docs/hooks/useDocsWorkspaces';
 import { useDocContentLoader } from '@/lib/docs/hooks/useDocContentLoader';
@@ -41,12 +43,15 @@ import type {
 import { SelectionActionToolbar } from './SelectionActionToolbar';
 import { DocLinkPreviewPopover } from './DocLinkPreviewPopover';
 import { CambridgeTermPopover } from './CambridgeTermPopover';
-import { DocRenderer } from './doc-shell/DocRenderer';
-import { DocLoadError } from './doc-shell/DocLoadError';
+import {
+  DocRenderer,
+  DocLoadError,
+  DocLoadingSkeleton,
+  type DocPaneData,
+  type DocReaderContext,
+} from './doc-shell';
 import { MobileSidebarDrawer } from './MobileSidebarDrawer';
 import { MobileTocBar } from './MobileTocBar';
-
-export type { VaultMetaData };
 
 const DynamicSplitPaneViewer = dynamic(
   () => import('./SplitPaneViewer').then((m) => m.SplitPaneViewer),
@@ -156,6 +161,7 @@ export function DocsViewer({
     manifestError,
     retryManifestLoad,
     openTabs,
+    workspacesHydrated,
     vaultDocCounts,
     handleCloseTab,
     handleCloseOtherTabs: closeOtherTabsInVault,
@@ -257,9 +263,31 @@ export function DocsViewer({
   );
   const [splitScrollEl, setSplitScrollEl] = useState<HTMLElement | null>(null);
   const scrollProgressStore = useDocsScrollProgressStore();
-  const scrollProgressReady = isHydrated && prefsHydrated;
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const scrollProgressReady = isHydrated && prefsHydrated && workspacesHydrated;
+  const [isDesktopViewport, setIsDesktopViewport] = useState(true);
+
+  useIsomorphicLayoutEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktopViewport(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  // Clear synchronous pre-hydration guards once URL, prefs, and workspaces have settled
+  useIsomorphicLayoutEffect(() => {
+    if (!isHydrated || !prefsHydrated || !workspacesHydrated) return;
+    const root = document.documentElement;
+    root.removeAttribute('data-docs-prehydrate');
+    root.removeAttribute('data-docs-left-closed');
+    root.removeAttribute('data-docs-right-closed');
+    root.removeAttribute('data-docs-pending-target');
+    root.removeAttribute('data-docs-paper');
+  }, [isHydrated, prefsHydrated, workspacesHydrated]);
+
+  const handleCloseMobileToc = useCallback(() => {
+    setMobileTocOpen(false);
+  }, []);
 
   // Update browser document.title & recent documents history
   useEffect(() => {
@@ -329,25 +357,25 @@ export function DocsViewer({
     contentVersion: activeTocContent,
   });
 
-  const syncReadingProgress = useCallback(() => {
-    const el = activeScrollElement;
-    if (!el) {
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = 'scaleX(0)';
-      }
-      setShowBackToTop(false);
-      return;
-    }
-
-    const maxScroll = el.scrollHeight - el.clientHeight;
-    const ratio =
-      maxScroll > 8 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
-    if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${ratio})`;
-    }
-    const nextBackToTop = el.scrollTop > 560;
-    setShowBackToTop((prev) => (prev === nextBackToTop ? prev : nextBackToTop));
-  }, [activeScrollElement]);
+  const {
+    progressBarRef,
+    showBackToTop,
+    syncReadingProgress,
+    handleScrollToTop,
+  } = useDocsScrollAndHash({
+    vault,
+    activeTab,
+    hash,
+    setHash,
+    activeScrollElement,
+    singleScrollEl,
+    rawActiveContent,
+    mainContent,
+    splitContent,
+    isSplitActive,
+    activeSplitPane,
+    onDocumentOrHashChange: handleCloseMobileToc,
+  });
 
   // Persist & restore single-pane document reading progress across switches and reloads
   usePaneScrollProgress({
@@ -359,131 +387,6 @@ export function DocsViewer({
     hasHash: Boolean(hash),
     onRestored: syncReadingProgress,
   });
-
-  // Track reading progress ratio via GPU-composited scaleX (0 React re-renders) + ResizeObserver
-  useEffect(() => {
-    const el = activeScrollElement;
-    if (!el) {
-      syncReadingProgress();
-      return;
-    }
-
-    syncReadingProgress();
-    let rafId: number | null = null;
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        syncReadingProgress();
-      });
-    };
-
-    el.addEventListener('scroll', onScroll, { passive: true });
-    let ro: ResizeObserver | null = null;
-    let mo: MutationObserver | null = null;
-    let observedChild: Element | null = null;
-
-    const syncObservedChild = () => {
-      if (!ro) return;
-      const nextChild = el.firstElementChild;
-      if (nextChild === observedChild) return;
-      if (observedChild) ro.unobserve(observedChild);
-      observedChild = nextChild;
-      if (observedChild) ro.observe(observedChild);
-    };
-
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => onScroll());
-      ro.observe(el);
-      syncObservedChild();
-    }
-    if (typeof MutationObserver !== 'undefined') {
-      mo = new MutationObserver(() => {
-        syncObservedChild();
-        onScroll();
-      });
-      mo.observe(el, { childList: true });
-    }
-    return () => {
-      el.removeEventListener('scroll', onScroll);
-      ro?.disconnect();
-      mo?.disconnect();
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-    };
-  }, [activeScrollElement, rawActiveContent, syncReadingProgress]);
-
-  // Clear stale #hash once the user manually scrolls away so refresh restores reading progress
-  useEffect(() => {
-    const el = activeScrollElement;
-    if (!el || !hash) return;
-
-    let userScrolled = false;
-    const armUserScroll = () => {
-      userScrolled = true;
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === 'ArrowDown' ||
-        event.key === 'ArrowUp' ||
-        event.key === 'PageDown' ||
-        event.key === 'PageUp' ||
-        event.key === 'Home' ||
-        event.key === 'End' ||
-        event.key === ' '
-      ) {
-        userScrolled = true;
-      }
-    };
-    const handleScroll = () => {
-      if (!userScrolled) return;
-      userScrolled = false;
-      setHash('', { replace: true });
-    };
-
-    el.addEventListener('wheel', armUserScroll, { passive: true });
-    el.addEventListener('touchmove', armUserScroll, { passive: true });
-    el.addEventListener('pointerdown', armUserScroll, { passive: true });
-    el.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('keydown', handleKeyDown, { passive: true });
-
-    return () => {
-      el.removeEventListener('wheel', armUserScroll);
-      el.removeEventListener('touchmove', armUserScroll);
-      el.removeEventListener('pointerdown', armUserScroll);
-      el.removeEventListener('scroll', handleScroll);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeScrollElement, hash, setHash]);
-
-  // Close mobile TOC & handle #hash deep-link scrolling when document or hash changes
-  useEffect(() => {
-    setMobileTocOpen(false);
-    if (!hash) return;
-    const scrollRoot = activeScrollElement ?? singleScrollEl;
-    if (!scrollRoot) return;
-
-    const targetContent =
-      isSplitActive && activeSplitPane === 'right' ? splitContent : mainContent;
-    if (!targetContent) return;
-
-    const raf = window.requestAnimationFrame(() => {
-      const target = findHeadingBySlug(scrollRoot, hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [
-    vault,
-    activeTab,
-    hash,
-    mainContent,
-    splitContent,
-    isSplitActive,
-    activeSplitPane,
-    activeScrollElement,
-    singleScrollEl,
-  ]);
 
   const handleNavigateDoc = useCallback(
     (
@@ -745,10 +648,6 @@ export function DocsViewer({
     setMobileTocOpen((prev) => !prev);
   }, []);
 
-  const handleCloseMobileToc = useCallback(() => {
-    setMobileTocOpen(false);
-  }, []);
-
   const handleToggleZenMode = useCallback(() => {
     setZenMode((prev) => !prev);
   }, []);
@@ -807,39 +706,13 @@ export function DocsViewer({
     [activeTab, splitSlug, navigateTo]
   );
 
-  const handleScrollToTop = useCallback(() => {
-    if (hash) {
-      setHash('', { replace: true });
-    }
-    activeScrollElement?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeScrollElement, hash, setHash]);
-
   const handleExportPdf = useCallback(() => {
     const activeArticle = activeScrollElement?.querySelector('article');
     const targetFile =
       isSplitActive && activeSplitPane === 'right' ? splitFile : selectedFile;
     if (!activeArticle || !targetFile) return;
 
-    void (async () => {
-      try {
-        const mermaidMod = (await import('./MermaidDiagram')) as {
-          flushMermaidDiagramsForPrint?: (
-            root?: ParentNode | null
-          ) => Promise<void> | void;
-        };
-        if (typeof mermaidMod.flushMermaidDiagramsForPrint === 'function') {
-          await mermaidMod.flushMermaidDiagramsForPrint(activeArticle);
-          await new Promise<void>((resolve) => {
-            window.requestAnimationFrame(() => resolve());
-          });
-        }
-      } catch {
-        // Proceed with print even if mermaid flush is unavailable
-      }
-      const freshArticle =
-        activeScrollElement?.querySelector('article') ?? activeArticle;
-      printArticleHtml(targetFile.title, freshArticle.innerHTML);
-    })();
+    printArticleHtml(targetFile.title, activeArticle.innerHTML);
   }, [
     activeScrollElement,
     isSplitActive,
@@ -883,11 +756,110 @@ export function DocsViewer({
     workspaceRef,
     docsRootRef,
     isRightPanelOpen: Boolean(
-      !zenMode && rightPanelOpen && selectedFile && hasTocItems
+      !zenMode &&
+      isDesktopViewport &&
+      rightPanelOpen &&
+      selectedFile &&
+      hasTocItems
     ),
     isSplitActive,
-    isEnabled: Boolean(!zenMode && leftPanelOpen),
+    isEnabled: Boolean(!zenMode && isDesktopViewport && leftPanelOpen),
   });
+
+  const readerContext = useMemo<DocReaderContext>(
+    () => ({
+      vaultName: vault,
+      vaultLabel: activeVaultLabel,
+      files,
+      categoryLabelMap,
+      knownVaults: knownVaultNames,
+      codeTheme,
+      codeWrap,
+      appearance,
+      audioOpen,
+      onNavigateHash: handleNavigateHash,
+    }),
+    [
+      vault,
+      activeVaultLabel,
+      files,
+      categoryLabelMap,
+      knownVaultNames,
+      codeTheme,
+      codeWrap,
+      appearance,
+      audioOpen,
+      handleNavigateHash,
+    ]
+  );
+
+  const mainPane = useMemo<DocPaneData | null>(
+    () =>
+      selectedFile
+        ? {
+            file: selectedFile,
+            content: mainContent,
+            isLoading: mainLoading,
+            loadError: mainError,
+            onRetryLoad: handleRetryLoad,
+            categoryLabel: activeCategoryLabel,
+            prevFile,
+            nextFile,
+            folderGlossary: mainFolderGlossary,
+            glossaryFileMeta: mainGlossaryMeta,
+            onOpenGlossary: handleOpenMainGlossary,
+            onFileSelect: handleNavigateDoc,
+          }
+        : null,
+    [
+      selectedFile,
+      mainContent,
+      mainLoading,
+      mainError,
+      handleRetryLoad,
+      activeCategoryLabel,
+      prevFile,
+      nextFile,
+      mainFolderGlossary,
+      mainGlossaryMeta,
+      handleOpenMainGlossary,
+      handleNavigateDoc,
+    ]
+  );
+
+  const splitPane = useMemo<DocPaneData | null>(
+    () =>
+      splitFile
+        ? {
+            file: splitFile,
+            content: splitContent,
+            isLoading: splitLoading,
+            loadError: splitError,
+            onRetryLoad: handleRetryLoad,
+            categoryLabel: splitCategoryLabel,
+            prevFile: splitPrevFile,
+            nextFile: splitNextFile,
+            folderGlossary: splitFolderGlossary,
+            glossaryFileMeta: splitGlossaryMeta,
+            onOpenGlossary: handleOpenSplitGlossary,
+            onFileSelect: handleSplitPaneFileSelect,
+          }
+        : null,
+    [
+      splitFile,
+      splitContent,
+      splitLoading,
+      splitError,
+      handleRetryLoad,
+      splitCategoryLabel,
+      splitPrevFile,
+      splitNextFile,
+      splitFolderGlossary,
+      splitGlossaryMeta,
+      handleOpenSplitGlossary,
+      handleSplitPaneFileSelect,
+    ]
+  );
 
   const sidebarProps = useMemo<ComponentProps<typeof Sidebar>>(
     () => ({
@@ -953,7 +925,7 @@ export function DocsViewer({
     >
       <a
         href="#docs-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3.5 focus:py-1.5 focus:rounded-lg focus:bg-accent focus:text-[var(--accent-foreground,#000)] focus:font-bold focus:text-xs focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3.5 focus:py-1.5 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:font-bold focus:text-xs focus:shadow-lg focus:outline-none"
       >
         Skip to document content
       </a>
@@ -966,7 +938,6 @@ export function DocsViewer({
           onToggleLeftPanel={toggleLeftPanel}
           rightPanelOpen={rightPanelOpen}
           onToggleRightPanel={toggleRightPanel}
-          zenMode={zenMode}
           onToggleZenMode={handleToggleZenMode}
           activeVaultName={vault}
           activeVaultLabel={activeVaultLabel}
@@ -1017,7 +988,7 @@ export function DocsViewer({
           />
         )}
 
-        {!zenMode && leftPanelOpen && (
+        {!zenMode && isDesktopViewport && leftPanelOpen && (
           <aside
             id="docs-left-sidebar"
             aria-label="Documentation navigation"
@@ -1065,7 +1036,7 @@ export function DocsViewer({
               activeTab={activeTab}
               splitSlug={isSplitActive ? splitSlug : null}
               files={files}
-              categories={categories}
+              categoryLabelMap={categoryLabelMap}
               vaultName={vault}
               onSelectTab={handleSelectTab}
               onCloseTab={handleCloseTab}
@@ -1080,7 +1051,6 @@ export function DocsViewer({
               isOpen={mobileTocOpen}
               onToggle={handleToggleMobileToc}
               onClose={handleCloseMobileToc}
-              content={activeTocContent}
               tocItems={tocItems}
               scrollElement={activeScrollElement}
               onSelectSlug={handleTocSelect}
@@ -1103,6 +1073,7 @@ export function DocsViewer({
 
           <main
             id="docs-main-content"
+            data-docs-preload-guard=""
             tabIndex={-1}
             className="flex-1 min-h-0 relative focus:outline-none"
           >
@@ -1115,20 +1086,7 @@ export function DocsViewer({
             )}
 
             {manifestLoading && files.length === 0 ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-10 space-y-4 animate-pulse"
-              >
-                <div className="h-3 w-32 rounded bg-gray-200 dark:bg-white/10" />
-                <div className="h-7 w-2/3 rounded-lg bg-gray-200 dark:bg-white/10" />
-                <div className="space-y-2.5 pt-4">
-                  <div className="h-3.5 w-full rounded bg-gray-200/80 dark:bg-white/8" />
-                  <div className="h-3.5 w-11/12 rounded bg-gray-200/80 dark:bg-white/8" />
-                  <div className="h-3.5 w-4/5 rounded bg-gray-200/80 dark:bg-white/8" />
-                </div>
-                <span className="sr-only">Loading vault index…</span>
-              </div>
+              <DocLoadingSkeleton label="Loading vault index…" />
             ) : manifestError && files.length === 0 ? (
               <div className="max-w-2xl mx-auto px-6 py-12">
                 <DocLoadError
@@ -1140,83 +1098,32 @@ export function DocsViewer({
               <div className="p-10 text-center text-sm text-[var(--docs-muted-fg)]">
                 No files found in this vault.
               </div>
-            ) : isSplitActive && splitFile && selectedFile ? (
+            ) : isSplitActive && splitPane && mainPane ? (
               <DynamicSplitPaneViewer
-                mainFile={selectedFile}
-                mainContent={mainContent}
-                mainLoading={mainLoading}
-                mainError={mainError}
-                onRetryMain={handleRetryLoad}
-                mainCategoryLabel={activeCategoryLabel}
-                mainPrevFile={prevFile}
-                mainNextFile={nextFile}
-                mainFolderGlossary={mainFolderGlossary}
-                mainGlossaryMeta={mainGlossaryMeta}
-                onOpenMainGlossary={handleOpenMainGlossary}
-                splitFile={splitFile}
-                splitContent={splitContent}
-                splitLoading={splitLoading}
-                splitError={splitError}
-                onRetrySplit={handleRetryLoad}
-                splitCategoryLabel={splitCategoryLabel}
-                splitPrevFile={splitPrevFile}
-                splitNextFile={splitNextFile}
-                splitFolderGlossary={splitFolderGlossary}
-                splitGlossaryMeta={splitGlossaryMeta}
-                onOpenSplitGlossary={handleOpenSplitGlossary}
+                mainPane={mainPane}
+                splitPane={splitPane}
+                readerContext={readerContext}
                 activeHash={hash}
                 hashTrigger={hashTrigger}
-                files={files}
                 activePane={activeSplitPane}
                 onActivePaneChange={setActiveSplitPane}
                 onActiveScrollElChange={setSplitScrollEl}
                 scrollProgressStore={scrollProgressStore}
                 isScrollProgressReady={scrollProgressReady}
                 onScrollRestored={syncReadingProgress}
-                onMainFileSelect={handleNavigateDoc}
-                onSplitFileSelect={handleSplitPaneFileSelect}
-                onNavigateHash={handleNavigateHash}
                 onSwapPanes={handleSwapPanes}
                 onCloseSplit={handleCloseSplit}
-                codeTheme={codeTheme}
-                codeWrap={codeWrap}
-                appearance={appearance}
-                audioOpen={audioOpen}
-                categoryLabelMap={categoryLabelMap}
-                vaultName={vault}
-                vaultLabel={activeVaultLabel}
-                knownVaults={knownVaultNames}
               />
-            ) : selectedFile ? (
+            ) : mainPane ? (
               <div
                 ref={setSingleScrollEl}
                 className="h-full overflow-y-auto scrollbar-thin"
               >
                 <DocRenderer
-                  file={selectedFile}
-                  content={mainContent}
-                  isLoading={mainLoading}
-                  loadError={mainError}
-                  onRetryLoad={handleRetryLoad}
+                  pane={mainPane}
+                  readerContext={readerContext}
                   activeHash={hash}
                   hashTrigger={hashTrigger}
-                  files={files}
-                  onFileSelect={handleNavigateDoc}
-                  onNavigateHash={handleNavigateHash}
-                  codeTheme={codeTheme}
-                  codeWrap={codeWrap}
-                  appearance={appearance}
-                  audioOpen={audioOpen}
-                  categoryLabelMap={categoryLabelMap}
-                  vaultName={vault}
-                  vaultLabel={activeVaultLabel}
-                  categoryLabel={activeCategoryLabel}
-                  knownVaults={knownVaultNames}
-                  prevFile={prevFile}
-                  nextFile={nextFile}
-                  folderGlossary={mainFolderGlossary}
-                  glossaryFileMeta={mainGlossaryMeta}
-                  onOpenGlossary={handleOpenMainGlossary}
                 />
               </div>
             ) : (
@@ -1281,23 +1188,25 @@ export function DocsViewer({
           </main>
         </div>
 
-        {!zenMode && rightPanelOpen && selectedFile && hasTocItems && (
-          <aside
-            aria-label="Table of contents"
-            className={cn(
-              'w-56 2xl:w-64 shrink-0 h-full border-l border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]',
-              prefsHydrated ? 'hidden lg:block' : 'hidden 2xl:block'
-            )}
-          >
-            <TableOfContents
-              items={tocItems}
-              content={activeTocContent}
-              scrollElement={activeScrollElement}
-              onItemSelect={handleTocSelect}
-              readingMinutes={activeReadingMinutes}
-            />
-          </aside>
-        )}
+        {!zenMode &&
+          isDesktopViewport &&
+          rightPanelOpen &&
+          selectedFile &&
+          hasTocItems && (
+            <aside
+              id="docs-right-toc"
+              data-docs-preload-guard=""
+              aria-label="Table of contents"
+              className="hidden lg:block w-56 2xl:w-64 shrink-0 h-full border-l border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]"
+            >
+              <TableOfContents
+                items={tocItems}
+                scrollElement={activeScrollElement}
+                onItemSelect={handleTocSelect}
+                readingMinutes={activeReadingMinutes}
+              />
+            </aside>
+          )}
       </div>
 
       {/* Obsidian / Wikipedia-style Internal Link Hover Preview */}

@@ -2,10 +2,11 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
 echo "Downloading Plus Jakarta Sans, Newsreader & JetBrains Mono font files..."
 
-mkdir -p public/fonts
-cd public/fonts
+mkdir -p "$SCRIPT_DIR/public/fonts" && cd "$SCRIPT_DIR/public/fonts"
 
 # Plus Jakarta Sans (400, 500, 600, 700, 800 + variable italic & latin-ext)
 curl -fsSL -o plus-jakarta-sans-v12-latin-regular.woff2 "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_qU79TR_V.woff2"

@@ -2,7 +2,7 @@
 
 import { memo, useRef, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
-import type { InterviewFileMeta, InterviewMetaCategory } from '@/types';
+import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent } from '@/lib/docs';
 import { HiXMark, HiArrowsPointingOut } from 'react-icons/hi2';
 
@@ -11,7 +11,7 @@ interface TabBarProps {
   readonly activeTab: string;
   readonly splitSlug: string | null;
   readonly files: readonly InterviewFileMeta[];
-  readonly categories?: readonly InterviewMetaCategory[];
+  readonly categoryLabelMap: ReadonlyMap<string, string>;
   readonly vaultName?: string;
   readonly onSelectTab: (slug: string) => void;
   readonly onCloseTab: (slug: string) => void;
@@ -24,7 +24,7 @@ export const TabBar = memo(function TabBar({
   activeTab,
   splitSlug,
   files,
-  categories,
+  categoryLabelMap,
   vaultName,
   onSelectTab,
   onCloseTab,
@@ -37,11 +37,6 @@ export const TabBar = memo(function TabBar({
   const fileMap = useMemo(
     () => new Map(files.map((f) => [f.slug, f])),
     [files]
-  );
-
-  const categoryLabelMap = useMemo(
-    () => new Map((categories ?? []).map((c) => [c.name, c.label])),
-    [categories]
   );
 
   const duplicateTitles = useMemo(() => {
@@ -97,6 +92,7 @@ export const TabBar = memo(function TabBar({
       <div
         role="tablist"
         aria-label="Open documents"
+        data-docs-preload-guard=""
         className="flex items-center h-full min-w-0"
       >
         {tabs.map((slug, idx) => {
@@ -220,7 +216,7 @@ export const TabBar = memo(function TabBar({
         <button
           type="button"
           onClick={() => onCloseOtherTabs(activeTab)}
-          className="ml-auto pl-2 pr-2.5 py-1 text-[11px] font-mono text-gray-400 hover:text-accent shrink-0 transition-colors"
+          className="ml-auto pl-2 pr-2.5 py-1 text-[11px] font-mono text-[var(--docs-muted-fg)] hover:text-accent shrink-0 transition-colors"
           title="Close inactive tabs"
         >
           Clear others

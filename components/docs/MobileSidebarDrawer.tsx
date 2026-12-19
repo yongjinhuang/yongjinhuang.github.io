@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { useFocusTrap } from '@/lib/docs/hooks/useFocusTrap';
 import { Sidebar } from './Sidebar';
 
-export interface MobileSidebarDrawerProps {
+interface MobileSidebarDrawerProps {
   readonly isOpen: boolean;
   readonly onClose: () => void;
   readonly sidebarProps: ComponentProps<typeof Sidebar>;

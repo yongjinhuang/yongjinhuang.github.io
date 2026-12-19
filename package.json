@@ -10,8 +10,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,mts,js,mjs,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mts,js,mjs,json,md}\"",
     "test": "node --test \"lib/**/*.test.mts\"",
     "verify:glossaries": "node scripts/verify-glossaries.mjs --require-all-life-os",
     "deploy": "gh-pages -d out"

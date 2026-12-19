@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   parseFolderGlossary,
   cleanSpeakableTerm,
+  buildEntryHighlightRegex,
   compileGlossaryMatcher,
   extractGlossarySearchData,
   findFolderGlossaryMeta,
@@ -12,6 +13,10 @@ import {
   registerWarmKokoroSynthesizer,
   requestWarmKokoroSynthesis,
 } from '../kokoro-bridge.ts';
+import {
+  isNonEmptyString,
+  validateGlossaryEntrySchema,
+} from '../../../scripts/glossary-schema.mjs';
 
 const SAMPLE_JSON = JSON.stringify({
   category: 'character-ethics-and-life-philosophy',
@@ -332,4 +337,106 @@ test('GlossaryMatcher precomputes minSurfaceLength/requiresAsciiLetter and safel
     .filter((n) => n.tagName === 'span' && n.properties?.['data-glossary-id'])
     .map((n) => n.properties?.['data-glossary-id']);
   assert.deepEqual(p2Ids, ['ram']);
+});
+
+test('buildEntryHighlightRegex creates capturing boundary regex matching cleaned headword and inflected forms', () => {
+  const glossary = parseFolderGlossary(SAMPLE_JSON)!;
+  const curdleInto = glossary.entries.find((e) => e.id === 'curdle-into')!;
+  const regex = buildEntryHighlightRegex(curdleInto);
+  assert.ok(regex);
+
+  // Split preserves captured matches and respects word/hyphen boundaries
+  const parts =
+    'Pride curdled into resentment, while uncurdled into-nothing stayed untouched.'.split(
+      regex
+    );
+  assert.ok(parts.includes('curdled into'));
+  assert.equal(parts.includes('uncurdled into'), false);
+
+  // Matches cleaned headword ("curdle into sth" -> "curdle into") case-insensitively
+  const headwordParts = 'Watch ego CURDLE INTO impatience.'.split(regex);
+  assert.ok(headwordParts.includes('CURDLE INTO'));
+});
+
+test('scripts/glossary-schema.mjs validates valid entries and flags schema, IPA, CJK, and sourceModule violations', () => {
+  assert.equal(isNonEmptyString('ok'), true);
+  assert.equal(isNonEmptyString('   '), false);
+  assert.equal(isNonEmptyString(null), false);
+
+  const mdContentByStem = new Map<string, string>([
+    [
+      '00-README',
+      'Unchecked ego easily curdles into impatience during code reviews.',
+    ],
+  ]);
+
+  const validEntry = {
+    id: 'curdle-into',
+    term: 'curdle into sth',
+    forms: ['curdle into', 'curdles into', 'curdled into'],
+    pos: 'phrasal verb',
+    cefr: 'C2',
+    domain: 'Metaphors',
+    ukIpa: '/ˈkɜː.dəl ˈɪn.tuː/',
+    usIpa: '/ˈkɜːr.dəl ˈɪn.tuː/',
+    enDef: 'to gradually spoil into something unpleasant',
+    zhDef: '逐渐变质恶化为',
+    example: 'Pride curdled into resentment over time.',
+    docQuote: 'ego easily curdles into impatience',
+    sourceModule: '00-README',
+  };
+
+  assert.deepEqual(
+    validateGlossaryEntrySchema(validEntry, {
+      folderLabel: 'ethics',
+      mdContentByStem,
+    }),
+    []
+  );
+
+  // Non-object entry fails immediately
+  assert.equal(validateGlossaryEntrySchema(null).length, 1);
+
+  // Invalid fields are all reported
+  const brokenErrors = validateGlossaryEntrySchema(
+    {
+      id: 'Not_Kebab',
+      term: '',
+      forms: [],
+      pos: '',
+      cefr: 'D9',
+      domain: '',
+      ukIpa: 'no-slashes',
+      usIpa: '/missing-end',
+      enDef: 'too short',
+      zhDef: 'english only',
+      example: 'short',
+      docQuote: 'tiny',
+      sourceModule: '00-README.md',
+    },
+    { folderLabel: 'ethics', mdContentByStem }
+  );
+  assert.ok(brokenErrors.some((e: string) => e.includes('kebab-case')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('"forms"')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('cefr')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('ukIpa')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('usIpa')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('enDef')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('zhDef')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('example')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('docQuote')));
+  assert.ok(brokenErrors.some((e: string) => e.includes('without ".md"')));
+
+  // Missing surface match in source markdown is reported
+  const unmatchedErrors = validateGlossaryEntrySchema(
+    {
+      ...validEntry,
+      id: 'ghost-phrase',
+      term: 'vanishing phantom',
+      forms: ['vanishing phantom'],
+    },
+    { folderLabel: 'ethics', mdContentByStem }
+  );
+  assert.equal(unmatchedErrors.length, 1);
+  assert.match(unmatchedErrors[0], /word-boundary regex/);
 });

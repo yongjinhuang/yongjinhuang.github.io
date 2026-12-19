@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { decodeHashSlug } from './markdown-utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+import { decodeHashSlug } from '../markdown-utils';
 
 interface UseFileSelectionOptions {
   readonly defaultSlug: string;
@@ -131,8 +132,8 @@ export function useFileSelection({
   const [isHydrated, setIsHydrated] = useState(false);
   const [hasExplicitUrlParams, setHasExplicitUrlParams] = useState(false);
 
-  // Read URL on mount and listen to browser Back/Forward + hash navigation
-  useEffect(() => {
+  // Read URL on mount synchronously before paint and listen to browser Back/Forward + hash navigation
+  useIsomorphicLayoutEffect(() => {
     const initial = readFromUrl(defaultSlug, defaultVault);
     setState((prev) => {
       const next: InternalSelectionState = {

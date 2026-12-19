@@ -10,8 +10,8 @@ import {
 import type {
   FolderGlossary,
   InterviewFileMeta,
-  InterviewMetaCategory,
   VaultInfo,
+  VaultMetaData,
 } from '@/types';
 import {
   getCachedDocContent,
@@ -24,19 +24,19 @@ import {
   getCachedFolderGlossary,
   parseFolderGlossary,
 } from '@/lib/docs';
+import { stripYamlFrontmatter } from '@/lib/docs/markdown-utils';
+import {
+  computeClampedPopoverPosition,
+  supportsHoverPointer,
+} from '@/lib/docs/popover-geometry';
 import { VaultIconGlyph } from './VaultPicker';
 
 const DOC_LINK_SELECTOR =
   'a[data-doc-link-vault][data-doc-link-slug], button[data-doc-link-vault][data-doc-link-slug]';
 
-interface VaultMetaBundle {
-  readonly categories: readonly InterviewMetaCategory[];
-  readonly files: readonly InterviewFileMeta[];
-}
-
 interface DocLinkPreviewPopoverProps {
   readonly vaults: readonly VaultInfo[];
-  readonly vaultMeta: Readonly<Record<string, VaultMetaBundle>>;
+  readonly vaultMeta: Readonly<Record<string, VaultMetaData>>;
   readonly currentVault: string;
   readonly canShowSplit: boolean;
   readonly onNavigateDoc: (
@@ -90,10 +90,7 @@ function extractPreviewExcerpt(
   markdown: string,
   targetHash: string
 ): { readonly sectionTitle: string | null; readonly excerpt: string } {
-  const withoutFrontmatter = markdown.replace(
-    /^---\r?\n[\s\S]*?\r?\n---\r?\n/,
-    ''
-  );
+  const { body: withoutFrontmatter } = stripYamlFrontmatter(markdown);
   const lines = withoutFrontmatter.split('\n');
 
   let startIdx = 0;
@@ -197,7 +194,17 @@ export function DocLinkPreviewPopover({
   const activeAnchorRef = useRef<HTMLElement | null>(null);
   const pendingAnchorRef = useRef<HTMLElement | null>(null);
   const mountedRef = useRef(true);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const vaultsRef = useRef(vaults);
+  const vaultMetaRef = useRef(vaultMeta);
+
+  useEffect(() => {
+    vaultsRef.current = vaults;
+  }, [vaults]);
+
+  useEffect(() => {
+    vaultMetaRef.current = vaultMeta;
+  }, [vaultMeta]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -243,7 +250,7 @@ export function DocLinkPreviewPopover({
   const resolveLinkTarget = useCallback(
     (
       anchorEl: HTMLElement,
-      overrideBundle?: VaultMetaBundle
+      overrideBundle?: VaultMetaData
     ): PreviewTarget | null => {
       const targetVault = anchorEl.getAttribute('data-doc-link-vault') ?? '';
       const rawSlug = anchorEl.getAttribute('data-doc-link-slug') ?? '';
@@ -252,7 +259,7 @@ export function DocLinkPreviewPopover({
 
       const bundle =
         overrideBundle ??
-        vaultMeta[targetVault] ??
+        vaultMetaRef.current[targetVault] ??
         getCachedVaultManifest(targetVault);
       if (!bundle) return null;
 
@@ -267,23 +274,19 @@ export function DocLinkPreviewPopover({
       if (!matchedFile) return null;
 
       const vaultLabel =
-        vaults.find((v) => v.name === targetVault)?.label ?? targetVault;
+        vaultsRef.current.find((v) => v.name === targetVault)?.label ??
+        targetVault;
       const categoryLabel =
         bundle.categories.find((c) => c.name === matchedFile.category)?.label ??
         matchedFile.category;
 
-      const rect = anchorEl.getBoundingClientRect();
-      const cardWidth = 340;
-      const left = Math.max(
-        12,
-        Math.min(
-          window.innerWidth - cardWidth - 12,
-          rect.left + rect.width / 2 - cardWidth / 2
-        )
-      );
-      const placeAbove =
-        window.innerHeight - rect.bottom < 220 && rect.top > 230;
-      const top = placeAbove ? rect.top - 8 : rect.bottom + 8;
+      const pos = computeClampedPopoverPosition({
+        anchorRect: anchorEl.getBoundingClientRect(),
+        popoverWidth: 340,
+        popoverHeight: 220,
+        gap: 8,
+        margin: 12,
+      });
 
       return {
         vault: targetVault,
@@ -291,26 +294,22 @@ export function DocLinkPreviewPopover({
         categoryLabel,
         file: matchedFile,
         hash,
-        left,
-        top,
-        placeAbove,
+        left: pos.left,
+        top: pos.top,
+        placeAbove: pos.placement === 'above',
       };
     },
-    [vaultMeta, vaults]
+    []
   );
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const canHover =
-      window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ??
-      false;
-    if (!canHover) return;
+    if (typeof window === 'undefined' || !supportsHoverPointer()) return;
 
     const handleMouseOver = (e: MouseEvent) => {
       const node = e.target instanceof HTMLElement ? e.target : null;
       if (!node) return;
 
-      if (cardRef.current?.contains(node)) {
+      if (popoverRef.current?.contains(node)) {
         if (closeTimerRef.current !== null) {
           clearTimeout(closeTimerRef.current);
           closeTimerRef.current = null;
@@ -341,7 +340,8 @@ export function DocLinkPreviewPopover({
 
         const targetVault = linkBtn.getAttribute('data-doc-link-vault') ?? '';
         const existingBundle =
-          vaultMeta[targetVault] ?? getCachedVaultManifest(targetVault);
+          vaultMetaRef.current[targetVault] ??
+          getCachedVaultManifest(targetVault);
 
         if (existingBundle) {
           const resolved = resolveLinkTarget(linkBtn, existingBundle);
@@ -352,7 +352,10 @@ export function DocLinkPreviewPopover({
           return;
         }
 
-        if (!targetVault || !vaults.some((v) => v.name === targetVault)) {
+        if (
+          !targetVault ||
+          !vaultsRef.current.some((v) => v.name === targetVault)
+        ) {
           return;
         }
 
@@ -386,7 +389,7 @@ export function DocLinkPreviewPopover({
         e.relatedTarget instanceof HTMLElement ? e.relatedTarget : null;
       if (
         related &&
-        (cardRef.current?.contains(related) ||
+        (popoverRef.current?.contains(related) ||
           (activeAnchorRef.current &&
             activeAnchorRef.current.contains(related)) ||
           (pendingAnchorRef.current &&
@@ -398,11 +401,22 @@ export function DocLinkPreviewPopover({
       const fromNode = e.target instanceof HTMLElement ? e.target : null;
       if (
         fromNode &&
-        (cardRef.current?.contains(fromNode) ||
+        (popoverRef.current?.contains(fromNode) ||
           fromNode.closest(DOC_LINK_SELECTOR))
       ) {
         scheduleClose();
       }
+    };
+
+    const handleViewportChange = (e?: Event) => {
+      if (
+        e &&
+        e.target instanceof Node &&
+        popoverRef.current?.contains(e.target)
+      ) {
+        return;
+      }
+      dismissNow();
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -411,8 +425,11 @@ export function DocLinkPreviewPopover({
 
     document.addEventListener('mouseover', handleMouseOver);
     document.addEventListener('mouseout', handleMouseOut);
-    window.addEventListener('scroll', dismissNow, {
+    window.addEventListener('scroll', handleViewportChange, {
       capture: true,
+      passive: true,
+    });
+    window.addEventListener('resize', handleViewportChange, {
       passive: true,
     });
     window.addEventListener('keydown', handleKeyDown);
@@ -421,17 +438,13 @@ export function DocLinkPreviewPopover({
       clearTimers();
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseout', handleMouseOut);
-      window.removeEventListener('scroll', dismissNow, { capture: true });
+      window.removeEventListener('scroll', handleViewportChange, {
+        capture: true,
+      });
+      window.removeEventListener('resize', handleViewportChange);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [
-    vaultMeta,
-    vaults,
-    resolveLinkTarget,
-    scheduleClose,
-    clearTimers,
-    dismissNow,
-  ]);
+  }, [resolveLinkTarget, scheduleClose, clearTimers, dismissNow]);
 
   useEffect(() => {
     if (!target) return;
@@ -498,7 +511,7 @@ export function DocLinkPreviewPopover({
 
   return (
     <div
-      ref={cardRef}
+      ref={popoverRef}
       data-docs-ui="true"
       role="tooltip"
       style={{
@@ -584,7 +597,7 @@ export function DocLinkPreviewPopover({
                 hash: target.hash || undefined,
               });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
           >
             <span>Open</span>
             <HiArrowUpRight aria-hidden="true" className="w-3 h-3" />

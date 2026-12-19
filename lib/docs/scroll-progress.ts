@@ -2,7 +2,7 @@ import { DOCS_STORAGE_KEYS } from './vault-registry.ts';
 
 export const MAX_SCROLL_PROGRESS_ENTRIES = 120;
 export const MIN_SCROLLABLE_DELTA_PX = 8;
-export const TOP_SNAP_THRESHOLD_PX = 2;
+const TOP_SNAP_THRESHOLD_PX = 2;
 const EXACT_PIXEL_TOLERANCE_PX = 2;
 const DEFAULT_DEBOUNCE_MS = 250;
 

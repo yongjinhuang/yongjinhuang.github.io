@@ -11,7 +11,7 @@ import {
 } from 'react';
 import type { InterviewFileMeta, InterviewMetaCategory } from '@/types';
 
-export interface VisibleFolderNode {
+interface VisibleFolderNode {
   readonly kind: 'folder';
   readonly key: string;
   readonly section: 'pinned' | 'main';
@@ -19,7 +19,7 @@ export interface VisibleFolderNode {
   readonly isExpanded: boolean;
 }
 
-export interface VisibleFileNode {
+interface VisibleFileNode {
   readonly kind: 'file';
   readonly key: string;
   readonly section: 'pinned' | 'main' | 'flat';
@@ -27,9 +27,9 @@ export interface VisibleFileNode {
   readonly parentFolderKey: string | null;
 }
 
-export type VisibleTreeNode = VisibleFolderNode | VisibleFileNode;
+type VisibleTreeNode = VisibleFolderNode | VisibleFileNode;
 
-export interface UseSidebarTreeNavigationOptions {
+interface UseSidebarTreeNavigationOptions {
   readonly categories: readonly InterviewMetaCategory[];
   readonly pinnedHighlightedCategories: readonly InterviewMetaCategory[];
   readonly mainCategories: readonly InterviewMetaCategory[];
@@ -50,7 +50,7 @@ export interface UseSidebarTreeNavigationOptions {
   readonly onSelect: (slug: string, options?: { split?: boolean }) => void;
 }
 
-export interface UseSidebarTreeNavigationResult {
+interface UseSidebarTreeNavigationResult {
   readonly visibleNodes: readonly VisibleTreeNode[];
   readonly activeFocusKey: string | null;
   readonly setFocusedNodeKey: (key: string | null) => void;

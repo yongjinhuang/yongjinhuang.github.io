@@ -3,22 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  CEFR_LEVELS,
-  isValidCefrLevel,
   normalizeGlossarySurface,
   cleanSpeakableTerm,
-  collectEntrySurfaces,
-  buildGlossaryBoundaryRegex,
 } from '../lib/docs/glossary-surface.mjs';
+import {
+  KEBAB_CASE_RE,
+  validateGlossaryEntrySchema,
+} from './glossary-schema.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const VAULTS_DIR = path.join(REPO_ROOT, 'public', 'vaults');
 const DEFAULT_VAULT = 'life-wellness';
-
-const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const IPA_RE = /^\/.+\/$/;
-const CJK_RE = /[一-鿿]/;
 
 function stripPlainMarkdown(text) {
   return String(text ?? '')
@@ -141,7 +137,7 @@ function main() {
     const term = String(raw.term ?? '').trim();
     const normHead = normalizeGlossarySurface(cleanSpeakableTerm(term));
 
-    if (!id || !KEBAB_RE.test(id)) {
+    if (!id || !KEBAB_CASE_RE.test(id)) {
       skipped.push({ id: raw.id, reason: 'invalid id' });
       continue;
     }
@@ -169,54 +165,12 @@ function main() {
         ? String(raw.cefr).trim()
         : '';
 
-    if (rawCefr && !isValidCefrLevel(rawCefr)) {
-      skipped.push({
-        id,
-        reason: `invalid cefr "${rawCefr}" (expected one of ${CEFR_LEVELS.join(', ')})`,
-      });
-      continue;
-    }
-    const cefr = rawCefr ? rawCefr.toUpperCase() : '';
-
-    if (
-      !term ||
-      forms.length === 0 ||
-      !pos ||
-      !domain ||
-      !IPA_RE.test(ukIpa) ||
-      !IPA_RE.test(usIpa) ||
-      enDef.length < 12 ||
-      !CJK_RE.test(zhDef) ||
-      example.length < 12 ||
-      docQuote.length < 8 ||
-      !mdByStem.has(sourceModule)
-    ) {
-      skipped.push({
-        id,
-        reason: `schema/sourceModule check failed (sourceModule=${sourceModule})`,
-      });
-      continue;
-    }
-
-    const re = buildGlossaryBoundaryRegex(
-      collectEntrySurfaces({ term, forms }),
-      'i'
-    );
-    const mdText = mdByStem.get(sourceModule);
-    if (!re || !re.test(mdText)) {
-      skipped.push({
-        id,
-        reason: `forms ${JSON.stringify(forms)} did not match in ${sourceModule}.md`,
-      });
-      continue;
-    }
-
     const cleanEntry = {
       id,
       term,
       forms,
       pos,
-      ...(cefr ? { cefr } : {}),
+      ...(rawCefr ? { cefr: rawCefr.toUpperCase() } : {}),
       ...(raw.register ? { register: String(raw.register).trim() } : {}),
       domain,
       ukIpa,
@@ -227,6 +181,14 @@ function main() {
       docQuote,
       sourceModule,
     };
+
+    const schemaErrors = validateGlossaryEntrySchema(cleanEntry, {
+      mdContentByStem: mdByStem,
+    });
+    if (schemaErrors.length > 0) {
+      skipped.push({ id, reason: schemaErrors.join('; ') });
+      continue;
+    }
 
     glossary.entries.push(cleanEntry);
     seenIds.add(id);

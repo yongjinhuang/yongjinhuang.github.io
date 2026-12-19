@@ -44,7 +44,7 @@ function buildFileTooltipSubtitle(
   return parts.length > 0 ? parts.join(' · ') : undefined;
 }
 
-export interface SidebarItemProps {
+interface SidebarItemProps {
   readonly nodeKey: string;
   readonly file: InterviewFileMeta;
   readonly vaultName?: string;

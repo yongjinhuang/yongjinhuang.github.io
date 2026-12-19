@@ -8,7 +8,6 @@ export type GlossaryAccent = 'uk' | 'us';
 
 export interface PronounceGlossaryOptions {
   readonly isHeadword?: boolean;
-  readonly rate?: number;
   readonly onEnd?: () => void;
 }
 
@@ -159,7 +158,6 @@ export function stopGlossaryPronunciation(): void {
 function speakWithBrowserSynthesis(
   text: string,
   accent: GlossaryAccent,
-  rate: number | undefined,
   token: number,
   finishIfCurrent: () => void
 ): void {
@@ -185,7 +183,7 @@ function speakWithBrowserSynthesis(
     if (selectedVoice) {
       utterance.voice = selectedVoice;
     }
-    utterance.rate = rate ?? 0.92;
+    utterance.rate = 0.92;
 
     activeUtterance = utterance;
 
@@ -266,7 +264,7 @@ export async function pronounceGlossaryText(
       audio.onerror = null;
       audio.pause();
       audio.src = wavUrl;
-      audio.playbackRate = opts?.rate ?? 1;
+      audio.playbackRate = 1;
 
       audio.onended = () => {
         if (pronounceToken !== myToken) return;
@@ -278,7 +276,6 @@ export async function pronounceGlossaryText(
         speakWithBrowserSynthesis(
           speakableText,
           accent,
-          opts?.rate,
           myToken,
           finishIfCurrent
         );
@@ -297,11 +294,5 @@ export async function pronounceGlossaryText(
     }
   }
 
-  speakWithBrowserSynthesis(
-    speakableText,
-    accent,
-    opts?.rate,
-    myToken,
-    finishIfCurrent
-  );
+  speakWithBrowserSynthesis(speakableText, accent, myToken, finishIfCurrent);
 }

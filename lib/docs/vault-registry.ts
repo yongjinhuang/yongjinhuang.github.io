@@ -1,5 +1,10 @@
 export const DEFAULT_VAULT = 'mental-model';
 
+export const MIN_SIDEBAR_WIDTH = 200;
+export const DEFAULT_SIDEBAR_WIDTH = 280;
+export const MAX_SIDEBAR_WIDTH = 460;
+export const SIDEBAR_CSS_WIDTH_VAR = '--docs-sidebar-w';
+
 export const DOCS_STORAGE_KEYS = {
   workspaces: 'docs-workspaces-v1',
   prefs: 'docs-ui-prefs-v1',

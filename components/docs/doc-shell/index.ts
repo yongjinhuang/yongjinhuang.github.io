@@ -1,6 +1,7 @@
 export {
-  DocArticleHeader,
-  type DocArticleHeaderProps,
-} from './DocArticleHeader';
-export { DocPrevNextNav, type DocPrevNextNavProps } from './DocPrevNextNav';
-export { DocLoadError, type DocLoadErrorProps } from './DocLoadError';
+  DocRenderer,
+  type DocPaneData,
+  type DocReaderContext,
+} from './DocRenderer';
+export { GlossaryPillButton } from './DocArticleHeader';
+export { DocLoadError, DocLoadingSkeleton } from './DocLoadError';

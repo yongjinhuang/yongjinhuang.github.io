@@ -14,6 +14,7 @@ import {
   STORAGE_KEY,
   type ColorSchemeName,
 } from '@/lib/color-schemes';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 interface ColorSchemeContextValue {
   readonly scheme: ColorSchemeName;
@@ -36,16 +37,20 @@ function getMillisUntilNextHour(): number {
   return Math.max(1000, next.getTime() - now.getTime());
 }
 
-function applyScheme(scheme: ColorSchemeName): void {
-  document.documentElement.setAttribute('data-color-scheme', scheme);
+function applyScheme(scheme: ColorSchemeName, isAuto?: boolean): void {
+  const root = document.documentElement;
+  root.setAttribute('data-color-scheme', scheme);
+  if (typeof isAuto === 'boolean') {
+    root.setAttribute('data-color-mode', isAuto ? 'auto' : 'manual');
+  }
 }
 
 export function ColorSchemeProvider({ children }: { children: ReactNode }) {
   const [scheme, setSchemeState] = useState<ColorSchemeName>('amber');
   const [isAuto, setIsAuto] = useState(true);
 
-  // Initialize from localStorage or hour
-  useEffect(() => {
+  // Initialize from localStorage or hour synchronously before paint
+  useIsomorphicLayoutEffect(() => {
     let stored: string | null = null;
     try {
       stored = localStorage.getItem(STORAGE_KEY);
@@ -53,20 +58,16 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors in restricted contexts
     }
 
-    if (
-      stored &&
-      stored !== 'auto' &&
-      COLOR_SCHEME_NAMES.includes(stored as ColorSchemeName)
-    ) {
+    if (stored && COLOR_SCHEME_NAMES.includes(stored as ColorSchemeName)) {
       const storedScheme = stored as ColorSchemeName;
       setSchemeState(storedScheme);
       setIsAuto(false);
-      applyScheme(storedScheme);
+      applyScheme(storedScheme, false);
     } else {
       const hourScheme = getSchemeForHour();
       setSchemeState(hourScheme);
       setIsAuto(true);
-      applyScheme(hourScheme);
+      applyScheme(hourScheme, true);
     }
   }, []);
 
@@ -81,7 +82,7 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
       timerId = setTimeout(() => {
         const nextScheme = getSchemeForHour();
         setSchemeState(nextScheme);
-        applyScheme(nextScheme);
+        applyScheme(nextScheme, true);
         scheduleNext();
       }, ms);
     };
@@ -91,7 +92,7 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
         clearTimeout(timerId);
         const currentScheme = getSchemeForHour();
         setSchemeState(currentScheme);
-        applyScheme(currentScheme);
+        applyScheme(currentScheme, true);
         scheduleNext();
       }
     };
@@ -107,7 +108,7 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
   const setScheme = useCallback((newScheme: ColorSchemeName) => {
     setSchemeState(newScheme);
     setIsAuto(false);
-    applyScheme(newScheme);
+    applyScheme(newScheme, false);
     try {
       localStorage.setItem(STORAGE_KEY, newScheme);
     } catch {
@@ -119,7 +120,7 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     const hourScheme = getSchemeForHour();
     setSchemeState(hourScheme);
     setIsAuto(true);
-    applyScheme(hourScheme);
+    applyScheme(hourScheme, true);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {

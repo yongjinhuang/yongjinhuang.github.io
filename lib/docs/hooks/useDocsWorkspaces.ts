@@ -20,7 +20,8 @@ import {
   loadVaultManifest,
 } from '../content-loader';
 import { DOCS_STORAGE_KEYS } from '../vault-registry';
-import type { NavigateDocOptions } from '../useFileSelection';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+import type { NavigateDocOptions } from './useFileSelection';
 
 const MAX_TABS = 10;
 const EMPTY_FILES: readonly InterviewFileMeta[] = [];
@@ -47,7 +48,7 @@ function normalizeVaultMetaMap(
   return result;
 }
 
-export interface UseDocsWorkspacesOptions {
+interface UseDocsWorkspacesOptions {
   readonly vaults: readonly VaultInfo[];
   readonly initialVaultMeta: Readonly<Record<string, VaultMetaData>>;
   readonly firstVault: string;
@@ -98,7 +99,7 @@ export function useDocsWorkspaces({
     Record<string, VaultMetaData>
   >(() => normalizeVaultMetaMap(initialVaultMeta));
   const vaultMetaMapRef = useRef(vaultMetaMap);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     vaultMetaMapRef.current = vaultMetaMap;
   }, [vaultMetaMap]);
 
@@ -112,7 +113,7 @@ export function useDocsWorkspaces({
     () => (defaultSlug ? { [firstVault]: [defaultSlug] } : {})
   );
   const tabsByVaultRef = useRef(tabsByVault);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     tabsByVaultRef.current = tabsByVault;
   }, [tabsByVault]);
 
@@ -120,11 +121,12 @@ export function useDocsWorkspaces({
     Record<string, string>
   >(() => (defaultSlug ? { [firstVault]: defaultSlug } : {}));
   const lastActiveByVaultRef = useRef(lastActiveByVault);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     lastActiveByVaultRef.current = lastActiveByVault;
   }, [lastActiveByVault]);
 
   const workspaceHydratedRef = useRef(false);
+  const [workspacesHydrated, setWorkspacesHydrated] = useState(false);
 
   const knownVaultSet = useMemo(
     () => new Set(vaults.map((v) => v.name)),
@@ -139,91 +141,69 @@ export function useDocsWorkspaces({
     }
   }, [initialVaultMeta]);
 
-  const ensureVaultManifest = useCallback(
-    async (vaultName: string): Promise<VaultMetaData | null> => {
-      if (!vaultName || !knownVaultSet.has(vaultName)) return null;
+  const loadManifestIntoState = useCallback(
+    (
+      vaultName: string,
+      isCancelled?: () => boolean
+    ): Promise<VaultMetaData | null> => {
+      if (!vaultName || !knownVaultSet.has(vaultName)) {
+        return Promise.resolve(null);
+      }
       const existing = vaultMetaMapRef.current[vaultName];
-      if (existing) return existing;
+      if (existing) return Promise.resolve(existing);
 
       const cached = getCachedVaultManifest(vaultName);
       if (cached) {
         setVaultMetaMap((prev) =>
           prev[vaultName] ? prev : { ...prev, [vaultName]: cached }
         );
-        return cached;
+        return Promise.resolve(cached);
       }
 
-      try {
-        const loaded = await loadVaultManifest(vaultName);
-        startTransition(() => {
-          setVaultMetaMap((prev) =>
-            prev[vaultName] ? prev : { ...prev, [vaultName]: loaded }
-          );
-          setManifestErrors((prev) => {
-            if (!(vaultName in prev)) return prev;
-            const copy = { ...prev };
-            delete copy[vaultName];
-            return copy;
+      setManifestErrors((prev) => {
+        if (!(vaultName in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[vaultName];
+        return copy;
+      });
+
+      return loadVaultManifest(vaultName)
+        .then((loaded) => {
+          if (isCancelled?.()) return null;
+          startTransition(() => {
+            setVaultMetaMap((prev) =>
+              prev[vaultName] ? prev : { ...prev, [vaultName]: loaded }
+            );
+            setManifestErrors((prev) => {
+              if (!(vaultName in prev)) return prev;
+              const copy = { ...prev };
+              delete copy[vaultName];
+              return copy;
+            });
           });
+          return loaded;
+        })
+        .catch((err) => {
+          if (isCancelled?.()) return null;
+          const message =
+            err instanceof Error
+              ? err.message
+              : `Unable to load manifest for ${vaultName}`;
+          setManifestErrors((prev) => ({ ...prev, [vaultName]: message }));
+          return null;
         });
-        return loaded;
-      } catch (err) {
-        const message =
-          err instanceof Error
-            ? err.message
-            : `Unable to load manifest for ${vaultName}`;
-        setManifestErrors((prev) => ({ ...prev, [vaultName]: message }));
-        return null;
-      }
     },
     [knownVaultSet]
   );
 
   // Load manifest on demand whenever the active vault is not yet in state
   useEffect(() => {
-    if (!vault || !knownVaultSet.has(vault)) return;
-    if (vaultMetaMapRef.current[vault]) return;
-
-    const cached = getCachedVaultManifest(vault);
-    if (cached) {
-      setVaultMetaMap((prev) =>
-        prev[vault] ? prev : { ...prev, [vault]: cached }
-      );
-      return;
-    }
-
     let cancelled = false;
-    setManifestErrors((prev) => {
-      if (!(vault in prev)) return prev;
-      const copy = { ...prev };
-      delete copy[vault];
-      return copy;
-    });
-
-    loadVaultManifest(vault)
-      .then((loaded) => {
-        if (cancelled) return;
-        startTransition(() => {
-          setVaultMetaMap((prev) =>
-            prev[vault] ? prev : { ...prev, [vault]: loaded }
-          );
-        });
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setManifestErrors((prev) => ({
-          ...prev,
-          [vault]:
-            err instanceof Error
-              ? err.message
-              : `Unable to load manifest for ${vault}`,
-        }));
-      });
-
+    void loadManifestIntoState(vault, () => cancelled);
     return () => {
       cancelled = true;
     };
-  }, [vault, knownVaultSet, manifestRetryCounter]);
+  }, [vault, loadManifestIntoState, manifestRetryCounter]);
 
   const activeVaultMeta = vaultMetaMap[vault];
   const isVaultLoaded = Boolean(activeVaultMeta);
@@ -234,9 +214,9 @@ export function useDocsWorkspaces({
   const files = activeVaultMeta?.files ?? EMPTY_FILES;
   const categories = activeVaultMeta?.categories ?? EMPTY_CATEGORIES;
 
-  // Hydrate per-vault workspaces AFTER URL parameters have been read,
+  // Hydrate per-vault workspaces synchronously before paint AFTER URL parameters have been read,
   // preserving savedTabs for vaults whose manifests are not yet loaded.
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!isHydrated || workspaceHydratedRef.current) return;
     workspaceHydratedRef.current = true;
 
@@ -248,7 +228,11 @@ export function useDocsWorkspaces({
       const rawWs = window.localStorage.getItem(DOCS_STORAGE_KEYS.workspaces);
       if (rawWs) {
         const parsed = JSON.parse(rawWs) as StoredWorkspaces;
-        if (parsed.tabsByVault && typeof parsed.tabsByVault === 'object') {
+        if (
+          parsed.tabsByVault &&
+          typeof parsed.tabsByVault === 'object' &&
+          !Array.isArray(parsed.tabsByVault)
+        ) {
           for (const [vName, slugs] of Object.entries(parsed.tabsByVault)) {
             if (!Array.isArray(slugs)) continue;
             const stringSlugs = slugs.filter(
@@ -269,9 +253,18 @@ export function useDocsWorkspaces({
         }
         if (
           parsed.lastActiveByVault &&
-          typeof parsed.lastActiveByVault === 'object'
+          typeof parsed.lastActiveByVault === 'object' &&
+          !Array.isArray(parsed.lastActiveByVault)
         ) {
-          savedActive = { ...parsed.lastActiveByVault };
+          const validActive: Record<string, string> = {};
+          for (const [vName, slug] of Object.entries(
+            parsed.lastActiveByVault
+          )) {
+            if (typeof slug === 'string' && slug.length > 0) {
+              validActive[vName] = slug;
+            }
+          }
+          savedActive = validActive;
         }
       }
     } catch {
@@ -340,6 +333,8 @@ export function useDocsWorkspaces({
         ...(fallbackActive ? { [vault]: fallbackActive } : {}),
       });
     }
+
+    setWorkspacesHydrated(true);
   }, [
     isHydrated,
     hasExplicitUrlParams,
@@ -498,11 +493,11 @@ export function useDocsWorkspaces({
             : (targetMeta.files[0]?.slug ?? '');
         setVault(nextVault, targetSlug);
       } else {
-        void ensureVaultManifest(nextVault);
+        void loadManifestIntoState(nextVault);
         setVault(nextVault, savedSlug ?? '');
       }
     },
-    [ensureVaultManifest, setVault]
+    [loadManifestIntoState, setVault]
   );
 
   const retryManifestLoad = useCallback(() => {
@@ -524,12 +519,11 @@ export function useDocsWorkspaces({
     vaultMetaMap,
     files,
     categories,
-    isVaultLoaded,
     manifestLoading,
     manifestError,
     retryManifestLoad,
-    ensureVaultManifest,
     openTabs,
+    workspacesHydrated,
     vaultDocCounts,
     handleCloseTab,
     handleCloseOtherTabs,

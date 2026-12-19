@@ -1,26 +1,11 @@
 import type { ReactNode } from 'react';
 import { LruCache } from './lru-cache';
 
-export function escapeRegExp(str: string): string {
+function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function tokenizeSearchQuery(query: string): string[] {
-  const trimmed = query.trim();
-  if (!trimmed) return [];
-  const seen = new Set<string>();
-  const tokens: string[] = [];
-  for (const part of trimmed.split(/\s+/)) {
-    const lower = part.toLowerCase();
-    if (part && !seen.has(lower)) {
-      seen.add(lower);
-      tokens.push(part);
-    }
-  }
-  return tokens;
-}
-
-export interface HighlightMatchesOptions {
+interface HighlightMatchesOptions {
   readonly variant?: 'modal' | 'inline';
 }
 

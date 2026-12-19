@@ -1,10 +1,19 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeProvider, ColorSchemeProvider } from '@/components/theme';
-import { COLOR_SCHEME_NAMES, STORAGE_KEY } from '@/lib/color-schemes';
-import { BASE_URL, META, OG_IMAGE, SITE_NAME } from '@/lib/seo';
+import {
+  COLOR_SCHEME_NAMES,
+  DEFAULT_THEME,
+  STORAGE_KEY,
+  THEME_MEDIA_QUERY,
+  THEME_STORAGE_KEY,
+} from '@/lib/color-schemes';
+import { BASE_URL, META, OG_IMAGES, SITE_NAME } from '@/lib/seo';
 import './globals.css';
 
-const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem('theme');var d=t==='light'?'light':t==='dark'?'dark':t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'dark';r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d;var s=${JSON.stringify(COLOR_SCHEME_NAMES)};var c=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var a=c&&c!=='auto'&&s.indexOf(c)!==-1?c:s[new Date().getHours()%s.length];r.setAttribute('data-color-scheme',a);}catch(e){}})();`;
+const CRITICAL_THEME_CSS =
+  'html{background:#f5f7fa;color:#171717}html.dark{background:#0a0a0f;color:#ededed}';
+
+const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=t==='light'?'light':t==='dark'?'dark':t==='system'?(window.matchMedia(${JSON.stringify(THEME_MEDIA_QUERY)}).matches?'dark':'light'):${JSON.stringify(DEFAULT_THEME)};r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d;var s=${JSON.stringify(COLOR_SCHEME_NAMES)};var c=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var m=Boolean(c&&s.indexOf(c)!==-1);var a=m?c:s[new Date().getHours()%s.length];r.setAttribute('data-color-scheme',a);r.setAttribute('data-color-mode',m?'manual':'auto');}catch(e){}})();`;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -38,14 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME,
-      },
-    ],
+    images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image' },
   manifest: '/manifest.json',
@@ -57,12 +59,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={DEFAULT_THEME} suppressHydrationWarning>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: CRITICAL_THEME_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
+        <link
+          rel="preload"
+          href="/fonts/plus-jakarta-sans-v12-latin-regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/plus-jakarta-sans-v12-latin-700.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
-        <ThemeProvider defaultTheme="dark" disableTransitionOnChange>
+        <ThemeProvider defaultTheme={DEFAULT_THEME} disableTransitionOnChange>
           <ColorSchemeProvider>{children}</ColorSchemeProvider>
         </ThemeProvider>
       </body>

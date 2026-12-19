@@ -2,32 +2,29 @@
 
 import { memo, useMemo } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
-import rehypeRaw from 'rehype-raw';
-import rehypeSanitize from 'rehype-sanitize';
 import rehypeKatex from 'rehype-katex';
-import rehypeHighlight from 'rehype-highlight';
 import 'katex/dist/katex.min.css';
 import {
-  DOCS_SANITIZE_SCHEMA,
-  remarkMathAndCodeMeta,
+  BASE_REHYPE_PLUGINS,
+  BASE_REMARK_PLUGINS,
   type RehypePlugins,
   type RemarkPlugins,
 } from '@/lib/docs/markdown-pipeline';
 import type { createRehypeFolderGlossary } from '@/lib/docs/rehype-folder-glossary';
 
+const baseRemarkPlugins = BASE_REMARK_PLUGINS ?? [];
 const MATH_REMARK_PLUGINS: RemarkPlugins = [
-  remarkGfm,
+  ...baseRemarkPlugins.slice(0, -1),
   remarkMath,
-  remarkMathAndCodeMeta,
+  ...baseRemarkPlugins.slice(-1),
 ];
 
+const baseRehypePlugins = BASE_REHYPE_PLUGINS ?? [];
 const MATH_REHYPE_PLUGINS: RehypePlugins = [
-  rehypeRaw,
-  [rehypeSanitize, DOCS_SANITIZE_SCHEMA],
+  ...baseRehypePlugins.slice(0, -1),
   [rehypeKatex, { strict: false }],
-  [rehypeHighlight, { ignoreMissing: true }],
+  ...baseRehypePlugins.slice(-1),
 ];
 
 export interface MarkdownMathBodyProps {
@@ -58,5 +55,3 @@ export const MarkdownMathBody = memo(function MarkdownMathBody({
     </ReactMarkdown>
   );
 });
-
-export default MarkdownMathBody;

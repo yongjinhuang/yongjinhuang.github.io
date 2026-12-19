@@ -23,8 +23,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: '9.5.0'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -44,6 +42,15 @@ jobs:
 
       - name: Typecheck code
         run: pnpm run typecheck
+
+      - name: Check formatting
+        run: pnpm run format:check
+
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Verify glossaries
+        run: pnpm run verify:glossaries
 
       - name: Build project
         run: pnpm run build

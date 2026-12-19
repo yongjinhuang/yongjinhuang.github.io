@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { FaDownload } from 'react-icons/fa';
+import type { Locale } from '@/app/i18n/settings';
 import { useColorScheme } from '@/components/theme';
 import { exportResumePdf } from '@/lib/pdf';
 
 export interface ResumeDownloadButtonProps {
   readonly label: string;
-  readonly locale: string;
+  readonly locale: Locale;
 }
 
 export function ResumeDownloadButton({

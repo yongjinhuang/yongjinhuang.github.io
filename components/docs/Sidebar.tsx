@@ -12,6 +12,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from 'react';
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import type {
   InterviewMetaCategory,
   PreprocessedSearchRecord,
@@ -58,8 +59,8 @@ interface SidebarProps {
   readonly currentVault?: string;
   readonly vaultDocCounts?: Readonly<Record<string, number>>;
   readonly onVaultChange?: (vault: string) => void;
-  readonly highlightedMap?: Readonly<Record<string, boolean>>;
-  readonly onToggleHighlightFolder?: (categoryName: string) => void;
+  readonly highlightedMap: Readonly<Record<string, boolean>>;
+  readonly onToggleHighlightFolder: (categoryName: string) => void;
   readonly onOpenGlobalSearch?: (initialQuery?: string) => void;
 }
 
@@ -77,7 +78,7 @@ export const Sidebar = memo(function Sidebar({
   currentVault = DEFAULT_VAULT,
   vaultDocCounts,
   onVaultChange,
-  highlightedMap: externalHighlightedMap,
+  highlightedMap,
   onToggleHighlightFolder,
   onOpenGlobalSearch,
 }: SidebarProps) {
@@ -101,9 +102,6 @@ export const Sidebar = memo(function Sidebar({
 
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
-  const [internalHighlightedMap, setInternalHighlightedMap] = useState<
-    Record<string, boolean>
-  >({});
   const [showHighlightedOnly, setShowHighlightedOnly] = useState(false);
   const [vaultShard, setVaultShard] = useState<
     readonly PreprocessedSearchRecord[] | null
@@ -113,16 +111,16 @@ export const Sidebar = memo(function Sidebar({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);
   const currentVaultRef = useRef(currentVault);
-
-  const highlightedMap = externalHighlightedMap ?? internalHighlightedMap;
+  const prevVaultForHighlightRef = useRef(currentVault);
+  const pendingHighlightResetVaultRef = useRef<string | null>(null);
 
   const validCategoryNames = useMemo(
     () => new Set(categories.map((c) => c.name)),
     [categories]
   );
 
-  // Hydrate per-vault expanded folders from localStorage once on mount
-  useEffect(() => {
+  // Hydrate per-vault expanded folders from localStorage once on mount before paint
+  useIsomorphicLayoutEffect(() => {
     if (expandedHydratedRef.current) return;
     expandedHydratedRef.current = true;
 
@@ -166,26 +164,7 @@ export const Sidebar = memo(function Sidebar({
     } catch {
       // Ignore storage read errors
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Hydrate highlighted folders from localStorage on mount if uncontrolled
-  useEffect(() => {
-    if (externalHighlightedMap !== undefined) return;
-    try {
-      const raw = window.localStorage.getItem(
-        DOCS_STORAGE_KEYS.highlightedFolders
-      );
-      if (raw) {
-        const parsed = JSON.parse(raw) as unknown;
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          setInternalHighlightedMap(parsed as Record<string, boolean>);
-        }
-      }
-    } catch {
-      // Ignore storage errors in private browsing / restricted environments
-    }
-  }, [externalHighlightedMap]);
 
   const persistExpandedByVault = useCallback(
     (next: Record<string, Record<string, boolean>>) => {
@@ -249,22 +228,34 @@ export const Sidebar = memo(function Sidebar({
     [highlightedMap, makeFolderKey]
   );
 
-  // Reset local filter query, stale highlight-only filter, shard cache & scroll top on vault switch
+  // Reset local filter query, shard cache & scroll top on vault switch
   useEffect(() => {
     currentVaultRef.current = currentVault;
     setQuery('');
     setVaultShard(getCachedVaultSearchShard(currentVault) ?? null);
     treeScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentVault]);
+
+  // Reset highlight-only filter on vault switch only once the new vault's categories have loaded
+  useEffect(() => {
+    if (prevVaultForHighlightRef.current !== currentVault) {
+      prevVaultForHighlightRef.current = currentVault;
+      pendingHighlightResetVaultRef.current = currentVault;
+    }
+    if (
+      pendingHighlightResetVaultRef.current !== currentVault ||
+      categories.length === 0
+    ) {
+      return;
+    }
+    pendingHighlightResetVaultRef.current = null;
     const hasHighlightedInVault = categories.some((c) =>
-      Boolean(
-        highlightedMap[`${currentVault}:${c.name}`] || highlightedMap[c.name]
-      )
+      isFolderHighlighted(c.name)
     );
     if (!hasHighlightedInVault) {
       setShowHighlightedOnly(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentVault]);
+  }, [currentVault, categories, isFolderHighlighted]);
 
   useEffect(() => {
     return () => {
@@ -295,29 +286,9 @@ export const Sidebar = memo(function Sidebar({
   const toggleHighlightFolder = useCallback(
     (categoryName: string, e?: ReactMouseEvent) => {
       e?.stopPropagation();
-      if (onToggleHighlightFolder) {
-        onToggleHighlightFolder(categoryName);
-        return;
-      }
-      const key = makeFolderKey(categoryName);
-      setInternalHighlightedMap((prev) => {
-        const currentlyOn = Boolean(prev[key] || prev[categoryName]);
-        const next = { ...prev, [key]: !currentlyOn };
-        if (categoryName in next) {
-          delete next[categoryName];
-        }
-        try {
-          window.localStorage.setItem(
-            DOCS_STORAGE_KEYS.highlightedFolders,
-            JSON.stringify(next)
-          );
-        } catch {
-          // Ignore storage write errors
-        }
-        return next;
-      });
+      onToggleHighlightFolder(categoryName);
     },
-    [makeFolderKey, onToggleHighlightFolder]
+    [onToggleHighlightFolder]
   );
 
   const toggleCategory = useCallback(
@@ -342,7 +313,7 @@ export const Sidebar = memo(function Sidebar({
   }, [updateCurrentVaultExpanded]);
 
   // Auto-expand the category containing the selected file when selection changes
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const selectedCategory = categories.find((c) =>
       c.files.some((f) => f.slug === selectedSlug)
     );
@@ -578,6 +549,42 @@ export const Sidebar = memo(function Sidebar({
   const disableCollapseAll =
     isSearching || isFlatSingleCategory || noneVisibleExpanded;
 
+  const renderCategoryNode = (
+    category: InterviewMetaCategory,
+    section: 'pinned' | 'main'
+  ) => (
+    <SidebarCategoryNode
+      key={`${section}:folder:${category.name}`}
+      category={category}
+      section={section}
+      instanceId={instanceId}
+      currentVault={currentVault}
+      isExpanded={isSearching ? true : Boolean(expanded[category.name])}
+      isHighlighted={isFolderHighlighted(category.name)}
+      selectedSlug={selectedSlug}
+      splitSlug={splitSlug}
+      openTabs={openTabs}
+      canShowSplit={canShowSplit}
+      highlightTokens={highlightTokens}
+      contentOnlyMatchSlugs={contentOnlyMatchSlugs}
+      locateTrigger={locateTrigger}
+      locatePulseSlug={locatePulseSlug}
+      activeFocusKey={activeFocusKey}
+      activeTooltipNodeKey={activeTooltipNodeKey}
+      activeTooltipId={activeTooltipId}
+      onToggleCategory={toggleCategory}
+      onToggleHighlightFolder={toggleHighlightFolder}
+      onSelect={onSelect}
+      onToggleSplit={onToggleSplit}
+      onTreeFocus={setFocusedNodeKey}
+      onTreeKeyDown={handleTreeNodeKeyDown}
+      onRegisterRef={registerNodeRef}
+      onScheduleTooltip={scheduleTooltip}
+      onScheduleCloseTooltip={scheduleCloseTooltip}
+      onDismissTooltip={dismissTooltip}
+    />
+  );
+
   return (
     <div
       ref={sidebarRootRef}
@@ -809,7 +816,7 @@ export const Sidebar = memo(function Sidebar({
                 <button
                   type="button"
                   onClick={() => onOpenGlobalSearch(query.trim())}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
                 >
                   Search across all vaults
                 </button>
@@ -861,40 +868,9 @@ export const Sidebar = memo(function Sidebar({
                   </span>
                 </div>
                 <div className="space-y-0.5">
-                  {pinnedHighlightedCategories.map((cat) => (
-                    <SidebarCategoryNode
-                      key={`pinned:folder:${cat.name}`}
-                      category={cat}
-                      section="pinned"
-                      instanceId={instanceId}
-                      currentVault={currentVault}
-                      isExpanded={
-                        isSearching ? true : Boolean(expanded[cat.name])
-                      }
-                      isHighlighted={isFolderHighlighted(cat.name)}
-                      selectedSlug={selectedSlug}
-                      splitSlug={splitSlug}
-                      openTabs={openTabs}
-                      canShowSplit={canShowSplit}
-                      highlightTokens={highlightTokens}
-                      contentOnlyMatchSlugs={contentOnlyMatchSlugs}
-                      locateTrigger={locateTrigger}
-                      locatePulseSlug={locatePulseSlug}
-                      activeFocusKey={activeFocusKey}
-                      activeTooltipNodeKey={activeTooltipNodeKey}
-                      activeTooltipId={activeTooltipId}
-                      onToggleCategory={toggleCategory}
-                      onToggleHighlightFolder={toggleHighlightFolder}
-                      onSelect={onSelect}
-                      onToggleSplit={onToggleSplit}
-                      onTreeFocus={setFocusedNodeKey}
-                      onTreeKeyDown={handleTreeNodeKeyDown}
-                      onRegisterRef={registerNodeRef}
-                      onScheduleTooltip={scheduleTooltip}
-                      onScheduleCloseTooltip={scheduleCloseTooltip}
-                      onDismissTooltip={dismissTooltip}
-                    />
-                  ))}
+                  {pinnedHighlightedCategories.map((cat) =>
+                    renderCategoryNode(cat, 'pinned')
+                  )}
                 </div>
               </div>
             )}
@@ -940,40 +916,9 @@ export const Sidebar = memo(function Sidebar({
                   })}
                 </div>
               ) : (
-                mainCategories.map((category) => (
-                  <SidebarCategoryNode
-                    key={`main:folder:${category.name}`}
-                    category={category}
-                    section="main"
-                    instanceId={instanceId}
-                    currentVault={currentVault}
-                    isExpanded={
-                      isSearching ? true : Boolean(expanded[category.name])
-                    }
-                    isHighlighted={isFolderHighlighted(category.name)}
-                    selectedSlug={selectedSlug}
-                    splitSlug={splitSlug}
-                    openTabs={openTabs}
-                    canShowSplit={canShowSplit}
-                    highlightTokens={highlightTokens}
-                    contentOnlyMatchSlugs={contentOnlyMatchSlugs}
-                    locateTrigger={locateTrigger}
-                    locatePulseSlug={locatePulseSlug}
-                    activeFocusKey={activeFocusKey}
-                    activeTooltipNodeKey={activeTooltipNodeKey}
-                    activeTooltipId={activeTooltipId}
-                    onToggleCategory={toggleCategory}
-                    onToggleHighlightFolder={toggleHighlightFolder}
-                    onSelect={onSelect}
-                    onToggleSplit={onToggleSplit}
-                    onTreeFocus={setFocusedNodeKey}
-                    onTreeKeyDown={handleTreeNodeKeyDown}
-                    onRegisterRef={registerNodeRef}
-                    onScheduleTooltip={scheduleTooltip}
-                    onScheduleCloseTooltip={scheduleCloseTooltip}
-                    onDismissTooltip={dismissTooltip}
-                  />
-                ))
+                mainCategories.map((category) =>
+                  renderCategoryNode(category, 'main')
+                )
               )}
             </div>
           </div>

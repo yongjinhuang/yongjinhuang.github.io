@@ -7,18 +7,18 @@ import {
   useCallback,
   type RefObject,
 } from 'react';
-import type { SidebarTooltipData } from '@/components/docs/SidebarTooltip';
+import type { SidebarTooltipData } from '@/types';
 
 export const TOOLTIP_COLD_OPEN_MS = 380;
 export const TOOLTIP_FOCUS_OPEN_MS = 150;
 const TOOLTIP_CLOSE_GRACE_MS = 80;
 const TOOLTIP_WARM_COOLDOWN_MS = 300;
 
-export interface ActiveTooltipState extends SidebarTooltipData {
+interface ActiveTooltipState extends SidebarTooltipData {
   readonly nodeKey: string;
 }
 
-export interface UseSidebarTooltipOptions {
+interface UseSidebarTooltipOptions {
   readonly tooltipId: string;
   readonly sidebarRootRef: RefObject<HTMLDivElement | null>;
   readonly treeScrollRef: RefObject<HTMLDivElement | null>;
@@ -29,7 +29,7 @@ export interface UseSidebarTooltipOptions {
   readonly query: string;
 }
 
-export interface UseSidebarTooltipResult {
+interface UseSidebarTooltipResult {
   readonly activeTooltip: ActiveTooltipState | null;
   readonly portalContainer: Element | null;
   readonly scheduleTooltip: (

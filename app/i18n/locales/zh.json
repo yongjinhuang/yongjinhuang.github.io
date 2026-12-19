@@ -4,7 +4,6 @@
     "experience": "工作经验"
   },
   "intro": {
-    "title": "关于我",
     "greeting": "你好，我是",
     "name": {
       "first": "勇进",
@@ -149,8 +148,6 @@
     }
   },
   "details": {
-    "title": "联系方式",
-    "tagline": "了解更多",
     "clickToReveal": "点击显示",
     "copyToClipboard": "复制到剪贴板",
     "copied": "已复制！",
@@ -173,7 +170,6 @@
   },
   "education": {
     "title": "教育",
-    "tagline": "学术背景",
     "university": "中山大学",
     "major": "软件工程 - 学士",
     "period": "2013 年 8 月 - 2017 年 6 月"

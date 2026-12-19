@@ -6,7 +6,7 @@ import { FiExternalLink } from 'react-icons/fi';
 import { HiChevronDown } from 'react-icons/hi2';
 import { CollapsibleSection, Card } from '@/components/ui';
 import { tokenizeInlineMarkdown } from '@/lib/inline-markdown';
-import { cn, isCJK } from '@/lib/utils';
+import { cn, isCJK, isCurrentExperience, splitTechStack } from '@/lib/utils';
 import type {
   ExperienceTranslations,
   CompanyExperienceTranslations,
@@ -71,10 +71,7 @@ function ExperienceCard({
 }) {
   const [isExpanded, setIsExpanded] = useState(true);
   const detailsId = `experience-${id}-details`;
-  const techItems = exp.techStack
-    .split(',')
-    .map((t) => t.trim())
-    .filter(Boolean);
+  const techItems = splitTechStack(exp.techStack);
 
   const toggleAriaLabel = isZh
     ? isExpanded
@@ -245,7 +242,7 @@ export function Experience({ experience }: ExperienceProps) {
             key={id}
             id={id}
             exp={exp}
-            isCurrent={/present|至今/i.test(exp.period)}
+            isCurrent={isCurrentExperience(exp.period)}
             currentLabel={experience.currentBadge}
             isZh={isZh}
           />

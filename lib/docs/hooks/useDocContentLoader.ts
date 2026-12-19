@@ -16,11 +16,11 @@ import {
   prefetchDocContent,
 } from '../content-loader';
 import {
-  findFolderGlossaryMeta,
   getCachedFolderGlossary,
   loadFolderGlossary,
   prefetchFolderGlossary,
 } from '../glossary-loader';
+import { findFolderGlossaryMeta } from '../glossary-utils';
 
 const MAX_STATE_DOCS = 20;
 const MAX_STATE_GLOSSARIES = 16;
@@ -54,13 +54,13 @@ function putBoundedRecord<T>(
   return next;
 }
 
-export interface InitialDocSeed {
+interface InitialDocSeed {
   readonly vault: string;
   readonly slug: string;
   readonly content: string;
 }
 
-export interface UseDocContentLoaderOptions {
+interface UseDocContentLoaderOptions {
   readonly vault: string;
   readonly files: readonly InterviewFileMeta[];
   readonly selectedFile: InterviewFileMeta | null;
@@ -312,7 +312,6 @@ export function useDocContentLoader({
     mainContent,
     mainLoading,
     mainError,
-    splitDocKey,
     splitContent,
     splitLoading,
     splitError,

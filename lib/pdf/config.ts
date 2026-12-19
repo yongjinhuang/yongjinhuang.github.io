@@ -1,8 +1,8 @@
 import { Font } from '@react-pdf/renderer';
-import type { ColorSchemeName } from '@/lib/color-schemes';
-import { SKILL_ICONS, getSkillIcon } from '@/lib/skills';
-
-export { SKILL_ICONS, getSkillIcon };
+import {
+  SCHEME_DISPLAY_COLORS,
+  type ColorSchemeName,
+} from '@/lib/color-schemes';
 
 export interface ResumeSchemePalette {
   readonly accent: string;
@@ -14,73 +14,73 @@ export interface ResumeSchemePalette {
 export const RESUME_SCHEMES: Record<ColorSchemeName, ResumeSchemePalette> = {
   amber: {
     accent: '#b45309',
-    accentVivid: '#d97706',
+    accentVivid: SCHEME_DISPLAY_COLORS.amber,
     accentLight: '#fef3c7',
     accentBorder: '#f59e0b',
   },
   aurora: {
     accent: '#047857',
-    accentVivid: '#059669',
+    accentVivid: SCHEME_DISPLAY_COLORS.aurora,
     accentLight: '#d1fae5',
     accentBorder: '#10b981',
   },
   sunset: {
     accent: '#b91c1c',
-    accentVivid: '#dc2626',
+    accentVivid: SCHEME_DISPLAY_COLORS.sunset,
     accentLight: '#fee2e2',
     accentBorder: '#ef4444',
   },
   ocean: {
     accent: '#1d4ed8',
-    accentVivid: '#2563eb',
+    accentVivid: SCHEME_DISPLAY_COLORS.ocean,
     accentLight: '#dbeafe',
     accentBorder: '#3b82f6',
   },
   violet: {
     accent: '#6d28d9',
-    accentVivid: '#7c3aed',
+    accentVivid: SCHEME_DISPLAY_COLORS.violet,
     accentLight: '#ede9fe',
     accentBorder: '#8b5cf6',
   },
   rose: {
     accent: '#be123c',
-    accentVivid: '#e11d48',
+    accentVivid: SCHEME_DISPLAY_COLORS.rose,
     accentLight: '#ffe4e6',
     accentBorder: '#f43f5e',
   },
   cyan: {
     accent: '#0e7490',
-    accentVivid: '#0891b2',
+    accentVivid: SCHEME_DISPLAY_COLORS.cyan,
     accentLight: '#cffafe',
     accentBorder: '#06b6d4',
   },
   indigo: {
     accent: '#4338ca',
-    accentVivid: '#4f46e5',
+    accentVivid: SCHEME_DISPLAY_COLORS.indigo,
     accentLight: '#e0e7ff',
     accentBorder: '#6366f1',
   },
   lime: {
-    accent: '#4d7c0f',
-    accentVivid: '#65a30d',
+    accent: '#3f6212',
+    accentVivid: SCHEME_DISPLAY_COLORS.lime,
     accentLight: '#ecfccb',
     accentBorder: '#84cc16',
   },
   orange: {
     accent: '#c2410c',
-    accentVivid: '#ea580c',
+    accentVivid: SCHEME_DISPLAY_COLORS.orange,
     accentLight: '#ffedd5',
     accentBorder: '#f97316',
   },
   fuchsia: {
     accent: '#a21caf',
-    accentVivid: '#c026d3',
+    accentVivid: SCHEME_DISPLAY_COLORS.fuchsia,
     accentLight: '#fae8ff',
     accentBorder: '#d946ef',
   },
   slate: {
     accent: '#334155',
-    accentVivid: '#475569',
+    accentVivid: SCHEME_DISPLAY_COLORS.slate,
     accentLight: '#f1f5f9',
     accentBorder: '#64748b',
   },
@@ -95,7 +95,7 @@ const ONLY_NO_START_RE =
   /^[\xA0，。、；：！？）》」』】〉〕〗〙〛”’‰％°′″…—·/,;:!?)}\]›»]+$/;
 const NO_END_RE = /[\xA0（《「『【〈〔〖〘〚“‘({[‹«¥￥$]$/;
 
-export function hyphenateResumeWord(word: string): string[] {
+function hyphenateResumeWord(word: string): string[] {
   if (!word || /^\s+$/.test(word) || !CJK_CHAR_RE.test(word)) {
     return [word];
   }

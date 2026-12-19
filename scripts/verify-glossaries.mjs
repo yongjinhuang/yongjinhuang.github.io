@@ -3,32 +3,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 import {
-  CEFR_LEVELS,
-  isValidCefrLevel,
-  normalizeGlossarySurface,
-  cleanSpeakableTerm,
-  collectEntrySurfaces,
-  buildGlossaryBoundaryRegex,
-} from '../lib/docs/glossary-surface.mjs';
+  isNonEmptyString,
+  validateGlossaryEntrySchema,
+} from './glossary-schema.mjs';
 
-export { normalizeGlossarySurface, cleanSpeakableTerm };
-
-const ROOT_DIR = process.cwd();
+const ROOT_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..'
+);
 const VAULTS_DIR = path.join(ROOT_DIR, 'public', 'vaults');
 const LIFE_WELLNESS_DIR = path.join(VAULTS_DIR, 'life-wellness');
-
-const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const CJK_RE = /[一-鿿]/;
-const IPA_SLASH_RE = /^\/.+\/$/;
-
-function isNonEmptyString(value) {
-  return typeof value === 'string' && value.trim().length > 0;
-}
-
-function buildEntryBoundaryRegex(entry) {
-  return buildGlossaryBoundaryRegex(collectEntrySurfaces(entry), 'i');
-}
 
 function parseCliArgs(argv) {
   let requireAllLifeOs = false;
@@ -75,6 +61,39 @@ function sortDirents(entries) {
   );
 }
 
+function walkVaultSubdirs(vaultName, dirPath, relParts, discovered) {
+  const glossaryPath = path.join(dirPath, 'glossary.json');
+  if (fs.existsSync(glossaryPath)) {
+    const isTopLevel = relParts.length === 0;
+    const relativeCategory = isTopLevel ? vaultName : relParts.join('/');
+    const dirName = isTopLevel ? vaultName : relParts[relParts.length - 1];
+    const folderLabel = isTopLevel
+      ? vaultName
+      : `${vaultName}/${relativeCategory}`;
+    discovered.push({
+      vaultName,
+      dirPath,
+      dirName,
+      relativeCategory,
+      folderLabel,
+      filePath: glossaryPath,
+    });
+  }
+
+  const childEntries = sortDirents(
+    fs.readdirSync(dirPath, { withFileTypes: true })
+  ).filter((e) => e.isDirectory() && e.name !== 'imgs');
+
+  for (const child of childEntries) {
+    walkVaultSubdirs(
+      vaultName,
+      path.join(dirPath, child.name),
+      [...relParts, child.name],
+      discovered
+    );
+  }
+}
+
 function discoverGlossaryFiles(vaultsDir) {
   const discovered = [];
   if (!fs.existsSync(vaultsDir)) return discovered;
@@ -84,44 +103,12 @@ function discoverGlossaryFiles(vaultsDir) {
   ).filter((e) => e.isDirectory());
 
   for (const vault of vaultEntries) {
-    const vaultPath = path.join(vaultsDir, vault.name);
-    const subEntries = sortDirents(
-      fs.readdirSync(vaultPath, { withFileTypes: true })
-    ).filter((e) => e.isDirectory() && e.name !== 'imgs');
-
-    for (const sub of subEntries) {
-      const subPath = path.join(vaultPath, sub.name);
-      const subGlossaryPath = path.join(subPath, 'glossary.json');
-      if (fs.existsSync(subGlossaryPath)) {
-        discovered.push({
-          vaultName: vault.name,
-          dirPath: subPath,
-          dirName: sub.name,
-          relativeCategory: sub.name,
-          folderLabel: `${vault.name}/${sub.name}`,
-          filePath: subGlossaryPath,
-        });
-      }
-
-      const nestedEntries = sortDirents(
-        fs.readdirSync(subPath, { withFileTypes: true })
-      ).filter((e) => e.isDirectory() && e.name !== 'imgs');
-
-      for (const nested of nestedEntries) {
-        const nestedPath = path.join(subPath, nested.name);
-        const nestedGlossaryPath = path.join(nestedPath, 'glossary.json');
-        if (fs.existsSync(nestedGlossaryPath)) {
-          discovered.push({
-            vaultName: vault.name,
-            dirPath: nestedPath,
-            dirName: nested.name,
-            relativeCategory: `${sub.name}/${nested.name}`,
-            folderLabel: `${vault.name}/${sub.name}/${nested.name}`,
-            filePath: nestedGlossaryPath,
-          });
-        }
-      }
-    }
+    walkVaultSubdirs(
+      vault.name,
+      path.join(vaultsDir, vault.name),
+      [],
+      discovered
+    );
   }
 
   return discovered;
@@ -224,14 +211,7 @@ function verifySingleGlossary(item, errors, { strictCoverage = false } = {}) {
     const entryId = isNonEmptyString(entry.id) ? entry.id.trim() : '';
     const entryLabel = entryId || `entry[${i}]`;
 
-    if (!entryId) {
-      errors.push(`${folderLabel} -> ${entryLabel} -> missing or empty "id"`);
-    } else {
-      if (!KEBAB_CASE_RE.test(entryId)) {
-        errors.push(
-          `${folderLabel} -> ${entryLabel} -> id "${entryId}" must be kebab-case (/^[a-z0-9]+(?:-[a-z0-9]+)*$/)`
-        );
-      }
+    if (entryId) {
       if (seenIds.has(entryId)) {
         errors.push(
           `${folderLabel} -> ${entryLabel} -> duplicate entry id "${entryId}"`
@@ -241,120 +221,21 @@ function verifySingleGlossary(item, errors, { strictCoverage = false } = {}) {
       }
     }
 
-    if (!isNonEmptyString(entry.term)) {
-      errors.push(`${folderLabel} -> ${entryLabel} -> missing or empty "term"`);
-    }
+    const entryErrors = validateGlossaryEntrySchema(entry, {
+      folderLabel,
+      entryLabel,
+      index: i,
+      mdContentByStem,
+    });
+    errors.push(...entryErrors);
 
-    if (!Array.isArray(entry.forms) || entry.forms.length < 1) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> "forms" must be a non-empty array (forms.length >= 1)`
-      );
-    } else if (!entry.forms.every(isNonEmptyString)) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> every item in "forms" must be a non-empty string`
-      );
-    }
-
-    if (!isNonEmptyString(entry.pos)) {
-      errors.push(`${folderLabel} -> ${entryLabel} -> missing or empty "pos"`);
-    }
-
-    if (entry.cefr !== undefined && !isValidCefrLevel(entry.cefr)) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> cefr "${entry.cefr}" must be one of ${CEFR_LEVELS.join(', ')}`
-      );
-    }
-
-    if (!isNonEmptyString(entry.domain)) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> missing or empty "domain"`
-      );
-    }
-
-    if (
-      !isNonEmptyString(entry.ukIpa) ||
-      !IPA_SLASH_RE.test(entry.ukIpa.trim())
-    ) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> ukIpa "${entry.ukIpa ?? ''}" must start and end with "/"`
-      );
-    }
-
-    if (
-      !isNonEmptyString(entry.usIpa) ||
-      !IPA_SLASH_RE.test(entry.usIpa.trim())
-    ) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> usIpa "${entry.usIpa ?? ''}" must start and end with "/"`
-      );
-    }
-
-    const enDefLen = isNonEmptyString(entry.enDef)
-      ? entry.enDef.trim().length
-      : 0;
-    if (enDefLen < 12) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> enDef length is ${enDefLen} (expected >= 12)`
-      );
-    }
-
-    if (!isNonEmptyString(entry.zhDef) || !CJK_RE.test(entry.zhDef)) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> zhDef "${entry.zhDef ?? ''}" must contain CJK characters (/[一-鿿]/)`
-      );
-    }
-
-    const exampleLen = isNonEmptyString(entry.example)
-      ? entry.example.trim().length
-      : 0;
-    if (exampleLen < 12) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> example length is ${exampleLen} (expected >= 12)`
-      );
-    }
-
-    const docQuoteLen = isNonEmptyString(entry.docQuote)
-      ? entry.docQuote.trim().length
-      : 0;
-    if (docQuoteLen < 8) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> docQuote length is ${docQuoteLen} (expected >= 8)`
-      );
-    }
-
-    if (!isNonEmptyString(entry.sourceModule)) {
-      errors.push(
-        `${folderLabel} -> ${entryLabel} -> missing or empty "sourceModule"`
-      );
-    } else {
+    if (isNonEmptyString(entry.sourceModule)) {
       const sourceModule = entry.sourceModule.trim();
-      if (!mdContentByStem.has(sourceModule)) {
-        const strippedStem = sourceModule.replace(/\.md$/i, '');
-        if (
-          sourceModule !== strippedStem &&
-          mdContentByStem.has(strippedStem)
-        ) {
-          errors.push(
-            `${folderLabel} -> ${entryLabel} -> sourceModule "${sourceModule}" must be the .md filename stem without ".md" (use "${strippedStem}")`
-          );
-        } else {
-          errors.push(
-            `${folderLabel} -> ${entryLabel} -> sourceModule "${sourceModule}" does not match any .md file in ${folderLabel} (available stems: ${Array.from(mdContentByStem.keys()).join(', ')})`
-          );
-        }
-      } else {
+      if (mdContentByStem.has(sourceModule)) {
         entryCountByStem.set(
           sourceModule,
           (entryCountByStem.get(sourceModule) ?? 0) + 1
         );
-
-        const mdContent = mdContentByStem.get(sourceModule);
-        const boundaryRegex = buildEntryBoundaryRegex(entry);
-        if (!boundaryRegex || !boundaryRegex.test(mdContent)) {
-          errors.push(
-            `${folderLabel} -> ${entryLabel} -> none of forms ${JSON.stringify(entry.forms ?? [])} matched word-boundary regex inside ${sourceModule}.md`
-          );
-        }
       }
     }
   }

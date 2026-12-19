@@ -23,9 +23,8 @@ import {
 } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 
-export const SKILL_ICONS: Record<string, IconType> = {
+const SKILL_ICONS: Record<string, IconType> = {
   golang: SiGo,
-  go: SiGo,
   python: SiPython,
   typescript: SiTypescript,
   java: FaJava,
@@ -33,7 +32,6 @@ export const SKILL_ICONS: Record<string, IconType> = {
   gin: SiGo,
   fastapi: SiFastapi,
   langchain: SiLangchain,
-  'langchain / langgraph': SiLangchain,
   'ai agents': FaRobot,
   'llm / rag': FaBrain,
   django: SiDjango,
@@ -44,7 +42,6 @@ export const SKILL_ICONS: Record<string, IconType> = {
   linux: SiLinux,
   docker: SiDocker,
   k8s: SiKubernetes,
-  kubernetes: SiKubernetes,
   postgresql: SiPostgresql,
   mysql: SiMysql,
   redis: SiRedis,
@@ -52,7 +49,6 @@ export const SKILL_ICONS: Record<string, IconType> = {
   kafka: SiApachekafka,
   helm: SiHelm,
   opentelemetry: SiOpentelemetry,
-  default: FaCode,
 };
 
 export function getSkillIcon(name: string): IconType {

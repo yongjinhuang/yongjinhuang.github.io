@@ -12,10 +12,6 @@ const eslintConfig = [
       prettier: prettierPlugin,
     },
     rules: {
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
-      '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': 'error',
       'prettier/prettier': 'error',
@@ -23,13 +19,13 @@ const eslintConfig = [
     },
   },
   {
-    files: ['scripts/**/*.{js,mjs}'],
+    files: ['scripts/**/*.js'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },
   },
   {
-    ignores: ['.next/**', 'out/**', 'build/**', 'node_modules/**', 'public/**'],
+    ignores: ['public/**'],
   },
 ];
 

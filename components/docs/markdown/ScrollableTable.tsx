@@ -13,6 +13,7 @@ import {
   HiClipboardDocument,
   HiXMark,
 } from 'react-icons/hi2';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
 
 export function ScrollableTable({
   children,
@@ -21,11 +22,10 @@ export function ScrollableTable({
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
   const [isWide, setIsWide] = useState(false);
-  const [copiedTsv, setCopiedTsv] = useState(false);
+  const { copied: copiedTsv, copyText } = useClipboardCopy(1600);
   const [expandedModal, setExpandedModal] = useState(false);
 
   const updateShadows = useCallback(() => {
@@ -58,15 +58,7 @@ export function ScrollableTable({
     return () => window.removeEventListener('keydown', onKey);
   }, [expandedModal]);
 
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopyTsv = useCallback(async () => {
+  const handleCopyTsv = useCallback(() => {
     const table = tableRef.current;
     if (!table) return;
     const rows = Array.from(table.querySelectorAll('tr')).map((tr) =>
@@ -74,20 +66,8 @@ export function ScrollableTable({
         .map((cell) => (cell.textContent ?? '').replace(/\s+/g, ' ').trim())
         .join('\t')
     );
-    try {
-      await navigator.clipboard.writeText(rows.join('\n'));
-      setCopiedTsv(true);
-      if (copyTimerRef.current !== null) {
-        clearTimeout(copyTimerRef.current);
-      }
-      copyTimerRef.current = setTimeout(() => {
-        setCopiedTsv(false);
-        copyTimerRef.current = null;
-      }, 1600);
-    } catch {
-      // Ignore clipboard failures
-    }
-  }, []);
+    void copyText(rows.join('\n'));
+  }, [copyText]);
 
   return (
     <>

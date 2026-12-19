@@ -128,7 +128,9 @@ test('resolveRestoredScrollTop prefers exact pixel match when layout is unchange
   assert.equal(resolveRestoredScrollTop({ top: 1200, ratio: 1 }, 1850), 1850);
 });
 
-test('createScrollProgressStore lazily hydrates, debounces writes, flushes synchronously, and survives storage errors', async () => {
+test('createScrollProgressStore lazily hydrates, debounces writes, flushes synchronously, and survives storage errors', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+
   const initialRaw = serializeScrollProgressMap({
     'mental-model:doc-1': { top: 800, ratio: 0.4 },
   });
@@ -157,14 +159,14 @@ test('createScrollProgressStore lazily hydrates, debounces writes, flushes synch
   store.flush();
   assert.equal(storage.writes.length, 1);
 
-  // Wait past debounce window to ensure no duplicate write occurred
-  await new Promise((resolve) => setTimeout(resolve, 60));
+  // Advance past debounce window to ensure no duplicate write occurred
+  t.mock.timers.tick(60);
   assert.equal(storage.writes.length, 1);
 
   // Debounced write fires automatically when not manually flushed
   store.record('mental-model:doc-1', 0, 2000);
   assert.equal(store.get('mental-model:doc-1'), undefined);
-  await new Promise((resolve) => setTimeout(resolve, 60));
+  t.mock.timers.tick(60);
   assert.equal(storage.writes.length, 2);
 
   // Fresh store instance sees persisted changes (simulated page refresh)

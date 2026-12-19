@@ -6,69 +6,35 @@ import {
   useCallback,
   useRef,
   useEffect,
-  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type Ref,
 } from 'react';
 import { cn } from '@/lib/utils';
-import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import type { ScrollProgressStore } from '@/lib/docs';
+import { DEFAULT_VAULT } from '@/lib/docs/vault-registry';
 import { usePaneScrollProgress } from '@/lib/docs/hooks/useDocScrollProgress';
-import { DocRenderer } from './doc-shell/DocRenderer';
-import type { ReaderAppearancePrefs } from './ReaderAppearancePicker';
-import { HiXMark, HiArrowsRightLeft, HiBookOpen } from 'react-icons/hi2';
+import {
+  DocRenderer,
+  GlossaryPillButton,
+  type DocPaneData,
+  type DocReaderContext,
+} from './doc-shell';
+import { HiXMark, HiArrowsRightLeft } from 'react-icons/hi2';
 
 export interface SplitPaneViewerProps {
-  readonly mainFile: InterviewFileMeta;
-  readonly mainContent?: string;
-  readonly mainLoading?: boolean;
-  readonly mainError?: string | null;
-  readonly onRetryMain?: () => void;
-  readonly mainCategoryLabel?: string;
-  readonly mainPrevFile?: InterviewFileMeta | null;
-  readonly mainNextFile?: InterviewFileMeta | null;
-  readonly mainFolderGlossary?: FolderGlossary | null;
-  readonly mainGlossaryMeta?: InterviewFileMeta | null;
-  readonly onOpenMainGlossary?: () => void;
-  readonly splitFile: InterviewFileMeta;
-  readonly splitContent?: string;
-  readonly splitLoading?: boolean;
-  readonly splitError?: string | null;
-  readonly onRetrySplit?: () => void;
-  readonly splitCategoryLabel?: string;
-  readonly splitPrevFile?: InterviewFileMeta | null;
-  readonly splitNextFile?: InterviewFileMeta | null;
-  readonly splitFolderGlossary?: FolderGlossary | null;
-  readonly splitGlossaryMeta?: InterviewFileMeta | null;
-  readonly onOpenSplitGlossary?: () => void;
+  readonly mainPane: DocPaneData;
+  readonly splitPane: DocPaneData;
+  readonly readerContext: DocReaderContext;
   readonly activeHash?: string;
   readonly hashTrigger?: number;
-  readonly files?: readonly InterviewFileMeta[];
   readonly activePane: 'left' | 'right';
   readonly onActivePaneChange: (pane: 'left' | 'right') => void;
   readonly onActiveScrollElChange?: (el: HTMLElement | null) => void;
   readonly scrollProgressStore: ScrollProgressStore;
   readonly isScrollProgressReady: boolean;
   readonly onScrollRestored?: () => void;
-  readonly onMainFileSelect: (
-    slug: string,
-    options?: { vault?: string; hash?: string; split?: boolean }
-  ) => void;
-  readonly onSplitFileSelect: (
-    slug: string,
-    options?: { vault?: string; hash?: string; split?: boolean }
-  ) => void;
-  readonly onNavigateHash?: (hash: string) => void;
   readonly onSwapPanes: () => void;
   readonly onCloseSplit: () => void;
-  readonly codeTheme?: string;
-  readonly codeWrap?: boolean;
-  readonly appearance?: ReaderAppearancePrefs;
-  readonly audioOpen?: boolean;
-  readonly categoryLabelMap?: ReadonlyMap<string, string>;
-  readonly vaultName?: string;
-  readonly vaultLabel?: string;
-  readonly knownVaults?: readonly string[];
 }
 
 const MIN_PANE_PCT = 25;
@@ -82,73 +48,37 @@ function clampPct(value: number): number {
 interface SplitPaneColumnProps {
   readonly side: 'left' | 'right';
   readonly paneRef: Ref<HTMLDivElement>;
-  readonly file: InterviewFileMeta;
-  readonly content?: string;
-  readonly isLoading?: boolean;
-  readonly loadError?: string | null;
-  readonly onRetryLoad?: () => void;
-  readonly categoryLabel?: string;
-  readonly prevFile?: InterviewFileMeta | null;
-  readonly nextFile?: InterviewFileMeta | null;
-  readonly folderGlossary?: FolderGlossary | null;
-  readonly glossaryMeta?: InterviewFileMeta | null;
-  readonly onOpenGlossary?: () => void;
+  readonly pane: DocPaneData;
+  readonly readerContext: DocReaderContext;
   readonly isActive: boolean;
   readonly onActivate: () => void;
-  readonly onFileSelect: (
-    slug: string,
-    options?: { vault?: string; hash?: string; split?: boolean }
-  ) => void;
-  readonly onNavigateHash?: (hash: string) => void;
   readonly onSwapPanes?: () => void;
   readonly onCloseSplit?: () => void;
   readonly activeHash?: string;
   readonly hashTrigger?: number;
-  readonly files?: readonly InterviewFileMeta[];
-  readonly codeTheme?: string;
-  readonly codeWrap?: boolean;
-  readonly appearance?: ReaderAppearancePrefs;
-  readonly audioOpen?: boolean;
-  readonly categoryLabelMap?: ReadonlyMap<string, string>;
-  readonly vaultName: string;
-  readonly vaultLabel?: string;
-  readonly knownVaults?: readonly string[];
 }
 
 const SplitPaneColumn = memo(function SplitPaneColumn({
   side,
   paneRef,
-  file,
-  content,
-  isLoading,
-  loadError,
-  onRetryLoad,
-  categoryLabel,
-  prevFile,
-  nextFile,
-  folderGlossary = null,
-  glossaryMeta = null,
-  onOpenGlossary,
+  pane,
+  readerContext,
   isActive,
   onActivate,
-  onFileSelect,
-  onNavigateHash,
   onSwapPanes,
   onCloseSplit,
   activeHash,
   hashTrigger,
-  files,
-  codeTheme,
-  codeWrap,
-  appearance,
-  audioOpen,
-  categoryLabelMap,
-  vaultName,
-  vaultLabel,
-  knownVaults,
 }: SplitPaneColumnProps) {
+  const {
+    file,
+    categoryLabel,
+    folderGlossary = null,
+    glossaryFileMeta = null,
+    onOpenGlossary,
+  } = pane;
   const glossaryCount =
-    folderGlossary?.entries.length ?? glossaryMeta?.wordCount ?? 0;
+    folderGlossary?.entries.length ?? glossaryFileMeta?.wordCount ?? 0;
   const isRight = side === 'right';
 
   return (
@@ -173,7 +103,7 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
             aria-hidden="true"
             className={cn(
               'w-2 h-2 rounded-full shrink-0',
-              isActive ? 'bg-accent' : 'bg-gray-300 dark:bg-white/20'
+              isActive ? 'bg-accent' : 'bg-[var(--docs-border)]'
             )}
           />
           {categoryLabel && (
@@ -192,28 +122,17 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
           )}
         >
           {file.kind !== 'glossary' && glossaryCount > 0 && onOpenGlossary && (
-            <button
-              type="button"
+            <span
               onPointerDown={(e) => e.stopPropagation()}
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenGlossary();
-              }}
-              title="Open Cambridge Vocabulary & Idioms for this folder"
-              className={cn(
-                'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-semibold bg-[#1d2a57] text-white border border-[#fec400]/75 hover:border-[#fec400] hover:bg-[#25366e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
-                isRight && 'mr-1'
-              )}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex"
             >
-              <HiBookOpen
-                aria-hidden="true"
-                className="w-3 h-3 text-[#fec400] shrink-0"
+              <GlossaryPillButton
+                termCount={glossaryCount}
+                onClick={onOpenGlossary}
+                className={cn('px-2 py-0.5 text-[10px]', isRight && 'mr-1')}
               />
-              <span className="hidden sm:inline">Glossary</span>
-              <span className="font-mono tabular-nums text-[#fec400]">
-                {glossaryCount}
-              </span>
-            </button>
+            </span>
           )}
           {file.kind === 'glossary' ? (
             <span
@@ -266,30 +185,10 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
       </div>
       <div ref={paneRef} className="flex-1 overflow-y-auto scrollbar-thin">
         <DocRenderer
-          file={file}
-          content={content}
-          isLoading={isLoading}
-          loadError={loadError}
-          onRetryLoad={onRetryLoad}
+          pane={pane}
+          readerContext={readerContext}
           activeHash={activeHash}
           hashTrigger={hashTrigger}
-          files={files}
-          onFileSelect={onFileSelect}
-          onNavigateHash={onNavigateHash}
-          codeTheme={codeTheme}
-          codeWrap={codeWrap}
-          appearance={appearance}
-          audioOpen={audioOpen}
-          categoryLabelMap={categoryLabelMap}
-          vaultName={vaultName}
-          vaultLabel={vaultLabel}
-          categoryLabel={categoryLabel}
-          knownVaults={knownVaults}
-          prevFile={prevFile}
-          nextFile={nextFile}
-          folderGlossary={folderGlossary}
-          glossaryFileMeta={glossaryMeta}
-          onOpenGlossary={onOpenGlossary}
           compactHeader
         />
       </div>
@@ -298,62 +197,33 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
 });
 
 export const SplitPaneViewer = memo(function SplitPaneViewer({
-  mainFile,
-  mainContent,
-  mainLoading,
-  mainError,
-  onRetryMain,
-  mainCategoryLabel,
-  mainPrevFile,
-  mainNextFile,
-  mainFolderGlossary = null,
-  mainGlossaryMeta = null,
-  onOpenMainGlossary,
-  splitFile,
-  splitContent,
-  splitLoading,
-  splitError,
-  onRetrySplit,
-  splitCategoryLabel,
-  splitPrevFile,
-  splitNextFile,
-  splitFolderGlossary = null,
-  splitGlossaryMeta = null,
-  onOpenSplitGlossary,
+  mainPane,
+  splitPane,
+  readerContext,
   activeHash,
   hashTrigger,
-  files,
   activePane,
   onActivePaneChange,
   onActiveScrollElChange,
   scrollProgressStore,
   isScrollProgressReady,
   onScrollRestored,
-  onMainFileSelect,
-  onSplitFileSelect,
-  onNavigateHash,
   onSwapPanes,
   onCloseSplit,
-  codeTheme,
-  codeWrap,
-  appearance,
-  audioOpen,
-  categoryLabelMap,
-  vaultName,
-  vaultLabel,
-  knownVaults,
 }: SplitPaneViewerProps) {
   const [committedPct, setCommittedPct] = useState(DEFAULT_PCT);
   const leftPctRef = useRef(DEFAULT_PCT);
+  const preDragPctRef = useRef(DEFAULT_PCT);
   const pendingPctRef = useRef<number | null>(null);
   const rafIdRef = useRef<number | null>(null);
   const activePointerIdRef = useRef<number | null>(null);
+  const targetElRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftPaneEl, setLeftPaneEl] = useState<HTMLDivElement | null>(null);
   const [rightPaneEl, setRightPaneEl] = useState<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
 
-  const resolvedVaultName = vaultName ?? 'interviews';
+  const resolvedVaultName = readerContext.vaultName || DEFAULT_VAULT;
 
   const handleActivateLeft = useCallback(() => {
     onActivePaneChange('left');
@@ -366,9 +236,9 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
   usePaneScrollProgress({
     store: scrollProgressStore,
     scrollElement: leftPaneEl,
-    docKey: `${resolvedVaultName}:${mainFile.slug}`,
+    docKey: `${resolvedVaultName}:${mainPane.file.slug}`,
     isReady: isScrollProgressReady,
-    isContentReady: mainContent !== undefined && !mainLoading,
+    isContentReady: mainPane.content !== undefined && !mainPane.isLoading,
     hasHash: activePane === 'left' && Boolean(activeHash),
     onRestored: activePane === 'left' ? onScrollRestored : undefined,
     onUserScroll: activePane === 'left' ? undefined : handleActivateLeft,
@@ -377,9 +247,9 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
   usePaneScrollProgress({
     store: scrollProgressStore,
     scrollElement: rightPaneEl,
-    docKey: `${resolvedVaultName}:${splitFile.slug}`,
+    docKey: `${resolvedVaultName}:${splitPane.file.slug}`,
     isReady: isScrollProgressReady,
-    isContentReady: splitContent !== undefined && !splitLoading,
+    isContentReady: splitPane.content !== undefined && !splitPane.isLoading,
     hasHash: activePane === 'right' && Boolean(activeHash),
     onRestored: activePane === 'right' ? onScrollRestored : undefined,
     onUserScroll: activePane === 'right' ? undefined : handleActivateRight,
@@ -393,36 +263,95 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
     };
   }, [activePane, leftPaneEl, rightPaneEl, onActiveScrollElChange]);
 
-  // Cleanup any in-flight drag styles/rAF if unmounted mid-resize
-  useEffect(() => {
-    return () => {
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      if (draggingRef.current) {
-        draggingRef.current = false;
-        document.body.style.cursor = '';
-        document.body.style.userSelect = '';
-      }
-    };
+  const applySplitCssVar = useCallback((pct: number) => {
+    containerRef.current?.style.setProperty('--split-left-pct', `${pct}%`);
   }, []);
 
-  const applyPctImmediate = useCallback((pct: number) => {
-    const clamped = clampPct(pct);
-    leftPctRef.current = clamped;
+  // Sync CSS var imperatively when not dragging so re-renders never snap the divider mid-drag
+  useEffect(() => {
+    if (draggingRef.current) return;
+    applySplitCssVar(committedPct);
+  }, [committedPct, applySplitCssVar]);
+
+  const cleanupDragChrome = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      window.cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    const targetEl = targetElRef.current;
+    const pointerId = activePointerIdRef.current;
+    draggingRef.current = false;
+    activePointerIdRef.current = null;
+    targetElRef.current = null;
     pendingPctRef.current = null;
-    containerRef.current?.style.setProperty('--split-left-pct', `${clamped}%`);
-    setCommittedPct(clamped);
+    if (
+      targetEl &&
+      pointerId !== null &&
+      targetEl.hasPointerCapture?.(pointerId)
+    ) {
+      try {
+        targetEl.releasePointerCapture(pointerId);
+      } catch {
+        // Ignore if element unmounted or pointer already released
+      }
+    }
+    containerRef.current?.removeAttribute('data-resizing');
+    if (typeof document !== 'undefined') {
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    }
   }, []);
+
+  const abortDrag = useCallback(() => {
+    if (!draggingRef.current) return;
+    const restorePct = preDragPctRef.current;
+    cleanupDragChrome();
+    leftPctRef.current = restorePct;
+    applySplitCssVar(restorePct);
+  }, [cleanupDragChrome, applySplitCssVar]);
+
+  // Abort cleanly on window blur, Escape, or unmount
+  useEffect(() => {
+    const handleBlur = () => abortDrag();
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && draggingRef.current) {
+        e.preventDefault();
+        abortDrag();
+      }
+    };
+    window.addEventListener('blur', handleBlur);
+    window.addEventListener('keydown', handleEscape, true);
+    return () => {
+      window.removeEventListener('blur', handleBlur);
+      window.removeEventListener('keydown', handleEscape, true);
+      abortDrag();
+    };
+  }, [abortDrag]);
+
+  const applyPctImmediate = useCallback(
+    (pct: number) => {
+      const clamped = clampPct(pct);
+      leftPctRef.current = clamped;
+      pendingPctRef.current = null;
+      applySplitCssVar(clamped);
+      setCommittedPct(clamped);
+    },
+    [applySplitCssVar]
+  );
 
   const handleDividerPointerDown = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if ((e.pointerType === 'mouse' && e.button !== 0) || !e.isPrimary) return;
       e.preventDefault();
       draggingRef.current = true;
+      preDragPctRef.current = leftPctRef.current;
       activePointerIdRef.current = e.pointerId;
-      e.currentTarget.setPointerCapture(e.pointerId);
+      targetElRef.current = e.currentTarget;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture failure on synthetic pointers
+      }
       containerRef.current?.setAttribute('data-resizing', 'true');
       document.body.style.cursor = 'col-resize';
       document.body.style.userSelect = 'none';
@@ -432,7 +361,13 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
 
   const handleDividerPointerMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current || !containerRef.current) return;
+      if (
+        !draggingRef.current ||
+        e.pointerId !== activePointerIdRef.current ||
+        !containerRef.current
+      ) {
+        return;
+      }
       const rect = containerRef.current.getBoundingClientRect();
       if (rect.width <= 0) return;
       const pct = clampPct(((e.clientX - rect.left) / rect.width) * 100);
@@ -444,87 +379,48 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
           const next = pendingPctRef.current;
           if (next === null) return;
           leftPctRef.current = next;
-          containerRef.current?.style.setProperty(
-            '--split-left-pct',
-            `${next}%`
-          );
+          applySplitCssVar(next);
         });
       }
     },
-    []
+    [applySplitCssVar]
   );
 
   const finishDividerDrag = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current) return;
-      draggingRef.current = false;
-
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
+      if (!draggingRef.current || e.pointerId !== activePointerIdRef.current) {
+        return;
       }
-      if (pendingPctRef.current !== null) {
-        leftPctRef.current = pendingPctRef.current;
-        pendingPctRef.current = null;
-        containerRef.current?.style.setProperty(
-          '--split-left-pct',
-          `${leftPctRef.current}%`
-        );
-      }
-
-      const pointerId = activePointerIdRef.current;
-      activePointerIdRef.current = null;
-      if (pointerId !== null && e.currentTarget.hasPointerCapture(pointerId)) {
-        e.currentTarget.releasePointerCapture(pointerId);
-      }
-
-      containerRef.current?.removeAttribute('data-resizing');
-      document.body.style.cursor = '';
-      document.body.style.userSelect = '';
-      setCommittedPct(leftPctRef.current);
+      const finalPct = pendingPctRef.current ?? leftPctRef.current;
+      cleanupDragChrome();
+      leftPctRef.current = finalPct;
+      applySplitCssVar(finalPct);
+      setCommittedPct(finalPct);
     },
-    []
+    [cleanupDragChrome, applySplitCssVar]
   );
 
-  const containerStyle = {
-    '--split-left-pct': `${committedPct}%`,
-  } as CSSProperties;
+  const cancelDividerDrag = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (!draggingRef.current || e.pointerId !== activePointerIdRef.current) {
+        return;
+      }
+      abortDrag();
+    },
+    [abortDrag]
+  );
 
   return (
-    <div
-      ref={containerRef}
-      style={containerStyle}
-      className="flex h-full w-full"
-    >
+    <div ref={containerRef} className="flex h-full w-full">
       <SplitPaneColumn
         side="left"
         paneRef={setLeftPaneEl}
-        file={mainFile}
-        content={mainContent}
-        isLoading={mainLoading}
-        loadError={mainError}
-        onRetryLoad={onRetryMain}
-        categoryLabel={mainCategoryLabel}
-        prevFile={mainPrevFile}
-        nextFile={mainNextFile}
-        folderGlossary={mainFolderGlossary}
-        glossaryMeta={mainGlossaryMeta}
-        onOpenGlossary={onOpenMainGlossary}
+        pane={mainPane}
+        readerContext={readerContext}
         isActive={activePane === 'left'}
         onActivate={handleActivateLeft}
-        onFileSelect={onMainFileSelect}
-        onNavigateHash={onNavigateHash}
         activeHash={activeHash}
         hashTrigger={hashTrigger}
-        files={files}
-        codeTheme={codeTheme}
-        codeWrap={codeWrap}
-        appearance={appearance}
-        audioOpen={audioOpen}
-        categoryLabelMap={categoryLabelMap}
-        vaultName={resolvedVaultName}
-        vaultLabel={vaultLabel}
-        knownVaults={knownVaults}
       />
 
       {/* Divider */}
@@ -532,7 +428,7 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
         onPointerDown={handleDividerPointerDown}
         onPointerMove={handleDividerPointerMove}
         onPointerUp={finishDividerDrag}
-        onPointerCancel={finishDividerDrag}
+        onPointerCancel={cancelDividerDrag}
         onLostPointerCapture={finishDividerDrag}
         onDoubleClick={() => applyPctImmediate(DEFAULT_PCT)}
         onKeyDown={(e) => {
@@ -564,46 +460,26 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
         className={cn(
           'relative w-1.5 shrink-0 touch-none cursor-col-resize flex flex-col items-center justify-center',
           'after:absolute after:inset-y-0 after:-inset-x-2.5 after:content-[""]',
-          'bg-gray-200/80 dark:bg-white/10 hover:bg-accent/40 focus-visible:outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-accent transition-colors'
+          'bg-[var(--docs-border)] hover:bg-accent/40 focus-visible:outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-accent transition-colors'
         )}
       >
         <div
           aria-hidden="true"
-          className="w-0.5 h-8 bg-gray-400 dark:bg-gray-500 rounded-full"
+          className="w-0.5 h-8 bg-[var(--docs-muted-fg)]/60 rounded-full"
         />
       </div>
 
       <SplitPaneColumn
         side="right"
         paneRef={setRightPaneEl}
-        file={splitFile}
-        content={splitContent}
-        isLoading={splitLoading}
-        loadError={splitError}
-        onRetryLoad={onRetrySplit}
-        categoryLabel={splitCategoryLabel}
-        prevFile={splitPrevFile}
-        nextFile={splitNextFile}
-        folderGlossary={splitFolderGlossary}
-        glossaryMeta={splitGlossaryMeta}
-        onOpenGlossary={onOpenSplitGlossary}
+        pane={splitPane}
+        readerContext={readerContext}
         isActive={activePane === 'right'}
         onActivate={handleActivateRight}
-        onFileSelect={onSplitFileSelect}
-        onNavigateHash={onNavigateHash}
         onSwapPanes={onSwapPanes}
         onCloseSplit={onCloseSplit}
         activeHash={activeHash}
         hashTrigger={hashTrigger}
-        files={files}
-        codeTheme={codeTheme}
-        codeWrap={codeWrap}
-        appearance={appearance}
-        audioOpen={audioOpen}
-        categoryLabelMap={categoryLabelMap}
-        vaultName={resolvedVaultName}
-        vaultLabel={vaultLabel}
-        knownVaults={knownVaults}
       />
     </div>
   );

@@ -11,11 +11,10 @@ import {
 
 const EMPTY_TOC_ITEMS: readonly TocItem[] = [];
 
-export interface MobileTocBarProps {
+interface MobileTocBarProps {
   readonly isOpen: boolean;
   readonly onToggle: () => void;
   readonly onClose: () => void;
-  readonly content: string;
   readonly tocItems: readonly TocItem[];
   readonly scrollElement: HTMLElement | null;
   readonly onSelectSlug: (slug: string) => void;
@@ -25,7 +24,6 @@ export const MobileTocBar = memo(function MobileTocBar({
   isOpen,
   onToggle,
   onClose,
-  content,
   tocItems,
   scrollElement,
   onSelectSlug,
@@ -101,7 +99,6 @@ export const MobileTocBar = memo(function MobileTocBar({
         >
           <TableOfContents
             items={tocItems}
-            content={content}
             scrollElement={scrollElement}
             activeSlugOverride={activeHeadingSlug}
             onItemSelect={handleItemSelect}

@@ -16,19 +16,34 @@ import {
   FiExternalLink,
 } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
+import type { Locale } from '@/app/i18n/settings';
 import type { Translations } from '@/types';
 import type { ColorSchemeName } from '@/lib/color-schemes';
-import { formatFullName } from '../utils';
-import { RESUME_SCHEMES, getSkillIcon, registerResumeFonts } from './config';
+import { getSkillIcon } from '@/lib/skills';
+import {
+  buildSocialLinks,
+  formatFullName,
+  isCurrentExperience,
+  splitTechStack,
+} from '@/lib/utils';
+import { RESUME_SCHEMES, registerResumeFonts } from './config';
 import { renderPdfIcon, renderMarkdownText } from './helpers';
 import { createResumeStyles } from './styles';
 
 export { registerResumeFonts };
 
+const SELFIE_ASSET_PATH = '/selfie.webp';
+
+const SOCIAL_ICONS = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  leetcode: SiLeetcode,
+} as const;
+
 export interface ResumePdfDocumentProps {
   readonly translations: Translations;
-  readonly locale: string;
-  readonly schemeName: string;
+  readonly locale: Locale;
+  readonly schemeName: ColorSchemeName;
   readonly assetMap: Record<string, string>;
 }
 
@@ -41,12 +56,7 @@ export function ResumePdfDocument({
   const isZh = locale === 'zh';
   const mainFont = isZh ? ['NotoSansSC', 'PlusJakartaSans'] : 'PlusJakartaSans';
   const monoFont = isZh ? ['NotoSansSC', 'JetBrainsMono'] : 'JetBrainsMono';
-  const scheme = Object.prototype.hasOwnProperty.call(
-    RESUME_SCHEMES,
-    schemeName
-  )
-    ? RESUME_SCHEMES[schemeName as ColorSchemeName]
-    : RESUME_SCHEMES.amber;
+  const scheme = RESUME_SCHEMES[schemeName];
   const styles = createResumeStyles(scheme, mainFont, monoFont);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
@@ -56,7 +66,7 @@ export function ResumePdfDocument({
   const experiences = Object.entries(t.experience.company).map(([id, exp]) => ({
     id,
     ...exp,
-    isCurrent: /present|至今/i.test(exp.period),
+    isCurrent: isCurrentExperience(exp.period),
   }));
 
   const skillCategories = [
@@ -65,11 +75,7 @@ export function ResumePdfDocument({
     { ...t.skills.tools, icon: FaTools },
   ];
 
-  const socialLinks = [
-    { icon: FaGithub, href: t.intro.links.github },
-    { icon: FaLinkedin, href: t.intro.links.linkedin },
-    { icon: SiLeetcode, href: t.intro.links.leetcode },
-  ];
+  const socialLinks = buildSocialLinks(t.intro.links);
 
   return (
     <Document title={`${fullName} — ${t.intro.tagline}`} author={fullName}>
@@ -86,9 +92,13 @@ export function ResumePdfDocument({
                 {t.intro.introduction}
               </Text>
               <View style={styles.socialRow}>
-                {socialLinks.map((item, idx) => (
-                  <Link key={idx} src={item.href} style={styles.socialIconBtn}>
-                    {renderPdfIcon(item.icon, 9.5, '#0f172a')}
+                {socialLinks.map((item) => (
+                  <Link
+                    key={item.key}
+                    src={item.href}
+                    style={styles.socialIconBtn}
+                  >
+                    {renderPdfIcon(SOCIAL_ICONS[item.key], 9.5, '#0f172a')}
                   </Link>
                 ))}
               </View>
@@ -151,7 +161,7 @@ export function ResumePdfDocument({
                   </Text>
                 </View>
 
-                <View style={styles.dossierRowLast}>
+                <View style={[styles.dossierRow, styles.rowLast]}>
                   <View style={styles.dossierLabel}>
                     {renderPdfIcon(FiMapPin, 8.5, scheme.accentVivid)}
                     <Text>{t.details.address.label}</Text>
@@ -164,9 +174,9 @@ export function ResumePdfDocument({
 
               <View style={styles.avatarWrap}>
                 <View style={styles.avatarOffset} />
-                {assetMap['/selfie.png'] && (
+                {assetMap[SELFIE_ASSET_PATH] && (
                   <Image
-                    src={assetMap['/selfie.png']}
+                    src={assetMap[SELFIE_ASSET_PATH]}
                     style={styles.avatarImg}
                   />
                 )}
@@ -237,15 +247,11 @@ export function ResumePdfDocument({
                     </View>
                   </View>
                   <View style={styles.expTechWrap}>
-                    {exp.techStack
-                      .split(',')
-                      .map((s) => s.trim())
-                      .filter(Boolean)
-                      .map((tech) => (
-                        <Text key={tech} style={styles.techPill}>
-                          {tech}
-                        </Text>
-                      ))}
+                    {splitTechStack(exp.techStack).map((tech) => (
+                      <Text key={tech} style={styles.techPill}>
+                        {tech}
+                      </Text>
+                    ))}
                   </View>
                 </View>
 
@@ -279,7 +285,7 @@ export function ResumePdfDocument({
                 key={cat.title}
                 style={
                   idx === skillCategories.length - 1
-                    ? styles.skillsRowLast
+                    ? [styles.skillsRow, styles.rowLast]
                     : styles.skillsRow
                 }
               >

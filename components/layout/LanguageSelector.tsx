@@ -1,10 +1,14 @@
 'use client';
 
+import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { i18n } from '@/app/i18n/settings';
-import React from 'react';
+import {
+  i18n,
+  PORTFOLIO_LOCALE_STORAGE_KEY,
+  type Locale,
+} from '@/app/i18n/settings';
 
-const LOCALE_LABELS: Record<string, string> = {
+const LOCALE_LABELS: Record<Locale, string> = {
   en: 'EN',
   zh: '中',
 };
@@ -14,16 +18,10 @@ export function LanguageSelector() {
   const pathname = usePathname() || '/en';
 
   const segments = pathname.split('/').filter(Boolean);
-  const activeLocale = segments[0] === 'zh' ? 'zh' : 'en';
+  const activeLocale: Locale = segments[0] === 'zh' ? 'zh' : 'en';
 
-  const handleLanguageChange = (lang: string) => {
+  const handleLanguageChange = (lang: Locale) => {
     if (lang === activeLocale) return;
-
-    try {
-      sessionStorage.setItem('scrollPosition', window.scrollY.toString());
-    } catch {
-      // Ignore sessionStorage errors in restricted contexts
-    }
 
     const rawSegments = pathname.split('/');
     if (rawSegments.length > 1) {
@@ -32,29 +30,17 @@ export function LanguageSelector() {
       rawSegments.push(lang);
     }
     const newPath = rawSegments.join('/') || `/${lang}`;
-    router.push(newPath);
+    router.push(newPath, { scroll: false });
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     document.documentElement.lang = activeLocale;
     try {
-      window.localStorage.setItem('portfolio-locale', activeLocale);
+      window.localStorage.setItem(PORTFOLIO_LOCALE_STORAGE_KEY, activeLocale);
     } catch {
       // Ignore storage errors in restricted contexts
     }
   }, [activeLocale]);
-
-  React.useEffect(() => {
-    try {
-      const scrollPosition = sessionStorage.getItem('scrollPosition');
-      if (scrollPosition) {
-        window.scrollTo(0, parseInt(scrollPosition, 10));
-        sessionStorage.removeItem('scrollPosition');
-      }
-    } catch {
-      // Ignore sessionStorage errors
-    }
-  }, []);
 
   const isZh = activeLocale === 'zh';
 
@@ -83,11 +69,11 @@ export function LanguageSelector() {
             }
             className={`px-2.5 py-1 rounded-md text-xs font-mono leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
-                ? 'bg-accent text-[var(--accent-foreground,#000)] font-bold'
+                ? 'bg-accent text-accent-foreground font-bold'
                 : 'font-medium text-gray-600 dark:text-gray-300 hover:text-accent dark:hover:text-accent'
             }`}
           >
-            {LOCALE_LABELS[locale] ?? locale.toUpperCase()}
+            {LOCALE_LABELS[locale]}
           </button>
         );
       })}

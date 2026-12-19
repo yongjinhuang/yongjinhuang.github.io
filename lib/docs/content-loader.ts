@@ -5,14 +5,12 @@ import type {
   InterviewFileMeta,
   PreprocessedHeadingRecord,
   PreprocessedSearchRecord,
-  SearchIndexEntry,
   VaultManifestPayload,
   VaultMetaData,
   VaultSearchShardPayload,
 } from '@/types';
 import { LruCache } from './lru-cache';
 import { hydrateVaultManifest } from './markdown-utils';
-import { VAULT_META } from './vault-registry';
 
 const MAX_DOC_CACHE_ENTRIES = 60;
 const docContentCache = new LruCache<string, string>(MAX_DOC_CACHE_ENTRIES);
@@ -26,9 +24,6 @@ const inflightShards = new Map<
   string,
   Promise<readonly PreprocessedSearchRecord[]>
 >();
-
-let searchIndexCache: readonly SearchIndexEntry[] | null = null;
-let searchIndexPromise: Promise<readonly SearchIndexEntry[]> | null = null;
 
 function makeDocKey(vault: string, slug: string): string {
   return `${vault}:${slug}`;
@@ -289,52 +284,4 @@ export async function loadAllVaultSearchShards(
   }
 
   return buildSnapshot();
-}
-
-/** @deprecated Use `getCachedVaultSearchShard` / `loadAllVaultSearchShards` instead. */
-export function getCachedSearchIndex(): readonly SearchIndexEntry[] | null {
-  return searchIndexCache;
-}
-
-/** @deprecated Use `loadVaultSearchShard` / `loadAllVaultSearchShards` instead. */
-export function loadSearchIndex(): Promise<readonly SearchIndexEntry[]> {
-  if (searchIndexCache) {
-    return Promise.resolve(searchIndexCache);
-  }
-  if (searchIndexPromise) {
-    return searchIndexPromise;
-  }
-
-  searchIndexPromise = loadAllVaultSearchShards(Object.keys(VAULT_META))
-    .then((records) => {
-      const entries: SearchIndexEntry[] = records.map((r) => ({
-        vault: r.vault,
-        vaultLabel: r.vaultLabel,
-        category: r.category,
-        categoryLabel: r.categoryLabel,
-        slug: r.slug,
-        title: r.title,
-        publicPath: '',
-        kind: r.kind,
-        headings: r.headings.map((h) => ({
-          level: 2,
-          text: h.text,
-          slug: h.slug,
-        })),
-        text: r.text,
-      }));
-      searchIndexCache = entries;
-      return entries;
-    })
-    .catch((err) => {
-      searchIndexPromise = null;
-      throw err;
-    });
-
-  return searchIndexPromise;
-}
-
-/** @deprecated No-op kept for compatibility while search uses on-demand sharded loading. */
-export function warmSearchIndexOnIdle(): void {
-  // Sharded search indices load on demand when the search modal opens.
 }

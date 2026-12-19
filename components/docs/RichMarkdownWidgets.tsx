@@ -69,11 +69,15 @@ export function DocTabs({
   items,
   labels,
   defaultIndex,
+  defaultindex,
+  default: defaultProp,
   children,
 }: {
   readonly items?: string;
   readonly labels?: string;
   readonly defaultIndex?: string | number;
+  readonly defaultindex?: string | number;
+  readonly default?: string | number;
   readonly children?: ReactNode;
 }) {
   const parsedLabels = (items ?? labels ?? '')
@@ -87,12 +91,10 @@ export function DocTabs({
       !(typeof c.type === 'string' && c.type === 'br')
   );
 
+  const rawDefault = defaultIndex ?? defaultindex ?? defaultProp ?? 0;
   const initialIdx = Math.max(
     0,
-    Math.min(
-      Math.max(0, elementChildren.length - 1),
-      Number(defaultIndex ?? 0) || 0
-    )
+    Math.min(Math.max(0, elementChildren.length - 1), Number(rawDefault) || 0)
   );
   const [activeIdx, setActiveIdx] = useState(initialIdx);
 

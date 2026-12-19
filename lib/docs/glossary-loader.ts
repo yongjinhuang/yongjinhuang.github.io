@@ -5,8 +5,6 @@ import { fetchDocContent, getCachedDocContent } from './content-loader';
 import { findFolderGlossaryMeta, parseFolderGlossary } from './glossary-utils';
 import { LruCache } from './lru-cache';
 
-export { findFolderGlossaryMeta };
-
 const MAX_GLOSSARY_CACHE_ENTRIES = 48;
 const INVALID_GLOSSARY = Symbol('INVALID_GLOSSARY');
 

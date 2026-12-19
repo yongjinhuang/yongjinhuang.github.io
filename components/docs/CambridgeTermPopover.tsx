@@ -3,6 +3,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import type { FolderGlossary, GlossaryEntry, InterviewFileMeta } from '@/types';
 import { stopGlossaryPronunciation } from '@/lib/docs';
+import {
+  computeClampedPopoverPosition,
+  supportsHoverPointer,
+} from '@/lib/docs/popover-geometry';
 import { CambridgeTermCard } from './CambridgeTermCard';
 
 export interface CambridgeTermPopoverProps {
@@ -46,29 +50,21 @@ function computePopoverGeometryFromRect(rect: DOMRect): {
   readonly placeAbove: boolean;
   readonly maxHeight: number;
 } {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const width = Math.min(
-    POPOVER_MAX_WIDTH,
-    Math.max(260, vw - VIEWPORT_MARGIN * 2)
-  );
+  const pos = computeClampedPopoverPosition({
+    anchorRect: rect,
+    popoverWidth: POPOVER_MAX_WIDTH,
+    popoverHeight: 310,
+    gap: 8,
+    margin: VIEWPORT_MARGIN,
+  });
 
-  const left = Math.max(
-    VIEWPORT_MARGIN,
-    Math.min(
-      vw - width - VIEWPORT_MARGIN,
-      rect.left + rect.width / 2 - width / 2
-    )
-  );
-
-  const spaceBelow = vh - rect.bottom - VIEWPORT_MARGIN - 8;
-  const spaceAbove = rect.top - VIEWPORT_MARGIN - 8;
-  const placeAbove = spaceBelow < 310 && spaceAbove > spaceBelow;
-  const top = placeAbove ? rect.top - 8 : rect.bottom + 8;
-  const availableVertical = placeAbove ? spaceAbove : spaceBelow;
-  const maxHeight = Math.max(200, Math.min(540, Math.floor(availableVertical)));
-
-  return { left, top, width, placeAbove, maxHeight };
+  return {
+    left: pos.left,
+    top: pos.top,
+    width: pos.width,
+    placeAbove: pos.placement === 'above',
+    maxHeight: Math.max(200, Math.min(540, pos.availableHeight)),
+  };
 }
 
 function extractStemFromSlug(slug: string, category: string): string {
@@ -241,9 +237,6 @@ export function CambridgeTermPopover({
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return;
 
-    const hoverMediaQuery = window.matchMedia?.(
-      '(hover: hover) and (pointer: fine)'
-    );
     let viewportRafId: number | null = null;
 
     const scheduleClose = () => {
@@ -272,7 +265,7 @@ export function CambridgeTermPopover({
 
       if (pinnedRef.current) return;
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      if (!(hoverMediaQuery?.matches ?? false)) return;
+      if (!supportsHoverPointer()) return;
 
       const termEl = node.closest<HTMLElement>(
         '.docs-glossary-term[data-glossary-id]'
@@ -509,11 +502,10 @@ export function CambridgeTermPopover({
         showGlossaryFooter
         compact
         onClose={target.pinned ? () => dismissPopover(true) : undefined}
-        onNavigateModule={(slug, opts) => {
+        onNavigateModule={(slug) => {
           dismissPopover(false);
           onNavigateDoc(slug, {
             vault: currentVault,
-            split: opts?.split,
           });
         }}
         onViewInGlossary={(opts) => {
@@ -522,7 +514,7 @@ export function CambridgeTermPopover({
           dismissPopover(false);
           onOpenGlossaryEntry(cat, entryId, opts);
         }}
-        className="border-[#1d2a57]/30 dark:border-[#fec400]/30 shadow-2xl"
+        className="border-[var(--docs-cambridge-navy,#1d2a57)]/30 dark:border-[var(--docs-cambridge-gold,#fec400)]/30 shadow-2xl"
       />
     </div>
   );

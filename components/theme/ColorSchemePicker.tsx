@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useColorScheme } from './ColorSchemeProvider';
+import { THEME_TRIGGER_BUTTON_CLASS } from './ThemeToggle';
 import {
   COLOR_SCHEME_NAMES,
   SCHEME_DISPLAY_COLORS,
@@ -98,27 +99,29 @@ export function ColorSchemePicker() {
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,box-shadow,border-color] duration-200"
+        className={`relative ${THEME_TRIGGER_BUTTON_CLASS}`}
         aria-label={isZh ? '切换配色方案' : 'Change color scheme'}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
         <span
+          data-color-swatch=""
           className={`w-5 h-5 rounded-full transition-transform duration-200 ${
             isAuto
               ? 'ring-2 ring-offset-1 ring-dashed ring-accent/70 dark:ring-offset-surface-dark'
               : ''
           }`}
-          style={{ backgroundColor: SCHEME_DISPLAY_COLORS[scheme] }}
+          style={{ backgroundColor: 'var(--accent)' }}
           suppressHydrationWarning
         />
         {isAuto && (
           <span
+            data-color-auto-badge=""
             suppressHydrationWarning
             title={
               isZh ? '已开启每小时自动轮换配色' : 'Auto color rotation active'
             }
-            className="absolute -bottom-0.5 -right-0.5 px-1 py-[1px] text-[9px] font-black leading-none rounded-full bg-accent text-[var(--accent-foreground,#000)] border border-black dark:border-surface-dark"
+            className="absolute -bottom-0.5 -right-0.5 px-1 py-[1px] text-[9px] font-black leading-none rounded-full bg-accent text-accent-foreground border border-black dark:border-surface-dark"
           >
             A
           </span>

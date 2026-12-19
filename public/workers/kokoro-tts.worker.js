@@ -6,6 +6,7 @@ const TRANSFORMERS_ESM_URL =
 let ttsInstance = null;
 let initPromise = null;
 let activeBackend = 'wasm';
+let preferCompactModel = false;
 let currentSessionId = 0;
 let processingQueue = false;
 
@@ -66,15 +67,13 @@ async function hasUsableWebGpu(preferCompact) {
   }
 }
 
-async function ensureKokoroLoaded(preferCompact = false) {
+async function ensureKokoroLoaded(preferCompact = preferCompactModel) {
   if (ttsInstance) return ttsInstance;
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
     self.postMessage({
       type: 'status',
-      state: 'loading-runtime',
-      message: 'Loading Kokoro ONNX runtime…',
     });
 
     const [{ KokoroTTS }, { env }] = await Promise.all([
@@ -127,8 +126,6 @@ async function ensureKokoroLoaded(preferCompact = false) {
       self.postMessage({
         type: 'model-progress',
         percent,
-        loadedBytes,
-        totalBytes,
         backend: activeBackend,
       });
     };
@@ -140,7 +137,6 @@ async function ensureKokoroLoaded(preferCompact = false) {
         activeBackend = 'webgpu';
         self.postMessage({
           type: 'status',
-          state: 'loading-model',
           backend: 'webgpu',
         });
         ttsInstance = await KokoroTTS.from_pretrained(MODEL_ID, {
@@ -158,7 +154,6 @@ async function ensureKokoroLoaded(preferCompact = false) {
       activeBackend = 'wasm';
       self.postMessage({
         type: 'status',
-        state: 'loading-model',
         backend: 'wasm',
       });
       ttsInstance = await KokoroTTS.from_pretrained(MODEL_ID, {
@@ -182,7 +177,7 @@ async function ensureKokoroLoaded(preferCompact = false) {
   return initPromise;
 }
 
-async function drainSynthesisQueue(preferCompact = false) {
+async function drainSynthesisQueue() {
   if (processingQueue) return;
   processingQueue = true;
 
@@ -197,13 +192,12 @@ async function drainSynthesisQueue(preferCompact = false) {
         self.postMessage({
           type: 'chunk-empty',
           requestId: job.requestId,
-          sessionId: job.sessionId,
         });
         continue;
       }
 
       try {
-        const tts = await ensureKokoroLoaded(preferCompact);
+        const tts = await ensureKokoroLoaded(preferCompactModel);
         if (job.sessionId !== currentSessionId) continue;
 
         const rawAudio = await tts.generate(job.text, {
@@ -217,7 +211,6 @@ async function drainSynthesisQueue(preferCompact = false) {
           self.postMessage({
             type: 'chunk-empty',
             requestId: job.requestId,
-            sessionId: job.sessionId,
           });
           continue;
         }
@@ -230,7 +223,6 @@ async function drainSynthesisQueue(preferCompact = false) {
           {
             type: 'chunk-ready',
             requestId: job.requestId,
-            sessionId: job.sessionId,
             wavBuffer,
           },
           [wavBuffer]
@@ -240,7 +232,6 @@ async function drainSynthesisQueue(preferCompact = false) {
           self.postMessage({
             type: 'chunk-error',
             requestId: job.requestId,
-            sessionId: job.sessionId,
             error:
               err instanceof Error ? err.message : 'Audio synthesis failed',
           });
@@ -257,7 +248,8 @@ self.addEventListener('message', (event) => {
   if (!data || typeof data.type !== 'string') return;
 
   if (data.type === 'init') {
-    ensureKokoroLoaded(Boolean(data.preferCompact)).catch((err) => {
+    preferCompactModel = Boolean(data.preferCompact);
+    ensureKokoroLoaded(preferCompactModel).catch((err) => {
       self.postMessage({
         type: 'init-error',
         error:
@@ -301,6 +293,6 @@ self.addEventListener('message', (event) => {
       text: data.text,
       voice: data.voice || 'af_heart',
     });
-    void drainSynthesisQueue(Boolean(data.preferCompact));
+    void drainSynthesisQueue();
   }
 });

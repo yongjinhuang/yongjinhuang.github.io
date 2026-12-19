@@ -1,8 +1,10 @@
 import {
   extractHtmlPlainText,
+  isHtmlDocument,
   nextCodeFenceState,
   parseMarkdownHeadings,
   stripMarkdownFormatting,
+  stripYamlFrontmatter,
 } from './markdown-utils.ts';
 
 export const KOKORO_VOICES = [
@@ -18,7 +20,7 @@ export const KOKORO_VOICES = [
 
 export type KokoroVoiceId = (typeof KOKORO_VOICES)[number]['id'];
 
-export interface SpeechSegment {
+interface SpeechSegment {
   readonly index: number;
   readonly text: string;
   readonly kokoroText: string;
@@ -76,10 +78,7 @@ function buildKokoroEnglishText(text: string): string {
 
 function cleanLineForSpeech(raw: string): string {
   const withoutLatex = raw
-    .replace(
-      /^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|EXAMPLE|SUMMARY)\][+-]?\s*/i,
-      '$1: '
-    )
+    .replace(/^(?:>\s*)+/, '')
     .replace(/\\rightarrow\b|\\to\b/g, ' to ')
     .replace(/\\approx\b/g, ' approximately ')
     .replace(/\\times\b/g, ' times ')
@@ -87,7 +86,6 @@ function cleanLineForSpeech(raw: string): string {
     .replace(/\\ge\b|\\geq\b/g, ' at least ');
 
   return stripMarkdownFormatting(withoutLatex)
-    .replace(/^>\s*/, '')
     .replace(/^[-*+]\s+\[[ xX]\]\s+/, '')
     .replace(/^[-*+]\s+/, '')
     .replace(/^\d+\.\s+/, '')
@@ -191,7 +189,7 @@ export function extractSpeechSegments(
 ): readonly SpeechSegment[] {
   if (!markdown) return [];
 
-  if (/^\s*<!doctype\s+html/i.test(markdown) || /<html[\s>]/i.test(markdown)) {
+  if (isHtmlDocument(markdown)) {
     const plain = extractHtmlPlainText(markdown);
     const chunks = splitIntoChunks(plain);
     return chunks.map((chunk, idx) => {
@@ -208,20 +206,11 @@ export function extractSpeechSegments(
     });
   }
 
-  let lineOffset = 0;
-  let bodyMarkdown = markdown;
-  const frontmatterMatch = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(
-    markdown
-  );
-  if (frontmatterMatch) {
-    const matched = frontmatterMatch[0];
-    lineOffset = matched.split('\n').length - (matched.endsWith('\n') ? 1 : 0);
-    bodyMarkdown = markdown.slice(matched.length);
-  }
+  const { body: bodyMarkdown, lineOffset } = stripYamlFrontmatter(markdown);
 
   const headingSlugByLine = new Map<number, string>();
-  for (const heading of parseMarkdownHeadings(bodyMarkdown)) {
-    headingSlugByLine.set(heading.line + lineOffset, heading.slug);
+  for (const heading of parseMarkdownHeadings(markdown)) {
+    headingSlugByLine.set(heading.line, heading.slug);
   }
 
   const lines = bodyMarkdown.split('\n');

@@ -3,23 +3,19 @@ import type {
   FolderGlossary,
   GlossaryEntry,
   InterviewFileMeta,
-  SearchHeadingItem,
 } from '../../types/docs';
 import {
   buildGlossaryBoundaryRegex,
   cleanSpeakableTerm,
-  collectEntrySurfaces,
-  escapeRegexToken,
   isValidCefrLevel,
   normalizeGlossarySurface,
 } from './glossary-surface.mjs';
 
-export { cleanSpeakableTerm, normalizeGlossarySurface };
+export { cleanSpeakableTerm };
 
 export interface GlossaryMatcher {
   readonly regex: RegExp;
   readonly formToEntryId: ReadonlyMap<string, string>;
-  readonly entryMap: ReadonlyMap<string, GlossaryEntry>;
   readonly minSurfaceLength: number;
   readonly requiresAsciiLetter: boolean;
 }
@@ -129,25 +125,10 @@ export function parseFolderGlossary(
 const matcherCache = new WeakMap<FolderGlossary, GlossaryMatcher>();
 
 export function buildEntryHighlightRegex(entry: GlossaryEntry): RegExp | null {
-  const surfaces = collectEntrySurfaces(entry);
-  if (surfaces.length === 0) return null;
-
-  surfaces.sort((a, b) => b.length - a.length || a.localeCompare(b));
-  const patterns = surfaces
-    .map((surface) =>
-      surface.split(' ').filter(Boolean).map(escapeRegexToken).join('\\s+')
-    )
-    .filter(Boolean);
-  if (patterns.length === 0) return null;
-
-  try {
-    return new RegExp(
-      `(?<![A-Za-z0-9\\x27\\u2019-])(${patterns.join('|')})(?![A-Za-z0-9\\x27\\u2019-])`,
-      'gi'
-    );
-  } catch {
-    return null;
-  }
+  return buildGlossaryBoundaryRegex(
+    [cleanSpeakableTerm(entry.term), ...entry.forms],
+    { capture: true }
+  );
 }
 
 export function compileGlossaryMatcher(
@@ -159,10 +140,8 @@ export function compileGlossaryMatcher(
   if (cached) return cached;
 
   const formToEntryId = new Map<string, string>();
-  const entryMap = new Map<string, GlossaryEntry>();
 
   for (const entry of glossary.entries) {
-    entryMap.set(entry.id, entry);
     for (const rawForm of entry.forms) {
       const normalized = normalizeGlossarySurface(rawForm);
       if (normalized && !formToEntryId.has(normalized)) {
@@ -180,25 +159,23 @@ export function compileGlossaryMatcher(
     }
   }
 
-  const sortedSurfaces = Array.from(formToEntryId.keys()).sort(
-    (a, b) => b.length - a.length || a.localeCompare(b)
-  );
-  if (sortedSurfaces.length === 0) return null;
+  if (formToEntryId.size === 0) return null;
 
-  const regex = buildGlossaryBoundaryRegex(sortedSurfaces, 'gi');
+  const regex = buildGlossaryBoundaryRegex(formToEntryId.keys(), 'gi');
   if (!regex) return null;
 
   let minSurfaceLength = Infinity;
-  for (let i = 0; i < sortedSurfaces.length; i++) {
-    const len = sortedSurfaces[i].length;
-    if (len < minSurfaceLength) minSurfaceLength = len;
+  let requiresAsciiLetter = true;
+  for (const surface of formToEntryId.keys()) {
+    if (surface.length < minSurfaceLength) minSurfaceLength = surface.length;
+    if (requiresAsciiLetter && !/[a-z]/i.test(surface)) {
+      requiresAsciiLetter = false;
+    }
   }
-  const requiresAsciiLetter = sortedSurfaces.every((s) => /[a-z]/i.test(s));
 
   const matcher: GlossaryMatcher = {
     regex,
     formToEntryId,
-    entryMap,
     minSurfaceLength,
     requiresAsciiLetter,
   };
@@ -207,10 +184,14 @@ export function compileGlossaryMatcher(
 }
 
 export function extractGlossarySearchData(glossary: FolderGlossary): {
-  readonly headings: readonly SearchHeadingItem[];
+  readonly headings: readonly {
+    readonly level: number;
+    readonly text: string;
+    readonly slug: string;
+  }[];
   readonly text: string;
 } {
-  const headings: SearchHeadingItem[] = glossary.entries.map((entry) => ({
+  const headings = glossary.entries.map((entry) => ({
     level: 3,
     text: `${entry.term} — ${entry.zhDef}`,
     slug: `term-${entry.id}`,

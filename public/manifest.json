@@ -9,7 +9,7 @@
   "icons": [
     {
       "src": "/selfie.png",
-      "sizes": "any",
+      "sizes": "480x480",
       "type": "image/png"
     }
   ]

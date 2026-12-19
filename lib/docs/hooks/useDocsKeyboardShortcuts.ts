@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import type { InterviewFileMeta } from '@/types';
 
-export interface UseDocsKeyboardShortcutsOptions {
+interface UseDocsKeyboardShortcutsOptions {
   readonly shortcutsModalOpen: boolean;
   readonly mobileTocOpen: boolean;
   readonly mobileSidebarOpen: boolean;
@@ -42,6 +42,9 @@ export function useDocsKeyboardShortcuts(
       const opts = optionsRef.current;
 
       if (e.key === 'Escape') {
+        if (opts.searchModalOpen) {
+          return;
+        }
         if (opts.shortcutsModalOpen) {
           opts.onCloseShortcuts();
           return;

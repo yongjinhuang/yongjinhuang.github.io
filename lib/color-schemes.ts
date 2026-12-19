@@ -46,3 +46,6 @@ export const SCHEME_DARK_COLORS: Record<ColorSchemeName, string> = {
 };
 
 export const STORAGE_KEY = 'color-scheme-override';
+export const THEME_STORAGE_KEY = 'theme';
+export const THEME_MEDIA_QUERY = '(prefers-color-scheme: dark)';
+export const DEFAULT_THEME = 'dark';

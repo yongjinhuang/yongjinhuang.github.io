@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { HiCheck, HiLink } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import { findHeadingBySlug } from '@/lib/docs/markdown-utils';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
 
 export function HeadingCopyAnchor({
   id,
@@ -12,16 +12,9 @@ export function HeadingCopyAnchor({
   readonly id: string;
   readonly onSelectHash?: (hash: string) => void;
 }) {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { copied, copyText } = useClipboardCopy(1500);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const root = e.currentTarget.closest('article');
     const el = findHeadingBySlug(root, id);
@@ -31,17 +24,7 @@ export function HeadingCopyAnchor({
     onSelectHash?.(id);
     if (typeof window !== 'undefined') {
       const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encodeURIComponent(id)}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        if (timerRef.current !== null) clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => {
-          setCopied(false);
-          timerRef.current = null;
-        }, 1500);
-      } catch {
-        // Ignore clipboard errors
-      }
+      void copyText(url);
     }
   };
 

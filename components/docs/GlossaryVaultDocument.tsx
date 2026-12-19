@@ -22,24 +22,18 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type { FolderGlossary, GlossaryEntry, InterviewFileMeta } from '@/types';
-import {
-  parseFolderGlossary,
-  pronounceGlossaryText,
-  stopGlossaryPronunciation,
-  findHeadingBySlug,
-} from '@/lib/docs';
+import { parseFolderGlossary, findHeadingBySlug } from '@/lib/docs';
+import { CEFR_LEVELS } from '@/lib/docs/glossary-surface.mjs';
+import { useGlossaryPronunciation } from '@/lib/docs/hooks/useGlossaryPronunciation';
 import {
   CambridgeTermCard,
   formatGlossaryModuleChip,
 } from './CambridgeTermCard';
-import { DocArticleHeader, DocLoadError, DocPrevNextNav } from './doc-shell';
+import { DocArticleHeader } from './doc-shell/DocArticleHeader';
+import { DocLoadError } from './doc-shell/DocLoadError';
+import { DocPrevNextNav } from './doc-shell/DocPrevNextNav';
 
 type GlossaryViewMode = 'cards' | 'table';
-
-interface ActiveTableSpeech {
-  readonly entryId: string;
-  readonly target: 'uk' | 'us' | 'sentence';
-}
 
 interface IndexedGlossaryEntry {
   readonly entry: GlossaryEntry;
@@ -72,8 +66,6 @@ export interface GlossaryVaultDocumentProps {
   readonly onNavigateHash?: (hash: string) => void;
 }
 
-const CEFR_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-
 export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
   file,
   content,
@@ -102,34 +94,32 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
   const [selectedCefr, setSelectedCefr] = useState<string>('all');
   const [viewMode, setViewMode] = useState<GlossaryViewMode>('cards');
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const [tableSpeech, setTableSpeech] = useState<ActiveTableSpeech | null>(
-    null
-  );
+
+  const {
+    speakingKey: tableSpeechKey,
+    toggleSpeak: toggleTableSpeak,
+    stopSpeaking: stopTableSpeaking,
+  } = useGlossaryPronunciation<string>();
 
   const articleRef = useRef<HTMLElement>(null);
-  const mountedRef = useRef(true);
-  const tableSpeechRef = useRef<ActiveTableSpeech | null>(null);
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastHandledHashKeyRef = useRef<string>('');
   const pendingScrollIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    tableSpeechRef.current = tableSpeech;
-  }, [tableSpeech]);
-
-  useEffect(() => {
-    mountedRef.current = true;
     return () => {
-      mountedRef.current = false;
-      if (tableSpeechRef.current !== null) {
-        tableSpeechRef.current = null;
-        stopGlossaryPronunciation();
-      }
       if (highlightTimerRef.current !== null) {
         clearTimeout(highlightTimerRef.current);
       }
     };
   }, []);
+
+  // Stop active table pronunciation when switching away from table view
+  useEffect(() => {
+    if (viewMode !== 'table') {
+      stopTableSpeaking();
+    }
+  }, [viewMode, stopTableSpeaking]);
 
   // Reset filters and stop active table speech when switching to a different folder's glossary
   useEffect(() => {
@@ -138,12 +128,8 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
     setSelectedModule('all');
     setSelectedCefr('all');
     setHighlightedId(null);
-    if (tableSpeechRef.current !== null) {
-      tableSpeechRef.current = null;
-      stopGlossaryPronunciation();
-    }
-    setTableSpeech(null);
-  }, [file.slug]);
+    stopTableSpeaking();
+  }, [file.slug, stopTableSpeaking]);
 
   const glossary = useMemo(
     () =>
@@ -221,8 +207,8 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
     }
     return Array.from(counts.entries())
       .sort(([a], [b]) => {
-        const ia = CEFR_ORDER.indexOf(a as (typeof CEFR_ORDER)[number]);
-        const ib = CEFR_ORDER.indexOf(b as (typeof CEFR_ORDER)[number]);
+        const ia = CEFR_LEVELS.indexOf(a as (typeof CEFR_LEVELS)[number]);
+        const ib = CEFR_LEVELS.indexOf(b as (typeof CEFR_LEVELS)[number]);
         if (ia >= 0 && ib >= 0) return ia - ib;
         if (ia >= 0) return -1;
         if (ib >= 0) return 1;
@@ -300,7 +286,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
         clearTimeout(highlightTimerRef.current);
       }
       highlightTimerRef.current = setTimeout(() => {
-        if (mountedRef.current) setHighlightedId(null);
+        setHighlightedId(null);
         highlightTimerRef.current = null;
       }, 3600);
 
@@ -334,50 +320,20 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
 
   const handleTableSpeak = useCallback(
     (entry: GlossaryEntry, target: 'uk' | 'us' | 'sentence') => {
-      if (tableSpeech?.entryId === entry.id && tableSpeech.target === target) {
-        tableSpeechRef.current = null;
-        stopGlossaryPronunciation();
-        setTableSpeech(null);
-        return;
-      }
-
-      const nextSpeech: ActiveTableSpeech = { entryId: entry.id, target };
-      tableSpeechRef.current = nextSpeech;
-      setTableSpeech(nextSpeech);
-
-      const handleEnded = () => {
-        if (
-          tableSpeechRef.current?.entryId === entry.id &&
-          tableSpeechRef.current.target === target
-        ) {
-          tableSpeechRef.current = null;
-        }
-        if (!mountedRef.current) return;
-        setTableSpeech((curr) =>
-          curr?.entryId === entry.id && curr.target === target ? null : curr
-        );
-      };
-
+      const key = `${entry.id}:${target}`;
       if (target === 'sentence') {
-        void pronounceGlossaryText(entry.example, 'us', {
-          isHeadword: false,
-          onEnd: handleEnded,
-        });
+        toggleTableSpeak(key, entry.example, 'us', false);
       } else {
-        void pronounceGlossaryText(entry.term, target, {
-          isHeadword: true,
-          onEnd: handleEnded,
-        });
+        toggleTableSpeak(key, entry.term, target, true);
       }
     },
-    [tableSpeech]
+    [toggleTableSpeak]
   );
 
   const handleNavigateModule = useCallback(
-    (moduleSlug: string, options?: { split?: boolean }) => {
+    (moduleSlug: string) => {
       onFileSelect?.(moduleSlug, {
         vault: vaultName,
-        split: options?.split,
       });
     },
     [onFileSelect, vaultName]
@@ -419,7 +375,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
             aria-label="Loading folder glossary"
             className="space-y-4 py-2 animate-pulse"
           >
-            <div className="h-28 rounded-2xl bg-[#1d2a57]/15 dark:bg-[#1d2a57]/30 border border-[var(--docs-border)]" />
+            <div className="h-28 rounded-2xl bg-[var(--docs-cambridge-navy,#1d2a57)]/15 dark:bg-[var(--docs-cambridge-navy,#1d2a57)]/30 border border-[var(--docs-border)]" />
             <div className="h-11 rounded-xl bg-black/[0.04] dark:bg-white/[0.05]" />
             <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
               <div className="h-56 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
@@ -440,20 +396,26 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
         ) : (
           <>
             {/* Cambridge Dictionary Banner */}
-            <header className="rounded-2xl overflow-hidden border border-[#1d2a57]/25 dark:border-[#fec400]/30 bg-[#1d2a57] text-white shadow-md mb-5">
-              <div className="px-5 py-4 @sm:px-6 @sm:py-5 border-b-[3px] border-[#fec400]">
+            <header className="rounded-2xl overflow-hidden border border-[var(--docs-cambridge-navy,#1d2a57)]/25 dark:border-[var(--docs-cambridge-gold,#fec400)]/30 bg-[var(--docs-cambridge-navy,#1d2a57)] text-white shadow-md mb-5">
+              <div className="px-5 py-4 @sm:px-6 @sm:py-5 border-b-[3px] border-[var(--docs-cambridge-gold,#fec400)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#fec400] text-[#1d2a57] text-[10.5px] font-extrabold uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[var(--docs-cambridge-gold,#fec400)] text-[var(--docs-cambridge-navy,#1d2a57)] text-[10.5px] font-extrabold uppercase tracking-wider">
                     <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
                     Cambridge Bilingual Lexicon
                   </span>
                   <div className="flex items-center gap-2 text-[11px] font-mono text-white/80 tabular-nums">
                     <span>{glossary.entries.length} expressions</span>
-                    <span aria-hidden="true" className="text-[#fec400]">
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--docs-cambridge-gold,#fec400)]"
+                    >
                       ·
                     </span>
                     <span>{domainOptions.length} domains</span>
-                    <span aria-hidden="true" className="text-[#fec400]">
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--docs-cambridge-gold,#fec400)]"
+                    >
                       ·
                     </span>
                     <span>{moduleOptions.length} chapters</span>
@@ -565,7 +527,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                     className={cn(
                       'px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       selectedDomain === 'all'
-                        ? 'bg-[#1d2a57] text-white border-[#fec400]/80'
+                        ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-[var(--docs-cambridge-gold,#fec400)]/80'
                         : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/50'
                     )}
                   >
@@ -584,7 +546,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                         className={cn(
                           'px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           active
-                            ? 'bg-[#1d2a57] text-white border-[#fec400]/80 font-semibold'
+                            ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-[var(--docs-cambridge-gold,#fec400)]/80 font-semibold'
                             : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/50'
                         )}
                       >
@@ -664,7 +626,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                             className={cn(
                               'px-2 py-0.5 rounded text-[10.5px] font-mono font-bold uppercase border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                               active
-                                ? 'bg-[#1d2a57] text-[#fec400] border-[#fec400]'
+                                ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] border-[var(--docs-cambridge-gold,#fec400)]'
                                 : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
                             )}
                           >
@@ -704,7 +666,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+                  className="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
                 >
                   Show all {glossary.entries.length} expressions
                 </button>
@@ -734,7 +696,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
               <div className="rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden shadow-2xs">
                 <div className="overflow-x-auto scrollbar-thin">
                   <table className="min-w-full border-collapse text-left text-xs @sm:text-[13px]">
-                    <thead className="bg-[#1d2a57] text-white border-b-2 border-[#fec400]">
+                    <thead className="bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-b-2 border-[var(--docs-cambridge-gold,#fec400)]">
                       <tr>
                         <th className="px-3.5 py-2.5 font-bold whitespace-nowrap">
                           Expression
@@ -753,14 +715,11 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                     <tbody className="divide-y divide-[var(--docs-border)]">
                       {filteredEntries.map((entry) => {
                         const isUkSpeaking =
-                          tableSpeech?.entryId === entry.id &&
-                          tableSpeech.target === 'uk';
+                          tableSpeechKey === `${entry.id}:uk`;
                         const isUsSpeaking =
-                          tableSpeech?.entryId === entry.id &&
-                          tableSpeech.target === 'us';
+                          tableSpeechKey === `${entry.id}:us`;
                         const isSentSpeaking =
-                          tableSpeech?.entryId === entry.id &&
-                          tableSpeech.target === 'sentence';
+                          tableSpeechKey === `${entry.id}:sentence`;
                         const isHighlighted = highlightedId === entry.id;
                         const modSlug = `${file.category}/${entry.sourceModule}`;
                         const modLabel = formatGlossaryModuleChip(
@@ -775,12 +734,12 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                             className={cn(
                               'align-top scroll-mt-24 transition-colors',
                               isHighlighted
-                                ? 'bg-[#fec400]/18 dark:bg-[#fec400]/14 ring-2 ring-inset ring-[#fec400]'
+                                ? 'bg-[var(--docs-cambridge-gold,#fec400)]/18 dark:bg-[var(--docs-cambridge-gold,#fec400)]/14 ring-2 ring-inset ring-[var(--docs-cambridge-gold,#fec400)]'
                                 : 'even:bg-black/[0.015] dark:even:bg-white/[0.018] hover:bg-accent/[0.04]'
                             )}
                           >
                             <td className="px-3.5 py-3">
-                              <div className="font-extrabold text-sm text-[#1d2a57] dark:text-[#f8fafc] leading-snug">
+                              <div className="font-extrabold text-sm text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#f8fafc] leading-snug">
                                 {entry.term}
                               </div>
                               <div className="flex flex-wrap items-center gap-1 mt-1">
@@ -788,7 +747,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                   {entry.pos}
                                 </span>
                                 {entry.cefr && (
-                                  <span className="px-1.5 py-[1px] rounded text-[9.5px] font-mono font-extrabold uppercase bg-[#1d2a57] text-[#fec400] dark:bg-[#fec400]/20 dark:text-[#fec400]">
+                                  <span className="px-1.5 py-[1px] rounded text-[9.5px] font-mono font-extrabold uppercase bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] dark:bg-[var(--docs-cambridge-gold,#fec400)]/20 dark:text-[var(--docs-cambridge-gold,#fec400)]">
                                     {entry.cefr}
                                   </span>
                                 )}
@@ -813,17 +772,17 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                   className={cn(
                                     'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                                     isUkSpeaking
-                                      ? 'border-[#1d2a57] dark:border-[#fec400] bg-[#1d2a57]/10 dark:bg-[#fec400]/15'
-                                      : 'border-[var(--docs-border)] hover:border-[#1d2a57]/60 dark:hover:border-[#fec400]/60'
+                                      ? 'border-[var(--docs-cambridge-navy,#1d2a57)] dark:border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-navy,#1d2a57)]/10 dark:bg-[var(--docs-cambridge-gold,#fec400)]/15'
+                                      : 'border-[var(--docs-border)] hover:border-[var(--docs-cambridge-navy,#1d2a57)]/60 dark:hover:border-[var(--docs-cambridge-gold,#fec400)]/60'
                                   )}
                                 >
-                                  <span className="font-extrabold text-[10px] text-[#1d2a57] dark:text-[#93c5fd]">
+                                  <span className="font-extrabold text-[10px] text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]">
                                     UK
                                   </span>
                                   <HiSpeakerWave
                                     aria-hidden="true"
                                     className={cn(
-                                      'w-3 h-3 text-[#1d2a57] dark:text-[#93c5fd]',
+                                      'w-3 h-3 text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]',
                                       isUkSpeaking && 'animate-pulse'
                                     )}
                                   />
@@ -885,7 +844,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                   {isSentSpeaking ? (
                                     <HiStop
                                       aria-hidden="true"
-                                      className="w-3 h-3 text-amber-600 dark:text-[#fec400] animate-pulse"
+                                      className="w-3 h-3 text-amber-600 dark:text-[var(--docs-cambridge-gold,#fec400)] animate-pulse"
                                     />
                                   ) : (
                                     <HiPlay

@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  memo,
-  useState,
-  useEffect,
-  useRef,
-  useMemo,
-  useCallback,
-  type ReactNode,
-} from 'react';
+import { memo, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import {
   HiSpeakerWave,
   HiPlay,
@@ -22,10 +14,11 @@ import {
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type { GlossaryEntry } from '@/types';
-import { pronounceGlossaryText, stopGlossaryPronunciation } from '@/lib/docs';
 import { buildEntryHighlightRegex } from '@/lib/docs/glossary-utils';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
+import { useGlossaryPronunciation } from '@/lib/docs/hooks/useGlossaryPronunciation';
 
-type SpeakingTarget = 'uk' | 'us' | 'sentence' | null;
+type SpeakingTarget = 'uk' | 'us' | 'sentence';
 
 export interface CambridgeTermCardProps {
   readonly entry: GlossaryEntry;
@@ -36,10 +29,7 @@ export interface CambridgeTermCardProps {
   readonly isHighlighted?: boolean;
   readonly showGlossaryFooter?: boolean;
   readonly idAttribute?: string;
-  readonly onNavigateModule?: (
-    moduleSlug: string,
-    options?: { split?: boolean }
-  ) => void;
+  readonly onNavigateModule?: (moduleSlug: string) => void;
   readonly onViewInGlossary?: (options?: { split?: boolean }) => void;
   readonly onCopyTermLink?: (termHash: string) => void;
   readonly onClose?: () => void;
@@ -58,7 +48,7 @@ function renderHighlightedSentence(
     idx % 2 === 1 ? (
       <strong
         key={idx}
-        className="font-bold text-[var(--docs-heading-fg)] underline decoration-[#fec400]/85 decoration-[1.5px] underline-offset-2"
+        className="font-bold text-[var(--docs-heading-fg)] underline decoration-[var(--docs-cambridge-gold,#fec400)]/85 decoration-[1.5px] underline-offset-2"
       >
         {part}
       </strong>
@@ -108,37 +98,16 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
   compact = false,
   className,
 }: CambridgeTermCardProps) {
-  const [speakingTarget, setSpeakingTarget] = useState<SpeakingTarget>(null);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const mountedRef = useRef(true);
-  const speakingTargetRef = useRef<SpeakingTarget>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const {
+    speakingKey: speakingTarget,
+    toggleSpeak,
+    stopSpeaking,
+  } = useGlossaryPronunciation<SpeakingTarget>();
+  const { copied: copiedLink, copyText } = useClipboardCopy(1600);
 
   useEffect(() => {
-    speakingTargetRef.current = speakingTarget;
-  }, [speakingTarget]);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-      if (speakingTargetRef.current !== null) {
-        speakingTargetRef.current = null;
-        stopGlossaryPronunciation();
-      }
-      if (copyTimerRef.current !== null) {
-        clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (speakingTargetRef.current !== null) {
-      speakingTargetRef.current = null;
-      stopGlossaryPronunciation();
-    }
-    setSpeakingTarget(null);
-  }, [entry.id]);
+    stopSpeaking();
+  }, [entry.id, stopSpeaking]);
 
   const highlightRegex = useMemo(
     () => buildEntryHighlightRegex(entry),
@@ -156,58 +125,24 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
   );
 
   const handleSpeak = useCallback(
-    (target: Exclude<SpeakingTarget, null>) => {
-      if (speakingTarget === target) {
-        speakingTargetRef.current = null;
-        stopGlossaryPronunciation();
-        setSpeakingTarget(null);
-        return;
-      }
-
-      speakingTargetRef.current = target;
-      setSpeakingTarget(target);
-      const handleEnded = () => {
-        if (speakingTargetRef.current === target) {
-          speakingTargetRef.current = null;
-        }
-        if (!mountedRef.current) return;
-        setSpeakingTarget((curr) => (curr === target ? null : curr));
-      };
-
+    (target: SpeakingTarget) => {
       if (target === 'sentence') {
-        void pronounceGlossaryText(entry.example, 'us', {
-          isHeadword: false,
-          onEnd: handleEnded,
-        });
+        toggleSpeak('sentence', entry.example, 'us', false);
       } else {
-        void pronounceGlossaryText(entry.term, target, {
-          isHeadword: true,
-          onEnd: handleEnded,
-        });
+        toggleSpeak(target, entry.term, target, true);
       }
     },
-    [entry.example, entry.term, speakingTarget]
+    [entry.example, entry.term, toggleSpeak]
   );
 
-  const handleCopyAnchor = useCallback(async () => {
+  const handleCopyAnchor = useCallback(() => {
     const hash = `term-${entry.id}`;
     onCopyTermLink?.(hash);
     if (typeof window !== 'undefined') {
       const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encodeURIComponent(hash)}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        if (!mountedRef.current) return;
-        setCopiedLink(true);
-        if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
-        copyTimerRef.current = setTimeout(() => {
-          if (mountedRef.current) setCopiedLink(false);
-          copyTimerRef.current = null;
-        }, 1600);
-      } catch {
-        // Ignore clipboard errors
-      }
+      void copyText(url);
     }
-  }, [entry.id, onCopyTermLink]);
+  }, [entry.id, onCopyTermLink, copyText]);
 
   const moduleSlug = category
     ? `${category}/${entry.sourceModule}`
@@ -222,15 +157,15 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
       className={cn(
         'group/card rounded-2xl border bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] overflow-hidden font-sans transition-[border-color,box-shadow] duration-200 scroll-mt-24 flex flex-col',
         isHighlighted
-          ? 'border-[#fec400] ring-2 ring-[#fec400]/80 shadow-lg'
+          ? 'border-[var(--docs-cambridge-gold,#fec400)] ring-2 ring-[var(--docs-cambridge-gold,#fec400)]/80 shadow-lg'
           : 'border-[var(--docs-border)] shadow-2xs',
         className
       )}
     >
       {/* Authentic Cambridge Navy + Gold Top Strip */}
-      <div className="bg-[#1d2a57] text-white border-b-2 border-[#fec400] px-3.5 py-2 flex items-center justify-between gap-2">
+      <div className="bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-b-2 border-[var(--docs-cambridge-gold,#fec400)] px-3.5 py-2 flex items-center justify-between gap-2">
         <span
-          className="px-2 py-0.5 rounded-sm bg-[#fec400] text-[#1d2a57] text-[10px] font-extrabold uppercase tracking-wider truncate"
+          className="px-2 py-0.5 rounded-sm bg-[var(--docs-cambridge-gold,#fec400)] text-[var(--docs-cambridge-navy,#1d2a57)] text-[10px] font-extrabold uppercase tracking-wider truncate"
           title={entry.domain}
         >
           {entry.domain}
@@ -242,7 +177,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               type="button"
               onClick={() => onNavigateModule(moduleSlug)}
               title={`Open source chapter: ${entry.sourceModule}`}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/12 hover:bg-[#fec400] text-white/95 hover:text-[#1d2a57] text-[10.5px] font-mono font-semibold max-w-[165px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fec400]"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/12 hover:bg-[var(--docs-cambridge-gold,#fec400)] text-white/95 hover:text-[var(--docs-cambridge-navy,#1d2a57)] text-[10.5px] font-mono font-semibold max-w-[165px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)]"
             >
               <span className="truncate">{moduleLabel}</span>
               <HiArrowUpRight aria-hidden="true" className="w-3 h-3 shrink-0" />
@@ -262,12 +197,12 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               onClick={handleCopyAnchor}
               aria-label={copiedLink ? 'Copied term link' : 'Copy link to term'}
               title="Copy direct link to this expression"
-              className="p-1 rounded-md text-white/75 hover:text-[#fec400] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fec400] transition-colors"
+              className="p-1 rounded-md text-white/75 hover:text-[var(--docs-cambridge-gold,#fec400)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)] transition-colors"
             >
               {copiedLink ? (
                 <HiCheck
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-[#fec400]"
+                  className="w-3.5 h-3.5 text-[var(--docs-cambridge-gold,#fec400)]"
                 />
               ) : (
                 <HiLink aria-hidden="true" className="w-3.5 h-3.5" />
@@ -281,7 +216,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               onClick={onClose}
               aria-label="Close dictionary card"
               title="Close (Esc)"
-              className="p-1 rounded-md text-white/80 hover:text-[#fec400] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fec400] transition-colors"
+              className="p-1 rounded-md text-white/80 hover:text-[var(--docs-cambridge-gold,#fec400)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)] transition-colors"
             >
               <HiXMark aria-hidden="true" className="w-3.5 h-3.5" />
             </button>
@@ -300,7 +235,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <h3
             className={cn(
-              'font-extrabold tracking-tight text-[#1d2a57] dark:text-[#f8fafc] leading-snug',
+              'font-extrabold tracking-tight text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#f8fafc] leading-snug',
               compact ? 'text-[1.08rem]' : 'text-lg sm:text-[1.2rem]'
             )}
           >
@@ -310,7 +245,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             {entry.pos}
           </span>
           {entry.cefr && (
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase tracking-wider bg-[#1d2a57] text-[#fec400] dark:bg-[#fec400]/20 dark:text-[#fec400] border border-[#1d2a57]/20 dark:border-[#fec400]/35">
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase tracking-wider bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] dark:bg-[var(--docs-cambridge-gold,#fec400)]/20 dark:text-[var(--docs-cambridge-gold,#fec400)] border border-[var(--docs-cambridge-navy,#1d2a57)]/20 dark:border-[var(--docs-cambridge-gold,#fec400)]/35">
               {entry.cefr}
             </span>
           )}
@@ -332,17 +267,17 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             className={cn(
               'inline-flex items-center gap-1.5 min-h-7 px-2 py-1 rounded-lg border text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               speakingTarget === 'uk'
-                ? 'border-[#1d2a57] dark:border-[#fec400] bg-[#1d2a57]/10 dark:bg-[#fec400]/15 ring-1 ring-[#1d2a57]/40 dark:ring-[#fec400]/50'
-                : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] hover:border-[#1d2a57]/60 dark:hover:border-[#fec400]/60'
+                ? 'border-[var(--docs-cambridge-navy,#1d2a57)] dark:border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-navy,#1d2a57)]/10 dark:bg-[var(--docs-cambridge-gold,#fec400)]/15 ring-1 ring-[var(--docs-cambridge-navy,#1d2a57)]/40 dark:ring-[var(--docs-cambridge-gold,#fec400)]/50'
+                : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] hover:border-[var(--docs-cambridge-navy,#1d2a57)]/60 dark:hover:border-[var(--docs-cambridge-gold,#fec400)]/60'
             )}
           >
-            <span className="font-extrabold text-[10.5px] uppercase tracking-wider text-[#1d2a57] dark:text-[#93c5fd]">
+            <span className="font-extrabold text-[10.5px] uppercase tracking-wider text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]">
               UK
             </span>
             <HiSpeakerWave
               aria-hidden="true"
               className={cn(
-                'w-3.5 h-3.5 shrink-0 text-[#1d2a57] dark:text-[#93c5fd]',
+                'w-3.5 h-3.5 shrink-0 text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]',
                 speakingTarget === 'uk' && 'animate-pulse scale-110'
               )}
             />
@@ -392,14 +327,14 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             className={cn(
               'inline-flex items-center gap-1 min-h-7 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               speakingTarget === 'sentence'
-                ? 'border-[#fec400] bg-[#fec400]/20 text-[var(--docs-heading-fg)] ring-1 ring-[#fec400]/60'
+                ? 'border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-gold,#fec400)]/20 text-[var(--docs-heading-fg)] ring-1 ring-[var(--docs-cambridge-gold,#fec400)]/60'
                 : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] text-[var(--docs-body-fg)] hover:border-accent/60 hover:text-accent-text'
             )}
           >
             {speakingTarget === 'sentence' ? (
               <HiStop
                 aria-hidden="true"
-                className="w-3 h-3 text-amber-600 dark:text-[#fec400] animate-pulse"
+                className="w-3 h-3 text-amber-600 dark:text-[var(--docs-cambridge-gold,#fec400)] animate-pulse"
               />
             ) : (
               <HiPlay aria-hidden="true" className="w-3 h-3 shrink-0" />
@@ -419,7 +354,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
         </div>
 
         {/* Gold-Bordered Dictionary Example & In-Folder Quote */}
-        <div className="border-l-[3px] border-[#fec400] bg-[#fec400]/[0.07] dark:bg-[#fec400]/[0.05] rounded-r-xl px-3 py-2.5 space-y-2 mt-auto">
+        <div className="border-l-[3px] border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-gold,#fec400)]/[0.07] dark:bg-[var(--docs-cambridge-gold,#fec400)]/[0.05] rounded-r-xl px-3 py-2.5 space-y-2 mt-auto">
           <div className="space-y-0.5">
             <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)]">
               Dictionary Example
@@ -480,12 +415,12 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
           <button
             type="button"
             onClick={() => onViewInGlossary({ split: false })}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#1d2a57] text-white hover:bg-[#25366e] border border-[#fec400]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ml-auto"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--docs-cambridge-navy,#1d2a57)] text-white hover:brightness-110 border border-[var(--docs-cambridge-gold,#fec400)]/60 transition-[filter,border-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ml-auto"
           >
             <span>View in Folder Glossary</span>
             <HiArrowRight
               aria-hidden="true"
-              className="w-3 h-3 text-[#fec400]"
+              className="w-3 h-3 text-[var(--docs-cambridge-gold,#fec400)]"
             />
           </button>
         </div>

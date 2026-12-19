@@ -1,9 +1,12 @@
 import { createElement, type ReactElement } from 'react';
 import type { DocumentProps } from '@react-pdf/renderer';
+import { getTranslations, type Locale } from '@/app/i18n/settings';
+import type { ColorSchemeName } from '@/lib/color-schemes';
 import type { Translations } from '@/types';
 
 type RasterFit = 'cover' | 'contain';
 
+const SELFIE_ASSET_PATH = '/selfie.webp';
 const rasterizedAssetCache = new Map<string, Promise<string>>();
 
 async function rasterizeImageToPngDataUrl(
@@ -20,7 +23,7 @@ async function rasterizeImageToPngDataUrl(
       canvas.height = targetSize;
       const ctx = canvas.getContext('2d');
       if (!ctx) {
-        resolve(url);
+        resolve('');
         return;
       }
       ctx.fillStyle = '#ffffff';
@@ -87,14 +90,14 @@ async function prepareAssetMap(
 ): Promise<Record<string, string>> {
   const assetPaths = Array.from(
     new Set([
-      '/selfie.png',
+      SELFIE_ASSET_PATH,
       '/logo/school.png',
       ...Object.values(translations.experience.company).map((c) => c.logoUrl),
     ])
   );
   const entries = await Promise.all(
     assetPaths.map(async (p) => {
-      const isSelfie = p === '/selfie.png';
+      const isSelfie = p === SELFIE_ASSET_PATH;
       const size = isSelfie ? 280 : 128;
       const fit: RasterFit = isSelfie ? 'cover' : 'contain';
       const dataUrl = await getRasterizedAsset(p, size, fit);
@@ -104,22 +107,13 @@ async function prepareAssetMap(
   return Object.fromEntries(entries);
 }
 
-async function loadLocaleTranslations(locale: string): Promise<Translations> {
-  return locale === 'zh'
-    ? (await import('@/app/i18n/locales/zh.json')).default
-    : (await import('@/app/i18n/locales/en.json')).default;
-}
-
 export async function exportResumePdf(
-  locale: string,
-  schemeName: string,
-  translationsOverride?: Translations
+  locale: Locale,
+  schemeName: ColorSchemeName
 ): Promise<void> {
   const [translations, { pdf }, { ResumePdfDocument, registerResumeFonts }] =
     await Promise.all([
-      translationsOverride
-        ? Promise.resolve(translationsOverride)
-        : loadLocaleTranslations(locale),
+      getTranslations(locale),
       import('@react-pdf/renderer'),
       import('./ResumePdfDocument'),
     ]);

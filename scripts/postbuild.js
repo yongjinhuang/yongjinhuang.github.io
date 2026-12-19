@@ -37,7 +37,12 @@ function patchHtmlLangFile(filePath, lang) {
     );
     return;
   }
-  const updated = html.replace(HTML_LANG_EN_RE, `<html$1lang="${lang}">`);
+  const updated = html.replace(HTML_LANG_EN_RE, `<html$1lang="${lang}"`);
+  if (/<html[^>]*>\s+class=/i.test(updated)) {
+    throw new Error(
+      `postbuild: malformed <html> tag produced while patching ${filePath}`
+    );
+  }
   if (updated !== html) {
     fs.writeFileSync(filePath, updated);
   }

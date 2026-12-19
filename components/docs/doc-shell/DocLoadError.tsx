@@ -1,6 +1,37 @@
 'use client';
 
 import { HiArrowPath } from 'react-icons/hi2';
+import { cn } from '@/lib/utils';
+
+export interface DocLoadingSkeletonProps {
+  readonly label?: string;
+  readonly className?: string;
+}
+
+export function DocLoadingSkeleton({
+  label = 'Loading document…',
+  className,
+}: DocLoadingSkeletonProps) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn(
+        'max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-10 space-y-4 animate-pulse',
+        className
+      )}
+    >
+      <div className="h-3 w-32 rounded bg-[var(--docs-border)]/70" />
+      <div className="h-7 w-2/3 rounded-lg bg-[var(--docs-border)]/70" />
+      <div className="space-y-2.5 pt-4">
+        <div className="h-3.5 w-full rounded bg-[var(--docs-border)]/50" />
+        <div className="h-3.5 w-11/12 rounded bg-[var(--docs-border)]/50" />
+        <div className="h-3.5 w-4/5 rounded bg-[var(--docs-border)]/50" />
+      </div>
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
 
 export interface DocLoadErrorProps {
   readonly title?: string;
@@ -23,7 +54,7 @@ export function DocLoadError({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-[var(--accent-foreground,#000)] hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
         >
           <HiArrowPath aria-hidden="true" className="w-3.5 h-3.5" />
           Retry

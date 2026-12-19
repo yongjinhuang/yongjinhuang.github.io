@@ -4,14 +4,10 @@ import type {
   CompactCategoryWire,
   CompactFileWire,
   CompactSearchEntryWire,
-  DocFileKind,
   FolderGlossary,
-  InterviewFile,
   InterviewFileMeta,
-  InterviewCategory,
   InterviewMetaCategory,
   SearchHeadingTuple,
-  SearchIndexEntry,
   VaultInfo,
   VaultManifestPayload,
   VaultSearchShardPayload,
@@ -23,6 +19,9 @@ import {
   extractHtmlTitle,
   extractHtmlHeadings,
   extractHtmlPlainText,
+  parseMarkdownHeadings,
+  resolveCanonicalDocFilename,
+  resolveCanonicalDocPublicPath,
 } from './markdown-utils';
 import {
   extractGlossarySearchData,
@@ -36,7 +35,8 @@ import {
 
 const VAULTS_DIR = path.join(process.cwd(), 'public', 'vaults');
 
-interface ServerVaultFile extends InterviewFile {
+interface ServerVaultFile extends InterviewFileMeta {
+  readonly content: string;
   readonly parsedGlossary?: FolderGlossary;
 }
 
@@ -61,11 +61,10 @@ function extractTitle(
   if (isHtml) {
     return extractHtmlTitle(content, fallback);
   }
-  const match = content.match(/^#\s+(.+)$/m);
-  if (match) {
-    return match[1].trim();
-  }
-  return fallback;
+  const h1 = parseMarkdownHeadings(content).find(
+    (heading) => heading.level === 1 && heading.text.length > 0
+  );
+  return h1?.text ?? fallback;
 }
 
 function readMarkdownFiles(
@@ -319,16 +318,6 @@ export function getAvailableVaults(): readonly VaultInfo[] {
   }
 }
 
-export function getVaultFiles(vaultName: string): readonly InterviewFile[] {
-  return getServerVaultFiles(vaultName);
-}
-
-export function getVaultCategories(
-  vaultName: string
-): readonly InterviewCategory[] {
-  return getServerVaultCategories(vaultName);
-}
-
 export function getVaultMetadataCategories(
   vaultName: string
 ): readonly InterviewMetaCategory[] {
@@ -353,19 +342,6 @@ export function getDocContent(vaultName: string, slug: string): string | null {
   return files.find((f) => f.slug === slug)?.content ?? null;
 }
 
-function getCanonicalFilename(
-  category: string,
-  slug: string,
-  kind: DocFileKind
-): string {
-  const prefix = `${category}/`;
-  const slugBase = slug.startsWith(prefix)
-    ? slug.slice(prefix.length)
-    : (slug.split('/').pop() ?? slug);
-  if (kind === 'glossary') return 'glossary.json';
-  return kind === 'html' ? `${slugBase}.html` : `${slugBase}.md`;
-}
-
 export function buildVaultManifest(vaultName: string): VaultManifestPayload {
   const categories = getServerVaultCategories(vaultName);
   return {
@@ -376,17 +352,18 @@ export function buildVaultManifest(vaultName: string): VaultManifestPayload {
       files: cat.files.map((f): CompactFileWire => {
         const kindCode =
           f.kind === 'html' ? 'h' : f.kind === 'glossary' ? 'g' : undefined;
-        const canonicalFilename = getCanonicalFilename(
+        const canonicalFilename = resolveCanonicalDocFilename(
           cat.name,
           f.slug,
           f.kind
         );
         const filenameOverride =
           f.filename !== canonicalFilename ? f.filename : undefined;
-        const canonicalPublicPath =
-          cat.name === vaultName
-            ? `/vaults/${vaultName}/${f.filename}`
-            : `/vaults/${vaultName}/${cat.name}/${f.filename}`;
+        const canonicalPublicPath = resolveCanonicalDocPublicPath(
+          vaultName,
+          cat.name,
+          f.filename
+        );
         const publicPathOverride =
           f.publicPath !== canonicalPublicPath ? f.publicPath : undefined;
 
@@ -461,57 +438,4 @@ export function buildVaultSearchShard(
     categoryLabels,
     entries,
   };
-}
-
-export function buildSearchIndex(): readonly SearchIndexEntry[] {
-  const vaults = getAvailableVaults();
-  const entries: SearchIndexEntry[] = [];
-
-  for (const vault of vaults) {
-    const categories = getServerVaultCategories(vault.name);
-    for (const cat of categories) {
-      for (const file of cat.files) {
-        if (file.kind === 'glossary') {
-          const parsedGlossary =
-            file.parsedGlossary ?? parseFolderGlossary(file.content, cat.name);
-          const glossarySearch = parsedGlossary
-            ? extractGlossarySearchData(parsedGlossary)
-            : { headings: [], text: '' };
-          entries.push({
-            vault: vault.name,
-            vaultLabel: vault.label,
-            category: cat.name,
-            categoryLabel: cat.label,
-            slug: file.slug,
-            title: file.title,
-            publicPath: file.publicPath,
-            kind: file.kind,
-            headings: glossarySearch.headings,
-            text: glossarySearch.text,
-          });
-          continue;
-        }
-
-        const isHtml = file.kind === 'html';
-        entries.push({
-          vault: vault.name,
-          vaultLabel: vault.label,
-          category: cat.name,
-          categoryLabel: cat.label,
-          slug: file.slug,
-          title: file.title,
-          publicPath: file.publicPath,
-          kind: file.kind,
-          headings: isHtml
-            ? extractHtmlHeadings(file.content)
-            : extractHeadings(file.content),
-          text: isHtml
-            ? extractHtmlPlainText(file.content)
-            : extractSearchablePlainText(file.content),
-        });
-      }
-    }
-  }
-
-  return entries;
 }

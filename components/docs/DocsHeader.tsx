@@ -17,21 +17,21 @@ import {
   HiCheck,
   HiSpeakerWave,
   HiArrowsPointingOut,
-  HiArrowsPointingIn,
   HiQuestionMarkCircle,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import { PORTFOLIO_LOCALE_STORAGE_KEY } from '@/app/i18n/settings';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
 import { CODE_THEMES, type CodeThemeId } from '@/lib/docs/code-themes';
 import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 import {
-  FONT_SIZE_ORDER,
+  FONT_OPTIONS,
   FONT_SIZE_META,
-  ReaderAppearancePicker,
+  FONT_SIZE_ORDER,
+  PAPER_OPTIONS,
   type ReaderAppearancePrefs,
-  type ReaderFontFamily,
-  type ReaderPaperTheme,
-} from './ReaderAppearancePicker';
+} from '@/lib/docs/reader-appearance';
+import { ReaderAppearancePicker } from './ReaderAppearancePicker';
 import { VaultIconGlyph } from './VaultPicker';
 
 interface DocsHeaderProps {
@@ -41,7 +41,6 @@ interface DocsHeaderProps {
   readonly onToggleLeftPanel: () => void;
   readonly rightPanelOpen: boolean;
   readonly onToggleRightPanel: () => void;
-  readonly zenMode: boolean;
   readonly onToggleZenMode: () => void;
   readonly activeVaultName: string;
   readonly activeVaultLabel: string;
@@ -67,7 +66,6 @@ export const DocsHeader = memo(function DocsHeader({
   onToggleLeftPanel,
   rightPanelOpen,
   onToggleRightPanel,
-  zenMode,
   onToggleZenMode,
   activeVaultName,
   activeVaultLabel,
@@ -93,7 +91,7 @@ export const DocsHeader = memo(function DocsHeader({
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem('portfolio-locale');
+      const saved = window.localStorage.getItem(PORTFOLIO_LOCALE_STORAGE_KEY);
       if (saved === 'zh' || saved === 'en') {
         setPortfolioHref(`/${saved}`);
         return;
@@ -111,6 +109,7 @@ export const DocsHeader = memo(function DocsHeader({
     containerRef: mobileMenuRef,
     triggerRef: mobileMenuTriggerRef,
     onClose: handleCloseMobileMenu,
+    stopEscapePropagation: true,
   });
 
   return (
@@ -283,23 +282,11 @@ export const DocsHeader = memo(function DocsHeader({
           <button
             type="button"
             onClick={onToggleZenMode}
-            aria-pressed={zenMode}
-            aria-label={
-              zenMode ? 'Exit Zen focus mode' : 'Enter Zen focus mode'
-            }
-            title={zenMode ? 'Exit Zen Focus (\\)' : 'Zen Focus Mode (\\)'}
-            className={cn(
-              'hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
-              zenMode
-                ? 'bg-accent/15 text-accent-text'
-                : 'text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5'
-            )}
+            aria-label="Enter Zen focus mode"
+            title="Zen Focus Mode (\)"
+            className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           >
-            {zenMode ? (
-              <HiArrowsPointingIn aria-hidden="true" className="w-4 h-4" />
-            ) : (
-              <HiArrowsPointingOut aria-hidden="true" className="w-4 h-4" />
-            )}
+            <HiArrowsPointingOut aria-hidden="true" className="w-4 h-4" />
           </button>
 
           <button
@@ -338,7 +325,7 @@ export const DocsHeader = memo(function DocsHeader({
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-haspopup="menu"
+            aria-haspopup="dialog"
             aria-label="More reading options"
             className="w-10 h-10 rounded-lg inline-flex items-center justify-center bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           >
@@ -347,7 +334,7 @@ export const DocsHeader = memo(function DocsHeader({
 
           {mobileMenuOpen && (
             <div
-              role="menu"
+              role="dialog"
               aria-label="Reading options"
               className="absolute right-0 top-11 w-68 max-w-[calc(100vw-1.25rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl p-3 z-50 space-y-2.5"
             >
@@ -372,62 +359,62 @@ export const DocsHeader = memo(function DocsHeader({
                   Typeface & Size
                 </div>
                 <div className="grid grid-cols-3 gap-1">
-                  {(['sans', 'serif', 'mono'] as const).map(
-                    (fam: ReaderFontFamily) => (
-                      <button
-                        key={fam}
-                        type="button"
-                        onClick={() => onAppearanceChange({ fontFamily: fam })}
-                        className={cn(
-                          'py-1.5 rounded-lg text-xs font-semibold border capitalize',
-                          appearance.fontFamily === fam
-                            ? 'border-accent bg-accent/10 text-accent-text'
-                            : 'border-[var(--docs-border)] text-[var(--docs-body-fg)]'
-                        )}
-                      >
-                        {fam}
-                      </button>
-                    )
-                  )}
-                </div>
-                <div className="grid grid-cols-4 gap-1">
-                  {FONT_SIZE_ORDER.map((sz, i) => (
+                  {FONT_OPTIONS.map((opt) => (
                     <button
-                      key={sz}
+                      key={opt.id}
                       type="button"
-                      onClick={() => onAppearanceChange({ fontSize: sz })}
+                      aria-pressed={appearance.fontFamily === opt.id}
+                      onClick={() => onAppearanceChange({ fontFamily: opt.id })}
                       className={cn(
-                        'py-1 rounded-md text-[11px] font-mono font-semibold border',
-                        appearance.fontSize === sz
-                          ? 'bg-accent text-[var(--accent-foreground,#000)] border-accent'
-                          : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
+                        'py-1.5 rounded-lg text-xs font-semibold border',
+                        appearance.fontFamily === opt.id
+                          ? 'border-accent bg-accent/10 text-accent-text'
+                          : 'border-[var(--docs-border)] text-[var(--docs-body-fg)]'
                       )}
-                      title={FONT_SIZE_META[sz].label}
                     >
-                      {i === 0 ? 'S' : i === 1 ? 'M' : i === 2 ? 'L' : 'XL'}
+                      {opt.label}
                     </button>
                   ))}
                 </div>
                 <div className="grid grid-cols-4 gap-1">
-                  {(['auto', 'sepia', 'dusk', 'oled'] as const).map(
-                    (paper: ReaderPaperTheme) => (
-                      <button
-                        key={paper}
-                        type="button"
-                        onClick={() =>
-                          onAppearanceChange({ paperTheme: paper })
-                        }
-                        className={cn(
-                          'py-1 rounded-md text-[10.5px] font-medium border capitalize',
-                          appearance.paperTheme === paper
-                            ? 'border-accent bg-accent/10 text-accent-text font-semibold'
-                            : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
-                        )}
-                      >
-                        {paper === 'auto' ? 'Studio' : paper}
-                      </button>
-                    )
-                  )}
+                  {FONT_SIZE_ORDER.map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      aria-label={`Set font size to ${FONT_SIZE_META[sz].label}`}
+                      aria-pressed={appearance.fontSize === sz}
+                      onClick={() => onAppearanceChange({ fontSize: sz })}
+                      className={cn(
+                        'py-1 rounded-md text-[11px] font-mono font-semibold border',
+                        appearance.fontSize === sz
+                          ? 'bg-accent text-accent-foreground border-accent'
+                          : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
+                      )}
+                      title={FONT_SIZE_META[sz].label}
+                    >
+                      {FONT_SIZE_META[sz].shortLabel}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-4 gap-1">
+                  {PAPER_OPTIONS.map((paper) => (
+                    <button
+                      key={paper.id}
+                      type="button"
+                      aria-pressed={appearance.paperTheme === paper.id}
+                      onClick={() =>
+                        onAppearanceChange({ paperTheme: paper.id })
+                      }
+                      className={cn(
+                        'py-1 rounded-md text-[10.5px] font-medium border',
+                        appearance.paperTheme === paper.id
+                          ? 'border-accent bg-accent/10 text-accent-text font-semibold'
+                          : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
+                      )}
+                    >
+                      {paper.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -436,8 +423,7 @@ export const DocsHeader = memo(function DocsHeader({
               <div className="space-y-0.5">
                 <button
                   type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={audioOpen}
+                  aria-pressed={audioOpen}
                   onClick={() => {
                     onToggleAudio();
                     setMobileMenuOpen(false);
@@ -461,8 +447,7 @@ export const DocsHeader = memo(function DocsHeader({
 
                 <button
                   type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={codeWrap}
+                  aria-pressed={codeWrap}
                   onClick={() => {
                     onToggleCodeWrap();
                     setMobileMenuOpen(false);
@@ -486,7 +471,6 @@ export const DocsHeader = memo(function DocsHeader({
 
                 <button
                   type="button"
-                  role="menuitem"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onExportPdf();

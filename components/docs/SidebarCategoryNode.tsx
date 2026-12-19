@@ -26,7 +26,7 @@ import {
 } from '@/lib/docs/hooks/useSidebarTooltip';
 import { SidebarItem } from './SidebarItem';
 
-export interface SidebarCategoryNodeProps {
+interface SidebarCategoryNodeProps {
   readonly category: InterviewMetaCategory;
   readonly section: 'pinned' | 'main';
   readonly instanceId: string;

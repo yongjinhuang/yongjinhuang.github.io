@@ -1,7 +1,6 @@
 export type DocFileKind = 'markdown' | 'html' | 'glossary';
 
-export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-export type CefrLevel = (typeof CEFR_LEVELS)[number];
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
 export interface GlossaryEntry {
   readonly id: string;
@@ -44,20 +43,10 @@ export interface InterviewFileMeta {
   readonly kind: DocFileKind;
 }
 
-export interface InterviewFile extends InterviewFileMeta {
-  readonly content: string;
-}
-
 export interface InterviewMetaCategory {
   readonly name: string;
   readonly label: string;
   readonly files: readonly InterviewFileMeta[];
-}
-
-export interface InterviewCategory {
-  readonly name: string;
-  readonly label: string;
-  readonly files: readonly InterviewFile[];
 }
 
 export interface VaultMetaData {
@@ -104,25 +93,6 @@ export interface VaultSearchShardPayload {
   readonly entries: readonly CompactSearchEntryWire[];
 }
 
-export interface SearchHeadingItem {
-  readonly level: number;
-  readonly text: string;
-  readonly slug: string;
-}
-
-export interface SearchIndexEntry {
-  readonly vault: string;
-  readonly vaultLabel: string;
-  readonly category: string;
-  readonly categoryLabel: string;
-  readonly slug: string;
-  readonly title: string;
-  readonly publicPath: string;
-  readonly kind?: DocFileKind;
-  readonly headings: readonly SearchHeadingItem[];
-  readonly text: string;
-}
-
 export interface PreprocessedHeadingRecord {
   readonly text: string;
   readonly lowerText: string;
@@ -152,4 +122,13 @@ export interface RecentDocEntry {
   readonly categoryLabel: string;
   readonly slug: string;
   readonly title: string;
+}
+
+export interface SidebarTooltipData {
+  readonly id: string;
+  readonly title: string;
+  readonly highlightTokens?: readonly string[];
+  readonly subtitle?: string;
+  readonly anchorCenterY: number;
+  readonly sidebarRight: number;
 }

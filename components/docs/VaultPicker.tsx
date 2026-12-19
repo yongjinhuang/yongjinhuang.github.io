@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils';
 import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 import type { VaultInfo } from '@/types';
 
-export const VAULT_ICONS: Record<string, IconType> = {
+const VAULT_ICONS: Record<string, IconType> = {
   interviews: HiAcademicCap,
   'mental-model': HiCubeTransparent,
   'ai-agents': HiCpuChip,
@@ -77,8 +77,6 @@ export const VaultPicker = memo(function VaultPicker({
   });
 
   const activeVault = vaults.find((v) => v.name === currentVault) ?? vaults[0];
-  const ActiveIcon =
-    (activeVault ? VAULT_ICONS[activeVault.name] : undefined) ?? HiArchiveBox;
   const activeCount = activeVault ? vaultDocCounts?.[activeVault.name] : null;
 
   const focusOptionAt = (idx: number) => {
@@ -137,7 +135,10 @@ export const VaultPicker = memo(function VaultPicker({
           aria-hidden="true"
           className="w-6 h-6 rounded-lg bg-accent/15 text-accent-text border border-accent/30 flex items-center justify-center shrink-0"
         >
-          <ActiveIcon className="w-3.5 h-3.5" />
+          <VaultIconGlyph
+            vaultName={activeVault?.name}
+            className="w-3.5 h-3.5"
+          />
         </span>
 
         <span className="flex-1 min-w-0">
@@ -170,7 +171,6 @@ export const VaultPicker = memo(function VaultPicker({
           <div className="space-y-0.5">
             {vaults.map((v, idx) => {
               const isSelected = v.name === currentVault;
-              const Icon = VAULT_ICONS[v.name] ?? HiArchiveBox;
               const count = vaultDocCounts?.[v.name];
 
               return (
@@ -214,11 +214,14 @@ export const VaultPicker = memo(function VaultPicker({
                     className={cn(
                       'w-6 h-6 rounded-md flex items-center justify-center shrink-0 border transition-colors',
                       isSelected
-                        ? 'bg-accent text-[var(--accent-foreground,#000)] border-black/20 dark:border-white/25'
+                        ? 'bg-accent text-accent-foreground border-black/20 dark:border-white/25'
                         : 'bg-black/[0.04] dark:bg-white/5 text-[var(--docs-muted-fg)] border-[var(--docs-border)]'
                     )}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <VaultIconGlyph
+                      vaultName={v.name}
+                      className="w-3.5 h-3.5"
+                    />
                   </span>
 
                   <span className="flex-1 truncate">{v.label}</span>

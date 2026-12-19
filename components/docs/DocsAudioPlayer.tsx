@@ -19,12 +19,12 @@ import { cn } from '@/lib/utils';
 import {
   DOCS_STORAGE_KEYS,
   KOKORO_VOICES,
-  LruCache,
   extractSpeechSegments,
   findBestSpeechSegmentIndex,
   registerWarmKokoroSynthesizer,
   type KokoroVoiceId,
 } from '@/lib/docs';
+import { LruCache } from '@/lib/docs/lru-cache';
 import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 
 type TtsEngine = 'kokoro' | 'browser';
@@ -55,30 +55,17 @@ let activePlayerBusy = false;
 let shortClipRequestCounter = 0;
 const pendingWorkerRequests = new Map<string, PendingRequest>();
 const workerListeners = new Set<(msg: Record<string, unknown>) => void>();
-const shortClipCache = new Map<string, string>();
+const shortClipCache = new LruCache<string, string>(
+  SHORT_CLIP_CACHE_MAX,
+  (_key, url) => {
+    if (url) {
+      URL.revokeObjectURL(url);
+    }
+  }
+);
 const shortClipInflight = new Map<string, Promise<string | null>>();
 
-function setShortClipCacheEntry(key: string, blobUrl: string): void {
-  const existing = shortClipCache.get(key);
-  if (existing) {
-    shortClipCache.delete(key);
-    if (existing !== blobUrl) {
-      URL.revokeObjectURL(existing);
-    }
-  }
-  while (shortClipCache.size >= SHORT_CLIP_CACHE_MAX) {
-    const oldestKey = shortClipCache.keys().next().value;
-    if (typeof oldestKey !== 'string') break;
-    const oldestUrl = shortClipCache.get(oldestKey);
-    shortClipCache.delete(oldestKey);
-    if (oldestUrl) {
-      URL.revokeObjectURL(oldestUrl);
-    }
-  }
-  shortClipCache.set(key, blobUrl);
-}
-
-export async function synthesizeKokoroShortClip(
+async function synthesizeKokoroShortClip(
   text: string,
   voice: KokoroVoiceId
 ): Promise<string | null> {
@@ -91,8 +78,6 @@ export async function synthesizeKokoroShortClip(
   const cacheKey = `${voice}:${trimmed}`;
   const cached = shortClipCache.get(cacheKey);
   if (cached) {
-    shortClipCache.delete(cacheKey);
-    shortClipCache.set(cacheKey, cached);
     return cached;
   }
 
@@ -103,7 +88,6 @@ export async function synthesizeKokoroShortClip(
   const sessionId = workerSessionCounter;
   shortClipRequestCounter += 1;
   const requestId = `glossary:${sessionId}:${shortClipRequestCounter}:${Math.random().toString(36).slice(2, 8)}`;
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   const promise = new Promise<string>((resolve, reject) => {
     pendingWorkerRequests.set(requestId, { resolve, reject });
@@ -113,12 +97,11 @@ export async function synthesizeKokoroShortClip(
       sessionId,
       text: trimmed,
       voice,
-      preferCompact: isMobile,
     });
   })
     .then((blobUrl) => {
       if (!blobUrl) return null;
-      setShortClipCacheEntry(cacheKey, blobUrl);
+      shortClipCache.set(cacheKey, blobUrl);
       return activePlayerBusy ? null : blobUrl;
     })
     .catch(() => null)
@@ -283,6 +266,7 @@ export function DocsAudioPlayer({
   const settingsRef = useRef<HTMLDivElement>(null);
   const settingsTriggerRef = useRef<HTMLButtonElement>(null);
   const chunkBlobUrlsRef = useRef<LruCache<string, string> | null>(null);
+  const deferredRevokeUrlsRef = useRef<Set<string>>(new Set());
   const inflightChunksRef = useRef<Map<string, Promise<string>>>(new Map());
   const mountedRef = useRef(true);
   const cacheGenerationRef = useRef(0);
@@ -294,22 +278,60 @@ export function DocsAudioPlayer({
   const playNextRef = useRef<((idx: number) => Promise<void>) | null>(null);
   const handledSeekIdRef = useRef<number>(0);
 
+  const revokeDeferredUrls = useCallback((keepUrl?: string) => {
+    if (deferredRevokeUrlsRef.current.size === 0) return;
+    for (const url of Array.from(deferredRevokeUrlsRef.current)) {
+      if (keepUrl && url === keepUrl) continue;
+      URL.revokeObjectURL(url);
+      deferredRevokeUrlsRef.current.delete(url);
+    }
+  }, []);
+
+  const cleanupAudioElement = useCallback((audio: HTMLAudioElement) => {
+    audio.pause();
+    audio.onended = null;
+    audio.onerror = null;
+    audio.removeAttribute('src');
+    audio.load();
+  }, []);
+
+  const setAudioElement = useCallback(
+    (el: HTMLAudioElement | null) => {
+      audioRef.current = el;
+      if (!el) return;
+      return () => {
+        cleanupAudioElement(el);
+        if (audioRef.current === el) {
+          audioRef.current = null;
+        }
+      };
+    },
+    [cleanupAudioElement]
+  );
+
+  const resetAudioElement = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      cleanupAudioElement(audio);
+    }
+    revokeDeferredUrls();
+  }, [cleanupAudioElement, revokeDeferredUrls]);
+
   const getChunkBlobCache = useCallback(() => {
     if (!chunkBlobUrlsRef.current) {
       chunkBlobUrlsRef.current = new LruCache<string, string>(
         CHUNK_BLOB_CACHE_MAX,
         (_key, url) => {
-          if (url && url !== audioRef.current?.src) {
+          if (!url) return;
+          if (url === audioRef.current?.src) {
+            deferredRevokeUrlsRef.current.add(url);
+          } else {
             URL.revokeObjectURL(url);
           }
         }
       );
     }
     return chunkBlobUrlsRef.current;
-  }, []);
-
-  useEffect(() => {
-    registerWarmKokoroSynthesizer(synthesizeKokoroShortClip);
   }, []);
 
   useEffect(() => {
@@ -387,6 +409,11 @@ export function DocsAudioPlayer({
 
   const stopPlayback = useCallback(() => {
     const wasPlayerActive = playerActiveRef.current || activePlayerBusy;
+    const speechActive =
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window &&
+      (window.speechSynthesis.speaking || window.speechSynthesis.paused);
+
     playerActiveRef.current = false;
     activePlayerBusy = false;
     playTokenRef.current += 1;
@@ -407,20 +434,22 @@ export function DocsAudioPlayer({
           sessionId: sessionIdRef.current,
         });
       }
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
     } else {
       sessionIdRef.current = workerSessionCounter;
     }
 
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.removeAttribute('src');
+    if (
+      (wasPlayerActive || speechActive) &&
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window
+    ) {
+      window.speechSynthesis.cancel();
     }
+
+    resetAudioElement();
     setIsPlaying(false);
     setIsSynthesizing(false);
-  }, []);
+  }, [resetAudioElement]);
 
   const pausePlayback = useCallback(() => {
     activePlayerBusy = false;
@@ -501,23 +530,24 @@ export function DocsAudioPlayer({
     };
   }, [isOpen, engine]);
 
-  // Reset state when switching documents
-  useEffect(() => {
+  const resetPlayerSession = useCallback(() => {
     stopPlayback();
     revokeAllCachedUrls();
     setCurrentIndex(0);
     setErrorMsg(null);
-  }, [docKey, stopPlayback, revokeAllCachedUrls]);
+  }, [stopPlayback, revokeAllCachedUrls]);
+
+  // Reset state when switching documents
+  useEffect(() => {
+    resetPlayerSession();
+  }, [docKey, resetPlayerSession]);
 
   // Stop playback cleanly when closing the audio bar
   useEffect(() => {
     if (!isOpen) {
-      stopPlayback();
-      revokeAllCachedUrls();
-      setCurrentIndex(0);
-      setErrorMsg(null);
+      resetPlayerSession();
     }
-  }, [isOpen, stopPlayback, revokeAllCachedUrls]);
+  }, [isOpen, resetPlayerSession]);
 
   // Update HTMLAudioElement playbackRate live when speed changes
   useEffect(() => {
@@ -543,8 +573,9 @@ export function DocsAudioPlayer({
       mountedRef.current = false;
       stopPlayback();
       revokeAllCachedUrls();
+      revokeDeferredUrls();
     };
-  }, [stopPlayback, revokeAllCachedUrls]);
+  }, [stopPlayback, revokeAllCachedUrls, revokeDeferredUrls]);
 
   const synthesizeKokoroChunk = useCallback(
     (segIdx: number): Promise<string> => {
@@ -560,7 +591,6 @@ export function DocsAudioPlayer({
       if (inflight) return inflight;
 
       const worker = getOrCreateKokoroWorker();
-      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
       const requestId = `${sessionIdRef.current}:${cacheKey}:${Math.random().toString(36).slice(2, 8)}`;
       const gen = cacheGenerationRef.current;
 
@@ -572,7 +602,6 @@ export function DocsAudioPlayer({
           sessionId: sessionIdRef.current,
           text: seg.kokoroText,
           voice,
-          preferCompact: isMobile,
         });
       })
         .then((blobUrl) => {
@@ -649,8 +678,11 @@ export function DocsAudioPlayer({
       }
 
       if (useBrowserForSegment) {
+        resetAudioElement();
         setIsSynthesizing(false);
         if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+          playerActiveRef.current = false;
+          activePlayerBusy = false;
           setErrorMsg('Speech synthesis is not supported in this browser.');
           setIsPlaying(false);
           return;
@@ -665,11 +697,15 @@ export function DocsAudioPlayer({
           if (idx + 1 < segments.length) {
             void playNextRef.current?.(idx + 1);
           } else {
+            playerActiveRef.current = false;
+            activePlayerBusy = false;
             setIsPlaying(false);
           }
         };
         utterance.onerror = () => {
           if (playTokenRef.current !== myToken) return;
+          playerActiveRef.current = false;
+          activePlayerBusy = false;
           setIsPlaying(false);
         };
         window.speechSynthesis.speak(utterance);
@@ -686,26 +722,38 @@ export function DocsAudioPlayer({
           if (idx + 1 < segments.length) {
             void playNextRef.current?.(idx + 1);
           } else {
+            playerActiveRef.current = false;
+            activePlayerBusy = false;
             setIsPlaying(false);
           }
           return;
         }
 
         const audio = audioRef.current;
-        if (!audio) return;
+        if (!audio) {
+          playerActiveRef.current = false;
+          activePlayerBusy = false;
+          setIsPlaying(false);
+          return;
+        }
         audio.src = blobUrl;
+        revokeDeferredUrls(blobUrl);
         audio.playbackRate = speedRef.current;
         audio.onended = () => {
           if (playTokenRef.current !== myToken) return;
           if (idx + 1 < segments.length) {
             void playNextRef.current?.(idx + 1);
           } else {
+            playerActiveRef.current = false;
+            activePlayerBusy = false;
             setIsPlaying(false);
           }
         };
         await audio.play();
       } catch (err) {
         if (playTokenRef.current !== myToken) return;
+        playerActiveRef.current = false;
+        activePlayerBusy = false;
         setIsSynthesizing(false);
         setIsPlaying(false);
         setErrorMsg(
@@ -715,7 +763,14 @@ export function DocsAudioPlayer({
         );
       }
     },
-    [segments, engine, stopPlayback, synthesizeKokoroChunk]
+    [
+      segments,
+      engine,
+      stopPlayback,
+      resetAudioElement,
+      revokeDeferredUrls,
+      synthesizeKokoroChunk,
+    ]
   );
 
   useEffect(() => {
@@ -805,10 +860,33 @@ export function DocsAudioPlayer({
     void playFromIndex(currentIndex);
   }, [isPlaying, currentIndex, pausePlayback, playFromIndex]);
 
-  // Integrate OS / Lock Screen MediaSession controls
+  const currentIndexRef = useRef(currentIndex);
+  const isPlayingRef = useRef(isPlaying);
+  const segmentsLengthRef = useRef(segments.length);
+  const togglePlayPauseRef = useRef(togglePlayPause);
+  const pausePlaybackRef = useRef(pausePlayback);
+
+  useEffect(() => {
+    currentIndexRef.current = currentIndex;
+    isPlayingRef.current = isPlaying;
+    segmentsLengthRef.current = segments.length;
+    togglePlayPauseRef.current = togglePlayPause;
+    pausePlaybackRef.current = pausePlayback;
+  }, [
+    currentIndex,
+    isPlaying,
+    segments.length,
+    togglePlayPause,
+    pausePlayback,
+  ]);
+
+  const hasMediaSession = isOpen && segments.length > 0;
+  const activeSectionTitle = segments[currentIndex]?.sectionTitle ?? '';
+
+  // Register stable OS / Lock Screen MediaSession action handlers once while active
   useEffect(() => {
     if (
-      !isOpen ||
+      !hasMediaSession ||
       typeof navigator === 'undefined' ||
       !('mediaSession' in navigator)
     ) {
@@ -816,23 +894,18 @@ export function DocsAudioPlayer({
     }
     const actions = ['play', 'pause', 'previoustrack', 'nexttrack'] as const;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: docTitle,
-        artist: vaultLabel,
-        album: 'Knowledge Base Audio Reader',
-      });
       navigator.mediaSession.setActionHandler('play', () => {
-        if (!isPlaying) togglePlayPause();
+        if (!isPlayingRef.current) togglePlayPauseRef.current();
       });
       navigator.mediaSession.setActionHandler('pause', () => {
-        pausePlayback();
+        pausePlaybackRef.current();
       });
       navigator.mediaSession.setActionHandler('previoustrack', () => {
-        void playFromIndex(Math.max(0, currentIndex - 1));
+        void playNextRef.current?.(Math.max(0, currentIndexRef.current - 1));
       });
       navigator.mediaSession.setActionHandler('nexttrack', () => {
-        if (currentIndex + 1 < segments.length) {
-          void playFromIndex(currentIndex + 1);
+        if (currentIndexRef.current + 1 < segmentsLengthRef.current) {
+          void playNextRef.current?.(currentIndexRef.current + 1);
         }
       });
     } catch {
@@ -845,21 +918,56 @@ export function DocsAudioPlayer({
           navigator.mediaSession.setActionHandler(action, null);
         }
         navigator.mediaSession.metadata = null;
+        navigator.mediaSession.playbackState = 'none';
       } catch {
         // Ignore MediaSession cleanup errors
       }
     };
-  }, [
-    isOpen,
-    isPlaying,
-    docTitle,
-    vaultLabel,
-    currentIndex,
-    segments.length,
-    playFromIndex,
-    pausePlayback,
-    togglePlayPause,
-  ]);
+  }, [hasMediaSession]);
+
+  // Update MediaMetadata only when doc or active section changes
+  useEffect(() => {
+    if (
+      !hasMediaSession ||
+      typeof navigator === 'undefined' ||
+      !('mediaSession' in navigator) ||
+      typeof MediaMetadata === 'undefined'
+    ) {
+      return;
+    }
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: activeSectionTitle
+          ? `${docTitle} — ${activeSectionTitle}`
+          : docTitle,
+        artist: vaultLabel,
+        album: 'Knowledge Base Audio Reader',
+      });
+    } catch {
+      // Ignore MediaSession metadata errors
+    }
+  }, [hasMediaSession, docTitle, vaultLabel, activeSectionTitle]);
+
+  // Sync MediaSession playbackState cleanly
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) {
+      return;
+    }
+    try {
+      if (!hasMediaSession) {
+        navigator.mediaSession.playbackState = 'none';
+      } else if (isPlaying) {
+        navigator.mediaSession.playbackState = 'playing';
+      } else {
+        navigator.mediaSession.playbackState =
+          pausedSegmentRef.current !== null || currentIndex > 0
+            ? 'paused'
+            : 'none';
+      }
+    } catch {
+      // Ignore MediaSession playbackState errors
+    }
+  }, [hasMediaSession, isPlaying, currentIndex]);
 
   if (!isOpen) return null;
 
@@ -899,7 +1007,7 @@ export function DocsAudioPlayer({
           : 'left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[min(36rem,calc(100%-2rem))]'
       )}
     >
-      <audio ref={audioRef} preload="auto" className="hidden" />
+      <audio ref={setAudioElement} preload="auto" className="hidden" />
 
       {/* Top Segment / Model Download Progress Bar */}
       <div className="h-1 w-full bg-black/[0.06] dark:bg-white/10 rounded-t-2xl overflow-hidden">
@@ -927,7 +1035,7 @@ export function DocsAudioPlayer({
             disabled={segments.length === 0}
             onClick={togglePlayPause}
             aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
-            className="h-7 px-2.5 rounded-lg inline-flex items-center justify-center gap-1 bg-accent text-[var(--accent-foreground,#000)] font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+            className="h-7 px-2.5 rounded-lg inline-flex items-center justify-center gap-1 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
           >
             {isSynthesizing ? (
               <span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" />
@@ -947,7 +1055,7 @@ export function DocsAudioPlayer({
             onClick={() => setMinimized(false)}
             aria-label="Expand audio player"
             title="Expand audio player"
-            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
           >
             <HiChevronUp aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -958,7 +1066,7 @@ export function DocsAudioPlayer({
               onClose();
             }}
             aria-label="Close audio player"
-            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
           >
             <HiXMark aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -1033,20 +1141,7 @@ export function DocsAudioPlayer({
                 if (isPlaying) {
                   void playFromIndex(nextIdx);
                 } else {
-                  playTokenRef.current += 1;
-                  pausedSegmentRef.current = null;
-                  if (audioRef.current) {
-                    audioRef.current.pause();
-                    audioRef.current.removeAttribute('src');
-                  }
-                  if (
-                    typeof window !== 'undefined' &&
-                    'speechSynthesis' in window &&
-                    (window.speechSynthesis.speaking ||
-                      window.speechSynthesis.paused)
-                  ) {
-                    window.speechSynthesis.cancel();
-                  }
+                  stopPlayback();
                   setCurrentIndex(nextIdx);
                 }
               }}
@@ -1065,7 +1160,7 @@ export function DocsAudioPlayer({
                 }
                 aria-label="Previous paragraph"
                 title="Previous paragraph"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors"
               >
                 <HiBackward aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1075,7 +1170,7 @@ export function DocsAudioPlayer({
                 disabled={segments.length === 0}
                 onClick={togglePlayPause}
                 aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
-                className="h-8 px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-[var(--accent-foreground,#000)] font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+                className="h-8 px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
               >
                 {isSynthesizing ? (
                   <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
@@ -1101,7 +1196,7 @@ export function DocsAudioPlayer({
                 }
                 aria-label="Next paragraph"
                 title="Next paragraph"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent disabled:opacity-35 transition-colors"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors"
               >
                 <HiForward aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1130,7 +1225,7 @@ export function DocsAudioPlayer({
                   'px-2 h-8 rounded-lg text-xs font-medium inline-flex items-center gap-1 transition-colors',
                   followAlong
                     ? 'bg-accent/15 text-accent-text font-semibold'
-                    : 'text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/10 hover:text-accent-text'
+                    : 'text-[var(--docs-muted-fg)] bg-[var(--docs-chrome-bg)] hover:text-accent-text'
                 )}
               >
                 <HiEye aria-hidden="true" className="w-3.5 h-3.5" />
@@ -1142,7 +1237,7 @@ export function DocsAudioPlayer({
                 onClick={cycleSpeed}
                 aria-label={`Playback speed ${speed}x`}
                 title="Change playback speed"
-                className="px-2 h-8 rounded-lg text-xs font-mono font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 hover:text-accent transition-colors tabular-nums"
+                className="px-2 h-8 rounded-lg text-xs font-mono font-semibold text-[var(--docs-muted-fg)] bg-[var(--docs-chrome-bg)] hover:text-accent-text transition-colors tabular-nums"
               >
                 {speed}x
               </button>
@@ -1159,8 +1254,8 @@ export function DocsAudioPlayer({
                   className={cn(
                     'w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors',
                     settingsOpen
-                      ? 'bg-accent/15 text-accent'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
+                      ? 'bg-accent/15 text-accent-text'
+                      : 'text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text'
                   )}
                 >
                   <HiAdjustmentsHorizontal
@@ -1170,8 +1265,8 @@ export function DocsAudioPlayer({
                 </button>
 
                 {settingsOpen && (
-                  <div className="absolute right-0 bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border-2 border-gray-200 dark:border-white/20 bg-white dark:bg-surface-dark shadow-2xl p-2.5 z-50 space-y-2">
-                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1">
+                  <div className="absolute right-0 bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-2.5 z-50 space-y-2">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)] px-1">
                       Speech Engine
                     </div>
                     <div className="grid grid-cols-2 gap-1">
@@ -1185,8 +1280,8 @@ export function DocsAudioPlayer({
                         className={cn(
                           'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
                           engine === 'kokoro'
-                            ? 'bg-accent text-[var(--accent-foreground,#000)]'
-                            : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                            ? 'bg-accent text-accent-foreground'
+                            : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] hover:text-[var(--docs-heading-fg)]'
                         )}
                       >
                         <div>Kokoro AI</div>
@@ -1204,8 +1299,8 @@ export function DocsAudioPlayer({
                         className={cn(
                           'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
                           engine === 'browser'
-                            ? 'bg-accent text-[var(--accent-foreground,#000)]'
-                            : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                            ? 'bg-accent text-accent-foreground'
+                            : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] hover:text-[var(--docs-heading-fg)]'
                         )}
                       >
                         <div>System TTS</div>
@@ -1217,8 +1312,8 @@ export function DocsAudioPlayer({
 
                     {engine === 'kokoro' && (
                       <>
-                        <div className="h-px bg-gray-200 dark:bg-white/10" />
-                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 px-1 flex items-center justify-between">
+                        <div className="h-px bg-[var(--docs-border)]" />
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)] px-1 flex items-center justify-between">
                           <span>Kokoro Neural Voice</span>
                           <HiSpeakerWave
                             aria-hidden="true"
@@ -1249,15 +1344,15 @@ export function DocsAudioPlayer({
                                 className={cn(
                                   'w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors',
                                   active
-                                    ? 'bg-accent/15 text-accent font-semibold'
-                                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5'
+                                    ? 'bg-accent/15 text-accent-text font-semibold'
+                                    : 'text-[var(--docs-body-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-[var(--docs-heading-fg)]'
                                 )}
                               >
                                 <span>{v.label}</span>
                                 {active && (
                                   <HiCheck
                                     aria-hidden="true"
-                                    className="w-3.5 h-3.5 text-accent"
+                                    className="w-3.5 h-3.5 text-accent-text"
                                   />
                                 )}
                               </button>
@@ -1275,7 +1370,7 @@ export function DocsAudioPlayer({
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize audio player"
                 title="Minimize to pill"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
               >
                 <HiChevronDown aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1288,7 +1383,7 @@ export function DocsAudioPlayer({
                 }}
                 aria-label="Close audio player"
                 title="Close audio player"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
               >
                 <HiXMark aria-hidden="true" className="w-4 h-4" />
               </button>

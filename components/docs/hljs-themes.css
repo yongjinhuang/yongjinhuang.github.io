@@ -1,8 +1,6 @@
 /* highlight.js base styles — padding & background are owned by CodeBlock container */
 pre code.hljs {
   display: block;
-  background: transparent;
-  padding: 0;
 }
 
 code.hljs {

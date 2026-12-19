@@ -1,31 +1,37 @@
 import Link from 'next/link';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
+import type { Locale } from '@/app/i18n/settings';
 import { IconButton } from '@/components/ui';
-import { formatFullName } from '@/lib/utils';
+import { buildSocialLinks, formatFullName } from '@/lib/utils';
 import { ContactLedger } from './ContactLedger';
 import { ResumeDownloadButton } from './ResumeDownloadButton';
 import type {
   IntroTranslations,
   DetailsTranslations,
   EducationTranslations,
-  Translations,
 } from '@/types';
+
+const SOCIAL_ICONS = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  leetcode: SiLeetcode,
+} as const;
 
 interface IntroProps {
   intro: IntroTranslations;
   details: DetailsTranslations;
   education: EducationTranslations;
-  translations?: Translations;
-  locale: string;
+  locale: Locale;
 }
 
 export function Intro({ intro, details, education, locale }: IntroProps) {
   const fullName = formatFullName(intro.name.first, intro.name.last);
+  const socialLinks = buildSocialLinks(intro.links);
 
   return (
     <section id="intro" className="scroll-mt-28">
-      <div className="glass-card glass-card-static rounded-xl p-5 sm:p-7 md:p-8">
+      <div className="glass-card rounded-xl p-5 sm:p-7 md:p-8">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 lg:gap-8">
           {/* Left: Editorial Dossier Typography + Actions */}
           <div className="flex-1 min-w-0 text-left">
@@ -59,31 +65,17 @@ export function Intro({ intro, details, education, locale }: IntroProps) {
               <div className="h-5 w-px bg-gray-200 dark:bg-white/10 mx-1 hidden sm:block" />
 
               <div className="flex items-center gap-2">
-                {[
-                  {
-                    icon: FaGithub,
-                    href: intro.links.github,
-                    label: 'GitHub',
-                  },
-                  {
-                    icon: FaLinkedin,
-                    href: intro.links.linkedin,
-                    label: 'LinkedIn',
-                  },
-                  {
-                    icon: SiLeetcode,
-                    href: intro.links.leetcode,
-                    label: 'LeetCode',
-                  },
-                ].map(({ icon: Icon, href, label }) => (
-                  <IconButton
-                    key={label}
-                    href={href}
-                    size="sm"
-                    icon={<Icon aria-hidden="true" className="text-base" />}
-                    aria-label={label}
-                  />
-                ))}
+                {socialLinks.map(({ key, href, label }) => {
+                  const Icon = SOCIAL_ICONS[key];
+                  return (
+                    <IconButton
+                      key={label}
+                      href={href}
+                      icon={<Icon aria-hidden="true" className="text-base" />}
+                      aria-label={label}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>

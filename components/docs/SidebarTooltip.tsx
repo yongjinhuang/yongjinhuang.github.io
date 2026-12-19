@@ -1,17 +1,10 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import type { SidebarTooltipData } from '@/types';
 import { highlightMatches } from '@/lib/docs';
-
-export interface SidebarTooltipData {
-  readonly id: string;
-  readonly title: string;
-  readonly highlightTokens?: readonly string[];
-  readonly subtitle?: string;
-  readonly anchorCenterY: number;
-  readonly sidebarRight: number;
-}
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 interface SidebarTooltipProps {
   readonly tooltip: SidebarTooltipData | null;
@@ -33,7 +26,7 @@ export function SidebarTooltip({
     readonly caretTop: number;
   } | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!tooltip || !cardRef.current) {
       setCoords(null);
       return;

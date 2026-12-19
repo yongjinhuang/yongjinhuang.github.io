@@ -7,7 +7,17 @@ export const i18n = {
 
 export type Locale = (typeof i18n)['locales'][number];
 
-export function isValidLocale(lang: string): lang is Locale {
+export const PORTFOLIO_LOCALE_STORAGE_KEY = 'portfolio-locale';
+
+const TRANSLATION_LOADERS: Record<
+  Locale,
+  () => Promise<{ default: Translations }>
+> = {
+  en: () => import('./locales/en.json'),
+  zh: () => import('./locales/zh.json'),
+};
+
+function isValidLocale(lang: string): lang is Locale {
   return (i18n.locales as readonly string[]).includes(lang);
 }
 
@@ -18,11 +28,11 @@ export function resolveLocale(lang: string): Locale {
 export async function getTranslations(locale: Locale): Promise<Translations> {
   const safeLocale = resolveLocale(locale);
   try {
-    const translations = await import(`./locales/${safeLocale}.json`);
-    return translations.default as Translations;
+    const translations = await TRANSLATION_LOADERS[safeLocale]();
+    return translations.default;
   } catch (error) {
     console.error(`Error loading translations for ${safeLocale}:`, error);
-    const fallback = await import('./locales/en.json');
-    return fallback.default as Translations;
+    const fallback = await TRANSLATION_LOADERS[i18n.defaultLocale]();
+    return fallback.default;
   }
 }

@@ -8,6 +8,11 @@ import {
   HiCheck,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import {
+  clampHorizontalCenter,
+  supportsHoverPointer,
+} from '@/lib/docs/popover-geometry';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
 
 interface SelectionSnapshot {
   readonly text: string;
@@ -71,29 +76,15 @@ export function SelectionActionToolbar({
   onSearchSelection,
 }: SelectionActionToolbarProps) {
   const [snapshot, setSnapshot] = useState<SelectionSnapshot | null>(null);
-  const [copiedQuote, setCopiedQuote] = useState(false);
   const copiedQuoteRef = useRef(false);
-  const mountedRef = useRef(true);
-  const coarsePointerQueryRef = useRef<MediaQueryList | null>(null);
   const selectionAnchorRef = useRef<{
     readonly article: HTMLElement;
     readonly startContainer: Node;
   } | null>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    copiedQuoteRef.current = copiedQuote;
-  }, [copiedQuote]);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      coarsePointerQueryRef.current = window.matchMedia('(pointer: coarse)');
-    }
     return () => {
-      mountedRef.current = false;
       selectionAnchorRef.current = null;
-      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
     };
   }, []);
 
@@ -101,6 +92,21 @@ export function SelectionActionToolbar({
     selectionAnchorRef.current = null;
     setSnapshot(null);
   }, []);
+
+  const handleCopyReset = useCallback(() => {
+    copiedQuoteRef.current = false;
+    window.getSelection()?.removeAllRanges();
+    clearSelectionSnapshot();
+  }, [clearSelectionSnapshot]);
+
+  const { copied: copiedQuote, copyText: copyQuoteText } = useClipboardCopy(
+    950,
+    handleCopyReset
+  );
+
+  useEffect(() => {
+    copiedQuoteRef.current = copiedQuote;
+  }, [copiedQuote]);
 
   const measureSelection = useCallback(() => {
     if (!scrollElement || typeof window === 'undefined') {
@@ -155,13 +161,8 @@ export function SelectionActionToolbar({
       return;
     }
 
-    const isCoarsePointer = coarsePointerQueryRef.current?.matches ?? false;
-    const placeBelow = isCoarsePointer || rect.top < 76;
-    const halfWidth = 132;
-    const x = Math.max(
-      halfWidth + 8,
-      Math.min(window.innerWidth - halfWidth - 8, rect.left + rect.width / 2)
-    );
+    const placeBelow = !supportsHoverPointer() || rect.top < 76;
+    const x = clampHorizontalCenter(rect.left + rect.width / 2, 132, 8);
     const y = placeBelow
       ? Math.min(window.innerHeight - 54, rect.bottom + 10)
       : Math.max(12, rect.top - 10);
@@ -307,22 +308,9 @@ export function SelectionActionToolbar({
       ? `${quotedLines}\n>\n> — [${docTitle}](${shareUrl})`
       : `${quotedLines}\n>\n> — ${docTitle}`;
 
-    try {
-      await navigator.clipboard.writeText(citation);
-      if (!mountedRef.current) return;
+    const didCopy = await copyQuoteText(citation);
+    if (didCopy) {
       copiedQuoteRef.current = true;
-      setCopiedQuote(true);
-      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => {
-        if (!mountedRef.current) return;
-        copiedQuoteRef.current = false;
-        setCopiedQuote(false);
-        window.getSelection()?.removeAllRanges();
-        clearSelectionSnapshot();
-        copyTimerRef.current = null;
-      }, 950);
-    } catch {
-      // Ignore clipboard failures
     }
   };
 

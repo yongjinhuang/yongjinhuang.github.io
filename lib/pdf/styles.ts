@@ -91,6 +91,10 @@ export function createResumeStyles(
       width: 185,
       flexDirection: 'column',
     },
+    rowLast: {
+      borderBottomWidth: 0,
+      paddingBottom: 0,
+    },
     dossierRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -99,13 +103,6 @@ export function createResumeStyles(
       paddingVertical: 1.6,
       borderBottomWidth: 0.75,
       borderBottomColor: '#f1f5f9',
-    },
-    dossierRowLast: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      justifyContent: 'space-between',
-      gap: 6,
-      paddingTop: 1.6,
     },
     dossierLabel: {
       flexDirection: 'row',
@@ -360,12 +357,6 @@ export function createResumeStyles(
       paddingVertical: 2.2,
       borderBottomWidth: 0.75,
       borderBottomColor: '#f1f5f9',
-    },
-    skillsRowLast: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 7,
-      paddingTop: 2.2,
     },
     skillsDt: {
       width: 112,

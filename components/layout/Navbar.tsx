@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { LanguageSelector } from './LanguageSelector';
 import type { NavTranslations } from '@/types';
 
@@ -22,30 +23,31 @@ export function Navbar({ nav }: NavbarProps) {
   const pathname = usePathname() || '/en';
   const segments = pathname.split('/').filter(Boolean);
   const lang = segments[0] === 'zh' ? 'zh' : 'en';
-  const isHomePage = segments.length <= 1;
 
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const navRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const intersectingIdsRef = useRef<Set<string>>(new Set());
 
-  const sectionPrefix = isHomePage ? '' : `/${lang}`;
+  const navItems = useMemo<NavItem[]>(
+    () => [
+      {
+        id: 'experience',
+        label: nav.experience,
+        href: '#experience',
+      },
+      {
+        id: 'skills',
+        label: nav.skills,
+        href: '#skills',
+      },
+    ],
+    [nav.experience, nav.skills]
+  );
 
-  const navItems: NavItem[] = [
-    {
-      id: 'experience',
-      label: nav.experience,
-      href: `${sectionPrefix}#experience`,
-    },
-    {
-      id: 'skills',
-      label: nav.skills,
-      href: `${sectionPrefix}#skills`,
-    },
-  ];
-
-  // Track top scroll progress bar without React re-renders
-  useEffect(() => {
+  // Track top scroll progress bar without React re-renders (sync before paint on refresh)
+  useIsomorphicLayoutEffect(() => {
     let rafId = 0;
 
     const updateScrollProgress = () => {
@@ -80,27 +82,29 @@ export function Navbar({ nav }: NavbarProps) {
 
   // Scroll-spy for home page sections
   useEffect(() => {
-    if (!isHomePage) {
-      setActiveSection('');
-      return;
-    }
-
-    const sectionIds = ['experience', 'skills'];
+    const sectionIds = navItems.map((item) => item.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
 
+    const intersectingIds = intersectingIdsRef.current;
+    intersectingIds.clear();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            intersectingIds.add(entry.target.id);
+          } else {
+            intersectingIds.delete(entry.target.id);
+          }
         }
+
+        const nextActive =
+          sectionIds.find((id) => intersectingIds.has(id)) ?? '';
+        setActiveSection(nextActive);
       },
       {
         rootMargin: '-20% 0px -55% 0px',
@@ -109,8 +113,11 @@ export function Navbar({ nav }: NavbarProps) {
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [isHomePage, pathname]);
+    return () => {
+      observer.disconnect();
+      intersectingIds.clear();
+    };
+  }, [navItems, pathname]);
 
   // Close mobile menu on Escape or outside click
   useEffect(() => {
@@ -142,7 +149,7 @@ export function Navbar({ nav }: NavbarProps) {
       className="fixed w-full top-0 z-50 transition-colors duration-300"
     >
       <div ref={navRef} className="max-w-6xl mx-auto px-4 sm:px-6 pt-3 md:pt-4">
-        <div className="glass-card glass-card-static rounded-xl relative px-4 py-2.5 md:px-5 md:py-3">
+        <div className="glass-card rounded-xl relative px-4 py-2.5 md:px-5 md:py-3">
           {/* Top Scroll Progress Bar */}
           <div
             aria-hidden="true"
@@ -172,7 +179,7 @@ export function Navbar({ nav }: NavbarProps) {
             <div className="flex items-center gap-2 md:gap-5">
               <div className="hidden md:flex items-center gap-1 lg:gap-2">
                 {navItems.map((item) => {
-                  const isActive = isHomePage && activeSection === item.id;
+                  const isActive = activeSection === item.id;
 
                   return (
                     <Link
@@ -236,7 +243,7 @@ export function Navbar({ nav }: NavbarProps) {
             <div className="overflow-hidden overscroll-contain">
               <div className="pt-3 mt-3 border-t border-gray-200 dark:border-white/10 flex flex-col gap-1">
                 {navItems.map((item) => {
-                  const isActive = isHomePage && activeSection === item.id;
+                  const isActive = activeSection === item.id;
 
                   return (
                     <Link

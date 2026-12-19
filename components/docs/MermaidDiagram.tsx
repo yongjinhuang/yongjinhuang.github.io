@@ -9,6 +9,7 @@ import {
 } from 'react-icons/hi2';
 import { useTheme, useColorScheme } from '@/components/theme';
 import { SCHEME_DISPLAY_COLORS, SCHEME_DARK_COLORS } from '@/lib/color-schemes';
+import { LruCache } from '@/lib/docs/lru-cache';
 
 interface MermaidDiagramProps {
   readonly chart: string;
@@ -17,7 +18,7 @@ interface MermaidDiagramProps {
 // Module-level cache & sequential render mutex:
 // Mermaid's singleton API mutates global config/DOM during initialize() + render(),
 // so serializing renders prevents concurrent multi-diagram races or hangs.
-const renderedSvgCache = new Map<string, string>();
+const renderedSvgCache = new LruCache<string, string>(150);
 let mermaidRenderChain: Promise<void> = Promise.resolve();
 let globalDiagramSeq = 0;
 
@@ -68,7 +69,6 @@ function buildMermaidThemeVars(
 }
 
 export function MermaidDiagram({ chart }: MermaidDiagramProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
   const { scheme } = useColorScheme();
 
@@ -92,15 +92,18 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   useEffect(() => {
     if (!isFullscreen) return;
+    const expandBtn = expandBtnRef.current;
     closeFullscreenRef.current?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsFullscreen(false);
-        expandBtnRef.current?.focus();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      expandBtn?.focus();
+    };
   }, [isFullscreen]);
 
   useEffect(() => {
@@ -155,10 +158,6 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
         document.getElementById(`d${diagramId}`)?.remove();
 
         if (rendered) {
-          if (renderedSvgCache.size > 150) {
-            const oldestKey = renderedSvgCache.keys().next().value;
-            if (oldestKey) renderedSvgCache.delete(oldestKey);
-          }
           renderedSvgCache.set(cacheKey, rendered);
         }
 
@@ -195,7 +194,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
           <summary className="text-xs text-red-400 cursor-pointer">
             Show source
           </summary>
-          <pre className="mt-2 text-xs text-gray-600 dark:text-gray-400 overflow-x-auto">
+          <pre className="mt-2 text-xs text-[var(--docs-muted-fg)] overflow-x-auto">
             {chart}
           </pre>
         </details>
@@ -205,11 +204,11 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   if (!svg) {
     return (
-      <div className="my-5 rounded-lg border-2 border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0d1117] p-8 flex items-center justify-center">
+      <div className="my-5 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] p-8 flex items-center justify-center">
         <div
           role="status"
           aria-live="polite"
-          className="animate-pulse text-sm text-gray-400 font-mono"
+          className="animate-pulse text-sm text-[var(--docs-muted-fg)] font-mono"
         >
           Rendering diagram…
         </div>
@@ -220,7 +219,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
   const renderToolbar = (inModal: boolean) => (
     <div
       data-docs-ui="true"
-      className="flex items-center justify-between px-3 py-1.5 border-b border-gray-200/80 dark:border-white/10 bg-gray-100/80 dark:bg-white/5 text-xs text-gray-500 dark:text-gray-400"
+      className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-xs text-[var(--docs-muted-fg)]"
     >
       <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">
         diagram
@@ -255,19 +254,11 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
         >
           <HiMagnifyingGlassPlus aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
-        <div className="h-3.5 w-px bg-gray-200 dark:bg-white/10 mx-0.5" />
+        <div className="h-3.5 w-px bg-[var(--docs-border)] mx-0.5" />
         <button
           ref={inModal ? closeFullscreenRef : expandBtnRef}
           type="button"
-          onClick={() => {
-            setIsFullscreen((prev) => {
-              const next = !prev;
-              if (!next) {
-                setTimeout(() => expandBtnRef.current?.focus(), 0);
-              }
-              return next;
-            });
-          }}
+          onClick={() => setIsFullscreen((prev) => !prev)}
           aria-label={
             inModal ? 'Close fullscreen diagram' : 'Expand diagram fullscreen'
           }
@@ -286,9 +277,9 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   return (
     <>
-      <div className="my-5 rounded-xl border border-[var(--docs-border)] overflow-hidden bg-gray-50 dark:bg-[#0d1117]">
+      <div className="my-5 rounded-xl border border-[var(--docs-border)] overflow-hidden bg-[var(--docs-elevated-bg)]">
         {renderToolbar(false)}
-        <div ref={containerRef} className="p-4 overflow-x-auto scrollbar-thin">
+        <div className="p-4 overflow-x-auto scrollbar-thin">
           <div
             style={{
               width: zoom === 100 ? '100%' : `${zoom}%`,
@@ -310,13 +301,10 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
           aria-modal="true"
           aria-label="Expanded diagram view"
           className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex flex-col p-3 sm:p-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] overscroll-contain"
-          onClick={() => {
-            setIsFullscreen(false);
-            expandBtnRef.current?.focus();
-          }}
+          onClick={() => setIsFullscreen(false)}
         >
           <div
-            className="flex-1 flex flex-col rounded-xl border-2 border-gray-200 dark:border-white/15 bg-white dark:bg-[#0d1117] overflow-hidden shadow-2xl"
+            className="flex-1 flex flex-col rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {renderToolbar(true)}

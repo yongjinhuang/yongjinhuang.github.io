@@ -1,14 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import {
-  useState,
-  useCallback,
-  useMemo,
-  useRef,
-  useEffect,
-  type ReactNode,
-} from 'react';
+import { useState, useCallback, useMemo, type ReactNode } from 'react';
 import {
   HiClipboardDocument,
   HiCheck,
@@ -19,6 +12,8 @@ import {
   HiEye,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
 import { useCodeBlockPrefs } from './CodeBlockPrefsContext';
 
 const LazyHtmlSandboxPreview = dynamic(
@@ -31,29 +26,16 @@ const COLLAPSE_LINE_THRESHOLD = 42;
 interface CodeBlockProps {
   readonly language: string;
   readonly rawCode: string;
-  readonly defaultWrap?: boolean;
-  readonly defaultLineNumbers?: boolean;
   readonly children: ReactNode;
 }
 
-export function CodeBlock({
-  language,
-  rawCode,
-  defaultWrap,
-  defaultLineNumbers,
-  children,
-}: CodeBlockProps) {
+export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
   const { codeWrap, codeLineNumbers } = useCodeBlockPrefs();
-  const effectiveDefaultWrap = defaultWrap ?? codeWrap;
-  const effectiveDefaultLineNumbers = defaultLineNumbers ?? codeLineNumbers;
 
-  const [copied, setCopied] = useState(false);
-  const [wrapped, setWrapped] = useState(effectiveDefaultWrap);
-  const [showLineNumbers, setShowLineNumbers] = useState(
-    effectiveDefaultLineNumbers
-  );
+  const { copied, copyText } = useClipboardCopy(1800);
+  const [wrapped, setWrapped] = useState(codeWrap);
+  const [showLineNumbers, setShowLineNumbers] = useState(codeLineNumbers);
   const [showHtmlPreview, setShowHtmlPreview] = useState(false);
-  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const trimmedCode = useMemo(() => rawCode.replace(/\n$/, ''), [rawCode]);
   const canPreviewHtml = useMemo(
@@ -68,37 +50,17 @@ export function CodeBlock({
   const isCollapsible = lineCount > COLLAPSE_LINE_THRESHOLD;
   const [expanded, setExpanded] = useState(false);
 
-  useEffect(() => {
-    setWrapped(effectiveDefaultWrap);
-  }, [effectiveDefaultWrap]);
+  useIsomorphicLayoutEffect(() => {
+    setWrapped(codeWrap);
+  }, [codeWrap]);
 
-  useEffect(() => {
-    setShowLineNumbers(effectiveDefaultLineNumbers);
-  }, [effectiveDefaultLineNumbers]);
+  useIsomorphicLayoutEffect(() => {
+    setShowLineNumbers(codeLineNumbers);
+  }, [codeLineNumbers]);
 
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current !== null) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(trimmedCode);
-      setCopied(true);
-      if (copyTimeoutRef.current !== null) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-      copyTimeoutRef.current = setTimeout(() => {
-        setCopied(false);
-        copyTimeoutRef.current = null;
-      }, 1800);
-    } catch {
-      // Fallback if clipboard API fails
-    }
-  }, [trimmedCode]);
+  const handleCopy = useCallback(() => {
+    void copyText(trimmedCode);
+  }, [copyText, trimmedCode]);
 
   const isPlainDiagram = !language || language === 'text' || language === 'txt';
   const effectiveLineNumbers = showLineNumbers && !wrapped && lineCount > 1;
@@ -256,7 +218,7 @@ export function CodeBlock({
           )}
           <pre
             className={cn(
-              'flex-1 min-w-0 font-mono p-4 [&>code]:bg-transparent [&>code.hljs]:p-0',
+              'flex-1 min-w-0 font-mono p-4 [&>code]:bg-transparent [&>code]:border-0 [&>code]:p-0 [&>code]:rounded-none [&>code]:text-[length:inherit] [&>code]:text-inherit',
               isPlainDiagram && '[font-variant-ligatures:none]',
               wrapped
                 ? 'whitespace-pre-wrap break-words [&>code.hljs]:whitespace-pre-wrap [&>code.hljs]:break-words'

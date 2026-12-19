@@ -4,6 +4,45 @@ import { HiBookOpen, HiClock } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type { DocFileKind } from '@/types';
 
+export interface GlossaryPillButtonProps {
+  readonly termCount: number;
+  readonly onClick: () => void;
+  readonly className?: string;
+}
+
+export function GlossaryPillButton({
+  termCount,
+  onClick,
+  className,
+}: GlossaryPillButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title="Open Cambridge Vocabulary & Idioms for this folder"
+      className={cn(
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border border-[var(--docs-cambridge-gold,#fec400)]/75 hover:border-[var(--docs-cambridge-gold,#fec400)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[border-color,filter] shadow-2xs',
+        className
+      )}
+    >
+      <HiBookOpen
+        aria-hidden="true"
+        className="w-3.5 h-3.5 text-[var(--docs-cambridge-gold,#fec400)] shrink-0"
+      />
+      <span>Glossary</span>
+      <span
+        aria-hidden="true"
+        className="text-[var(--docs-cambridge-gold,#fec400)]"
+      >
+        ·
+      </span>
+      <span className="font-mono tabular-nums text-[var(--docs-cambridge-gold,#fec400)]">
+        {termCount}
+      </span>
+    </button>
+  );
+}
+
 export interface DocArticleHeaderProps {
   readonly vaultLabel?: string;
   readonly categoryLabel?: string;
@@ -56,24 +95,10 @@ export function DocArticleHeader({
 
       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
         {onOpenGlossary && glossaryTermCount > 0 && !isGlossary && (
-          <button
-            type="button"
+          <GlossaryPillButton
+            termCount={glossaryTermCount}
             onClick={onOpenGlossary}
-            title="Open Cambridge Vocabulary & Idioms for this folder"
-            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[#1d2a57] text-white border border-[#fec400]/75 hover:border-[#fec400] hover:bg-[#25366e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shadow-2xs"
-          >
-            <HiBookOpen
-              aria-hidden="true"
-              className="w-3.5 h-3.5 text-[#fec400] shrink-0"
-            />
-            <span>Glossary</span>
-            <span aria-hidden="true" className="text-[#fec400]">
-              ·
-            </span>
-            <span className="font-mono tabular-nums text-[#fec400]">
-              {glossaryTermCount}
-            </span>
-          </button>
+          />
         )}
 
         {effectiveMinutes > 0 && (

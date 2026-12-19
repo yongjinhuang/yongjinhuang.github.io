@@ -1,20 +1,41 @@
-import { isValidElement, type ReactNode } from 'react';
 import type {
   DocFileKind,
   InterviewFileMeta,
   InterviewMetaCategory,
-  SearchHeadingItem,
   VaultManifestPayload,
   VaultMetaData,
 } from '@/types';
 
 export const ESCAPED_DOLLAR_TOKEN = 'KATEXESCAPEDDOLLAR';
 
+const YAML_FRONTMATTER_RE = /^---\r?\n(?:[\s\S]*?\r?\n)?---(?:\r?\n|$)/;
+
 const CODE_OR_MATH_RE =
   /((`{3,})[\s\S]*?\2|`[^`\n]+`)|(\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+?(?<![\s(\[{])(?<!\\)\$(?![\d\\]))/g;
 
 const LIVE_HTML_FENCE_RE =
   /(`{3,})(?:html-preview|html-live|html[ \t]+(?:preview|live)[^\n]*)\n([\s\S]*?)\1/gi;
+
+export function stripYamlFrontmatter(markdown: string): {
+  readonly body: string;
+  readonly lineOffset: number;
+} {
+  const match = YAML_FRONTMATTER_RE.exec(markdown);
+  if (!match) {
+    return { body: markdown, lineOffset: 0 };
+  }
+  const matched = match[0];
+  const lineOffset =
+    matched.split('\n').length - (matched.endsWith('\n') ? 1 : 0);
+  return {
+    body: markdown.slice(matched.length),
+    lineOffset,
+  };
+}
+
+export function isHtmlDocument(content: string): boolean {
+  return /^\s*<!doctype\s+html/i.test(content) || /<html[\s>]/i.test(content);
+}
 
 export function nextCodeFenceState(
   openFence: string | null,
@@ -100,8 +121,14 @@ export function slugify(text: string): string {
     .trim();
 }
 
-export interface ParsedMarkdownHeading {
+interface ParsedMarkdownHeading {
   readonly line: number;
+  readonly level: number;
+  readonly text: string;
+  readonly slug: string;
+}
+
+interface HeadingSummary {
   readonly level: number;
   readonly text: string;
   readonly slug: string;
@@ -110,7 +137,8 @@ export interface ParsedMarkdownHeading {
 export function parseMarkdownHeadings(
   markdown: string
 ): readonly ParsedMarkdownHeading[] {
-  const lines = markdown.split('\n');
+  const { body, lineOffset } = stripYamlFrontmatter(markdown);
+  const lines = body.split('\n');
   const counts = new Map<string, number>();
   const headings: ParsedMarkdownHeading[] = [];
   let openFence: string | null = null;
@@ -130,7 +158,7 @@ export function parseMarkdownHeadings(
       const count = counts.get(base) ?? 0;
       counts.set(base, count + 1);
       headings.push({
-        line: i + 1,
+        line: i + 1 + lineOffset,
         level: match[1].length,
         text,
         slug: count === 0 ? base : `${base}-${count}`,
@@ -149,16 +177,6 @@ export function buildHeadingIdMap(
     lineToId.set(heading.line, heading.slug);
   }
   return lineToId;
-}
-
-export function getTextContent(children: ReactNode): string {
-  if (typeof children === 'string') return children;
-  if (typeof children === 'number') return String(children);
-  if (Array.isArray(children)) return children.map(getTextContent).join('');
-  if (isValidElement<{ children?: ReactNode }>(children)) {
-    return getTextContent(children.props.children);
-  }
-  return '';
 }
 
 export function resolveImageSrc(
@@ -201,10 +219,8 @@ export function computeReadingStats(markdown: string): {
   return { wordCount, readingMinutes };
 }
 
-export function extractHeadings(
-  markdown: string
-): readonly SearchHeadingItem[] {
-  const headings: SearchHeadingItem[] = [];
+export function extractHeadings(markdown: string): readonly HeadingSummary[] {
+  const headings: HeadingSummary[] = [];
   for (const heading of parseMarkdownHeadings(markdown)) {
     if (heading.text) {
       headings.push({
@@ -241,9 +257,8 @@ function extractCodeBlockSearchTokens(code: string): string {
 }
 
 export function extractSearchablePlainText(markdown: string): string {
-  return markdown
-    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ' ')
-    .replace(
+  return stripYamlFrontmatter(markdown)
+    .body.replace(
       LIVE_HTML_FENCE_RE,
       (_, _ticks: string, htmlBody: string) =>
         ` ${extractHtmlPlainText(htmlBody)} `
@@ -303,7 +318,7 @@ export function findHeadingBySlug(
   return null;
 }
 
-export interface ResolvedDocLink {
+interface ResolvedDocLink {
   readonly kind: 'anchor' | 'doc';
   readonly vault: string;
   readonly slug: string;
@@ -345,13 +360,11 @@ export function extractHtmlTitle(html: string, fallback: string): string {
   return fallback;
 }
 
-export function extractHtmlHeadings(
-  html: string
-): readonly SearchHeadingItem[] {
+export function extractHtmlHeadings(html: string): readonly HeadingSummary[] {
   const withoutScripts = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ');
-  const headings: SearchHeadingItem[] = [];
+  const headings: HeadingSummary[] = [];
   const counts = new Map<string, number>();
   const re = /<h([1-4])([^>]*)>([\s\S]*?)<\/h\1>/gi;
   let match: RegExpExecArray | null;
@@ -473,32 +486,46 @@ export function resolveRelativeDocLink(
   };
 }
 
+export function resolveCanonicalDocFilename(
+  category: string,
+  slug: string,
+  kind: DocFileKind
+): string {
+  const categoryPrefix = `${category}/`;
+  const slugBase = slug.startsWith(categoryPrefix)
+    ? slug.slice(categoryPrefix.length)
+    : (slug.split('/').pop() ?? slug);
+  if (kind === 'glossary') return 'glossary.json';
+  return kind === 'html' ? `${slugBase}.html` : `${slugBase}.md`;
+}
+
+export function resolveCanonicalDocPublicPath(
+  vault: string,
+  category: string,
+  filename: string
+): string {
+  return category === vault
+    ? `/vaults/${vault}/${filename}`
+    : `/vaults/${vault}/${category}/${filename}`;
+}
+
 export function hydrateVaultManifest(
   payload: VaultManifestPayload
 ): VaultMetaData {
   const { vault } = payload;
   const files: InterviewFileMeta[] = [];
   const categories: InterviewMetaCategory[] = payload.categories.map((cat) => {
-    const isTopLevel = cat.n === vault;
-    const categoryPrefix = `${cat.n}/`;
     const catFiles: InterviewFileMeta[] = cat.files.map((wire) => {
       const kind: DocFileKind =
         wire.k === 'h' ? 'html' : wire.k === 'g' ? 'glossary' : 'markdown';
-      const slugBase = wire.s.startsWith(categoryPrefix)
-        ? wire.s.slice(categoryPrefix.length)
-        : (wire.s.split('/').pop() ?? wire.s);
-      const canonicalFilename =
-        kind === 'glossary'
-          ? 'glossary.json'
-          : kind === 'html'
-            ? `${slugBase}.html`
-            : `${slugBase}.md`;
+      const canonicalFilename = resolveCanonicalDocFilename(
+        cat.n,
+        wire.s,
+        kind
+      );
       const filename = wire.f ?? canonicalFilename;
       const publicPath =
-        wire.p ??
-        (isTopLevel
-          ? `/vaults/${vault}/${filename}`
-          : `/vaults/${vault}/${cat.n}/${filename}`);
+        wire.p ?? resolveCanonicalDocPublicPath(vault, cat.n, filename);
 
       const meta: InterviewFileMeta = {
         slug: wire.s,

@@ -2,13 +2,13 @@
 
 import { useEffect } from 'react';
 
-export interface TtsReadingSyncSnapshot {
+interface TtsReadingSyncSnapshot {
   readonly activeLine: number | null;
   readonly isPlaying: boolean;
   readonly followAlong: boolean;
 }
 
-export interface UseTtsLineHighlightOptions {
+interface UseTtsLineHighlightOptions {
   readonly scrollElement: HTMLElement | null;
   readonly audioOpen: boolean;
   readonly readingSync: TtsReadingSyncSnapshot;

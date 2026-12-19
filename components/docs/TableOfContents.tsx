@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { memo, useState, useEffect, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import {
   parseMarkdownHeadings,
@@ -17,8 +17,7 @@ export interface TocItem {
 const EMPTY_TOC_ITEMS: readonly TocItem[] = [];
 
 interface TableOfContentsProps {
-  readonly content?: string;
-  readonly items?: readonly TocItem[];
+  readonly items: readonly TocItem[];
   readonly scrollElement?: HTMLElement | null;
   readonly activeSlugOverride?: string;
   readonly onItemSelect?: (slug: string) => void;
@@ -110,15 +109,12 @@ export function useActiveHeading(
     }
 
     const rootEl = scrollRoot ?? null;
-    const elements = items
-      .map((item) => findHeadingBySlug(rootEl, item.slug))
-      .filter((el): el is HTMLElement => el !== null);
+    const resolveElements = (): HTMLElement[] =>
+      items
+        .map((item) => findHeadingBySlug(rootEl, item.slug))
+        .filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) {
-      setActiveSlug(items[0]?.slug ?? '');
-      return;
-    }
-
+    let elements = resolveElements();
     let cachedOffsets: readonly HeadingOffsetEntry[] | null = null;
     const getOffsets = (): readonly HeadingOffsetEntry[] => {
       if (cachedOffsets === null) {
@@ -128,11 +124,14 @@ export function useActiveHeading(
     };
 
     const updateActive = () => {
+      if (elements.length === 0) {
+        const fallback = items[0]?.slug ?? '';
+        setActiveSlug((prev) => (prev === fallback ? prev : fallback));
+        return;
+      }
       const nextSlug = findActiveHeadingSlug(getOffsets(), rootEl);
       setActiveSlug((prev) => (prev === nextSlug ? prev : nextSlug));
     };
-
-    updateActive();
 
     let rafId: number | null = null;
     const scheduleUpdate = () => {
@@ -149,19 +148,70 @@ export function useActiveHeading(
     };
 
     const target: HTMLElement | Window = rootEl ?? window;
-    target.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', handleInvalidate, { passive: true });
-
+    let listenersAttached = false;
     let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && rootEl?.firstElementChild) {
-      resizeObserver = new ResizeObserver(handleInvalidate);
-      resizeObserver.observe(rootEl.firstElementChild);
+    let observedChild: Element | null = null;
+
+    const syncResizeObserver = () => {
+      if (typeof ResizeObserver === 'undefined' || !rootEl) return;
+      const nextChild = rootEl.firstElementChild;
+      if (nextChild === observedChild) return;
+      if (!resizeObserver) {
+        resizeObserver = new ResizeObserver(handleInvalidate);
+      }
+      if (observedChild) resizeObserver.unobserve(observedChild);
+      observedChild = nextChild;
+      if (observedChild) resizeObserver.observe(observedChild);
+    };
+
+    const ensureListeners = () => {
+      if (listenersAttached) return;
+      listenersAttached = true;
+      target.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', handleInvalidate, { passive: true });
+      syncResizeObserver();
+    };
+
+    updateActive();
+    if (elements.length > 0) {
+      ensureListeners();
+    }
+
+    let mutationObserver: MutationObserver | null = null;
+    if (
+      rootEl &&
+      elements.length < items.length &&
+      typeof MutationObserver !== 'undefined'
+    ) {
+      mutationObserver = new MutationObserver(() => {
+        const nextElements = resolveElements();
+        const changed =
+          nextElements.length !== elements.length ||
+          nextElements.some((el, idx) => el !== elements[idx]);
+        if (changed) {
+          elements = nextElements;
+          cachedOffsets = null;
+          if (elements.length > 0) {
+            ensureListeners();
+            syncResizeObserver();
+            scheduleUpdate();
+          }
+        }
+        if (elements.length >= items.length) {
+          mutationObserver?.disconnect();
+          mutationObserver = null;
+        }
+      });
+      mutationObserver.observe(rootEl, { childList: true, subtree: true });
     }
 
     return () => {
-      target.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', handleInvalidate);
+      if (listenersAttached) {
+        target.removeEventListener('scroll', scheduleUpdate);
+        window.removeEventListener('resize', handleInvalidate);
+      }
       resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [items, scrollRoot]);
@@ -170,19 +220,13 @@ export function useActiveHeading(
 }
 
 export const TableOfContents = memo(function TableOfContents({
-  content = '',
-  items: providedItems,
+  items,
   scrollElement,
   activeSlugOverride,
   onItemSelect,
   hideHeader = false,
   readingMinutes,
 }: TableOfContentsProps) {
-  const parsedItems = useMemo(
-    () => (providedItems ? EMPTY_TOC_ITEMS : getFilteredTocItems(content)),
-    [providedItems, content]
-  );
-  const items = providedItems ?? parsedItems;
   const trackedSlug = useActiveHeading(
     activeSlugOverride !== undefined ? EMPTY_TOC_ITEMS : items,
     scrollElement

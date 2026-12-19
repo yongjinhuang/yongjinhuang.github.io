@@ -7,6 +7,8 @@ Usage:
 Requires: pip install Pillow
 """
 
+from __future__ import annotations
+
 from PIL import Image, ImageDraw, ImageFont
 import os
 
@@ -17,9 +19,9 @@ BASE = os.path.join(SCRIPT_DIR, "..", "public")
 # --- Config (edit these) ---
 NAME = "Yongjin Huang"
 TITLE = "Full-Stack & AI Platform Engineer"
-COMPANIES = "Cognizant  ·  Shopee  ·  Huawei  ·  Tarro  ·  WildData"
-ABOUT_LINE_1 = "Full-stack engineer passionate about distributed systems,"
-ABOUT_LINE_2 = "cloud architecture, and building products that matter."
+COMPANIES = "Cognizant (Apple) · Tarro · WildData · Shopee · Huawei"
+ABOUT_LINE_1 = "Building AI Agents, LLM gateways, and full-stack platforms"
+ABOUT_LINE_2 = "with Python, Go, TypeScript, React, and cloud-native systems."
 URL = "yongjinhuang.github.io"
 SELFIE_FILE = "selfie.png"
 OUTPUT_FILE = "og-image.png"
@@ -33,7 +35,7 @@ ABOUT_COLOR = "#cbd5e1"
 URL_COLOR = "#64748b"
 
 
-def load_font(size: int) -> ImageFont.FreeTypeFont:
+def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     """Try system fonts, fall back to default."""
     font_paths = [
         "/System/Library/Fonts/Helvetica.ttc",  # macOS

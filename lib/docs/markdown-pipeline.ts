@@ -1,10 +1,20 @@
-import type { ComponentProps } from 'react';
+import { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import type ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeHighlight from 'rehype-highlight';
 import { ESCAPED_DOLLAR_TOKEN } from './markdown-utils';
+
+export function getTextContent(node: ReactNode): string {
+  if (typeof node === 'string') return node;
+  if (typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(getTextContent).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return getTextContent(node.props.children);
+  }
+  return '';
+}
 
 export interface AstPositionNode {
   position?: {
@@ -13,7 +23,7 @@ export interface AstPositionNode {
   };
 }
 
-export interface MathAstNode {
+interface MathAstNode {
   type?: string;
   value?: string;
   meta?: string;
@@ -28,7 +38,7 @@ export interface MathAstNode {
   children?: MathAstNode[];
 }
 
-export function remarkMathAndCodeMeta() {
+function remarkMathAndCodeMeta() {
   const walk = (node: MathAstNode) => {
     if (node.type === 'code' && typeof node.meta === 'string' && node.meta) {
       node.data ??= {};
@@ -64,7 +74,7 @@ export function remarkMathAndCodeMeta() {
   };
 }
 
-export const CUSTOM_COMPONENT_TAGS = [
+const CUSTOM_COMPONENT_TAGS = [
   'tabs',
   'tab',
   'doc-tabs',
@@ -87,7 +97,7 @@ export const CUSTOM_COMPONENT_TAGS = [
   'doc-columns',
 ] as const;
 
-export const RICH_HTML_TAGS = [
+const RICH_HTML_TAGS = [
   'section',
   'article',
   'aside',
@@ -121,7 +131,7 @@ export const RICH_HTML_TAGS = [
   'marker',
 ] as const;
 
-export const DOCS_SANITIZE_SCHEMA = {
+const DOCS_SANITIZE_SCHEMA = {
   ...defaultSchema,
   clobberPrefix: '',
   tagNames: [
@@ -221,8 +231,8 @@ export const DOCS_SANITIZE_SCHEMA = {
     ],
     audio: ['src', 'controls', 'loop', 'preload'],
     source: ['src', 'type'],
-    tabs: ['items', 'labels', 'default', 'defaultIndex'],
-    'doc-tabs': ['items', 'labels', 'default', 'defaultIndex'],
+    tabs: ['items', 'labels', 'default', 'defaultIndex', 'defaultindex'],
+    'doc-tabs': ['items', 'labels', 'default', 'defaultIndex', 'defaultindex'],
     tab: ['title', 'label'],
     'doc-tab': ['title', 'label'],
     cards: ['cols'],

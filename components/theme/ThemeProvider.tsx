@@ -9,6 +9,12 @@ import {
   useMemo,
   type ReactNode,
 } from 'react';
+import {
+  DEFAULT_THEME,
+  THEME_MEDIA_QUERY,
+  THEME_STORAGE_KEY,
+} from '@/lib/color-schemes';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 type Theme = 'light' | 'dark' | 'system';
 type ResolvedTheme = 'light' | 'dark';
@@ -19,18 +25,15 @@ interface ThemeContextValue {
   readonly setTheme: (theme: Theme) => void;
 }
 
-const STORAGE_KEY = 'theme';
-const MEDIA_QUERY = '(prefers-color-scheme: dark)';
-
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
-  resolvedTheme: 'dark',
+  theme: DEFAULT_THEME,
+  resolvedTheme: DEFAULT_THEME,
   setTheme: () => {},
 });
 
 function getSystemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined') return 'dark';
-  return window.matchMedia(MEDIA_QUERY).matches ? 'dark' : 'light';
+  if (typeof window === 'undefined') return DEFAULT_THEME;
+  return window.matchMedia(THEME_MEDIA_QUERY).matches ? 'dark' : 'light';
 }
 
 function applyThemeToDOM(
@@ -59,7 +62,7 @@ function applyThemeToDOM(
     );
     document.head.appendChild(style);
     cleanupTransition = () => {
-      window.getComputedStyle(document.body);
+      void window.getComputedStyle(document.body).opacity;
       setTimeout(() => {
         if (style.parentNode) style.parentNode.removeChild(style);
       }, 1);
@@ -81,20 +84,20 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultTheme = DEFAULT_THEME,
   disableTransitionOnChange = false,
 }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>('dark');
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(DEFAULT_THEME);
 
-  // Read saved theme and system preference on mount
-  useEffect(() => {
+  // Read saved theme and system preference synchronously before paint
+  useIsomorphicLayoutEffect(() => {
     const sys = getSystemTheme();
     setSystemTheme(sys);
 
     let initial = defaultTheme;
     try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+      const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
       if (stored === 'light' || stored === 'dark' || stored === 'system') {
         initial = stored;
       }
@@ -107,9 +110,24 @@ export function ThemeProvider({
     applyThemeToDOM(resolved, disableTransitionOnChange);
   }, [defaultTheme, disableTransitionOnChange]);
 
+  // Enable CSS transitions & smooth scroll only after the first stable painted frame
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        document.documentElement.setAttribute('data-ready', 'true');
+      });
+    });
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
+
   // Listen to OS dark/light mode changes
   useEffect(() => {
-    const mql = window.matchMedia(MEDIA_QUERY);
+    const mql = window.matchMedia(THEME_MEDIA_QUERY);
     const handleChange = (e: MediaQueryListEvent) => {
       const nextSys: ResolvedTheme = e.matches ? 'dark' : 'light';
       setSystemTheme(nextSys);
@@ -126,7 +144,7 @@ export function ThemeProvider({
     (nextTheme: Theme) => {
       setThemeState(nextTheme);
       try {
-        localStorage.setItem(STORAGE_KEY, nextTheme);
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
       } catch {
         // Ignore storage errors
       }

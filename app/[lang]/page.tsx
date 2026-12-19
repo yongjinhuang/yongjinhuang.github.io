@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import { i18n, resolveLocale, getTranslations } from '@/app/i18n/settings';
-import { JsonLd, PageTransition } from '@/components/layout';
+import { JsonLd } from '@/components/layout';
 import { CollapsibleSection } from '@/components/ui';
 import { Intro, Skills, Experience } from '@/components/sections';
-import { BASE_URL, META, OG_IMAGE, SELFIE_IMAGE, SITE_NAME } from '@/lib/seo';
+import {
+  BASE_URL,
+  SELFIE_IMAGE,
+  SITE_NAME,
+  buildHomeMetadata,
+} from '@/lib/seo';
 import { formatFullName } from '@/lib/utils';
 
 interface Props {
@@ -12,41 +17,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang: rawLang } = await params;
-  const lang = resolveLocale(rawLang);
-  const meta = META[lang] ?? META.en;
-
-  return {
-    title: { absolute: meta.homeTitle },
-    description: meta.homeDescription,
-    alternates: {
-      canonical: `${BASE_URL}/${lang}`,
-      languages: Object.fromEntries(
-        i18n.locales.map((l) => [l, `${BASE_URL}/${l}`])
-      ),
-    },
-    openGraph: {
-      type: 'profile',
-      url: `${BASE_URL}/${lang}`,
-      title: meta.homeTitle,
-      description: meta.homeDescription,
-      siteName: SITE_NAME,
-      images: [
-        {
-          url: OG_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: SITE_NAME,
-        },
-      ],
-      locale: lang === 'zh' ? 'zh_CN' : 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: meta.homeTitle,
-      description: meta.homeDescription,
-      images: [{ url: OG_IMAGE, alt: SITE_NAME }],
-    },
-  };
+  return buildHomeMetadata(resolveLocale(rawLang));
 }
 
 export default async function Home({ params }: Props) {
@@ -95,7 +66,7 @@ export default async function Home({ params }: Props) {
   };
 
   return (
-    <PageTransition>
+    <>
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
       <div className="space-y-8 md:space-y-10">
@@ -119,7 +90,7 @@ export default async function Home({ params }: Props) {
           <Skills skills={t.skills} />
         </CollapsibleSection>
       </div>
-    </PageTransition>
+    </>
   );
 }
 
