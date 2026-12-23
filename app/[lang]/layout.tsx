@@ -22,7 +22,7 @@ export default async function LangLayout({ children, params }: Props) {
     <div className="min-h-dvh relative flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:font-bold focus:text-sm focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:font-bold focus:text-sm focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
       >
         {skipLabel}
       </a>
@@ -32,7 +32,7 @@ export default async function LangLayout({ children, params }: Props) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 md:pt-32 pb-12 md:pb-16 focus:outline-none"
+        className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-24 md:pt-28 pb-12 md:pb-16 focus:outline-none"
       >
         {children}
       </main>

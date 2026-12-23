@@ -120,7 +120,7 @@ export const DocsHeader = memo(function DocsHeader({
           type="button"
           onClick={onToggleMobileSidebar}
           aria-expanded={mobileSidebarOpen}
-          className="lg:hidden w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          className="lg:hidden w-11 h-11 sm:w-8 sm:h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color]"
           aria-label={mobileSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
         >
           {mobileSidebarOpen ? (
@@ -134,7 +134,7 @@ export const DocsHeader = memo(function DocsHeader({
           type="button"
           onClick={onToggleLeftPanel}
           aria-expanded={leftPanelOpen}
-          className="hidden lg:inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-lg border border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          className="hidden lg:inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-lg border border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color]"
           title={leftPanelOpen ? 'Hide sidebar ([)' : 'Show sidebar ([)'}
           aria-label={leftPanelOpen ? 'Hide sidebar' : 'Show sidebar'}
         >
@@ -147,7 +147,7 @@ export const DocsHeader = memo(function DocsHeader({
 
         <Link
           href={portfolioHref}
-          className="hidden sm:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
+          className="hidden sm:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color] shrink-0"
           title="Back to Portfolio"
           aria-label="Back to Portfolio"
         >
@@ -159,7 +159,7 @@ export const DocsHeader = memo(function DocsHeader({
         <button
           type="button"
           onClick={onToggleMobileSidebar}
-          className="md:hidden flex items-center gap-1.5 min-w-0 flex-1 px-2 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors text-left"
+          className="md:hidden min-h-11 sm:min-h-8 flex items-center gap-1.5 min-w-0 flex-1 px-2 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,background-color] text-left"
           title={`${activeVaultLabel}${activeFileTitle ? ` — ${activeFileTitle}` : ''}`}
         >
           <VaultIconGlyph
@@ -180,7 +180,7 @@ export const DocsHeader = memo(function DocsHeader({
         {/* Desktop Breadcrumb (>= md) */}
         <nav
           aria-label="Breadcrumb"
-          className="hidden md:flex items-center gap-1.5 text-xs text-[var(--docs-muted-fg)] min-w-0 font-mono"
+          className="hidden md:flex items-center gap-1.5 text-xs text-[var(--docs-muted-fg)] min-w-0"
         >
           <button
             type="button"
@@ -204,7 +204,12 @@ export const DocsHeader = memo(function DocsHeader({
           </button>
           {activeCategoryLabel && (
             <>
-              <span aria-hidden="true">/</span>
+              <span
+                aria-hidden="true"
+                className="text-[var(--docs-muted-fg)]/45 select-none"
+              >
+                /
+              </span>
               <span className="truncate max-w-[140px] xl:max-w-[180px] text-[var(--docs-muted-fg)] font-sans">
                 {activeCategoryLabel}
               </span>
@@ -212,7 +217,12 @@ export const DocsHeader = memo(function DocsHeader({
           )}
           {activeFileTitle && (
             <>
-              <span aria-hidden="true">/</span>
+              <span
+                aria-hidden="true"
+                className="text-[var(--docs-muted-fg)]/45 select-none"
+              >
+                /
+              </span>
               <span
                 aria-current="page"
                 title={activeFileTitle}
@@ -233,7 +243,7 @@ export const DocsHeader = memo(function DocsHeader({
           onClick={onOpenSearch}
           aria-label="Search across all vaults (Cmd+K)"
           title="Search all vaults (⌘K)"
-          className="w-10 h-10 sm:w-auto sm:h-8 sm:px-2.5 rounded-lg inline-flex items-center justify-center gap-2 text-xs font-medium bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+          className="w-11 h-11 sm:w-auto sm:h-8 sm:px-2.5 rounded-lg inline-flex items-center justify-center gap-2 text-xs font-medium bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color]"
         >
           <HiMagnifyingGlass aria-hidden="true" className="w-4 h-4 shrink-0" />
           <span className="hidden lg:inline text-[var(--docs-muted-fg)]">
@@ -254,20 +264,18 @@ export const DocsHeader = memo(function DocsHeader({
             onClick={onToggleAudio}
             aria-pressed={audioOpen}
             aria-label={
-              audioOpen
-                ? 'Close audio reader'
-                : 'Listen to document (Kokoro AI)'
+              audioOpen ? 'Close audio reader' : 'Read document aloud'
             }
-            title="Listen to document (⌥L)"
+            title="Read document aloud (⌥L)"
             className={cn(
-              'inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+              'inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-xs font-medium active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,background-color]',
               audioOpen
                 ? 'bg-accent/15 text-accent-text font-semibold'
                 : 'text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5'
             )}
           >
             <HiSpeakerWave aria-hidden="true" className="w-4 h-4" />
-            <span className="hidden xl:inline">Listen</span>
+            <span className="hidden xl:inline">Read aloud</span>
           </button>
 
           <ReaderAppearancePicker
@@ -284,7 +292,7 @@ export const DocsHeader = memo(function DocsHeader({
             onClick={onToggleZenMode}
             aria-label="Enter Zen focus mode"
             title="Zen Focus Mode (\)"
-            className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,background-color]"
           >
             <HiArrowsPointingOut aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -293,7 +301,7 @@ export const DocsHeader = memo(function DocsHeader({
             type="button"
             onClick={onExportPdf}
             aria-label="Export current document to PDF"
-            className="inline-flex items-center gap-1 h-8 px-2 rounded-lg text-xs font-medium text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="inline-flex items-center gap-1 h-8 px-2 rounded-lg text-xs font-medium text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,background-color]"
             title="Export current document to PDF"
           >
             <HiArrowDownTray aria-hidden="true" className="w-4 h-4" />
@@ -305,7 +313,7 @@ export const DocsHeader = memo(function DocsHeader({
             onClick={onOpenShortcuts}
             aria-label="Keyboard shortcuts (?)"
             title="Keyboard shortcuts (?)"
-            className="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,background-color]"
           >
             <HiQuestionMarkCircle aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -314,8 +322,8 @@ export const DocsHeader = memo(function DocsHeader({
         <div className="h-4 w-px bg-[var(--docs-border)] mx-0.5 hidden sm:block" />
 
         <div className="hidden sm:flex items-center gap-1.5">
-          <ColorSchemePicker />
-          <ThemeToggle />
+          <ColorSchemePicker variant="docs" />
+          <ThemeToggle variant="docs" />
         </div>
 
         {/* Mobile Secondary Reading Menu (< sm) */}
@@ -327,7 +335,7 @@ export const DocsHeader = memo(function DocsHeader({
             aria-expanded={mobileMenuOpen}
             aria-haspopup="dialog"
             aria-label="More reading options"
-            className="w-10 h-10 rounded-lg inline-flex items-center justify-center bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="w-11 h-11 rounded-lg inline-flex items-center justify-center bg-[var(--docs-canvas-bg)] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color]"
           >
             <HiEllipsisHorizontal aria-hidden="true" className="w-5 h-5" />
           </button>
@@ -336,27 +344,27 @@ export const DocsHeader = memo(function DocsHeader({
             <div
               role="dialog"
               aria-label="Reading options"
-              className="absolute right-0 top-11 w-68 max-w-[calc(100vw-1.25rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl p-3 z-50 space-y-2.5"
+              className="absolute right-0 top-full mt-1.5 w-68 max-w-[calc(100vw-1.25rem)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl p-3 z-50 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--docs-border)]">
                 <Link
                   href={portfolioHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-black/[0.04] dark:bg-white/5 text-[var(--docs-body-fg)]"
+                  className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-lg text-xs font-semibold bg-black/[0.04] dark:bg-white/5 text-[var(--docs-body-fg)] hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                 >
                   <HiArrowLeft aria-hidden="true" className="w-3.5 h-3.5" />
                   Portfolio
                 </Link>
                 <div className="flex items-center gap-1.5">
-                  <ColorSchemePicker />
-                  <ThemeToggle />
+                  <ColorSchemePicker variant="docs" />
+                  <ThemeToggle variant="docs" />
                 </div>
               </div>
 
               {/* Mobile Typography Quick Controls */}
               <div className="space-y-1.5">
-                <div className="text-[10.5px] font-mono uppercase tracking-wider text-[var(--docs-muted-fg)]">
-                  Typeface & Size
+                <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
+                  Typeface & size
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   {FONT_OPTIONS.map((opt) => (
@@ -366,7 +374,7 @@ export const DocsHeader = memo(function DocsHeader({
                       aria-pressed={appearance.fontFamily === opt.id}
                       onClick={() => onAppearanceChange({ fontFamily: opt.id })}
                       className={cn(
-                        'py-1.5 rounded-lg text-xs font-semibold border',
+                        'min-h-11 py-2 rounded-lg text-xs font-semibold border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                         appearance.fontFamily === opt.id
                           ? 'border-accent bg-accent/10 text-accent-text'
                           : 'border-[var(--docs-border)] text-[var(--docs-body-fg)]'
@@ -385,9 +393,9 @@ export const DocsHeader = memo(function DocsHeader({
                       aria-pressed={appearance.fontSize === sz}
                       onClick={() => onAppearanceChange({ fontSize: sz })}
                       className={cn(
-                        'py-1 rounded-md text-[11px] font-mono font-semibold border',
+                        'min-h-11 py-2 rounded-md text-[11px] font-mono font-semibold border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                         appearance.fontSize === sz
-                          ? 'bg-accent text-accent-foreground border-accent'
+                          ? 'border-accent bg-accent/10 text-accent-text'
                           : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
                       )}
                       title={FONT_SIZE_META[sz].label}
@@ -406,7 +414,7 @@ export const DocsHeader = memo(function DocsHeader({
                         onAppearanceChange({ paperTheme: paper.id })
                       }
                       className={cn(
-                        'py-1 rounded-md text-[10.5px] font-medium border',
+                        'min-h-11 py-2 rounded-md text-[10.5px] font-medium border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                         appearance.paperTheme === paper.id
                           ? 'border-accent bg-accent/10 text-accent-text font-semibold'
                           : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'
@@ -428,14 +436,14 @@ export const DocsHeader = memo(function DocsHeader({
                     onToggleAudio();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="w-full min-h-11 px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     <HiSpeakerWave
                       aria-hidden="true"
                       className="w-4 h-4 text-accent-text"
                     />
-                    Listen (Kokoro AI)
+                    Read aloud
                   </span>
                   {audioOpen && (
                     <HiCheck
@@ -452,7 +460,7 @@ export const DocsHeader = memo(function DocsHeader({
                     onToggleCodeWrap();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="w-full min-h-11 px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     <HiBars3BottomLeft
@@ -475,7 +483,7 @@ export const DocsHeader = memo(function DocsHeader({
                     setMobileMenuOpen(false);
                     onExportPdf();
                   }}
-                  className="w-full px-2.5 py-2 rounded-lg flex items-center gap-2 text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="w-full min-h-11 px-2.5 py-2 rounded-lg flex items-center gap-2 text-xs font-medium text-[var(--docs-body-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                 >
                   <HiArrowDownTray
                     aria-hidden="true"
@@ -487,7 +495,7 @@ export const DocsHeader = memo(function DocsHeader({
 
               <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--docs-border)]">
                 <span className="text-[11px] text-[var(--docs-muted-fg)]">
-                  Code Syntax
+                  Code syntax
                 </span>
                 <select
                   value={codeTheme}
@@ -496,10 +504,14 @@ export const DocsHeader = memo(function DocsHeader({
                     onCodeThemeChange(e.target.value as CodeThemeId);
                     setMobileMenuOpen(false);
                   }}
-                  className="h-7 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/10 border border-[var(--docs-border)] text-[var(--docs-heading-fg)]"
+                  className="min-h-11 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/10 border border-[var(--docs-border)] text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {CODE_THEMES.map((t) => (
-                    <option key={t.id} value={t.id}>
+                    <option
+                      key={t.id}
+                      value={t.id}
+                      className="bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)]"
+                    >
                       {t.label}
                     </option>
                   ))}
@@ -514,7 +526,7 @@ export const DocsHeader = memo(function DocsHeader({
           onClick={onToggleRightPanel}
           aria-expanded={rightPanelOpen}
           className={cn(
-            'hidden lg:inline-flex w-8 h-8 items-center justify-center rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+            'hidden lg:inline-flex w-8 h-8 items-center justify-center rounded-lg border active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[transform,color,border-color,background-color]',
             rightPanelOpen
               ? 'border-accent/40 bg-accent/10 text-accent-text'
               : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:border-accent hover:text-accent-text'

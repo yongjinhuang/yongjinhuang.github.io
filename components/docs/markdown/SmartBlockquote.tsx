@@ -8,12 +8,14 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  HiBookmark,
   HiChevronRight,
+  HiCodeBracket,
   HiExclamationTriangle,
   HiInformationCircle,
   HiLightBulb,
+  HiQueueList,
   HiShieldExclamation,
-  HiSparkles,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
 import type { AstPositionNode } from '@/lib/docs/markdown-pipeline';
@@ -55,7 +57,7 @@ export const CALLOUT_META: Record<
   },
   SUMMARY: {
     label: 'Summary',
-    Icon: HiSparkles,
+    Icon: HiQueueList,
     containerClass:
       'border-cyan-600/40 bg-cyan-500/[0.05] dark:bg-cyan-400/[0.07]',
     headerClass: 'text-cyan-800 dark:text-cyan-300',
@@ -69,17 +71,16 @@ export const CALLOUT_META: Record<
   },
   EXAMPLE: {
     label: 'Example',
-    Icon: HiSparkles,
+    Icon: HiCodeBracket,
     containerClass:
-      'border-violet-500/40 bg-violet-500/[0.05] dark:bg-violet-400/[0.07]',
-    headerClass: 'text-violet-700 dark:text-violet-300',
+      'border-slate-400/45 dark:border-slate-500/40 bg-slate-500/[0.05] dark:bg-slate-400/[0.07]',
+    headerClass: 'text-slate-700 dark:text-slate-300',
   },
   IMPORTANT: {
     label: 'Important',
-    Icon: HiSparkles,
-    containerClass:
-      'border-purple-500/40 bg-purple-500/[0.05] dark:bg-purple-400/[0.07]',
-    headerClass: 'text-purple-700 dark:text-purple-300',
+    Icon: HiBookmark,
+    containerClass: 'border-accent/45 bg-accent/[0.05] dark:bg-accent/[0.07]',
+    headerClass: 'text-accent-text',
   },
   WARNING: {
     label: 'Warning',
@@ -193,7 +194,7 @@ export function SmartBlockquote({
           >
             <summary
               className={cn(
-                'flex items-center gap-2 cursor-pointer select-none font-sans text-sm font-bold list-none [&::-webkit-details-marker]:hidden',
+                'flex items-center gap-2 cursor-pointer select-none font-sans text-[13px] font-semibold list-none [&::-webkit-details-marker]:hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 meta.headerClass
               )}
             >
@@ -224,7 +225,7 @@ export function SmartBlockquote({
         >
           <div
             className={cn(
-              'flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider mb-1.5',
+              'flex items-center gap-2 font-sans text-[13px] font-semibold mb-1.5',
               meta.headerClass
             )}
           >

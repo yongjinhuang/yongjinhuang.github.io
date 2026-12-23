@@ -4,6 +4,7 @@ import { memo, useRef, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent } from '@/lib/docs';
+import { getPreferredScrollBehavior } from '@/lib/docs/markdown-utils';
 import { HiXMark, HiArrowsPointingOut } from 'react-icons/hi2';
 
 interface TabBarProps {
@@ -58,7 +59,7 @@ export const TabBar = memo(function TabBar({
       tabRefs.current[idx]?.scrollIntoView({
         block: 'nearest',
         inline: 'nearest',
-        behavior: 'smooth',
+        behavior: getPreferredScrollBehavior(),
       });
     }
   }, [activeTab, tabs]);
@@ -123,7 +124,7 @@ export const TabBar = memo(function TabBar({
                 'group relative flex items-center gap-0.5 shrink-0 h-full border-r border-[var(--docs-border)] transition-colors duration-150',
                 'text-xs font-medium max-w-[230px]',
                 isActive
-                  ? 'bg-[var(--docs-canvas-bg)] text-[var(--docs-heading-fg)] font-semibold'
+                  ? 'bg-[var(--docs-canvas-bg)] text-[var(--docs-heading-fg)]'
                   : isSplit
                     ? 'bg-accent/10 text-accent-text'
                     : 'text-[var(--docs-muted-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5 hover:text-[var(--docs-heading-fg)]'
@@ -216,7 +217,7 @@ export const TabBar = memo(function TabBar({
         <button
           type="button"
           onClick={() => onCloseOtherTabs(activeTab)}
-          className="ml-auto pl-2 pr-2.5 py-1 text-[11px] font-mono text-[var(--docs-muted-fg)] hover:text-accent shrink-0 transition-colors"
+          className="ml-auto pl-2 pr-2.5 py-1 rounded text-[11px] font-sans font-medium text-[var(--docs-muted-fg)] hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0 transition-colors"
           title="Close inactive tabs"
         >
           Clear others

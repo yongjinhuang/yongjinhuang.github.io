@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 import { HiChevronLeft, HiChevronRight } from 'react-icons/hi2';
+import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent } from '@/lib/docs/content-loader';
 
@@ -30,7 +31,7 @@ export const DocPrevNextNav = memo(function DocPrevNextNav({
   }
 
   const renderBtn = (item?: InterviewFileMeta | null, isNext = false) => {
-    if (!item) return <div className="hidden sm:block" />;
+    if (!item) return <div className="hidden @sm:block" />;
     const adjCatLabel =
       item.category !== currentCategory
         ? (categoryLabelMap?.get(item.category) ?? item.category)
@@ -43,10 +44,16 @@ export const DocPrevNextNav = memo(function DocPrevNextNav({
         onMouseEnter={() => prefetchDocContent(vaultName, item)}
         onTouchStart={() => prefetchDocContent(vaultName, item)}
         title={item.title}
-        className={`group p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/60 hover:bg-accent/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 font-sans ${isNext ? 'text-right' : 'text-left'}`}
+        className={cn(
+          'group p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/55 hover:bg-accent/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors font-sans',
+          isNext ? 'text-right' : 'text-left'
+        )}
       >
         <span
-          className={`flex items-center gap-1.5 text-[11px] font-semibold text-[var(--docs-muted-fg)] group-hover:text-accent-text mb-1.5 ${isNext ? 'justify-end' : ''}`}
+          className={cn(
+            'flex items-center gap-1.5 text-xs font-medium text-[var(--docs-muted-fg)] group-hover:text-accent-text mb-1.5 transition-colors',
+            isNext && 'justify-end'
+          )}
         >
           {!isNext && (
             <HiChevronLeft
@@ -64,14 +71,14 @@ export const DocPrevNextNav = memo(function DocPrevNextNav({
           {item.kind === 'glossary' ? (
             <>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums font-mono text-[10.5px]">
+              <span className="tabular-nums font-mono">
                 {item.wordCount} terms
               </span>
             </>
           ) : item.readingMinutes > 0 ? (
             <>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums font-mono text-[10.5px]">
+              <span className="tabular-nums font-mono">
                 {item.readingMinutes}m
               </span>
             </>
@@ -83,7 +90,7 @@ export const DocPrevNextNav = memo(function DocPrevNextNav({
             />
           )}
         </span>
-        <span className="block text-sm font-semibold text-[var(--docs-heading-fg)] group-hover:text-accent-text line-clamp-2 leading-snug">
+        <span className="block text-sm font-semibold text-[var(--docs-heading-fg)] group-hover:text-accent-text line-clamp-2 leading-snug transition-colors">
           {item.title}
         </span>
       </button>
@@ -93,7 +100,7 @@ export const DocPrevNextNav = memo(function DocPrevNextNav({
   return (
     <nav
       aria-label="Document navigation"
-      className="mt-12 pt-6 border-t border-[var(--docs-border)] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
+      className="mt-12 pt-6 border-t border-[var(--docs-border)] grid grid-cols-1 @sm:grid-cols-2 gap-3 @sm:gap-4"
     >
       {renderBtn(prevFile, false)}
       {renderBtn(nextFile, true)}

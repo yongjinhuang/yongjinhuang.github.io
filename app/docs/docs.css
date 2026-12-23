@@ -52,7 +52,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  padding: 0.45rem 0.25rem;
+  padding: 0.75rem 0.25rem;
   margin: 1.1em 0 !important;
 }
 
@@ -72,6 +72,10 @@
   --docs-glossary-underline: rgba(180, 110, 12, 0.72);
   --docs-glossary-underline-active: #92400e;
   --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.22);
+  --docs-glossary-zh-fg: #0369a1;
+  --docs-glossary-uk-fg: #1d2a57;
+  --docs-glossary-us-fg: #b91c1c;
+  --docs-glossary-gold-rule: #9a5b00;
 }
 
 .dark [data-docs-root] {
@@ -85,6 +89,10 @@
   --docs-glossary-underline: rgba(254, 196, 0, 0.65);
   --docs-glossary-underline-active: var(--docs-cambridge-gold);
   --docs-glossary-highlight-bg: rgba(254, 196, 0, 0.16);
+  --docs-glossary-zh-fg: #38bdf8;
+  --docs-glossary-uk-fg: #93c5fd;
+  --docs-glossary-us-fg: #fca5a5;
+  --docs-glossary-gold-rule: #fec400;
 }
 
 /* Warm Sepia Archival Paper */
@@ -100,6 +108,10 @@ html[data-docs-paper='sepia'] [data-docs-root] {
   --docs-glossary-underline: rgba(154, 88, 12, 0.76);
   --docs-glossary-underline-active: #78350f;
   --docs-glossary-highlight-bg: rgba(245, 158, 11, 0.2);
+  --docs-glossary-zh-fg: #075985;
+  --docs-glossary-uk-fg: #1d2a57;
+  --docs-glossary-us-fg: #991b1b;
+  --docs-glossary-gold-rule: #8a4b00;
 }
 
 .dark [data-docs-root][data-reader-paper='sepia'],
@@ -114,6 +126,10 @@ html[data-docs-paper='sepia'] [data-docs-root] {
   --docs-glossary-underline: rgba(252, 211, 77, 0.65);
   --docs-glossary-underline-active: #fcd34d;
   --docs-glossary-highlight-bg: rgba(252, 211, 77, 0.15);
+  --docs-glossary-zh-fg: #7dd3fc;
+  --docs-glossary-uk-fg: #93c5fd;
+  --docs-glossary-us-fg: #fca5a5;
+  --docs-glossary-gold-rule: #fcd34d;
 }
 
 /* Nordic Dusk Low-Halation Slate */
@@ -126,6 +142,10 @@ html[data-docs-paper='dusk'] [data-docs-root] {
   --docs-body-fg: #2a394d;
   --docs-muted-fg: #58697f;
   --docs-border: rgba(20, 32, 48, 0.11);
+  --docs-glossary-zh-fg: #075985;
+  --docs-glossary-uk-fg: #1d2a57;
+  --docs-glossary-us-fg: #991b1b;
+  --docs-glossary-gold-rule: #8a4b00;
 }
 
 .dark [data-docs-root][data-reader-paper='dusk'],
@@ -137,6 +157,10 @@ html[data-docs-paper='dusk'] [data-docs-root] {
   --docs-body-fg: #d8dee9;
   --docs-muted-fg: #9aa7bd;
   --docs-border: rgba(216, 222, 233, 0.1);
+  --docs-glossary-zh-fg: #7dd3fc;
+  --docs-glossary-uk-fg: #93c5fd;
+  --docs-glossary-us-fg: #fca5a5;
+  --docs-glossary-gold-rule: #fcd34d;
 }
 
 /* High-Contrast Crisp / OLED True Black */
@@ -149,6 +173,10 @@ html[data-docs-paper='oled'] [data-docs-root] {
   --docs-body-fg: #111827;
   --docs-muted-fg: #4b5563;
   --docs-border: rgba(0, 0, 0, 0.13);
+  --docs-glossary-zh-fg: #0369a1;
+  --docs-glossary-uk-fg: #1d2a57;
+  --docs-glossary-us-fg: #b91c1c;
+  --docs-glossary-gold-rule: #9a5b00;
 }
 
 .dark [data-docs-root][data-reader-paper='oled'],
@@ -160,6 +188,10 @@ html[data-docs-paper='oled'] [data-docs-root] {
   --docs-body-fg: #e4e4e7;
   --docs-muted-fg: #a1a1aa;
   --docs-border: rgba(255, 255, 255, 0.12);
+  --docs-glossary-zh-fg: #38bdf8;
+  --docs-glossary-uk-fg: #93c5fd;
+  --docs-glossary-us-fg: #fca5a5;
+  --docs-glossary-gold-rule: #fec400;
 }
 
 /* Pre-hydration layout guards (cleared synchronously once React hydrates) */
@@ -178,9 +210,37 @@ html[data-docs-prehydrate='true'][data-docs-pending-target='true']
   visibility: hidden !important;
 }
 
+[data-docs-root] .scrollbar-thin,
+.dark [data-docs-root] .scrollbar-thin {
+  scrollbar-color: color-mix(in srgb, var(--docs-muted-fg) 26%, transparent)
+    transparent;
+}
+
+[data-docs-root] .scrollbar-thin::-webkit-scrollbar-thumb,
+.dark [data-docs-root] .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--docs-muted-fg) 26%, transparent);
+}
+
+[data-docs-root] .scrollbar-thin::-webkit-scrollbar-thumb:hover,
+.dark [data-docs-root] .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--docs-muted-fg) 48%, transparent);
+}
+
 .docs-prose {
   font-optical-sizing: auto;
   text-autospace: normal;
+}
+
+.docs-prose :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.docs-prose :is(p, li) {
+  text-wrap: pretty;
+}
+
+.docs-prose table {
+  font-variant-numeric: tabular-nums;
 }
 
 [data-resizing='true'] iframe {

@@ -678,7 +678,7 @@ export const Sidebar = memo(function Sidebar({
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
+              className="absolute right-0.5 lg:right-1 top-1/2 -translate-y-1/2 w-11 h-11 lg:w-7 lg:h-7 flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
             >
               <HiXMark aria-hidden="true" className="w-4 h-4" />
             </button>
@@ -687,7 +687,7 @@ export const Sidebar = memo(function Sidebar({
               type="button"
               onClick={() => onOpenGlobalSearch()}
               title="Global search across all vaults (⌘K)"
-              className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[var(--docs-muted-fg)] bg-black/[0.05] dark:bg-white/10 hover:text-accent hover:border-accent/50 rounded border border-[var(--docs-border)] absolute right-2 top-1/2 -translate-y-1/2 transition-colors"
+              className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[var(--docs-muted-fg)] bg-black/[0.05] dark:bg-white/10 hover:text-accent-text hover:border-accent/50 rounded border border-[var(--docs-border)] absolute right-2 top-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
             >
               <span className="hidden @[235px]/sidebar:inline">All&nbsp;</span>
               ⌘K
@@ -714,7 +714,7 @@ export const Sidebar = memo(function Sidebar({
               onClick={() => setShowHighlightedOnly((prev) => !prev)}
               aria-pressed={showHighlightedOnly}
               className={cn(
-                'px-2 py-1.5 lg:px-1.5 lg:py-1 rounded text-[11px] font-mono inline-flex items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 px-2.5 lg:px-1.5 lg:py-1 rounded text-[11px] font-mono inline-flex items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 showHighlightedOnly
                   ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40'
                   : highlightedCount > 0
@@ -741,10 +741,10 @@ export const Sidebar = memo(function Sidebar({
               disabled={disableExpandAll}
               aria-label="Expand all folders"
               className={cn(
-                'p-2 lg:p-1 rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+                'w-11 h-11 lg:w-auto lg:h-auto lg:p-1 inline-flex items-center justify-center rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                 disableExpandAll
                   ? 'opacity-35 cursor-not-allowed'
-                  : 'hover:text-accent hover:bg-black/[0.04] dark:hover:bg-white/5'
+                  : 'hover:text-accent-text hover:bg-black/[0.04] dark:hover:bg-white/5'
               )}
               title={
                 isSearching
@@ -764,10 +764,10 @@ export const Sidebar = memo(function Sidebar({
               disabled={disableCollapseAll}
               aria-label="Collapse all folders"
               className={cn(
-                'p-2 lg:p-1 rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+                'w-11 h-11 lg:w-auto lg:h-auto lg:p-1 inline-flex items-center justify-center rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                 disableCollapseAll
                   ? 'opacity-35 cursor-not-allowed'
-                  : 'hover:text-accent hover:bg-black/[0.04] dark:hover:bg-white/5'
+                  : 'hover:text-accent-text hover:bg-black/[0.04] dark:hover:bg-white/5'
               )}
               title={
                 isSearching
@@ -787,10 +787,10 @@ export const Sidebar = memo(function Sidebar({
               disabled={!selectedSlug}
               aria-label="Locate active file"
               className={cn(
-                'p-2 lg:p-1 rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+                'w-11 h-11 lg:w-auto lg:h-auto lg:p-1 inline-flex items-center justify-center rounded text-[var(--docs-muted-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                 !selectedSlug
                   ? 'opacity-35 cursor-not-allowed'
-                  : 'hover:text-accent hover:bg-black/[0.04] dark:hover:bg-white/5'
+                  : 'hover:text-accent-text hover:bg-black/[0.04] dark:hover:bg-white/5'
               )}
               title="Locate active file"
             >
@@ -803,7 +803,7 @@ export const Sidebar = memo(function Sidebar({
       {/* Scrollable File Tree */}
       <div
         ref={treeScrollRef}
-        className="flex-1 overflow-y-auto overflow-x-hidden p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] scrollbar-thin"
+        className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] scrollbar-thin"
       >
         {isSearching && totalResults === 0 && (
           <div className="py-8 px-4 text-center space-y-2.5">
@@ -816,7 +816,7 @@ export const Sidebar = memo(function Sidebar({
                 <button
                   type="button"
                   onClick={() => onOpenGlobalSearch(query.trim())}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
+                  className="min-h-11 lg:min-h-0 px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-accent-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--docs-chrome-bg)] transition-opacity"
                 >
                   Search across all vaults
                 </button>
@@ -824,7 +824,7 @@ export const Sidebar = memo(function Sidebar({
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
+                className="min-h-11 lg:min-h-0 px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent-text hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               >
                 Clear filter
               </button>
@@ -847,7 +847,7 @@ export const Sidebar = memo(function Sidebar({
               <button
                 type="button"
                 onClick={() => setShowHighlightedOnly(false)}
-                className="px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
+                className="min-h-11 lg:min-h-0 px-3 py-1.5 text-xs font-semibold rounded-md bg-accent/15 text-accent-text hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               >
                 Show all folders
               </button>
@@ -860,8 +860,8 @@ export const Sidebar = memo(function Sidebar({
             {pinnedHighlightedCategories.length > 0 && (
               <div className="mb-3 pb-2.5 border-b border-[var(--docs-border)]">
                 <div className="flex items-center justify-between px-1.5 mb-1.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate">
-                    <HiStar className="w-3 h-3 shrink-0" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-300 truncate">
+                    <HiStar aria-hidden="true" className="w-3 h-3 shrink-0" />
                     <span className="truncate">
                       Highlighted ({pinnedHighlightedCategories.length})
                     </span>

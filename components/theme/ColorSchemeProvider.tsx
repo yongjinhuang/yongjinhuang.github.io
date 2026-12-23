@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  AUTO_ROTATION_SCHEMES,
   COLOR_SCHEME_NAMES,
   STORAGE_KEY,
   type ColorSchemeName,
@@ -27,7 +28,7 @@ const ColorSchemeContext = createContext<ColorSchemeContextValue | null>(null);
 
 function getSchemeForHour(): ColorSchemeName {
   const hour = new Date().getHours();
-  return COLOR_SCHEME_NAMES[hour % COLOR_SCHEME_NAMES.length];
+  return AUTO_ROTATION_SCHEMES[hour % AUTO_ROTATION_SCHEMES.length];
 }
 
 function getMillisUntilNextHour(): number {

@@ -26,6 +26,7 @@ import type { InterviewFileMeta } from '@/types';
 import { resolveRelativeDocLink } from '@/lib/docs/markdown-utils';
 import { DEFAULT_VAULT } from '@/lib/docs/vault-registry';
 import { useClipboardCopy } from '@/lib/docs/hooks/useClipboardCopy';
+import { useFocusTrap } from '@/lib/docs/hooks/useFocusTrap';
 import { DocArticleHeader } from './doc-shell/DocArticleHeader';
 import { DocLoadError } from './doc-shell/DocLoadError';
 import { DocPrevNextNav } from './doc-shell/DocPrevNextNav';
@@ -217,6 +218,9 @@ export function HtmlSandboxPreview({
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const modalIframeRef = useRef<HTMLIFrameElement>(null);
+  const modalDialogRef = useRef<HTMLDivElement>(null);
+  const modalCloseRef = useRef<HTMLButtonElement>(null);
+  const closeFullscreen = useCallback(() => setFullscreen(false), []);
 
   // Check if a standalone HTML file lacks dark-mode CSS so we can offer optional Smart Dark filter
   const isLightOnlyCompleteDoc = useMemo(() => {
@@ -327,14 +331,12 @@ export function HtmlSandboxPreview({
     return () => window.removeEventListener('message', handleMessage);
   }, [frameId, fullDocument, onNavigateRelativeHref]);
 
-  useEffect(() => {
-    if (!fullscreen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setFullscreen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [fullscreen]);
+  useFocusTrap({
+    isOpen: fullscreen,
+    containerRef: modalDialogRef,
+    initialFocusRef: modalCloseRef,
+    onEscape: closeFullscreen,
+  });
 
   const handleCopy = useCallback(() => {
     void copyText(html.replace(/\n$/, ''));
@@ -346,7 +348,7 @@ export function HtmlSandboxPreview({
       className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-xs font-sans text-[var(--docs-muted-fg)]"
     >
       <div className="flex items-center gap-2 min-w-0">
-        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-accent/12 text-accent-text font-mono text-[10.5px] font-semibold uppercase tracking-wider shrink-0">
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-accent/12 text-accent-text font-mono text-xs font-semibold shrink-0">
           {fullDocument ? 'HTML Page' : 'Live HTML'}
         </span>
         {title && (
@@ -370,7 +372,7 @@ export function HtmlSandboxPreview({
             }}
             aria-pressed={activeTab === 'preview'}
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors',
+              'inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 py-2 sm:px-2 sm:py-0.5 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               activeTab === 'preview'
                 ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-2xs'
                 : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -384,7 +386,7 @@ export function HtmlSandboxPreview({
             onClick={() => setActiveTab('code')}
             aria-pressed={activeTab === 'code'}
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors',
+              'inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 py-2 sm:px-2 sm:py-0.5 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               activeTab === 'code'
                 ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-2xs'
                 : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -402,7 +404,7 @@ export function HtmlSandboxPreview({
             onClick={() => setSmartDarkInvert((p) => !p)}
             title="Adapt light-themed HTML page to Dark Mode"
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium transition-colors',
+              'inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 py-2 sm:px-2 sm:py-1 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               smartDarkInvert
                 ? 'bg-accent/15 text-accent-text font-semibold'
                 : 'hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
@@ -423,7 +425,7 @@ export function HtmlSandboxPreview({
             }}
             aria-label="Reset interactive preview"
             title="Reset preview state"
-            className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors"
+            className="inline-flex items-center justify-center min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HiArrowPath aria-hidden="true" className="w-3.5 h-3.5" />
           </button>
@@ -431,16 +433,19 @@ export function HtmlSandboxPreview({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors"
+            aria-label={copied ? 'Copied HTML source' : 'Copy HTML source'}
+            className="inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 py-2 sm:px-2 sm:py-1 rounded-lg text-xs font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             title="Copy HTML source"
           >
             {copied ? (
               <>
                 <HiCheck
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-emerald-500"
+                  className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400"
                 />
-                <span className="text-emerald-500">Copied</span>
+                <span className="text-emerald-700 dark:text-emerald-400">
+                  Copied
+                </span>
               </>
             ) : (
               <>
@@ -451,6 +456,9 @@ export function HtmlSandboxPreview({
                 <span>Copy</span>
               </>
             )}
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? 'Copied HTML source to clipboard' : ''}
+            </span>
           </button>
         )}
 
@@ -461,7 +469,7 @@ export function HtmlSandboxPreview({
             rel="noopener noreferrer"
             title="Open standalone HTML in new tab"
             aria-label="Open standalone HTML in new tab"
-            className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors"
+            className="inline-flex items-center justify-center min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HiArrowTopRightOnSquare
               aria-hidden="true"
@@ -471,6 +479,7 @@ export function HtmlSandboxPreview({
         )}
 
         <button
+          ref={inModal ? modalCloseRef : undefined}
           type="button"
           onClick={() => {
             if (!fullscreen) {
@@ -480,7 +489,7 @@ export function HtmlSandboxPreview({
           }}
           aria-label={inModal ? 'Close fullscreen' : 'Expand fullscreen'}
           title={inModal ? 'Close fullscreen (Esc)' : 'Expand fullscreen'}
-          className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors"
+          className="inline-flex items-center justify-center min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {inModal ? (
             <HiXMark aria-hidden="true" className="w-4 h-4" />
@@ -517,12 +526,12 @@ export function HtmlSandboxPreview({
             onLoad={handleIframeLoad}
             style={{ height: `${measuredHeight}px` }}
             className={cn(
-              'w-full border-0 block transition-[height] duration-150 bg-transparent',
+              'w-full border-0 block bg-transparent',
               iframeFilterClass
             )}
           />
         ) : (
-          <pre className="p-4 max-h-[34rem] overflow-auto font-mono text-[12.5px] leading-[1.65] bg-[#0d1117] text-[#e6edf3] scrollbar-thin">
+          <pre className="p-4 max-h-[34rem] overflow-auto font-mono text-[12.5px] leading-[1.65] bg-[var(--code-bg,var(--docs-chrome-bg))] text-[var(--code-fg,var(--docs-body-fg))] scrollbar-thin">
             <code>{html}</code>
           </pre>
         )}
@@ -530,15 +539,16 @@ export function HtmlSandboxPreview({
 
       {fullscreen && (
         <div
+          ref={modalDialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={title || 'Expanded HTML preview'}
-          onClick={() => setFullscreen(false)}
-          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex flex-col p-2.5 sm:p-5 overscroll-contain font-sans"
+          onClick={closeFullscreen}
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex flex-col p-3 sm:p-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] overscroll-contain font-sans"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex-1 flex flex-col rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-canvas-bg)] overflow-hidden shadow-2xl"
+            className="flex-1 flex flex-col rounded-xl border border-[var(--docs-border)] bg-[var(--docs-canvas-bg)] overflow-hidden shadow-2xl"
           >
             {renderHeader(true)}
             {activeTab === 'preview' ? (
@@ -555,7 +565,7 @@ export function HtmlSandboxPreview({
                 )}
               />
             ) : (
-              <pre className="flex-1 p-5 overflow-auto font-mono text-[13px] leading-[1.68] bg-[#0d1117] text-[#e6edf3] scrollbar-thin">
+              <pre className="flex-1 p-5 overflow-auto font-mono text-[13px] leading-[1.68] bg-[var(--code-bg,var(--docs-chrome-bg))] text-[var(--code-fg,var(--docs-body-fg))] scrollbar-thin">
                 <code>{html}</code>
               </pre>
             )}
@@ -626,7 +636,7 @@ export function HtmlVaultDocument({
   return (
     <article
       className={cn(
-        '@container px-3 py-4 @sm:px-6 @sm:py-6 @lg:px-8 @lg:py-8 max-w-none',
+        '@container px-4 py-5 @sm:px-6 @sm:py-6 @lg:px-8 @lg:py-8 max-w-none',
         audioOpen
           ? 'pb-[max(9rem,calc(env(safe-area-inset-bottom)+8rem))]'
           : 'pb-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]'
@@ -651,7 +661,14 @@ export function HtmlVaultDocument({
             onRetry={onRetryLoad}
           />
         ) : isLoading && !content ? (
-          <div className="h-96 rounded-xl border border-[var(--docs-border)] bg-black/[0.03] dark:bg-white/[0.03] animate-pulse" />
+          <div
+            role="status"
+            aria-live="polite"
+            aria-label="Loading HTML document"
+            className="h-96 rounded-xl border border-[var(--docs-border)] bg-black/[0.03] dark:bg-white/[0.03] animate-pulse"
+          >
+            <span className="sr-only">Loading HTML document…</span>
+          </div>
         ) : content ? (
           <HtmlSandboxPreview
             key={file.slug}

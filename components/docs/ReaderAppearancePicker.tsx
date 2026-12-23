@@ -73,10 +73,10 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
         aria-label="Reader typography and appearance settings"
         title="Typography & reading comfort"
         className={cn(
-          'inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-xs font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          'inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-xs font-semibold border active:scale-[0.985] transition-[transform,color,border-color,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           open || isModified
             ? 'border-accent/40 bg-accent/10 text-accent-text'
-            : 'border-transparent text-gray-600 dark:text-gray-300 hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5'
+            : 'border-transparent text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/5 dark:hover:bg-white/5'
         )}
       >
         <span
@@ -98,12 +98,12 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
         <div
           role="dialog"
           aria-label="Reader typography and appearance"
-          className="absolute right-0 top-full mt-2 z-50 w-76 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-3.5 space-y-3.5 origin-top-right text-[var(--docs-heading-fg)]"
+          className="absolute right-0 top-full mt-2 z-50 w-76 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-3.5 space-y-3.5 origin-top-right text-[var(--docs-heading-fg)]"
         >
           {/* Header + Reset */}
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-tight">
-              Reading Appearance
+              Reading appearance
             </span>
             {isModified && (
               <button
@@ -162,7 +162,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-medium text-[var(--docs-muted-fg)]">
-                Text Size
+                Text size
               </span>
               <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
                 {FONT_SIZE_META[appearance.fontSize].label} ·{' '}
@@ -192,10 +192,10 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                     aria-pressed={appearance.fontSize === sz}
                     onClick={() => onChange({ fontSize: sz })}
                     className={cn(
-                      'h-7 rounded-md font-mono text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      'h-7 rounded-md font-mono text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       appearance.fontSize === sz
-                        ? 'bg-accent text-accent-foreground shadow-xs'
-                        : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
+                        ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-xs border-[var(--docs-border)]'
+                        : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
                     )}
                   >
                     {FONT_SIZE_META[sz].shortLabel}
@@ -222,7 +222,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-medium text-[var(--docs-muted-fg)]">
-                Column Width
+                Column width
               </span>
               <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
                 {LINE_WIDTH_META[appearance.lineWidth].proseMax}
@@ -242,10 +242,10 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                     aria-pressed={active}
                     onClick={() => onChange({ lineWidth: w })}
                     className={cn(
-                      'py-1.5 rounded-md text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      'py-1.5 rounded-md text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       active
-                        ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-xs border border-[var(--docs-border)]'
-                        : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
+                        ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-xs border-[var(--docs-border)]'
+                        : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
                     )}
                   >
                     {LINE_WIDTH_META[w].label}
@@ -258,7 +258,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
           {/* Ambient Paper Surface */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
-              Paper Surface
+              Paper surface
             </div>
             <div className="grid grid-cols-4 gap-1.5">
               {PAPER_OPTIONS.map((p) => {
@@ -301,7 +301,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 htmlFor="docs-code-theme-select"
                 className="text-[11px] font-medium text-[var(--docs-muted-fg)]"
               >
-                Code Theme
+                Code theme
               </label>
               <select
                 id="docs-code-theme-select"
@@ -309,13 +309,13 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 onChange={(e) =>
                   onCodeThemeChange(e.target.value as CodeThemeId)
                 }
-                className="h-7 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] focus:outline-none focus:ring-2 focus:ring-accent"
+                className="h-7 px-2 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] border border-[var(--docs-border)] text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {CODE_THEMES.map((t) => (
                   <option
                     key={t.id}
                     value={t.id}
-                    className="bg-white dark:bg-[#171923] text-gray-900 dark:text-gray-100"
+                    className="bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)]"
                   >
                     {t.label}
                   </option>
@@ -336,7 +336,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 )}
               >
                 <HiBars3BottomLeft aria-hidden="true" className="w-3.5 h-3.5" />
-                Wrap Code
+                Wrap code
               </button>
               <button
                 type="button"
@@ -352,7 +352,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 )}
               >
                 <HiHashtag aria-hidden="true" className="w-3.5 h-3.5" />
-                Line Nos
+                Line numbers
               </button>
               <button
                 type="button"
@@ -371,7 +371,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 )}
               >
                 <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
-                Inline Glossary
+                Inline glossary
               </button>
             </div>
           </div>

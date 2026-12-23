@@ -65,7 +65,7 @@ export const MobileTocBar = memo(function MobileTocBar({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls="docs-mobile-toc"
-        className="w-full px-3 py-2.5 min-h-10 flex items-center justify-between gap-2 text-xs font-sans text-[var(--docs-body-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="w-full px-3 py-2.5 min-h-11 flex items-center justify-between gap-2 text-xs font-sans text-[var(--docs-body-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         <span className="flex items-center gap-1.5 min-w-0">
           <HiListBullet

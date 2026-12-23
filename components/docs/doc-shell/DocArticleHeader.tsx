@@ -21,22 +21,16 @@ export function GlossaryPillButton({
       onClick={onClick}
       title="Open Cambridge Vocabulary & Idioms for this folder"
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border border-[var(--docs-cambridge-gold,#fec400)]/75 hover:border-[var(--docs-cambridge-gold,#fec400)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[border-color,filter] shadow-2xs',
+        'inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 px-3 py-2 sm:px-2.5 sm:py-1 rounded-full text-xs font-sans font-medium bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] border border-[var(--docs-border)] hover:border-accent/55 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
         className
       )}
     >
       <HiBookOpen
         aria-hidden="true"
-        className="w-3.5 h-3.5 text-[var(--docs-cambridge-gold,#fec400)] shrink-0"
+        className="w-3.5 h-3.5 text-accent-text shrink-0"
       />
       <span>Glossary</span>
-      <span
-        aria-hidden="true"
-        className="text-[var(--docs-cambridge-gold,#fec400)]"
-      >
-        ·
-      </span>
-      <span className="font-mono tabular-nums text-[var(--docs-cambridge-gold,#fec400)]">
+      <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
         {termCount}
       </span>
     </button>
@@ -73,14 +67,14 @@ export function DocArticleHeader({
     <div
       data-docs-ui="true"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-[var(--docs-border)] text-[11.5px] font-sans text-[var(--docs-muted-fg)]',
+        'flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-[var(--docs-border)] text-xs font-sans text-[var(--docs-muted-fg)]',
         className
       )}
     >
       <div className="flex items-center gap-1.5 min-w-0">
         {vaultLabel && (
           <>
-            <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent-text font-semibold truncate max-w-[190px] sm:max-w-none">
+            <span className="px-2 py-0.5 rounded-md bg-accent/10 text-accent-text font-semibold truncate max-w-[190px] @sm:max-w-none">
               {vaultLabel}
             </span>
             {categoryLabel && <span aria-hidden="true">/</span>}
@@ -102,7 +96,7 @@ export function DocArticleHeader({
         )}
 
         {effectiveMinutes > 0 && (
-          <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-[11px] tabular-nums">
+          <div className="inline-flex items-center gap-1.5 shrink-0 text-[var(--docs-muted-fg)] font-mono text-xs tabular-nums">
             <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
             <span>
               {effectiveMinutes} min {isGlossary ? 'study' : 'read'}

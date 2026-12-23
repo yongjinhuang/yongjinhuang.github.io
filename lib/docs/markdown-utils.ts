@@ -318,6 +318,13 @@ export function findHeadingBySlug(
   return null;
 }
 
+export function getPreferredScrollBehavior(): ScrollBehavior {
+  return typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth';
+}
+
 interface ResolvedDocLink {
   readonly kind: 'anchor' | 'doc';
   readonly vault: string;

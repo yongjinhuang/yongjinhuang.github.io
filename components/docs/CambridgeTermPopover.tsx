@@ -489,7 +489,7 @@ export function CambridgeTermPopover({
         width: `${target.width}px`,
         maxHeight: `${target.maxHeight}px`,
       }}
-      className={`fixed z-[85] overflow-y-auto overscroll-contain scrollbar-thin rounded-2xl shadow-2xl ${
+      className={`fixed z-[85] overflow-y-auto overscroll-contain scrollbar-thin rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl ${
         target.placeAbove ? '-translate-y-full' : ''
       }`}
     >
@@ -501,6 +501,7 @@ export function CambridgeTermPopover({
         canShowSplit={canShowSplit}
         showGlossaryFooter
         compact
+        embedded
         onClose={target.pinned ? () => dismissPopover(true) : undefined}
         onNavigateModule={(slug) => {
           dismissPopover(false);
@@ -514,7 +515,6 @@ export function CambridgeTermPopover({
           dismissPopover(false);
           onOpenGlossaryEntry(cat, entryId, opts);
         }}
-        className="border-[var(--docs-cambridge-navy,#1d2a57)]/30 dark:border-[var(--docs-cambridge-gold,#fec400)]/30 shadow-2xl"
       />
     </div>
   );

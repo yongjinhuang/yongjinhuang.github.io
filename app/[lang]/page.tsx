@@ -69,7 +69,7 @@ export default async function Home({ params }: Props) {
     <>
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
-      <div className="space-y-8 md:space-y-10">
+      <div className="space-y-12 md:space-y-16">
         {/* Hero Dossier (with Avatar + Education & Contact Details beside Avatar) */}
         <Intro
           intro={t.intro}

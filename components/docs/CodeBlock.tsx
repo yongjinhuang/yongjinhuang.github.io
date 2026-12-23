@@ -94,11 +94,11 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
         }}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">
+          <span className="font-mono uppercase tracking-wider text-xs font-semibold">
             {language || 'text'}
           </span>
           {lineCount >= 6 && (
-            <span className="text-[10.5px] font-mono tabular-nums opacity-75">
+            <span className="text-xs font-mono tabular-nums opacity-80">
               {lineCount} lines
             </span>
           )}
@@ -110,7 +110,7 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
               onClick={() => setShowHtmlPreview(true)}
               aria-label="Render HTML snippet in live sandbox preview"
               title="Run interactive HTML preview"
-              className="inline-flex items-center gap-1 px-2 py-1 sm:py-0.5 rounded text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 py-2 sm:px-2 sm:py-0.5 rounded text-xs font-medium hover:bg-[var(--code-hover-bg,rgba(127,127,127,0.12))] hover:text-[var(--code-active-fg,var(--accent))] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <HiEye aria-hidden="true" className="w-3.5 h-3.5" />
               <span>Preview</span>
@@ -125,16 +125,16 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
                 showLineNumbers ? 'Hide line numbers' : 'Show line numbers'
               }
               title={
-                showLineNumbers ? 'Line numbers: ON' : 'Toggle line numbers'
+                showLineNumbers ? 'Hide line numbers' : 'Show line numbers'
               }
               className={cn(
-                'inline-flex items-center gap-1 px-1.5 py-1 sm:py-0.5 rounded text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+                'inline-flex items-center justify-center gap-1 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 px-2 sm:px-1.5 sm:py-0.5 rounded text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                 showLineNumbers
-                  ? 'bg-accent/20 text-accent'
-                  : 'hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--code-fg)]'
+                  ? 'bg-[var(--code-active-bg,rgba(88,166,255,0.16))] text-[var(--code-active-fg,var(--accent))]'
+                  : 'hover:bg-[var(--code-hover-bg,rgba(127,127,127,0.12))] hover:text-[var(--code-fg)]'
               )}
             >
-              <HiHashtag aria-hidden="true" className="w-3 h-3" />
+              <HiHashtag aria-hidden="true" className="w-3.5 h-3.5" />
             </button>
           )}
           <button
@@ -144,10 +144,10 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
             aria-label={wrapped ? 'Disable line wrap' : 'Enable line wrap'}
             title={wrapped ? 'Disable line wrap' : 'Wrap long lines'}
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-1 sm:py-0.5 rounded text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+              'inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 sm:px-2 sm:py-0.5 rounded text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
               wrapped
-                ? 'bg-accent/20 text-accent'
-                : 'hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--code-fg)]'
+                ? 'bg-[var(--code-active-bg,rgba(88,166,255,0.16))] text-[var(--code-active-fg,var(--accent))]'
+                : 'hover:bg-[var(--code-hover-bg,rgba(127,127,127,0.12))] hover:text-[var(--code-fg)]'
             )}
           >
             <HiBars3BottomLeft aria-hidden="true" className="w-3.5 h-3.5" />
@@ -159,20 +159,16 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
             aria-label={
               copied ? 'Copied code to clipboard' : 'Copy code to clipboard'
             }
-            className="inline-flex items-center gap-1 px-2 py-1 sm:py-0.5 rounded text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--code-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="inline-flex items-center justify-center gap-1 min-h-11 sm:min-h-0 px-2.5 sm:px-2 sm:py-0.5 rounded text-xs font-medium hover:bg-[var(--code-hover-bg,rgba(127,127,127,0.12))] hover:text-[var(--code-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
             title="Copy code"
           >
             {copied ? (
               <>
                 <HiCheck
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-emerald-500"
+                  className="w-3.5 h-3.5 text-[var(--code-success-fg,#3fb950)]"
                 />
-                <span
-                  role="status"
-                  aria-live="polite"
-                  className="text-emerald-500"
-                >
+                <span className="text-[var(--code-success-fg,#3fb950)]">
                   Copied
                 </span>
               </>
@@ -185,6 +181,9 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
                 <span>Copy</span>
               </>
             )}
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? 'Copied code to clipboard' : ''}
+            </span>
           </button>
         </div>
       </div>
@@ -205,7 +204,7 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
             <div
               aria-hidden="true"
               data-docs-ui="true"
-              className="select-none shrink-0 py-4 pl-3.5 pr-2.5 text-right tabular-nums border-r opacity-70"
+              className="select-none shrink-0 py-4 pl-3.5 pr-2.5 text-right tabular-nums border-r"
               style={{
                 color: 'var(--code-gutter-fg, #7d8590)',
                 borderColor: 'var(--code-border, rgba(148, 163, 184, 0.14))',
@@ -241,15 +240,10 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border shadow-md backdrop-blur-xs transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              style={{
-                backgroundColor: 'var(--code-header-bg, #161b22)',
-                borderColor: 'var(--code-border, rgba(240, 246, 252, 0.2))',
-                color: 'var(--code-fg, #e6edf3)',
-              }}
+              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1 rounded-full text-xs font-semibold tabular-nums border border-[var(--code-border,rgba(240,246,252,0.2))] bg-[var(--code-header-bg,#161b22)] text-[var(--code-fg,#e6edf3)] shadow-md backdrop-blur-xs transition-colors hover:border-[var(--code-active-fg,var(--accent))] hover:text-[var(--code-active-fg,var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <HiChevronDown aria-hidden="true" className="w-3.5 h-3.5" />
-              Expand all {lineCount} lines
+              <span>Expand all {lineCount} lines</span>
             </button>
           </div>
         )}
@@ -267,11 +261,10 @@ export function CodeBlock({ language, rawCode, children }: CodeBlockProps) {
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1 text-[11px] font-medium hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-2 py-0.5 transition-colors"
-            style={{ color: 'var(--code-gutter-fg, #7d8590)' }}
+            className="inline-flex items-center gap-1 min-h-11 sm:min-h-0 text-xs font-medium text-[var(--code-gutter-fg,#7d8590)] hover:bg-[var(--code-hover-bg,rgba(127,127,127,0.12))] hover:text-[var(--code-active-fg,var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-3 py-2 sm:px-2 sm:py-0.5 transition-colors"
           >
             <HiChevronUp aria-hidden="true" className="w-3.5 h-3.5" />
-            Collapse code block
+            <span>Collapse code block</span>
           </button>
         </div>
       )}

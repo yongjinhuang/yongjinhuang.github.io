@@ -176,6 +176,10 @@ export function registerResumeFonts(baseUrl = ''): void {
         fontWeight: 400,
       },
       {
+        src: `${baseUrl}/fonts/NotoSansSC-Regular.otf`,
+        fontWeight: 500,
+      },
+      {
         src: `${baseUrl}/fonts/NotoSansSC-Bold.otf`,
         fontWeight: 700,
       },

@@ -34,6 +34,7 @@ export interface CambridgeTermCardProps {
   readonly onCopyTermLink?: (termHash: string) => void;
   readonly onClose?: () => void;
   readonly compact?: boolean;
+  readonly embedded?: boolean;
   readonly className?: string;
 }
 
@@ -48,7 +49,7 @@ function renderHighlightedSentence(
     idx % 2 === 1 ? (
       <strong
         key={idx}
-        className="font-bold text-[var(--docs-heading-fg)] underline decoration-[var(--docs-cambridge-gold,#fec400)]/85 decoration-[1.5px] underline-offset-2"
+        className="font-bold text-[var(--docs-heading-fg)] underline decoration-[var(--docs-glossary-gold-rule)]/85 decoration-[1.5px] underline-offset-2"
       >
         {part}
       </strong>
@@ -96,6 +97,7 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
   onCopyTermLink,
   onClose,
   compact = false,
+  embedded = false,
   className,
 }: CambridgeTermCardProps) {
   const {
@@ -150,22 +152,28 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
   const isSameModule =
     Boolean(currentModuleStem) && currentModuleStem === entry.sourceModule;
   const moduleLabel = formatGlossaryModuleChip(entry.sourceModule, moduleTitle);
+  const readableModule = moduleTitle || moduleLabel;
 
   return (
     <div
       id={idAttribute}
       className={cn(
-        'group/card rounded-2xl border bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] overflow-hidden font-sans transition-[border-color,box-shadow] duration-200 scroll-mt-24 flex flex-col',
-        isHighlighted
-          ? 'border-[var(--docs-cambridge-gold,#fec400)] ring-2 ring-[var(--docs-cambridge-gold,#fec400)]/80 shadow-lg'
-          : 'border-[var(--docs-border)] shadow-2xs',
+        'group/card bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] font-sans flex flex-col',
+        embedded
+          ? ''
+          : cn(
+              'rounded-xl border overflow-hidden transition-[border-color,box-shadow] duration-200 scroll-mt-24',
+              isHighlighted
+                ? 'border-[var(--docs-glossary-gold-rule)] ring-2 ring-[var(--docs-glossary-gold-rule)]/45 shadow-lg'
+                : 'border-[var(--docs-border)] shadow-2xs'
+            ),
         className
       )}
     >
-      {/* Authentic Cambridge Navy + Gold Top Strip */}
-      <div className="bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-b-2 border-[var(--docs-cambridge-gold,#fec400)] px-3.5 py-2 flex items-center justify-between gap-2">
+      {/* Calm Paper Card Header */}
+      <div className="bg-[var(--docs-chrome-bg)]/70 border-b border-[var(--docs-border)] px-3.5 py-2 flex items-center justify-between gap-2">
         <span
-          className="px-2 py-0.5 rounded-sm bg-[var(--docs-cambridge-gold,#fec400)] text-[var(--docs-cambridge-navy,#1d2a57)] text-[10px] font-extrabold uppercase tracking-wider truncate"
+          className="px-2 py-0.5 rounded-md border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-body-fg)] text-xs font-medium truncate"
           title={entry.domain}
         >
           {entry.domain}
@@ -176,18 +184,18 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             <button
               type="button"
               onClick={() => onNavigateModule(moduleSlug)}
-              title={`Open source chapter: ${entry.sourceModule}`}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/12 hover:bg-[var(--docs-cambridge-gold,#fec400)] text-white/95 hover:text-[var(--docs-cambridge-navy,#1d2a57)] text-[10.5px] font-mono font-semibold max-w-[165px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)]"
+              title={`Open source chapter: ${readableModule}`}
+              className="inline-flex items-center gap-1 min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] hover:border-accent/60 hover:text-accent-text text-[var(--docs-muted-fg)] text-xs font-medium max-w-[185px] transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span className="truncate">{moduleLabel}</span>
+              <span className="truncate">{readableModule}</span>
               <HiArrowUpRight aria-hidden="true" className="w-3 h-3 shrink-0" />
             </button>
           ) : (
             <span
-              title={entry.sourceModule}
-              className="inline-flex items-center px-2 py-0.5 rounded-md bg-white/10 text-white/85 text-[10.5px] font-mono max-w-[165px] truncate"
+              title={readableModule}
+              className="inline-flex items-center px-2 py-0.5 rounded-md border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)]/60 text-[var(--docs-muted-fg)] text-xs max-w-[185px] truncate"
             >
-              {isSameModule ? `This file · ${entry.sourceModule}` : moduleLabel}
+              {isSameModule ? `This file · ${readableModule}` : readableModule}
             </span>
           )}
 
@@ -197,15 +205,18 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               onClick={handleCopyAnchor}
               aria-label={copiedLink ? 'Copied term link' : 'Copy link to term'}
               title="Copy direct link to this expression"
-              className="p-1 rounded-md text-white/75 hover:text-[var(--docs-cambridge-gold,#fec400)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)] transition-colors"
+              className="w-10 h-10 sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[background-color,color,transform] active:scale-[0.985]"
             >
               {copiedLink ? (
                 <HiCheck
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-[var(--docs-cambridge-gold,#fec400)]"
+                  className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-700 dark:text-emerald-400"
                 />
               ) : (
-                <HiLink aria-hidden="true" className="w-3.5 h-3.5" />
+                <HiLink
+                  aria-hidden="true"
+                  className="w-4 h-4 sm:w-3.5 sm:h-3.5"
+                />
               )}
             </button>
           )}
@@ -216,9 +227,12 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               onClick={onClose}
               aria-label="Close dictionary card"
               title="Close (Esc)"
-              className="p-1 rounded-md text-white/80 hover:text-[var(--docs-cambridge-gold,#fec400)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--docs-cambridge-gold,#fec400)] transition-colors"
+              className="w-10 h-10 sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[background-color,color,transform] active:scale-[0.985]"
             >
-              <HiXMark aria-hidden="true" className="w-3.5 h-3.5" />
+              <HiXMark
+                aria-hidden="true"
+                className="w-4 h-4 sm:w-3.5 sm:h-3.5"
+              />
             </button>
           )}
         </div>
@@ -232,10 +246,10 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
         )}
       >
         {/* Headword + POS + CEFR / Register */}
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
           <h3
             className={cn(
-              'font-extrabold tracking-tight text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#f8fafc] leading-snug',
+              'font-extrabold tracking-tight text-[var(--docs-heading-fg)] leading-snug text-balance',
               compact ? 'text-[1.08rem]' : 'text-lg sm:text-[1.2rem]'
             )}
           >
@@ -245,12 +259,12 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             {entry.pos}
           </span>
           {entry.cefr && (
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase tracking-wider bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] dark:bg-[var(--docs-cambridge-gold,#fec400)]/20 dark:text-[var(--docs-cambridge-gold,#fec400)] border border-[var(--docs-cambridge-navy,#1d2a57)]/20 dark:border-[var(--docs-cambridge-gold,#fec400)]/35">
+            <span className="px-2 py-0.5 rounded-md text-xs font-mono font-semibold uppercase tracking-wide tabular-nums border border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[var(--docs-heading-fg)]">
               {entry.cefr}
             </span>
           )}
           {entry.register && (
-            <span className="px-1.5 py-0.5 rounded text-[10.5px] font-medium italic bg-black/[0.045] dark:bg-white/[0.07] text-[var(--docs-muted-fg)] border border-[var(--docs-border)]">
+            <span className="px-2 py-0.5 rounded-md text-xs font-medium italic bg-[var(--docs-chrome-bg)]/70 text-[var(--docs-muted-fg)] border border-[var(--docs-border)]">
               {entry.register}
             </span>
           )}
@@ -265,23 +279,23 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             aria-label={`Pronounce ${entry.term} in British English`}
             title="Listen to British English (UK) pronunciation"
             className={cn(
-              'inline-flex items-center gap-1.5 min-h-7 px-2 py-1 rounded-lg border text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              'inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-2.5 py-1.5 sm:py-1 rounded-lg border text-xs transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               speakingTarget === 'uk'
-                ? 'border-[var(--docs-cambridge-navy,#1d2a57)] dark:border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-navy,#1d2a57)]/10 dark:bg-[var(--docs-cambridge-gold,#fec400)]/15 ring-1 ring-[var(--docs-cambridge-navy,#1d2a57)]/40 dark:ring-[var(--docs-cambridge-gold,#fec400)]/50'
-                : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] hover:border-[var(--docs-cambridge-navy,#1d2a57)]/60 dark:hover:border-[var(--docs-cambridge-gold,#fec400)]/60'
+                ? 'border-[var(--docs-glossary-uk-fg)] bg-[var(--docs-glossary-uk-fg)]/10 ring-1 ring-[var(--docs-glossary-uk-fg)]/35'
+                : 'border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]/60 hover:border-[var(--docs-glossary-uk-fg)]/60'
             )}
           >
-            <span className="font-extrabold text-[10.5px] uppercase tracking-wider text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]">
+            <span className="font-bold text-xs uppercase tracking-wide text-[var(--docs-glossary-uk-fg)]">
               UK
             </span>
             <HiSpeakerWave
               aria-hidden="true"
               className={cn(
-                'w-3.5 h-3.5 shrink-0 text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]',
-                speakingTarget === 'uk' && 'animate-pulse scale-110'
+                'w-3.5 h-3.5 shrink-0 text-[var(--docs-glossary-uk-fg)]',
+                speakingTarget === 'uk' && 'animate-pulse'
               )}
             />
-            <span className="font-mono text-[11px] text-[var(--docs-muted-fg)]">
+            <span className="font-mono text-xs text-[var(--docs-muted-fg)]">
               {entry.ukIpa}
             </span>
           </button>
@@ -293,23 +307,23 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             aria-label={`Pronounce ${entry.term} in American English`}
             title="Listen to American English (US) pronunciation"
             className={cn(
-              'inline-flex items-center gap-1.5 min-h-7 px-2 py-1 rounded-lg border text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              'inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-2.5 py-1.5 sm:py-1 rounded-lg border text-xs transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               speakingTarget === 'us'
-                ? 'border-[#b91c1c] dark:border-[#fca5a5] bg-[#b91c1c]/10 dark:bg-[#fca5a5]/15 ring-1 ring-[#b91c1c]/40 dark:ring-[#fca5a5]/50'
-                : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] hover:border-[#b91c1c]/60 dark:hover:border-[#fca5a5]/60'
+                ? 'border-[var(--docs-glossary-us-fg)] bg-[var(--docs-glossary-us-fg)]/10 ring-1 ring-[var(--docs-glossary-us-fg)]/35'
+                : 'border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]/60 hover:border-[var(--docs-glossary-us-fg)]/60'
             )}
           >
-            <span className="font-extrabold text-[10.5px] uppercase tracking-wider text-[#b91c1c] dark:text-[#fca5a5]">
+            <span className="font-bold text-xs uppercase tracking-wide text-[var(--docs-glossary-us-fg)]">
               US
             </span>
             <HiSpeakerWave
               aria-hidden="true"
               className={cn(
-                'w-3.5 h-3.5 shrink-0 text-[#b91c1c] dark:text-[#fca5a5]',
-                speakingTarget === 'us' && 'animate-pulse scale-110'
+                'w-3.5 h-3.5 shrink-0 text-[var(--docs-glossary-us-fg)]',
+                speakingTarget === 'us' && 'animate-pulse'
               )}
             />
-            <span className="font-mono text-[11px] text-[var(--docs-muted-fg)]">
+            <span className="font-mono text-xs text-[var(--docs-muted-fg)]">
               {entry.usIpa}
             </span>
           </button>
@@ -325,19 +339,19 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
             }
             title="Listen to dictionary example sentence"
             className={cn(
-              'inline-flex items-center gap-1 min-h-7 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              'inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-2.5 py-1.5 sm:py-1 rounded-lg border text-xs font-semibold transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               speakingTarget === 'sentence'
-                ? 'border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-gold,#fec400)]/20 text-[var(--docs-heading-fg)] ring-1 ring-[var(--docs-cambridge-gold,#fec400)]/60'
-                : 'border-[var(--docs-border)] bg-black/[0.025] dark:bg-white/[0.04] text-[var(--docs-body-fg)] hover:border-accent/60 hover:text-accent-text'
+                ? 'border-[var(--docs-glossary-gold-rule)] bg-[var(--docs-glossary-gold-rule)]/12 text-[var(--docs-heading-fg)] ring-1 ring-[var(--docs-glossary-gold-rule)]/35'
+                : 'border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]/60 text-[var(--docs-body-fg)] hover:border-accent/60 hover:text-accent-text'
             )}
           >
             {speakingTarget === 'sentence' ? (
               <HiStop
                 aria-hidden="true"
-                className="w-3 h-3 text-amber-600 dark:text-[var(--docs-cambridge-gold,#fec400)] animate-pulse"
+                className="w-3.5 h-3.5 text-[var(--docs-glossary-gold-rule)] animate-pulse"
               />
             ) : (
-              <HiPlay aria-hidden="true" className="w-3 h-3 shrink-0" />
+              <HiPlay aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
             )}
             <span>Sentence</span>
           </button>
@@ -345,52 +359,44 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
 
         {/* Bilingual Cambridge Definitions */}
         <div className="space-y-1">
-          <p className="text-[13.5px] sm:text-sm font-medium leading-relaxed text-[var(--docs-heading-fg)]">
+          <p className="text-sm font-medium leading-relaxed text-[var(--docs-heading-fg)] text-pretty">
             {entry.enDef}
           </p>
-          <p className="text-[13.5px] sm:text-sm font-semibold leading-relaxed text-[#0369a1] dark:text-[#38bdf8]">
+          <p className="text-sm font-semibold leading-relaxed text-[var(--docs-glossary-zh-fg)] text-pretty">
             {entry.zhDef}
           </p>
         </div>
 
-        {/* Gold-Bordered Dictionary Example & In-Folder Quote */}
-        <div className="border-l-[3px] border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-gold,#fec400)]/[0.07] dark:bg-[var(--docs-cambridge-gold,#fec400)]/[0.05] rounded-r-xl px-3 py-2.5 space-y-2 mt-auto">
-          <div className="space-y-0.5">
-            <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)]">
-              Dictionary Example
-            </span>
-            <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--docs-body-fg)]">
-              {highlightedExample}
-            </p>
-          </div>
+        {/* Divider-Separated Example & In-Folder Quote */}
+        <div className="pt-2.5 border-t border-[var(--docs-border)] space-y-2.5 mt-auto">
+          <p className="border-l-2 border-[var(--docs-glossary-gold-rule)] pl-3 text-[13px] leading-relaxed text-[var(--docs-body-fg)] text-pretty">
+            {highlightedExample}
+          </p>
 
-          <div className="pt-1.5 border-t border-[var(--docs-border)] space-y-0.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)]">
-                In This Folder
-              </span>
+          <div className="pt-2 border-t border-[var(--docs-border)]/70 space-y-1">
+            <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--docs-muted-fg)] italic text-pretty">
+              &ldquo;{highlightedQuote}&rdquo;
+            </p>
+            <div className="flex items-center justify-end">
               {onNavigateModule ? (
                 <button
                   type="button"
                   onClick={() => onNavigateModule(moduleSlug)}
-                  title={`Open ${entry.sourceModule}`}
-                  className="inline-flex items-center gap-1 text-[10.5px] font-mono font-semibold text-accent-text hover:underline truncate max-w-[180px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                  title={`Open ${readableModule}`}
+                  className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 px-1.5 sm:px-1 -mx-1.5 sm:-mx-1 text-xs font-medium text-accent-text hover:underline truncate max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
                 >
-                  <span className="truncate">{entry.sourceModule}</span>
+                  <span className="truncate">{readableModule}</span>
                   <HiArrowUpRight
                     aria-hidden="true"
-                    className="w-2.5 h-2.5 shrink-0"
+                    className="w-3 h-3 shrink-0"
                   />
                 </button>
               ) : (
-                <span className="text-[10.5px] font-mono text-[var(--docs-muted-fg)] truncate max-w-[180px]">
-                  {entry.sourceModule}
+                <span className="text-xs text-[var(--docs-muted-fg)] truncate max-w-full">
+                  {readableModule}
                 </span>
               )}
             </div>
-            <p className="text-xs leading-relaxed text-[var(--docs-muted-fg)] italic">
-              &ldquo;{highlightedQuote}&rdquo;
-            </p>
           </div>
         </div>
       </div>
@@ -403,9 +409,9 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
               type="button"
               onClick={() => onViewInGlossary({ split: true })}
               title="Open Folder Glossary side-by-side in Split View"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <HiArrowsPointingOut aria-hidden="true" className="w-3 h-3" />
+              <HiArrowsPointingOut aria-hidden="true" className="w-3.5 h-3.5" />
               <span>Split View</span>
             </button>
           ) : (
@@ -415,13 +421,10 @@ export const CambridgeTermCard = memo(function CambridgeTermCard({
           <button
             type="button"
             onClick={() => onViewInGlossary({ split: false })}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--docs-cambridge-navy,#1d2a57)] text-white hover:brightness-110 border border-[var(--docs-cambridge-gold,#fec400)]/60 transition-[filter,border-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ml-auto"
+            className="inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-3 py-1 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-[opacity,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 ml-auto"
           >
             <span>View in Folder Glossary</span>
-            <HiArrowRight
-              aria-hidden="true"
-              className="w-3 h-3 text-[var(--docs-cambridge-gold,#fec400)]"
-            />
+            <HiArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
           </button>
         </div>
       )}

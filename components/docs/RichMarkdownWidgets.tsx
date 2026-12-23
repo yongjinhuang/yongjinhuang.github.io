@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  useId,
+  useRef,
   useState,
   Children,
   isValidElement,
@@ -11,7 +13,7 @@ import type { IconType } from 'react-icons';
 import {
   HiCpuChip,
   HiBolt,
-  HiSparkles,
+  HiBookmark,
   HiCodeBracket,
   HiShieldCheck,
   HiBookOpen,
@@ -31,15 +33,21 @@ import {
 import { cn } from '@/lib/utils';
 import {
   findHeadingBySlug,
+  getPreferredScrollBehavior,
   resolveRelativeDocLink,
 } from '@/lib/docs/markdown-utils';
 import { DEFAULT_VAULT } from '@/lib/docs/vault-registry';
-import { CALLOUT_META, type CalloutKind } from './markdown/SmartBlockquote';
+import {
+  CALLOUT_META,
+  PROSE_MEASURE,
+  type CalloutKind,
+} from './markdown/SmartBlockquote';
 
 const CARD_ICONS: Readonly<Record<string, IconType>> = {
   cpu: HiCpuChip,
   bolt: HiBolt,
-  sparkles: HiSparkles,
+  sparkles: HiBookmark,
+  bookmark: HiBookmark,
   code: HiCodeBracket,
   shield: HiShieldCheck,
   book: HiBookOpen,
@@ -97,10 +105,33 @@ export function DocTabs({
     Math.min(Math.max(0, elementChildren.length - 1), Number(rawDefault) || 0)
   );
   const [activeIdx, setActiveIdx] = useState(initialIdx);
+  const baseId = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   if (elementChildren.length === 0) return null;
 
   const safeIdx = Math.min(activeIdx, elementChildren.length - 1);
+  const tabCount = elementChildren.length;
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    idx: number
+  ) => {
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % tabCount;
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + tabCount) % tabCount;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = tabCount - 1;
+    }
+    if (nextIdx === null) return;
+    e.preventDefault();
+    setActiveIdx(nextIdx);
+    tabRefs.current[nextIdx]?.focus();
+  };
 
   return (
     <div className="my-5 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden font-sans">
@@ -116,15 +147,24 @@ export function DocTabs({
             parsedLabels[idx] ??
             `Tab ${idx + 1}`;
           const active = idx === safeIdx;
+          const tabId = `${baseId}-tab-${idx}`;
+          const panelId = `${baseId}-panel-${idx}`;
           return (
             <button
               key={`${tabLabel}-${idx}`}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              id={tabId}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={panelId}
+              tabIndex={active ? 0 : -1}
               onClick={() => setActiveIdx(idx)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={cn(
-                'px-3 py-1.5 text-xs font-semibold rounded-t-lg border-b-2 -mb-[1px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'inline-flex items-center min-h-11 sm:min-h-0 px-3 py-2 sm:py-1.5 text-xs font-semibold rounded-t-lg border-b-2 -mb-[1px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 active
                   ? 'border-accent text-accent-text bg-[var(--docs-elevated-bg)]'
                   : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -135,7 +175,12 @@ export function DocTabs({
           );
         })}
       </div>
-      <div role="tabpanel" className="p-4 [&>*:last-child]:mb-0">
+      <div
+        id={`${baseId}-panel-${safeIdx}`}
+        role="tabpanel"
+        aria-labelledby={`${baseId}-tab-${safeIdx}`}
+        className="p-4 [&>*:last-child]:mb-0"
+      >
         {elementChildren[safeIdx]}
       </div>
     </div>
@@ -198,18 +243,18 @@ export function DocCard({
       <div className="flex items-start justify-between gap-2 mb-1.5 font-sans">
         <div className="flex items-center gap-2 min-w-0">
           {Icon && (
-            <span className="w-7 h-7 rounded-lg bg-accent/12 text-accent-text border border-accent/25 flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] text-[var(--docs-muted-fg)] group-hover/doccard:text-accent-text border border-[var(--docs-border)] flex items-center justify-center shrink-0 transition-colors">
               <Icon aria-hidden="true" className="w-4 h-4" />
             </span>
           )}
           {title && (
-            <span className="text-sm font-bold text-[var(--docs-heading-fg)] leading-snug">
+            <span className="text-sm font-semibold text-[var(--docs-heading-fg)] leading-snug">
               {title}
             </span>
           )}
         </div>
         {badge ? (
-          <span className="px-2 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-accent/12 text-accent-text shrink-0">
+          <span className="px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-black/[0.045] dark:bg-white/[0.07] text-[var(--docs-muted-fg)] border border-[var(--docs-border)] shrink-0">
             {badge}
           </span>
         ) : href ? (
@@ -221,7 +266,7 @@ export function DocCard({
       </div>
 
       {metric && (
-        <div className="text-xl font-extrabold font-mono tabular-nums text-accent-text mb-1.5">
+        <div className="text-xl font-bold font-mono tabular-nums text-[var(--docs-heading-fg)] mb-1.5">
           {metric}
         </div>
       )}
@@ -236,6 +281,8 @@ export function DocCard({
 
   const cardClasses =
     'group/doccard block w-full text-left p-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] transition-colors';
+  const interactiveCardClasses =
+    'no-underline hover:border-accent/55 hover:bg-accent/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer';
 
   if (resolved?.kind === 'doc') {
     const docHref = `/docs?${resolved.vault !== DEFAULT_VAULT ? `vault=${encodeURIComponent(resolved.vault)}&` : ''}file=${encodeURIComponent(resolved.slug)}${resolved.hash ? `#${encodeURIComponent(resolved.hash)}` : ''}`;
@@ -263,10 +310,7 @@ export function DocCard({
             hash: resolved.hash || undefined,
           });
         }}
-        className={cn(
-          cardClasses,
-          'no-underline hover:border-accent/60 hover:bg-accent/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer'
-        )}
+        className={cn(cardClasses, interactiveCardClasses)}
       >
         {inner}
       </a>
@@ -281,13 +325,13 @@ export function DocCard({
           e.preventDefault();
           const root = e.currentTarget.closest('article');
           const el = findHeadingBySlug(root, resolved.hash);
-          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el?.scrollIntoView({
+            behavior: getPreferredScrollBehavior(),
+            block: 'start',
+          });
           onAnchorClick?.(resolved.hash);
         }}
-        className={cn(
-          cardClasses,
-          'no-underline hover:border-accent/60 hover:bg-accent/[0.03]'
-        )}
+        className={cn(cardClasses, interactiveCardClasses)}
       >
         {inner}
       </a>
@@ -300,10 +344,7 @@ export function DocCard({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(
-          cardClasses,
-          'no-underline hover:border-accent/60 hover:bg-accent/[0.03]'
-        )}
+        className={cn(cardClasses, interactiveCardClasses)}
       >
         {inner}
       </a>
@@ -319,7 +360,12 @@ export function DocSteps({ children }: { readonly children?: ReactNode }) {
   );
 
   return (
-    <div className="my-6 space-y-4 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-px before:bg-[var(--docs-border)]">
+    <div
+      className={cn(
+        PROSE_MEASURE,
+        'my-6 space-y-4 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-px before:bg-[var(--docs-border)]'
+      )}
+    >
       {items.map((child, idx) => {
         const title = isValidElement<{ title?: string }>(child)
           ? child.props.title
@@ -331,7 +377,7 @@ export function DocSteps({ children }: { readonly children?: ReactNode }) {
           <div key={idx} className="relative pl-10">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0.5 w-7 h-7 rounded-full bg-[var(--docs-elevated-bg)] border-2 border-accent text-accent-text font-mono text-xs font-bold flex items-center justify-center tabular-nums"
+              className="absolute left-0 top-0.5 w-7 h-7 rounded-full bg-[var(--docs-elevated-bg)] border border-accent text-accent-text font-mono text-xs font-bold flex items-center justify-center tabular-nums"
             >
               {idx + 1}
             </span>
@@ -372,9 +418,12 @@ export function DocAccordion({
   return (
     <details
       open={defaultOpen}
-      className="group/acc my-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] px-4 py-3"
+      className={cn(
+        PROSE_MEASURE,
+        'group/acc my-4 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] px-4 py-3'
+      )}
     >
-      <summary className="flex items-center justify-between gap-2 cursor-pointer select-none font-sans text-sm font-semibold text-[var(--docs-heading-fg)] list-none [&::-webkit-details-marker]:hidden">
+      <summary className="flex items-center justify-between gap-2 min-h-11 sm:min-h-0 cursor-pointer select-none font-sans text-sm font-semibold text-[var(--docs-heading-fg)] list-none [&::-webkit-details-marker]:hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
         <span>{title}</span>
         <HiChevronRight
           aria-hidden="true"
@@ -410,7 +459,7 @@ export function DocBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold border align-middle',
+        'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-sans font-semibold border align-middle',
         variantClass
       )}
     >
@@ -443,13 +492,14 @@ export function DocCalloutTag({
     <aside
       aria-label={heading}
       className={cn(
+        PROSE_MEASURE,
         'my-5 rounded-xl border border-l-4 px-4 py-3.5',
         meta.containerClass
       )}
     >
       <div
         className={cn(
-          'flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider mb-1.5',
+          'flex items-center gap-2 font-sans text-[13px] font-semibold mb-1.5',
           meta.headerClass
         )}
       >

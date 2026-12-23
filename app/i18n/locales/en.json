@@ -10,9 +10,9 @@
       "last": "Huang"
     },
     "tagline": "Software Engineer",
-    "viewResume": "View Resume",
-    "hireMe": "Hire Me",
-    "introduction": "I'm Yongjin Huang, a software engineer with a passion for coding and technology. In my free time, you can find me listening to hip-hop music, watching entertainment videos, playing video games, and of course, coding.",
+    "viewResume": "Download Resume",
+    "hireMe": "Email Me",
+    "introduction": "Building AI platforms, distributed backend systems, and developer tools across 9+ years in production. Off the clock, you'll find me listening to hip-hop, playing video games, and tinkering with side projects.",
     "stats": [
       {
         "value": "9+",
@@ -35,7 +35,7 @@
   },
   "skills": {
     "title": "Skills",
-    "tagline": "My Expertise",
+    "tagline": "Languages, AI & Infrastructure",
     "languages": {
       "title": "Programming Languages",
       "value": ["Golang", "Python", "TypeScript", "Java", "SQL"]
@@ -73,7 +73,7 @@
   },
   "experience": {
     "title": "Work Experience",
-    "tagline": "My Journey",
+    "tagline": "2017 – Present",
     "currentBadge": "Current",
     "company": {
       "cognizant": {
@@ -82,7 +82,7 @@
         "logoUrl": "/logo/cognizant.svg",
         "name": "Cognizant (Supporting Apple)",
         "position": "Full-Stack AI & Platform Engineer",
-        "period": "Oct 2026 - Present",
+        "period": "Oct 2026 – Present",
         "responsibilities": [
           "Architected **Fuyao**, the unified AI data plane and LLM gateway for Apple's **Kunpeng** multi-agent supply chain platform, powering **Responses API LLM inference** with real-time **SSE token streaming**, **LangChain / LangGraph** (`FuyaoChatModel`) integration, and isolated agent workspaces",
           "Built a **human-in-the-loop Studio AI Agent Copilot** with live registry context injection, structured tool-action synthesis, and Pydantic/SQL DDL guardrails for natural-language governance of resources, auth configs, and RBAC policies",
@@ -96,7 +96,7 @@
         "logoUrl": "/logo/wilddata.png",
         "name": "WildData",
         "position": "Software Engineer (Technical Partner)",
-        "period": "April 2024 - April 2026",
+        "period": "Apr 2024 – Apr 2026",
         "responsibilities": [
           "Built [Suppr](https://suppr.wilddata.cn/), an AI-powered research platform deployed on K8s with independently scalable API and worker services",
           "Developed AI services for literature search, file translation, and research report generation with Kafka async processing and SSE streaming",
@@ -110,9 +110,9 @@
         "logoUrl": "/logo/tarro.webp",
         "name": "Tarro",
         "position": "Software Engineer",
-        "period": "Apr 2023 - Apr 2024",
+        "period": "Apr 2023 – Apr 2024",
         "responsibilities": [
-          "Built RESTful APIs for POS ordering with seamless frontend integration",
+          "Built RESTful APIs for POS ordering and integrated them with the frontend",
           "Optimized POS receipt printing logic, reducing errors by **50%**",
           "Migrated legacy menu data to new POS system, reducing retrieval time by **30%**"
         ]
@@ -123,7 +123,7 @@
         "logoUrl": "/logo/shopee.jpg",
         "name": "Shopee",
         "position": "Senior Software Engineer",
-        "period": "Aug 2019 - Mar 2023",
+        "period": "Aug 2019 – Mar 2023",
         "responsibilities": [
           "Designed scalable billing platform solutions, improving efficiency and maintainability",
           "Led project execution with risk management and resource optimization",
@@ -138,10 +138,10 @@
         "logoUrl": "/logo/huawei.jpeg",
         "name": "Huawei",
         "position": "Software Engineer",
-        "period": "Jul 2017 - Aug 2019",
+        "period": "Jul 2017 – Aug 2019",
         "responsibilities": [
           "Built and launched `CodeHubEdge` middleware for third-party service integration",
-          "Optimized repository operations (create, commit, etc.), improving efficiency by **30%**",
+          "Optimized core repository operations including creation and commits, improving efficiency by **30%**",
           "Studied GitLab source code and published [technical blog posts](https://juejin.cn/post/6844903860033552391)"
         ]
       }
@@ -150,7 +150,7 @@
   "details": {
     "clickToReveal": "Click to reveal",
     "copyToClipboard": "Copy to clipboard",
-    "copied": "Copied!",
+    "copied": "Copied",
     "email": {
       "label": "Email",
       "value": "keep_straight_up@foxmail.com"
@@ -160,7 +160,7 @@
       "value": "+86 18826234610"
     },
     "wechat": {
-      "label": "Wechat",
+      "label": "WeChat",
       "value": "CallMeYoungGene"
     },
     "address": {
@@ -171,8 +171,8 @@
   "education": {
     "title": "Education",
     "university": "Sun Yat-sen University",
-    "major": "Software Engineering - Bachelor",
-    "period": "Aug 2013 - June 2017"
+    "major": "Software Engineering – Bachelor",
+    "period": "Aug 2013 – Jun 2017"
   },
   "footer": {
     "name": "Yongjin Huang"

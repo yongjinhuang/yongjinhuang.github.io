@@ -14,7 +14,7 @@ export default function Home() {
       <meta httpEquiv="refresh" content={`0;url=/${DEFAULT_LOCALE}`} />
       <script dangerouslySetInnerHTML={{ __html: LOCALE_REDIRECT_SCRIPT }} />
       <a href={`/${DEFAULT_LOCALE}`} className="sr-only">
-        portfolio
+        Yongjin Huang — Portfolio
       </a>
     </>
   );

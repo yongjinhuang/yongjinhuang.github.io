@@ -1,4 +1,5 @@
-import { FaCode, FaJava, FaDatabase, FaRobot, FaBrain } from 'react-icons/fa';
+import { FaJava, FaDatabase } from 'react-icons/fa';
+import { FiCode, FiCpu, FiZap } from 'react-icons/fi';
 import {
   SiGo,
   SiPython,
@@ -32,8 +33,8 @@ const SKILL_ICONS: Record<string, IconType> = {
   gin: SiGo,
   fastapi: SiFastapi,
   langchain: SiLangchain,
-  'ai agents': FaRobot,
-  'llm / rag': FaBrain,
+  'ai agents': FiCpu,
+  'llm / rag': FiZap,
   django: SiDjango,
   'spring boot': SiSpringboot,
   react: SiReact,
@@ -52,5 +53,5 @@ const SKILL_ICONS: Record<string, IconType> = {
 };
 
 export function getSkillIcon(name: string): IconType {
-  return SKILL_ICONS[name.trim().toLowerCase()] ?? FaCode;
+  return SKILL_ICONS[name.trim().toLowerCase()] ?? FiCode;
 }

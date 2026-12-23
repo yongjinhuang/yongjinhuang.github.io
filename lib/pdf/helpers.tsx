@@ -116,7 +116,7 @@ export function renderMarkdownText(
             style={{
               color: accentColor,
               fontWeight: 700,
-              textDecoration: 'none',
+              textDecoration: 'underline',
             }}
           >
             {token.label}
@@ -124,7 +124,7 @@ export function renderMarkdownText(
         );
       case 'bold':
         return (
-          <Text key={i} style={{ color: accentColor, fontWeight: 700 }}>
+          <Text key={i} style={{ color: '#0f172a', fontWeight: 700 }}>
             {token.value}
           </Text>
         );
@@ -134,12 +134,12 @@ export function renderMarkdownText(
             key={i}
             style={{
               fontFamily: monoFont,
-              fontSize: 6.7,
+              fontSize: 7.5,
               backgroundColor: '#f1f5f9',
               color: '#0f172a',
             }}
           >
-            {`\xA0${token.value}\xA0`}
+            {`\u2009${token.value}\u2009`}
           </Text>
         );
       case 'text':

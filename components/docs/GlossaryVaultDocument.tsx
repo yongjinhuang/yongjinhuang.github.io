@@ -23,6 +23,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { FolderGlossary, GlossaryEntry, InterviewFileMeta } from '@/types';
 import { parseFolderGlossary, findHeadingBySlug } from '@/lib/docs';
+import { getPreferredScrollBehavior } from '@/lib/docs/markdown-utils';
 import { CEFR_LEVELS } from '@/lib/docs/glossary-surface.mjs';
 import { useGlossaryPronunciation } from '@/lib/docs/hooks/useGlossaryPronunciation';
 import {
@@ -304,7 +305,10 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
     const raf = window.requestAnimationFrame(() => {
       const el = findHeadingBySlug(articleRef.current, `term-${targetId}`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.scrollIntoView({
+          behavior: getPreferredScrollBehavior(),
+          block: 'center',
+        });
       }
     });
 
@@ -375,46 +379,49 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
             aria-label="Loading folder glossary"
             className="space-y-4 py-2 animate-pulse"
           >
-            <div className="h-28 rounded-2xl bg-[var(--docs-cambridge-navy,#1d2a57)]/15 dark:bg-[var(--docs-cambridge-navy,#1d2a57)]/30 border border-[var(--docs-border)]" />
+            <div className="h-28 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-[var(--docs-border)]" />
             <div className="h-11 rounded-xl bg-black/[0.04] dark:bg-white/[0.05]" />
             <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
-              <div className="h-56 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
-              <div className="h-56 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
-              <div className="h-56 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
-              <div className="h-56 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
+              <div className="h-56 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
+              <div className="h-56 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
+              <div className="h-56 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
+              <div className="h-56 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-[var(--docs-border)]" />
             </div>
           </div>
         ) : !glossary ? (
-          <div className="my-8 p-8 rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-center">
-            <p className="text-sm font-semibold text-[var(--docs-heading-fg)] mb-1">
+          <div className="my-8 p-8 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-center">
+            <p className="text-sm font-semibold text-[var(--docs-heading-fg)] mb-1 text-balance">
               No glossary entries available
             </p>
-            <p className="text-xs text-[var(--docs-muted-fg)]">
+            <p className="text-xs text-[var(--docs-muted-fg)] text-pretty">
               This folder does not have valid vocabulary entries yet.
             </p>
           </div>
         ) : (
           <>
             {/* Cambridge Dictionary Banner */}
-            <header className="rounded-2xl overflow-hidden border border-[var(--docs-cambridge-navy,#1d2a57)]/25 dark:border-[var(--docs-cambridge-gold,#fec400)]/30 bg-[var(--docs-cambridge-navy,#1d2a57)] text-white shadow-md mb-5">
-              <div className="px-5 py-4 @sm:px-6 @sm:py-5 border-b-[3px] border-[var(--docs-cambridge-gold,#fec400)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[var(--docs-cambridge-gold,#fec400)] text-[var(--docs-cambridge-navy,#1d2a57)] text-[10.5px] font-extrabold uppercase tracking-wider">
-                    <HiBookOpen aria-hidden="true" className="w-3.5 h-3.5" />
+            <header className="rounded-xl overflow-hidden border border-[var(--docs-border)] border-t-2 border-t-[var(--docs-glossary-gold-rule)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xs mb-5">
+              <div className="px-5 py-4 @sm:px-6 @sm:py-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] text-xs font-semibold">
+                    <HiBookOpen
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 text-[var(--docs-glossary-gold-rule)]"
+                    />
                     Cambridge Bilingual Lexicon
                   </span>
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-white/80 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--docs-muted-fg)] tabular-nums">
                     <span>{glossary.entries.length} expressions</span>
                     <span
                       aria-hidden="true"
-                      className="text-[var(--docs-cambridge-gold,#fec400)]"
+                      className="text-[var(--docs-glossary-gold-rule)]"
                     >
                       ·
                     </span>
                     <span>{domainOptions.length} domains</span>
                     <span
                       aria-hidden="true"
-                      className="text-[var(--docs-cambridge-gold,#fec400)]"
+                      className="text-[var(--docs-glossary-gold-rule)]"
                     >
                       ·
                     </span>
@@ -422,11 +429,11 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                   </div>
                 </div>
 
-                <h1 className="text-xl @sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                <h1 className="text-xl @sm:text-2xl font-extrabold tracking-tight text-[var(--docs-heading-fg)] leading-tight text-balance">
                   {glossary.title}
                 </h1>
                 {glossary.description && (
-                  <p className="mt-1.5 text-xs @sm:text-[13.5px] leading-relaxed text-white/85 max-w-3xl">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--docs-body-fg)] max-w-3xl text-pretty">
                     {glossary.description}
                   </p>
                 )}
@@ -436,7 +443,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
             {/* Interactive Search, View Switcher & Filter Toolbar */}
             <div
               data-docs-ui="true"
-              className="rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] p-3.5 @sm:p-4 mb-5 space-y-3 shadow-2xs"
+              className="rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] p-3.5 @sm:p-4 mb-5 space-y-3 shadow-2xs"
             >
               {/* Top Row: Search Input + Cards/Table Toggle */}
               <div className="flex flex-col @md:flex-row items-stretch @md:items-center gap-2.5">
@@ -449,24 +456,27 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search headwords, idioms, English definitions, 中文释义, or examples…"
+                    placeholder="Search terms, definitions, or examples…"
                     aria-label="Filter folder vocabulary and idioms"
-                    className="w-full h-9 pl-9 pr-8 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-canvas-bg)] text-xs @sm:text-[13px] text-[var(--docs-heading-fg)] placeholder:text-[var(--docs-muted-fg)] focus:outline-none focus:ring-2 focus:ring-accent"
+                    className="w-full h-10 sm:h-9 pl-9 pr-10 sm:pr-8 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-canvas-bg)] text-sm sm:text-[13px] text-[var(--docs-heading-fg)] placeholder:text-[var(--docs-muted-fg)] focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
                       aria-label="Clear search query"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                     >
-                      <HiXMark aria-hidden="true" className="w-3.5 h-3.5" />
+                      <HiXMark
+                        aria-hidden="true"
+                        className="w-4 h-4 sm:w-3.5 sm:h-3.5"
+                      />
                     </button>
                   )}
                 </div>
 
                 <div className="flex items-center justify-between @md:justify-end gap-2 shrink-0">
-                  <span className="text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
+                  <span className="text-xs font-mono tabular-nums text-[var(--docs-muted-fg)]">
                     Showing {filteredEntries.length} of{' '}
                     {glossary.entries.length}
                   </span>
@@ -481,7 +491,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                       aria-pressed={viewMode === 'cards'}
                       onClick={() => setViewMode('cards')}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                        'inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold transition-[background-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                         viewMode === 'cards'
                           ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-2xs'
                           : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -498,7 +508,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                       aria-pressed={viewMode === 'table'}
                       onClick={() => setViewMode('table')}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                        'inline-flex items-center gap-1.5 min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold transition-[background-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                         viewMode === 'table'
                           ? 'bg-[var(--docs-canvas-bg)] text-accent-text shadow-2xs'
                           : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -517,7 +527,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
               {/* Domain Filter Pills */}
               {domainOptions.length > 1 && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10.5px] font-mono uppercase tracking-wider font-semibold text-[var(--docs-muted-fg)] mr-1">
+                  <span className="text-xs font-mono font-medium text-[var(--docs-muted-fg)] mr-1">
                     Domain:
                   </span>
                   <button
@@ -525,9 +535,9 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                     aria-pressed={selectedDomain === 'all'}
                     onClick={() => setSelectedDomain('all')}
                     className={cn(
-                      'px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      'min-h-10 sm:min-h-7 px-3 sm:px-2.5 py-1 rounded-full text-xs font-semibold border tabular-nums transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       selectedDomain === 'all'
-                        ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-[var(--docs-cambridge-gold,#fec400)]/80'
+                        ? 'border-accent bg-accent/12 text-accent-text'
                         : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/50'
                     )}
                   >
@@ -544,14 +554,14 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                           setSelectedDomain(active ? 'all' : item.domain)
                         }
                         className={cn(
-                          'px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                          'min-h-10 sm:min-h-7 px-3 sm:px-2.5 py-1 rounded-full text-xs font-medium border tabular-nums transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           active
-                            ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-[var(--docs-cambridge-gold,#fec400)]/80 font-semibold'
+                            ? 'border-accent bg-accent/12 text-accent-text font-semibold'
                             : 'border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent/50'
                         )}
                       >
                         {item.domain}{' '}
-                        <span className="font-mono text-[10px] opacity-75">
+                        <span className="font-mono text-xs tabular-nums opacity-75">
                           ({item.count})
                         </span>
                       </button>
@@ -562,10 +572,10 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
 
               {/* Chapter (sourceModule) & CEFR Filter Row */}
               {(moduleOptions.length > 1 || cefrOptions.length > 1) && (
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--docs-border)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--docs-border)]">
                   {moduleOptions.length > 1 && (
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                      <span className="text-[10.5px] font-mono uppercase tracking-wider font-semibold text-[var(--docs-muted-fg)] mr-1">
+                      <span className="text-xs font-mono font-medium text-[var(--docs-muted-fg)] mr-1">
                         Chapter:
                       </span>
                       <button
@@ -573,7 +583,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                         aria-pressed={selectedModule === 'all'}
                         onClick={() => setSelectedModule('all')}
                         className={cn(
-                          'px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                          'min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md text-xs font-semibold border transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           selectedModule === 'all'
                             ? 'border-accent bg-accent/12 text-accent-text'
                             : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -593,9 +603,9 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                 active ? 'all' : mod.sourceModule
                               )
                             }
-                            title={mod.sourceModule}
+                            title={mod.label}
                             className={cn(
-                              'px-2 py-0.5 rounded-md text-[11px] font-medium border max-w-[200px] truncate transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                              'min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md text-xs font-medium border max-w-[220px] truncate tabular-nums transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                               active
                                 ? 'border-accent bg-accent/12 text-accent-text font-semibold'
                                 : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
@@ -609,8 +619,8 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                   )}
 
                   {cefrOptions.length > 1 && (
-                    <div className="flex flex-wrap items-center gap-1 shrink-0">
-                      <span className="text-[10.5px] font-mono uppercase tracking-wider font-semibold text-[var(--docs-muted-fg)] mr-1">
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <span className="text-xs font-mono font-medium text-[var(--docs-muted-fg)] mr-1">
                         CEFR:
                       </span>
                       {cefrOptions.map((item) => {
@@ -624,9 +634,9 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                               setSelectedCefr(active ? 'all' : item.cefr)
                             }
                             className={cn(
-                              'px-2 py-0.5 rounded text-[10.5px] font-mono font-bold uppercase border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                              'min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md text-xs font-mono font-semibold uppercase tabular-nums border transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                               active
-                                ? 'bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] border-[var(--docs-cambridge-gold,#fec400)]'
+                                ? 'border-accent bg-accent/12 text-accent-text'
                                 : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
                             )}
                           >
@@ -644,7 +654,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                   <button
                     type="button"
                     onClick={resetAllFilters}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1"
+                    className="min-h-10 sm:min-h-7 inline-flex items-center gap-1 text-xs font-semibold text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-2 sm:px-1 transition-colors"
                   >
                     <HiXMark aria-hidden="true" className="w-3.5 h-3.5" />
                     Reset all filters
@@ -655,18 +665,18 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
 
             {/* Empty Filter State */}
             {filteredEntries.length === 0 ? (
-              <div className="my-8 p-8 rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-center space-y-2">
-                <p className="text-sm font-semibold text-[var(--docs-heading-fg)]">
+              <div className="my-8 p-8 rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-center space-y-2">
+                <p className="text-sm font-semibold text-[var(--docs-heading-fg)] text-balance">
                   No expressions match your current filters
                 </p>
-                <p className="text-xs text-[var(--docs-muted-fg)]">
+                <p className="text-xs text-[var(--docs-muted-fg)] text-pretty">
                   Try clearing a domain/chapter filter or broadening your search
                   term.
                 </p>
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
+                  className="mt-2 min-h-10 sm:min-h-8 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-[opacity,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
                 >
                   Show all {glossary.entries.length} expressions
                 </button>
@@ -693,21 +703,21 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden shadow-2xs">
+              <div className="rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden shadow-2xs">
                 <div className="overflow-x-auto scrollbar-thin">
                   <table className="min-w-full border-collapse text-left text-xs @sm:text-[13px]">
-                    <thead className="bg-[var(--docs-cambridge-navy,#1d2a57)] text-white border-b-2 border-[var(--docs-cambridge-gold,#fec400)]">
+                    <thead className="bg-[var(--docs-chrome-bg)] text-[var(--docs-heading-fg)] border-b border-[var(--docs-border)]">
                       <tr>
-                        <th className="px-3.5 py-2.5 font-bold whitespace-nowrap">
+                        <th className="px-3.5 py-2.5 font-semibold whitespace-nowrap">
                           Expression
                         </th>
-                        <th className="px-3.5 py-2.5 font-bold whitespace-nowrap">
+                        <th className="px-3.5 py-2.5 font-semibold whitespace-nowrap">
                           Pronunciation
                         </th>
-                        <th className="px-3.5 py-2.5 font-bold min-w-[240px]">
+                        <th className="px-3.5 py-2.5 font-semibold min-w-[240px]">
                           Definition &amp; 中文释义
                         </th>
-                        <th className="px-3.5 py-2.5 font-bold min-w-[230px]">
+                        <th className="px-3.5 py-2.5 font-semibold min-w-[230px]">
                           Example &amp; Chapter
                         </th>
                       </tr>
@@ -722,10 +732,12 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                           tableSpeechKey === `${entry.id}:sentence`;
                         const isHighlighted = highlightedId === entry.id;
                         const modSlug = `${file.category}/${entry.sourceModule}`;
+                        const modTitle = fileTitleBySlug.get(modSlug);
                         const modLabel = formatGlossaryModuleChip(
                           entry.sourceModule,
-                          fileTitleBySlug.get(modSlug)
+                          modTitle
                         );
+                        const readableModule = modTitle || modLabel;
 
                         return (
                           <tr
@@ -734,59 +746,59 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                             className={cn(
                               'align-top scroll-mt-24 transition-colors',
                               isHighlighted
-                                ? 'bg-[var(--docs-cambridge-gold,#fec400)]/18 dark:bg-[var(--docs-cambridge-gold,#fec400)]/14 ring-2 ring-inset ring-[var(--docs-cambridge-gold,#fec400)]'
+                                ? 'bg-[var(--docs-glossary-gold-rule)]/12 ring-2 ring-inset ring-[var(--docs-glossary-gold-rule)]/60'
                                 : 'even:bg-black/[0.015] dark:even:bg-white/[0.018] hover:bg-accent/[0.04]'
                             )}
                           >
                             <td className="px-3.5 py-3">
-                              <div className="font-extrabold text-sm text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#f8fafc] leading-snug">
+                              <div className="font-extrabold text-sm text-[var(--docs-heading-fg)] leading-snug text-balance">
                                 {entry.term}
                               </div>
-                              <div className="flex flex-wrap items-center gap-1 mt-1">
-                                <span className="italic font-serif text-[11.5px] text-[var(--docs-muted-fg)]">
+                              <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span className="italic font-serif text-xs text-[var(--docs-muted-fg)]">
                                   {entry.pos}
                                 </span>
                                 {entry.cefr && (
-                                  <span className="px-1.5 py-[1px] rounded text-[9.5px] font-mono font-extrabold uppercase bg-[var(--docs-cambridge-navy,#1d2a57)] text-[var(--docs-cambridge-gold,#fec400)] dark:bg-[var(--docs-cambridge-gold,#fec400)]/20 dark:text-[var(--docs-cambridge-gold,#fec400)]">
+                                  <span className="px-1.5 py-0.5 rounded-md text-xs font-mono font-semibold uppercase tabular-nums border border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[var(--docs-heading-fg)]">
                                     {entry.cefr}
                                   </span>
                                 )}
                                 {entry.register && (
-                                  <span className="px-1.5 py-[1px] rounded text-[10px] italic bg-black/[0.045] dark:bg-white/[0.07] text-[var(--docs-muted-fg)]">
+                                  <span className="px-1.5 py-0.5 rounded-md text-xs italic border border-[var(--docs-border)] bg-[var(--docs-chrome-bg)]/70 text-[var(--docs-muted-fg)]">
                                     {entry.register}
                                   </span>
                                 )}
                               </div>
-                              <div className="mt-1 text-[10px] font-mono text-[var(--docs-muted-fg)]">
+                              <div className="mt-1 text-xs text-[var(--docs-muted-fg)]">
                                 {entry.domain}
                               </div>
                             </td>
 
                             <td className="px-3.5 py-3 whitespace-nowrap">
-                              <div className="flex flex-col items-start gap-1">
+                              <div className="flex flex-col items-start gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => handleTableSpeak(entry, 'uk')}
                                   aria-pressed={isUkSpeaking}
                                   aria-label={`Pronounce ${entry.term} in British English`}
                                   className={cn(
-                                    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                                    'inline-flex items-center gap-1.5 min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md border text-xs transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                                     isUkSpeaking
-                                      ? 'border-[var(--docs-cambridge-navy,#1d2a57)] dark:border-[var(--docs-cambridge-gold,#fec400)] bg-[var(--docs-cambridge-navy,#1d2a57)]/10 dark:bg-[var(--docs-cambridge-gold,#fec400)]/15'
-                                      : 'border-[var(--docs-border)] hover:border-[var(--docs-cambridge-navy,#1d2a57)]/60 dark:hover:border-[var(--docs-cambridge-gold,#fec400)]/60'
+                                      ? 'border-[var(--docs-glossary-uk-fg)] bg-[var(--docs-glossary-uk-fg)]/10'
+                                      : 'border-[var(--docs-border)] hover:border-[var(--docs-glossary-uk-fg)]/60'
                                   )}
                                 >
-                                  <span className="font-extrabold text-[10px] text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]">
+                                  <span className="font-bold text-xs text-[var(--docs-glossary-uk-fg)]">
                                     UK
                                   </span>
                                   <HiSpeakerWave
                                     aria-hidden="true"
                                     className={cn(
-                                      'w-3 h-3 text-[var(--docs-cambridge-navy,#1d2a57)] dark:text-[#93c5fd]',
+                                      'w-3.5 h-3.5 text-[var(--docs-glossary-uk-fg)]',
                                       isUkSpeaking && 'animate-pulse'
                                     )}
                                   />
-                                  <span className="font-mono text-[10.5px] text-[var(--docs-muted-fg)]">
+                                  <span className="font-mono text-xs text-[var(--docs-muted-fg)]">
                                     {entry.ukIpa}
                                   </span>
                                 </button>
@@ -797,23 +809,23 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                   aria-pressed={isUsSpeaking}
                                   aria-label={`Pronounce ${entry.term} in American English`}
                                   className={cn(
-                                    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                                    'inline-flex items-center gap-1.5 min-h-10 sm:min-h-7 px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-md border text-xs transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                                     isUsSpeaking
-                                      ? 'border-[#b91c1c] dark:border-[#fca5a5] bg-[#b91c1c]/10 dark:bg-[#fca5a5]/15'
-                                      : 'border-[var(--docs-border)] hover:border-[#b91c1c]/60 dark:hover:border-[#fca5a5]/60'
+                                      ? 'border-[var(--docs-glossary-us-fg)] bg-[var(--docs-glossary-us-fg)]/10'
+                                      : 'border-[var(--docs-border)] hover:border-[var(--docs-glossary-us-fg)]/60'
                                   )}
                                 >
-                                  <span className="font-extrabold text-[10px] text-[#b91c1c] dark:text-[#fca5a5]">
+                                  <span className="font-bold text-xs text-[var(--docs-glossary-us-fg)]">
                                     US
                                   </span>
                                   <HiSpeakerWave
                                     aria-hidden="true"
                                     className={cn(
-                                      'w-3 h-3 text-[#b91c1c] dark:text-[#fca5a5]',
+                                      'w-3.5 h-3.5 text-[var(--docs-glossary-us-fg)]',
                                       isUsSpeaking && 'animate-pulse'
                                     )}
                                   />
-                                  <span className="font-mono text-[10.5px] text-[var(--docs-muted-fg)]">
+                                  <span className="font-mono text-xs text-[var(--docs-muted-fg)]">
                                     {entry.usIpa}
                                   </span>
                                 </button>
@@ -821,16 +833,16 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                             </td>
 
                             <td className="px-3.5 py-3 space-y-1">
-                              <p className="font-medium leading-relaxed text-[var(--docs-heading-fg)]">
+                              <p className="font-medium leading-relaxed text-[var(--docs-heading-fg)] text-pretty">
                                 {entry.enDef}
                               </p>
-                              <p className="font-semibold leading-relaxed text-[#0369a1] dark:text-[#38bdf8]">
+                              <p className="font-semibold leading-relaxed text-[var(--docs-glossary-zh-fg)] text-pretty">
                                 {entry.zhDef}
                               </p>
                             </td>
 
                             <td className="px-3.5 py-3 space-y-1.5">
-                              <div className="flex items-start gap-1.5">
+                              <div className="flex items-start gap-2">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -839,21 +851,21 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                   aria-pressed={isSentSpeaking}
                                   aria-label={`Listen to example sentence for ${entry.term}`}
                                   title="Play example sentence"
-                                  className="mt-0.5 p-1 rounded-md border border-[var(--docs-border)] hover:border-accent text-[var(--docs-body-fg)] hover:text-accent-text shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                  className="mt-0.5 w-10 h-10 sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md border border-[var(--docs-border)] hover:border-accent text-[var(--docs-body-fg)] hover:text-accent-text shrink-0 transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                                 >
                                   {isSentSpeaking ? (
                                     <HiStop
                                       aria-hidden="true"
-                                      className="w-3 h-3 text-amber-600 dark:text-[var(--docs-cambridge-gold,#fec400)] animate-pulse"
+                                      className="w-3.5 h-3.5 text-[var(--docs-glossary-gold-rule)] animate-pulse"
                                     />
                                   ) : (
                                     <HiPlay
                                       aria-hidden="true"
-                                      className="w-3 h-3"
+                                      className="w-3.5 h-3.5"
                                     />
                                   )}
                                 </button>
-                                <p className="text-xs leading-relaxed text-[var(--docs-body-fg)]">
+                                <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--docs-body-fg)] text-pretty">
                                   {entry.example}
                                 </p>
                               </div>
@@ -862,18 +874,20 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                                 <button
                                   type="button"
                                   onClick={() => handleNavigateModule(modSlug)}
-                                  title={`Open ${entry.sourceModule}`}
-                                  className="inline-flex items-center gap-1 text-[10.5px] font-mono font-semibold text-accent-text hover:underline max-w-[210px] truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                                  title={`Open ${readableModule}`}
+                                  className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 px-1 -mx-1 text-xs font-medium text-accent-text hover:underline max-w-[230px] truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
                                 >
-                                  <span className="truncate">{modLabel}</span>
+                                  <span className="truncate">
+                                    {readableModule}
+                                  </span>
                                   <HiArrowUpRight
                                     aria-hidden="true"
-                                    className="w-2.5 h-2.5 shrink-0"
+                                    className="w-3 h-3 shrink-0"
                                   />
                                 </button>
                               ) : (
-                                <span className="block text-[10.5px] font-mono text-[var(--docs-muted-fg)] truncate max-w-[210px]">
-                                  {modLabel}
+                                <span className="block text-xs text-[var(--docs-muted-fg)] truncate max-w-[230px]">
+                                  {readableModule}
                                 </span>
                               )}
                             </td>

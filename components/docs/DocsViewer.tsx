@@ -20,6 +20,7 @@ import {
   findFolderGlossaryMeta,
   parseFolderGlossary,
 } from '@/lib/docs';
+import { getPreferredScrollBehavior } from '@/lib/docs/markdown-utils';
 import { useFileSelection } from '@/lib/docs/hooks/useFileSelection';
 import { useSidebarResize } from '@/lib/docs/hooks/useSidebarResize';
 import { useDocsScrollAndHash } from '@/lib/docs/hooks/useDocsScrollAndHash';
@@ -417,7 +418,10 @@ export function DocsViewer({
       ) {
         const target = findHeadingBySlug(activeScrollElement, options.hash);
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({
+            behavior: getPreferredScrollBehavior(),
+            block: 'start',
+          });
         }
       }
 
@@ -629,7 +633,10 @@ export function DocsViewer({
     (slug: string) => {
       const el = findHeadingBySlug(activeScrollElement, slug);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.scrollIntoView({
+          behavior: getPreferredScrollBehavior(),
+          block: 'start',
+        });
       }
       setHash(slug);
     },
@@ -967,7 +974,7 @@ export function DocsViewer({
             onClick={handleExitZenMode}
             aria-label="Exit Zen focus mode"
             title="Exit Zen Focus (Esc or \)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--docs-elevated-bg)]/90 backdrop-blur-md border border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-accent-text hover:border-accent shadow-lg opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[opacity,color,border-color]"
+            className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--docs-elevated-bg)]/90 backdrop-blur-md border border-[var(--docs-border)] text-[var(--docs-muted-fg)] hover:text-accent-text hover:border-accent active:scale-[0.985] shadow-lg opacity-90 [@media(hover:hover)]:opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[opacity,transform,color,border-color]"
           >
             <HiArrowsPointingIn aria-hidden="true" className="w-3.5 h-3.5" />
             <span>Exit Zen</span>
@@ -1117,7 +1124,7 @@ export function DocsViewer({
             ) : mainPane ? (
               <div
                 ref={setSingleScrollEl}
-                className="h-full overflow-y-auto scrollbar-thin"
+                className="h-full overflow-y-auto overscroll-contain scroll-pt-6 scrollbar-thin"
               >
                 <DocRenderer
                   pane={mainPane}
@@ -1138,7 +1145,7 @@ export function DocsViewer({
                 <button
                   type="button"
                   onClick={() => handleNavigateDoc(files[0].slug)}
-                  className="brutal-btn px-3.5 py-1.5 text-xs font-bold"
+                  className="inline-flex items-center justify-center min-h-11 sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg border border-accent/40 bg-accent text-accent-foreground text-xs font-semibold hover:opacity-90 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--docs-canvas-bg)] transition-[opacity,transform]"
                 >
                   Open first document
                 </button>
@@ -1153,7 +1160,7 @@ export function DocsViewer({
                 aria-label="Scroll back to top"
                 title="Back to top"
                 className={cn(
-                  'fixed lg:absolute right-4 z-20 w-10 h-10 lg:w-9 lg:h-9 rounded-full bg-[var(--docs-elevated-bg)]/95 backdrop-blur-xs border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text shadow-lg flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[bottom,color,border-color]',
+                  'fixed lg:absolute right-4 z-20 w-11 h-11 lg:w-9 lg:h-9 rounded-full bg-[var(--docs-elevated-bg)]/95 backdrop-blur-xs border border-[var(--docs-border)] text-[var(--docs-heading-fg)] hover:border-accent hover:text-accent-text active:scale-[0.985] shadow-lg flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[bottom,transform,color,border-color]',
                   audioOpen
                     ? 'bottom-[max(7.5rem,calc(env(safe-area-inset-bottom)+7rem))]'
                     : 'bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))]'

@@ -15,7 +15,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'glass-card rounded-xl p-6 md:p-8 group',
+        'glass-card rounded-xl p-5 sm:p-6 md:p-7 group',
         variant === 'accent' && '!border-accent',
         className
       )}

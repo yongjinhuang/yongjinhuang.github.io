@@ -92,23 +92,28 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
     >
       <div
         className={cn(
-          'h-8 px-3 shrink-0 border-b border-[var(--docs-border)] flex items-center justify-between gap-2 text-xs transition-colors',
+          'relative h-8 px-3 shrink-0 border-b border-[var(--docs-border)] flex items-center justify-between gap-2 text-xs transition-colors',
           isActive
-            ? 'bg-accent/[0.06] text-[var(--docs-heading-fg)]'
+            ? 'bg-[var(--docs-canvas-bg)] text-[var(--docs-heading-fg)]'
             : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-muted-fg)]'
         )}
       >
-        <div className="flex items-center gap-2 min-w-0">
+        {isActive && (
           <span
             aria-hidden="true"
-            className={cn(
-              'w-2 h-2 rounded-full shrink-0',
-              isActive ? 'bg-accent' : 'bg-[var(--docs-border)]'
-            )}
+            className="absolute top-0 left-0 right-0 h-[2px] bg-accent"
           />
+        )}
+        <div className="flex items-center gap-1.5 min-w-0">
           {categoryLabel && (
-            <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] truncate max-w-[110px]">
-              {categoryLabel} /
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-sans text-[var(--docs-muted-fg)] min-w-0">
+              <span className="truncate max-w-[110px]">{categoryLabel}</span>
+              <span
+                aria-hidden="true"
+                className="text-[var(--docs-muted-fg)]/45 select-none"
+              >
+                /
+              </span>
             </span>
           )}
           <span className="font-semibold truncate" title={file.title}>
@@ -183,7 +188,10 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
           )}
         </div>
       </div>
-      <div ref={paneRef} className="flex-1 overflow-y-auto scrollbar-thin">
+      <div
+        ref={paneRef}
+        className="flex-1 overflow-y-auto overscroll-contain scroll-pt-6 scrollbar-thin"
+      >
         <DocRenderer
           pane={pane}
           readerContext={readerContext}
@@ -411,7 +419,7 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
   );
 
   return (
-    <div ref={containerRef} className="flex h-full w-full">
+    <div ref={containerRef} className="group/split flex h-full w-full">
       <SplitPaneColumn
         side="left"
         paneRef={setLeftPaneEl}
@@ -458,14 +466,16 @@ export const SplitPaneViewer = memo(function SplitPaneViewer({
         aria-label="Resize split panes (use Left/Right arrow keys or double-click to reset)"
         title="Drag or use Left/Right arrow keys to resize (double-click to reset)"
         className={cn(
-          'relative w-1.5 shrink-0 touch-none cursor-col-resize flex flex-col items-center justify-center',
-          'after:absolute after:inset-y-0 after:-inset-x-2.5 after:content-[""]',
-          'bg-[var(--docs-border)] hover:bg-accent/40 focus-visible:outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-accent transition-colors'
+          'group/divider relative w-px shrink-0 touch-none cursor-col-resize bg-[var(--docs-border)] focus-visible:outline-none',
+          'after:absolute after:inset-y-0 after:-inset-x-2 after:content-[""]'
         )}
       >
         <div
           aria-hidden="true"
-          className="w-0.5 h-8 bg-[var(--docs-muted-fg)]/60 rounded-full"
+          className={cn(
+            'pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] rounded-full transition-[opacity,background-color] duration-150',
+            'opacity-0 bg-accent/70 group-hover/divider:opacity-100 group-focus-visible/divider:opacity-100 group-focus-visible/divider:bg-accent group-data-[resizing=true]/split:opacity-100 group-data-[resizing=true]/split:bg-accent'
+          )}
         />
       </div>
 

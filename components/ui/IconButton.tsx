@@ -19,9 +19,9 @@ export function IconButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'w-9 h-9 rounded-lg flex items-center justify-center transition-[transform,box-shadow,border-color,background-color,color] duration-200',
-        'bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 text-gray-600 dark:text-gray-300',
-        'hover:border-accent hover:text-accent hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_var(--accent)]',
+        'w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center transition-[transform,border-color,background-color,color] duration-200 active:scale-[0.985]',
+        'bg-[var(--bg-card)] border border-[var(--card-border)] text-gray-600 dark:text-gray-300',
+        '[@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         className
       )}

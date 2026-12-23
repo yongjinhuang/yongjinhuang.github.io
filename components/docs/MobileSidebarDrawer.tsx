@@ -28,13 +28,16 @@ export const MobileSidebarDrawer = memo(function MobileSidebarDrawer({
 
   return (
     <>
-      {isOpen && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 top-12 z-30 bg-black/50 backdrop-blur-[1px] lg:hidden"
-          onClick={onClose}
-        />
-      )}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={cn(
+          'fixed inset-0 top-12 z-30 bg-black/50 backdrop-blur-[1px] lg:hidden transition-[opacity,visibility] duration-200',
+          isOpen
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'opacity-0 invisible pointer-events-none'
+        )}
+      />
       <aside
         ref={drawerRef}
         aria-label="Mobile documentation navigation"

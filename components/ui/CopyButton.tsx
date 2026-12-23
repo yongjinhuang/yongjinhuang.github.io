@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { HiCheck, HiClipboard } from 'react-icons/hi2';
+import { FiCheck, FiCopy } from 'react-icons/fi';
 import { cn } from '@/lib/utils';
 
 export interface CopyButtonProps {
@@ -14,7 +14,7 @@ export interface CopyButtonProps {
 export function CopyButton({
   value,
   copyLabel = 'Copy to clipboard',
-  copiedLabel = 'Copied!',
+  copiedLabel = 'Copied',
   className,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -38,24 +38,29 @@ export function CopyButton({
   }, [value]);
 
   return (
-    <button
-      onClick={handleCopy}
-      type="button"
-      aria-label={copied ? copiedLabel : copyLabel}
-      className={cn(
-        'shrink-0 p-1 rounded text-gray-400 dark:text-gray-500 hover:text-accent hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
-        className
-      )}
-      title={copied ? copiedLabel : copyLabel}
-    >
-      {copied ? (
-        <HiCheck aria-hidden="true" className="w-3.5 h-3.5 text-green-500" />
-      ) : (
-        <HiClipboard aria-hidden="true" className="w-3.5 h-3.5" />
-      )}
+    <span className="inline-flex items-center shrink-0">
+      <button
+        onClick={handleCopy}
+        type="button"
+        aria-label={copied ? copiedLabel : copyLabel}
+        className={cn(
+          'shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2.5 sm:w-7 sm:h-7 sm:mr-0 rounded-md text-gray-400 dark:text-gray-500 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+          className
+        )}
+        title={copied ? copiedLabel : copyLabel}
+      >
+        {copied ? (
+          <FiCheck
+            aria-hidden="true"
+            className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+          />
+        ) : (
+          <FiCopy aria-hidden="true" className="w-3.5 h-3.5" />
+        )}
+      </button>
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? copiedLabel : ''}
       </span>
-    </button>
+    </span>
   );
 }

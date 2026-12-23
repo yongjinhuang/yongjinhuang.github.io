@@ -2,8 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import Image from 'next/image';
-import { FiExternalLink } from 'react-icons/fi';
-import { HiChevronDown } from 'react-icons/hi2';
+import { FiChevronDown, FiExternalLink } from 'react-icons/fi';
 import { CollapsibleSection, Card } from '@/components/ui';
 import { tokenizeInlineMarkdown } from '@/lib/inline-markdown';
 import { cn, isCJK, isCurrentExperience, splitTechStack } from '@/lib/utils';
@@ -28,14 +27,17 @@ function InlineMarkdown({ text }: { readonly text: string }) {
                 href={token.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-words text-accent font-medium underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                className="break-words text-accent-text font-medium underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
               >
                 {token.label}
               </a>
             );
           case 'bold':
             return (
-              <strong key={idx} className="font-semibold text-accent">
+              <strong
+                key={idx}
+                className="font-semibold text-gray-900 dark:text-white"
+              >
                 {token.value}
               </strong>
             );
@@ -91,29 +93,28 @@ function ExperienceCard({
 
   return (
     <Card
-      variant={isCurrent ? 'accent' : 'default'}
       className={cn(
-        'relative overflow-hidden p-5 sm:p-6 md:p-7',
-        isCurrent && 'border-l-4 !border-l-accent'
+        'relative overflow-hidden',
+        isCurrent && 'border-l-[3px] border-l-accent'
       )}
     >
       <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-8 items-start">
         {/* Left Column: Tenure, Company Identity & Stack */}
         <div
           className={cn(
-            'flex flex-col gap-3',
+            'flex flex-col gap-3 md:col-span-4 md:pr-6 md:border-r transition-colors duration-200',
             isExpanded
-              ? 'md:col-span-4 md:border-r md:border-gray-200/80 md:dark:border-white/10 md:pr-6'
-              : 'md:col-span-12'
+              ? 'md:border-gray-200/80 md:dark:border-white/10'
+              : 'md:border-transparent'
           )}
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <time className="text-xs font-mono font-medium text-accent tracking-tight">
+              <time className="text-xs font-mono font-medium text-accent-text tracking-tight tabular-nums">
                 {exp.period}
               </time>
               {isCurrent && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-accent/15 text-accent border border-accent/30 rounded-full">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-accent/10 text-accent-text border border-accent/25 rounded-full">
                   <span
                     aria-hidden="true"
                     className="w-1.5 h-1.5 rounded-full bg-accent"
@@ -130,9 +131,9 @@ function ExperienceCard({
               aria-controls={detailsId}
               aria-label={toggleAriaLabel}
               title={toggleTitle}
-              className="w-7 h-7 rounded-md border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-white/5 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
+              className="w-11 h-11 -my-2 -mr-2 sm:w-8 sm:h-8 sm:my-0 sm:mr-0 rounded-lg border border-[var(--card-border)] bg-[var(--bg-card)] flex items-center justify-center text-gray-500 dark:text-gray-400 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
             >
-              <HiChevronDown
+              <FiChevronDown
                 aria-hidden="true"
                 className={cn(
                   'w-3.5 h-3.5 transition-transform duration-200',
@@ -143,7 +144,7 @@ function ExperienceCard({
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl border border-gray-200 dark:border-white/15 overflow-hidden flex-shrink-0 bg-white p-1">
+            <div className="w-11 h-11 rounded-xl border border-gray-200 dark:border-white/15 overflow-hidden shrink-0 bg-white p-1">
               <Image
                 width={44}
                 height={44}
@@ -158,12 +159,12 @@ function ExperienceCard({
                   href={exp.linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 break-words transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded group/link"
+                  className="inline break-words transition-colors [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded group/link"
                 >
                   <span>{exp.name}</span>
                   <FiExternalLink
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 flex-shrink-0 text-gray-400 dark:text-gray-500 transition-transform duration-200 group-hover/link:text-accent group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    className="inline-block w-3.5 h-3.5 ml-1 -mt-0.5 align-middle text-gray-400 dark:text-gray-500 transition-[transform,color] duration-200 [@media(hover:hover)]:group-hover/link:text-accent-text [@media(hover:hover)]:group-hover/link:translate-x-0.5 [@media(hover:hover)]:group-hover/link:-translate-y-0.5"
                   />
                 </a>
               </h3>
@@ -177,7 +178,7 @@ function ExperienceCard({
             {techItems.map((tech) => (
               <span
                 key={tech}
-                className="border border-gray-200/90 bg-gray-100/80 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 rounded"
+                className="border border-gray-200/90 bg-gray-50 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-gray-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 rounded-md"
               >
                 {tech}
               </span>
@@ -189,10 +190,10 @@ function ExperienceCard({
         <div
           id={detailsId}
           className={cn(
-            'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+            'md:col-span-8 grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
             isExpanded
-              ? 'md:col-span-8 grid-rows-[1fr] opacity-100'
-              : 'md:col-span-12 grid-rows-[0fr] opacity-0 pointer-events-none'
+              ? 'grid-rows-[1fr] opacity-100'
+              : 'grid-rows-[0fr] opacity-0 pointer-events-none'
           )}
         >
           <div

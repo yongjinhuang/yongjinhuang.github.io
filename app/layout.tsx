@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeProvider, ColorSchemeProvider } from '@/components/theme';
 import {
+  AUTO_ROTATION_SCHEMES,
   COLOR_SCHEME_NAMES,
   DEFAULT_THEME,
   STORAGE_KEY,
@@ -11,14 +12,18 @@ import { BASE_URL, META, OG_IMAGES, SITE_NAME } from '@/lib/seo';
 import './globals.css';
 
 const CRITICAL_THEME_CSS =
-  'html{background:#f5f7fa;color:#171717}html.dark{background:#0a0a0f;color:#ededed}';
+  'html{background:#fafaf9;color:#171717}html.dark{background:#0c0c0e;color:#ededed}';
 
-const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=t==='light'?'light':t==='dark'?'dark':t==='system'?(window.matchMedia(${JSON.stringify(THEME_MEDIA_QUERY)}).matches?'dark':'light'):${JSON.stringify(DEFAULT_THEME)};r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d;var s=${JSON.stringify(COLOR_SCHEME_NAMES)};var c=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var m=Boolean(c&&s.indexOf(c)!==-1);var a=m?c:s[new Date().getHours()%s.length];r.setAttribute('data-color-scheme',a);r.setAttribute('data-color-mode',m?'manual':'auto');}catch(e){}})();`;
+const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=t==='light'?'light':t==='dark'?'dark':t==='system'?(window.matchMedia(${JSON.stringify(THEME_MEDIA_QUERY)}).matches?'dark':'light'):${JSON.stringify(DEFAULT_THEME)};r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d;var s=${JSON.stringify(COLOR_SCHEME_NAMES)};var u=${JSON.stringify(AUTO_ROTATION_SCHEMES)};var c=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var m=Boolean(c&&s.indexOf(c)!==-1);var a=m?c:u[new Date().getHours()%u.length];r.setAttribute('data-color-scheme',a);r.setAttribute('data-color-mode',m?'manual':'auto');}catch(e){}})();`;
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0c0e' },
+  ],
 };
 
 export const metadata: Metadata = {

@@ -16,7 +16,7 @@ import {
   HiRocketLaunch,
   HiServerStack,
   HiShieldCheck,
-  HiSparkles,
+  HiSun,
   HiVideoCamera,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
@@ -33,7 +33,7 @@ const VAULT_ICONS: Record<string, IconType> = {
   'product-growth': HiRocketLaunch,
   'frontier-tech': HiBeaker,
   'sciences-and-arts': HiLightBulb,
-  'life-wellness': HiSparkles,
+  'life-wellness': HiSun,
   'creator-studio': HiVideoCamera,
   blog: HiBookOpen,
 };
@@ -88,12 +88,12 @@ export const VaultPicker = memo(function VaultPicker({
   return (
     <div ref={containerRef} className="relative">
       <div className="flex items-center justify-between gap-1.5 mb-1.5 px-1">
-        <span className="min-w-0 inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)]">
+        <span className="min-w-0 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--docs-muted-fg)]">
           <HiArchiveBox
             aria-hidden="true"
-            className="w-3.5 h-3.5 text-accent shrink-0"
+            className="w-3.5 h-3.5 text-accent-text shrink-0"
           />
-          <span className="truncate">Knowledge Vault</span>
+          <span className="truncate">Knowledge vault</span>
         </span>
         {typeof activeCount === 'number' && (
           <span className="hidden @[220px]/sidebar:inline shrink-0 text-[10px] font-mono tabular-nums text-[var(--docs-muted-fg)]/80">
@@ -122,13 +122,13 @@ export const VaultPicker = memo(function VaultPicker({
         aria-haspopup="listbox"
         aria-label={`Current vault: ${activeVault?.label ?? currentVault}`}
         className={cn(
-          'w-full px-2.5 py-2 rounded-xl flex items-center gap-2 text-left',
+          'w-full min-h-11 lg:min-h-0 px-2.5 py-2 rounded-lg flex items-center gap-2 text-left',
           'bg-[var(--docs-canvas-bg)]',
-          'border transition-[transform,box-shadow,border-color,background-color] duration-200',
+          'border active:scale-[0.985] transition-[transform,border-color,background-color] duration-150',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           isOpen
-            ? 'border-accent -translate-x-0.5 -translate-y-0.5 shadow-[3px_3px_0_var(--accent)]'
-            : 'border-[var(--docs-border)] hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)]'
+            ? 'border-accent'
+            : 'border-[var(--docs-border)] hover:border-accent/60'
         )}
       >
         <span
@@ -157,7 +157,7 @@ export const VaultPicker = memo(function VaultPicker({
           aria-hidden="true"
           className={cn(
             'w-3.5 h-3.5 text-[var(--docs-muted-fg)] shrink-0 transition-transform duration-200',
-            isOpen && 'rotate-180 text-accent'
+            isOpen && 'rotate-180 text-accent-text'
           )}
         />
       </button>
@@ -166,7 +166,7 @@ export const VaultPicker = memo(function VaultPicker({
         <div
           role="listbox"
           aria-label="Select documentation vault"
-          className="absolute left-0 top-full mt-2 z-50 min-w-[232px] w-full rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl p-1.5 max-h-80 overflow-y-auto scrollbar-thin origin-top"
+          className="absolute left-0 top-full mt-2 z-50 min-w-[232px] w-full rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xl p-1.5 max-h-80 overflow-y-auto overscroll-contain scrollbar-thin origin-top"
         >
           <div className="space-y-0.5">
             {vaults.map((v, idx) => {
@@ -202,7 +202,7 @@ export const VaultPicker = memo(function VaultPicker({
                     }
                   }}
                   className={cn(
-                    'w-full px-2.5 py-2.5 lg:py-2 rounded-lg flex items-center gap-2.5 text-left text-xs transition-colors duration-150',
+                    'w-full min-h-11 lg:min-h-0 px-2.5 py-2.5 lg:py-2 rounded-lg flex items-center gap-2.5 text-left text-xs transition-colors duration-150',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                     isSelected
                       ? 'bg-accent/12 text-accent-text font-bold'
@@ -231,7 +231,7 @@ export const VaultPicker = memo(function VaultPicker({
                       className={cn(
                         'text-[10px] font-mono tabular-nums shrink-0',
                         isSelected
-                          ? 'text-accent font-semibold'
+                          ? 'text-accent-text font-semibold'
                           : 'text-[var(--docs-muted-fg)]/80'
                       )}
                     >
@@ -242,7 +242,7 @@ export const VaultPicker = memo(function VaultPicker({
                   {isSelected && (
                     <HiCheck
                       aria-hidden="true"
-                      className="w-3.5 h-3.5 text-accent shrink-0"
+                      className="w-3.5 h-3.5 text-accent-text shrink-0"
                     />
                   )}
                 </button>

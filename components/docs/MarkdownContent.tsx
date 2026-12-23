@@ -18,6 +18,7 @@ import type { FolderGlossary, InterviewFileMeta } from '@/types';
 import {
   buildHeadingIdMap,
   findHeadingBySlug,
+  getPreferredScrollBehavior,
   normalizeMarkdownMath,
   resolveImageSrc,
   resolveRelativeDocLink,
@@ -102,18 +103,18 @@ type HeadingProps = {
 };
 
 const HEADING_CLASSES = {
-  h1: `${PROSE_MEASURE} text-2xl sm:text-[1.95rem] sm:leading-[1.22] font-extrabold text-[var(--docs-heading-fg)] tracking-tight text-balance break-words mb-6 scroll-mt-6`,
-  h2: `group ${PROSE_MEASURE} text-xl sm:text-[1.45rem] sm:leading-[1.3] font-bold mt-11 mb-4 border-b border-[var(--docs-border)] pb-2.5 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
-  h3: `group ${PROSE_MEASURE} text-lg sm:text-[1.2rem] sm:leading-[1.35] font-bold mt-7 mb-3 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
-  h4: `group ${PROSE_MEASURE} text-base sm:text-[1.05rem] font-bold mt-5 mb-2 text-[var(--docs-heading-fg)] text-balance break-words scroll-mt-6`,
+  h1: `${PROSE_MEASURE} text-2xl @sm:text-[1.95rem] @sm:leading-[1.22] font-bold text-[var(--docs-heading-fg)] tracking-tight text-balance break-words mb-6 scroll-mt-6`,
+  h2: `group ${PROSE_MEASURE} text-xl @sm:text-[1.45rem] @sm:leading-[1.3] font-bold mt-11 mb-4 border-b border-[var(--docs-border)] pb-2.5 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
+  h3: `group ${PROSE_MEASURE} text-lg @sm:text-[1.2rem] @sm:leading-[1.35] font-bold mt-7 mb-3 text-[var(--docs-heading-fg)] tracking-tight text-balance break-words scroll-mt-6`,
+  h4: `group ${PROSE_MEASURE} text-base @sm:text-[1.05rem] font-bold mt-5 mb-2 text-[var(--docs-heading-fg)] text-balance break-words scroll-mt-6`,
   h5: `group ${PROSE_MEASURE} text-[0.95em] font-bold mt-4 mb-1.5 text-[var(--docs-heading-fg)] text-balance break-words scroll-mt-6`,
   h6: `group ${PROSE_MEASURE} text-[0.85em] font-bold uppercase tracking-wider mt-4 mb-1.5 text-[var(--docs-muted-fg)] text-balance break-words scroll-mt-6`,
 } as const;
 
 const STYLED_TAGS = {
   p: `${PROSE_MEASURE} mb-4 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] text-[var(--docs-body-fg)] text-pretty break-words`,
-  ul: `${PROSE_MEASURE} list-disc pl-5 sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] [&.contains-task-list]:list-none [&.contains-task-list]:pl-1 [&_ul]:my-1.5 [&_ul]:list-[circle] [&_ul_ul]:list-[square] [&_ol]:my-1.5`,
-  ol: `${PROSE_MEASURE} list-decimal pl-5 sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] marker:font-semibold marker:tabular-nums [&_ol]:my-1.5 [&_ul]:my-1.5`,
+  ul: `${PROSE_MEASURE} list-disc pl-5 @sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] [&.contains-task-list]:list-none [&.contains-task-list]:pl-1 [&_ul]:my-1.5 [&_ul]:list-[circle] [&_ul_ul]:list-[square] [&_ol]:my-1.5`,
+  ol: `${PROSE_MEASURE} list-decimal pl-5 @sm:pl-6 mb-4 space-y-1.5 text-[length:var(--reader-font-size,16px)] leading-[var(--reader-leading,1.75)] marker:font-semibold marker:tabular-nums [&_ol]:my-1.5 [&_ul]:my-1.5`,
   li: 'text-[var(--docs-body-fg)] marker:text-accent-text leading-[var(--reader-leading,1.75)] text-pretty break-words [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&.task-list-item]:flex [&.task-list-item]:items-baseline [&.task-list-item]:gap-2',
   strong: 'font-bold text-[var(--docs-heading-fg)]',
   del: 'text-[var(--docs-muted-fg)] line-through decoration-current/60',
@@ -170,7 +171,7 @@ const STATIC_TAG_COMPONENTS: Partial<Components> = {
       <th
         style={style}
         className={cn(
-          'px-3.5 sm:px-4 py-2.5 min-w-[6rem] align-bottom leading-snug text-[13px] font-bold text-[var(--docs-heading-fg)] border-b-2 border-[var(--docs-border)]',
+          'px-3.5 @sm:px-4 py-2.5 min-w-[6rem] align-bottom leading-snug text-[13px] font-bold text-[var(--docs-heading-fg)] border-b-2 border-[var(--docs-border)]',
           textAlignClass,
           className
         )}
@@ -190,7 +191,7 @@ const STATIC_TAG_COMPONENTS: Partial<Components> = {
       <td
         style={style}
         className={cn(
-          'px-3.5 sm:px-4 py-2.5 align-top leading-relaxed text-[13.5px] text-[var(--docs-body-fg)] border-b border-[var(--docs-border)]',
+          'px-3.5 @sm:px-4 py-2.5 align-top leading-relaxed text-[13.5px] text-[var(--docs-body-fg)] border-b border-[var(--docs-border)]',
           textAlignClass,
           className
         )}
@@ -261,7 +262,7 @@ interface MarkdownComponentsConfig {
 }
 
 const LINK_CLASSES =
-  'text-accent-text underline decoration-current/35 underline-offset-[3px] decoration-1 hover:decoration-current hover:decoration-[1.5px] cursor-pointer break-words [overflow-wrap:anywhere] transition-colors';
+  'text-accent-text underline decoration-current/35 underline-offset-[3px] decoration-[1.25px] hover:decoration-current cursor-pointer break-words [overflow-wrap:anywhere] transition-colors';
 
 function createMarkdownComponents({
   headingIdMap,
@@ -401,40 +402,38 @@ function createMarkdownComponents({
       const hasCaption =
         altText.trim().length > 2 &&
         !/\.(png|jpe?g|gif|webp|svg)$/i.test(altText.trim());
-      const imgEl = (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={resolvedSrc}
-          alt={altText}
-          tabIndex={0}
-          role="button"
+      const imgButton = (
+        <button
+          type="button"
+          disabled={!resolvedSrc}
           aria-label={altText ? `Zoom image: ${altText}` : 'Zoom image preview'}
           onClick={() => {
             if (resolvedSrc) {
               onZoomImage?.({ src: resolvedSrc, alt: altText });
             }
           }}
-          onKeyDown={(e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && resolvedSrc) {
-              e.preventDefault();
-              onZoomImage?.({ src: resolvedSrc, alt: altText });
-            }
-          }}
-          className="max-w-full h-auto rounded-xl border border-[var(--docs-border)] cursor-zoom-in transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          loading="lazy"
-        />
+          className="group/img block max-w-full rounded-xl cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--docs-canvas-bg)]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={resolvedSrc}
+            alt={altText}
+            className="block max-w-full h-auto rounded-xl border border-[var(--docs-border)] transition-opacity group-hover/img:opacity-95"
+            loading="lazy"
+          />
+        </button>
       );
       if (hasCaption) {
         return (
           <figure className="my-5">
-            {imgEl}
+            {imgButton}
             <figcaption className="mt-2 text-xs font-sans text-[var(--docs-muted-fg)]">
               {altText}
             </figcaption>
           </figure>
         );
       }
-      return <span className="block my-4">{imgEl}</span>;
+      return <span className="block my-4">{imgButton}</span>;
     },
     a: ({ href, children }) => {
       const resolved = resolveRelativeDocLink(
@@ -453,7 +452,10 @@ function createMarkdownComponents({
               const root = e.currentTarget.closest('article');
               const el = findHeadingBySlug(root, resolved.hash);
               if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                el.scrollIntoView({
+                  behavior: getPreferredScrollBehavior(),
+                  block: 'start',
+                });
               }
               onAnchorClick?.(resolved.hash);
             }}
@@ -705,7 +707,7 @@ export const MarkdownContent = memo(function MarkdownContent({
               aria-label="Loading document"
               className="space-y-4 py-2 animate-pulse"
             >
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--docs-heading-fg)] tracking-tight mb-6">
+              <h1 className="text-2xl @sm:text-[1.95rem] @sm:leading-[1.22] font-bold text-[var(--docs-heading-fg)] tracking-tight mb-6">
                 {file.title}
               </h1>
               <div className="h-4 bg-black/10 dark:bg-white/10 rounded w-5/6" />

@@ -309,7 +309,7 @@ export function GlobalSearchModal({
         className="w-full max-w-2xl rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl overflow-hidden flex flex-col max-h-[min(82dvh,640px)]"
       >
         {/* Search Input Row */}
-        <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-[var(--docs-border)]">
+        <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-[var(--docs-border)] focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent/60 transition-shadow">
           <HiMagnifyingGlass
             aria-hidden="true"
             className="w-5 h-5 text-accent shrink-0"
@@ -376,43 +376,49 @@ export function GlobalSearchModal({
 
         {/* Scope Filter Pills (All + 12 Vaults) */}
         <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-2 bg-[var(--docs-chrome-bg)] border-b border-[var(--docs-border)] text-xs">
-          <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto scrollbar-thin pb-0.5">
-            <button
-              type="button"
-              onClick={() => setScope('all')}
-              aria-pressed={scope === 'all'}
-              className={cn(
-                'px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                scope === 'all'
-                  ? 'bg-accent text-accent-foreground font-semibold'
-                  : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
-              )}
-            >
-              All ({totalAllDocs})
-            </button>
-            {[
-              ...(currentVaultInfo ? [currentVaultInfo] : []),
-              ...vaults.filter((v) => v.name !== currentVaultInfo?.name),
-            ].map((v) => {
-              const vCount = v.docCount;
-              const isSelectedScope = scope === v.name;
-              return (
-                <button
-                  key={v.name}
-                  type="button"
-                  onClick={() => setScope(v.name)}
-                  aria-pressed={isSelectedScope}
-                  className={cn(
-                    'px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                    isSelectedScope
-                      ? 'bg-accent text-accent-foreground font-semibold'
-                      : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
-                  )}
-                >
-                  {v.label.split(':')[0]} ({vCount})
-                </button>
-              );
-            })}
+          <div className="relative flex-1 min-w-0">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-0.5 pr-7">
+              <button
+                type="button"
+                onClick={() => setScope('all')}
+                aria-pressed={scope === 'all'}
+                className={cn(
+                  'px-2.5 py-1 rounded-lg font-medium tabular-nums transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  scope === 'all'
+                    ? 'bg-accent text-accent-foreground font-semibold'
+                    : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
+                )}
+              >
+                All ({totalAllDocs})
+              </button>
+              {[
+                ...(currentVaultInfo ? [currentVaultInfo] : []),
+                ...vaults.filter((v) => v.name !== currentVaultInfo?.name),
+              ].map((v) => {
+                const vCount = v.docCount;
+                const isSelectedScope = scope === v.name;
+                return (
+                  <button
+                    key={v.name}
+                    type="button"
+                    onClick={() => setScope(v.name)}
+                    aria-pressed={isSelectedScope}
+                    className={cn(
+                      'px-2.5 py-1 rounded-lg font-medium tabular-nums transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      isSelectedScope
+                        ? 'bg-accent text-accent-foreground font-semibold'
+                        : 'text-[var(--docs-muted-fg)] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[var(--docs-heading-fg)]'
+                    )}
+                  >
+                    {v.label.split(':')[0]} ({vCount})
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[var(--docs-chrome-bg)] to-transparent"
+            />
           </div>
           {indexLoading && (
             <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] animate-pulse shrink-0">
@@ -426,7 +432,7 @@ export function GlobalSearchModal({
           id="docs-search-results"
           role="listbox"
           ref={listRef}
-          className="flex-1 overflow-y-auto p-2 sm:p-2.5 scrollbar-thin"
+          className="flex-1 overflow-y-auto overscroll-contain p-2 sm:p-2.5 scrollbar-thin"
         >
           {tokens.length > 0 ? (
             searchResults.length === 0 ? (
@@ -436,14 +442,14 @@ export function GlobalSearchModal({
                 </p>
                 <p className="text-xs text-[var(--docs-muted-fg)] mb-3">
                   {scope !== 'all'
-                    ? `No matches inside "${vaults.find((v) => v.name === scope)?.label ?? scope}".`
-                    : `No matches for "${deferredQuery.trim()}" across all ${vaults.length} vaults.`}
+                    ? `No matches inside \u201C${vaults.find((v) => v.name === scope)?.label ?? scope}\u201D.`
+                    : `No matches for \u201C${deferredQuery.trim()}\u201D across all ${vaults.length} vaults.`}
                 </p>
                 {scope !== 'all' && (
                   <button
                     type="button"
                     onClick={() => setScope('all')}
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent/15 text-accent-text hover:bg-accent/25 transition-colors"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent/15 text-accent-text hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                   >
                     Search all {vaults.length} vaults instead
                   </button>
@@ -516,7 +522,12 @@ export function GlobalSearchModal({
                             }}
                             aria-label={`Open ${item.title} in split view`}
                             title="Open in split view (⌘↵)"
-                            className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-accent/15 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity shrink-0"
+                            className={cn(
+                              'hidden md:inline-flex p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-accent/15 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity shrink-0',
+                              isActive
+                                ? 'opacity-100'
+                                : 'opacity-0 group-hover:opacity-100'
+                            )}
                           >
                             <HiArrowsPointingOut
                               aria-hidden="true"
@@ -539,7 +550,7 @@ export function GlobalSearchModal({
                                 });
                                 onClose();
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/10 text-[var(--docs-body-fg)] hover:bg-accent/15 hover:text-accent-text transition-colors max-w-full"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/10 text-[var(--docs-body-fg)] hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors max-w-full"
                             >
                               <HiHashtag
                                 aria-hidden="true"
@@ -582,7 +593,7 @@ export function GlobalSearchModal({
                             onClose();
                           }}
                           className={cn(
-                            'w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-left transition-colors',
+                            'w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                             isActive
                               ? 'bg-accent/15 text-accent-text'
                               : 'text-[var(--docs-body-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5'
@@ -631,7 +642,7 @@ export function GlobalSearchModal({
                           onClose();
                         }}
                         className={cn(
-                          'px-3 py-2 rounded-xl flex items-center gap-2.5 text-left transition-colors',
+                          'px-3 py-2 rounded-xl flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                           isActive
                             ? 'bg-accent/15 text-accent-text'
                             : v.name === currentVault
@@ -639,7 +650,14 @@ export function GlobalSearchModal({
                               : 'text-[var(--docs-body-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5'
                         )}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-accent/15 text-accent flex items-center justify-center shrink-0">
+                        <span
+                          className={cn(
+                            'w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors',
+                            isActive || v.name === currentVault
+                              ? 'bg-accent/15 text-accent-text'
+                              : 'bg-black/[0.05] dark:bg-white/[0.08] text-[var(--docs-muted-fg)]'
+                          )}
+                        >
                           <VaultIconGlyph
                             vaultName={v.name}
                             className="w-4 h-4"
@@ -661,14 +679,34 @@ export function GlobalSearchModal({
         </div>
 
         {/* Desktop Shortcut Footer */}
-        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[11px] font-mono text-[var(--docs-muted-fg)]">
+        <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[11px] text-[var(--docs-muted-fg)]">
           <div className="flex items-center gap-3">
-            <span>↑↓ Navigate</span>
-            <span>↵ Open</span>
-            <span>⌘↵ Split View</span>
-            <span>? Shortcuts</span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+                ↑↓
+              </kbd>
+              <span>Navigate</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+                ↵
+              </kbd>
+              <span>Open</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+                ⌘↵
+              </kbd>
+              <span>Split View</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+                ?
+              </kbd>
+              <span>Shortcuts</span>
+            </span>
           </div>
-          <span>
+          <span className="font-mono tabular-nums">
             {vaults.length} vaults · {totalAllDocs} docs
           </span>
         </div>

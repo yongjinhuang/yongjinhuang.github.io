@@ -283,7 +283,7 @@ export function DocLinkPreviewPopover({
       const pos = computeClampedPopoverPosition({
         anchorRect: anchorEl.getBoundingClientRect(),
         popoverWidth: 340,
-        popoverHeight: 220,
+        popoverHeight: 248,
         gap: 8,
         margin: 12,
       });
@@ -513,17 +513,18 @@ export function DocLinkPreviewPopover({
     <div
       ref={popoverRef}
       data-docs-ui="true"
-      role="tooltip"
+      role="dialog"
+      aria-label={`Preview of ${target.file.title}`}
       style={{
         left: `${target.left}px`,
         top: `${target.top}px`,
       }}
-      className={`fixed z-[80] w-[340px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)]/98 backdrop-blur-md shadow-2xl p-3.5 font-sans text-[var(--docs-heading-fg)] ${
+      className={`fixed z-[80] w-[340px] max-w-[calc(100vw-1.5rem)] rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)]/98 backdrop-blur-md shadow-2xl p-3.5 font-sans text-[var(--docs-heading-fg)] ${
         target.placeAbove ? '-translate-y-full' : ''
       }`}
     >
       {/* Vault & Category Kicker */}
-      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--docs-muted-fg)] mb-1.5">
+      <div className="flex items-center justify-between gap-2 text-xs text-[var(--docs-muted-fg)] mb-1.5">
         <span className="inline-flex items-center gap-1.5 min-w-0 font-medium">
           <VaultIconGlyph
             vaultName={target.vault}
@@ -532,21 +533,21 @@ export function DocLinkPreviewPopover({
           <span className="truncate">{target.categoryLabel}</span>
         </span>
         {target.file.readingMinutes > 0 && (
-          <span className="inline-flex items-center gap-1 font-mono text-[10.5px] tabular-nums shrink-0">
-            <HiClock aria-hidden="true" className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums shrink-0">
+            <HiClock aria-hidden="true" className="w-3.5 h-3.5" />
             {target.file.readingMinutes}m
           </span>
         )}
       </div>
 
       {/* Document Title */}
-      <div className="text-xs font-bold leading-snug line-clamp-2 mb-1.5">
+      <div className="text-sm font-bold leading-snug line-clamp-2 mb-1.5 text-balance">
         {target.file.title}
       </div>
 
       {/* Deep-linked Section Badge */}
       {readyExcerpt?.sectionTitle && (
-        <div className="inline-flex items-center gap-1 px-2 py-0.5 mb-1.5 rounded-md bg-accent/10 text-accent-text text-[10.5px] font-mono font-semibold max-w-full">
+        <div className="inline-flex items-center gap-1 px-2 py-0.5 mb-1.5 rounded-md bg-accent/10 text-accent-text text-xs font-mono font-semibold max-w-full">
           <HiHashtag aria-hidden="true" className="w-3 h-3 shrink-0" />
           <span className="truncate">{readyExcerpt.sectionTitle}</span>
         </div>
@@ -554,19 +555,24 @@ export function DocLinkPreviewPopover({
 
       {/* Excerpt Body */}
       {readyExcerpt === null ? (
-        <div className="space-y-1.5 py-1 animate-pulse">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Loading preview"
+          className="space-y-1.5 py-1.5 mb-2 animate-pulse"
+        >
           <div className="h-3 rounded bg-black/10 dark:bg-white/10 w-11/12" />
           <div className="h-3 rounded bg-black/10 dark:bg-white/10 w-4/5" />
         </div>
       ) : readyExcerpt.excerpt ? (
-        <p className="text-[11.5px] leading-relaxed text-[var(--docs-muted-fg)] line-clamp-3 mb-2.5">
+        <p className="text-xs leading-relaxed text-[var(--docs-muted-fg)] line-clamp-3 mb-2.5 text-pretty">
           {readyExcerpt.excerpt}
         </p>
       ) : null}
 
       {/* Quick Actions */}
       <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--docs-border)]">
-        <span className="text-[10px] font-mono text-[var(--docs-muted-fg)] truncate">
+        <span className="text-xs font-mono text-[var(--docs-muted-fg)] truncate">
           {target.vaultLabel}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -581,10 +587,10 @@ export function DocLinkPreviewPopover({
                   split: true,
                 });
               }}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--docs-border)] text-[var(--docs-body-fg)] hover:border-accent hover:text-accent-text transition-[background-color,border-color,color,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               title="Open side-by-side in Split View"
             >
-              <HiArrowsPointingOut aria-hidden="true" className="w-3 h-3" />
+              <HiArrowsPointingOut aria-hidden="true" className="w-3.5 h-3.5" />
               <span>Split</span>
             </button>
           )}
@@ -597,10 +603,10 @@ export function DocLinkPreviewPopover({
                 hash: target.hash || undefined,
               });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition-[opacity,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
           >
             <span>Open</span>
-            <HiArrowUpRight aria-hidden="true" className="w-3 h-3" />
+            <HiArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

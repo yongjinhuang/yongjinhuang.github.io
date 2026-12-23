@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FiMail } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import type { Locale } from '@/app/i18n/settings';
 import { IconButton } from '@/components/ui';
@@ -30,35 +30,36 @@ export function Intro({ intro, details, education, locale }: IntroProps) {
   const socialLinks = buildSocialLinks(intro.links);
 
   return (
-    <section id="intro" className="scroll-mt-28">
-      <div className="glass-card rounded-xl p-5 sm:p-7 md:p-8">
+    <section id="intro" className="scroll-mt-24">
+      <div className="glass-card rounded-xl p-5 sm:p-6 md:p-7">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 lg:gap-8">
           {/* Left: Editorial Dossier Typography + Actions */}
           <div className="flex-1 min-w-0 text-left">
-            <p className="text-xs sm:text-sm font-mono font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+            <p className="text-xs sm:text-sm font-sans font-medium text-gray-500 dark:text-gray-400 mb-1.5">
               {intro.greeting}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-gray-900 dark:text-white mb-2 leading-[1.08] text-balance">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-gray-900 dark:text-white mb-2 leading-[1.08] text-balance">
               {fullName}
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl font-bold text-accent mb-3 tracking-[-0.01em] text-balance">
+            <p className="text-base sm:text-lg md:text-xl font-semibold text-accent-text mb-3 tracking-[-0.01em] text-balance">
               {intro.tagline}
             </p>
 
-            <p className="text-gray-600 dark:text-gray-300 text-sm md:text-[15px] leading-[1.65] mb-5 max-w-[54ch]">
+            <p className="text-gray-600 dark:text-gray-300 text-sm md:text-[15px] leading-[1.65] mb-5 max-w-[54ch] text-pretty">
               {intro.introduction}
             </p>
 
             {/* Primary Actions + Social Icon Buttons */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="#contact"
-                className="brutal-btn brutal-btn-accent rounded-lg px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              <a
+                href={`mailto:${details.email.value}`}
+                className="brutal-btn brutal-btn-accent rounded-lg min-h-11 sm:min-h-0 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
+                <FiMail aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                 <span>{intro.hireMe}</span>
-              </Link>
+              </a>
 
               <ResumeDownloadButton label={intro.viewResume} locale={locale} />
 
@@ -89,13 +90,13 @@ export function Intro({ intro, details, education, locale }: IntroProps) {
         </div>
 
         {/* Bottom Ledger Bar */}
-        <dl className="mt-6 pt-5 border-t-2 border-gray-200/80 dark:border-white/10 grid grid-cols-3 gap-4 md:gap-8">
+        <dl className="mt-6 pt-5 border-t border-gray-200/80 dark:border-white/10 grid grid-cols-3 gap-4 md:gap-8">
           {intro.stats.map((stat, idx) => (
             <div
               key={stat.label}
               className={
                 idx > 0
-                  ? 'border-l-2 border-gray-200/80 dark:border-white/10 pl-4 md:pl-8'
+                  ? 'border-l border-gray-200/80 dark:border-white/10 pl-4 md:pl-8'
                   : ''
               }
             >

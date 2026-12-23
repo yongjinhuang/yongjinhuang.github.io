@@ -5,12 +5,31 @@ import { usePathname } from 'next/navigation';
 import { HiOutlineSun, HiOutlineMoon } from 'react-icons/hi2';
 import { useTheme } from './ThemeProvider';
 
-const TRIGGER_BASE_CLASS =
-  'w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 text-gray-700 dark:text-gray-200';
+export type ThemeControlVariant = 'portfolio' | 'docs';
 
-export const THEME_TRIGGER_BUTTON_CLASS = `${TRIGGER_BASE_CLASS} hover:border-accent [@media(hover:hover)]:hover:-translate-x-0.5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_var(--accent)] hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,box-shadow,border-color,color] duration-200`;
+const TRIGGER_SHARED_CLASS =
+  'rounded-lg inline-flex items-center justify-center border active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200';
 
-export function ThemeToggle() {
+const TRIGGER_VARIANT_CLASS: Record<ThemeControlVariant, string> = {
+  portfolio:
+    'w-11 h-11 sm:w-9 sm:h-9 bg-[var(--bg-card)] border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text',
+  docs: 'w-11 h-11 sm:w-8 sm:h-8 bg-[var(--docs-canvas-bg)] border-[var(--docs-border)] text-[var(--docs-body-fg)] [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:text-accent-text',
+};
+
+export function getThemeTriggerButtonClass(
+  variant: ThemeControlVariant = 'portfolio'
+): string {
+  return `${TRIGGER_SHARED_CLASS} ${TRIGGER_VARIANT_CLASS[variant]}`;
+}
+
+export const THEME_TRIGGER_BUTTON_CLASS =
+  getThemeTriggerButtonClass('portfolio');
+
+export interface ThemeToggleProps {
+  readonly variant?: ThemeControlVariant;
+}
+
+export function ThemeToggle({ variant = 'portfolio' }: ThemeToggleProps = {}) {
   const { resolvedTheme, setTheme } = useTheme();
   const pathname = usePathname();
   const isZh = pathname?.startsWith('/zh') ?? false;
@@ -37,7 +56,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={THEME_TRIGGER_BUTTON_CLASS}
+      className={getThemeTriggerButtonClass(variant)}
       aria-label={label}
       title={label}
     >

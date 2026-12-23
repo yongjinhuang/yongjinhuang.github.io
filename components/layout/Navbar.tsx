@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2';
+import { FiMenu, FiX } from 'react-icons/fi';
 import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { LanguageSelector } from './LanguageSelector';
@@ -26,7 +26,8 @@ export function Navbar({ nav }: NavbarProps) {
 
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const intersectingIdsRef = useRef<Set<string>>(new Set());
 
@@ -126,6 +127,7 @@ export function Navbar({ nav }: NavbarProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -145,129 +147,134 @@ export function Navbar({ nav }: NavbarProps) {
 
   return (
     <nav
+      ref={navRef}
       aria-label={lang === 'zh' ? '主导航' : 'Primary navigation'}
-      className="fixed w-full top-0 z-50 transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-50 bg-background/85 backdrop-blur-md border-b border-gray-200/80 dark:border-white/10 transition-colors duration-300"
     >
-      <div ref={navRef} className="max-w-6xl mx-auto px-4 sm:px-6 pt-3 md:pt-4">
-        <div className="glass-card rounded-xl relative px-4 py-2.5 md:px-5 md:py-3">
-          {/* Top Scroll Progress Bar */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rounded-t-xl overflow-hidden"
-          >
-            <div
-              ref={progressBarRef}
-              className="h-full bg-accent origin-left will-change-transform"
-              style={{ transform: 'scaleX(0)' }}
-            />
+      <div className="relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+          {/* Logo + Language */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <Link
+              href={`/${lang}`}
+              aria-label={lang === 'zh' ? '返回首页' : 'Back to home'}
+              className="inline-flex items-center gap-1.5 h-11 sm:h-9 px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--card-border)] text-sm sm:text-base font-bold tracking-tight text-gray-900 dark:text-white [@media(hover:hover)]:hover:border-accent/50 active:scale-[0.985] transition-[transform,border-color,color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span>YH</span>
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-accent"
+              />
+            </Link>
+            <LanguageSelector />
           </div>
 
-          <div className="flex justify-between items-center">
-            {/* Logo + Language */}
-            <div className="flex items-center gap-3 md:gap-4">
-              <Link
-                href={`/${lang}`}
-                aria-label={lang === 'zh' ? '返回首页' : 'Back to home'}
-                className="brutal-btn brutal-btn-accent rounded-lg px-3 py-1 text-base md:text-lg font-extrabold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          {/* Desktop Nav Links + Actions */}
+          <div className="flex items-center gap-2 md:gap-5">
+            <div className="hidden md:flex items-center gap-1 lg:gap-2">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative px-3 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                      isActive
+                        ? 'text-accent-text bg-accent/10'
+                        : 'text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-gray-100/80 dark:[@media(hover:hover)]:hover:bg-white/5'
+                    }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-full" />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2.5">
+              <ColorSchemePicker />
+              <ThemeToggle />
+
+              {/* Mobile Menu Button */}
+              <button
+                ref={menuButtonRef}
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="md:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center bg-[var(--bg-card)] border border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200"
+                aria-label={
+                  lang === 'zh'
+                    ? mobileMenuOpen
+                      ? '关闭导航菜单'
+                      : '打开导航菜单'
+                    : mobileMenuOpen
+                      ? 'Close navigation menu'
+                      : 'Open navigation menu'
+                }
+                aria-expanded={mobileMenuOpen}
               >
-                YH
-              </Link>
-              <LanguageSelector />
-            </div>
-
-            {/* Desktop Nav Links + Actions */}
-            <div className="flex items-center gap-2 md:gap-5">
-              <div className="hidden md:flex items-center gap-1 lg:gap-2">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.id;
-
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`relative px-3 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                        isActive
-                          ? 'text-accent bg-accent/10'
-                          : 'text-gray-800 dark:text-gray-100 hover:text-accent hover:bg-gray-100/70 dark:hover:bg-white/5'
-                      }`}
-                    >
-                      {item.label}
-                      {isActive && (
-                        <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-full" />
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center gap-2 md:gap-3">
-                <ColorSchemePicker />
-                <ThemeToggle />
-
-                {/* Mobile Menu Button */}
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200"
-                  aria-label={
-                    lang === 'zh'
-                      ? mobileMenuOpen
-                        ? '关闭导航菜单'
-                        : '打开导航菜单'
-                      : mobileMenuOpen
-                        ? 'Close navigation menu'
-                        : 'Open navigation menu'
-                  }
-                  aria-expanded={mobileMenuOpen}
-                >
-                  {mobileMenuOpen ? (
-                    <HiOutlineXMark aria-hidden="true" className="h-5 w-5" />
-                  ) : (
-                    <HiOutlineBars3 aria-hidden="true" className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+                {mobileMenuOpen ? (
+                  <FiX aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <FiMenu aria-hidden="true" className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Mobile Dropdown Menu */}
+        {/* Bottom Scroll Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] overflow-hidden"
+        >
           <div
-            inert={!mobileMenuOpen || undefined}
-            className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-              mobileMenuOpen
-                ? 'grid-rows-[1fr] opacity-100'
-                : 'grid-rows-[0fr] opacity-0'
-            }`}
-          >
-            <div className="overflow-hidden overscroll-contain">
-              <div className="pt-3 mt-3 border-t border-gray-200 dark:border-white/10 flex flex-col gap-1">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.id;
+            ref={progressBarRef}
+            className="h-full bg-accent origin-left will-change-transform"
+            style={{ transform: 'scaleX(0)' }}
+          />
+        </div>
+      </div>
 
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                        isActive
-                          ? 'bg-accent/15 text-accent'
-                          : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-accent'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="w-2 h-2 rounded-full bg-accent"
-                        />
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+      {/* Mobile Dropdown Menu */}
+      <div
+        inert={!mobileMenuOpen || undefined}
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+          mobileMenuOpen
+            ? 'grid-rows-[1fr] opacity-100'
+            : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden overscroll-contain">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 border-t border-gray-200/80 dark:border-white/10 flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    isActive
+                      ? 'bg-accent/10 text-accent-text'
+                      : 'text-gray-800 dark:text-gray-100 [@media(hover:hover)]:hover:bg-gray-100 dark:[@media(hover:hover)]:hover:bg-white/10 [@media(hover:hover)]:hover:text-accent-text'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-accent"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

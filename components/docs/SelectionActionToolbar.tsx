@@ -164,7 +164,7 @@ export function SelectionActionToolbar({
     const placeBelow = !supportsHoverPointer() || rect.top < 76;
     const x = clampHorizontalCenter(rect.left + rect.width / 2, 132, 8);
     const y = placeBelow
-      ? Math.min(window.innerHeight - 54, rect.bottom + 10)
+      ? Math.min(window.innerHeight - 62, rect.bottom + 10)
       : Math.max(12, rect.top - 10);
 
     const text = rawText.trim();
@@ -342,54 +342,56 @@ export function SelectionActionToolbar({
       <button
         type="button"
         onClick={handleListen}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
-        title="Read aloud from this paragraph (Kokoro AI)"
+        className="group min-h-11 sm:min-h-8 inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[background-color,color,transform] active:scale-[0.985]"
+        title="Read aloud from this paragraph"
       >
         <HiSpeakerWave
           aria-hidden="true"
-          className="w-3.5 h-3.5 text-accent-text"
+          className="w-3.5 h-3.5 text-[var(--docs-muted-fg)] group-hover:text-accent-text transition-colors"
         />
         <span>Listen</span>
       </button>
 
-      <div className="h-3.5 w-px bg-[var(--docs-border)]" />
+      <div className="h-4 sm:h-3.5 w-px bg-[var(--docs-border)]" />
 
       <button
         type="button"
         onClick={handleCopyQuote}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+        className="group min-h-11 sm:min-h-8 inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[background-color,color,transform] active:scale-[0.985]"
         title="Copy as cited Markdown blockquote with section link"
       >
         {copiedQuote ? (
           <>
             <HiCheck
               aria-hidden="true"
-              className="w-3.5 h-3.5 text-emerald-500"
+              className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400"
             />
-            <span className="text-emerald-500">Copied</span>
+            <span className="text-emerald-700 dark:text-emerald-400">
+              Copied
+            </span>
           </>
         ) : (
           <>
             <HiClipboardDocument
               aria-hidden="true"
-              className="w-3.5 h-3.5 text-accent-text"
+              className="w-3.5 h-3.5 text-[var(--docs-muted-fg)] group-hover:text-accent-text transition-colors"
             />
             <span>Quote</span>
           </>
         )}
       </button>
 
-      <div className="h-3.5 w-px bg-[var(--docs-border)]" />
+      <div className="h-4 sm:h-3.5 w-px bg-[var(--docs-border)]" />
 
       <button
         type="button"
         onClick={handleSearch}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+        className="group min-h-11 sm:min-h-8 inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-1 rounded-full font-semibold hover:bg-accent/15 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-[background-color,color,transform] active:scale-[0.985]"
         title="Search selected phrase across all vaults"
       >
         <HiMagnifyingGlass
           aria-hidden="true"
-          className="w-3.5 h-3.5 text-accent-text"
+          className="w-3.5 h-3.5 text-[var(--docs-muted-fg)] group-hover:text-accent-text transition-colors"
         />
         <span>Search</span>
       </button>

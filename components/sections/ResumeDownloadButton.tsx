@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FaDownload } from 'react-icons/fa';
+import { FiDownload, FiLoader } from 'react-icons/fi';
 import type { Locale } from '@/app/i18n/settings';
 import { useColorScheme } from '@/components/theme';
 import { exportResumePdf } from '@/lib/pdf';
@@ -61,12 +61,16 @@ export function ResumeDownloadButton({
         disabled={isGenerating}
         aria-busy={isGenerating}
         onClick={handleClick}
-        className="brutal-btn rounded-lg px-4 py-2 text-xs sm:text-sm bg-white dark:bg-surface-dark text-gray-900 dark:text-white border-gray-900 dark:border-white/30 hover:border-accent dark:hover:border-accent hover:text-accent dark:hover:text-accent inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-wait"
+        className="brutal-btn rounded-lg min-h-11 sm:min-h-0 px-4 py-2 text-xs sm:text-sm bg-[var(--bg-card)] text-gray-900 dark:text-white [@media(hover:hover)]:hover:text-accent-text inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60 disabled:cursor-wait"
       >
-        <FaDownload
-          aria-hidden="true"
-          className={`w-3 h-3 ${isGenerating ? 'animate-bounce' : ''}`}
-        />
+        {isGenerating ? (
+          <FiLoader
+            aria-hidden="true"
+            className="w-3.5 h-3.5 shrink-0 animate-spin motion-reduce:animate-none"
+          />
+        ) : (
+          <FiDownload aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+        )}
         <span>
           {isGenerating
             ? locale === 'zh'
@@ -79,7 +83,7 @@ export function ResumeDownloadButton({
       {error && (
         <span
           role="alert"
-          className="absolute left-0 top-full mt-1.5 z-10 whitespace-nowrap rounded-md border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/95 px-2.5 py-1 text-xs font-medium text-red-700 dark:text-red-300 shadow-sm"
+          className="absolute left-0 top-full mt-1.5 z-10 w-max max-w-[min(18rem,calc(100vw-3rem))] whitespace-normal rounded-md border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/95 px-2.5 py-1.5 text-xs font-medium text-red-700 dark:text-red-300 shadow-sm"
         >
           {error}
         </span>

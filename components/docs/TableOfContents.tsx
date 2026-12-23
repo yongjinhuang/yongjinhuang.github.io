@@ -6,6 +6,7 @@ import {
   parseMarkdownHeadings,
   extractHtmlHeadings,
   findHeadingBySlug,
+  getPreferredScrollBehavior,
 } from '@/lib/docs/markdown-utils';
 
 export interface TocItem {
@@ -249,7 +250,10 @@ export const TableOfContents = memo(function TableOfContents({
         (bRect.top - cRect.top) -
         cRect.height / 2 +
         bRect.height / 2;
-      container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      container.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: getPreferredScrollBehavior(),
+      });
     }
   }, [activeSlug]);
 
@@ -259,7 +263,10 @@ export const TableOfContents = memo(function TableOfContents({
       requestAnimationFrame(() => {
         const el = findHeadingBySlug(scrollElement ?? null, slug);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({
+            behavior: getPreferredScrollBehavior(),
+            block: 'start',
+          });
         }
       });
     },
@@ -278,11 +285,11 @@ export const TableOfContents = memo(function TableOfContents({
   return (
     <div
       ref={tocScrollerRef}
-      className="h-full overflow-y-auto p-4 scrollbar-thin"
+      className="h-full overflow-y-auto overscroll-contain p-4 scrollbar-thin"
     >
       {!hideHeader && (
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--docs-muted-fg)]">
+          <h3 className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
             On this page
           </h3>
           {approxLeft && approxLeft > 0 ? (
@@ -307,10 +314,10 @@ export const TableOfContents = memo(function TableOfContents({
               onClick={() => handleClick(item.slug)}
               aria-current={isActive ? 'location' : undefined}
               className={cn(
-                'block w-full text-left text-xs leading-relaxed py-2 lg:py-1 pr-2 transition-colors duration-150 border-l-2 -ml-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-r',
+                'flex items-center w-full min-h-11 lg:min-h-0 text-left text-xs leading-relaxed py-2 lg:py-1 pr-2 transition-colors duration-150 border-l-2 -ml-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-r',
                 isActive
                   ? 'border-accent text-accent-text font-semibold bg-accent/8 lg:bg-accent/[0.05]'
-                  : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:border-gray-300 dark:hover:border-white/25'
+                  : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:border-[var(--docs-muted-fg)]/45'
               )}
               style={{
                 paddingLeft: `${(item.level - minLevel) * 12 + 12}px`,

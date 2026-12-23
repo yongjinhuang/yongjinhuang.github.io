@@ -10,9 +10,9 @@
       "last": "黄"
     },
     "tagline": "软件开发工程师",
-    "viewResume": "查看简历",
-    "hireMe": "联系我",
-    "introduction": "我是黄勇进，一名热爱编程和技术的软件开发工程师。在空闲时间，我喜欢听嘻哈音乐、看娱乐视频、玩电子游戏，当然还有编程。",
+    "viewResume": "下载简历",
+    "hireMe": "发送邮件",
+    "introduction": "拥有 9 年以上工程研发经验，专注于 AI 平台、分布式后端系统与开发者工具建设。工作之余，喜欢听嘻哈音乐、玩电子游戏和折腾技术项目。",
     "stats": [
       {
         "value": "9+",
@@ -35,7 +35,7 @@
   },
   "skills": {
     "title": "技能特长",
-    "tagline": "我的专长",
+    "tagline": "编程语言、AI 与基础设施",
     "languages": {
       "title": "编程语言",
       "value": ["Golang", "Python", "TypeScript", "Java", "SQL"]
@@ -73,7 +73,7 @@
   },
   "experience": {
     "title": "工作经验",
-    "tagline": "我的历程",
+    "tagline": "2017 – 至今",
     "currentBadge": "在职",
     "company": {
       "cognizant": {
@@ -81,7 +81,7 @@
         "logoUrl": "/logo/cognizant.svg",
         "name": "Cognizant（派驻 Apple）",
         "position": "全栈与 AI 平台开发工程师",
-        "period": "2026 年 10 月 - 至今",
+        "period": "2026 年 10 月 – 至今",
         "techStack": "Python / FastAPI, AI Agents / LLM, LangChain, TypeScript / React, PostgreSQL, Redis, AWS S3, OpenTelemetry, K8s",
         "responsibilities": [
           "构建 Apple **Kunpeng（鲲鹏）** 多智能体（Multi-Agent）供应链 AI 平台的统一数据底座与大模型网关 **Fuyao（扶摇）**，提供 **Responses API 大模型推理代理**、**SSE 流式输出**、**LangChain / LangGraph**（`FuyaoChatModel`）适配及 Agent 专属工作区存储",
@@ -95,7 +95,7 @@
         "logoUrl": "/logo/wilddata.png",
         "name": "数野科技",
         "position": "软件工程师（技术合伙人）",
-        "period": "2024 年 4 月 - 2026 年 4 月",
+        "period": "2024 年 4 月 – 2026 年 4 月",
         "techStack": "Java 21 / Spring Boot 3, MySQL, MongoDB, Redis, Kafka, K8s",
         "responsibilities": [
           "构建 [超能文献](https://suppr.wilddata.cn/) AI 学术研究平台，采用 K8s 部署 API 与 Worker 服务并支持独立扩缩容",
@@ -109,10 +109,10 @@
         "logoUrl": "/logo/tarro.webp",
         "name": "Tarro",
         "position": "软件开发工程师",
-        "period": "2023 年 4 月 - 2024 年 4 月",
+        "period": "2023 年 4 月 – 2024 年 4 月",
         "techStack": "Golang / Gin, TypeScript / React",
         "responsibilities": [
-          "开发 POS 点餐系统 RESTful API，实现前后端无缝对接",
+          "开发 POS 点餐系统 RESTful API，完成与前端的数据接口集成",
           "优化 POS 收据打印逻辑，错误率降低 **50%**",
           "迁移旧版菜单数据至新 POS 系统，检索时间减少 **30%**"
         ]
@@ -122,7 +122,7 @@
         "logoUrl": "/logo/shopee.jpg",
         "name": "虾皮",
         "position": "高级软件开发工程师",
-        "period": "2019 年 8 月 - 2023 年 3 月",
+        "period": "2019 年 8 月 – 2023 年 3 月",
         "techStack": "Python / Django, Golang / Gin, TypeScript / React",
         "responsibilities": [
           "设计计费平台可扩展方案，提升系统效率和可维护性",
@@ -138,10 +138,10 @@
         "logoUrl": "/logo/huawei.jpeg",
         "name": "华为技术有限公司",
         "position": "软件开发工程师",
-        "period": "2017 年 7 月 - 2019 年 8 月",
+        "period": "2017 年 7 月 – 2019 年 8 月",
         "responsibilities": [
           "开发并上线 `CodeHubEdge` 中间件，支持第三方服务集成",
-          "优化仓库操作（创建、提交等），效率提升 **30%**",
+          "优化仓库创建、提交的核心操作链路，效率提升 **30%**",
           "研究 GitLab 源码，发表 [技术博客](https://juejin.cn/post/6844903860033552391)"
         ]
       }
@@ -150,10 +150,10 @@
   "details": {
     "clickToReveal": "点击显示",
     "copyToClipboard": "复制到剪贴板",
-    "copied": "已复制！",
+    "copied": "已复制",
     "address": {
       "label": "地址",
-      "value": "上海，中国"
+      "value": "中国，上海"
     },
     "phone": {
       "label": "手机",
@@ -171,8 +171,8 @@
   "education": {
     "title": "教育",
     "university": "中山大学",
-    "major": "软件工程 - 学士",
-    "period": "2013 年 8 月 - 2017 年 6 月"
+    "major": "软件工程（学士）",
+    "period": "2013 年 8 月 – 2017 年 6 月"
   },
   "footer": {
     "name": "黄勇进"

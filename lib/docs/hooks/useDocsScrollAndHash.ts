@@ -1,7 +1,10 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { findHeadingBySlug } from '../markdown-utils';
+import {
+  findHeadingBySlug,
+  getPreferredScrollBehavior,
+} from '../markdown-utils';
 
 interface UseDocsScrollAndHashOptions {
   readonly vault: string;
@@ -176,7 +179,10 @@ export function useDocsScrollAndHash({
     const scrollToTarget = (): boolean => {
       const target = findHeadingBySlug(scrollRoot, hash);
       if (!target) return false;
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({
+        behavior: getPreferredScrollBehavior(),
+        block: 'start',
+      });
       return true;
     };
 
@@ -214,7 +220,10 @@ export function useDocsScrollAndHash({
     if (hash) {
       setHash('', { replace: true });
     }
-    activeScrollElement?.scrollTo({ top: 0, behavior: 'smooth' });
+    activeScrollElement?.scrollTo({
+      top: 0,
+      behavior: getPreferredScrollBehavior(),
+    });
   }, [activeScrollElement, hash, setHash]);
 
   return {

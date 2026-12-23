@@ -1,4 +1,4 @@
-import { FaCode, FaTools, FaLayerGroup } from 'react-icons/fa';
+import { FiCode, FiTool, FiLayers } from 'react-icons/fi';
 import { Card, SkillTag } from '@/components/ui';
 import { getSkillIcon } from '@/lib/skills';
 import type { SkillsTranslations } from '@/types';
@@ -21,24 +21,24 @@ export function Skills({ skills }: SkillsProps) {
       id: 'languages',
       title: skills.languages.title,
       skills: skills.languages.value,
-      icon: FaCode,
+      icon: FiCode,
     },
     {
       id: 'frameworks',
       title: skills.frameworks.title,
       skills: skills.frameworks.value,
-      icon: FaLayerGroup,
+      icon: FiLayers,
     },
     {
       id: 'tools',
       title: skills.tools.title,
       skills: skills.tools.value,
-      icon: FaTools,
+      icon: FiTool,
     },
   ];
 
   return (
-    <Card className="p-5 md:p-6">
+    <Card>
       <dl className="divide-y divide-gray-200/80 dark:divide-white/10">
         {categories.map((category) => {
           const CategoryIcon = category.icon;
@@ -50,7 +50,7 @@ export function Skills({ skills }: SkillsProps) {
               <dt className="sm:w-48 md:w-56 shrink-0 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">
                 <CategoryIcon
                   aria-hidden="true"
-                  className="w-4 h-4 text-accent shrink-0"
+                  className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0"
                 />
                 <span>{category.title}</span>
               </dt>

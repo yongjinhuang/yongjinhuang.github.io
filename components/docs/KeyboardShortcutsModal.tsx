@@ -44,7 +44,7 @@ const SHORTCUT_GROUPS = [
       { keys: ['\\'], altKeys: ['⌘', '\\'], label: 'Toggle Zen Focus Mode' },
       { keys: ['['], label: 'Toggle left navigation sidebar' },
       { keys: [']'], label: 'Toggle right Table of Contents' },
-      { keys: ['⌥', 'L'], label: 'Open / close Kokoro AI Audio Reader' },
+      { keys: ['⌥', 'L'], label: 'Open or close Audio Reader' },
       { keys: ['?'], label: 'Show keyboard shortcuts' },
       { keys: ['Esc'], label: 'Exit Zen mode or close active dialog' },
     ],
@@ -78,9 +78,9 @@ export function KeyboardShortcutsModal({
       <div
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl overflow-hidden"
+        className="w-full max-w-md rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--docs-border)]">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--docs-border)]">
           <h2 className="text-sm font-bold tracking-tight">
             Keyboard Shortcuts
           </h2>
@@ -89,43 +89,43 @@ export function KeyboardShortcutsModal({
             type="button"
             onClick={onClose}
             aria-label="Close keyboard shortcuts"
-            className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="w-11 h-11 sm:w-8 sm:h-8 -mr-2 sm:mr-0 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           >
             <HiXMark aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 space-y-5 max-h-[75dvh] overflow-y-auto scrollbar-thin">
+        <div className="p-5 space-y-5 max-h-[75dvh] overflow-y-auto overscroll-contain scrollbar-thin">
           {SHORTCUT_GROUPS.map((group) => (
             <div key={group.title} className="space-y-2">
-              <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--docs-muted-fg)]">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--docs-muted-fg)]">
                 {group.title}
               </h3>
               <div className="space-y-1.5">
                 {group.items.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-center justify-between gap-3 py-1 text-xs text-[var(--docs-body-fg)]"
+                    className="flex items-center justify-between gap-3 py-1 text-xs sm:text-[13px] text-[var(--docs-body-fg)]"
                   >
                     <span>{item.label}</span>
                     <span className="inline-flex items-center gap-1 shrink-0">
                       {item.keys.map((k) => (
                         <kbd
                           key={k}
-                          className="min-w-6 px-1.5 py-0.5 text-center text-[11px] font-mono font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] text-[var(--docs-heading-fg)]"
+                          className="min-w-6 px-1.5 py-0.5 text-center text-xs font-mono font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] text-[var(--docs-heading-fg)]"
                         >
                           {k}
                         </kbd>
                       ))}
                       {'altKeys' in item && item.altKeys && (
                         <>
-                          <span className="text-[10px] text-[var(--docs-muted-fg)] px-0.5">
+                          <span className="text-xs text-[var(--docs-muted-fg)] px-0.5">
                             or
                           </span>
                           {item.altKeys.map((k) => (
                             <kbd
                               key={`alt-${k}`}
-                              className="min-w-6 px-1.5 py-0.5 text-center text-[11px] font-mono font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] text-[var(--docs-heading-fg)]"
+                              className="min-w-6 px-1.5 py-0.5 text-center text-xs font-mono font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] text-[var(--docs-heading-fg)]"
                             >
                               {k}
                             </kbd>
@@ -138,6 +138,18 @@ export function KeyboardShortcutsModal({
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="px-5 py-3 border-t border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-xs text-[var(--docs-muted-fg)]">
+          On Windows and Linux, use{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+            Ctrl
+          </kbd>{' '}
+          for ⌘ and{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] border border-[var(--docs-border)] font-mono font-semibold text-[var(--docs-heading-fg)]">
+            Alt
+          </kbd>{' '}
+          for ⌥.
         </div>
       </div>
     </div>

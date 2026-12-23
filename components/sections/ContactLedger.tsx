@@ -2,8 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { FaGraduationCap } from 'react-icons/fa';
-import { FiPhone, FiMail, FiMapPin, FiMessageSquare } from 'react-icons/fi';
+import {
+  FiBookOpen,
+  FiPhone,
+  FiMail,
+  FiMapPin,
+  FiMessageSquare,
+} from 'react-icons/fi';
 import { CopyButton } from '@/components/ui';
 import { isCJK } from '@/lib/utils';
 import type { DetailsTranslations, EducationTranslations } from '@/types';
@@ -61,19 +66,19 @@ export function ContactLedger({
   return (
     <div
       id="contact"
-      className="scroll-mt-28 w-full lg:w-auto flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between lg:justify-end gap-5 sm:gap-6 pt-5 lg:pt-0 border-t lg:border-t-0 lg:pl-7 lg:border-l-2 border-gray-200/80 dark:border-white/10 shrink-0"
+      className="scroll-mt-24 w-full lg:w-auto flex flex-col-reverse sm:flex-row items-center sm:items-start justify-between lg:justify-end gap-5 sm:gap-6 pt-5 lg:pt-0 border-t lg:border-t-0 lg:pl-7 lg:border-l border-gray-200/80 dark:border-white/10 shrink-0"
     >
       {/* Compact Education + Contact Ledger */}
       <dl
         id="education"
-        className="scroll-mt-28 w-full sm:w-[300px] md:w-[315px] divide-y divide-gray-200/80 dark:divide-white/10"
+        className="scroll-mt-24 w-full sm:w-[300px] md:w-[315px] divide-y divide-gray-200/80 dark:divide-white/10"
       >
         {/* Education Row */}
-        <div className="pb-2 flex items-start justify-between gap-4">
+        <div className="pb-2.5 flex items-start justify-between gap-4">
           <dt className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400 shrink-0 mt-0.5">
-            <FaGraduationCap
+            <FiBookOpen
               aria-hidden="true"
-              className="w-3.5 h-3.5 text-accent shrink-0"
+              className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 shrink-0"
             />
             <span>{education.title}</span>
           </dt>
@@ -87,12 +92,15 @@ export function ContactLedger({
                 className="w-4 h-4 rounded-sm object-contain shrink-0 bg-white"
               />
               <span className="truncate">{education.university}</span>
-              <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/15 text-accent border border-accent/30 shrink-0">
+              <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/10 text-accent-text border border-accent/25 shrink-0">
                 {schoolBadge}
               </span>
             </div>
-            <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400 mt-0.5">
+            <span className="text-[11px] font-sans text-gray-500 dark:text-gray-400 mt-0.5">
               {education.major}
+            </span>
+            <span className="text-[11px] font-mono tabular-nums text-gray-400 dark:text-gray-500 mt-0.5">
+              {education.period}
             </span>
           </dd>
         </div>
@@ -105,12 +113,12 @@ export function ContactLedger({
           return (
             <div
               key={detail.key}
-              className="py-1.5 last:pb-0 flex items-center justify-between gap-3"
+              className="min-h-11 sm:min-h-0 py-1 sm:py-1.5 last:pb-0 flex items-center justify-between gap-3"
             >
               <dt className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400 shrink-0">
                 <Icon
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-accent shrink-0"
+                  className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 shrink-0"
                 />
                 <span>{detail.label}</span>
               </dt>
@@ -125,7 +133,7 @@ export function ContactLedger({
                       }))
                     }
                     aria-label={`${details.clickToReveal} (${detail.label})`}
-                    className="text-xs font-mono font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 -mx-1"
+                    className="min-h-11 sm:min-h-0 inline-flex items-center text-xs font-sans font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1.5 -mx-1.5"
                   >
                     {details.clickToReveal}
                   </button>
@@ -134,12 +142,20 @@ export function ContactLedger({
                     {detail.href ? (
                       <a
                         href={detail.href}
-                        className="truncate hover:text-accent transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                        className="truncate [@media(hover:hover)]:hover:text-accent-text transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
                       >
                         {detail.value}
                       </a>
                     ) : (
-                      <span className="truncate font-mono">{detail.value}</span>
+                      <span
+                        className={
+                          detail.key === 'address'
+                            ? 'truncate font-sans'
+                            : 'truncate font-mono'
+                        }
+                      >
+                        {detail.value}
+                      </span>
                     )}
                     <CopyButton
                       value={detail.value}
@@ -154,23 +170,17 @@ export function ContactLedger({
         })}
       </dl>
 
-      {/* Architectural Portrait Frame on the Far Right */}
-      <div className="flex-shrink-0 mr-2 mb-2">
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl border-2 border-accent bg-accent/10"
+      {/* Portrait Frame on the Far Right */}
+      <div className="shrink-0">
+        <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-xl overflow-hidden border border-[var(--card-border)] bg-white dark:bg-surface-darker">
+          <Image
+            src="/selfie.webp"
+            alt={fullName}
+            width={180}
+            height={180}
+            className="w-full h-full object-cover"
+            priority
           />
-          <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-gray-900 dark:border-white/25 bg-white dark:bg-surface-darker">
-            <Image
-              src="/selfie.webp"
-              alt={fullName}
-              width={180}
-              height={180}
-              className="w-full h-full object-cover"
-              priority
-            />
-          </div>
         </div>
       </div>
     </div>

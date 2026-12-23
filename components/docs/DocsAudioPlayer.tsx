@@ -9,7 +9,6 @@ import {
   HiXMark,
   HiSpeakerWave,
   HiAdjustmentsHorizontal,
-  HiSparkles,
   HiCheck,
   HiChevronDown,
   HiChevronUp,
@@ -49,7 +48,6 @@ interface PendingRequest {
 // keeps the loaded Kokoro-82M ONNX session warm in memory (0ms reload).
 let sharedWorker: Worker | null = null;
 let sharedModelReady = false;
-let sharedBackend: 'webgpu' | 'wasm' = 'wasm';
 let workerSessionCounter = 1;
 let activePlayerBusy = false;
 let shortClipRequestCounter = 0;
@@ -128,9 +126,6 @@ function getOrCreateKokoroWorker(): Worker {
 
     if (data.type === 'ready') {
       sharedModelReady = true;
-      if (data.backend === 'webgpu' || data.backend === 'wasm') {
-        sharedBackend = data.backend;
-      }
     }
 
     if (data.type === 'chunk-ready' && typeof data.requestId === 'string') {
@@ -192,7 +187,7 @@ function getOrCreateKokoroWorker(): Worker {
       sharedWorker = null;
       sharedModelReady = false;
     }
-    const crashMsg = 'Kokoro worker crashed — try Browser TTS mode';
+    const crashMsg = 'Audio engine stopped — try System Voice mode';
     for (const [, req] of pendingWorkerRequests) {
       req.reject(new Error(crashMsg));
     }
@@ -258,7 +253,6 @@ export function DocsAudioPlayer({
     'idle' | 'loading' | 'ready' | 'error'
   >(() => (sharedModelReady ? 'ready' : 'idle'));
   const [modelPercent, setModelPercent] = useState(0);
-  const [backend, setBackend] = useState<'webgpu' | 'wasm'>(sharedBackend);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -488,30 +482,21 @@ export function DocsAudioPlayer({
     const handleWorkerMsg = (data: Record<string, unknown>) => {
       if (data.type === 'status') {
         setModelState('loading');
-        if (data.backend === 'webgpu' || data.backend === 'wasm') {
-          setBackend(data.backend);
-        }
       } else if (data.type === 'model-progress') {
         setModelState('loading');
         if (typeof data.percent === 'number') {
           setModelPercent(data.percent);
         }
-        if (data.backend === 'webgpu' || data.backend === 'wasm') {
-          setBackend(data.backend);
-        }
       } else if (data.type === 'ready') {
         setModelState('ready');
         setModelPercent(100);
         setErrorMsg(null);
-        if (data.backend === 'webgpu' || data.backend === 'wasm') {
-          setBackend(data.backend);
-        }
       } else if (data.type === 'init-error') {
         setModelState('error');
         setErrorMsg(
           typeof data.error === 'string'
             ? data.error
-            : 'Unable to load Kokoro neural model'
+            : 'Unable to load Kokoro Neural voice model'
         );
       }
     };
@@ -522,7 +507,6 @@ export function DocsAudioPlayer({
       worker.postMessage({ type: 'init', preferCompact: isMobile });
     } else {
       setModelState('ready');
-      setBackend(sharedBackend);
     }
 
     return () => {
@@ -759,7 +743,7 @@ export function DocsAudioPlayer({
         setErrorMsg(
           err instanceof Error
             ? err.message
-            : 'Audio playback failed — try Browser TTS mode'
+            : 'Audio playback failed — try System Voice mode'
         );
       }
     },
@@ -1029,22 +1013,22 @@ export function DocsAudioPlayer({
       </div>
 
       {minimized ? (
-        <div className="px-2.5 py-1.5 flex items-center gap-2">
+        <div className="px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             disabled={segments.length === 0}
             onClick={togglePlayPause}
             aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
-            className="h-7 px-2.5 rounded-lg inline-flex items-center justify-center gap-1 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+            className="h-11 sm:h-8 px-3 sm:px-2.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-[opacity,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
           >
             {isSynthesizing ? (
-              <span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" />
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
             ) : isPlaying ? (
               <HiPause aria-hidden="true" className="w-3.5 h-3.5" />
             ) : (
               <HiPlay aria-hidden="true" className="w-3.5 h-3.5" />
             )}
-            <span className="font-mono tabular-nums text-[11px]">
+            <span className="font-mono tabular-nums text-xs">
               {segments.length > 0
                 ? `${currentIndex + 1}/${segments.length}`
                 : '0/0'}
@@ -1055,7 +1039,7 @@ export function DocsAudioPlayer({
             onClick={() => setMinimized(false)}
             aria-label="Expand audio player"
             title="Expand audio player"
-            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
+            className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HiChevronUp aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -1066,7 +1050,7 @@ export function DocsAudioPlayer({
               onClose();
             }}
             aria-label="Close audio player"
-            className="p-1.5 rounded-lg text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
+            className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HiXMark aria-hidden="true" className="w-4 h-4" />
           </button>
@@ -1074,17 +1058,16 @@ export function DocsAudioPlayer({
       ) : (
         <div className="p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-1.5">
           {/* Status & Current Sentence Preview */}
-          <div className="flex items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/15 text-accent-text font-mono font-semibold shrink-0">
-                <HiSparkles aria-hidden="true" className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent/12 text-accent-text font-medium tabular-nums shrink-0">
                 {engine === 'kokoro'
                   ? modelState === 'loading'
-                    ? `Kokoro 82M · ${modelPercent}%`
+                    ? `Kokoro Neural · ${modelPercent}%`
                     : activeSegment?.isCjk
-                      ? 'Hybrid · System ZH'
-                      : `Kokoro · ${backend.toUpperCase()}`
-                  : 'Browser TTS'}
+                      ? 'System Voice (ZH)'
+                      : 'Kokoro Neural'
+                  : 'System Voice'}
               </span>
               {activeSegment?.sectionTitle && (
                 <button
@@ -1094,7 +1077,7 @@ export function DocsAudioPlayer({
                       onJumpToSection?.(activeSegment.sectionSlug);
                     }
                   }}
-                  className="truncate text-[var(--docs-muted-fg)] hover:text-accent-text font-mono transition-colors"
+                  className="truncate text-[var(--docs-muted-fg)] hover:text-accent-text font-mono transition-colors rounded px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   title={`Jump to ${activeSegment.sectionTitle}`}
                 >
                   {activeSegment.sectionTitle}
@@ -1111,18 +1094,18 @@ export function DocsAudioPlayer({
 
           <p className="text-xs text-[var(--docs-body-fg)] line-clamp-1 leading-snug">
             {errorMsg ? (
-              <span className="text-red-500 dark:text-red-400">{errorMsg}</span>
+              <span className="text-red-700 dark:text-red-400">{errorMsg}</span>
             ) : engine === 'kokoro' &&
               modelState === 'loading' &&
               isSynthesizing ? (
-              <span className="text-amber-700 dark:text-amber-400">
-                Downloading Kokoro-82M neural voice ({modelPercent}%) — cached
-                in browser for instant reuse…
+              <span className="text-amber-800 dark:text-amber-400 tabular-nums">
+                Downloading voice model ({modelPercent}%) — cached in browser
+                for reuse…
               </span>
             ) : cjkRatio > 0.5 && engine === 'kokoro' && !isPlaying ? (
               <span className="text-[var(--docs-muted-fg)]">
-                Chinese text auto-routes to System Mandarin (Kokoro-82M speaks
-                English sections).
+                Chinese sections use System Voice; English sections use Kokoro
+                Neural.
               </span>
             ) : (
               activeSegment?.text || 'No readable text in this document.'
@@ -1145,12 +1128,12 @@ export function DocsAudioPlayer({
                   setCurrentIndex(nextIdx);
                 }
               }}
-              className="w-full h-1 accent-[var(--accent)] cursor-pointer"
+              className="w-full h-9 sm:h-5 accent-[var(--accent)] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
             />
           )}
 
           {/* Playback & Voice Controls */}
-          <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-0.5">
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -1160,7 +1143,7 @@ export function DocsAudioPlayer({
                 }
                 aria-label="Previous paragraph"
                 title="Previous paragraph"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors"
+                className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <HiBackward aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1170,7 +1153,7 @@ export function DocsAudioPlayer({
                 disabled={segments.length === 0}
                 onClick={togglePlayPause}
                 aria-label={isPlaying ? 'Pause audio' : 'Play document audio'}
-                className="h-8 px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-opacity"
+                className="h-11 sm:h-8 px-4 sm:px-3.5 rounded-lg inline-flex items-center justify-center gap-1.5 bg-accent text-accent-foreground font-bold text-xs hover:opacity-90 disabled:opacity-40 transition-[opacity,transform] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
               >
                 {isSynthesizing ? (
                   <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
@@ -1180,7 +1163,7 @@ export function DocsAudioPlayer({
                   <HiPlay aria-hidden="true" className="w-4 h-4" />
                 )}
                 <span>
-                  {isSynthesizing ? 'Synth…' : isPlaying ? 'Pause' : 'Listen'}
+                  {isSynthesizing ? 'Loading…' : isPlaying ? 'Pause' : 'Listen'}
                 </span>
               </button>
 
@@ -1196,7 +1179,7 @@ export function DocsAudioPlayer({
                 }
                 aria-label="Next paragraph"
                 title="Next paragraph"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors"
+                className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text disabled:opacity-35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <HiForward aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1222,7 +1205,7 @@ export function DocsAudioPlayer({
                     : 'Enable follow-along auto-scroll'
                 }
                 className={cn(
-                  'px-2 h-8 rounded-lg text-xs font-medium inline-flex items-center gap-1 transition-colors',
+                  'min-w-11 h-11 sm:min-w-0 sm:h-8 px-2.5 sm:px-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                   followAlong
                     ? 'bg-accent/15 text-accent-text font-semibold'
                     : 'text-[var(--docs-muted-fg)] bg-[var(--docs-chrome-bg)] hover:text-accent-text'
@@ -1237,7 +1220,7 @@ export function DocsAudioPlayer({
                 onClick={cycleSpeed}
                 aria-label={`Playback speed ${speed}x`}
                 title="Change playback speed"
-                className="px-2 h-8 rounded-lg text-xs font-mono font-semibold text-[var(--docs-muted-fg)] bg-[var(--docs-chrome-bg)] hover:text-accent-text transition-colors tabular-nums"
+                className="min-w-11 h-11 sm:min-w-0 sm:h-8 px-2.5 sm:px-2 rounded-lg text-xs font-mono font-semibold text-[var(--docs-muted-fg)] bg-[var(--docs-chrome-bg)] hover:text-accent-text transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {speed}x
               </button>
@@ -1252,7 +1235,7 @@ export function DocsAudioPlayer({
                   aria-label="Voice and audio engine settings"
                   title="Voice & Engine settings"
                   className={cn(
-                    'w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors',
+                    'w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                     settingsOpen
                       ? 'bg-accent/15 text-accent-text'
                       : 'text-[var(--docs-muted-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-accent-text'
@@ -1265,11 +1248,15 @@ export function DocsAudioPlayer({
                 </button>
 
                 {settingsOpen && (
-                  <div className="absolute right-0 bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-2.5 z-50 space-y-2">
-                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)] px-1">
-                      Speech Engine
+                  <div
+                    role="dialog"
+                    aria-label="Audio settings"
+                    className="absolute right-0 bottom-12 sm:bottom-10 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-2xl p-2.5 z-50 space-y-2"
+                  >
+                    <div className="text-xs font-medium text-[var(--docs-muted-fg)] px-1">
+                      Voice Engine
                     </div>
-                    <div className="grid grid-cols-2 gap-1">
+                    <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() => {
@@ -1278,15 +1265,15 @@ export function DocsAudioPlayer({
                           persistPrefs({ engine: 'kokoro' });
                         }}
                         className={cn(
-                          'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
+                          'min-h-11 sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           engine === 'kokoro'
                             ? 'bg-accent text-accent-foreground'
                             : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] hover:text-[var(--docs-heading-fg)]'
                         )}
                       >
-                        <div>Kokoro AI</div>
-                        <div className="text-[10px] font-normal opacity-80">
-                          Worker · 82M
+                        <div>Kokoro Neural</div>
+                        <div className="text-xs font-normal opacity-80">
+                          Local · EN
                         </div>
                       </button>
                       <button
@@ -1297,15 +1284,15 @@ export function DocsAudioPlayer({
                           persistPrefs({ engine: 'browser' });
                         }}
                         className={cn(
-                          'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left',
+                          'min-h-11 sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           engine === 'browser'
                             ? 'bg-accent text-accent-foreground'
                             : 'bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] hover:text-[var(--docs-heading-fg)]'
                         )}
                       >
-                        <div>System TTS</div>
-                        <div className="text-[10px] font-normal opacity-80">
-                          0 MB · EN/ZH
+                        <div>System Voice</div>
+                        <div className="text-xs font-normal opacity-80">
+                          Instant · EN/ZH
                         </div>
                       </button>
                     </div>
@@ -1313,14 +1300,14 @@ export function DocsAudioPlayer({
                     {engine === 'kokoro' && (
                       <>
                         <div className="h-px bg-[var(--docs-border)]" />
-                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--docs-muted-fg)] px-1 flex items-center justify-between">
+                        <div className="text-xs font-medium text-[var(--docs-muted-fg)] px-1 flex items-center justify-between">
                           <span>Kokoro Neural Voice</span>
                           <HiSpeakerWave
                             aria-hidden="true"
-                            className="w-3 h-3"
+                            className="w-3.5 h-3.5"
                           />
                         </div>
-                        <div className="max-h-44 overflow-y-auto space-y-0.5 scrollbar-thin">
+                        <div className="max-h-44 overflow-y-auto overscroll-contain space-y-0.5 scrollbar-thin">
                           {KOKORO_VOICES.map((v) => {
                             const active = v.id === voice;
                             return (
@@ -1342,7 +1329,7 @@ export function DocsAudioPlayer({
                                   setSettingsOpen(false);
                                 }}
                                 className={cn(
-                                  'w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors',
+                                  'min-h-10 sm:min-h-8 w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                                   active
                                     ? 'bg-accent/15 text-accent-text font-semibold'
                                     : 'text-[var(--docs-body-fg)] hover:bg-[var(--docs-chrome-bg)] hover:text-[var(--docs-heading-fg)]'
@@ -1370,7 +1357,7 @@ export function DocsAudioPlayer({
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize audio player"
                 title="Minimize to pill"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
+                className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <HiChevronDown aria-hidden="true" className="w-4 h-4" />
               </button>
@@ -1383,7 +1370,7 @@ export function DocsAudioPlayer({
                 }}
                 aria-label="Close audio player"
                 title="Close audio player"
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors"
+                className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-[var(--docs-chrome-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <HiXMark aria-hidden="true" className="w-4 h-4" />
               </button>

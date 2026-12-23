@@ -10,13 +10,16 @@ export function SkillTag({ children, icon, className }: SkillTagProps) {
   return (
     <span
       className={cn(
-        'brutal-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-white/5',
-        'font-mono text-xs font-medium text-gray-800 dark:text-gray-200',
-        'cursor-default',
+        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-gray-200/90 dark:border-white/10 bg-gray-50 dark:bg-white/[0.04]',
+        'font-mono text-xs font-medium text-gray-700 dark:text-gray-200',
         className
       )}
     >
-      {icon && <span className="text-accent flex-shrink-0">{icon}</span>}
+      {icon && (
+        <span className="text-gray-500 dark:text-gray-400 shrink-0">
+          {icon}
+        </span>
+      )}
       <span>{children}</span>
     </span>
   );

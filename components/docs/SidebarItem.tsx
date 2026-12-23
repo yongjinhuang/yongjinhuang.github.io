@@ -10,6 +10,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { InterviewFileMeta } from '@/types';
 import { prefetchDocContent, highlightMatches } from '@/lib/docs';
+import { getPreferredScrollBehavior } from '@/lib/docs/markdown-utils';
 import {
   TOOLTIP_COLD_OPEN_MS,
   TOOLTIP_FOCUS_OPEN_MS,
@@ -120,12 +121,9 @@ export const SidebarItem = memo(function SidebarItem({
     prevLocateRef.current = locateTrigger;
 
     if (isSelected && buttonRef.current) {
-      const reducedMotion =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       buttonRef.current.scrollIntoView({
         block: isExplicitLocate ? 'center' : 'nearest',
-        behavior: reducedMotion ? 'auto' : 'smooth',
+        behavior: getPreferredScrollBehavior(),
       });
     }
   }, [isSelected, locateTrigger]);
@@ -181,7 +179,7 @@ export const SidebarItem = memo(function SidebarItem({
         }}
         onBlur={() => onDismissTooltip?.(false)}
         className={cn(
-          'relative w-full text-left px-2.5 py-2.5 lg:py-1.5 rounded-md flex items-center gap-2 transition-colors duration-150',
+          'relative w-full min-h-11 lg:min-h-0 text-left px-2.5 py-2.5 lg:py-1.5 rounded-md flex items-center gap-2 transition-colors duration-150',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
           'text-xs font-medium',
           isSelected
@@ -207,7 +205,7 @@ export const SidebarItem = memo(function SidebarItem({
               'w-3.5 h-3.5 shrink-0',
               isSelected
                 ? 'text-accent-text'
-                : 'text-[#1d2a57] dark:text-[#fec400]/90'
+                : 'text-[var(--docs-cambridge-navy)] dark:text-[var(--docs-cambridge-gold)]/90'
             )}
           />
         ) : (
@@ -228,46 +226,37 @@ export const SidebarItem = memo(function SidebarItem({
             : file.title}
         </span>
 
-        {matchedInContent && (
-          <span className="px-1 py-[1px] rounded text-[9.5px] font-mono text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/[0.06] shrink-0">
-            in doc
-          </span>
-        )}
-
-        {isSplit && !isSelected && (
+        {isSplit && !isSelected ? (
           <>
-            <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-accent/12 text-accent-text shrink-0">
-              SPLIT
+            <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
+              Split
             </span>
             <span className="sr-only"> (open in split view)</span>
           </>
-        )}
-
-        {file.kind === 'html' && (
-          <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-accent/12 text-accent-text shrink-0">
+        ) : matchedInContent ? (
+          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/[0.06] shrink-0">
+            in doc
+          </span>
+        ) : file.kind === 'glossary' ? (
+          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-[var(--docs-cambridge-navy)]/10 text-[var(--docs-cambridge-navy)] dark:bg-[var(--docs-cambridge-gold)]/15 dark:text-[var(--docs-cambridge-gold)] shrink-0">
+            Vocab
+          </span>
+        ) : file.kind === 'html' ? (
+          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
             HTML
           </span>
-        )}
-
-        {file.kind === 'glossary' && (
-          <span className="px-1 py-[1px] rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#1d2a57]/12 text-[#1d2a57] dark:bg-[#fec400]/15 dark:text-[#fec400] shrink-0">
-            VOCAB
-          </span>
-        )}
-
-        {isOpenTab && !isSelected && !isSplit && (
+        ) : isOpenTab && !isSelected ? (
           <span
             aria-hidden="true"
             className="w-1.5 h-1.5 rounded-full bg-[var(--docs-muted-fg)]/45 shrink-0"
           />
-        )}
+        ) : null}
       </button>
 
       {canShowSplit && !isSelected && (
         <div
           className={cn(
-            'absolute right-1 top-1/2 -translate-y-1/2 flex items-center pl-4 pr-0.5 py-0.5 rounded-r-md',
-            'bg-gradient-to-r from-transparent via-[var(--docs-chrome-bg)]/95 to-[var(--docs-chrome-bg)]',
+            'absolute right-1 top-1/2 -translate-y-1/2 flex items-center',
             'opacity-0 pointer-events-none transition-opacity duration-150',
             '[@media(hover:hover)]:group-hover/item:opacity-100 [@media(hover:hover)]:group-hover/item:pointer-events-auto',
             'focus-within:opacity-100 focus-within:pointer-events-auto'
@@ -291,7 +280,7 @@ export const SidebarItem = memo(function SidebarItem({
             }
             title={isSplit ? 'Close split view' : 'Open in split view (⌥Click)'}
             className={cn(
-              'p-1 rounded text-[var(--docs-muted-fg)] hover:text-accent-text hover:bg-black/[0.06] dark:hover:bg-white/10',
+              'p-1 rounded-md border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] shadow-xs text-[var(--docs-muted-fg)] hover:border-accent hover:text-accent-text',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors'
             )}
           >
