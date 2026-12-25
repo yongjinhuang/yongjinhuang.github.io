@@ -4,5 +4,6 @@ out/
 build/
 public/vaults/
 public/workers/**
+public/draco/**
 pnpm-lock.yaml
 *.tsbuildinfo

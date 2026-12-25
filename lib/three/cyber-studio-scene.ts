@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { LofiBeatSynth } from './lofi-beat-synth';
 import {
@@ -88,6 +89,7 @@ export class CyberStudioSceneController {
   private hemiLight!: THREE.HemisphereLight;
   private accentGlowMat: THREE.MeshStandardMaterial | null = null;
   private wallMaterial: THREE.MeshStandardMaterial | null = null;
+  private aoMaterials: THREE.MeshStandardMaterial[] = [];
   private createdMaterials: THREE.Material[] = [];
 
   private themeMode: 'light' | 'dark';
@@ -173,14 +175,20 @@ export class CyberStudioSceneController {
     );
     this.bindInteractionEvents();
 
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('/draco/');
+    const gltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader);
+
     try {
-      const gltf = await new GLTFLoader().loadAsync(STUDIO_MODEL_URL);
+      const gltf = await gltfLoader.loadAsync(STUDIO_MODEL_URL);
+      dracoLoader.dispose();
       if (this.disposed) {
         this.disposeTree(gltf.scene);
         return;
       }
       this.mountStudioModel(gltf.scene);
     } catch {
+      dracoLoader.dispose();
       if (!this.disposed) {
         this.opts.onContextFailure?.();
       }
@@ -267,6 +275,7 @@ export class CyberStudioSceneController {
     this.hemiLight?.dispose();
     this.createdMaterials.forEach((m) => m.dispose());
     this.createdMaterials = [];
+    this.aoMaterials = [];
     this.disposeTree(this.scene);
 
     this.envRT?.dispose();
@@ -339,6 +348,7 @@ export class CyberStudioSceneController {
       this.deskWarmLight.intensity = 2.6;
       this.rackAccentLight.intensity = 3.1;
       this.wallMaterial?.color.set('#1a1d26');
+      for (const m of this.aoMaterials) m.aoMapIntensity = 0.85;
     } else {
       // Sunlit Shanghai architect loft: golden morning sunlight through window, crisp plaster walls
       this.hemiLight.intensity = 1.05;
@@ -349,6 +359,7 @@ export class CyberStudioSceneController {
       this.deskWarmLight.intensity = 1.1;
       this.rackAccentLight.intensity = 1.8;
       this.wallMaterial?.color.set('#cfd6e2');
+      for (const m of this.aoMaterials) m.aoMapIntensity = 0.68;
     }
   }
 
@@ -366,9 +377,6 @@ export class CyberStudioSceneController {
         map: tex ?? null,
         toneMapped: false,
         side: THREE.DoubleSide,
-        polygonOffset: true,
-        polygonOffsetFactor: -2,
-        polygonOffsetUnits: -2,
       });
 
     const primaryScreenMat = makeDisplayMat(this.textures?.primaryTexture);
@@ -377,13 +385,16 @@ export class CyberStudioSceneController {
     const posterArtMat = makeDisplayMat(this.textures?.posterTexture);
     const arcadeScreenMat = makeDisplayMat(this.textures?.arcadeTexture);
 
+    // Crisp low-haze smoked tempered glass so internal GPU blades & vinyl platter stay razor sharp
     const glassPhysicalMat = new THREE.MeshPhysicalMaterial({
-      color: 0xdbeafe,
+      color: 0x0f172a,
       transparent: true,
-      opacity: 0.16,
-      roughness: 0.06,
-      metalness: 0.08,
+      opacity: 0.12,
+      roughness: 0.04,
+      metalness: 0.05,
       clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      reflectivity: 0.9,
       depthWrite: false,
     });
 
@@ -473,6 +484,12 @@ export class CyberStudioSceneController {
         if (mat.name === 'Mat_Studio_Glass') {
           replacedGlbMats.add(mat);
           return glassPhysicalMat;
+        }
+        const std = mat as THREE.MeshStandardMaterial;
+        if (std.isMeshStandardMaterial && std.aoMap) {
+          if (!this.aoMaterials.includes(std)) {
+            this.aoMaterials.push(std);
+          }
         }
         return mat;
       };

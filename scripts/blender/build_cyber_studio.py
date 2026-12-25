@@ -1,28 +1,37 @@
 """
 Master builder for Yongjin's High-Detail 3D Cyber-Loft Studio (`public/models/cyber-studio.glb`).
+Pipeline:
+  1. P0 Hard-Surface Geometry + Weighted Normals + Unified Floor Elevations
+  2. P1 Seamless Procedural PBR Textures (Walnut, Plaster, Weave, Brushed Metal)
+        + Shared UV1 (`UVMap_AO`) Atlas & Cycles Ambient Occlusion Bake
+  3. P2 Native glTF 2.0 Export with EXT_meshopt_compression + WebP Embedded Textures
 """
 
 from __future__ import annotations
 
+import argparse
 import importlib
 import sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
 
-SCRIPT_DIR = Path("/Users/yongjinhuang/Documents/personal/portfolio/scripts/blender")
+SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import studio_helpers
+import studio_materials
 import studio_furniture
 import studio_tech_and_vibe
 
 importlib.reload(studio_helpers)
+importlib.reload(studio_materials)
 importlib.reload(studio_furniture)
 importlib.reload(studio_tech_and_vibe)
 
-from studio_helpers import clear_scene, make_mat
+from studio_helpers import clear_scene
+from studio_materials import create_studio_materials, unwrap_and_bake_studio_ao
 from studio_furniture import build_room_shell_and_window, build_workstation_zone
 from studio_tech_and_vibe import (
     build_ai_server_rack_zone,
@@ -30,75 +39,17 @@ from studio_tech_and_vibe import (
     build_vinyl_and_gaming_zone,
 )
 
-EXPORT_PATH = Path(
-    "/Users/yongjinhuang/Documents/personal/portfolio/public/models/cyber-studio.glb"
-)
+REPO_ROOT = SCRIPT_DIR.parent.parent
+DEFAULT_EXPORT_PATH = REPO_ROOT / "public" / "models" / "cyber-studio.glb"
 
-
-def create_studio_materials() -> dict[str, bpy.types.Material]:
-    return {
-        "dark_metal": make_mat(
-            "Mat_Dark_Metal", (0.09, 0.10, 0.13, 1.0), metallic=0.86, roughness=0.28
-        ),
-        "silver_metal": make_mat(
-            "Mat_Silver_Metal", (0.74, 0.77, 0.82, 1.0), metallic=0.88, roughness=0.20
-        ),
-        "walnut_wood": make_mat(
-            "Mat_Walnut_Wood", (0.26, 0.16, 0.095, 1.0), metallic=0.03, roughness=0.44
-        ),
-        "walnut_dark": make_mat(
-            "Mat_Walnut_Dark", (0.18, 0.105, 0.062, 1.0), metallic=0.03, roughness=0.48
-        ),
-        "ceramic_cream": make_mat(
-            "Mat_Ceramic_Cream", (0.86, 0.84, 0.80, 1.0), metallic=0.02, roughness=0.34
-        ),
-        "wall_plaster": make_mat(
-            "Mat_Wall_Plaster", (0.14, 0.155, 0.19, 1.0), metallic=0.0, roughness=0.80
-        ),
-        "woven_rug": make_mat(
-            "Mat_Woven_Rug", (0.13, 0.14, 0.175, 1.0), metallic=0.0, roughness=0.94
-        ),
-        "chair_fabric": make_mat(
-            "Mat_Chair_Fabric", (0.16, 0.175, 0.215, 1.0), metallic=0.04, roughness=0.68
-        ),
-        "plant_green": make_mat(
-            "Mat_Plant_Green", (0.13, 0.38, 0.21, 1.0), metallic=0.0, roughness=0.38
-        ),
-        "plant_deep": make_mat(
-            "Mat_Plant_Deep", (0.07, 0.24, 0.13, 1.0), metallic=0.0, roughness=0.42
-        ),
-        "warm_lamp": make_mat(
-            "Mat_Warm_Lamp",
-            (1.0, 0.86, 0.64, 1.0),
-            metallic=0.0,
-            roughness=0.22,
-            emission=(1.0, 0.80, 0.48, 1.0),
-            emission_strength=3.6,
-        ),
-        "accent_glow": make_mat(
-            "Mat_Accent_Glow",
-            (1.0, 0.68, 0.16, 1.0),
-            metallic=0.15,
-            roughness=0.18,
-            emission=(1.0, 0.66, 0.14, 1.0),
-            emission_strength=3.8,
-        ),
-        "screen_glow": make_mat(
-            "Mat_Screen_Glow",
-            (0.10, 0.16, 0.26, 1.0),
-            metallic=0.05,
-            roughness=0.12,
-            emission=(0.18, 0.45, 0.85, 1.0),
-            emission_strength=2.0,
-        ),
-        "glass": make_mat(
-            "Mat_Studio_Glass",
-            (0.76, 0.86, 1.0, 0.20),
-            metallic=0.1,
-            roughness=0.06,
-            alpha=0.20,
-        ),
-    }
+GLASS_OBJECT_NAMES = {"Window_Glass", "Server_Rack_Glass", "Turntable_Dust_Cover"}
+DISPLAY_OBJECT_NAMES = {
+    "Screen_Primary",
+    "Screen_Secondary",
+    "Window_Scenery",
+    "Poster_Art",
+    "Arcade_Screen",
+}
 
 
 def setup_preview_lighting_and_camera() -> None:
@@ -141,7 +92,12 @@ def setup_preview_lighting_and_camera() -> None:
     scene.camera = cam_o
 
 
-def main() -> None:
+def build_scene(
+    *,
+    bake_ao: bool = True,
+    ao_res: int = 1024,
+    ao_samples: int = 32,
+) -> tuple[bpy.types.Object, dict[str, bpy.types.Material]]:
     clear_scene()
     mats = create_studio_materials()
 
@@ -156,32 +112,110 @@ def main() -> None:
 
     setup_preview_lighting_and_camera()
 
-    EXPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if bake_ao:
+        # Bake one shared Cycles AO atlas across all unique solid studio meshes
+        # (deduping instanced mesh datablocks like Anim_Rack_Fan_1..2 & Anim_EQ_Bar_1..5)
+        seen_meshes: set[bpy.types.Mesh] = set()
+        bake_objs: list[bpy.types.Object] = []
+        glass_objs: list[bpy.types.Object] = []
+        for obj in bpy.data.objects:
+            if obj.type != "MESH":
+                continue
+            if obj.name in GLASS_OBJECT_NAMES:
+                glass_objs.append(obj)
+                continue
+            if obj.name in DISPLAY_OBJECT_NAMES or obj.name.startswith("Anim_EQ_Bar_"):
+                continue
+            if obj.data in seen_meshes:
+                continue
+            seen_meshes.add(obj.data)
+            bake_objs.append(obj)
+
+        ao_materials = [
+            mats["dark_metal"],
+            mats["silver_metal"],
+            mats["walnut_wood"],
+            mats["walnut_dark"],
+            mats["ceramic_cream"],
+            mats["wall_plaster"],
+            mats["woven_rug"],
+            mats["chair_fabric"],
+            mats["plant_green"],
+            mats["plant_deep"],
+        ]
+        unwrap_and_bake_studio_ao(
+            bake_objects=bake_objs,
+            glass_objects=glass_objs,
+            ao_materials=ao_materials,
+            resolution=ao_res,
+            samples=ao_samples,
+        )
+
+    return root, mats
+
+
+def export_studio_glb(root: bpy.types.Object, export_path: Path) -> None:
+    export_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
     root.select_set(True)
     for child in root.children_recursive:
         child.select_set(True)
 
     bpy.ops.export_scene.gltf(
-        filepath=str(EXPORT_PATH),
+        filepath=str(export_path),
         export_format="GLB",
         use_selection=True,
-        export_apply=False,
+        export_apply=True,
         export_yup=True,
         export_normals=True,
         export_texcoords=True,
         export_materials="EXPORT",
+        export_image_format="WEBP",
+        export_image_quality=80,
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
+        export_draco_position_quantization=14,
+        export_draco_normal_quantization=10,
+        export_draco_texcoord_quantization=12,
         export_cameras=False,
         export_lights=False,
     )
 
-    tris = sum(
-        sum(len(p.vertices) - 2 for p in o.data.polygons)
-        for o in bpy.data.objects
-        if o.type == "MESH"
+
+def _parse_args() -> argparse.Namespace:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(description="Build & export Cyber Studio GLB")
+    parser.add_argument("--out", type=Path, default=DEFAULT_EXPORT_PATH)
+    parser.add_argument("--save-blend", type=Path, default=None)
+    parser.add_argument("--no-ao", action="store_true")
+    parser.add_argument("--ao-res", type=int, default=1024)
+    parser.add_argument("--ao-samples", type=int, default=32)
+    return parser.parse_args(argv)
+
+
+def main() -> None:
+    args = _parse_args()
+    root, _ = build_scene(
+        bake_ao=not args.no_ao,
+        ao_res=args.ao_res,
+        ao_samples=args.ao_samples,
     )
-    kb = EXPORT_PATH.stat().st_size / 1024.0
-    print(f"Built High-Detail Cyber Studio: {EXPORT_PATH} ({kb:.1f} KB raw, {tris} tris)")
+
+    if args.save_blend is not None:
+        args.save_blend.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.save_blend))
+
+    export_studio_glb(root, args.out)
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    tris = 0
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            me = o.evaluated_get(depsgraph).to_mesh()
+            tris += sum(len(p.vertices) - 2 for p in me.polygons)
+            o.evaluated_get(depsgraph).to_mesh_clear()
+    kb = args.out.stat().st_size / 1024.0
+    print(f"Built Cyber Studio: {args.out} ({kb:.1f} KB draco+webp, {tris} tris)")
 
 
 if __name__ == "__main__":
