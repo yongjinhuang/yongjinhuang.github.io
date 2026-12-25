@@ -61,7 +61,7 @@ export function ContactLedger({
     { key: 'address', ...details.address, icon: FiMapPin },
   ];
 
-  const schoolBadge = isCJK(education.university) ? '985 / 双一流' : '985';
+  const schoolBadge = isCJK(education.university) ? '985 / 双一流' : null;
 
   return (
     <div
@@ -92,9 +92,11 @@ export function ContactLedger({
                 className="w-4 h-4 rounded-sm object-contain shrink-0 bg-white"
               />
               <span className="truncate">{education.university}</span>
-              <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/10 text-accent-text border border-accent/25 shrink-0">
-                {schoolBadge}
-              </span>
+              {schoolBadge && (
+                <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/10 text-accent-text border border-accent/25 shrink-0">
+                  {schoolBadge}
+                </span>
+              )}
             </div>
             <span className="text-[11px] font-sans text-gray-500 dark:text-gray-400 mt-0.5">
               {education.major}

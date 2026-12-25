@@ -3,9 +3,19 @@
  * These types ensure type safety when accessing translation keys
  */
 
+export interface NavViewModeTranslations {
+  groupLabel: string;
+  immersive: string;
+  immersiveAria: string;
+  classic: string;
+  classicAria: string;
+}
+
 export interface NavTranslations {
   skills: string;
   experience: string;
+  contact: string;
+  viewMode: NavViewModeTranslations;
 }
 
 export interface NameTranslations {
@@ -91,6 +101,29 @@ export interface FooterTranslations {
   name: string;
 }
 
+export interface StudioStationsTranslations {
+  overview: string;
+  workstation: string;
+  server_rack: string;
+  vinyl_arcade: string;
+}
+
+export interface StudioVinylTranslations {
+  title: string;
+  description: string;
+  playBeat: string;
+  pauseBeat: string;
+  arcadeTag: string;
+}
+
+export interface ImmersiveTranslations {
+  subtitle: string;
+  stageHint: string;
+  backToRoom: string;
+  stations: StudioStationsTranslations;
+  vinyl: StudioVinylTranslations;
+}
+
 /**
  * Complete translations object type
  */
@@ -102,4 +135,5 @@ export interface Translations {
   details: DetailsTranslations;
   education: EducationTranslations;
   footer: FooterTranslations;
+  immersive: ImmersiveTranslations;
 }

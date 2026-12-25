@@ -1,7 +1,15 @@
 {
   "nav": {
     "skills": "技能",
-    "experience": "工作经验"
+    "experience": "工作经验",
+    "contact": "联系",
+    "viewMode": {
+      "groupLabel": "页面展示模式",
+      "immersive": "3D",
+      "immersiveAria": "切换到 3D 沉浸视图",
+      "classic": "经典",
+      "classicAria": "切换到经典档案视图"
+    }
   },
   "intro": {
     "greeting": "你好，我是",
@@ -176,5 +184,23 @@
   },
   "footer": {
     "name": "黄勇进"
+  },
+  "immersive": {
+    "subtitle": "中国 · 上海",
+    "stageHint": "拖拽 · 缩放 · 点击",
+    "backToRoom": "返回",
+    "stations": {
+      "overview": "全景",
+      "workstation": "履历",
+      "server_rack": "技能",
+      "vinyl_arcade": "黑胶"
+    },
+    "vinyl": {
+      "title": "工作之余 · 嘻哈黑胶与电子游戏",
+      "description": "接入 24/7 在线 Lo-Fi Hip-Hop 与 Chillhop 黑胶电台音源，支持一键切台，并实时驱动房间内的频谱灯柱与黑胶唱盘。",
+      "playBeat": "播放黑胶电台",
+      "pauseBeat": "暂停黑胶电台",
+      "arcadeTag": "嘻哈音乐 · 电子游戏"
+    }
   }
 }

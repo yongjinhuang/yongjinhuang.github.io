@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { i18n, resolveLocale, getTranslations } from '@/app/i18n/settings';
 import { JsonLd } from '@/components/layout';
-import { CollapsibleSection } from '@/components/ui';
-import { Intro, Skills, Experience } from '@/components/sections';
+import { PortfolioHomeShell } from '@/components/portfolio/PortfolioHomeShell';
 import {
   BASE_URL,
   SELFIE_IMAGE,
@@ -69,27 +68,7 @@ export default async function Home({ params }: Props) {
     <>
       <JsonLd data={personSchema} />
       <JsonLd data={websiteSchema} />
-      <div className="space-y-12 md:space-y-16">
-        {/* Hero Dossier (with Avatar + Education & Contact Details beside Avatar) */}
-        <Intro
-          intro={t.intro}
-          details={t.details}
-          education={t.education}
-          locale={lang}
-        />
-
-        {/* Experience */}
-        <Experience experience={t.experience} />
-
-        {/* Skills */}
-        <CollapsibleSection
-          id="skills"
-          tagline={t.skills.tagline}
-          title={t.skills.title}
-        >
-          <Skills skills={t.skills} />
-        </CollapsibleSection>
-      </div>
+      <PortfolioHomeShell t={t} locale={lang} />
     </>
   );
 }

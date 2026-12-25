@@ -2,7 +2,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { FiMail } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import type { Locale } from '@/app/i18n/settings';
-import { IconButton } from '@/components/ui';
+import { IconButton, Tooltip } from '@/components/ui';
 import { buildSocialLinks, formatFullName } from '@/lib/utils';
 import { ContactLedger } from './ContactLedger';
 import { ResumeDownloadButton } from './ResumeDownloadButton';
@@ -51,33 +51,41 @@ export function Intro({ intro, details, education, locale }: IntroProps) {
               {intro.introduction}
             </p>
 
-            {/* Primary Actions + Social Icon Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={`mailto:${details.email.value}`}
-                className="brutal-btn brutal-btn-accent rounded-lg min-h-11 sm:min-h-0 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <FiMail aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
-                <span>{intro.hireMe}</span>
-              </a>
+            {/* Primary Actions + Social Icon Buttons (Icon-Only with Instant Tooltips) */}
+            <div className="flex flex-wrap items-center gap-2">
+              <Tooltip label={intro.hireMe} align="left">
+                <a
+                  href={`mailto:${details.email.value}`}
+                  aria-label={intro.hireMe}
+                  className="w-11 h-11 sm:w-9 sm:h-9 brutal-btn brutal-btn-accent rounded-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <FiMail aria-hidden="true" className="text-base" />
+                </a>
+              </Tooltip>
 
-              <ResumeDownloadButton label={intro.viewResume} locale={locale} />
+              <Tooltip label={intro.viewResume}>
+                <ResumeDownloadButton
+                  label={intro.viewResume}
+                  locale={locale}
+                  iconOnly
+                  hideNativeTitle
+                />
+              </Tooltip>
 
-              <div className="h-5 w-px bg-gray-200 dark:bg-white/10 mx-1 hidden sm:block" />
+              <div className="h-5 w-px bg-gray-200 dark:bg-white/10 mx-0.5" />
 
-              <div className="flex items-center gap-2">
-                {socialLinks.map(({ key, href, label }) => {
-                  const Icon = SOCIAL_ICONS[key];
-                  return (
+              {socialLinks.map(({ key, href, label }) => {
+                const Icon = SOCIAL_ICONS[key];
+                return (
+                  <Tooltip key={label} label={label}>
                     <IconButton
-                      key={label}
                       href={href}
                       icon={<Icon aria-hidden="true" className="text-base" />}
                       aria-label={label}
                     />
-                  );
-                })}
-              </div>
+                  </Tooltip>
+                );
+              })}
             </div>
           </div>
 

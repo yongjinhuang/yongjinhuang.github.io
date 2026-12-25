@@ -3,8 +3,12 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FiMenu, FiX } from 'react-icons/fi';
-import { ThemeToggle, ColorSchemePicker } from '@/components/theme';
+import { FiBox, FiMenu, FiX } from 'react-icons/fi';
+import {
+  ThemeToggle,
+  ColorSchemePicker,
+  usePortfolioView,
+} from '@/components/theme';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { LanguageSelector } from './LanguageSelector';
 import type { NavTranslations } from '@/types';
@@ -24,6 +28,13 @@ export function Navbar({ nav }: NavbarProps) {
   const segments = pathname.split('/').filter(Boolean);
   const lang = segments[0] === 'zh' ? 'zh' : 'en';
 
+  const {
+    viewMode,
+    webglAvailable,
+    setViewMode,
+    activeStation,
+    setActiveStation,
+  } = usePortfolioView();
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const navRef = useRef<HTMLElement>(null);
@@ -79,9 +90,9 @@ export function Navbar({ nav }: NavbarProps) {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, []);
+  }, [viewMode]);
 
-  // Scroll-spy for home page sections
+  // Scroll-spy for home page sections (re-binds when switching between 3D and Classic DOM trees)
   useEffect(() => {
     const sectionIds = navItems.map((item) => item.id);
     const elements = sectionIds
@@ -118,7 +129,7 @@ export function Navbar({ nav }: NavbarProps) {
       observer.disconnect();
       intersectingIds.clear();
     };
-  }, [navItems, pathname]);
+  }, [navItems, pathname, viewMode]);
 
   // Close mobile menu on Escape or outside click
   useEffect(() => {
@@ -152,13 +163,13 @@ export function Navbar({ nav }: NavbarProps) {
       className="fixed inset-x-0 top-0 z-50 bg-background/85 backdrop-blur-md border-b border-gray-200/80 dark:border-white/10 transition-colors duration-300"
     >
       <div className="relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Logo + Language */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1 sm:gap-2.5">
             <Link
               href={`/${lang}`}
               aria-label={lang === 'zh' ? '返回首页' : 'Back to home'}
-              className="inline-flex items-center gap-1.5 h-11 sm:h-9 px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--card-border)] text-sm sm:text-base font-bold tracking-tight text-gray-900 dark:text-white [@media(hover:hover)]:hover:border-accent/50 active:scale-[0.985] transition-[transform,border-color,color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="shrink-0 inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--card-border)] text-sm sm:text-base font-bold tracking-tight text-gray-900 dark:text-white [@media(hover:hover)]:hover:border-accent/50 active:scale-[0.985] transition-[transform,border-color,color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span>YH</span>
               <span
@@ -173,13 +184,28 @@ export function Navbar({ nav }: NavbarProps) {
           <div className="flex items-center gap-2 md:gap-5">
             <div className="hidden md:flex items-center gap-1 lg:gap-2">
               {navItems.map((item) => {
-                const isActive = activeSection === item.id;
+                const stationForNav =
+                  item.id === 'experience' ? 'workstation' : 'server_rack';
+                const isActive =
+                  viewMode === 'immersive'
+                    ? activeStation === stationForNav
+                    : activeSection === item.id;
 
                 return (
                   <Link
                     key={item.id}
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => {
+                      if (viewMode === 'immersive') {
+                        e.preventDefault();
+                        setActiveStation(
+                          activeStation === stationForNav
+                            ? 'overview'
+                            : stationForNav
+                        );
+                      }
+                    }}
                     className={`relative px-3 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       isActive
                         ? 'text-accent-text bg-accent/10'
@@ -195,16 +221,62 @@ export function Navbar({ nav }: NavbarProps) {
               })}
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              {/* Dual-Mode Presentation Switcher (3D Immersive vs Classic Dossier) */}
+              {webglAvailable && (
+                <div
+                  role="group"
+                  aria-label={nav.viewMode.groupLabel}
+                  className="shrink-0 inline-flex items-center h-9 p-0.5 rounded-lg bg-gray-100/90 dark:bg-white/5 border border-[var(--card-border)]"
+                >
+                  <button
+                    type="button"
+                    data-view-pill="immersive"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setViewMode('immersive');
+                    }}
+                    aria-pressed={viewMode === 'immersive'}
+                    aria-label={nav.viewMode.immersiveAria}
+                    className={`h-full min-w-[30px] sm:min-w-0 px-2 sm:px-2.5 rounded-md text-xs font-mono leading-none inline-flex items-center justify-center gap-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      viewMode === 'immersive'
+                        ? 'bg-accent text-accent-foreground font-bold'
+                        : 'font-medium text-gray-600 dark:text-gray-300 [@media(hover:hover)]:hover:text-accent-text'
+                    }`}
+                  >
+                    <FiBox
+                      aria-hidden="true"
+                      className="hidden sm:inline w-3 h-3 shrink-0"
+                    />
+                    <span>{nav.viewMode.immersive}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-view-pill="classic"
+                    onClick={() => setViewMode('classic')}
+                    aria-pressed={viewMode === 'classic'}
+                    aria-label={nav.viewMode.classicAria}
+                    className={`h-full min-w-[30px] sm:min-w-0 px-2 sm:px-2.5 rounded-md text-xs font-sans leading-none inline-flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      viewMode === 'classic'
+                        ? 'bg-accent text-accent-foreground font-bold'
+                        : 'font-medium text-gray-600 dark:text-gray-300 [@media(hover:hover)]:hover:text-accent-text'
+                    }`}
+                  >
+                    <span>{nav.viewMode.classic}</span>
+                  </button>
+                </div>
+              )}
+
               <ColorSchemePicker />
               <ThemeToggle />
 
-              {/* Mobile Menu Button */}
+              {/* Mobile Menu Button (hidden via CSS in 3D mode where bottom dock handles station nav) */}
               <button
                 ref={menuButtonRef}
                 type="button"
+                data-classic-menu-btn=""
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="md:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center bg-[var(--bg-card)] border border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200"
+                className="shrink-0 md:hidden w-9 h-9 rounded-lg inline-flex items-center justify-center bg-[var(--bg-card)] border border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200"
                 aria-label={
                   lang === 'zh'
                     ? mobileMenuOpen
@@ -251,14 +323,25 @@ export function Navbar({ nav }: NavbarProps) {
         <div className="overflow-hidden overscroll-contain">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 border-t border-gray-200/80 dark:border-white/10 flex flex-col gap-1">
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+              const stationForNav =
+                item.id === 'experience' ? 'workstation' : 'server_rack';
+              const isActive =
+                viewMode === 'immersive'
+                  ? activeStation === stationForNav
+                  : activeSection === item.id;
 
               return (
                 <Link
                   key={item.id}
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    if (viewMode === 'immersive') {
+                      e.preventDefault();
+                      setActiveStation(stationForNav);
+                    }
+                    setMobileMenuOpen(false);
+                  }}
                   className={`flex items-center justify-between min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? 'bg-accent/10 text-accent-text'

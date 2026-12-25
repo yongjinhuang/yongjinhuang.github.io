@@ -8,11 +8,11 @@ import { useTheme } from './ThemeProvider';
 export type ThemeControlVariant = 'portfolio' | 'docs';
 
 const TRIGGER_SHARED_CLASS =
-  'rounded-lg inline-flex items-center justify-center border active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200';
+  'shrink-0 rounded-lg inline-flex items-center justify-center border active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[transform,border-color,color,background-color] duration-200';
 
 const TRIGGER_VARIANT_CLASS: Record<ThemeControlVariant, string> = {
   portfolio:
-    'w-11 h-11 sm:w-9 sm:h-9 bg-[var(--bg-card)] border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text',
+    'w-9 h-9 bg-[var(--bg-card)] border-[var(--card-border)] text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text',
   docs: 'w-11 h-11 sm:w-8 sm:h-8 bg-[var(--docs-canvas-bg)] border-[var(--docs-border)] text-[var(--docs-body-fg)] [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:text-accent-text',
 };
 

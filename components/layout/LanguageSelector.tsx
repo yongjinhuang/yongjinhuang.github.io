@@ -30,7 +30,8 @@ export function LanguageSelector() {
       rawSegments.push(lang);
     }
     const newPath = rawSegments.join('/') || `/${lang}`;
-    router.push(newPath, { scroll: false });
+    const search = typeof window !== 'undefined' ? window.location.search : '';
+    router.push(`${newPath}${search}`, { scroll: false });
   };
 
   useEffect(() => {
@@ -48,7 +49,7 @@ export function LanguageSelector() {
     <div
       role="group"
       aria-label={isZh ? '语言选择' : 'Language selector'}
-      className="inline-flex items-center h-11 sm:h-9 p-0.5 rounded-lg bg-gray-100/90 dark:bg-white/5 border border-[var(--card-border)]"
+      className="shrink-0 inline-flex items-center h-9 p-0.5 rounded-lg bg-gray-100/90 dark:bg-white/5 border border-[var(--card-border)]"
     >
       {i18n.locales.map((locale) => {
         const isActive = activeLocale === locale;
@@ -67,7 +68,7 @@ export function LanguageSelector() {
                   ? '切换到英文'
                   : 'Switch to English'
             }
-            className={`h-full min-w-[44px] sm:min-w-0 px-2.5 rounded-md text-xs font-mono leading-none inline-flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`h-full min-w-[34px] sm:min-w-0 px-2 sm:px-2.5 rounded-md text-xs font-mono leading-none inline-flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
                 ? 'bg-accent text-accent-foreground font-bold'
                 : 'font-medium text-gray-600 dark:text-gray-300 [@media(hover:hover)]:hover:text-accent-text'

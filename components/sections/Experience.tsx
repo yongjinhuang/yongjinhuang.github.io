@@ -15,7 +15,7 @@ interface ExperienceProps {
   experience: ExperienceTranslations;
 }
 
-function InlineMarkdown({ text }: { readonly text: string }) {
+export function InlineMarkdown({ text }: { readonly text: string }) {
   return (
     <>
       {tokenizeInlineMarkdown(text).map((token, idx) => {

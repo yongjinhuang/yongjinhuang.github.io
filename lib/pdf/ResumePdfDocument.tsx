@@ -60,7 +60,7 @@ export function ResumePdfDocument({
   const styles = createResumeStyles(scheme, mainFont, monoFont);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
-  const schoolBadge = isZh ? '985 / 双一流' : '985';
+  const schoolBadge = isZh ? '985 / 双一流' : null;
   const currentLabel = t.experience.currentBadge;
 
   const experiences = Object.entries(t.experience.company).map(([id, exp]) => ({
@@ -135,7 +135,9 @@ export function ResumePdfDocument({
                   <Text style={styles.eduUniText}>
                     {t.education.university}
                   </Text>
-                  <Text style={styles.badgeAccent}>{schoolBadge}</Text>
+                  {schoolBadge && (
+                    <Text style={styles.badgeAccent}>{schoolBadge}</Text>
+                  )}
                   <Text hyphenationPenalty={10000} style={styles.eduSubText}>
                     {`· ${t.education.major} (${t.education.period})`}
                   </Text>

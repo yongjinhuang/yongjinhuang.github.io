@@ -129,6 +129,40 @@ html[data-color-mode='manual'] [data-color-swatch] {
   --tw-ring-shadow: 0 0 #0000 !important;
 }
 
+/* Pre-hydration PortfolioViewProvider guards (zero FOUC across both modes) */
+html:not([data-ready='true'])[data-portfolio-view='classic'] [data-immersive-shell] {
+  display: none !important;
+}
+
+html:not([data-ready='true'])[data-portfolio-view='classic'] [data-view-pill='immersive'] {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: 500 !important;
+}
+
+html:not([data-ready='true'])[data-portfolio-view='classic'] [data-view-pill='classic'] {
+  background: var(--accent) !important;
+  color: var(--accent-foreground, #000000) !important;
+  font-weight: 700 !important;
+}
+
+html[data-portfolio-view='immersive'] [data-classic-shell] {
+  display: none !important;
+}
+
+html[data-portfolio-view='immersive'] [data-classic-menu-btn] {
+  display: none !important;
+}
+
+/* Hide document scrollbar & classic footer chrome when in full-viewport 3D Studio mode */
+html[data-portfolio-view='immersive'] body:has([data-immersive-shell], [data-classic-shell]) {
+  overflow: hidden;
+}
+
+html[data-portfolio-view='immersive'] [data-classic-footer] {
+  display: none;
+}
+
 /* ================================
    COLOR SCHEMES
    ================================ */
@@ -326,6 +360,25 @@ h3 {
     border: 1px solid var(--card-border);
     box-shadow: var(--card-shadow);
     transition: var(--transition);
+  }
+
+  .immersive-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 12px 32px -16px rgba(15, 23, 42, 0.08);
+    transition: var(--transition);
+  }
+
+  .dark .immersive-glass {
+    background: rgba(16, 17, 23, 0.72);
+    border-color: rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 16px 38px -18px rgba(0, 0, 0, 0.55);
   }
 
   .brutal-btn {

@@ -1,7 +1,15 @@
 {
   "nav": {
     "skills": "Skills",
-    "experience": "Experience"
+    "experience": "Experience",
+    "contact": "Contact",
+    "viewMode": {
+      "groupLabel": "Presentation mode",
+      "immersive": "3D",
+      "immersiveAria": "Switch to interactive 3D view",
+      "classic": "Classic",
+      "classicAria": "Switch to classic dossier view"
+    }
   },
   "intro": {
     "greeting": "Hello, I'm",
@@ -176,5 +184,23 @@
   },
   "footer": {
     "name": "Yongjin Huang"
+  },
+  "immersive": {
+    "subtitle": "Shanghai, China",
+    "stageHint": "Drag · Zoom · Click",
+    "backToRoom": "Back",
+    "stations": {
+      "overview": "Room",
+      "workstation": "Experience",
+      "server_rack": "Skills",
+      "vinyl_arcade": "Vinyl"
+    },
+    "vinyl": {
+      "title": "Off the Clock — Hip-Hop & Video Games",
+      "description": "Streams live 24/7 Lo-Fi Hip-Hop & Chillhop radio channels directly to the turntable, driving the studio EQ bars and vinyl platter in real time.",
+      "playBeat": "Play Vinyl Radio",
+      "pauseBeat": "Pause Vinyl Radio",
+      "arcadeTag": "Hip-Hop · Video Games"
+    }
   }
 }
