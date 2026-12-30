@@ -60,31 +60,605 @@ When your Emotional Bank Account stays richly funded above 5:1, the relationship
 
 Not all negativity is equally toxic. Honest anger or sadness expressed cleanly does not destroy relationships. Instead, four specific communication patterns—which Gottman named the **Four Horsemen of the Apocalypse**—form an escalating cascade that predicts relationship breakdown unless replaced by their exact clinical antidotes.
 
-```mermaid
-flowchart TD
-    Trigger["Unmet Need, Misunderstanding, or Daily Friction"]
+```html preview title="Defeating the Four Horsemen of the Apocalypse"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defeating the Four Horsemen of the Apocalypse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 3360ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    subgraph Cascade["Destructive Cascade (The Four Horsemen)"]
-        H1["Horseman 1: Criticism<br/>Attacking partner character<br/>(You always / You never)"]
-        H2["Horseman 2: Contempt<br/>Superiority, sarcasm, eye-rolling<br/>(Single worst breakup predictor)"]
-        H3["Horseman 3: Defensiveness<br/>Counter-attacking or excuse-making<br/>(Well you did X too!)"]
-        H4["Horseman 4: Stonewalling<br/>Cold shutdown and blank silence<br/>(Heart rate over 100 bpm)"]
-        H1 --> H2 --> H3 --> H4
-    end
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
 
-    subgraph Antidotes["Gottman Antidote Circuit Breakers"]
-        A1["Antidote 1: Gentle Startup<br/>I feel X about specific event Y,<br/>and I would love positive need Z"]
-        A2["Antidote 2: Culture of Appreciation<br/>Zero sarcasm, daily gratitude,<br/>state unmet needs with respect"]
-        A3["Antidote 3: Partial Responsibility<br/>Own even the valid 10% of complaint<br/>before explaining your side"]
-        A4["Antidote 4: 20-Min Self-Soothing<br/>Warm pause with guaranteed return<br/>time once pulse drops under 90 bpm"]
-    end
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
 
-    Trigger -->|"Unregulated reflex"| H1
-    Trigger -->|"Intentional skill"| A1
-    H1 -.->|"Swap immediately to"| A1
-    H2 -.->|"Eradicate via"| A2
-    H3 -.->|"Disarm via"| A3
-    H4 -.->|"Regulate via"| A4
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Life Wellness</p>
+    <h1>Defeating the Four Horsemen of the Apocalypse</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 1296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="01-gottman-science-bids-horsemen-and-0-title 01-gottman-science-bids-horsemen-and-0-desc">
+        <title id="01-gottman-science-bids-horsemen-and-0-title">Defeating the Four Horsemen of the Apocalypse</title>
+        <desc id="01-gottman-science-bids-horsemen-and-0-desc">Architecture diagram for 3. Defeating the Four Horsemen of the Apocalypse illustrating relationships across Unmet Need, Misunderstanding, or Daily Friction, Horseman 1: Criticism Attacking partner character (You always /</desc>
+        <defs>
+          <pattern id="01-gottman-science-bids-horsemen-and-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="01-gottman-science-bids-horsemen-and-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#01-gottman-science-bids-horsemen-and-0-dots)" opacity="0.55"/>
+        <path class="dd-line-accent" d="M 506,348 V 376 Q 506,384 514,384 H 604 Q 612,384 612,392 V 484" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 649,568 V 596 Q 649,604 641,604 H 614 Q 606,604 606,612 V 696" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 642,780 V 816 Q 642,824 634,824 H 624 Q 616,824 616,832 V 916" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 439,144 V 172 Q 439,180 447,180 H 462 Q 470,180 470,188 V 264" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 513,144 V 188 Q 513,196 521,196 H 740 Q 748,196 748,204 V 392 Q 748,400 740,400 H 618 a 6,6 0 0,0 -12,0 H 374 Q 366,400 366,408 V 484" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 434,348 V 408 Q 434,416 426,416 H 372 a 6,6 0 0,0 -12,0 H 302 Q 294,416 294,424 V 484" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 575,568 V 612 Q 575,620 567,620 H 340 Q 332,620 332,628 V 688" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 570,780 V 832 Q 570,840 562,840 H 344 Q 336,840 336,848 V 908" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path class="dd-line-muted" d="M 620,1000 V 1036 Q 620,1044 612,1044 H 484 Q 476,1044 476,1052 V 1112" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#01-gottman-science-bids-horsemen-and-0-arrow)"/>
+        <path data-motion-item data-step="3" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 506,348 V 376 Q 506,384 514,384 H 604 Q 612,384 612,392 V 484"/>
+        <rect class="dd-mask" x="478" y="216" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="528" y="225" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UNREGULATED REF…</text>
+        <rect class="dd-mask" x="507" y="381" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="557" y="390" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INTENTIONAL SKI…</text>
+        <rect class="dd-mask" x="314" y="397" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="364" y="406" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SWAP IMMEDIATEL…</text>
+        <rect class="dd-mask" x="412" y="601" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="454" y="610" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ERADICATE VIA</text>
+        <rect class="dd-mask" x="419" y="821" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="453" y="830" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DISARM VIA</text>
+        <rect class="dd-mask" x="508" y="1025" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="548" y="1034" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REGULATE VIA</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: Unmet Need, Misunderstanding, or Daily…">
+          <rect class="dd-mask" x="356" y="76" width="232" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="356" y="76" width="232" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="364" y="82" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="378" y="91" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="472" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Unmet Need,</text>
+          <text class="dd-txt-ink" x="472" y="129" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Misunderstanding, or Daily…</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: Horseman 1: Criticism">
+          <rect class="dd-mask" x="356" y="264" width="228" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="356" y="264" width="228" height="84" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="364" y="270" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="380" y="279" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+          <text class="dd-txt-ink" x="470" y="303" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Horseman 1: Criticism</text>
+          <text class="dd-txt-muted" x="470" y="321" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Attacking partner character · (You</text>
+          <text class="dd-txt-muted" x="470" y="334" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">always / You never)</text>
+          <text class="dd-wm-accent" x="576" y="342" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Horseman 2: Contempt, Antidote 1: Gentle Startup">
+          <rect class="dd-mask" x="496" y="484" width="232" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="496" y="484" width="232" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="504" y="490" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="518" y="499" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="612" y="523" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Horseman 2: Contempt</text>
+          <text class="dd-txt-muted" x="612" y="541" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Superiority, sarcasm, eye-rolling ·</text>
+          <text class="dd-txt-muted" x="612" y="554" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Single worst breakup predictor)</text>
+          <rect class="dd-mask" x="216" y="484" width="228" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="216" y="484" width="228" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="224" y="490" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="238" y="499" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="330" y="523" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Antidote 1: Gentle Startup</text>
+          <text class="dd-txt-muted" x="330" y="541" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">I feel X about specific event Y, ·</text>
+          <text class="dd-txt-muted" x="330" y="554" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">and I would love positive need Z</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: Horseman 3: Defensiveness, Antidote 2: Culture of Appreciation">
+          <rect class="dd-mask" x="492" y="696" width="228" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="492" y="696" width="228" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="500" y="702" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="514" y="711" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="606" y="735" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Horseman 3: Defensiveness</text>
+          <text class="dd-txt-muted" x="606" y="753" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Counter-attacking or excuse-making ·</text>
+          <text class="dd-txt-muted" x="606" y="766" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Well you did X too!)</text>
+          <rect class="dd-mask" x="224" y="688" width="216" height="100" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="224" y="688" width="216" height="100" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="232" y="694" width="32" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="248" y="703" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+          <text class="dd-txt-ink" x="332" y="727" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Antidote 2: Culture of</text>
+          <text class="dd-txt-ink" x="332" y="742" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Appreciation</text>
+          <text class="dd-txt-muted" x="332" y="760" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Zero sarcasm, daily gratitude, ·</text>
+          <text class="dd-txt-muted" x="332" y="773" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">state unmet needs with respect</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: Horseman 4: Stonewalling, Antidote 3: Partial Responsibility">
+          <rect class="dd-mask" x="500" y="916" width="224" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="500" y="916" width="224" height="84" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="508" y="922" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="526" y="931" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="612" y="955" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Horseman 4: Stonewalling</text>
+          <text class="dd-txt-muted" x="612" y="973" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Cold shutdown and blank silence ·</text>
+          <text class="dd-txt-muted" x="612" y="986" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Heart rate over 100 bpm)</text>
+          <rect class="dd-mask" x="216" y="908" width="232" height="100" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="216" y="908" width="232" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="224" y="914" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="238" y="923" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="332" y="947" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Antidote 3: Partial</text>
+          <text class="dd-txt-ink" x="332" y="962" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Responsibility</text>
+          <text class="dd-txt-muted" x="332" y="980" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Own even the valid 10% of complaint ·</text>
+          <text class="dd-txt-muted" x="332" y="993" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">before explaining your side</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Stage 6: Antidote 4: 20-Min Self-Soothing">
+          <rect class="dd-mask" x="356" y="1112" width="232" height="100" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="356" y="1112" width="232" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="364" y="1118" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="378" y="1127" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="472" y="1151" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Antidote 4: 20-Min</text>
+          <text class="dd-txt-ink" x="472" y="1166" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Self-Soothing</text>
+          <text class="dd-txt-muted" x="472" y="1184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Warm pause with guaranteed return ·</text>
+          <text class="dd-txt-muted" x="472" y="1197" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">time once pulse drops under 90 bpm</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="1244" x2="920" y2="1244" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="1260" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-backend" x="40" y="1272" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="1280" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+        <rect class="dd-box-focal" x="155" y="1272" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="175" y="1280" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-store" x="275" y="1272" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="295" y="1280" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>6</span> of 6</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ### Horseman-to-Antidote Translation Playbook
@@ -191,19 +765,549 @@ See how the exact same trigger—missing a planned 21:00 video date by 35 minute
 
 Once both nervous systems are calm (often later that evening or over tea the next day), process any bigger argument using Gottman's structured 5-step sequence. Notice there is **no courtroom verdict on whose memory is "objective truth"**—there are always two valid subjective realities.
 
-```mermaid
-sequenceDiagram
-    participant P1 as Partner A (Speaker First)
-    participant P2 as Partner B (Calm Listener)
+```html preview title="Gottman's 5-Step 'Aftermath of a Regrettable Incident' Pro"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gottman&#x27;s 5-Step &#x27;Aftermath of a Regrettable Incident&#x27; Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 3360ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    Note over P1,P2: Wait until both heart rates are calm (at least 30 min post-conflict)
-    P1->>P2: Step 1 Feelings, share simple emotion labels felt in the moment without blame
-    P1->>P2: Step 2 Subjective Reality, share how the moment looked from my window using I-statements
-    P2->>P1: Validate, summarize Partner A view empathetically (It makes sense you felt X because Y)
-    Note over P1,P2: Swap roles so Partner B shares Steps 1 and 2 and Partner A validates fully
-    P1->>P2: Step 3 Triggers, share what old vulnerability or fatigue made that moment sting extra hard
-    P2->>P1: Step 4 Ownership, each partner owns their specific contribution to the tangle cleanly
-    P1->>P2: Step 5 Next-Time Plan, agree on one concrete signal or adjustment for next time
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Sequence · Life Wellness</p>
+    <h1>Gottman&#x27;s 5-Step &#x27;Aftermath of a Regrettable Incident&#x27; Pro</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="01-gottman-science-bids-horsemen-and-1-title 01-gottman-science-bids-horsemen-and-1-desc">
+        <title id="01-gottman-science-bids-horsemen-and-1-title">Gottman&#x27;s 5-Step &#x27;Aftermath of a Regrettable Incident&#x27; Pro</title>
+        <desc id="01-gottman-science-bids-horsemen-and-1-desc">Sequence diagram for Gottman's 5-Step &quot;Aftermath of a Regrettable Incident&quot; Pro illustrating relationships across Partner A (Speaker First), Partner B (Calm Listener).</desc>
+        <defs>
+          <pattern id="01-gottman-science-bids-horsemen-and-1-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="01-gottman-science-bids-horsemen-and-1-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-1-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="01-gottman-science-bids-horsemen-and-1-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#01-gottman-science-bids-horsemen-and-1-dots)" opacity="0.55"/>
+        <line class="dd-line-soft" x1="358" y1="108" x2="358" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line class="dd-line-soft" x1="554" y1="108" x2="554" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <g data-motion-item data-step="1" aria-label="Step 1: Partner A to Partner B">
+          <line class="dd-line-link" x1="358" y1="152" x2="554" y2="152" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-link)"/>
+          <rect class="dd-mask" x="394" y="133" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-link" x="456" y="142" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STEP 1 FEELINGS, SH…</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Step 2: Partner A to Partner B">
+          <line class="dd-line-link" x1="358" y1="200" x2="554" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-link)"/>
+          <rect class="dd-mask" x="394" y="181" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-link" x="456" y="190" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STEP 2 SUBJECTIVE R…</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Step 3: Partner B to Partner A">
+          <line class="dd-line-muted" x1="554" y1="248" x2="358" y2="248" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow)"/>
+          <rect class="dd-mask" x="394" y="229" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="456" y="238" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VALIDATE, SUMMARIZE…</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Step 4: Partner A to Partner B">
+          <line class="dd-line-link" x1="358" y1="296" x2="554" y2="296" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-link)"/>
+          <rect class="dd-mask" x="394" y="277" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-link" x="456" y="286" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STEP 3 TRIGGERS, SH…</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Step 5: Partner B to Partner A">
+          <line class="dd-line-accent" x1="554" y1="344" x2="358" y2="344" stroke="#bf4520" stroke-width="1.4" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-accent)"/>
+          <rect class="dd-mask" x="394" y="325" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-accent" x="456" y="334" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STEP 4 OWNERSHIP, E…</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Step 6: Partner A to Partner B">
+          <line class="dd-line-link" x1="358" y1="392" x2="554" y2="392" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-link)"/>
+          <rect class="dd-mask" x="394" y="373" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-link" x="456" y="382" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STEP 5 NEXT-TIME PL…</text>
+        </g>
+        <rect class="dd-mask" x="288" y="32" width="140" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="288" y="32" width="140" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect class="dd-tag-focal" x="296" y="38" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="312" y="47" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+        <text class="dd-txt-ink" x="358" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Partner A</text>
+        <text class="dd-txt-muted" x="358" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Speaker First</text>
+        <rect class="dd-mask" x="484" y="32" width="140" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="484" y="32" width="140" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect class="dd-tag-ink" x="492" y="38" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="506" y="47" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+        <text class="dd-txt-ink" x="554" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Partner B</text>
+        <text class="dd-txt-muted" x="554" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Calm Listener</text>
+        <line class="dd-rule" x1="40" y1="464" x2="920" y2="464" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="480" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <line class="dd-line-link" x1="40" y1="496" x2="68" y2="496" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-link)"/>
+        <text class="dd-txt-muted" x="76" y="499" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Request / call</text>
+        <line class="dd-line-muted" x1="184" y1="496" x2="212" y2="496" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow)"/>
+        <text class="dd-txt-muted" x="220" y="499" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Reply / async</text>
+        <line class="dd-line-accent" x1="324" y1="496" x2="352" y2="496" stroke="#bf4520" stroke-width="1.4" marker-end="url(#01-gottman-science-bids-horsemen-and-1-arrow-accent)"/>
+        <text class="dd-txt-muted" x="360" y="499" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Headline outcome</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>6</span> of 6</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ---

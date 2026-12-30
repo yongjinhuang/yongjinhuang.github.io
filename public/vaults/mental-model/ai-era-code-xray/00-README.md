@@ -668,39 +668,288 @@ Strip away TypeScript generics, Python async context managers, or Rust lifetimes
 
 This chapter opens the six-part `mental-model` atlas—designed so you can X-ray individual functions, see through framework skins, and model messy business realities without drowning in accidental complexity.
 
-```mermaid
-mindmap
-  root((Post Syntax Mental Models))
-    Code X Ray
-      Parse Not Validate
-      Finite State Machines
-      Async Seams and Idempotency
-      Structural AI Diff Audits
-    UI Physics
-      UI as Pure Function of State
-      Fine Grained Reactivity Graphs
-      16ms Frame Pipeline Budget
-      Optimistic UI Rollbacks
-    Library Skeletons
-      Middleware Onion Rings
-      Inversion of Control Lifecycles
-      AST Compiler Pipelines
-      Pull Streams and Backpressure
-    State and Sync
-      Single Source of Truth
-      Append Only Event Logs
-      Cache Invalidation Leases
-      Local First CRDT Sync
-    Business Primitives
-      Double Entry Ledgers
-      Distributed Sagas and Outbox
-      Timezones Intervals Bitemporal
-      RBAC ReBAC Policy Graphs
-    Systems Loops
-      Feedback Loops Thundering Herds
-      Tail Latency Fan Out Math
-      Reversible One Way Doors
-      Simplicity Budgets
+```html preview title="Post-Syntax Mental Models Taxonomy"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Syntax Mental Models Taxonomy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1120px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 1120px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">MENTAL MODEL ATLAS · SIX MASTER LENSES</p>
+    <h1>Post-Syntax Mental Models Taxonomy</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mental-models-atlas-title mental-models-atlas-desc">
+        <title id="mental-models-atlas-title">Post-Syntax Mental Models Taxonomy</title>
+        <desc id="mental-models-atlas-desc">Bilateral hierarchy of the six master mental-model lenses (Code X-Ray, UI Physics, Library Skeletons, State &amp; Sync, Business Primitives, Systems Loops) and their 24 core models.</desc>
+        <defs>
+          <pattern id="mental-models-atlas-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="mental-models-atlas-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="mental-models-atlas-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="mental-models-atlas-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="mental-models-atlas-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#mental-models-atlas-dots)" opacity="0.55"/>
+        <path class="dd-line-accent" d="M 448,240 H 436 Q 428,240 428,232 V 100 Q 428,92 420,92 H 408" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#mental-models-atlas-arrow-accent)"/>
+        <line class="dd-line-muted" x1="244" y1="92" x2="220" y2="92" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="448" y1="256" x2="408" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="244" y1="256" x2="220" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <path class="dd-line-muted" d="M 448,272 H 436 Q 428,272 428,280 V 412 Q 428,420 420,420 H 408" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="244" y1="420" x2="220" y2="420" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <path class="dd-line-muted" d="M 672,240 H 684 Q 692,240 692,232 V 100 Q 692,92 700,92 H 712" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="876" y1="92" x2="900" y2="92" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="672" y1="256" x2="712" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="876" y1="256" x2="900" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <path class="dd-line-muted" d="M 672,272 H 684 Q 692,272 692,280 V 412 Q 692,420 700,420 H 712" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <line class="dd-line-muted" x1="876" y1="420" x2="900" y2="420" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mental-models-atlas-arrow)"/>
+        <rect class="dd-mask" x="244" y="64" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="244" y="64" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="372" y="70" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="386.0" y="79.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">01</text>
+        <text class="dd-txt-ink" x="326" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Code X-Ray</text>
+        <text class="dd-txt-muted" x="326" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Function-Level Audit</text>
+        <rect class="dd-mask" x="20" y="24" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="20" y="24" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="32" y="45" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Parse, Don&#x27;t Validate</text>
+        <line class="dd-rule" x1="30" y1="58" x2="210" y2="58" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="79" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Finite State Machines</text>
+        <line class="dd-rule" x1="30" y1="92" x2="210" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="113" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Async Seams &amp; Idempotency</text>
+        <line class="dd-rule" x1="30" y1="126" x2="210" y2="126" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="147" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Structural AI Diff Audits</text>
+        <rect class="dd-mask" x="244" y="228" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="244" y="228" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="372" y="234" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="386.0" y="243.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">02</text>
+        <text class="dd-txt-ink" x="326" y="258" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UI Physics</text>
+        <text class="dd-txt-muted" x="326" y="272" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Rendering &amp; Reactivity</text>
+        <rect class="dd-mask" x="20" y="188" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="20" y="188" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="32" y="209" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">UI as Pure Function</text>
+        <line class="dd-rule" x1="30" y1="222" x2="210" y2="222" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="243" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Fine-Grained Reactivity</text>
+        <line class="dd-rule" x1="30" y1="256" x2="210" y2="256" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="277" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">16ms Frame Pipeline Budget</text>
+        <line class="dd-rule" x1="30" y1="290" x2="210" y2="290" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="311" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Optimistic UI Rollbacks</text>
+        <rect class="dd-mask" x="244" y="392" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="244" y="392" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="372" y="398" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="386.0" y="407.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">03</text>
+        <text class="dd-txt-ink" x="326" y="422" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Library Skeletons</text>
+        <text class="dd-txt-muted" x="326" y="436" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Framework Mechanics</text>
+        <rect class="dd-mask" x="20" y="352" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="20" y="352" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="32" y="373" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Middleware Onion Rings</text>
+        <line class="dd-rule" x1="30" y1="386" x2="210" y2="386" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="407" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">IoC Lifecycles</text>
+        <line class="dd-rule" x1="30" y1="420" x2="210" y2="420" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="441" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">AST Compiler Pipelines</text>
+        <line class="dd-rule" x1="30" y1="454" x2="210" y2="454" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="32" y="475" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Pull Streams &amp; Backpressure</text>
+        <rect class="dd-mask" x="712" y="64" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="712" y="64" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="840" y="70" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="854.0" y="79.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">04</text>
+        <text class="dd-txt-ink" x="794" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">State &amp; Sync</text>
+        <text class="dd-txt-muted" x="794" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Truth &amp; Consistency</text>
+        <rect class="dd-mask" x="900" y="24" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="900" y="24" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="912" y="45" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Single Source of Truth</text>
+        <line class="dd-rule" x1="910" y1="58" x2="1090" y2="58" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="79" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Append-Only Event Logs</text>
+        <line class="dd-rule" x1="910" y1="92" x2="1090" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="113" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Cache Invalidation Leases</text>
+        <line class="dd-rule" x1="910" y1="126" x2="1090" y2="126" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="147" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Local-First CRDT Sync</text>
+        <rect class="dd-mask" x="712" y="228" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="712" y="228" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="840" y="234" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="854.0" y="243.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">05</text>
+        <text class="dd-txt-ink" x="794" y="258" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Business Primitives</text>
+        <text class="dd-txt-muted" x="794" y="272" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Domain Invariants</text>
+        <rect class="dd-mask" x="900" y="188" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="900" y="188" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="912" y="209" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Double-Entry Ledgers</text>
+        <line class="dd-rule" x1="910" y1="222" x2="1090" y2="222" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="243" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Distributed Sagas &amp; Outbox</text>
+        <line class="dd-rule" x1="910" y1="256" x2="1090" y2="256" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="277" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Bitemporal Timezones</text>
+        <line class="dd-rule" x1="910" y1="290" x2="1090" y2="290" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="311" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">RBAC / ReBAC Policy Graphs</text>
+        <rect class="dd-mask" x="712" y="392" width="164" height="56" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="712" y="392" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <rect class="dd-tag-ink" x="840" y="398" width="28" height="13" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="854.0" y="407.5" fill="#2d3142" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">06</text>
+        <text class="dd-txt-ink" x="794" y="422" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Systems Loops</text>
+        <text class="dd-txt-muted" x="794" y="436" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Scale &amp; Trade-Offs</text>
+        <rect class="dd-mask" x="900" y="352" width="200" height="136" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="900" y="352" width="200" height="136" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.9"/>
+        <text class="dd-txt-ink" x="912" y="373" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Feedback &amp; Thundering Herds</text>
+        <line class="dd-rule" x1="910" y1="386" x2="1090" y2="386" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="407" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Tail Latency Fan-Out Math</text>
+        <line class="dd-rule" x1="910" y1="420" x2="1090" y2="420" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="441" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Reversible / One-Way Doors</text>
+        <line class="dd-rule" x1="910" y1="454" x2="1090" y2="454" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="912" y="475" fill="#2d3142" font-size="10" font-weight="500" font-family="'Geist', system-ui, sans-serif">Simplicity Budgets</text>
+        <rect class="dd-mask" x="448" y="224" width="224" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="448" y="224" width="224" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/>
+        <rect class="dd-tag-focal" x="624" y="230" width="40" height="13" rx="2" fill="none" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="644.0" y="239.5" fill="#bf4520" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">ATLAS</text>
+        <text class="dd-txt-accent" x="560" y="258" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Post-Syntax Mental Models</text>
+        <text class="dd-txt-muted" x="560" y="272" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6 Master Lenses · 24 Models</text>
+        <line class="dd-rule" x1="24" y1="504" x2="1096" y2="504" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-soft" x="24" y="524" fill="#5a6580" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect class="dd-box-focal" x="92" y="515" width="16" height="12" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.1"/>
+        <text class="dd-txt-muted" x="114" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Vault atlas root</text>
+        <rect class="dd-box-backend" x="226" y="515" width="16" height="12" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+        <text class="dd-txt-muted" x="248" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Master lens (01-06)</text>
+        <rect class="dd-box-store" x="376" y="515" width="16" height="12" rx="3" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.1"/>
+        <text class="dd-txt-muted" x="398" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Core mental models (4 per lens)</text>
+        <line class="dd-line-accent" x1="594" y1="521" x2="614" y2="521" stroke="#bf4520" stroke-width="1.3"/>
+        <text class="dd-txt-muted" x="620" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Opening chapter lens</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---

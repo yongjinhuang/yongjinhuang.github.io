@@ -177,35 +177,626 @@ LIMIT 25;
 
 Ad-hoc war rooms fail predictably: twelve engineers talk over one another on Zoom, three people independently trigger conflicting Kubernetes rollbacks, executives DM the person typing `kubectl` asking for an ETA, and nobody records timestamps for the postmortem. High-reliability engineering organizations adopt the **Incident Command System (`ICS`)**—adapted from wildland firefighting—to compress coordination overhead and protect responder working memory.
 
-```mermaid
-flowchart TB
-  Det["SLO Multi-Burn Alert / Customer Report (t = 0m)"] --> Tri["Severity Triage & War-Room Spin-Up (t <= 2m)"]
-  Tri --> IC["Incident Commander (IC): Sole Decision Authority & Tempo"]
+```html preview title="Incident Command Architecture, OODA Tempo & Blast-Radiu"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Command Architecture, OODA Tempo &amp; Blast-Radiu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 4480ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-  IC --> Ops["Operations Lead (Ops): Hands-on-Keyboard Execution"]
-  IC --> Comms["Communications Lead (Comms): Statuspage / Execs / Support"]
-  IC --> Scribe["Scribe / SME Liaison: UTC Timeline & Hypothesis Log"]
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 972px; }
 
-  subgraph TrackA["Track A: Minute-1 Bleed-Stopping (Minimize MTTM)"]
-    Ops --> M1{"Recent Change / Flag / Zone Fault?"}
-    M1 -->|"Yes: Safe Lever Exists"| M2["30s Forensic Capture + Rollback / Kill Switch / Drain"]
-    M2 --> VerifyA{"Burn Rate Dropping?"}
-  end
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
 
-  subgraph TrackB["Track B: Minute-10 Binary-Search Isolation"]
-    M1 -->|"No Obvious Lever"| I1["Bisect via RED + USE + eBPF / DB Lock Chains"]
-    VerifyA -->|"No: Still Bleeding"| I1
-    I1 --> I2["Load Shedding / Circuit Break / Targeted Remediation"]
-    I2 --> VerifyB{"SLIs Restored Below SLO?"}
-    VerifyB -->|"No: Iterate OODA Loop"| I1
-  end
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="8" data-step-current="8" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Developer Craft</p>
+    <h1>Incident Command Architecture, OODA Tempo &amp; Blast-Radiu</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 972 2348" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="00-readme-0-0-title 00-readme-0-0-desc">
+        <title id="00-readme-0-0-title">Incident Command Architecture, OODA Tempo &amp; Blast-Radiu</title>
+        <desc id="00-readme-0-0-desc">Architecture diagram for 2. Incident Command Architecture, OODA Tempo &amp; Blast-Radiu illustrating relationships across SLO Multi-Burn Alert / Customer Report (t = 0m), Severity Triage &amp; War-Room Spin-Up (t &lt;= 2m), Inciden</desc>
+        <defs>
+          <pattern id="00-readme-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="00-readme-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="00-readme-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="00-readme-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="00-readme-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#00-readme-0-0-dots)" opacity="0.55"/>
+        <rect class="dd-zone" x="352" y="1304" width="264" height="444" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="5,4"/>
+        <rect class="dd-mask" x="364" y="1308" width="132" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="430" y="1317" fill="#5a6580" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TRACK B: MINUTE-10 BI…</text>
+        <path class="dd-line-muted" d="M 486,144 V 177 Q 486,180 489,180 H 489 Q 492,180 492,183 V 248" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-accent" d="M 496,304 V 333 Q 496,340 489,340 H 489 Q 482,340 482,347 V 408" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#00-readme-0-0-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 528,468 V 496 Q 528,504 536,504 H 746 Q 754,504 754,512 V 604" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 428,468 V 512 Q 428,520 420,520 H 248 Q 240,520 240,528 V 604" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 478,468 V 528 Q 478,536 486,536 H 500 Q 508,536 508,544 V 604" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 758,664 V 692 Q 758,700 750,700 H 482 Q 474,700 474,708 V 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 447,836 V 864 Q 447,872 455,872 H 481 Q 489,872 489,880 V 956" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 484,1012 V 1040 Q 484,1048 492,1048 H 492 Q 500,1048 500,1056 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 521,836 V 880 Q 521,888 529,888 H 860 Q 868,888 868,896 V 1208 Q 868,1216 860,1216 H 547 Q 539,1216 539,1224 V 1332" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 461,1180 V 1224 Q 461,1232 469,1232 H 476 Q 484,1232 484,1240 V 1332" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 484,1388 V 1492" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 484,1548 V 1576 Q 484,1584 492,1584 H 523 Q 531,1584 531,1592 V 1668" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 465,1668 V 1608 Q 465,1600 457,1600 H 112 Q 104,1600 104,1592 V 1256 Q 104,1248 112,1248 H 421 Q 429,1248 429,1256 V 1332" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 515,1180 V 1256 Q 515,1264 523,1264 H 533 a 6,6 0 0,1 12,0 H 876 Q 884,1264 884,1272 V 1760 Q 884,1768 876,1768 H 532 Q 524,1768 524,1776 V 1852" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 486,1732 V 1776 Q 486,1784 478,1784 H 466 Q 458,1784 458,1792 V 1852" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 486,1908 V 1944 H 484 V 2012" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 484,2088 V 2116 Q 484,2124 492,2124 H 503 Q 511,2124 511,2132 V 2208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 437,2208 V 2148 Q 437,2140 429,2140 H 96 Q 88,2140 88,2132 V 32 Q 88,24 96,24 H 478 Q 486,24 486,32 V 88" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-0-0-arrow)"/>
+        <path data-motion-item data-step="2" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 496,304 V 333 Q 496,340 489,340 H 489 Q 482,340 482,347 V 408"/>
+        <rect class="dd-mask" x="497" y="908" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="547" y="917" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES: SAFE LEVER…</text>
+        <rect class="dd-mask" x="644" y="869" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="694" y="878" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO OBVIOUS LEVER</text>
+        <rect class="dd-mask" x="492" y="1276" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="542" y="1285" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO: STILL BLEED…</text>
+        <rect class="dd-mask" x="234" y="1581" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="284" y="1590" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO: ITERATE OOD…</text>
+        <rect class="dd-mask" x="776" y="1510" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="826" y="1519" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES: CUSTOMER S…</text>
+        <rect class="dd-mask" x="466" y="1812" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="516" y="1821" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES: CUSTOMER S…</text>
+        <rect class="dd-mask" x="96" y="1076" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="144" y="1085" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HARDENS SYSTEM…</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: SLO Multi-Burn Alert / Customer Report (t = 0m), Severity Triage &amp; War-">
+          <rect class="dd-mask" x="380" y="88" width="212" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-input" x="380" y="88" width="212" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+          <text class="dd-txt-ink" x="486" y="113" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SLO Multi-Burn Alert /</text>
+          <text class="dd-txt-ink" x="486" y="128" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer Report (t = 0m)</text>
+          <rect class="dd-mask" x="376" y="248" width="224" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="376" y="248" width="224" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="488" y="273" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Severity Triage &amp; War-Room</text>
+          <text class="dd-txt-ink" x="488" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Spin-Up (t &lt;= 2m)</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: Incident Commander (IC), Operations Lead (Ops), Communications Lead (Co">
+          <rect class="dd-mask" x="380" y="408" width="212" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="380" y="408" width="212" height="60" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <text class="dd-txt-ink" x="486" y="434" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Incident Commander (IC)</text>
+          <text class="dd-txt-muted" x="486" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Sole Decision Authority &amp; Tempo</text>
+          <rect class="dd-mask" x="660" y="604" width="188" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="660" y="604" width="188" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="754" y="630" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Operations Lead (Ops)</text>
+          <text class="dd-txt-muted" x="754" y="648" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Hands-on-Keyboard Execution</text>
+          <rect class="dd-mask" x="124" y="604" width="232" height="60" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="124" y="604" width="232" height="60" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="240" y="630" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Communications Lead (Comms)</text>
+          <text class="dd-txt-muted" x="240" y="648" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Statuspage / Execs / Support</text>
+          <rect class="dd-mask" x="408" y="604" width="200" height="60" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="408" y="604" width="200" height="60" rx="20" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <text class="dd-txt-ink" x="508" y="630" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scribe / SME Liaison</text>
+          <text class="dd-txt-muted" x="508" y="648" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UTC Timeline &amp; Hypothesis Log</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Recent Change / Flag / Zone Fault?">
+          <rect class="dd-mask" x="368" y="768" width="232" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="368" y="768" width="232" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="376" y="774" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="396" y="783" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECIDE</text>
+          <text class="dd-txt-ink" x="484" y="806" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Recent Change / Flag / Zone</text>
+          <text class="dd-txt-ink" x="484" y="821" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fault?</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: 30s Forensic Capture + Rollback / Kill Switch / Dr…, Burn Rate Dropping">
+          <rect class="dd-mask" x="368" y="956" width="232" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="368" y="956" width="232" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="484" y="981" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">30s Forensic Capture +</text>
+          <text class="dd-txt-ink" x="484" y="996" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Rollback / Kill Switch / Dr…</text>
+          <rect class="dd-mask" x="400" y="1116" width="176" height="64" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="400" y="1116" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="408" y="1122" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="428" y="1131" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECIDE</text>
+          <text class="dd-txt-ink" x="488" y="1159" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Burn Rate Dropping?</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: Bisect via RED + USE + eBPF / DB Lock Chains, Load Shedding / Circuit B">
+          <rect class="dd-mask" x="368" y="1332" width="232" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="368" y="1332" width="232" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <text class="dd-txt-ink" x="484" y="1357" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bisect via RED + USE + eBPF</text>
+          <text class="dd-txt-ink" x="484" y="1372" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">/ DB Lock Chains</text>
+          <rect class="dd-mask" x="368" y="1492" width="232" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="368" y="1492" width="232" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="484" y="1517" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Load Shedding / Circuit</text>
+          <text class="dd-txt-ink" x="484" y="1532" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Break / Targeted Remediation</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Stage 6: SLIs Restored Below SLO?">
+          <rect class="dd-mask" x="380" y="1668" width="212" height="64" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="380" y="1668" width="212" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="388" y="1674" width="40" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="408" y="1683" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECIDE</text>
+          <text class="dd-txt-ink" x="486" y="1711" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SLIs Restored Below SLO?</text>
+        </g>
+        <g data-motion-item data-step="7" aria-label="Stage 7: Incident Mitigated (MTTM Clock Stops), Blameless Postmortem (48h SLA)">
+          <rect class="dd-mask" x="380" y="1852" width="212" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="380" y="1852" width="212" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="486" y="1877" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Incident Mitigated (MTTM</text>
+          <text class="dd-txt-ink" x="486" y="1892" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Clock Stops)</text>
+          <rect class="dd-mask" x="368" y="2012" width="232" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="368" y="2012" width="232" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="484" y="2039" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Blameless Postmortem (48h</text>
+          <text class="dd-txt-ink" x="484" y="2054" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SLA)</text>
+          <text class="dd-txt-muted" x="484" y="2072" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Swiss-Cheese &amp; Contributing Factors</text>
+        </g>
+        <g data-motion-item data-step="8" aria-label="Stage 8: Systemic Forcing Functions (CI Gates / Guardrails / Ch…">
+          <rect class="dd-mask" x="368" y="2208" width="232" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-security" x="368" y="2208" width="232" height="56" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+          <text class="dd-txt-ink" x="484" y="2233" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Systemic Forcing Functions</text>
+          <text class="dd-txt-ink" x="484" y="2248" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">(CI Gates / Guardrails / Ch…</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="2296" x2="932" y2="2296" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="2312" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-input" x="40" y="2324" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="2332" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Input / actor</text>
+        <rect class="dd-box-backend" x="150" y="2324" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="170" y="2332" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+        <rect class="dd-box-focal" x="265" y="2324" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="285" y="2332" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-store" x="385" y="2324" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="405" y="2332" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+        <rect class="dd-box-security" x="495" y="2324" width="14" height="10" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text class="dd-txt-muted" x="515" y="2332" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Security / policy</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>8</span> of 8</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
 
-  VerifyA -->|"Yes: Customer Stabilized"| Res["Incident Mitigated (MTTM Clock Stops)"]
-  VerifyB -->|"Yes: Customer Stabilized"| Res
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
 
-  Res --> PM["Blameless Postmortem (48h SLA): Swiss-Cheese & Contributing Factors"]
-  PM --> FF["Systemic Forcing Functions (CI Gates / Guardrails / Chaos Tests)"]
-  FF -.->|"Hardens System Against Recurrence"| Det
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ### 2.1 Incident Command Role Boundaries
@@ -384,24 +975,596 @@ Big-Bang Rewrites fail with clockwork regularity for a simple mathematical reaso
 
 Staff+ engineers rescue legacy systems **in-flight, with zero downtime and zero feature freeze**, using a four-pillar architecture: **Forensic Discovery + Characterization Tests + Strangler Fig + Shadow Traffic + Expand-Contract**.
 
-```mermaid
-flowchart LR
-  Clients["Live Clients (18,000 QPS)"] --> Edge["L7 Edge Router / Envoy Strangler Proxy"]
+```html preview title="Legacy Rescue Strategy: Modernizing Undocumented High-Q"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy Rescue Strategy: Modernizing Undocumented High-Q</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 3920ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-  Edge -->|"100% Live Traffic (Phase 1-2)"| Legacy["Legacy Monolith (Authoritative Source of Truth)"]
-  Edge -.->|"Async Fire-and-Forget Shadow Mirror (1% -> 100%)"| NewSvc["Strangler Target Service (Candidate Implementation)"]
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 2224px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 2224px; }
 
-  Legacy --> LegacyDB[("Legacy DB (Expand-Contract Dual-Schema)")]
-  NewSvc -->|"Idempotent / Dry-Run Sink (Zero External Side Effects)"| ShadowSink["Shadow Ledger / Isolated Read-Only or Dual-Write Store"]
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
 
-  Legacy -.->|"Live Response Stream"| DiffEng["Async Parity Diff Engine (Canonical JSON + Tolerance Rules)"]
-  NewSvc -.->|"Shadow Response Stream"| DiffEng
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="7" data-step-current="7" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Developer Craft</p>
+    <h1>Legacy Rescue Strategy: Modernizing Undocumented High-Q</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 2224 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="00-readme-1-1-title 00-readme-1-1-desc">
+        <title id="00-readme-1-1-title">Legacy Rescue Strategy: Modernizing Undocumented High-Q</title>
+        <desc id="00-readme-1-1-desc">Architecture diagram for 4. Legacy Rescue Strategy: Modernizing Undocumented High-Q illustrating relationships across Live Clients (18,000 QPS), L7 Edge Router / Envoy Strangler Proxy, Legacy Monolith (Authoritative Sour</desc>
+        <defs>
+          <pattern id="00-readme-1-1-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="00-readme-1-1-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="00-readme-1-1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="00-readme-1-1-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="00-readme-1-1-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#00-readme-1-1-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 264,168 H 281 Q 284,168 284,165 V 165 Q 284,162 287,162 H 356" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 552,155 H 564 Q 572,155 572,163 V 166 Q 572,174 580,174 H 644" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 552,177 H 580 Q 588,177 588,185 V 268 Q 588,276 596,276 H 1524 Q 1532,276 1532,268 V 209 Q 1532,201 1540,201 H 1612" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 876,149 H 888 Q 896,149 896,141 V 118 Q 896,110 904,110 H 980" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-accent" d="M 1836,154 H 1848 Q 1856,154 1856,146 V 122 Q 1856,114 1864,114 H 1936" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#00-readme-1-1-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 876,171 H 904 Q 912,171 912,179 V 221 Q 912,229 920,229 H 976" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 1612,159 H 1556 Q 1548,159 1548,151 V 64 Q 1548,56 1540,56 H 936 Q 928,56 928,64 V 199 Q 928,207 936,207 H 976" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 1208,218 H 1220 Q 1228,218 1228,210 V 174 Q 1228,166 1236,166 H 1300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 1512,166 H 1557 Q 1564,166 1564,173 V 173 Q 1564,180 1571,180 H 1612" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 1204,106 H 1236 Q 1244,106 1244,114 V 284 Q 1244,292 1252,292 H 1864 Q 1872,292 1872,284 V 241 Q 1872,233 1880,233 H 1976" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 1836,182 H 1880 Q 1888,182 1888,190 V 203 Q 1888,211 1896,211 H 1976" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#00-readme-1-1-arrow)"/>
+        <path data-motion-item data-step="7" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 1836,154 H 1848 Q 1856,154 1856,146 V 122 Q 1856,114 1864,114 H 1936"/>
+        <rect class="dd-mask" x="1012" y="283" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="1060" y="292" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ASYNC FIRE-AND…</text>
+        <rect class="dd-mask" x="1188" y="37" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="1238" y="46" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SHADOW RESP STR…</text>
+        <rect class="dd-mask" x="1516" y="273" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="1558" y="282" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DEBEZIUM CDC…</text>
+        <rect class="dd-mask" x="1871" y="192" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="1921" y="201" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PHASE 3-4: CANA…</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: Live Clients (18,000 QPS)">
+          <rect class="dd-mask" x="48" y="136" width="216" height="64" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-input" x="48" y="136" width="216" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+          <rect class="dd-tag-soft" x="56" y="142" width="32" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+          <text class="dd-txt-soft" x="72" y="151" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+          <text class="dd-txt-ink" x="156" y="179" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Live Clients (18,000 QPS)</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: L7 Edge Router / Envoy Strangler Proxy">
+          <rect class="dd-mask" x="356" y="128" width="196" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="356" y="128" width="196" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="364" y="134" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="380" y="143" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
+          <text class="dd-txt-ink" x="454" y="170" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L7 Edge Router / Envoy</text>
+          <text class="dd-txt-ink" x="454" y="185" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Strangler Proxy</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Legacy Monolith (Authoritative Source of Tr…">
+          <rect class="dd-mask" x="644" y="128" width="232" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-security" x="644" y="128" width="232" height="76" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+          <rect class="dd-tag-focal" x="652" y="134" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="668" y="143" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AUTH</text>
+          <text class="dd-txt-ink" x="760" y="170" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Legacy Monolith</text>
+          <text class="dd-txt-ink" x="760" y="185" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">(Authoritative Source of Tr…</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: Legacy DB (Expand-Contract Dual-Schema), Async Parity Diff Engine (Cano">
+          <rect class="dd-mask" x="980" y="76" width="224" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="980" y="76" width="224" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="988" y="82" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="1002" y="91" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <text class="dd-txt-ink" x="1092" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Legacy DB (Expand-Contract</text>
+          <text class="dd-txt-ink" x="1092" y="129" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Dual-Schema)</text>
+          <rect class="dd-mask" x="976" y="180" width="232" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-optional" x="976" y="180" width="232" height="76" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+          <rect class="dd-tag-soft" x="984" y="186" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+          <text class="dd-txt-soft" x="1002" y="195" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ASYNC</text>
+          <text class="dd-txt-ink" x="1092" y="222" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Async Parity Diff Engine</text>
+          <text class="dd-txt-ink" x="1092" y="237" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">(Canonical JSON + Tolerance…</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: Characterization / Golden-Master Test Suite">
+          <rect class="dd-mask" x="1300" y="132" width="212" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="1300" y="132" width="212" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="1308" y="138" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="1322" y="147" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="1406" y="170" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Characterization /</text>
+          <text class="dd-txt-ink" x="1406" y="185" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Golden-Master Test Suite</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Stage 6: Strangler Target Service (Candidate Implementation)">
+          <rect class="dd-mask" x="1612" y="120" width="224" height="96" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="1612" y="120" width="224" height="96" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="1620" y="126" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="1636" y="135" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+          <text class="dd-txt-ink" x="1724" y="172" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Strangler Target Service</text>
+          <text class="dd-txt-ink" x="1724" y="187" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">(Candidate Implementation)</text>
+          <text class="dd-wm-accent" x="1828" y="210" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="7" aria-label="Stage 7: Shadow Ledger / Isolated Read-Only or Dual-Write Sto…, New Service DB">
+          <rect class="dd-mask" x="1936" y="76" width="232" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="1936" y="76" width="232" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="1944" y="82" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="1962" y="91" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="2052" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shadow Ledger / Isolated</text>
+          <text class="dd-txt-ink" x="2052" y="129" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Read-Only or Dual-Write Sto…</text>
+          <rect class="dd-mask" x="1976" y="180" width="152" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="1976" y="180" width="152" height="76" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="1984" y="186" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="1998" y="195" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <text class="dd-txt-ink" x="2052" y="229" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New Service DB</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="368" x2="2184" y2="368" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="384" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-input" x="40" y="396" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="404" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Input / actor</text>
+        <rect class="dd-box-backend" x="150" y="396" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="170" y="404" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+        <rect class="dd-box-security" x="265" y="396" width="14" height="10" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text class="dd-txt-muted" x="285" y="404" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Security / policy</text>
+        <rect class="dd-box-store" x="395" y="396" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="415" y="404" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+        <rect class="dd-box-optional" x="505" y="396" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text class="dd-txt-muted" x="525" y="404" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Async / optional</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>7</span> of 7</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
 
-  DiffEng -->|"Parity Mismatch Samples"| CharTests["Characterization / Golden-Master Test Suite"]
-  CharTests -.->|"Pins Undocumented Invariants"| NewSvc
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
 
-  LegacyDB -.->|"Debezium CDC / Idempotent Backfill"| NewDB[("New Service DB")]
-  NewSvc -.->|"Phase 3-4: Canary Cutover (1% -> 10% -> 50% -> 100%)"| NewDB
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ### 4.1 Forensic Discovery Before Touching a Line of Code

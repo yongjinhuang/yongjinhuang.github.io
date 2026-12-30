@@ -283,24 +283,1153 @@ TABLE origins (
 
 ### 4.1 Overall CDN Architecture
 
-```mermaid
-flowchart TD
-    Client["End Client<br/>(Browser / App)"] <-->|"DNS Query / IP of nearest PoP"| DNS["Authoritative DNS<br/>(GeoDNS / Anycast)"]
-    Client -->|"HTTPS Request"| L1["Edge PoP (L1)<br/>TLS Termination | HTTP/2 or HTTP/3 (QUIC)<br/>WAF / DDoS Filter | Edge Compute (Workers)<br/>L1 Cache (SSD, ~67 GB/PoP)"]
-    L1 -->|"Cache MISS"| L2["Regional PoP (L2)<br/>L2 Cache (SSD, ~500 GB/region)"]
-    L2 -->|"Cache MISS"| Shield["Origin Shield<br/>Large Cache (HDD/SSD, ~5 TB/shield node)"]
-    Shield -->|"Cache MISS"| Origin["Origin Server<br/>(Customer's Web Server / S3)"]
+```html preview title="1 Overall CDN Architecture"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 Overall CDN Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 2800ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Interviews</p>
+    <h1>1 Overall CDN Architecture</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 776" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="25-content-delivery-network-0-0-title 25-content-delivery-network-0-0-desc">
+        <title id="25-content-delivery-network-0-0-title">1 Overall CDN Architecture</title>
+        <desc id="25-content-delivery-network-0-0-desc">Architecture diagram for 4.1 Overall CDN Architecture illustrating relationships across End Client (Browser / App), Authoritative DNS (GeoDNS / Anycast), Edge PoP (L1) TLS Termination | HTTP/2 or HTTP/3 (QUIC) WAF / DDoS</desc>
+        <defs>
+          <pattern id="25-content-delivery-network-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="25-content-delivery-network-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="25-content-delivery-network-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="25-content-delivery-network-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="25-content-delivery-network-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#25-content-delivery-network-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-accent" d="M 457,116 V 128 Q 457,136 449,136 H 352 Q 344,136 344,144 V 204" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#25-content-delivery-network-0-0-arrow-accent)"/>
+        <path class="dd-line-link" d="M 503,116 V 144 Q 503,152 511,152 H 570 Q 578,152 578,160 V 196" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#25-content-delivery-network-0-0-arrow-link)"/>
+        <path class="dd-line-muted" d="M 582,280 V 292 Q 582,300 574,300 H 486 Q 478,300 478,308 V 344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 482,412 V 432 H 486 V 476" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 490,560 V 572 Q 490,580 482,580 H 482 Q 474,580 474,588 V 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-0-0-arrow)"/>
+        <path data-motion-item data-step="2" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 457,116 V 128 Q 457,136 449,136 H 352 Q 344,136 344,144 V 204"/>
+        <rect class="dd-mask" x="352" y="143" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="400" y="152" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DNS QUERY / IP…</text>
+        <rect class="dd-mask" x="498" y="133" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-link" x="540" y="142" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS REQUEST</text>
+        <rect class="dd-mask" x="496" y="307" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="530" y="316" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CACHE MISS</text>
+        <rect class="dd-mask" x="494" y="448" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="528" y="457" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CACHE MISS</text>
+        <rect class="dd-mask" x="482" y="596" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="516" y="605" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CACHE MISS</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: End Client">
+          <rect class="dd-mask" x="404" y="48" width="152" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="404" y="48" width="152" height="68" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="412" y="54" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="428" y="63" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+          <text class="dd-txt-ink" x="480" y="85" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End Client</text>
+          <text class="dd-txt-muted" x="480" y="103" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Browser / App)</text>
+          <text class="dd-wm-accent" x="548" y="110" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: Authoritative DNS, Edge PoP (L1)">
+          <rect class="dd-mask" x="264" y="204" width="160" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-security" x="264" y="204" width="160" height="68" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+          <rect class="dd-tag-focal" x="272" y="210" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="288" y="219" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AUTH</text>
+          <text class="dd-txt-ink" x="344" y="241" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Authoritative DNS</text>
+          <text class="dd-txt-muted" x="344" y="259" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(GeoDNS / Anycast)</text>
+          <rect class="dd-mask" x="464" y="196" width="228" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="464" y="196" width="228" height="84" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="472" y="202" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="490" y="211" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="578" y="235" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Edge PoP (L1)</text>
+          <text class="dd-txt-muted" x="578" y="253" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS Termination | HTTP/2 or HTTP/3</text>
+          <text class="dd-txt-muted" x="578" y="266" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(QUIC) · WAF / DDoS Filter | Edge C…</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Regional PoP (L2)">
+          <rect class="dd-mask" x="376" y="344" width="204" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="376" y="344" width="204" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="384" y="350" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="402" y="359" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="478" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Regional PoP (L2)</text>
+          <text class="dd-txt-muted" x="478" y="399" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">L2 Cache (SSD, ~500 GB/region)</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: Origin Shield">
+          <rect class="dd-mask" x="368" y="476" width="228" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="368" y="476" width="228" height="84" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="376" y="482" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="394" y="491" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="482" y="515" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Origin Shield</text>
+          <text class="dd-txt-muted" x="482" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Large Cache (HDD/SSD, ~5 TB/shield</text>
+          <text class="dd-txt-muted" x="482" y="546" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">node)</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: Origin Server">
+          <rect class="dd-mask" x="384" y="624" width="196" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="384" y="624" width="196" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="392" y="630" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="410" y="639" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="482" y="661" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Origin Server</text>
+          <text class="dd-txt-muted" x="482" y="679" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Customer&#x27;s Web Server / S3)</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="724" x2="920" y2="724" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="740" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="752" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="760" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-security" x="160" y="752" width="14" height="10" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text class="dd-txt-muted" x="180" y="760" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Security / policy</text>
+        <rect class="dd-box-store" x="290" y="752" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="310" y="760" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>5</span> of 5</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ### 4.2 Control Plane Architecture
 
-```mermaid
-flowchart TD
-    Portal["Customer Portal<br/>(Dashboard / CLI)"] -->|"API Calls"| CP["CDN Control Plane<br/>(REST API Gateway)"]
-    CP --> CfgSvc["Config Service<br/>(routing rules, cache policies)"] --> CfgStore["Config Store<br/>(distributed KV)"]
-    CP --> PurgeSvc["Purge Service<br/>(invalidation, propagation)"] --> Broker["Message Broker<br/>(Kafka / NATS)"]
-    CP --> AnaSvc["Analytics Service<br/>(metrics, logs, dashboards)"] --> TSDB["Time Series DB<br/>(ClickHouse / InfluxDB)"]
-    CfgStore & Broker --> PoPs["All Edge PoPs (300+ globally)<br/>Config sync + Purge pub/sub fan-out"]
+```html preview title="2 Control Plane Architecture"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2 Control Plane Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 2800ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Interviews</p>
+    <h1>2 Control Plane Architecture</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 824" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="25-content-delivery-network-1-1-title 25-content-delivery-network-1-1-desc">
+        <title id="25-content-delivery-network-1-1-title">2 Control Plane Architecture</title>
+        <desc id="25-content-delivery-network-1-1-desc">Architecture diagram for 4.2 Control Plane Architecture illustrating relationships across Customer Portal (Dashboard / CLI), CDN Control Plane (REST API Gateway), Config Service (routing rules, cache policies), Config St</desc>
+        <defs>
+          <pattern id="25-content-delivery-network-1-1-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="25-content-delivery-network-1-1-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="25-content-delivery-network-1-1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="25-content-delivery-network-1-1-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="25-content-delivery-network-1-1-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#25-content-delivery-network-1-1-dots)" opacity="0.55"/>
+        <path class="dd-line-accent" d="M 480,116 V 136 H 484 V 180" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#25-content-delivery-network-1-1-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 439,248 V 260 Q 439,268 431,268 H 258 Q 250,268 250,276 V 344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 254,412 V 424 Q 254,432 262,432 H 272 Q 280,432 280,440 V 508" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 476,248 V 277 Q 476,284 483,284 H 483 Q 490,284 490,291 V 344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 494,412 V 440 Q 494,448 486,448 H 480 Q 472,448 472,456 V 508" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 513,248 V 292 Q 513,300 521,300 H 710 Q 718,300 718,308 V 344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 722,412 V 456 Q 722,464 714,464 H 680 Q 672,464 672,472 V 508" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 284,576 V 588 Q 284,596 292,596 H 435 Q 443,596 443,604 V 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 468,576 V 604 Q 468,612 476,612 H 509 Q 517,612 517,620 V 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-1-1-arrow)"/>
+        <path data-motion-item data-step="2" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 480,116 V 136 H 484 V 180"/>
+        <rect class="dd-mask" x="492" y="152" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="524" y="161" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">API CALLS</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: Customer Portal">
+          <rect class="dd-mask" x="404" y="48" width="152" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-input" x="404" y="48" width="152" height="68" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+          <rect class="dd-tag-soft" x="412" y="54" width="32" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+          <text class="dd-txt-soft" x="428" y="63" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+          <text class="dd-txt-ink" x="480" y="85" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer Portal</text>
+          <text class="dd-txt-muted" x="480" y="103" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Dashboard / CLI)</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: CDN Control Plane">
+          <rect class="dd-mask" x="400" y="180" width="160" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="400" y="180" width="160" height="68" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="408" y="186" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="426" y="195" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="480" y="217" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CDN Control Plane</text>
+          <text class="dd-txt-muted" x="480" y="235" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(REST API Gateway)</text>
+          <text class="dd-wm-accent" x="552" y="242" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Config Service, Purge Service, Analytics Service">
+          <rect class="dd-mask" x="144" y="344" width="212" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="144" y="344" width="212" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="152" y="350" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="170" y="359" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="250" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Config Service</text>
+          <text class="dd-txt-muted" x="250" y="399" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(routing rules, cache policies)</text>
+          <rect class="dd-mask" x="396" y="344" width="188" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="396" y="344" width="188" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="404" y="350" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="418" y="359" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="490" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Purge Service</text>
+          <text class="dd-txt-muted" x="490" y="399" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(invalidation, propagation)</text>
+          <rect class="dd-mask" x="624" y="344" width="188" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="624" y="344" width="188" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="632" y="350" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="650" y="359" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="718" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Analytics Service</text>
+          <text class="dd-txt-muted" x="718" y="399" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(metrics, logs, dashboards)</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: Config Store, Message Broker, Time Series DB">
+          <rect class="dd-mask" x="204" y="508" width="152" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="204" y="508" width="152" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="212" y="514" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="230" y="523" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="280" y="545" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Config Store</text>
+          <text class="dd-txt-muted" x="280" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(distributed KV)</text>
+          <rect class="dd-mask" x="396" y="508" width="152" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="396" y="508" width="152" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="404" y="514" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="422" y="523" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">QUEUE</text>
+          <text class="dd-txt-ink" x="472" y="545" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Message Broker</text>
+          <text class="dd-txt-muted" x="472" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Kafka / NATS)</text>
+          <rect class="dd-mask" x="588" y="508" width="168" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="588" y="508" width="168" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="596" y="514" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="610" y="523" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <text class="dd-txt-ink" x="672" y="545" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Time Series DB</text>
+          <text class="dd-txt-muted" x="672" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(ClickHouse / InfluxDB)</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: All Edge PoPs (300+ globally)">
+          <rect class="dd-mask" x="364" y="656" width="232" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="364" y="656" width="232" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="372" y="662" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="386" y="671" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="480" y="694" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">All Edge PoPs (300+</text>
+          <text class="dd-txt-ink" x="480" y="709" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">globally)</text>
+          <text class="dd-txt-muted" x="480" y="727" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Config sync + Purge pub/sub fan-out</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="772" x2="920" y2="772" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="788" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-input" x="40" y="800" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="808" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Input / actor</text>
+        <rect class="dd-box-focal" x="150" y="800" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="170" y="808" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-store" x="270" y="800" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="290" y="808" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+        <rect class="dd-box-backend" x="380" y="800" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="400" y="808" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>5</span> of 5</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ---
@@ -1367,12 +2496,578 @@ Recommendation:
 
 ## 10. Summary Architecture Diagram
 
-```mermaid
-flowchart TD
-    Client["Browser / Mobile / IoT"] <-->|"DNS / IP"| DNS["GeoDNS / Anycast DNS"]
-    Client -->|"HTTPS (HTTP/3 QUIC or HTTP/2)"| L1["L1 Edge PoP<br/>WAF/DDoS/Rate Limiter | TLS 1.3 + OCSP Stapling<br/>Edge Compute (V8 Isolates) | L1 Cache (NVMe SSD, ~67 GB)"]
-    L1 <-->|"sync"| CP["Control Plane<br/>Config | Purge | Analytics | Cert Mgr"]
-    L1 -->|"L1 Cache Miss"| L2["L2 Regional Cache PoP<br/>L2 Cache (SATA SSD, ~500 GB)"]
-    L2 -->|"L2 Cache Miss"| Shield["Origin Shield<br/>Request Coalescing + Large Cache (~5 TB)"]
-    Shield --> Origin["Origin Server<br/>Web Server / S3 / Customer Infra"]
+```html preview title="Summary Architecture Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary Architecture Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 2800ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Interviews</p>
+    <h1>Summary Architecture Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 804" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="25-content-delivery-network-2-2-title 25-content-delivery-network-2-2-desc">
+        <title id="25-content-delivery-network-2-2-title">Summary Architecture Diagram</title>
+        <desc id="25-content-delivery-network-2-2-desc">Architecture diagram for 10. Summary Architecture Diagram illustrating relationships across Browser / Mobile / IoT, GeoDNS / Anycast DNS, L1 Edge PoP WAF/DDoS/Rate Limiter | TLS 1.3 + OCSP Stapling Edge Compute (V8 Isola</desc>
+        <defs>
+          <pattern id="25-content-delivery-network-2-2-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="25-content-delivery-network-2-2-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="25-content-delivery-network-2-2-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="25-content-delivery-network-2-2-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="25-content-delivery-network-2-2-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#25-content-delivery-network-2-2-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 451,112 V 124 Q 451,132 443,132 H 354 Q 346,132 346,140 V 200" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-2-2-arrow)"/>
+        <path class="dd-line-accent" d="M 513,112 V 140 Q 513,148 521,148 H 584 Q 592,148 592,156 V 192" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#25-content-delivery-network-2-2-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 555,276 V 288 Q 555,296 547,296 H 368 Q 360,296 360,304 V 356" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-2-2-arrow)"/>
+        <path class="dd-line-muted" d="M 629,276 V 304 Q 629,312 621,312 H 618 Q 610,312 610,320 V 364" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-2-2-arrow)"/>
+        <path class="dd-line-muted" d="M 614,432 V 452 Q 614,460 606,460 H 488 Q 480,460 480,468 V 504" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-2-2-arrow)"/>
+        <path class="dd-line-muted" d="M 484,588 V 604 Q 484,608 480,608 H 480 Q 476,608 476,612 V 652" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#25-content-delivery-network-2-2-arrow)"/>
+        <path data-motion-item data-step="2" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 513,112 V 140 Q 513,148 521,148 H 584 Q 592,148 592,156 V 192"/>
+        <rect class="dd-mask" x="370" y="139" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="398" y="148" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DNS / IP</text>
+        <rect class="dd-mask" x="502" y="129" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="552" y="138" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS (HTTP/3 Q…</text>
+        <rect class="dd-mask" x="440" y="303" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="458" y="312" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYNC</text>
+        <rect class="dd-mask" x="618" y="332" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="660" y="341" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">L1 CACHE MISS</text>
+        <rect class="dd-mask" x="505" y="441" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="547" y="450" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">L2 CACHE MISS</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: Browser / Mobile / IoT">
+          <rect class="dd-mask" x="384" y="48" width="196" height="64" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-input" x="384" y="48" width="196" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+          <rect class="dd-tag-soft" x="392" y="54" width="32" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+          <text class="dd-txt-soft" x="408" y="63" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+          <text class="dd-txt-ink" x="482" y="91" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Browser / Mobile / IoT</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: GeoDNS / Anycast DNS, L1 Edge PoP">
+          <rect class="dd-mask" x="256" y="200" width="180" height="64" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-external" x="256" y="200" width="180" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <rect class="dd-tag-soft" x="264" y="206" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.25)" stroke-width="0.8"/>
+          <text class="dd-txt-soft" x="278" y="215" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+          <text class="dd-txt-ink" x="346" y="243" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GeoDNS / Anycast DNS</text>
+          <rect class="dd-mask" x="476" y="192" width="232" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="476" y="192" width="232" height="84" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="484" y="198" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="502" y="207" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="592" y="231" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L1 Edge PoP</text>
+          <text class="dd-txt-muted" x="592" y="249" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">WAF/DDoS/Rate Limiter | TLS 1.3 +</text>
+          <text class="dd-txt-muted" x="592" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OCSP Stapling · Edge Compute (V8 Iso…</text>
+          <text class="dd-wm-accent" x="700" y="270" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: Control Plane, L2 Regional Cache PoP">
+          <rect class="dd-mask" x="248" y="356" width="224" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="248" y="356" width="224" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="256" y="362" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="270" y="371" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+          <text class="dd-txt-ink" x="360" y="395" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Control Plane</text>
+          <text class="dd-txt-muted" x="360" y="413" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Config | Purge | Analytics | Cert</text>
+          <text class="dd-txt-muted" x="360" y="426" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Mgr</text>
+          <rect class="dd-mask" x="512" y="364" width="196" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="512" y="364" width="196" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="520" y="370" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="538" y="379" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="610" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L2 Regional Cache PoP</text>
+          <text class="dd-txt-muted" x="610" y="419" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">L2 Cache (SATA SSD, ~500 GB)</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: Origin Shield">
+          <rect class="dd-mask" x="372" y="504" width="216" height="84" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="372" y="504" width="216" height="84" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="380" y="510" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="398" y="519" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+          <text class="dd-txt-ink" x="480" y="543" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Origin Shield</text>
+          <text class="dd-txt-muted" x="480" y="561" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Request Coalescing + Large Cache</text>
+          <text class="dd-txt-muted" x="480" y="574" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(~5 TB)</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: Origin Server">
+          <rect class="dd-mask" x="372" y="652" width="216" height="68" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-store" x="372" y="652" width="216" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <rect class="dd-tag-muted" x="380" y="658" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+          <text class="dd-txt-muted" x="398" y="667" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+          <text class="dd-txt-ink" x="480" y="689" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Origin Server</text>
+          <text class="dd-txt-muted" x="480" y="707" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Web Server / S3 / Customer Infra</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="752" x2="920" y2="752" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="768" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-input" x="40" y="780" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Input / actor</text>
+        <rect class="dd-box-external" x="150" y="780" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="170" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">External / edge</text>
+        <rect class="dd-box-focal" x="270" y="780" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="290" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-backend" x="390" y="780" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="410" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+        <rect class="dd-box-store" x="505" y="780" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="525" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store / state</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>5</span> of 5</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```

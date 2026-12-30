@@ -9,38 +9,222 @@
 
 Engineers often treat `Promise`, `Generator`, `EventEmitter`, and `ReadableStream` as unrelated inventions. **Peel back** their surface syntax and they form a symmetric $2 \times 2$ matrix across two orthogonal axes: **Cardinality** (one item vs many) and **Control Inversion** (caller pulls vs producer pushes).
 
-```mermaid
-classDiagram
-    direction LR
-    class SyncSingle_Value {
-        <<Sync Single - Pull>>
-        +read() T
-        Caller demands 1 value now
-        Thread blocks until return
+```html preview title="The Four Quadrants of Data Delivery"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Four Quadrants of Data Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class SyncMulti_Iterable {
-        <<Sync Multi - Pull>>
-        +Symbol_iterator() Iterator~T~
-        +next() IteratorResult~T~
-        Consumer paces every step
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class AsyncSingle_Promise {
-        <<Async Single - Push>>
-        +then(onFulfilled, onRejected)
-        Producer resolves 1 value later
-        One-shot state transition
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class AsyncMulti_Stream {
-        <<Async Multi - Hybrid>>
-        +Observable_subscribe(v) Pure_Push
-        +AsyncIterable_next() Pull_Promise
-        Needs backpressure or bounded drop
-    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    SyncSingle_Value --> SyncMulti_Iterable : Pluralize 1 to N
-    SyncSingle_Value --> AsyncSingle_Promise : Defer in Time
-    SyncMulti_Iterable --> AsyncMulti_Stream : Defer as AsyncIterator
-    AsyncSingle_Promise --> AsyncMulti_Stream : Pluralize as Stream
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Mental Model</p>
+    <h1>The Four Quadrants of Data Delivery</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="04-pubsub-observables-streams-and-ba-0-title 04-pubsub-observables-streams-and-ba-0-desc">
+        <title id="04-pubsub-observables-streams-and-ba-0-title">The Four Quadrants of Data Delivery</title>
+        <desc id="04-pubsub-observables-streams-and-ba-0-desc">UML Class diagram for 1. The Four Quadrants of Data Delivery illustrating relationships across SyncSingle_Value, SyncMulti_Iterable, AsyncSingle_Promise, AsyncMulti_Stream.</desc>
+        <defs>
+          <pattern id="04-pubsub-observables-streams-and-ba-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="04-pubsub-observables-streams-and-ba-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="04-pubsub-observables-streams-and-ba-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="04-pubsub-observables-streams-and-ba-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="04-pubsub-observables-streams-and-ba-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="04-pubsub-observables-streams-and-ba-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="04-pubsub-observables-streams-and-ba-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#04-pubsub-observables-streams-and-ba-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 240,170 H 252 Q 260,170 260,162 V 116 Q 260,108 268,108 H 336" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#04-pubsub-observables-streams-and-ba-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 240,206 H 268 Q 276,206 276,214 V 256 Q 276,264 284,264 H 332" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#04-pubsub-observables-streams-and-ba-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 540,112 H 556 Q 564,112 564,120 V 166 Q 564,174 572,174 H 636" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#04-pubsub-observables-streams-and-ba-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 544,268 H 572 Q 580,268 580,260 V 218 Q 580,210 588,210 H 636" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#04-pubsub-observables-streams-and-ba-0-arrow-open)"/>
+        <rect class="dd-mask" x="48" y="128" width="192" height="120" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="48" y="128" width="192" height="120" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="48" y1="172" x2="240" y2="172" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="144" y="143" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«Sync Single - Pull»</text>
+        <text class="dd-txt-ink" x="144" y="161" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SyncSingle_Value</text>
+        <text class="dd-txt-ink" x="60" y="188" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Caller demands 1 value now</text>
+        <text class="dd-txt-ink" x="60" y="206" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Thread blocks until return</text>
+        <line class="dd-rule" x1="48" y1="216" x2="240" y2="216" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="60" y="232" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+read() T</text>
+        <rect class="dd-mask" x="336" y="48" width="204" height="120" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="336" y="48" width="204" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="336" y1="92" x2="540" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="438" y="63" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«Sync Multi - Pull»</text>
+        <text class="dd-txt-ink" x="438" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SyncMulti_Iterable</text>
+        <text class="dd-txt-ink" x="348" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Consumer paces every step</text>
+        <line class="dd-rule" x1="336" y1="118" x2="540" y2="118" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="348" y="134" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Symbol_iterator() Iterator&lt;T&gt;</text>
+        <text class="dd-txt-ink" x="348" y="152" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+next() IteratorResult&lt;T&gt;</text>
+        <rect class="dd-mask" x="332" y="204" width="212" height="120" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="332" y="204" width="212" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="332" y1="248" x2="544" y2="248" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="438" y="219" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«Async Single - Push»</text>
+        <text class="dd-txt-ink" x="438" y="237" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AsyncSingle_Promise</text>
+        <text class="dd-txt-ink" x="344" y="264" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Producer resolves 1 value later</text>
+        <text class="dd-txt-ink" x="344" y="282" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">One-shot state transition</text>
+        <line class="dd-rule" x1="332" y1="292" x2="544" y2="292" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="344" y="308" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+then(onFulfilled, onRejected)</text>
+        <rect class="dd-mask" x="636" y="128" width="228" height="120" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="636" y="128" width="228" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="636" y1="172" x2="864" y2="172" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="750" y="143" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«Async Multi - Hybrid»</text>
+        <text class="dd-txt-ink" x="750" y="161" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AsyncMulti_Stream</text>
+        <text class="dd-txt-ink" x="648" y="188" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Needs backpressure or bounded drop</text>
+        <line class="dd-rule" x1="636" y1="198" x2="864" y2="198" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="648" y="214" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Observable_subscribe(v) Pure_Push</text>
+        <text class="dd-txt-ink" x="648" y="232" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+AsyncIterable_next() Pull_Promise</text>
+        <line class="dd-rule" x1="40" y1="388" x2="920" y2="388" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="404" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="414" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="422" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="414" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="422" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 Pure **Push** (`EventEmitter`, raw WebSocket callbacks) hands **inversion of control** to the producer and offers zero native way for a slow database or LLM sink to say *"wait."* Hybrid **Pull-Credit** (`AsyncIterable`, Web `ReadableStream`, TCP `rwnd`) restores equilibrium by forcing the producer to pause once its credit window empties.

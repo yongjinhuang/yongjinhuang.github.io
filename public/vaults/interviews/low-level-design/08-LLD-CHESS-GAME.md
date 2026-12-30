@@ -52,75 +52,283 @@ brief designs for Tic-Tac-Toe and Snake.
 
 ## 2. Class Diagram
 
-```mermaid
-classDiagram
-    class Color {
-        <<enumeration>>
-        WHITE
-        BLACK
+```html preview title="Class Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class GameStatus {
-        <<enumeration>>
-        ACTIVE
-        WHITE_WINS
-        BLACK_WINS
-        STALEMATE
-        RESIGNED
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class Position {
-        +int row
-        +int col
-        +is_valid() bool
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class Piece {
-        <<abstract>>
-        +Color color
-        +Position position
-        +bool has_moved
-        +get_valid_moves(board)* List~Position~
-        +symbol()* str
-    }
-    class King
-    class Queen
-    class Rook
-    class Bishop
-    class Knight
-    class Pawn
-    Piece <|-- King
-    Piece <|-- Queen
-    Piece <|-- Rook
-    Piece <|-- Bishop
-    Piece <|-- Knight
-    Piece <|-- Pawn
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    class Move {
-        +Piece piece
-        +Position from_pos
-        +Position to_pos
-        +Piece captured_piece
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
     }
-    class Board {
-        +Piece[][] grid
-        +get_piece(pos) Piece
-        +move_piece(from_pos, to_pos) Move
-        +is_under_attack(pos, by_color) bool
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
     }
-    class ChessGame {
-        +Board board
-        +Color current_turn
-        +GameStatus status
-        +List~Move~ move_history
-        +make_move(from_pos, to_pos) bool
-        +is_check(color) bool
-        +is_checkmate(color) bool
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
     }
-
-    ChessGame *-- Board
-    ChessGame --> GameStatus
-    ChessGame *-- Move
-    Board o-- Piece
-    Piece --> Position
-    Piece --> Color
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Interviews</p>
+    <h1>Class Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 1364" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="08-lld-chess-game-0-0-title 08-lld-chess-game-0-0-desc">
+        <title id="08-lld-chess-game-0-0-title">Class Diagram</title>
+        <desc id="08-lld-chess-game-0-0-desc">UML Class diagram for 2. Class Diagram illustrating relationships across Color, GameStatus, Position, Piece and 9 related components.</desc>
+        <defs>
+          <pattern id="08-lld-chess-game-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="08-lld-chess-game-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="08-lld-chess-game-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="08-lld-chess-game-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="08-lld-chess-game-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="08-lld-chess-game-0-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="08-lld-chess-game-0-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#08-lld-chess-game-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 192,100 V 112 Q 192,120 200,120 H 788 Q 796,120 796,128 V 784 Q 796,792 788,792 H 371 Q 363,792 363,800 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 428,100 V 128 Q 428,136 436,136 H 804 Q 812,136 812,144 V 800 Q 812,808 804,808 H 402 Q 394,808 394,816 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 656,100 V 144 Q 656,152 664,152 H 790 a 6,6 0 0,1 12,0 H 820 Q 828,152 828,160 V 816 Q 828,824 820,824 H 432 Q 424,824 424,832 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 196,248 V 260 Q 196,268 204,268 H 790 a 6,6 0 0,1 12,0 H 806 a 6,6 0 0,1 12,0 H 836 Q 844,268 844,276 V 832 Q 844,840 836,840 H 462 Q 454,840 454,848 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 420,248 V 276 Q 420,284 428,284 H 790 a 6,6 0 0,1 12,0 H 806 a 6,6 0 0,1 12,0 H 822 a 6,6 0 0,1 12,0 H 852 Q 860,284 860,292 V 848 Q 860,856 852,856 H 493 Q 485,856 485,864 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 660,248 V 292 Q 660,300 668,300 H 790 a 6,6 0 0,1 12,0 H 806 a 6,6 0 0,1 12,0 H 822 a 6,6 0 0,1 12,0 H 838 a 6,6 0 0,1 12,0 H 868 Q 876,300 876,308 V 864 Q 876,872 868,872 H 524 Q 516,872 516,880 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 489,528 V 540 Q 489,548 497,548 H 644 Q 652,548 652,556 V 632" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 383,528 V 556 Q 383,564 375,564 H 176 Q 168,564 168,572 V 624" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 436,528 V 572 Q 436,580 428,580 H 408 Q 400,580 400,588 V 636" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 664,764 V 880 Q 664,888 656,888 H 522 a 6,6 0 0,0 -12,0 H 491 a 6,6 0 0,0 -12,0 H 460 a 6,6 0 0,0 -12,0 H 430 a 6,6 0 0,0 -12,0 H 400 a 6,6 0 0,0 -12,0 H 369 a 6,6 0 0,0 -12,0 H 340 Q 332,888 332,896 V 932" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 469,1088 V 1100 Q 469,1108 477,1108 H 536 Q 544,1108 544,1116 V 1168" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 387,1088 V 1116 Q 387,1124 379,1124 H 320 Q 312,1124 312,1132 V 1176" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#08-lld-chess-game-0-0-arrow-open)"/>
+        <rect class="dd-mask" x="216" y="1176" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="216" y="1176" width="192" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="216" y1="1220" x2="408" y2="1220" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="312" y="1191" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="312" y="1209" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Color</text>
+        <text class="dd-txt-ink" x="228" y="1236" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">WHITE</text>
+        <text class="dd-txt-ink" x="228" y="1254" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">BLACK</text>
+        <rect class="dd-mask" x="72" y="624" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="72" y="624" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="72" y1="668" x2="264" y2="668" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="168" y="639" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="168" y="657" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GameStatus</text>
+        <text class="dd-txt-ink" x="84" y="684" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">ACTIVE</text>
+        <text class="dd-txt-ink" x="84" y="702" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">WHITE_WINS</text>
+        <text class="dd-txt-ink" x="84" y="720" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">BLACK_WINS</text>
+        <text class="dd-txt-ink" x="84" y="738" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">STALEMATE</text>
+        <text class="dd-txt-ink" x="84" y="756" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">RESIGNED</text>
+        <rect class="dd-mask" x="448" y="1168" width="192" height="112" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="448" y="1168" width="192" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="448" y1="1204" x2="640" y2="1204" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="544" y="1191" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Position</text>
+        <text class="dd-txt-ink" x="460" y="1220" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+int row</text>
+        <text class="dd-txt-ink" x="460" y="1238" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+int col</text>
+        <line class="dd-rule" x1="448" y1="1248" x2="640" y2="1248" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="460" y="1264" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+is_valid() bool</text>
+        <rect class="dd-mask" x="296" y="932" width="256" height="156" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="296" y="932" width="256" height="156" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="296" y1="976" x2="552" y2="976" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="424" y="947" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="424" y="965" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Piece</text>
+        <text class="dd-txt-ink" x="308" y="992" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Color color</text>
+        <text class="dd-txt-ink" x="308" y="1010" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Position position</text>
+        <text class="dd-txt-ink" x="308" y="1028" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+bool has_moved</text>
+        <line class="dd-rule" x1="296" y1="1038" x2="552" y2="1038" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="308" y="1054" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_valid_moves(board)* List&lt;Position&gt;</text>
+        <text class="dd-txt-ink" x="308" y="1072" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+symbol()* str</text>
+        <rect class="dd-mask" x="96" y="48" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="96" y="48" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="96" y1="84" x2="288" y2="84" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="192" y="71" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">King</text>
+        <rect class="dd-mask" x="328" y="48" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="328" y="48" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="328" y1="84" x2="520" y2="84" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="424" y="71" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Queen</text>
+        <rect class="dd-mask" x="560" y="48" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="560" y="48" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="560" y1="84" x2="752" y2="84" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="656" y="71" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Rook</text>
+        <rect class="dd-mask" x="96" y="196" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="96" y="196" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="96" y1="232" x2="288" y2="232" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="192" y="219" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bishop</text>
+        <rect class="dd-mask" x="328" y="196" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="328" y="196" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="328" y1="232" x2="520" y2="232" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="424" y="219" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Knight</text>
+        <rect class="dd-mask" x="560" y="196" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="560" y="196" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="560" y1="232" x2="752" y2="232" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="656" y="219" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pawn</text>
+        <rect class="dd-mask" x="304" y="636" width="192" height="124" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="304" y="636" width="192" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="304" y1="672" x2="496" y2="672" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="400" y="659" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Move</text>
+        <text class="dd-txt-ink" x="316" y="688" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Piece piece</text>
+        <text class="dd-txt-ink" x="316" y="706" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Position from_pos</text>
+        <text class="dd-txt-ink" x="316" y="724" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Position to_pos</text>
+        <text class="dd-txt-ink" x="316" y="742" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Piece captured_piece</text>
+        <rect class="dd-mask" x="536" y="632" width="240" height="132" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="536" y="632" width="240" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="536" y1="668" x2="776" y2="668" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="656" y="655" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Board</text>
+        <text class="dd-txt-ink" x="548" y="684" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Piece[][] grid</text>
+        <line class="dd-rule" x1="536" y1="694" x2="776" y2="694" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="548" y="710" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_piece(pos) Piece</text>
+        <text class="dd-txt-ink" x="548" y="728" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+move_piece(from_pos, to_pos) Move</text>
+        <text class="dd-txt-ink" x="548" y="746" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+is_under_attack(pos, by_color) bool</text>
+        <rect class="dd-mask" x="312" y="344" width="224" height="184" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="344" width="224" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="380" x2="536" y2="380" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="424" y="367" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ChessGame</text>
+        <text class="dd-txt-ink" x="324" y="396" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Board board</text>
+        <text class="dd-txt-ink" x="324" y="414" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Color current_turn</text>
+        <text class="dd-txt-ink" x="324" y="432" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+GameStatus status</text>
+        <text class="dd-txt-ink" x="324" y="450" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+List&lt;Move&gt; move_history</text>
+        <line class="dd-rule" x1="312" y1="460" x2="536" y2="460" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="324" y="476" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+make_move(from_pos, to_pos) bool</text>
+        <text class="dd-txt-ink" x="324" y="494" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+is_check(color) bool</text>
+        <text class="dd-txt-ink" x="324" y="512" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+is_checkmate(color) bool</text>
+        <line class="dd-rule" x1="40" y1="1312" x2="920" y2="1312" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="1328" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="1338" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="1346" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="1338" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="1346" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---

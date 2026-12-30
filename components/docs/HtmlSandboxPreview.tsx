@@ -316,7 +316,7 @@ export function HtmlSandboxPreview({
       ) {
         const clamped = fullDocument
           ? Math.max(480, Math.min(18000, Math.ceil(data.height) + 8))
-          : Math.max(96, Math.min(820, Math.ceil(data.height) + 4));
+          : Math.max(96, Math.min(1280, Math.ceil(data.height) + 4));
         setMeasuredHeight(clamped);
       } else if (
         data.type === 'docs-sandbox-nav' &&
@@ -521,6 +521,7 @@ export function HtmlSandboxPreview({
             key={`inline-${reloadNonce}`}
             ref={iframeRef}
             title={title || 'Interactive HTML preview'}
+            loading="lazy"
             sandbox="allow-scripts"
             srcDoc={srcDoc}
             onLoad={handleIframeLoad}

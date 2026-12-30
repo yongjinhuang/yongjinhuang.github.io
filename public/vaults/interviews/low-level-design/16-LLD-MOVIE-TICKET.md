@@ -59,94 +59,290 @@ The core challenge is preventing double booking when multiple users try to selec
 
 ## 2. Class Diagram
 
-```mermaid
-classDiagram
-    class SeatType {
-        <<enumeration>>
-        REGULAR
-        PREMIUM
-        VIP
+```html preview title="Class Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class SeatStatus {
-        <<enumeration>>
-        AVAILABLE
-        LOCKED
-        BOOKED
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class BookingStatus {
-        <<enumeration>>
-        PENDING
-        CONFIRMED
-        CANCELLED
-        EXPIRED
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class Movie {
-        +str movie_id
-        +str title
-        +int duration_min
-        +str genre
-    }
-    class Seat {
-        +str seat_id
-        +str row
-        +int column
-        +SeatType seat_type
-    }
-    class Screen {
-        +str screen_id
-        +str name
-        +List~Seat~ seats
-    }
-    class ShowSeat {
-        +Show show
-        +Seat seat
-        +SeatStatus status
-        +str locked_by
-        +datetime lock_expiry
-        +int price_cents
-        +lock(user_id) bool
-        +unlock()
-        +book()
-    }
-    class Show {
-        +str show_id
-        +Movie movie
-        +Screen screen
-        +datetime start_time
-        +Dict price_map
-        +get_available_seats() List~ShowSeat~
-        +lock_seats(user_id, seat_ids) bool
-    }
-    class Theater {
-        +str theater_id
-        +str name
-        +str city
-        +List~Screen~ screens
-    }
-    class Booking {
-        +str booking_id
-        +str user_id
-        +Show show
-        +List~ShowSeat~ seats
-        +int total_amount_cents
-        +BookingStatus status
-        +confirm()
-        +cancel()
-    }
-    class PricingStrategy {
-        <<abstract>>
-        +calculate(base, seats, coupon)* int
-    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    Theater *-- Screen
-    Screen *-- Seat
-    Show --> Movie
-    Show --> Screen
-    Show *-- ShowSeat
-    ShowSeat --> Seat
-    Booking --> Show
-    Booking o-- ShowSeat
-    Booking --> PricingStrategy
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Interviews</p>
+    <h1>Class Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 1344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="16-lld-movie-ticket-0-0-title 16-lld-movie-ticket-0-0-desc">
+        <title id="16-lld-movie-ticket-0-0-title">Class Diagram</title>
+        <desc id="16-lld-movie-ticket-0-0-desc">UML Class diagram for 2. Class Diagram illustrating relationships across SeatType, SeatStatus, BookingStatus, Movie and 7 related components.</desc>
+        <defs>
+          <pattern id="16-lld-movie-ticket-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="16-lld-movie-ticket-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="16-lld-movie-ticket-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="16-lld-movie-ticket-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="16-lld-movie-ticket-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="16-lld-movie-ticket-0-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="16-lld-movie-ticket-0-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#16-lld-movie-ticket-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 344,400 V 440 Q 344,448 352,448 H 804 Q 812,448 812,456 V 736 Q 812,744 804,744 H 502 Q 494,744 494,752 V 900" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 464,1004 V 1068 Q 464,1076 456,1076 H 446 Q 438,1076 438,1084 V 1136" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 264,724 V 752 Q 264,760 256,760 H 240 Q 232,760 232,768 V 892" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 322,724 V 768 Q 322,776 330,776 H 426 Q 434,776 434,784 V 900" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 380,724 V 784 Q 380,792 388,792 H 428 a 6,6 0 0,1 12,0 H 488 a 6,6 0 0,1 12,0 H 658 Q 666,792 666,800 V 852" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 696,1056 V 1084 Q 696,1092 688,1092 H 506 Q 498,1092 498,1100 V 1136" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 531,428 V 456 Q 531,464 523,464 H 334 Q 326,464 326,472 V 540" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 621,428 V 472 Q 621,480 629,480 H 820 Q 828,480 828,488 V 800 Q 828,808 820,808 H 734 Q 726,808 726,816 V 852" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 576,428 V 488 Q 576,496 584,496 H 596 Q 604,496 604,504 V 596" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#16-lld-movie-ticket-0-0-arrow-open)"/>
+        <rect class="dd-mask" x="136" y="56" width="192" height="112" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="136" y="56" width="192" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="136" y1="100" x2="328" y2="100" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="232" y="71" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="232" y="89" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SeatType</text>
+        <text class="dd-txt-ink" x="148" y="116" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">REGULAR</text>
+        <text class="dd-txt-ink" x="148" y="134" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">PREMIUM</text>
+        <text class="dd-txt-ink" x="148" y="152" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">VIP</text>
+        <rect class="dd-mask" x="368" y="56" width="192" height="112" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="368" y="56" width="192" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="368" y1="100" x2="560" y2="100" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="464" y="71" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="464" y="89" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SeatStatus</text>
+        <text class="dd-txt-ink" x="380" y="116" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">AVAILABLE</text>
+        <text class="dd-txt-ink" x="380" y="134" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">LOCKED</text>
+        <text class="dd-txt-ink" x="380" y="152" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">BOOKED</text>
+        <rect class="dd-mask" x="600" y="48" width="192" height="132" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="600" y="48" width="192" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="600" y1="92" x2="792" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="696" y="63" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="696" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BookingStatus</text>
+        <text class="dd-txt-ink" x="612" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">PENDING</text>
+        <text class="dd-txt-ink" x="612" y="126" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CONFIRMED</text>
+        <text class="dd-txt-ink" x="612" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CANCELLED</text>
+        <text class="dd-txt-ink" x="612" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">EXPIRED</text>
+        <rect class="dd-mask" x="136" y="892" width="192" height="124" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="136" y="892" width="192" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="136" y1="928" x2="328" y2="928" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="232" y="915" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Movie</text>
+        <text class="dd-txt-ink" x="148" y="944" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str movie_id</text>
+        <text class="dd-txt-ink" x="148" y="962" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str title</text>
+        <text class="dd-txt-ink" x="148" y="980" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+int duration_min</text>
+        <text class="dd-txt-ink" x="148" y="998" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str genre</text>
+        <rect class="dd-mask" x="368" y="1136" width="192" height="124" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="368" y="1136" width="192" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="368" y1="1172" x2="560" y2="1172" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="464" y="1159" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Seat</text>
+        <text class="dd-txt-ink" x="380" y="1188" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str seat_id</text>
+        <text class="dd-txt-ink" x="380" y="1206" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str row</text>
+        <text class="dd-txt-ink" x="380" y="1224" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+int column</text>
+        <text class="dd-txt-ink" x="380" y="1242" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+SeatType seat_type</text>
+        <rect class="dd-mask" x="368" y="900" width="192" height="104" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="368" y="900" width="192" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="368" y1="936" x2="560" y2="936" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="464" y="923" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Screen</text>
+        <text class="dd-txt-ink" x="380" y="952" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str screen_id</text>
+        <text class="dd-txt-ink" x="380" y="970" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str name</text>
+        <text class="dd-txt-ink" x="380" y="988" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+List&lt;Seat&gt; seats</text>
+        <rect class="dd-mask" x="600" y="852" width="192" height="204" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="600" y="852" width="192" height="204" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="600" y1="888" x2="792" y2="888" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="696" y="875" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ShowSeat</text>
+        <text class="dd-txt-ink" x="612" y="904" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Show show</text>
+        <text class="dd-txt-ink" x="612" y="922" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Seat seat</text>
+        <text class="dd-txt-ink" x="612" y="940" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+SeatStatus status</text>
+        <text class="dd-txt-ink" x="612" y="958" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str locked_by</text>
+        <text class="dd-txt-ink" x="612" y="976" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+datetime lock_expiry</text>
+        <line class="dd-rule" x1="600" y1="986" x2="792" y2="986" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="612" y="1002" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+lock(user_id) bool</text>
+        <text class="dd-txt-ink" x="612" y="1020" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+unlock()</text>
+        <text class="dd-txt-ink" x="612" y="1038" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+book()</text>
+        <rect class="dd-mask" x="200" y="540" width="244" height="184" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="200" y="540" width="244" height="184" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="200" y1="576" x2="444" y2="576" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="322" y="563" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Show</text>
+        <text class="dd-txt-ink" x="212" y="592" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str show_id</text>
+        <text class="dd-txt-ink" x="212" y="610" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Movie movie</text>
+        <text class="dd-txt-ink" x="212" y="628" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Screen screen</text>
+        <text class="dd-txt-ink" x="212" y="646" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+datetime start_time</text>
+        <text class="dd-txt-ink" x="212" y="664" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Dict price_map</text>
+        <line class="dd-rule" x1="200" y1="674" x2="444" y2="674" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="212" y="690" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_available_seats() List&lt;ShowSeat&gt;</text>
+        <text class="dd-txt-ink" x="212" y="708" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+lock_seats(user_id, seat_ids) bool</text>
+        <rect class="dd-mask" x="248" y="276" width="192" height="124" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="248" y="276" width="192" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="248" y1="312" x2="440" y2="312" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="344" y="299" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Theater</text>
+        <text class="dd-txt-ink" x="260" y="328" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str theater_id</text>
+        <text class="dd-txt-ink" x="260" y="346" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str name</text>
+        <text class="dd-txt-ink" x="260" y="364" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str city</text>
+        <text class="dd-txt-ink" x="260" y="382" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+List&lt;Screen&gt; screens</text>
+        <rect class="dd-mask" x="480" y="244" width="192" height="184" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="480" y="244" width="192" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="480" y1="280" x2="672" y2="280" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="576" y="267" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Booking</text>
+        <text class="dd-txt-ink" x="492" y="296" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str booking_id</text>
+        <text class="dd-txt-ink" x="492" y="314" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str user_id</text>
+        <text class="dd-txt-ink" x="492" y="332" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Show show</text>
+        <text class="dd-txt-ink" x="492" y="350" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+List&lt;ShowSeat&gt; seats</text>
+        <text class="dd-txt-ink" x="492" y="368" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+int total_amount_cents</text>
+        <line class="dd-rule" x1="480" y1="378" x2="672" y2="378" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="492" y="394" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+confirm()</text>
+        <text class="dd-txt-ink" x="492" y="412" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+cancel()</text>
+        <rect class="dd-mask" x="484" y="596" width="240" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="484" y="596" width="240" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="484" y1="640" x2="724" y2="640" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="604" y="611" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="604" y="629" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PricingStrategy</text>
+        <text class="dd-txt-ink" x="496" y="656" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+calculate(base, seats, coupon)* int</text>
+        <line class="dd-rule" x1="40" y1="1292" x2="920" y2="1292" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="1308" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="1318" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="1326" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="1318" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="1326" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---

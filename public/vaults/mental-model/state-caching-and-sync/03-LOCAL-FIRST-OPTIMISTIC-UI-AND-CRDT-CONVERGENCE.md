@@ -11,59 +11,595 @@ Every round-trip between Tokyo and London burns roughly $160\,\text{ms}$ on fibe
 
 Peel back every sync engine—Figma, Linear, Yjs, Automerge, ElectricSQL—and the problem boils down to a single choice: **coordinate in time** (serialize writes through one leader lock) or **commute in math** (design operations whose arrival order cannot change the final state).
 
-<figure>
-  <svg viewBox="0 0 780 300" width="100%" height="300" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <polygon points="0,1 9,5 0,9" fill="#10b981" />
-      </marker>
-      <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <polygon points="0,1 9,5 0,9" fill="#0ea5e9" />
-      </marker>
-      <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <polygon points="0,1 9,5 0,9" fill="#f43f5e" />
-      </marker>
-    </defs>
-    <rect x="12" y="12" width="366" height="276" rx="14" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.5" />
-    <text x="195" y="38" font-size="13" font-weight="700" text-anchor="middle" fill="#10b981">JOIN-SEMILATTICE CRDT: a ⊔ b = b ⊔ a</text>
-    <rect x="135" y="232" width="120" height="36" rx="8" fill="rgba(148,163,184,0.14)" stroke="currentColor" stroke-width="1.4" />
-    <text x="195" y="254" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Base S₀ = {x}</text>
-    <rect x="34" y="138" width="132" height="42" rx="8" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="1.5" />
-    <text x="100" y="156" font-size="11" font-weight="700" text-anchor="middle" fill="#0ea5e9">Alice (S₀ ⊔ ΔA)</text>
-    <text x="100" y="171" font-size="11" text-anchor="middle" fill="currentColor">{x, a}</text>
-    <rect x="224" y="138" width="132" height="42" rx="8" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="1.5" />
-    <text x="290" y="156" font-size="11" font-weight="700" text-anchor="middle" fill="#8b5cf6">Bob (S₀ ⊔ ΔB)</text>
-    <text x="290" y="171" font-size="11" text-anchor="middle" fill="currentColor">{x, b}</text>
-    <rect x="115" y="54" width="160" height="44" rx="9" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2" />
-    <text x="195" y="73" font-size="12" font-weight="700" text-anchor="middle" fill="#10b981">Converged Apex {x, a, b}</text>
-    <text x="195" y="89" font-size="10" text-anchor="middle" fill="currentColor">Idempotent: S ⊔ ΔA = S</text>
-    <line x1="165" y1="232" x2="112" y2="184" stroke="#0ea5e9" stroke-width="1.8" marker-end="url(#arr-sky)" />
-    <line x1="225" y1="232" x2="278" y2="184" stroke="#0ea5e9" stroke-width="1.8" marker-end="url(#arr-sky)" />
-    <line x1="112" y1="138" x2="168" y2="102" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)" />
-    <line x1="278" y1="138" x2="222" y2="102" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)" />
-    <text x="114" y="116" font-size="10" font-weight="700" text-anchor="middle" fill="#10b981">+ΔB</text>
-    <text x="276" y="116" font-size="10" font-weight="700" text-anchor="middle" fill="#10b981">+ΔA</text>
-    <rect x="402" y="12" width="366" height="276" rx="14" fill="rgba(244,63,94,0.06)" stroke="#f43f5e" stroke-width="1.5" />
-    <text x="585" y="38" font-size="13" font-weight="700" text-anchor="middle" fill="#f43f5e">NON-COMMUTATIVE PUT: LAST-WRITE CLOBBER</text>
-    <rect x="525" y="232" width="120" height="36" rx="8" fill="rgba(148,163,184,0.14)" stroke="currentColor" stroke-width="1.4" />
-    <text x="585" y="254" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Base S₀ = {x}</text>
-    <rect x="424" y="138" width="136" height="42" rx="8" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.5" />
-    <text x="492" y="156" font-size="11" font-weight="700" text-anchor="middle" fill="#f59e0b">PUT {x, a} @ t=101</text>
-    <text x="492" y="171" font-size="10" text-anchor="middle" fill="#f43f5e">SILENTLY LOST</text>
-    <rect x="612" y="138" width="136" height="42" rx="8" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="1.5" />
-    <text x="680" y="156" font-size="11" font-weight="700" text-anchor="middle" fill="#f43f5e">PUT {x, b} @ t=102</text>
-    <text x="680" y="171" font-size="10" text-anchor="middle" fill="currentColor">Wall-clock winner</text>
-    <rect x="500" y="54" width="170" height="44" rx="9" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="2" />
-    <text x="585" y="73" font-size="12" font-weight="700" text-anchor="middle" fill="#f43f5e">Broken State {x, b}</text>
-    <text x="585" y="89" font-size="10" text-anchor="middle" fill="currentColor">Alice’s ΔA erased forever</text>
-    <line x1="555" y1="232" x2="504" y2="184" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-err)" />
-    <line x1="615" y1="232" x2="668" y2="184" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#arr-err)" />
-    <line x1="668" y1="138" x2="612" y2="102" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr-err)" />
-    <line x1="472" y1="132" x2="512" y2="186" stroke="#f43f5e" stroke-width="2.2" />
-    <line x1="512" y1="132" x2="472" y2="186" stroke="#f43f5e" stroke-width="2.2" />
-  </svg>
-  <figcaption>Left: A state-based CRDT climbs monotonically up a join-semilattice; arrival order and duplicate retries never alter the apex. Right: Full-blob overwrites lack commutativity, so skewed wall clocks silently clobber concurrent work.</figcaption>
-</figure>
+```html preview title="Join-Semilattice CRDT vs. Non-Commutative PUT"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join-Semilattice CRDT vs. Non-Commutative PUT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 2240ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 984px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">LOCAL-FIRST SYNC · ALGEBRAIC CONVERGENCE</p>
+    <h1>Join-Semilattice CRDT vs. Non-Commutative PUT</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 984 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="crdt-vs-put-title crdt-vs-put-desc">
+        <title id="crdt-vs-put-title">Join-Semilattice CRDT vs. Non-Commutative PUT</title>
+        <desc id="crdt-vs-put-desc">Side-by-side comparison showing commutative CRDT replicas converging at {x, a, b} versus wall-clock PUT clobbering concurrent writes. Key terms: skewed.</desc>
+        <defs>
+          <pattern id="crdt-vs-put-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="crdt-vs-put-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="crdt-vs-put-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="crdt-vs-put-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="crdt-vs-put-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#crdt-vs-put-dots)" opacity="0.55"/>
+<rect class="dd-zone" x="24" y="20" width="456" height="348" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <rect class="dd-mask" x="36" y="14" width="196" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="42" y="23" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.10em" fill="#bf4520">JOIN-SEMILATTICE · a ⊔ b = b ⊔ a</text>
+        <rect class="dd-zone" x="504" y="20" width="456" height="348" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <rect class="dd-mask" x="516" y="14" width="196" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="522" y="23" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.10em" fill="#5a6580">NON-COMMUTATIVE PUT · CLOBBER</text>
+        <g data-motion-item data-step="1" aria-label="Step 1: Both replicas start from shared base state S0">
+        <rect class="dd-mask" x="148" y="292" width="208" height="60" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-input" x="148" y="292" width="208" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1.2"/>
+        <rect class="dd-tag-soft" x="158" y="300" width="36" height="14" rx="2" fill="none" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="176.0" y="310" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#5a6580">BASE</text>
+        <text class="dd-txt-ink" x="158" y="330" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Base State S₀ = {x}</text>
+        <text class="dd-txt-muted" x="158" y="344" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">common ancestor</text>
+        <rect class="dd-mask" x="628" y="292" width="208" height="60" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-input" x="628" y="292" width="208" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1.2"/>
+        <rect class="dd-tag-soft" x="638" y="300" width="36" height="14" rx="2" fill="none" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="656.0" y="310" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#5a6580">BASE</text>
+        <text class="dd-txt-ink" x="638" y="330" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Base State S₀ = {x}</text>
+        <text class="dd-txt-muted" x="638" y="344" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">common ancestor</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Step 2: Concurrent offline mutations diverge from S0">
+        <path class="dd-line-muted" d="M 220 292 L 220 272 Q 220 264 212 264 L 144 264 Q 136 264 136 256 L 136 232" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#crdt-vs-put-arrow)"/>
+        <path class="dd-line-muted" d="M 284 292 L 284 272 Q 284 264 292 264 L 360 264 Q 368 264 368 256 L 368 232" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#crdt-vs-put-arrow)"/>
+        <rect class="dd-mask" x="156" y="244" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="178.0" y="253" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">+ΔA</text>
+        <rect class="dd-mask" x="304" y="244" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="326.0" y="253" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">+ΔB</text>
+        <rect class="dd-mask" x="44" y="168" width="184" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="44" y="168" width="184" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+        <rect class="dd-tag-ink" x="54" y="176" width="66" height="14" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="87.0" y="186" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#2d3142">REPLICA A</text>
+        <text class="dd-txt-ink" x="54" y="206" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Alice (S₀ ⊔ ΔA)</text>
+        <text class="dd-txt-muted" x="54" y="220" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">local = {x, a}</text>
+        <rect class="dd-mask" x="276" y="168" width="184" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="276" y="168" width="184" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+        <rect class="dd-tag-ink" x="286" y="176" width="66" height="14" rx="2" fill="none" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="319.0" y="186" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#2d3142">REPLICA B</text>
+        <text class="dd-txt-ink" x="286" y="206" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Bob (S₀ ⊔ ΔB)</text>
+        <text class="dd-txt-muted" x="286" y="220" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">local = {x, b}</text>
+        <path class="dd-line-muted" d="M 700 292 L 700 272 Q 700 264 692 264 L 624 264 Q 616 264 616 256 L 616 232" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#crdt-vs-put-arrow)"/>
+        <path class="dd-line-muted" d="M 764 292 L 764 272 Q 764 264 772 264 L 840 264 Q 848 264 848 256 L 848 232" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#crdt-vs-put-arrow)"/>
+        <rect class="dd-mask" x="636" y="244" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="660.0" y="253" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">T=101</text>
+        <rect class="dd-mask" x="780" y="244" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="804.0" y="253" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">T=102</text>
+        <rect class="dd-mask" x="524" y="168" width="184" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-optional" x="524" y="168" width="184" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <rect class="dd-tag-soft" x="534" y="176" width="36" height="14" rx="2" fill="none" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="552.0" y="186" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#5a6580">LOST</text>
+        <text class="dd-txt-ink" x="534" y="206" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">PUT {x, a} @ t=101</text>
+        <text class="dd-txt-muted" x="534" y="220" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">silently overwritten</text>
+        <rect class="dd-mask" x="756" y="168" width="184" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="756" y="168" width="184" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.2"/>
+        <rect class="dd-tag-muted" x="766" y="176" width="48" height="14" rx="2" fill="none" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="790.0" y="186" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#4f5d75">WINNER</text>
+        <text class="dd-txt-ink" x="766" y="206" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">PUT {x, b} @ t=102</text>
+        <text class="dd-txt-muted" x="766" y="220" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">wall-clock last write</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Step 3: CRDT replicas exchange deltas and converge to the same apex">
+        <path class="dd-line-accent" d="M 136 168 L 136 148 Q 136 140 144 140 L 212 140 Q 220 140 220 132 L 220 112" fill="none" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#crdt-vs-put-arrow-accent)"/>
+        <path class="dd-line-accent" d="M 368 168 L 368 148 Q 368 140 360 140 L 292 140 Q 284 140 284 132 L 284 112" fill="none" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#crdt-vs-put-arrow-accent)"/>
+        <rect class="dd-mask" x="156" y="120" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="178.0" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#bf4520">+ΔB</text>
+        <rect class="dd-mask" x="304" y="120" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="326.0" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#bf4520">+ΔA</text>
+        <rect class="dd-mask" x="132" y="48" width="240" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="132" y="48" width="240" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <rect class="dd-tag-focal" x="142" y="56" width="36" height="14" rx="2" fill="none" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="160.0" y="66" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#bf4520">APEX</text>
+        <text class="dd-txt-ink" x="142" y="86" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Converged Apex {x, a, b}</text>
+        <text class="dd-txt-muted" x="142" y="100" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">Idempotent: S ⊔ ΔA = S</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Step 4: Non-commutative PUT overwrites Alice delta forever">
+        <line class="dd-line-soft" x1="616" y1="168" x2="616" y2="140" stroke="#5a6580" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line class="dd-line-soft" x1="604" y1="140" x2="628" y2="140" stroke="#5a6580" stroke-width="1.4"/>
+        <rect class="dd-mask" x="584" y="120" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="616.0" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">DROPPED</text>
+        <path class="dd-line-muted" d="M 848 168 L 848 148 Q 848 140 840 140 L 772 140 Q 764 140 764 132 L 764 112" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#crdt-vs-put-arrow)"/>
+        <rect class="dd-mask" x="780" y="120" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="808.0" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#4f5d75">CLOBBERS</text>
+        <rect class="dd-mask" x="612" y="48" width="240" height="64" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-security" x="612" y="48" width="240" height="64" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <rect class="dd-tag-focal" x="622" y="56" width="54" height="14" rx="2" fill="none" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="649.0" y="66" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#bf4520">CLOBBER</text>
+        <text class="dd-txt-ink" x="622" y="86" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Broken State {x, b}</text>
+        <text class="dd-txt-muted" x="622" y="100" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">Alice&#x27;s ΔA erased forever</text>
+        </g>
+        <line class="dd-rule" x1="24" y1="392" x2="960" y2="392" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-soft" x="24" y="416" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" font-weight="600" letter-spacing="0.14em" fill="#5a6580">LEGEND</text>
+        <rect class="dd-box-focal" x="104" y="406" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="124" y="415" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Converged CRDT apex</text>
+        <rect class="dd-box-backend" x="308" y="406" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="328" y="415" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Offline replica</text>
+        <rect class="dd-box-optional" x="512" y="406" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text class="dd-txt-muted" x="532" y="415" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Lost write</text>
+        <rect class="dd-box-security" x="716" y="406" width="14" height="10" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text class="dd-txt-muted" x="736" y="415" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Clobbered state</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>4</span> of 4</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
+```
 
 ---
 
@@ -727,21 +1263,573 @@ $$
 \text{UI}_{\text{visible}} = \text{reduce}\!\left(S_{\text{confirmed}},\; [m_1, m_2, \dots, m_k]\right)
 $$
 
-```mermaid
-sequenceDiagram
-    participant U as User Input (0ms)
-    participant P as Ephemeral Rebase Queue
-    participant S as Canonical Store / CRDT Log
-    participant R as Remote Peer / Authority
+```html preview title="Optimistic UI Is a Rebase Pipeline, Not a Lie"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimistic UI Is a Rebase Pipeline, Not a Lie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 4480ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    U->>P: Click "+1 Upvote" (op #42)
-    P->>U: Render S_confirmed ⊕ [op #42] in <1ms
-    P->>R: Async transmit op #42 (idempotency key)
-    R-->>S: Concurrent peer op #41 arrives first!
-    S->>P: Advance S_confirmed = S_0 ⊕ op #41
-    P->>U: Rebase [op #42] atop S_confirmed (zero flicker)
-    R-->>S: Ack op #42 committed
-    S->>P: Evict op #42 from ephemeral queue
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="8" data-step-current="8" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Sequence · Mental Model</p>
+    <h1>Optimistic UI Is a Rebase Pipeline, Not a Lie</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="03-local-first-optimistic-ui-and-crd-0-title 03-local-first-optimistic-ui-and-crd-0-desc">
+        <title id="03-local-first-optimistic-ui-and-crd-0-title">Optimistic UI Is a Rebase Pipeline, Not a Lie</title>
+        <desc id="03-local-first-optimistic-ui-and-crd-0-desc">Sequence diagram for 3. Optimistic UI Is a Rebase Pipeline, Not a Lie illustrating relationships across User Input (0ms), Ephemeral Rebase Queue, Canonical Store / CRDT Log, Remote Peer / Authority.</desc>
+        <defs>
+          <pattern id="03-local-first-optimistic-ui-and-crd-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="03-local-first-optimistic-ui-and-crd-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="03-local-first-optimistic-ui-and-crd-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="03-local-first-optimistic-ui-and-crd-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="03-local-first-optimistic-ui-and-crd-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#03-local-first-optimistic-ui-and-crd-0-dots)" opacity="0.55"/>
+        <line class="dd-line-soft" x1="154" y1="108" x2="154" y2="536" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line class="dd-line-soft" x1="352" y1="108" x2="352" y2="536" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line class="dd-line-soft" x1="556" y1="108" x2="556" y2="536" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line class="dd-line-soft" x1="758" y1="108" x2="758" y2="536" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+        <g data-motion-item data-step="1" aria-label="Step 1: User Input to Ephemeral Rebase Queue">
+          <line class="dd-line-link" x1="154" y1="152" x2="352" y2="152" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow-link)"/>
+          <rect class="dd-mask" x="191" y="133" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-link" x="253" y="142" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLICK &quot;+1 UPVOTE&quot; (…</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Step 2: Ephemeral Rebase Queue to User Input">
+          <line class="dd-line-muted" x1="352" y1="200" x2="154" y2="200" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="195" y="181" width="116" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="253" y="190" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RENDER S_CONFIRMED…</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Step 3: Ephemeral Rebase Queue to Remote Peer / Authority">
+          <line class="dd-line-muted" x1="352" y1="248" x2="758" y2="248" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="392" y="229" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="454" y="238" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ASYNC TRANSMIT OP #…</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Step 4: Remote Peer / Authority to Canonical Store / CRDT Log">
+          <line class="dd-line-muted" x1="758" y1="296" x2="556" y2="296" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="599" y="277" width="116" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="657" y="286" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONCURRENT PEER OP…</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Step 5: Canonical Store / CRDT Log to Ephemeral Rebase Queue">
+          <line class="dd-line-muted" x1="556" y1="344" x2="352" y2="344" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="392" y="325" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="454" y="334" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ADVANCE S_CONFIRMED…</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Step 6: Ephemeral Rebase Queue to User Input">
+          <line class="dd-line-accent" x1="352" y1="392" x2="154" y2="392" stroke="#bf4520" stroke-width="1.4" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow-accent)"/>
+          <rect class="dd-mask" x="191" y="373" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-accent" x="253" y="382" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REBASE [OP #42] ATO…</text>
+        </g>
+        <g data-motion-item data-step="7" aria-label="Step 7: Remote Peer / Authority to Canonical Store / CRDT Log">
+          <line class="dd-line-muted" x1="758" y1="440" x2="556" y2="440" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="595" y="421" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="657" y="430" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ACK OP #42 COMMITTED</text>
+        </g>
+        <g data-motion-item data-step="8" aria-label="Step 8: Canonical Store / CRDT Log to Ephemeral Rebase Queue">
+          <line class="dd-line-muted" x1="556" y1="488" x2="352" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+          <rect class="dd-mask" x="392" y="469" width="124" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="dd-txt-muted" x="454" y="478" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EVICT OP #42 FROM E…</text>
+        </g>
+        <rect class="dd-mask" x="84" y="32" width="140" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-input" x="84" y="32" width="140" height="76" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect class="dd-tag-soft" x="92" y="38" width="36" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="110" y="47" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ACTOR</text>
+        <text class="dd-txt-ink" x="154" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">User Input</text>
+        <text class="dd-txt-muted" x="154" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0ms</text>
+        <rect class="dd-mask" x="280" y="32" width="144" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="280" y="32" width="144" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect class="dd-tag-focal" x="288" y="38" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="306" y="47" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">QUEUE</text>
+        <text class="dd-txt-ink" x="352" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ephemeral Rebase</text>
+        <text class="dd-txt-ink" x="352" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Queue</text>
+        <rect class="dd-mask" x="480" y="32" width="152" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="480" y="32" width="152" height="76" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect class="dd-tag-muted" x="488" y="38" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="506" y="47" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+        <text class="dd-txt-ink" x="556" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Canonical Store /</text>
+        <text class="dd-txt-ink" x="556" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CRDT Log</text>
+        <rect class="dd-mask" x="688" y="32" width="140" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-security" x="688" y="32" width="140" height="76" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1"/>
+        <rect class="dd-tag-focal" x="696" y="38" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text class="dd-txt-accent" x="712" y="47" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AUTH</text>
+        <text class="dd-txt-ink" x="758" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Remote Peer /</text>
+        <text class="dd-txt-ink" x="758" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Authority</text>
+        <line class="dd-rule" x1="40" y1="560" x2="920" y2="560" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="576" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <line class="dd-line-link" x1="40" y1="592" x2="68" y2="592" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow-link)"/>
+        <text class="dd-txt-muted" x="76" y="595" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Request / call</text>
+        <line class="dd-line-muted" x1="184" y1="592" x2="212" y2="592" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow)"/>
+        <text class="dd-txt-muted" x="220" y="595" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Reply / async</text>
+        <line class="dd-line-accent" x1="324" y1="592" x2="352" y2="592" stroke="#bf4520" stroke-width="1.4" marker-end="url(#03-local-first-optimistic-ui-and-crd-0-arrow-accent)"/>
+        <text class="dd-txt-muted" x="360" y="595" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Headline outcome</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>8</span> of 8</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 <tabs>

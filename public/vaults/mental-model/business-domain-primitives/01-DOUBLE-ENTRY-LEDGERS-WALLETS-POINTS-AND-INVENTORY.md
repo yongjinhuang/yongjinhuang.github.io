@@ -593,31 +593,210 @@ Step through a real marketplace checkout below (`Authorize -> Capture Split -> P
 
 Notice how `ACCOUNT` stores metadata and a concurrency `version`, while every cent of movement lives inside `TRANSACTION` and `LEDGER_ENTRY`—stored in integer minor units (`cents` or `micro-dollars`) so IEEE-754 floating-point rounding (`0.1 + 0.2 !== 0.3`) can never corrupt a balance:
 
-```mermaid
-erDiagram
-  ACCOUNT ||--o{ LEDGER_ENTRY : "records"
-  TRANSACTION ||--|{ LEDGER_ENTRY : "balances"
-  ACCOUNT {
-    uuid id PK
-    string code UK
-    string currency
-    bigint cached_balance_minor
-    bigint version
-  }
-  TRANSACTION {
-    uuid id PK
-    string idempotency_key UK
-    string kind
-    timestamp posted_at
-    uuid reverses_tx_id FK
-  }
-  LEDGER_ENTRY {
-    uuid id PK
-    uuid transaction_id FK
-    uuid account_id FK
-    bigint signed_amount_minor
-    bigint running_balance_minor
-  }
+```html preview title="Canonical Immutable Ledger Schema"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canonical Immutable Ledger Schema</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data Model · Mental Model</p>
+    <h1>Canonical Immutable Ledger Schema</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="01-double-entry-ledgers-wallets-poin-0-title 01-double-entry-ledgers-wallets-poin-0-desc">
+        <title id="01-double-entry-ledgers-wallets-poin-0-title">Canonical Immutable Ledger Schema</title>
+        <desc id="01-double-entry-ledgers-wallets-poin-0-desc">Data Model diagram for Canonical Immutable Ledger Schema illustrating relationships across ACCOUNT, LEDGER_ENTRY, TRANSACTION.</desc>
+        <defs>
+          <pattern id="01-double-entry-ledgers-wallets-poin-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="01-double-entry-ledgers-wallets-poin-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="01-double-entry-ledgers-wallets-poin-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="01-double-entry-ledgers-wallets-poin-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="01-double-entry-ledgers-wallets-poin-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#01-double-entry-ledgers-wallets-poin-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 240,122 H 252 Q 260,122 260,130 V 183 Q 260,191 268,191 H 332" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#01-double-entry-ledgers-wallets-poin-0-arrow)"/>
+        <path class="dd-line-muted" d="M 240,306 H 268 Q 276,306 276,298 V 245 Q 276,237 284,237 H 332" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#01-double-entry-ledgers-wallets-poin-0-arrow)"/>
+        <rect class="dd-mask" x="264" y="172" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="296" y="181" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">· RECORDS</text>
+        <rect class="dd-mask" x="48" y="48" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="48" y="48" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="48" y1="92" x2="240" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="63" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ENTITY</text>
+        <text class="dd-txt-ink" x="60" y="82" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">ACCOUNT</text>
+        <text class="dd-txt-ink" x="60" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid id PK</text>
+        <text class="dd-txt-ink" x="60" y="126" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">string code UK</text>
+        <text class="dd-txt-ink" x="60" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">string currency</text>
+        <text class="dd-txt-ink" x="60" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">bigint cached_balance_minor</text>
+        <text class="dd-txt-ink" x="60" y="180" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">bigint version</text>
+        <rect class="dd-mask" x="332" y="140" width="196" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="332" y="140" width="196" height="148" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="332" y1="184" x2="528" y2="184" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="344" y="155" fill="#bf4520" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ENTITY · ROOT</text>
+        <text class="dd-txt-ink" x="344" y="174" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">LEDGER_ENTRY</text>
+        <text class="dd-txt-ink" x="344" y="200" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid id PK</text>
+        <text class="dd-txt-ink" x="344" y="218" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid transaction_id FK</text>
+        <text class="dd-txt-ink" x="344" y="236" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid account_id FK</text>
+        <text class="dd-txt-ink" x="344" y="254" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">bigint signed_amount_minor</text>
+        <text class="dd-txt-ink" x="344" y="272" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">bigint running_balance_minor</text>
+        <rect class="dd-mask" x="48" y="232" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="48" y="232" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="48" y1="276" x2="240" y2="276" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="247" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ENTITY</text>
+        <text class="dd-txt-ink" x="60" y="266" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">TRANSACTION</text>
+        <text class="dd-txt-ink" x="60" y="292" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid id PK</text>
+        <text class="dd-txt-ink" x="60" y="310" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">string idempotency_key UK</text>
+        <text class="dd-txt-ink" x="60" y="328" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">string kind</text>
+        <text class="dd-txt-ink" x="60" y="346" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">timestamp posted_at</text>
+        <text class="dd-txt-ink" x="60" y="364" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uuid reverses_tx_id FK</text>
+        <line class="dd-rule" x1="40" y1="444" x2="920" y2="444" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="460" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="470" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="478" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Aggregate root</text>
+        <rect class="dd-box-backend" x="196" y="470" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="478" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Related entity</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---

@@ -48,51 +48,232 @@ section covers a text editor with undo/redo using the Command pattern.
 
 ## 2. Class Diagram
 
-```mermaid
-classDiagram
-    class FileSystemNode {
-        <<abstract>>
-        +str name
-        +Directory parent
-        +datetime created_at
-        +datetime modified_at
-        +str permissions
-        +get_path() str
-        +get_size()* int
-        +display(indent)* str
+```html preview title="Class Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class File {
-        -str _content
-        -int _size
-        +read() str
-        +write(content)
-        +get_size() int
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class Directory {
-        -Dict~str, FileSystemNode~ _children
-        +add_child(node)
-        +remove(name)
-        +get_child(name) FileSystemNode
-        +list() List~str~
-        +get_size() int
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class FileSystem {
-        +Directory root
-        +create_file(path, content)
-        +create_dir(path)
-        +read_file(path) str
-        +write_file(path, content)
-        +delete(path)
-        +list_dir(path) List~str~
-        +move(src, dst)
-        +search(criteria) List~FileSystemNode~
-        +resolve_path(path) FileSystemNode
-    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    FileSystemNode <|-- File
-    FileSystemNode <|-- Directory
-    Directory o-- FileSystemNode
-    FileSystem *-- Directory
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Interviews</p>
+    <h1>Class Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="07-lld-file-system-0-0-title 07-lld-file-system-0-0-desc">
+        <title id="07-lld-file-system-0-0-title">Class Diagram</title>
+        <desc id="07-lld-file-system-0-0-desc">UML Class diagram for 2. Class Diagram illustrating relationships across FileSystemNode, File, Directory, FileSystem.</desc>
+        <defs>
+          <pattern id="07-lld-file-system-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="07-lld-file-system-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="07-lld-file-system-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="07-lld-file-system-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="07-lld-file-system-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="07-lld-file-system-0-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="07-lld-file-system-0-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#07-lld-file-system-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 240,122 H 252 Q 260,122 260,130 V 412 Q 260,420 268,420 H 584 Q 592,420 592,412 V 284 Q 592,276 600,276 H 672" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#07-lld-file-system-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 572,198 H 600 Q 608,198 608,190 V 184 Q 608,176 616,176 H 672" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#07-lld-file-system-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 572,250 H 616 Q 624,250 624,242 V 234 Q 624,226 632,226 H 672" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#07-lld-file-system-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 240,316 H 268 Q 276,316 276,308 V 228 Q 276,220 284,220 H 332" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#07-lld-file-system-0-0-uml-dia)"/>
+        <rect class="dd-mask" x="672" y="120" width="192" height="212" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="672" y="120" width="192" height="212" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="672" y1="164" x2="864" y2="164" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="768" y="135" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="768" y="153" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FileSystemNode</text>
+        <text class="dd-txt-ink" x="684" y="180" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str name</text>
+        <text class="dd-txt-ink" x="684" y="198" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Directory parent</text>
+        <text class="dd-txt-ink" x="684" y="216" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+datetime created_at</text>
+        <text class="dd-txt-ink" x="684" y="234" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+datetime modified_at</text>
+        <text class="dd-txt-ink" x="684" y="252" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str permissions</text>
+        <line class="dd-rule" x1="672" y1="262" x2="864" y2="262" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="684" y="278" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_path() str</text>
+        <text class="dd-txt-ink" x="684" y="296" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_size()* int</text>
+        <text class="dd-txt-ink" x="684" y="314" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+display(indent)* str</text>
+        <rect class="dd-mask" x="48" y="48" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="48" y="48" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="48" y1="84" x2="240" y2="84" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="144" y="71" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">File</text>
+        <text class="dd-txt-ink" x="60" y="100" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">-str _content</text>
+        <text class="dd-txt-ink" x="60" y="118" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">-int _size</text>
+        <line class="dd-rule" x1="48" y1="128" x2="240" y2="128" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="60" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+read() str</text>
+        <text class="dd-txt-ink" x="60" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+write(content)</text>
+        <text class="dd-txt-ink" x="60" y="180" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_size() int</text>
+        <rect class="dd-mask" x="332" y="140" width="240" height="168" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="332" y="140" width="240" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="332" y1="176" x2="572" y2="176" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="452" y="163" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Directory</text>
+        <text class="dd-txt-ink" x="344" y="192" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">-Dict&lt;str, FileSystemNode&gt; _children</text>
+        <line class="dd-rule" x1="332" y1="202" x2="572" y2="202" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="344" y="218" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+add_child(node)</text>
+        <text class="dd-txt-ink" x="344" y="236" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+remove(name)</text>
+        <text class="dd-txt-ink" x="344" y="254" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_child(name) FileSystemNode</text>
+        <text class="dd-txt-ink" x="344" y="272" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+list() List&lt;str&gt;</text>
+        <text class="dd-txt-ink" x="344" y="290" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_size() int</text>
+        <rect class="dd-mask" x="48" y="232" width="192" height="168" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="48" y="232" width="192" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="48" y1="268" x2="240" y2="268" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="144" y="255" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FileSystem</text>
+        <text class="dd-txt-ink" x="60" y="284" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Directory root</text>
+        <line class="dd-rule" x1="48" y1="294" x2="240" y2="294" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="60" y="310" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+create_file(path, content)</text>
+        <text class="dd-txt-ink" x="60" y="328" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+create_dir(path)</text>
+        <text class="dd-txt-ink" x="60" y="346" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+read_file(path) str</text>
+        <text class="dd-txt-ink" x="60" y="364" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+write_file(path, content)</text>
+        <text class="dd-txt-ink" x="60" y="382" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+delete(path)</text>
+        <line class="dd-rule" x1="40" y1="484" x2="920" y2="484" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="510" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="518" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="510" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="518" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---

@@ -19,34 +19,613 @@ B2B SaaS 从自助订阅迈向大客户销售（年客单价 $50,000–$5,000,00
 
 ### 1. 线索到回款（Lead-to-Cash）与 PQL 全生命周期
 
-```mermaid
-flowchart TD
-    subgraph Acquisition["1. 线索捕获与瀑布流富化"]
-        In["官网表单 / 工作区注册"] --> Enrich["异步瀑布流富化<br/>(Clearbit / ZoomInfo)"]
-        Usage["产品用量遥测<br/>(数仓 / Reverse ETL)"] --> PQL["PQL 评分引擎<br/>(席位增速与门禁触发)"]
-    end
+```html preview title="线索到回款（Lead-to-Cash）与 PQL 全生命周期"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>线索到回款（Lead-to-Cash）与 PQL 全生命周期</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 4480ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    subgraph Matching["2. L2A 集团层级匹配与路由"]
-        Enrich --> L2A["线索到客户 (L2A) 匹配<br/>(域名 + D&B 邓白氏母子公司树)"]
-        PQL --> L2A
-        L2A --> Route["销售辖区与加权轮询<br/>(15 分钟 Speed-to-Lead SLA)"]
-    end
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
 
-    subgraph CPQEngine["3. 商机推进与企业级 CPQ"]
-        Route --> Opp["CRM 商机推进<br/>(需求探索 -> 技术赢单)"]
-        Opp --> Quote["CPQ 报价构建器<br/>(SKU 捆绑、MDQ 阶梯、Co-Term 折算)"]
-        Quote --> Matrix{"多维审批矩阵<br/>(折扣 / 账期 / 法务)"}
-        Matrix -->|"<= 15% 且 Net-30"| Auto["自动批准"]
-        Matrix -->|"> 15% 或非标条款"| Desk["Deal Desk + 销售 VP + 法务 + CFO"]
-        Desk --> Auto
-    end
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
 
-    subgraph Fulfillment["4. 电子签、履约开通与回款"]
-        Auto --> ESign["电子签名签署<br/>(DocuSign / Ironclad)"]
-        ESign --> ClosedWon["Closed-Won 正式订单事件"]
-        ClosedWon --> Prov["权益下发<br/>(席位上限、Feature Flags)"]
-        ClosedWon --> Bill["计费与 ERP 同步<br/>(发票、确收、佣金拆账)"]
-    end
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="8" data-step-current="8" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Architecture · Product Growth</p>
+    <h1>线索到回款（Lead-to-Cash）与 PQL 全生命周期</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 2120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="39-crm-revops-cpq-0-0-title 39-crm-revops-cpq-0-0-desc">
+        <title id="39-crm-revops-cpq-0-0-title">线索到回款（Lead-to-Cash）与 PQL 全生命周期</title>
+        <desc id="39-crm-revops-cpq-0-0-desc">1. 线索到回款（Lead-to-Cash）与 PQL 全生命周期：Architecture图，展示 官网表单 / 工作区注册, 异步瀑布流富化 (Clearbit / ZoomInfo), 产品用量遥测 (数仓 / Reverse ETL), PQL 评分引擎 (席位增速与门禁触发) 等关键节点 之间的关系与流转。</desc>
+        <defs>
+          <pattern id="39-crm-revops-cpq-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="39-crm-revops-cpq-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="39-crm-revops-cpq-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="39-crm-revops-cpq-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="39-crm-revops-cpq-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#39-crm-revops-cpq-0-0-dots)" opacity="0.55"/>
+        <rect class="dd-zone" x="256" y="48" width="428" height="284" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="5,4"/>
+        <rect class="dd-mask" x="268" y="52" width="156" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="346" y="63" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">1. 线索捕获与瀑布流富化</text>
+        <rect class="dd-zone" x="340" y="408" width="260" height="268" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="5,4"/>
+        <rect class="dd-mask" x="352" y="412" width="156" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="430" y="423" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">2. L2A 集团层级匹配与…</text>
+        <rect class="dd-zone" x="340" y="736" width="260" height="812" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="5,4"/>
+        <rect class="dd-mask" x="352" y="740" width="164" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="434" y="751" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">3. 商机推进与企业级 CPQ</text>
+        <rect class="dd-zone" x="240" y="1608" width="460" height="444" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="5,4"/>
+        <rect class="dd-mask" x="252" y="1612" width="164" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="334" y="1623" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">4. 电子签、履约开通与回…</text>
+        <path class="dd-line-muted" d="M 356,132 V 167 Q 356,172 361,172 H 361 Q 366,172 366,177 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 580,136 V 188 H 576 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 370,316 V 344 Q 370,352 378,352 H 429 Q 437,352 437,360 V 436" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 572,316 V 360 Q 572,368 564,368 H 515 Q 507,368 507,376 V 436" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 472,496 V 529 Q 472,532 469,532 H 469 Q 466,532 466,535 V 600" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 478,660 V 696 H 482 V 764" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 462,824 V 854 Q 462,860 468,860 H 469 Q 475,860 475,866 V 928" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-accent" d="M 469,1004 V 1040 H 472 V 1108" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#39-crm-revops-cpq-0-0-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 498,1180 V 1208 Q 498,1216 506,1216 H 712 Q 720,1216 720,1224 V 1384 Q 720,1392 712,1392 H 501 Q 493,1392 493,1400 V 1476" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 446,1180 V 1226 Q 446,1232 452,1232 H 452 Q 458,1232 458,1238 V 1300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 470,1356 V 1400 Q 470,1408 462,1408 H 459 Q 451,1408 451,1416 V 1476" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 472,1532 V 1568 H 470 V 1636" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 470,1696 V 1800" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 431,1856 V 1884 Q 431,1892 423,1892 H 370 Q 362,1892 362,1900 V 1976" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path class="dd-line-muted" d="M 489,1856 V 1900 Q 489,1908 497,1908 H 590 Q 598,1908 598,1916 V 1976" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#39-crm-revops-cpq-0-0-arrow)"/>
+        <path data-motion-item data-step="5" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 469,1004 V 1040 H 472 V 1108"/>
+        <rect class="dd-mask" x="542" y="1371" width="128" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="606" y="1382" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">&lt;= 15% 且 Net-30</text>
+        <rect class="dd-mask" x="466" y="1259" width="116" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="524" y="1270" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">&gt; 15% 或非标条款</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: 官网表单 / 工作区注册, 异步瀑布流富化, 产品用量遥测">
+          <rect class="dd-mask" x="272" y="76" width="168" height="56" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="272" y="76" width="168" height="56" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="356" y="108" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">官网表单 / 工作区注册</text>
+          <rect class="dd-mask" x="288" y="256" width="156" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-optional" x="288" y="256" width="156" height="60" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text class="dd-txt-ink" x="366" y="282" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">异步瀑布流富化</text>
+          <text class="dd-txt-muted" x="366" y="300" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(Clearbit / ZoomInfo)</text>
+          <rect class="dd-mask" x="492" y="76" width="176" height="60" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="492" y="76" width="176" height="60" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="580" y="101" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">产品用量遥测</text>
+          <text class="dd-txt-muted" x="580" y="119" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(数仓 / Reverse ETL)</text>
+          <rect class="dd-mask" x="496" y="256" width="160" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="496" y="256" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="576" y="281" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">PQL 评分引擎</text>
+          <text class="dd-txt-muted" x="576" y="299" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(席位增速与门禁触发)</text>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: 线索到客户 (L2A) 匹配">
+          <rect class="dd-mask" x="360" y="436" width="224" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="360" y="436" width="224" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="472" y="461" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">线索到客户 (L2A) 匹配</text>
+          <text class="dd-txt-muted" x="472" y="479" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(域名 + D&amp;B 邓白氏母子公司树)</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: 销售辖区与加权轮询, CRM 商机推进">
+          <rect class="dd-mask" x="356" y="600" width="228" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="356" y="600" width="228" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="470" y="625" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">销售辖区与加权轮询</text>
+          <text class="dd-txt-muted" x="470" y="643" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(15 分钟 Speed-to-Lead SLA)</text>
+          <rect class="dd-mask" x="384" y="764" width="176" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="384" y="764" width="176" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="472" y="789" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">CRM 商机推进</text>
+          <text class="dd-txt-muted" x="472" y="807" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(需求探索 -&gt; 技术赢单)</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: CPQ 报价构建器">
+          <rect class="dd-mask" x="360" y="928" width="224" height="76" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="360" y="928" width="224" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="472" y="954" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">CPQ 报价构建器</text>
+          <text class="dd-txt-muted" x="472" y="972" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(SKU 捆绑、MDQ 阶梯、Co-Term</text>
+          <text class="dd-txt-muted" x="472" y="987" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">折算)</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: 多维审批矩阵, Deal Desk + 销售 VP + 法务 + CFO">
+          <rect class="dd-mask" x="388" y="1108" width="168" height="72" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="388" y="1108" width="168" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="396" y="1114" width="40" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="416" y="1123" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECIDE</text>
+          <text class="dd-txt-ink" x="472" y="1146" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">多维审批矩阵</text>
+          <text class="dd-txt-muted" x="472" y="1164" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(折扣 / 账期 / 法务)</text>
+          <rect class="dd-mask" x="356" y="1300" width="228" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="356" y="1300" width="228" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="470" y="1325" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Deal Desk + 销售 VP + 法务 +</text>
+          <text class="dd-txt-ink" x="470" y="1340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CFO</text>
+        </g>
+        <g data-motion-item data-step="6" aria-label="Stage 6: 自动批准">
+          <rect class="dd-mask" x="404" y="1476" width="136" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="404" y="1476" width="136" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="472" y="1508" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">自动批准</text>
+        </g>
+        <g data-motion-item data-step="7" aria-label="Stage 7: 电子签名签署, Closed-Won 正式订单事件">
+          <rect class="dd-mask" x="392" y="1636" width="156" height="60" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="392" y="1636" width="156" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="470" y="1662" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">电子签名签署</text>
+          <text class="dd-txt-muted" x="470" y="1680" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(DocuSign / Ironclad)</text>
+          <rect class="dd-mask" x="376" y="1800" width="188" height="56" rx="6" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="376" y="1800" width="188" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="470" y="1832" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">Closed-Won 正式订单事件</text>
+        </g>
+        <g data-motion-item data-step="8" aria-label="Stage 8: 权益下发, 计费与 ERP 同步">
+          <rect class="dd-mask" x="256" y="1976" width="204" height="60" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="256" y="1976" width="204" height="60" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="358" y="2001" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">权益下发</text>
+          <text class="dd-txt-muted" x="358" y="2019" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(席位上限、Feature Flags)</text>
+          <rect class="dd-mask" x="512" y="1976" width="172" height="60" rx="20" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="512" y="1976" width="172" height="60" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text class="dd-txt-ink" x="598" y="2001" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">计费与 ERP 同步</text>
+          <text class="dd-txt-muted" x="598" y="2019" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">(发票、确收、佣金拆账)</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="2068" x2="920" y2="2068" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="2084" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-backend" x="40" y="2096" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="2104" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+        <rect class="dd-box-optional" x="155" y="2096" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text class="dd-txt-muted" x="175" y="2104" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Async / optional</text>
+        <rect class="dd-box-focal" x="280" y="2096" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="300" y="2104" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>8</span> of 8</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 ### 2. 线索捕获与多源瀑布流富化（Waterfall Enrichment）
@@ -108,20 +687,229 @@ flowchart TD
 
 企业常签署按年递增的 **多维分段报价（MDQ Ramp Deal）**，并在期中发起与主合同同日到期的 **共期增购（Co-Termed Amendment）**。
 
-```mermaid
-gantt
-    title 3 年期企业阶梯递增合同 (MDQ Ramp) + 第 18 个月期中增购共期对齐 (Co-Term)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %Y-%m
+```html preview title="3 年期企业阶梯递增合同 (MDQ Ramp) 与期中增购共期对齐"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 年期企业阶梯递增合同 (MDQ Ramp) 与期中增购共期对齐</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    section 主合同阶梯 (Master Ramp)
-    第 1 年: 100 席位 @ $1,200/年 ($120k)      :active, y1, 2025-01-01, 2025-12-31
-    第 2 年: 250 席位 @ $1,140/年 ($285k)      :active, y2, 2026-01-01, 2026-12-31
-    第 3 年: 500 席位 @ $1,080/年 ($540k)      :active, y3, 2027-01-01, 2027-12-31
-
-    section 期中增购修正单 (Amendment)
-    期中增购: +100 席位 (第 2 年按 184/365 天折算) :crit, add2, 2026-07-01, 2026-12-31
-    增购延续至第 3 年 (+100 席位 @ $1,080/年)      :crit, add3, 2027-01-01, 2027-12-31
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 12px/1.4 var(--font-sans-cjk); letter-spacing: normal; text-transform: none;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 980px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">REVOPS · CPQ 阶梯合同与共期对齐</p>
+    <h1>3 年期企业阶梯递增合同 (MDQ Ramp) 与期中增购共期对齐</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 980 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mdq-ramp-coterm-gantt-title mdq-ramp-coterm-gantt-desc">
+        <title id="mdq-ramp-coterm-gantt-title">3 年期企业阶梯递增合同 (MDQ Ramp) 与期中增购共期对齐</title>
+        <desc id="mdq-ramp-coterm-gantt-desc">Gantt timeline showing 3-year master ramp seats (100, 250, 500) aligned with an M18 +100-seat co-termed amendment prorated over 184/365 days in Year 2 and carried through Year 3.</desc>
+        <defs>
+          <pattern id="mdq-ramp-coterm-gantt-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="mdq-ramp-coterm-gantt-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="mdq-ramp-coterm-gantt-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="mdq-ramp-coterm-gantt-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="mdq-ramp-coterm-gantt-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#mdq-ramp-coterm-gantt-dots)" opacity="0.55"/>
+        <rect class="dd-zone" x="16" y="64" width="948" height="152" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect class="dd-mask" x="28" y="68" width="180" height="20" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="36" y="82" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">主合同阶梯 · Master Ramp</text>
+        <rect class="dd-zone" x="16" y="228" width="948" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect class="dd-mask" x="28" y="232" width="244" height="20" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="36" y="246" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">期中增购修正单 · Co-Term Amendment</text>
+        <line class="dd-rule" x1="16" y1="52" x2="964" y2="52" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-soft" x="28" y="42" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">合同阶段与席位</text>
+        <line class="dd-rule" x1="276" y1="52" x2="276" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="276" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2025-01</text>
+        <line class="dd-rule" x1="388" y1="52" x2="388" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="388" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2025-07</text>
+        <line class="dd-rule" x1="500" y1="52" x2="500" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="500" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026-01</text>
+        <line class="dd-line-accent" x1="612" y1="52" x2="612" y2="340" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text class="dd-txt-accent" x="612" y="42" fill="#bf4520" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026-07</text>
+        <line class="dd-rule" x1="724" y1="52" x2="724" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="724" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2027-01</text>
+        <line class="dd-rule" x1="836" y1="52" x2="836" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-soft" x="836" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2027-07</text>
+        <line class="dd-rule" x1="948" y1="52" x2="948" y2="340" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="4,3"/>
+        <text class="dd-txt-soft" x="948" y="42" fill="#5a6580" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2027-12</text>
+        <rect class="dd-mask" x="566" y="8" width="92" height="20" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="612" y="22" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="middle">M18 增购起算</text>
+        <rect class="dd-mask" x="888" y="8" width="60" height="20" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-muted" x="942" y="22" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif" text-anchor="end">共期到期</text>
+        <text class="dd-txt-ink" x="28" y="112" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">第 1 年 · 100 席位</text>
+        <text class="dd-txt-soft" x="28" y="126" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">$1,200 / seat / yr</text>
+        <rect class="dd-mask" x="276" y="104" width="224" height="24" rx="4" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="276" y="104" width="224" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.2"/>
+        <text class="dd-txt-ink" x="388" y="120" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100 seats · $120k</text>
+        <text class="dd-txt-ink" x="28" y="152" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">第 2 年 · 250 席位</text>
+        <text class="dd-txt-soft" x="28" y="166" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">$1,140 / seat / yr</text>
+        <rect class="dd-mask" x="500" y="144" width="224" height="24" rx="4" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="500" y="144" width="224" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.2"/>
+        <text class="dd-txt-ink" x="612" y="160" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">250 seats · $285k</text>
+        <text class="dd-txt-ink" x="28" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">第 3 年 · 500 席位</text>
+        <text class="dd-txt-soft" x="28" y="206" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">$1,080 / seat / yr</text>
+        <rect class="dd-mask" x="724" y="184" width="224" height="24" rx="4" fill="#f5f5f5"/>
+        <rect class="dd-box-store" x="724" y="184" width="224" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.2"/>
+        <text class="dd-txt-ink" x="836" y="200" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">500 seats · $540k</text>
+        <text class="dd-txt-ink" x="28" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">期中增购 · +100 席位</text>
+        <text class="dd-txt-soft" x="28" y="290" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">184/365d prorated</text>
+        <rect class="dd-mask" x="612" y="268" width="112" height="24" rx="4" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="612" y="268" width="112" height="24" rx="4" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <text class="dd-txt-accent" x="668" y="284" fill="#bf4520" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+100 · 184d</text>
+        <text class="dd-txt-ink" x="28" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">增购延续 · +100 席位</text>
+        <text class="dd-txt-soft" x="28" y="330" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">$1,080 / seat / yr</text>
+        <rect class="dd-mask" x="724" y="308" width="224" height="24" rx="4" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="724" y="308" width="224" height="24" rx="4" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <text class="dd-txt-accent" x="836" y="324" fill="#bf4520" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+100 seats · $108k</text>
+        <line class="dd-rule" x1="16" y1="356" x2="964" y2="356" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-soft" x="20" y="382" fill="#5a6580" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect class="dd-box-store" x="92" y="372" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text class="dd-txt-muted" x="116" y="382" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">主合同阶梯 (Master Ramp)</text>
+        <rect class="dd-box-focal" x="308" y="372" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="332" y="382" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">期中增购共期 (Co-Term Amendment)</text>
+        <line class="dd-line-accent" x1="580" y1="378" x2="600" y2="378" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text class="dd-txt-muted" x="608" y="382" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif">M18 折算基准线 (2026-07-01)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 - **主合同阶梯指标**：第 1 年（`2025`）：$100 \times \$1,200 = \$120,000$；第 2 年（`2026`）：$250 \times \$1,140 = \$285,000$；第 3 年（`2027`）：$500 \times \$1,080 = \$540,000$。**TCV**：$\$945,000$ | **年均 ACV**：$\$315,000/\text{年}$ | **Exit ARR**：$\$540,000$。

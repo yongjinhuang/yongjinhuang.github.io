@@ -60,94 +60,846 @@ this problem a favorite for testing pattern knowledge in practice.
 
 ## 2. Class Diagram
 
-```mermaid
-classDiagram
-    class ATMState {
-        <<enumeration>>
-        IDLE
-        CARD_INSERTED
-        PIN_VALIDATED
-        TRANSACTION_SELECTED
+```html preview title="Class Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class TransactionType {
-        <<enumeration>>
-        WITHDRAWAL
-        DEPOSIT
-        BALANCE_INQUIRY
-        TRANSFER
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class Card {
-        +str card_number
-        +str account_id
-        +bool is_locked
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class BankService {
-        <<abstract>>
-        +validate_card(card_no)* bool
-        +verify_pin(card_no, pin)* bool
-        +get_balance(account_id)* int
-        +debit(account_id, amount)* bool
-        +credit(account_id, amount)* bool
-    }
-    class CashDispenser {
-        +Dict~int, int~ inventory
-        +dispense(amount) Dict~int, int~
-        +add_cash(denom, count)
-        +get_total() int
-    }
-    class Transaction {
-        <<abstract>>
-        +execute(context)*
-        +rollback(context)*
-    }
-    class WithdrawalTxn
-    class DepositTxn
-    class BalanceInquiryTxn
-    class TransferTxn
-    Transaction <|-- WithdrawalTxn
-    Transaction <|-- DepositTxn
-    Transaction <|-- BalanceInquiryTxn
-    Transaction <|-- TransferTxn
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    class TransactionHandler {
-        <<abstract>>
-        +TransactionHandler next_handler
-        +handle(context)*
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
     }
-    class ATM {
-        +ATMState state
-        +CashDispenser cash_dispenser
-        +BankService bank_service
-        +AuditLogger audit_logger
-        +insert_card(card)
-        +enter_pin(pin)
-        +select_transaction(txn_type)
-        +execute(params)
-        +cancel()
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
     }
-
-    ATM *-- CashDispenser
-    ATM --> BankService
-    ATM --> Transaction
-    ATM --> TransactionHandler
-    ATM --> Card
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Interviews</p>
+    <h1>Class Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 1220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="17-lld-atm-0-0-title 17-lld-atm-0-0-desc">
+        <title id="17-lld-atm-0-0-title">Class Diagram</title>
+        <desc id="17-lld-atm-0-0-desc">UML Class diagram for 2. Class Diagram illustrating relationships across ATMState, TransactionType, Card, BankService and 8 related components.</desc>
+        <defs>
+          <pattern id="17-lld-atm-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="17-lld-atm-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="17-lld-atm-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="17-lld-atm-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="17-lld-atm-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="17-lld-atm-0-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="17-lld-atm-0-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#17-lld-atm-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 656,140 V 192 Q 656,200 664,200 H 796 Q 804,200 804,208 V 900 Q 804,908 796,908 H 244 Q 236,908 236,916 V 1036" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 192,296 V 308 Q 192,316 200,316 H 812 Q 820,316 820,324 V 916 Q 820,924 812,924 H 274 Q 266,924 266,932 V 1036" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 424,296 V 324 Q 424,332 432,332 H 798 a 6,6 0 0,1 12,0 H 828 Q 836,332 836,340 V 932 Q 836,940 828,940 H 304 Q 296,940 296,948 V 1036" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 660,296 V 340 Q 660,348 668,348 H 798 a 6,6 0 0,1 12,0 H 814 a 6,6 0 0,1 12,0 H 844 Q 852,348 852,356 V 948 Q 852,956 844,956 H 334 Q 326,956 326,964 V 1036" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 428,612 V 624 Q 428,632 436,632 H 668 Q 676,632 676,640 V 748" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 397,612 V 640 Q 397,648 405,648 H 408 Q 416,648 416,656 V 740" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 459,612 V 656 Q 459,664 467,664 H 670 a 6,6 0 0,1 12,0 H 798 a 6,6 0 0,1 12,0 H 814 a 6,6 0 0,1 12,0 H 830 a 6,6 0 0,1 12,0 H 860 Q 868,664 868,672 V 964 Q 868,972 860,972 H 364 Q 356,972 356,980 V 1036" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 491,612 V 672 Q 491,680 499,680 H 670 a 6,6 0 0,1 12,0 H 798 a 6,6 0 0,1 12,0 H 814 a 6,6 0 0,1 12,0 H 830 a 6,6 0 0,1 12,0 H 846 a 6,6 0 0,1 12,0 H 876 Q 884,680 884,688 V 980 Q 884,988 876,988 H 548 Q 540,988 540,996 V 1032" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 365,612 V 688 Q 365,696 357,696 H 176 Q 168,696 168,704 V 764" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#17-lld-atm-0-0-arrow-open)"/>
+        <rect class="dd-mask" x="96" y="48" width="192" height="132" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="96" y="48" width="192" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="96" y1="92" x2="288" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="192" y="63" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="192" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ATMState</text>
+        <text class="dd-txt-ink" x="108" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">IDLE</text>
+        <text class="dd-txt-ink" x="108" y="126" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CARD_INSERTED</text>
+        <text class="dd-txt-ink" x="108" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">PIN_VALIDATED</text>
+        <text class="dd-txt-ink" x="108" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">TRANSACTION_SELECTED</text>
+        <rect class="dd-mask" x="328" y="48" width="192" height="132" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="328" y="48" width="192" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="328" y1="92" x2="520" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="424" y="63" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="424" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TransactionType</text>
+        <text class="dd-txt-ink" x="340" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">WITHDRAWAL</text>
+        <text class="dd-txt-ink" x="340" y="126" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">DEPOSIT</text>
+        <text class="dd-txt-ink" x="340" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">BALANCE_INQUIRY</text>
+        <text class="dd-txt-ink" x="340" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">TRANSFER</text>
+        <rect class="dd-mask" x="72" y="764" width="192" height="104" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="72" y="764" width="192" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="72" y1="800" x2="264" y2="800" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="168" y="787" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card</text>
+        <text class="dd-txt-ink" x="84" y="816" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str card_number</text>
+        <text class="dd-txt-ink" x="84" y="834" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str account_id</text>
+        <text class="dd-txt-ink" x="84" y="852" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+bool is_locked</text>
+        <rect class="dd-mask" x="304" y="740" width="224" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="304" y="740" width="224" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="304" y1="784" x2="528" y2="784" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="416" y="755" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="416" y="773" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BankService</text>
+        <text class="dd-txt-ink" x="316" y="800" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+validate_card(card_no)* bool</text>
+        <text class="dd-txt-ink" x="316" y="818" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+verify_pin(card_no, pin)* bool</text>
+        <text class="dd-txt-ink" x="316" y="836" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_balance(account_id)* int</text>
+        <text class="dd-txt-ink" x="316" y="854" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+debit(account_id, amount)* bool</text>
+        <text class="dd-txt-ink" x="316" y="872" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+credit(account_id, amount)* bool</text>
+        <rect class="dd-mask" x="568" y="748" width="216" height="132" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="568" y="748" width="216" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="568" y1="784" x2="784" y2="784" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="676" y="771" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CashDispenser</text>
+        <text class="dd-txt-ink" x="580" y="800" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Dict&lt;int, int&gt; inventory</text>
+        <line class="dd-rule" x1="568" y1="810" x2="784" y2="810" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="580" y="826" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+dispense(amount) Dict&lt;int, int&gt;</text>
+        <text class="dd-txt-ink" x="580" y="844" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+add_cash(denom, count)</text>
+        <text class="dd-txt-ink" x="580" y="862" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_total() int</text>
+        <rect class="dd-mask" x="200" y="1036" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="200" y="1036" width="192" height="96" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="200" y1="1080" x2="392" y2="1080" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="296" y="1051" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="296" y="1069" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Transaction</text>
+        <text class="dd-txt-ink" x="212" y="1096" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+execute(context)*</text>
+        <text class="dd-txt-ink" x="212" y="1114" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+rollback(context)*</text>
+        <rect class="dd-mask" x="560" y="88" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="560" y="88" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="560" y1="124" x2="752" y2="124" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="656" y="111" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WithdrawalTxn</text>
+        <rect class="dd-mask" x="96" y="244" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="96" y="244" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="96" y1="280" x2="288" y2="280" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="192" y="267" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">DepositTxn</text>
+        <rect class="dd-mask" x="328" y="244" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="328" y="244" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="328" y1="280" x2="520" y2="280" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="424" y="267" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BalanceInquiryTxn</text>
+        <rect class="dd-mask" x="560" y="244" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="560" y="244" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="560" y1="280" x2="752" y2="280" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="656" y="267" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TransferTxn</text>
+        <rect class="dd-mask" x="432" y="1032" width="216" height="104" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="432" y="1032" width="216" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="432" y1="1076" x2="648" y2="1076" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="540" y="1047" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="540" y="1065" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TransactionHandler</text>
+        <text class="dd-txt-ink" x="444" y="1092" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+TransactionHandler next_handler</text>
+        <line class="dd-rule" x1="432" y1="1102" x2="648" y2="1102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="444" y="1118" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+handle(context)*</text>
+        <rect class="dd-mask" x="328" y="392" width="200" height="220" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="328" y="392" width="200" height="220" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="328" y1="428" x2="528" y2="428" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="428" y="415" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ATM</text>
+        <text class="dd-txt-ink" x="340" y="444" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ATMState state</text>
+        <text class="dd-txt-ink" x="340" y="462" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+CashDispenser cash_dispenser</text>
+        <text class="dd-txt-ink" x="340" y="480" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+BankService bank_service</text>
+        <text class="dd-txt-ink" x="340" y="498" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+AuditLogger audit_logger</text>
+        <line class="dd-rule" x1="328" y1="508" x2="528" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="340" y="524" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+insert_card(card)</text>
+        <text class="dd-txt-ink" x="340" y="542" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+enter_pin(pin)</text>
+        <text class="dd-txt-ink" x="340" y="560" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+select_transaction(txn_type)</text>
+        <text class="dd-txt-ink" x="340" y="578" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+execute(params)</text>
+        <text class="dd-txt-ink" x="340" y="596" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+cancel()</text>
+        <line class="dd-rule" x1="40" y1="1168" x2="920" y2="1168" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="1184" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="1194" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="1202" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="1194" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="1202" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---
 
 ## 3. State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> IDLE
-    IDLE --> CARD_INSERTED : insert_card()
-    CARD_INSERTED --> IDLE : cancel()
-    CARD_INSERTED --> CARD_LOCKED : 3 PIN failures
-    CARD_LOCKED --> IDLE : eject card
-    CARD_INSERTED --> PIN_VALIDATED : enter_pin() (valid)
-    PIN_VALIDATED --> IDLE : cancel()
-    PIN_VALIDATED --> TXN_SELECTED : select_transaction()
-    TXN_SELECTED --> IDLE : cancel() / execute_transaction() complete
+```html preview title="State Machine"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Machine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+      --motion-fast: 160ms;
+      --motion-step: 420ms;
+      --motion-hold: 560ms;
+      --motion-total: 2800ms;
+      --motion-ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px 18px;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-sans);
+    }
+    [data-motion-root] {
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+
+    .motion-ready [data-motion-item] {
+      opacity: .14;
+      transform: translateY(6px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+    .draw-path {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-width: 2.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      pointer-events: none;
+    }
+    .motion-ready .draw-path.is-visible {
+      animation: draw-path var(--motion-step) linear forwards;
+    }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border: 1px solid var(--color-rule-solid);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-card);
+      font: 600 11.5px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .42; }
+    .keyboard-help {
+      color: var(--color-soft);
+      font: 400 10.5px/1.4 var(--font-mono);
+      margin-left: 4px;
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    noscript p {
+      margin: 10px 0 0;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-motion-root data-motion-mode="reveal" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">State Machine · Interviews</p>
+    <h1>State Machine</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 804" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="17-lld-atm-1-1-title 17-lld-atm-1-1-desc">
+        <title id="17-lld-atm-1-1-title">State Machine</title>
+        <desc id="17-lld-atm-1-1-desc">State Machine diagram for 3. State Machine illustrating relationships across [start], IDLE, CARD_INSERTED, CARD_LOCKED and 2 related components.</desc>
+        <defs>
+          <pattern id="17-lld-atm-1-1-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="17-lld-atm-1-1-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="17-lld-atm-1-1-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="17-lld-atm-1-1-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="17-lld-atm-1-1-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#17-lld-atm-1-1-dots)" opacity="0.55"/>
+        <path class="dd-line-accent" d="M 516,64 V 76 Q 516,84 524,84 H 555 Q 563,84 563,92 V 192" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#17-lld-atm-1-1-arrow-accent)"/>
+        <path class="dd-line-muted" d="M 520,256 V 268 Q 520,276 528,276 H 535 Q 543,276 543,284 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 497,336 V 300 Q 497,292 489,292 H 332 Q 324,292 324,284 V 108 Q 324,100 332,100 H 461 Q 469,100 469,108 V 192" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 489,400 V 412 Q 489,420 481,420 H 451 Q 443,420 443,428 V 512" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 397,512 V 444 Q 397,436 389,436 H 316 Q 308,436 308,428 V 124 Q 308,116 316,116 H 318 a 6,6 0 0,1 12,0 H 463 a 6,6 0 0,1 12,0 H 485 Q 493,116 493,124 V 192" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 535,400 V 444 Q 535,452 543,452 H 627 Q 635,452 635,460 V 512" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 589,512 V 476 Q 589,468 581,468 H 449 a 6,6 0 0,0 -12,0 H 403 a 6,6 0 0,0 -12,0 H 300 Q 292,468 292,460 V 140 Q 292,132 300,132 H 302 a 6,6 0 0,1 12,0 H 318 a 6,6 0 0,1 12,0 H 463 a 6,6 0 0,1 12,0 H 487 a 6,6 0 0,1 12,0 H 508 Q 516,132 516,140 V 192" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 612,576 V 588 Q 612,596 604,596 H 555 Q 547,596 547,604 V 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path class="dd-line-muted" d="M 501,656 V 620 Q 501,612 493,612 H 284 Q 276,612 276,604 V 156 Q 276,148 284,148 H 286 a 6,6 0 0,1 12,0 H 302 a 6,6 0 0,1 12,0 H 318 a 6,6 0 0,1 12,0 H 463 a 6,6 0 0,1 12,0 H 487 a 6,6 0 0,1 12,0 H 510 a 6,6 0 0,1 12,0 H 531 Q 539,148 539,156 V 192" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#17-lld-atm-1-1-arrow)"/>
+        <path data-motion-item data-step="2" data-motion-decorative aria-hidden="true" focusable="false" pathLength="1" class="draw-path" d="M 516,64 V 76 Q 516,84 524,84 H 555 Q 563,84 563,92 V 192"/>
+        <rect class="dd-mask" x="551" y="300" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="593" y="309" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INSERT_CARD()</text>
+        <rect class="dd-mask" x="332" y="190" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="360" y="199" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CANCEL()</text>
+        <rect class="dd-mask" x="451" y="460" width="92" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="497" y="469" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3 PIN FAILURES</text>
+        <rect class="dd-mask" x="316" y="270" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="350" y="279" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EJECT CARD</text>
+        <rect class="dd-mask" x="535" y="433" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="585" y="442" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ENTER_PIN() (VA…</text>
+        <rect class="dd-mask" x="300" y="294" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="328" y="303" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CANCEL()</text>
+        <rect class="dd-mask" x="540" y="603" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="580" y="612" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SELECT_TXN()</text>
+        <rect class="dd-mask" x="284" y="374" width="100" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-soft" x="334" y="383" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CANCEL() / EXEC…</text>
+        <g data-motion-item data-step="1" aria-label="Stage 1: Transition">
+          <circle class="dd-filled-dia" cx="516" cy="56" r="6" fill="#2d3142"/>
+        </g>
+        <g data-motion-item data-step="2" aria-label="Stage 2: IDLE">
+          <rect class="dd-mask" x="440" y="192" width="152" height="64" rx="8" fill="#f5f5f5"/>
+          <rect class="dd-box-focal" x="440" y="192" width="152" height="64" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <rect class="dd-tag-focal" x="448" y="198" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+          <text class="dd-txt-accent" x="466" y="207" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+          <text class="dd-txt-ink" x="516" y="235" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IDLE</text>
+          <text class="dd-wm-accent" x="584" y="250" fill="rgba(191,69,32,0.08)" font-size="28" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        </g>
+        <g data-motion-item data-step="3" aria-label="Stage 3: CARD_INSERTED">
+          <rect class="dd-mask" x="440" y="336" width="152" height="64" rx="8" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="440" y="336" width="152" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="448" y="342" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="466" y="351" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+          <text class="dd-txt-ink" x="516" y="379" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CARD_INSERTED</text>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Stage 4: CARD_LOCKED, PIN_VALIDATED">
+          <rect class="dd-mask" x="344" y="512" width="152" height="64" rx="8" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="344" y="512" width="152" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="352" y="518" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="370" y="527" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+          <text class="dd-txt-ink" x="420" y="555" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CARD_LOCKED</text>
+          <rect class="dd-mask" x="536" y="512" width="152" height="64" rx="8" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="536" y="512" width="152" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="544" y="518" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="562" y="527" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+          <text class="dd-txt-ink" x="612" y="555" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PIN_VALIDATED</text>
+        </g>
+        <g data-motion-item data-step="5" aria-label="Stage 5: TXN_SELECTED">
+          <rect class="dd-mask" x="440" y="656" width="152" height="64" rx="8" fill="#f5f5f5"/>
+          <rect class="dd-box-backend" x="440" y="656" width="152" height="64" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect class="dd-tag-ink" x="448" y="662" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.38)" stroke-width="0.8"/>
+          <text class="dd-txt-ink" x="466" y="671" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+          <text class="dd-txt-ink" x="516" y="699" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TXN_SELECTED</text>
+        </g>
+        <line class="dd-rule" x1="40" y1="752" x2="920" y2="752" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="768" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="780" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal / primary</text>
+        <rect class="dd-box-backend" x="160" y="780" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="180" y="788" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / step</text>
+      </svg>
+    </div>
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>5</span> of 5</span>
+    </div>
+    <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
 ```
 
 **Transitions:**

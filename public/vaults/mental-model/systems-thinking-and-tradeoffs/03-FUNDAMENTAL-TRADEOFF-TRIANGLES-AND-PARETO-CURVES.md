@@ -11,54 +11,215 @@ Junior debates ask which database, queue, or cache is "best." Staff engineers pe
 
 Most production systems do not even sit on that physical boundary yet; they languish inside the **sloppy interior**, burning CPU on N+1 queries, chatty serialization, or unindexed scans. Fixing accidental waste gives you a genuine free lunch—both latency and correctness improve at once—until you hit the **Pareto frontier**, where every gain on one axis forces a measurable tax on another.
 
-<figure>
-  <svg viewBox="0 0 760 270" width="100%" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <marker id="pf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
-      </marker>
-      <marker id="pf-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
-      </marker>
-    </defs>
+```html preview title="Optimization Inside the Interior vs. Trading Along the Frontier"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimization Inside the Interior vs. Trading Along the Frontier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    <path d="M 90 225 L 90 42 Q 335 45 485 120 Q 565 162 600 225 Z" fill="rgba(14,165,233,0.08)" stroke="none" />
-    <rect x="495" y="28" width="235" height="72" rx="10" fill="rgba(244,63,94,0.10)" stroke="#f43f5e" stroke-width="1.5" />
-    <text x="612" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#f43f5e">IMPOSSIBLE UTOPIA ZONE</text>
-    <text x="612" y="73" text-anchor="middle" font-size="11" fill="currentColor">Benchmarks that silently drop fsync,</text>
-    <text x="612" y="88" text-anchor="middle" font-size="11" fill="currentColor">quorum checks, or tail-latency bounds</text>
-
-    <line x1="90" y1="225" x2="670" y2="225" stroke="currentColor" stroke-width="1.8" marker-end="url(#pf-arrow)" />
-    <line x1="90" y1="225" x2="90" y2="26" stroke="currentColor" stroke-width="1.8" marker-end="url(#pf-arrow)" />
-    <text x="380" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Write Throughput &amp; Tail Latency Speed</text>
-    <text x="26" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Durability</text>
-    <text x="26" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">&amp; Freshness</text>
-
-    <path d="M 105 46 Q 355 50 492 126 Q 568 168 602 222" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" />
-    <text x="372" y="68" font-size="12" font-weight="700" fill="#0ea5e9">THE PARETO FRONTIER (Physics Boundary)</text>
-
-    <circle cx="220" cy="176" r="7" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2" />
-    <text x="220" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f59e0b">Sloppy Interior</text>
-    <text x="220" y="214" text-anchor="middle" font-size="10.5" fill="currentColor">(N+1 SQL, coarse locks)</text>
-
-    <line x1="228" y1="169" x2="388" y2="96" stroke="#10b981" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#pf-emerald)" />
-    <text x="292" y="122" font-size="11" font-weight="700" fill="#10b981">Move 1: Eliminate Waste (Free Lunch)</text>
-
-    <path d="M 332 76 Q 410 88 474 121" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" />
-    <polygon points="472.1,114.9 479,123.5 467.8,123.1" fill="#f59e0b" />
-    <text x="498" y="148" font-size="11" font-weight="700" fill="#f59e0b">Move 2: Trade Coordinates</text>
-
-    <circle cx="170" cy="54" r="6" fill="#8b5cf6" />
-    <text x="178" y="42" font-size="11" font-weight="700" fill="#8b5cf6">Sync Quorum Ledger</text>
-
-    <circle cx="402" cy="89" r="6" fill="#10b981" />
-    <text x="414" y="88" font-size="11" font-weight="700" fill="#10b981">Tuned PostgreSQL / LSM</text>
-
-    <circle cx="578" cy="194" r="6" fill="#0ea5e9" />
-    <text x="588" y="192" font-size="11" font-weight="700" fill="#0ea5e9">Ephemeral Edge / RAM</text>
-  </svg>
-  <figcaption>Figure 1 — Optimization inside the interior buys speed and safety together; once on the Pareto frontier, every step right trades away height.</figcaption>
-</figure>
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">CONSERVATION LAWS · PARETO FRONTIER</p>
+    <h1>Optimization Inside the Interior vs. Trading Along the Frontier</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pareto-frontier-tradeoffs-title pareto-frontier-tradeoffs-desc">
+        <title id="pareto-frontier-tradeoffs-title">Optimization Inside the Interior vs. Trading Along the Frontier</title>
+        <desc id="pareto-frontier-tradeoffs-desc">Tradeoff curve between durability/freshness and write throughput/tail-latency speed, distinguishing waste removal from frontier coordinate tradeoffs.</desc>
+        <defs>
+          <pattern id="pareto-frontier-tradeoffs-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="pareto-frontier-tradeoffs-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="pareto-frontier-tradeoffs-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="pareto-frontier-tradeoffs-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="pareto-frontier-tradeoffs-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#pareto-frontier-tradeoffs-dots)" opacity="0.55"/>
+        <path class="dd-zone" d="M 112 364 L 112 72 Q 368 76 520 168 Q 664 256 736 364 Z" fill="rgba(45,49,66,0.02)" stroke="none"/>
+        <line class="dd-rule" x1="112" y1="144" x2="948" y2="144" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="112" y1="216" x2="948" y2="216" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="112" y1="288" x2="948" y2="288" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="280" y1="48" x2="280" y2="364" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="448" y1="48" x2="448" y2="364" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="616" y1="48" x2="616" y2="364" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-rule" x1="784" y1="48" x2="784" y2="364" stroke="rgba(45,49,66,0.10)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line class="dd-line-muted" x1="112" y1="364" x2="944" y2="364" stroke="#2d3142" stroke-width="1.4" marker-end="url(#pareto-frontier-tradeoffs-arrow)"/>
+        <line class="dd-line-muted" x1="112" y1="364" x2="112" y2="44" stroke="#2d3142" stroke-width="1.4" marker-end="url(#pareto-frontier-tradeoffs-arrow)"/>
+        <text class="dd-txt-ink" x="528" y="392" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" font-weight="600" letter-spacing="0.16em" fill="#2d3142">WRITE THROUGHPUT &amp; TAIL LATENCY SPEED</text>
+        <text class="dd-txt-ink" x="44" y="204" text-anchor="middle" transform="rotate(-90 44 204)" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" font-weight="600" letter-spacing="0.16em" fill="#2d3142">DURABILITY &amp; FRESHNESS</text>
+        <path class="dd-line-accent" d="M 136 72 Q 372 76 520 168 Q 664 256 732 356" fill="none" stroke="#bf4520" stroke-width="2.4" stroke-linecap="round"/>
+        <text class="dd-txt-accent" x="436" y="100" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" font-weight="600" letter-spacing="0.14em" fill="#bf4520">THE PARETO FRONTIER (PHYSICS BOUNDARY)</text>
+        <path class="dd-line-link" d="M 248 280 L 248 160 Q 248 152 256 152 L 472 152" fill="none" stroke="#2e5aa8" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#pareto-frontier-tradeoffs-arrow-link)"/>
+        <rect class="dd-mask" x="260" y="132" width="192" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-link" x="264" y="141" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#2e5aa8">MOVE 1: PURGE WASTE (FREE LUNCH)</text>
+        <path class="dd-line-accent" d="M 508 172 Q 604 224 684 304" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#pareto-frontier-tradeoffs-arrow-accent)"/>
+        <rect class="dd-mask" x="436" y="252" width="144" height="12" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="440" y="261" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.08em" fill="#bf4520">MOVE 2: TRADE COORDINATES</text>
+        <rect class="dd-mask" x="644" y="40" width="308" height="80" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-security" x="644" y="40" width="308" height="80" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <text class="dd-txt-accent" x="660" y="62" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" font-weight="600" letter-spacing="0.14em" fill="#bf4520">IMPOSSIBLE UTOPIA ZONE</text>
+        <text class="dd-txt-ink" x="660" y="84" font-family="'Geist', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#2d3142">Benchmarks silently dropping fsync,</text>
+        <text class="dd-txt-muted" x="660" y="102" font-family="'Geist', system-ui, sans-serif" font-size="11" fill="#4f5d75">quorum checks, or tail-latency bounds</text>
+        <circle class="dd-box-input" cx="248" cy="288" r="6" fill="rgba(79,93,117,0.10)" stroke="#2d3142" stroke-width="1.6"/>
+        <text class="dd-txt-ink" x="248" y="312" text-anchor="middle" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Sloppy Interior</text>
+        <text class="dd-txt-muted" x="248" y="328" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">N+1 SQL · coarse locks · unindexed scans</text>
+        <circle class="dd-box-backend" cx="208" cy="76" r="5.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.8"/>
+        <text class="dd-txt-ink" x="208" y="54" text-anchor="middle" font-family="'Geist', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#2d3142">Sync Quorum Ledger</text>
+        <circle class="dd-box-focal" cx="488" cy="152" r="6.5" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="2"/>
+        <text class="dd-txt-ink" x="504" y="146" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Tuned PostgreSQL / LSM</text>
+        <text class="dd-txt-muted" x="504" y="162" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">Frontier balance · WAL + indexes</text>
+        <circle class="dd-box-store" cx="700" cy="316" r="5.5" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1.8"/>
+        <text class="dd-txt-ink" x="716" y="314" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Ephemeral Edge / RAM</text>
+        <text class="dd-txt-muted" x="716" y="330" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" fill="#4f5d75">Max speed · volatile durability</text>
+        <line class="dd-rule" x1="28" y1="416" x2="972" y2="416" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-soft" x="28" y="444" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="0.18em" fill="#5a6580">LEGEND</text>
+        <line class="dd-line-accent" x1="108" y1="440" x2="132" y2="440" stroke="#bf4520" stroke-width="2.4"/>
+        <text class="dd-txt-muted" x="140" y="444" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Pareto frontier (physics limit)</text>
+        <line class="dd-line-link" x1="340" y1="440" x2="364" y2="440" stroke="#2e5aa8" stroke-width="1.6" stroke-dasharray="5,3"/>
+        <text class="dd-txt-muted" x="372" y="444" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Move 1: purge waste (free lunch)</text>
+        <line class="dd-line-accent" x1="592" y1="440" x2="616" y2="440" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text class="dd-txt-muted" x="624" y="444" font-family="'Geist', system-ui, sans-serif" font-size="10" fill="#4f5d75">Move 2: deliberate axis tradeoff</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
+```
 
 ---
 
@@ -730,25 +891,217 @@ await ledger.creditIdempotent({ accountId, cents: 50_000, idempotencyKey });
 
 Not every Pareto choice deserves a three-week architecture review. Organizations grind to a halt when they treat reversible local tweaks like irreversible migrations—or paint themselves into a corner by rushing a one-way door with a system-wide blast radius.
 
-```mermaid
-quadrantChart
-    title Architectural Decision Speed by Reversibility and Blast Radius
-    x-axis One Way Irreversible Door --> Two Way Reversible Door
-    y-axis Contained Local Scope --> System Wide Blast Radius
-    quadrant-1 Canary Behind Feature Flag
-    quadrant-2 Deliberate RFC and Proof
-    quadrant-3 Bounded Spike and Signoff
-    quadrant-4 Ship Today and Measure
-    Global Tenant Shard Key: [0.12, 0.88]
-    Public Event Wire Schema: [0.18, 0.79]
-    Auth Token Claim Contract: [0.24, 0.68]
-    Ledger Rounding Precision: [0.16, 0.34]
-    Storage Engine Compression: [0.34, 0.28]
-    CDN Cache TTL Policy: [0.76, 0.76]
-    Autoscaler Backpressure Threshold: [0.70, 0.64]
-    Internal Module Helper API: [0.84, 0.22]
-    Worker Retry Jitter Curve: [0.80, 0.40]
-    Query Index Candidate: [0.72, 0.30]
+```html preview title="Architectural Decision Speed by Reversibility and Blast Ra"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architectural Decision Speed by Reversibility and Blast Ra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
+    }
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
+    }
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Quadrant · Mental Model</p>
+    <h1>Architectural Decision Speed by Reversibility and Blast Ra</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="03-fundamental-tradeoff-triangles-an-0-title 03-fundamental-tradeoff-triangles-an-0-desc">
+        <title id="03-fundamental-tradeoff-triangles-an-0-title">Architectural Decision Speed by Reversibility and Blast Ra</title>
+        <desc id="03-fundamental-tradeoff-triangles-an-0-desc">Quadrant diagram for Architectural Decision Speed by Reversibility and Blast Ra illustrating relationships across Global Tenant Shard Key, Public Event Wire Schema, Auth Token Claim Contract, Ledger Rounding Precision an</desc>
+        <defs>
+          <pattern id="03-fundamental-tradeoff-triangles-an-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="03-fundamental-tradeoff-triangles-an-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="03-fundamental-tradeoff-triangles-an-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="03-fundamental-tradeoff-triangles-an-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="03-fundamental-tradeoff-triangles-an-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#03-fundamental-tradeoff-triangles-an-0-dots)" opacity="0.55"/>
+        <rect class="dd-zone" x="160" y="76" width="640" height="408" rx="6" fill="rgba(45,49,66,0.015)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line class="dd-line-muted" x1="160" y1="280" x2="800" y2="280" stroke="#2d3142" stroke-width="1" marker-end="url(#03-fundamental-tradeoff-triangles-an-0-arrow)"/>
+        <line class="dd-line-muted" x1="480" y1="484" x2="480" y2="76" stroke="#2d3142" stroke-width="1" marker-end="url(#03-fundamental-tradeoff-triangles-an-0-arrow)"/>
+        <text class="dd-txt-ink" x="480" y="62" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">RADIUS</text>
+        <text class="dd-txt-ink" x="480" y="506" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">SCOPE</text>
+        <text class="dd-txt-ink" x="146" y="284" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.18em">LEFT</text>
+        <text class="dd-txt-ink" x="814" y="284" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">DOOR</text>
+        <text class="dd-txt-soft" x="786" y="96" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">CANARY BEHIND FEATURE…</text>
+        <text class="dd-txt-soft" x="174" y="96" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">DELIBERATE RFC AND PR…</text>
+        <text class="dd-txt-soft" x="174" y="472" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">BOUNDED SPIKE AND SIG…</text>
+        <text class="dd-txt-soft" x="786" y="472" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">SHIP TODAY AND MEASURE</text>
+        <circle class="dd-filled-dia" cx="258" cy="146" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="264" y="139" width="156" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="268" y="150" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Global Tenant Shard Key</text>
+        <circle class="dd-filled-dia" cx="293" cy="178" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="299" y="171" width="160" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="303" y="182" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Public Event Wire Schema</text>
+        <circle class="dd-filled-dia" cx="328" cy="217" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="334" y="210" width="168" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="338" y="221" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Auth Token Claim Contract</text>
+        <circle class="dd-filled-dia" cx="281" cy="336" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="287" y="329" width="168" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="291" y="340" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Ledger Rounding Precision</text>
+        <circle class="dd-filled-dia" cx="387" cy="357" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="393" y="350" width="172" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="397" y="361" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Storage Engine Compression</text>
+        <circle class="dd-txt-accent" cx="632" cy="188" r="6" fill="#bf4520"/>
+        <rect class="dd-mask" x="638" y="181" width="136" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-accent" x="642" y="192" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">CDN Cache TTL Policy</text>
+        <circle class="dd-filled-dia" cx="597" cy="231" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="603" y="224" width="172" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="607" y="235" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Autoscaler Backpressure T…</text>
+        <circle class="dd-filled-dia" cx="679" cy="379" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="501" y="372" width="172" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="669" y="383" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Internal Module Helper API</text>
+        <circle class="dd-filled-dia" cx="655" cy="315" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="483" y="308" width="168" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="645" y="319" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Worker Retry Jitter Curve</text>
+        <circle class="dd-filled-dia" cx="608" cy="350" r="4.5" fill="#2d3142"/>
+        <rect class="dd-mask" x="614" y="343" width="144" height="14" rx="2" fill="#f5f5f5"/>
+        <text class="dd-txt-ink" x="618" y="354" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Query Index Candidate</text>
+        <line class="dd-rule" x1="40" y1="540" x2="920" y2="540" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="556" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <circle class="dd-txt-accent" cx="46" cy="574" r="5" fill="#bf4520"/>
+        <text class="dd-txt-muted" x="58" y="578" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Headline priority</text>
+        <circle class="dd-filled-dia" cx="186" cy="574" r="4.5" fill="#2d3142"/>
+        <text class="dd-txt-muted" x="198" y="578" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Evaluated option</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 > [!TIP]

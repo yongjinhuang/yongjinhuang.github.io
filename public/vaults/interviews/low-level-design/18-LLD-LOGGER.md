@@ -60,87 +60,294 @@ frequently asked at senior levels because logging is foundational to every produ
 
 ## 2. Class Diagram
 
-```mermaid
-classDiagram
-    class LogLevel {
-        <<enumeration>>
-        DEBUG_10
-        INFO_20
-        WARNING_30
-        ERROR_40
-        CRITICAL_50
+```html preview title="Class Diagram"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-sans-cjk: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', 'PingFang SC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
     }
-    class LogRecord {
-        +datetime timestamp
-        +LogLevel level
-        +str logger_name
-        +str message
-        +Dict context
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #2d3142;
+      --color-paper-2: #393e53;
+      --color-card: #393e53;
+      --color-ink: #f5f5f5;
+      --color-muted: #bfc0c0;
+      --color-soft: #949eb2;
+      --color-rule: rgba(245,245,245,0.12);
+      --color-rule-solid: rgba(191,192,192,0.25);
+      --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.12);
+      --color-link: #739fdf;
     }
-    class Formatter {
-        <<abstract>>
-        +format(record)* str
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.12);
+        --color-link: #739fdf;
+      }
     }
-    class TextFormatter
-    class JsonFormatter
-    Formatter <|-- TextFormatter
-    Formatter <|-- JsonFormatter
+    :root[data-theme="dark"] .dd-bg,
+    :root[data-theme="dark"] .dd-mask { fill: #2d3142; }
+    :root[data-theme="dark"] .dd-dot { fill: rgba(245,245,245,0.10); }
+    :root[data-theme="dark"] .dd-zone { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.14); }
+    :root[data-theme="dark"] .dd-box-focal { fill: rgba(240,138,89,0.12); stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-box-backend { fill: #393e53; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-box-store { fill: rgba(245,245,245,0.06); stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-box-external { fill: rgba(245,245,245,0.04); stroke: rgba(245,245,245,0.32); }
+    :root[data-theme="dark"] .dd-box-input { fill: rgba(191,192,192,0.10); stroke: #949eb2; }
+    :root[data-theme="dark"] .dd-box-optional { fill: rgba(245,245,245,0.03); stroke: rgba(245,245,245,0.26); }
+    :root[data-theme="dark"] .dd-box-security { fill: rgba(240,138,89,0.07); stroke: rgba(240,138,89,0.60); }
+    :root[data-theme="dark"] .dd-tag-focal { stroke: rgba(240,138,89,0.55); }
+    :root[data-theme="dark"] .dd-tag-ink { stroke: rgba(245,245,245,0.38); }
+    :root[data-theme="dark"] .dd-tag-muted { stroke: rgba(191,192,192,0.45); }
+    :root[data-theme="dark"] .dd-tag-soft { stroke: rgba(148,158,178,0.45); }
+    :root[data-theme="dark"] .dd-txt-ink { fill: #f5f5f5; }
+    :root[data-theme="dark"] .dd-txt-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-txt-soft { fill: #949eb2; }
+    :root[data-theme="dark"] .dd-txt-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-txt-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-wm-ink { fill: rgba(245,245,245,0.06); }
+    :root[data-theme="dark"] .dd-wm-accent { fill: rgba(240,138,89,0.10); }
+    :root[data-theme="dark"] .dd-line-muted { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-line-soft { stroke: rgba(245,245,245,0.22); }
+    :root[data-theme="dark"] .dd-line-accent { stroke: #f08a59; }
+    :root[data-theme="dark"] .dd-line-link { stroke: #739fdf; }
+    :root[data-theme="dark"] .dd-rule { stroke: rgba(245,245,245,0.12); }
+    :root[data-theme="dark"] .dd-marker-muted { fill: #bfc0c0; }
+    :root[data-theme="dark"] .dd-marker-accent { fill: #f08a59; }
+    :root[data-theme="dark"] .dd-marker-link { fill: #739fdf; }
+    :root[data-theme="dark"] .dd-marker-open { stroke: #bfc0c0; }
+    :root[data-theme="dark"] .dd-hollow-tri { fill: #2d3142; stroke: #f5f5f5; }
+    :root[data-theme="dark"] .dd-filled-dia { fill: #f5f5f5; stroke: #f5f5f5; }
 
-    class Handler {
-        <<abstract>>
-        +LogLevel level
-        +Formatter formatter
-        +should_handle(record) bool
-        +emit(record)*
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 20px 24px 18px;
     }
-    class ConsoleHandler
-    class FileHandler
-    class RotatingFileHandler
-    class HTTPHandler
-    class AsyncHandler {
-        +Queue queue
-        +Thread worker_thread
-        +emit(record)
-        +start()
-        +stop()
+    .frame {
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
     }
-    Handler <|-- ConsoleHandler
-    Handler <|-- FileHandler
-    Handler <|-- RotatingFileHandler
-    Handler <|-- HTTPHandler
-    Handler <|-- AsyncHandler
-    AsyncHandler o-- Handler
-    Handler *-- Formatter
-
-    class Logger {
-        +str name
-        +LogLevel level
-        +List~Handler~ handlers
-        +Logger parent
-        +bool propagate
-        +debug(msg)
-        +info(msg)
-        +warning(msg)
-        +error(msg)
-        +critical(msg)
-        +log(level, msg)
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
     }
-    class LogManager {
-        <<Singleton>>
-        +get_logger(name) Logger
-        +configure(config_dict)
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2vw + 0.6rem, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 16px;
     }
-    class LogContext {
-        <<ThreadLocal>>
-        +str request_id
-        +str user_id
-        +Dict extra
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+      }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
     }
-
-    LogManager *-- Logger
-    Logger o-- Handler
-    Logger ..> LogRecord
-    Logger ..> LogContext
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class · Interviews</p>
+    <h1>Class Diagram</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 1512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="18-lld-logger-0-0-title 18-lld-logger-0-0-desc">
+        <title id="18-lld-logger-0-0-title">Class Diagram</title>
+        <desc id="18-lld-logger-0-0-desc">UML Class diagram for 2. Class Diagram illustrating relationships across LogLevel, LogRecord, Formatter, TextFormatter and 10 related components.</desc>
+        <defs>
+          <pattern id="18-lld-logger-0-0-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dd-dot" cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="18-lld-logger-0-0-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-muted" points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="18-lld-logger-0-0-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-accent" points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="18-lld-logger-0-0-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon class="dd-marker-link" points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="18-lld-logger-0-0-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline class="dd-marker-open" points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+          <marker id="18-lld-logger-0-0-uml-tri" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-hollow-tri" points="0 0, 14 5, 0 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="18-lld-logger-0-0-uml-dia" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon class="dd-filled-dia" points="0 5, 7 0, 14 5, 7 10" fill="#2d3142"/>
+          </marker>
+        </defs>
+        <rect class="dd-bg" width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#18-lld-logger-0-0-dots)" opacity="0.55"/>
+        <path class="dd-line-muted" d="M 408,148 V 208 Q 408,216 416,216 H 748 Q 756,216 756,224 V 1268 Q 756,1276 748,1276 H 420 Q 412,1276 412,1284 V 1352" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 640,148 V 224 Q 640,232 648,232 H 764 Q 772,232 772,240 V 1284 Q 772,1292 764,1292 H 465 Q 457,1292 457,1300 V 1352" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 176,328 V 340 Q 176,348 184,348 H 750 a 6,6 0 0,1 12,0 H 780 Q 788,348 788,356 V 936 Q 788,944 780,944 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 367 Q 359,944 359,952 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 416,328 V 356 Q 416,364 424,364 H 750 a 6,6 0 0,1 12,0 H 766 a 6,6 0 0,1 12,0 H 796 Q 804,364 804,372 V 952 Q 804,960 796,960 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 390 Q 382,960 382,968 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 644,328 V 372 Q 644,380 652,380 H 750 a 6,6 0 0,1 12,0 H 766 a 6,6 0 0,1 12,0 H 782 a 6,6 0 0,1 12,0 H 812 Q 820,380 820,388 V 968 Q 820,976 812,976 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 412 Q 404,976 404,984 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 180,524 V 584 Q 180,592 188,592 H 750 a 6,6 0 0,1 12,0 H 766 a 6,6 0 0,1 12,0 H 782 a 6,6 0 0,1 12,0 H 798 a 6,6 0 0,1 12,0 H 828 Q 836,592 836,600 V 984 Q 836,992 828,992 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 434 Q 426,992 426,1000 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 378,572 V 600 Q 378,608 386,608 H 750 a 6,6 0 0,1 12,0 H 766 a 6,6 0 0,1 12,0 H 782 a 6,6 0 0,1 12,0 H 798 a 6,6 0 0,1 12,0 H 814 a 6,6 0 0,1 12,0 H 844 Q 852,608 852,616 V 1000 Q 852,1008 844,1008 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 457 Q 449,1008 449,1016 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-tri)"/>
+        <path class="dd-line-muted" d="M 438,572 V 616 Q 438,624 446,624 H 750 a 6,6 0 0,1 12,0 H 766 a 6,6 0 0,1 12,0 H 782 a 6,6 0 0,1 12,0 H 798 a 6,6 0 0,1 12,0 H 814 a 6,6 0 0,1 12,0 H 830 a 6,6 0 0,1 12,0 H 860 Q 868,624 868,632 V 1016 Q 868,1024 860,1024 H 778 a 6,6 0 0,0 -12,0 H 762 a 6,6 0 0,0 -12,0 H 480 Q 472,1024 472,1032 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 400,1256 V 1300 Q 400,1308 392,1308 H 375 Q 367,1308 367,1316 V 1352" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 636,544 V 632 Q 636,640 628,640 H 428 Q 420,640 420,648 V 684" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 396,924 V 1032 Q 396,1040 388,1040 H 388 a 6,6 0 0,0 -12,0 H 365 a 6,6 0 0,0 -12,0 H 344 Q 336,1040 336,1048 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#18-lld-logger-0-0-uml-dia)"/>
+        <path class="dd-line-muted" d="M 351,924 V 1048 Q 351,1056 343,1056 H 342 a 6,6 0 0,0 -12,0 H 180 Q 172,1056 172,1064 V 1116" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#18-lld-logger-0-0-arrow-open)"/>
+        <path class="dd-line-muted" d="M 441,924 V 1064 Q 441,1072 449,1072 H 466 a 6,6 0 0,1 12,0 H 640 Q 648,1072 648,1080 V 1132" fill="none" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#18-lld-logger-0-0-arrow-open)"/>
+        <rect class="dd-mask" x="80" y="48" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="80" y="48" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="80" y1="92" x2="272" y2="92" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="176" y="63" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«enumeration»</text>
+        <text class="dd-txt-ink" x="176" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LogLevel</text>
+        <text class="dd-txt-ink" x="92" y="108" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">DEBUG_10</text>
+        <text class="dd-txt-ink" x="92" y="126" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">INFO_20</text>
+        <text class="dd-txt-ink" x="92" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">WARNING_30</text>
+        <text class="dd-txt-ink" x="92" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">ERROR_40</text>
+        <text class="dd-txt-ink" x="92" y="180" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CRITICAL_50</text>
+        <rect class="dd-mask" x="80" y="1116" width="192" height="140" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="80" y="1116" width="192" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="80" y1="1152" x2="272" y2="1152" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="176" y="1139" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LogRecord</text>
+        <text class="dd-txt-ink" x="92" y="1168" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+datetime timestamp</text>
+        <text class="dd-txt-ink" x="92" y="1186" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+LogLevel level</text>
+        <text class="dd-txt-ink" x="92" y="1204" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str logger_name</text>
+        <text class="dd-txt-ink" x="92" y="1222" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str message</text>
+        <text class="dd-txt-ink" x="92" y="1240" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Dict context</text>
+        <rect class="dd-mask" x="312" y="1352" width="192" height="76" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="1352" width="192" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="1396" x2="504" y2="1396" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="408" y="1367" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="408" y="1385" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Formatter</text>
+        <text class="dd-txt-ink" x="324" y="1412" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+format(record)* str</text>
+        <rect class="dd-mask" x="312" y="96" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="96" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="132" x2="504" y2="132" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="408" y="119" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TextFormatter</text>
+        <rect class="dd-mask" x="544" y="96" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="544" y="96" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="544" y1="132" x2="736" y2="132" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="640" y="119" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JsonFormatter</text>
+        <rect class="dd-mask" x="312" y="1116" width="192" height="140" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-focal" x="312" y="1116" width="192" height="140" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="1160" x2="504" y2="1160" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-accent" x="408" y="1131" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«abstract»</text>
+        <text class="dd-txt-ink" x="408" y="1149" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Handler</text>
+        <text class="dd-txt-ink" x="324" y="1176" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+LogLevel level</text>
+        <text class="dd-txt-ink" x="324" y="1194" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Formatter formatter</text>
+        <line class="dd-rule" x1="312" y1="1204" x2="504" y2="1204" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="324" y="1220" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+should_handle(record) bool</text>
+        <text class="dd-txt-ink" x="324" y="1238" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+emit(record)*</text>
+        <rect class="dd-mask" x="80" y="276" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="80" y="276" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="80" y1="312" x2="272" y2="312" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="176" y="299" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ConsoleHandler</text>
+        <rect class="dd-mask" x="312" y="276" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="276" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="312" x2="504" y2="312" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="408" y="299" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FileHandler</text>
+        <rect class="dd-mask" x="544" y="276" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="544" y="276" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="544" y1="312" x2="736" y2="312" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="640" y="299" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RotatingFileHandler</text>
+        <rect class="dd-mask" x="80" y="472" width="192" height="52" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="80" y="472" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="80" y1="508" x2="272" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="176" y="495" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPHandler</text>
+        <rect class="dd-mask" x="312" y="424" width="192" height="148" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="424" width="192" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="460" x2="504" y2="460" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="408" y="447" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AsyncHandler</text>
+        <text class="dd-txt-ink" x="324" y="476" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Queue queue</text>
+        <text class="dd-txt-ink" x="324" y="494" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Thread worker_thread</text>
+        <line class="dd-rule" x1="312" y1="504" x2="504" y2="504" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="324" y="520" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+emit(record)</text>
+        <text class="dd-txt-ink" x="324" y="538" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+start()</text>
+        <text class="dd-txt-ink" x="324" y="556" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+stop()</text>
+        <rect class="dd-mask" x="312" y="684" width="192" height="240" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="312" y="684" width="192" height="240" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="312" y1="720" x2="504" y2="720" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-ink" x="408" y="707" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Logger</text>
+        <text class="dd-txt-ink" x="324" y="736" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str name</text>
+        <text class="dd-txt-ink" x="324" y="754" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+LogLevel level</text>
+        <text class="dd-txt-ink" x="324" y="772" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+List&lt;Handler&gt; handlers</text>
+        <text class="dd-txt-ink" x="324" y="790" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Logger parent</text>
+        <text class="dd-txt-ink" x="324" y="808" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+bool propagate</text>
+        <line class="dd-rule" x1="312" y1="818" x2="504" y2="818" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text class="dd-txt-ink" x="324" y="834" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+debug(msg)</text>
+        <text class="dd-txt-ink" x="324" y="852" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+info(msg)</text>
+        <text class="dd-txt-ink" x="324" y="870" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+warning(msg)</text>
+        <text class="dd-txt-ink" x="324" y="888" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+error(msg)</text>
+        <text class="dd-txt-ink" x="324" y="906" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+critical(msg)</text>
+        <rect class="dd-mask" x="544" y="448" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="544" y="448" width="192" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="544" y1="492" x2="736" y2="492" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="640" y="463" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«Singleton»</text>
+        <text class="dd-txt-ink" x="640" y="481" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LogManager</text>
+        <text class="dd-txt-ink" x="556" y="508" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+get_logger(name) Logger</text>
+        <text class="dd-txt-ink" x="556" y="526" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+configure(config_dict)</text>
+        <rect class="dd-mask" x="544" y="1132" width="192" height="112" rx="6" fill="#f5f5f5"/>
+        <rect class="dd-box-backend" x="544" y="1132" width="192" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line class="dd-rule" x1="544" y1="1176" x2="736" y2="1176" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text class="dd-txt-muted" x="640" y="1147" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">«ThreadLocal»</text>
+        <text class="dd-txt-ink" x="640" y="1165" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LogContext</text>
+        <text class="dd-txt-ink" x="556" y="1192" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str request_id</text>
+        <text class="dd-txt-ink" x="556" y="1210" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+str user_id</text>
+        <text class="dd-txt-ink" x="556" y="1228" fill="#2d3142" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+Dict extra</text>
+        <line class="dd-rule" x1="40" y1="1460" x2="920" y2="1460" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text class="dd-txt-muted" x="40" y="1476" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+        <rect class="dd-box-focal" x="40" y="1486" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text class="dd-txt-muted" x="60" y="1494" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal classifier</text>
+        <rect class="dd-box-backend" x="196" y="1486" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text class="dd-txt-muted" x="216" y="1494" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Class / interface</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
 ---
