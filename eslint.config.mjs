@@ -25,7 +25,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['public/**'],
+    ignores: ['public/**', '.venv/**'],
   },
 ];
 
