@@ -108,7 +108,7 @@ export const VaultPicker = memo(function VaultPicker({
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center justify-between gap-1.5 mb-1.5 px-1">
+      <div className="flex items-center justify-between gap-1.5 mb-1.5">
         <span className="min-w-0 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--docs-muted-fg)]">
           <HiArchiveBox
             aria-hidden="true"
@@ -117,7 +117,7 @@ export const VaultPicker = memo(function VaultPicker({
           <span className="truncate">Knowledge vault</span>
         </span>
         {typeof activeCount === 'number' && (
-          <span className="hidden @[220px]/sidebar:inline shrink-0 text-[10px] font-mono tabular-nums text-[var(--docs-muted-fg)]/80">
+          <span className="hidden @[220px]/sidebar:inline shrink-0 text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
             {vaults.length} vaults
           </span>
         )}
@@ -181,7 +181,7 @@ export const VaultPicker = memo(function VaultPicker({
         </span>
 
         {typeof activeCount === 'number' && (
-          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums bg-black/[0.05] dark:bg-white/10 text-[var(--docs-muted-fg)] shrink-0">
+          <span className="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-semibold tabular-nums bg-black/[0.05] dark:bg-white/10 text-[var(--docs-muted-fg)] shrink-0">
             {activeCount}
           </span>
         )}
@@ -264,10 +264,10 @@ export const VaultPicker = memo(function VaultPicker({
                   {typeof count === 'number' && (
                     <span
                       className={cn(
-                        'text-[10px] font-mono tabular-nums shrink-0',
+                        'text-[11px] font-mono tabular-nums shrink-0',
                         isSelected
                           ? 'text-accent-text font-semibold'
-                          : 'text-[var(--docs-muted-fg)]/80'
+                          : 'text-[var(--docs-muted-fg)]'
                       )}
                     >
                       {count}

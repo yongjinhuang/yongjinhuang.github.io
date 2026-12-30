@@ -36,10 +36,6 @@ const SOCIAL_ICONS = {
   leetcode: SiLeetcode,
 } as const;
 
-function formatSocialHandle(href: string): string {
-  return href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-}
-
 export interface ResumePdfDocumentProps {
   readonly translations: Translations;
   readonly locale: Locale;
@@ -60,7 +56,6 @@ export function ResumePdfDocument({
   const styles = createResumeStyles(scheme, mainFont, monoFont);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
-  const schoolBadge = isZh ? '985 / 双一流' : null;
   const currentLabel = t.experience.currentBadge;
 
   const experiences = Object.entries(t.experience.company).map(([id, exp]) => ({
@@ -135,9 +130,6 @@ export function ResumePdfDocument({
                   <Text style={styles.eduUniText}>
                     {t.education.university}
                   </Text>
-                  {schoolBadge && (
-                    <Text style={styles.badgeAccent}>{schoolBadge}</Text>
-                  )}
                   <Text hyphenationPenalty={10000} style={styles.eduSubText}>
                     {`· ${t.education.major} (${t.education.period})`}
                   </Text>
@@ -149,9 +141,8 @@ export function ResumePdfDocument({
                 {socialLinks.map((item) => (
                   <Link key={item.key} src={item.href} style={styles.metaItem}>
                     {renderPdfIcon(SOCIAL_ICONS[item.key], 8.2, '#0f172a')}
-                    <Text style={styles.metaMono}>
-                      {formatSocialHandle(item.href)}
-                    </Text>
+                    <Text style={styles.metaLinkText}>{item.label}</Text>
+                    {renderPdfIcon(FiExternalLink, 6.5, '#94a3b8')}
                   </Link>
                 ))}
               </View>

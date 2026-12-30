@@ -49,12 +49,33 @@ export const LINE_WIDTH_META: Record<
     readonly label: string;
     readonly proseMax: string;
     readonly blockMax: string;
+    readonly displayHint: string;
   }
 > = {
-  narrow: { label: 'Focus', proseMax: '62ch', blockMax: '46rem' },
-  optimal: { label: 'Optimal', proseMax: '72ch', blockMax: '54rem' },
-  wide: { label: 'Wide', proseMax: '86ch', blockMax: '64rem' },
-  full: { label: 'Full', proseMax: '100%', blockMax: '100%' },
+  narrow: {
+    label: 'Focus',
+    proseMax: '31rem',
+    blockMax: '44rem',
+    displayHint: '~60ch',
+  },
+  optimal: {
+    label: 'Optimal',
+    proseMax: '35rem',
+    blockMax: '50rem',
+    displayHint: '~70ch',
+  },
+  wide: {
+    label: 'Wide',
+    proseMax: '42rem',
+    blockMax: '62rem',
+    displayHint: '~84ch',
+  },
+  full: {
+    label: 'Full',
+    proseMax: '100%',
+    blockMax: '100%',
+    displayHint: '100%',
+  },
 };
 
 export const FONT_OPTIONS: ReadonlyArray<{

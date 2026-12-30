@@ -85,6 +85,12 @@ export function createResumeStyles(
       color: '#1e293b',
       lineHeight: 1.3,
     },
+    metaLinkText: {
+      fontSize: 7.4,
+      fontWeight: 500,
+      color: '#0f172a',
+      lineHeight: 1.3,
+    },
     eduLogo: {
       width: 9.5,
       height: 9.5,

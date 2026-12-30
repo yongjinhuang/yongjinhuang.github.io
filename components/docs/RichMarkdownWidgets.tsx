@@ -138,7 +138,7 @@ export function DocTabs({
       <div
         role="tablist"
         data-docs-ui="true"
-        className="flex items-center gap-1 px-2 pt-1.5 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] overflow-x-auto scrollbar-thin"
+        className="flex items-center gap-1 p-1.5 border-b border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] overflow-x-auto scrollbar-thin"
       >
         {elementChildren.map((child, idx) => {
           const tabLabel =
@@ -164,9 +164,9 @@ export function DocTabs({
               onClick={() => setActiveIdx(idx)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={cn(
-                'inline-flex items-center min-h-11 sm:min-h-0 px-3 py-2 sm:py-1.5 text-xs font-semibold rounded-t-lg border-b-2 -mb-[1px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'inline-flex items-center min-h-11 sm:min-h-0 px-3 py-2 sm:py-1 text-xs font-semibold rounded-md border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 active
-                  ? 'border-accent text-accent-text bg-[var(--docs-elevated-bg)]'
+                  ? 'border-[var(--docs-border)] text-accent-text bg-[var(--docs-elevated-bg)] shadow-2xs'
                   : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)]'
               )}
             >
@@ -493,7 +493,7 @@ export function DocCalloutTag({
       aria-label={heading}
       className={cn(
         PROSE_MEASURE,
-        'my-5 rounded-xl border border-l-4 px-4 py-3.5',
+        'my-5 rounded-xl border px-4 py-3.5',
         meta.containerClass
       )}
     >

@@ -400,7 +400,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
         ) : (
           <>
             {/* Cambridge Dictionary Banner */}
-            <header className="rounded-xl overflow-hidden border border-[var(--docs-border)] border-t-2 border-t-[var(--docs-glossary-gold-rule)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xs mb-5">
+            <header className="rounded-xl overflow-hidden border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] text-[var(--docs-heading-fg)] shadow-2xs mb-5">
               <div className="px-5 py-4 @sm:px-6 @sm:py-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-[var(--docs-border)] bg-[var(--docs-chrome-bg)] text-[var(--docs-body-fg)] text-xs font-semibold">
@@ -484,7 +484,7 @@ export const GlossaryVaultDocument = memo(function GlossaryVaultDocument({
                   <div
                     role="group"
                     aria-label="Glossary layout mode"
-                    className="inline-flex items-center p-0.5 rounded-xl bg-black/[0.045] dark:bg-white/[0.06] border border-[var(--docs-border)]"
+                    className="inline-flex items-center p-0.5 rounded-xl bg-black/[0.045] dark:bg-white/[0.06]"
                   >
                     <button
                       type="button"

@@ -93,24 +93,24 @@ code.hljs {
   --code-fg: #24292e;
   --code-header-bg: #f1f5f9;
   --code-border: rgba(15, 23, 42, 0.11);
-  --code-gutter-fg: #64748b;
+  --code-gutter-fg: #596778;
   --code-hover-bg: rgba(15, 23, 42, 0.06);
   --code-active-bg: rgba(0, 92, 197, 0.12);
   --code-active-fg: #005cc5;
   --code-success-fg: #1a7f37;
-  --hljs-keyword: #d73a49;
+  --hljs-keyword: #cf222e;
   --hljs-title: #6f42c1;
   --hljs-attr: #005cc5;
   --hljs-string: #032f62;
-  --hljs-builtin: #e36209;
+  --hljs-builtin: #b35000;
   --hljs-comment: #57606a;
-  --hljs-name: #22863a;
+  --hljs-name: #1a7f37;
   --hljs-subst: #24292e;
   --hljs-section: #005cc5;
   --hljs-bullet: #735c0f;
   --hljs-emphasis: #24292e;
   --hljs-strong: #24292e;
-  --hljs-addition-fg: #22863a;
+  --hljs-addition-fg: #1a7f37;
   --hljs-addition-bg: #f0fff4;
   --hljs-deletion-fg: #b31d28;
   --hljs-deletion-bg: #ffeef0;
@@ -122,7 +122,7 @@ code.hljs {
   --code-fg: #e6edf3;
   --code-header-bg: #161b22;
   --code-border: rgba(240, 246, 252, 0.12);
-  --code-gutter-fg: #7d8590;
+  --code-gutter-fg: #848d97;
   --code-hover-bg: rgba(240, 246, 252, 0.08);
   --code-active-bg: rgba(88, 166, 255, 0.16);
   --code-active-fg: #58a6ff;
@@ -152,23 +152,23 @@ code.hljs {
   --code-fg: #f8f8f2;
   --code-header-bg: #1e1f1c;
   --code-border: rgba(248, 248, 242, 0.12);
-  --code-gutter-fg: #908c77;
+  --code-gutter-fg: #94907b;
   --code-hover-bg: rgba(248, 248, 242, 0.09);
   --code-active-bg: rgba(102, 217, 239, 0.16);
   --code-active-fg: #66d9ef;
   --code-success-fg: #a6e22e;
-  --hljs-keyword: #f92672;
+  --hljs-keyword: #ff4d8d;
   --hljs-title: #a6e22e;
   --hljs-attr: #ae81ff;
   --hljs-string: #e6db74;
   --hljs-builtin: #66d9ef;
-  --hljs-comment: #908c77;
-  --hljs-name: #f92672;
+  --hljs-comment: #94907b;
+  --hljs-name: #ff4d8d;
   --hljs-subst: #f8f8f2;
   --hljs-section: #a6e22e;
   --hljs-addition-fg: #a6e22e;
   --hljs-addition-bg: #2b3d2b;
-  --hljs-deletion-fg: #f92672;
+  --hljs-deletion-fg: #ff4d8d;
   --hljs-deletion-bg: #3d2b2b;
 }
 
@@ -178,7 +178,7 @@ code.hljs {
   --code-fg: #f8f8f2;
   --code-header-bg: #21222c;
   --code-border: rgba(248, 248, 242, 0.12);
-  --code-gutter-fg: #7e8ec2;
+  --code-gutter-fg: #8494c8;
   --code-hover-bg: rgba(248, 248, 242, 0.09);
   --code-active-bg: rgba(189, 147, 249, 0.18);
   --code-active-fg: #bd93f9;
@@ -188,7 +188,7 @@ code.hljs {
   --hljs-attr: #bd93f9;
   --hljs-string: #f1fa8c;
   --hljs-builtin: #8be9fd;
-  --hljs-comment: #7e8ec2;
+  --hljs-comment: #8494c8;
   --hljs-name: #ff79c6;
   --hljs-subst: #f8f8f2;
   --hljs-section: #bd93f9;
@@ -204,7 +204,7 @@ code.hljs {
   --code-fg: #abb2bf;
   --code-header-bg: #21252b;
   --code-border: rgba(171, 178, 191, 0.14);
-  --code-gutter-fg: #8a909b;
+  --code-gutter-fg: #8e95a2;
   --code-hover-bg: rgba(171, 178, 191, 0.1);
   --code-active-bg: rgba(97, 175, 239, 0.16);
   --code-active-fg: #61afef;
@@ -214,13 +214,13 @@ code.hljs {
   --hljs-attr: #d19a66;
   --hljs-string: #98c379;
   --hljs-builtin: #e5c07b;
-  --hljs-comment: #848b98;
-  --hljs-name: #e06c75;
+  --hljs-comment: #8e95a2;
+  --hljs-name: #e5737c;
   --hljs-subst: #abb2bf;
   --hljs-section: #61afef;
   --hljs-addition-fg: #98c379;
   --hljs-addition-bg: #2b3d2b;
-  --hljs-deletion-fg: #e06c75;
+  --hljs-deletion-fg: #e5737c;
   --hljs-deletion-bg: #3d2b2b;
 }
 
@@ -230,7 +230,7 @@ code.hljs {
   --code-fg: #d8dee9;
   --code-header-bg: #272c36;
   --code-border: rgba(216, 222, 233, 0.14);
-  --code-gutter-fg: #8b9ab6;
+  --code-gutter-fg: #909fbc;
   --code-hover-bg: rgba(216, 222, 233, 0.09);
   --code-active-bg: rgba(136, 192, 208, 0.16);
   --code-active-fg: #88c0d0;
@@ -240,23 +240,23 @@ code.hljs {
   --hljs-attr: #b48ead;
   --hljs-string: #a3be8c;
   --hljs-builtin: #ebcb8b;
-  --hljs-comment: #8896b3;
-  --hljs-name: #bf616a;
+  --hljs-comment: #909fbc;
+  --hljs-name: #e2868f;
   --hljs-subst: #d8dee9;
   --hljs-section: #88c0d0;
   --hljs-addition-fg: #a3be8c;
   --hljs-addition-bg: #2b3d2b;
-  --hljs-deletion-fg: #bf616a;
+  --hljs-deletion-fg: #e2868f;
   --hljs-deletion-bg: #3d2b2b;
 }
 
 /* ===== Solarized Light ===== */
 [data-code-theme='solarized-light'] {
   --code-bg: #fdf6e3;
-  --code-fg: #586e75;
+  --code-fg: #52676e;
   --code-header-bg: #eee8d5;
   --code-border: rgba(88, 110, 117, 0.2);
-  --code-gutter-fg: #586e75;
+  --code-gutter-fg: #52676e;
   --code-hover-bg: rgba(88, 110, 117, 0.09);
   --code-active-bg: rgba(26, 109, 168, 0.14);
   --code-active-fg: #165c8f;
@@ -265,13 +265,13 @@ code.hljs {
   --hljs-title: #1a6da8;
   --hljs-attr: #167a72;
   --hljs-string: #167a72;
-  --hljs-builtin: #cb4b16;
-  --hljs-comment: #657b83;
-  --hljs-name: #dc322f;
-  --hljs-subst: #657b83;
+  --hljs-builtin: #b84314;
+  --hljs-comment: #586e75;
+  --hljs-name: #c92a27;
+  --hljs-subst: #586e75;
   --hljs-section: #1a6da8;
-  --hljs-addition-fg: #859900;
+  --hljs-addition-fg: #4e5c00;
   --hljs-addition-bg: #eef5e3;
-  --hljs-deletion-fg: #dc322f;
+  --hljs-deletion-fg: #c92a27;
   --hljs-deletion-bg: #fce3e3;
 }

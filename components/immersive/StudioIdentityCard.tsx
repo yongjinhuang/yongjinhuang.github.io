@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import {
@@ -15,7 +15,7 @@ import { SiLeetcode } from 'react-icons/si';
 import type { Locale } from '@/app/i18n/settings';
 import { ResumeDownloadButton } from '@/components/sections/ResumeDownloadButton';
 import { CopyButton, IconButton, Tooltip } from '@/components/ui';
-import { buildSocialLinks, cn, formatFullName, isCJK } from '@/lib/utils';
+import { buildSocialLinks, cn, formatFullName } from '@/lib/utils';
 import type { Translations } from '@/types';
 
 const SOCIAL_ICONS = {
@@ -35,20 +35,15 @@ export function StudioIdentityCard({
   locale,
   hiddenOnMobileWhenZoomed,
 }: StudioIdentityCardProps) {
-  const [expanded, setExpanded] = useState(true);
+  // CyberStudioView mounts client-only (ssr: false), so initialize mobile collapsed state synchronously on Frame 0
+  const [expanded, setExpanded] = useState(
+    () => typeof window === 'undefined' || window.innerWidth >= 640
+  );
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-
-  // Default expanded on desktop, compact on narrow mobile screens
-  useEffect(() => {
-    if (window.innerWidth < 640) {
-      setExpanded(false);
-    }
-  }, []);
 
   const fullName = formatFullName(t.intro.name.first, t.intro.name.last);
   const socialLinks = buildSocialLinks(t.intro.links);
   const isZh = locale === 'zh';
-  const schoolBadge = isCJK(t.education.university) ? '985 / 双一流' : null;
   const toggleLabel = expanded
     ? isZh
       ? '收起联系方式'
@@ -127,7 +122,7 @@ export function StudioIdentityCard({
             aria-expanded={expanded}
             aria-controls={panelId}
             aria-label={toggleLabel}
-            className="w-8 h-8 rounded-lg border border-[var(--card-border)] bg-[var(--bg-card)] flex items-center justify-center text-gray-500 dark:text-gray-400 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
+            className="w-11 h-11 -m-1.5 sm:w-8 sm:h-8 sm:m-0 rounded-lg border border-[var(--card-border)] bg-[var(--bg-card)] flex items-center justify-center text-gray-600 dark:text-gray-300 [@media(hover:hover)]:hover:border-accent/50 [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors shrink-0"
           >
             <FiChevronDown
               aria-hidden="true"
@@ -146,9 +141,9 @@ export function StudioIdentityCard({
           <a
             href={`mailto:${t.details.email.value}`}
             aria-label={t.intro.hireMe}
-            className="w-9 h-9 brutal-btn brutal-btn-accent rounded-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="w-11 h-11 sm:w-9 sm:h-9 brutal-btn brutal-btn-accent rounded-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus:ring-offset-background"
           >
-            <FiMail aria-hidden="true" className="w-3.5 h-3.5" />
+            <FiMail aria-hidden="true" className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           </a>
         </Tooltip>
 
@@ -158,7 +153,6 @@ export function StudioIdentityCard({
             locale={locale}
             iconOnly
             hideNativeTitle
-            className="!w-9 !h-9"
           />
         </Tooltip>
 
@@ -168,9 +162,8 @@ export function StudioIdentityCard({
             <Tooltip key={label} label={label}>
               <IconButton
                 href={href}
-                icon={<Icon className="text-sm" />}
+                icon={<Icon aria-hidden="true" className="text-sm" />}
                 aria-label={label}
-                className="!w-9 !h-9"
               />
             </Tooltip>
           );
@@ -188,13 +181,16 @@ export function StudioIdentityCard({
         )}
       >
         <div
-          className="overflow-hidden min-h-0 px-2.5 -mx-2.5 pb-1 -mb-1"
+          className={cn(
+            'overflow-hidden min-h-0 px-2.5 -mx-2.5',
+            expanded && 'pb-1 -mb-1'
+          )}
           inert={!expanded || undefined}
         >
           <dl className="pt-2.5 border-t border-gray-300/70 dark:border-white/10 divide-y divide-gray-200/70 dark:divide-white/[0.07] text-xs">
             {/* Education + Location Compact Row */}
             <div className="pb-2 flex items-center justify-between gap-2 min-w-0">
-              <dt className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 min-w-0">
+              <dt className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300 min-w-0">
                 <FiBookOpen
                   aria-hidden="true"
                   className="w-3.5 h-3.5 shrink-0"
@@ -202,13 +198,8 @@ export function StudioIdentityCard({
                 <span className="font-medium text-gray-900 dark:text-white truncate">
                   {t.education.university}
                 </span>
-                {schoolBadge && (
-                  <span className="px-1 py-0.5 text-[10px] font-mono font-semibold rounded bg-accent/12 text-accent-text border border-accent/25 leading-none shrink-0">
-                    {schoolBadge}
-                  </span>
-                )}
               </dt>
-              <dd className="flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400 shrink-0">
+              <dd className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-300 shrink-0">
                 <FiMapPin aria-hidden="true" className="w-3 h-3 shrink-0" />
                 <span>{t.details.address.value}</span>
               </dd>
@@ -221,9 +212,9 @@ export function StudioIdentityCard({
               return (
                 <div
                   key={item.key}
-                  className="py-1.5 last:pb-0 flex items-center justify-between gap-2 min-w-0"
+                  className="py-1 sm:py-1.5 last:pb-0 flex items-center justify-between gap-2 min-w-0"
                 >
-                  <dt className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 shrink-0">
+                  <dt className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300 shrink-0">
                     <Icon aria-hidden="true" className="w-3.5 h-3.5" />
                     <span>{item.label}</span>
                   </dt>
@@ -235,7 +226,7 @@ export function StudioIdentityCard({
                         onClick={() =>
                           setRevealed((prev) => ({ ...prev, [item.key]: true }))
                         }
-                        className="text-xs font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1"
+                        className="min-h-11 sm:min-h-6 inline-flex items-center text-xs font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1.5 -mx-1.5"
                       >
                         {t.details.clickToReveal}
                       </button>
@@ -244,12 +235,12 @@ export function StudioIdentityCard({
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="truncate font-mono text-[11.5px] [@media(hover:hover)]:hover:text-accent-text transition-colors"
+                            className="truncate font-mono text-xs [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <span className="truncate font-mono text-[11.5px]">
+                          <span className="truncate font-mono text-xs">
                             {item.value}
                           </span>
                         )}

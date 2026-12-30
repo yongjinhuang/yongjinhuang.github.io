@@ -44,7 +44,7 @@ export function CopyButton({
         type="button"
         aria-label={copied ? copiedLabel : copyLabel}
         className={cn(
-          'shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2.5 sm:w-7 sm:h-7 sm:mr-0 rounded-md text-gray-400 dark:text-gray-500 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+          'shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2.5 sm:w-7 sm:h-7 sm:mr-0 rounded-md text-gray-500 dark:text-gray-400 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
           className
         )}
         title={copied ? copiedLabel : copyLabel}

@@ -288,21 +288,18 @@ export const TableOfContents = memo(function TableOfContents({
       className="h-full overflow-y-auto overscroll-contain p-4 scrollbar-thin"
     >
       {!hideHeader && (
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           <h3 className="text-[11px] font-medium text-[var(--docs-muted-fg)]">
             On this page
           </h3>
           {approxLeft && approxLeft > 0 ? (
-            <span className="text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
+            <span className="text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)]">
               ~{approxLeft}m left
             </span>
           ) : null}
         </div>
       )}
-      <nav
-        aria-label="On this page"
-        className="space-y-0.5 border-l border-[var(--docs-border)]"
-      >
+      <nav aria-label="On this page" className="space-y-0.5">
         {items.map((item, index) => {
           const isActive = activeSlug === item.slug;
           return (
@@ -314,13 +311,13 @@ export const TableOfContents = memo(function TableOfContents({
               onClick={() => handleClick(item.slug)}
               aria-current={isActive ? 'location' : undefined}
               className={cn(
-                'flex items-center w-full min-h-11 lg:min-h-0 text-left text-xs leading-relaxed py-2 lg:py-1 pr-2 transition-colors duration-150 border-l-2 -ml-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-r',
+                'flex items-center w-full min-h-11 lg:min-h-0 text-left text-xs leading-relaxed py-2 lg:py-1.5 pr-2.5 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
                 isActive
-                  ? 'border-accent text-accent-text font-semibold bg-accent/8 lg:bg-accent/[0.05]'
-                  : 'border-transparent text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:border-[var(--docs-muted-fg)]/45'
+                  ? 'text-accent-text font-semibold bg-accent/10'
+                  : 'text-[var(--docs-muted-fg)] hover:text-[var(--docs-heading-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5'
               )}
               style={{
-                paddingLeft: `${(item.level - minLevel) * 12 + 12}px`,
+                paddingLeft: `${(item.level - minLevel) * 12 + 10}px`,
               }}
             >
               <span className="line-clamp-2">{item.text}</span>

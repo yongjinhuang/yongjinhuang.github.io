@@ -420,6 +420,11 @@ export function GlobalSearchModal({
               className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[var(--docs-chrome-bg)] to-transparent"
             />
           </div>
+          <span className="sr-only" role="status" aria-live="polite">
+            {tokens.length > 0
+              ? `${searchResults.length} matching document${searchResults.length === 1 ? '' : 's'}`
+              : ''}
+          </span>
           {indexLoading && (
             <span className="text-[11px] font-mono text-[var(--docs-muted-fg)] animate-pulse shrink-0">
               Indexing…
@@ -478,6 +483,7 @@ export function GlobalSearchModal({
                       <div className="flex items-start justify-between gap-2">
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() => {
                             onSelectDoc(item.slug, {
                               vault: item.vault,
@@ -513,6 +519,7 @@ export function GlobalSearchModal({
                         {item.vault === currentVault && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() => {
                               onSelectDoc(item.slug, {
                                 vault: item.vault,
@@ -543,6 +550,7 @@ export function GlobalSearchModal({
                             <button
                               key={`${item.key}-${h.slug}`}
                               type="button"
+                              tabIndex={-1}
                               onClick={() => {
                                 onSelectDoc(item.slug, {
                                   vault: item.vault,

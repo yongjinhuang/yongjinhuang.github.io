@@ -76,10 +76,11 @@
   --accent: #d97706;
   --accent-text: #9a4406;
   --accent-foreground: #000000;
-  --accent-dark: #b45309;
+  --accent-dark: #c4620a;
 
   /* Surface Colors */
   --bg-card: #ffffff;
+  --studio-bg: #ebeef4;
   --card-border: rgba(15, 23, 42, 0.1);
   --card-shadow:
     0 1px 2px rgba(15, 23, 42, 0.04),
@@ -98,6 +99,7 @@
   --background: #0c0c0e;
   --foreground: #ededed;
   --bg-card: #131317;
+  --studio-bg: #0b0d13;
   --card-border: rgba(255, 255, 255, 0.1);
   --card-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
@@ -240,7 +242,7 @@ html[data-portfolio-view='immersive'] [data-classic-footer] {
 /* Cyan - Electric Teal */
 [data-color-scheme='cyan'] {
   --accent: #0e7490;
-  --accent-text: #0e7490;
+  --accent-text: #0c6a84;
   --accent-foreground: #ffffff;
   --accent-dark: #155e75;
 }
@@ -270,7 +272,7 @@ html[data-portfolio-view='immersive'] [data-classic-footer] {
   --accent: #65a30d;
   --accent-text: #3f6212;
   --accent-foreground: #000000;
-  --accent-dark: #4d7c0f;
+  --accent-dark: #578d0b;
 }
 .dark[data-color-scheme='lime'] {
   --accent: #a3e635;
@@ -282,7 +284,7 @@ html[data-portfolio-view='immersive'] [data-classic-footer] {
 /* Orange - Tangerine Blaze */
 [data-color-scheme='orange'] {
   --accent: #c2410c;
-  --accent-text: #c2410c;
+  --accent-text: #b43b0a;
   --accent-foreground: #ffffff;
   --accent-dark: #9a3412;
 }
@@ -318,7 +320,7 @@ html[data-portfolio-view='immersive'] [data-classic-footer] {
   --accent: #94a3b8;
   --accent-text: #cbd5e1;
   --accent-foreground: #000000;
-  --accent-dark: #64748b;
+  --accent-dark: #78899f;
 }
 
 html {
@@ -363,10 +365,10 @@ h3 {
   }
 
   .immersive-glass {
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(20px) saturate(145%);
     -webkit-backdrop-filter: blur(20px) saturate(145%);
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(15, 23, 42, 0.11);
     box-shadow:
       0 1px 2px rgba(15, 23, 42, 0.04),
       0 12px 32px -16px rgba(15, 23, 42, 0.08);
@@ -374,8 +376,8 @@ h3 {
   }
 
   .dark .immersive-glass {
-    background: rgba(16, 17, 23, 0.72);
-    border-color: rgba(255, 255, 255, 0.11);
+    background: rgba(16, 17, 23, 0.82);
+    border-color: rgba(255, 255, 255, 0.12);
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.35),
       0 16px 38px -18px rgba(0, 0, 0, 0.55);
@@ -412,8 +414,8 @@ h3 {
     color: var(--accent-foreground, #000000);
     border: 1px solid color-mix(in srgb, var(--accent-dark) 50%, transparent);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.08),
-      0 6px 16px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+      0 1px 2px rgba(15, 23, 42, 0.1),
+      0 6px 16px -8px rgba(15, 23, 42, 0.22);
   }
 
   @media (hover: hover) {
@@ -421,8 +423,8 @@ h3 {
       background: var(--accent-dark);
       border-color: var(--accent-dark);
       box-shadow:
-        0 2px 6px rgba(15, 23, 42, 0.1),
-        0 10px 22px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+        0 2px 6px rgba(15, 23, 42, 0.12),
+        0 10px 22px -10px rgba(15, 23, 42, 0.28);
     }
   }
 
@@ -433,8 +435,8 @@ h3 {
       rgba(255, 255, 255, 0.12)
     );
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.35),
-      0 6px 18px -8px color-mix(in srgb, var(--accent) 40%, transparent);
+      0 1px 2px rgba(0, 0, 0, 0.45),
+      0 8px 20px -10px rgba(0, 0, 0, 0.65);
   }
 
   @media (hover: hover) {
@@ -446,8 +448,8 @@ h3 {
         rgba(255, 255, 255, 0.18)
       );
       box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.45),
-        0 10px 24px -10px color-mix(in srgb, var(--accent) 50%, transparent);
+        0 2px 8px rgba(0, 0, 0, 0.5),
+        0 12px 24px -10px rgba(0, 0, 0, 0.72);
     }
   }
 }
@@ -531,6 +533,7 @@ h3 {
   html,
   html[data-ready='true'] {
     scroll-behavior: auto;
+    transition: none;
   }
 
   *,
@@ -538,7 +541,17 @@ h3 {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  }
+
+  .glass-card,
+  .immersive-glass,
+  .brutal-btn {
+    transition:
+      opacity 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease,
+      color 120ms ease,
+      box-shadow 120ms ease;
   }
 
   .brutal-btn:hover,

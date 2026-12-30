@@ -95,7 +95,7 @@ function ExperienceCard({
     <Card
       className={cn(
         'relative overflow-hidden',
-        isCurrent && 'border-l-[3px] border-l-accent'
+        isCurrent && 'border-accent/40 dark:border-accent/35'
       )}
     >
       <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-8 items-start">
@@ -114,7 +114,7 @@ function ExperienceCard({
                 {exp.period}
               </time>
               {isCurrent && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-accent/10 text-accent-text border border-accent/25 rounded-full">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold bg-accent/10 text-accent-text border border-accent/25 rounded-full">
                   <span
                     aria-hidden="true"
                     className="w-1.5 h-1.5 rounded-full bg-accent"
@@ -162,6 +162,9 @@ function ExperienceCard({
                   className="inline break-words transition-colors [@media(hover:hover)]:hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded group/link"
                 >
                   <span>{exp.name}</span>
+                  <span className="sr-only">
+                    {isZh ? '（在新标签页打开）' : ' (opens in new tab)'}
+                  </span>
                   <FiExternalLink
                     aria-hidden="true"
                     className="inline-block w-3.5 h-3.5 ml-1 -mt-0.5 align-middle text-gray-400 dark:text-gray-500 transition-[transform,color] duration-200 [@media(hover:hover)]:group-hover/link:text-accent-text [@media(hover:hover)]:group-hover/link:translate-x-0.5 [@media(hover:hover)]:group-hover/link:-translate-y-0.5"
@@ -178,7 +181,7 @@ function ExperienceCard({
             {techItems.map((tech) => (
               <span
                 key={tech}
-                className="border border-gray-200/90 bg-gray-50 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-gray-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 rounded-md"
+                className="border border-gray-200/90 bg-gray-50 px-2.5 py-0.5 font-mono text-xs font-medium text-gray-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 rounded-md"
               >
                 {tech}
               </span>
@@ -204,7 +207,7 @@ function ExperienceCard({
               {exp.responsibilities.map((responsibility, respIndex) => (
                 <li
                   key={respIndex}
-                  className="flex items-start gap-3 text-[14.5px] md:text-[15px] leading-[1.7] text-gray-700 dark:text-gray-200 max-w-[68ch]"
+                  className="flex items-start gap-3 text-[14.5px] md:text-[15px] leading-[1.7] text-gray-700 dark:text-gray-200 max-w-[38rem]"
                 >
                   <span
                     aria-hidden="true"

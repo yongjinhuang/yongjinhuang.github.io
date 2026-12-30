@@ -118,6 +118,8 @@ export interface StudioVinylTranslations {
 
 export interface ImmersiveTranslations {
   subtitle: string;
+  loading: string;
+  switchToClassic: string;
   stageHint: string;
   backToRoom: string;
   stations: StudioStationsTranslations;

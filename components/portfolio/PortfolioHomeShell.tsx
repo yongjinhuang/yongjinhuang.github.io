@@ -12,7 +12,27 @@ import type { Translations } from '@/types';
 
 const CyberStudioView = dynamic(
   () => import('@/components/immersive/CyberStudioView'),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        data-immersive-shell=""
+        className="fixed inset-0 top-16 z-10 flex items-center justify-center bg-[var(--studio-bg)]"
+      >
+        <div
+          role="status"
+          aria-live="polite"
+          className="immersive-glass rounded-full px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2.5"
+        >
+          <span
+            aria-hidden="true"
+            className="w-3.5 h-3.5 rounded-full border-2 border-accent border-t-transparent animate-spin motion-reduce:animate-none"
+          />
+          <span>Loading 3D studio…</span>
+        </div>
+      </div>
+    ),
+  }
 );
 
 export interface PortfolioHomeShellProps {

@@ -103,6 +103,10 @@ export class CyberStudioSceneController {
   private reducedMotion = false;
   private tabHidden = false;
   private disposed = false;
+  private viewportWidth = 1;
+  private viewportHeight = 1;
+  private canvasLeft = 0;
+  private canvasTop = 0;
   private cleanupEvents: (() => void) | null = null;
 
   constructor(options: CyberStudioSceneOptions) {
@@ -111,7 +115,7 @@ export class CyberStudioSceneController {
     this.accentHex = options.initialAccentHex;
     this.currentAccent.set(options.initialAccentHex);
     this.targetAccent.set(options.initialAccentHex);
-    this.currentBg.set(options.initialTheme === 'dark' ? '#0b0d13' : '#eef0f4');
+    this.currentBg.set(options.initialTheme === 'dark' ? '#0b0d13' : '#ebeef4');
     this.targetBg.copy(this.currentBg);
     this.beatSynth.setOnChange(() => {
       this.opts.onBeatStateChange?.(
@@ -138,7 +142,7 @@ export class CyberStudioSceneController {
         canvas: this.opts.canvas,
         antialias: !this.isLowPower,
         alpha: false,
-        powerPreference: 'high-performance',
+        powerPreference: this.isLowPower ? 'default' : 'high-performance',
       });
     } catch {
       this.opts.onContextFailure?.();
@@ -148,7 +152,7 @@ export class CyberStudioSceneController {
     this.renderer = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = this.themeMode === 'dark' ? 1.14 : 1.06;
+    renderer.toneMappingExposure = this.themeMode === 'dark' ? 1.14 : 1.05;
     renderer.shadowMap.enabled = !this.isLowPower;
     renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -166,7 +170,7 @@ export class CyberStudioSceneController {
     this.envRT = pmrem.fromScene(roomEnv, 0.04);
     roomEnv.dispose();
     this.scene.environment = this.envRT.texture;
-    this.scene.environmentIntensity = this.themeMode === 'dark' ? 0.38 : 0.72;
+    this.scene.environmentIntensity = this.themeMode === 'dark' ? 0.38 : 0.76;
 
     this.setupLights();
     this.textures = createStudioProceduralTextures(
@@ -245,7 +249,7 @@ export class CyberStudioSceneController {
         this.renderer.shadowMap.needsUpdate = true;
       }
     }
-    this.scene.environmentIntensity = mode === 'dark' ? 0.38 : 0.78;
+    this.scene.environmentIntensity = mode === 'dark' ? 0.38 : 0.76;
     this.applyLightingForTheme(mode);
     this.textures?.updateThemeStaticScreens(mode, this.accentHex);
     this.lastScreenDrawTime = -1;
@@ -510,8 +514,19 @@ export class CyberStudioSceneController {
   private handleResize = (): void => {
     if (!this.renderer) return;
     const canvas = this.opts.canvas;
-    const w = Math.max(1, canvas.clientWidth || window.innerWidth);
-    const h = Math.max(1, canvas.clientHeight || window.innerHeight - 64);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(
+      1,
+      Math.round(rect.width) || canvas.clientWidth || window.innerWidth
+    );
+    const h = Math.max(
+      1,
+      Math.round(rect.height) || canvas.clientHeight || window.innerHeight - 64
+    );
+    this.viewportWidth = w;
+    this.viewportHeight = h;
+    this.canvasLeft = rect.left;
+    this.canvasTop = rect.top;
     const dpr = Math.min(
       window.devicePixelRatio || 1,
       this.isLowPower ? 1.5 : 2
@@ -524,36 +539,100 @@ export class CyberStudioSceneController {
 
   private bindInteractionEvents(): void {
     const canvas = this.opts.canvas;
-    let dragging = false;
+    const activePointers = new Map<number, { x: number; y: number }>();
     let downX = 0;
     let downY = 0;
-    let lastX = 0;
-    let lastY = 0;
     let movedDist = 0;
+    let multiTouchGesture = false;
+    let lastPinchDist = 0;
+
+    const getPinchDistance = (): number => {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    };
+
+    const clearHover = () => {
+      if (this.hoveredStation !== null) {
+        this.hoveredStation = null;
+        canvas.style.cursor = 'grab';
+        this.opts.onHoverStation?.(null);
+      }
+    };
+
+    const resetPointers = () => {
+      for (const pid of activePointers.keys()) {
+        if (canvas.hasPointerCapture(pid)) {
+          try {
+            canvas.releasePointerCapture(pid);
+          } catch {
+            // Ignore already-released pointer captures
+          }
+        }
+      }
+      activePointers.clear();
+      multiTouchGesture = false;
+      lastPinchDist = 0;
+    };
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      dragging = true;
-      downX = lastX = e.clientX;
-      downY = lastY = e.clientY;
-      movedDist = 0;
-      canvas.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore synthetic pointer capture failures
+      }
+
+      if (activePointers.size === 1) {
+        downX = e.clientX;
+        downY = e.clientY;
+        movedDist = 0;
+        multiTouchGesture = false;
+      } else if (activePointers.size >= 2) {
+        multiTouchGesture = true;
+        lastPinchDist = getPinchDistance();
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.max(1, rect.width);
-      const h = Math.max(1, rect.height);
-      this.pointerNormX = ((e.clientX - rect.left) / w) * 2 - 1;
-      this.pointerNormY = -(((e.clientY - rect.top) / h) * 2 - 1);
+      const tracked = activePointers.get(e.pointerId);
+      const w = Math.max(1, this.viewportWidth);
+      const h = Math.max(1, this.viewportHeight);
+      this.pointerNormX = ((e.clientX - this.canvasLeft) / w) * 2 - 1;
+      this.pointerNormY = -(((e.clientY - this.canvasTop) / h) * 2 - 1);
       this.pointerNdc.set(this.pointerNormX, this.pointerNormY);
 
-      if (dragging) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        movedDist = Math.hypot(e.clientX - downX, e.clientY - downY);
-        lastX = e.clientX;
-        lastY = e.clientY;
+      if (tracked) {
+        const prevX = tracked.x;
+        const prevY = tracked.y;
+        tracked.x = e.clientX;
+        tracked.y = e.clientY;
+
+        if (activePointers.size >= 2) {
+          multiTouchGesture = true;
+          const dist = getPinchDistance();
+          if (
+            lastPinchDist > 0 &&
+            dist > 0 &&
+            this.activeStation === 'overview'
+          ) {
+            const delta = lastPinchDist - dist;
+            this.targetOrbit = clampOrbitState({
+              ...this.targetOrbit,
+              radius: this.targetOrbit.radius + delta * 0.012,
+            });
+          }
+          lastPinchDist = dist;
+          return;
+        }
+
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        movedDist = Math.max(
+          movedDist,
+          Math.hypot(e.clientX - downX, e.clientY - downY)
+        );
 
         if (this.activeStation === 'overview') {
           this.targetOrbit = clampOrbitState({
@@ -562,6 +641,12 @@ export class CyberStudioSceneController {
             radius: this.targetOrbit.radius,
           });
         }
+        return;
+      }
+
+      // Skip hover raycast when pointer is over UI drawers, cards, or navbar
+      if (e.target !== canvas) {
+        clearHover();
         return;
       }
 
@@ -585,20 +670,32 @@ export class CyberStudioSceneController {
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
       if (canvas.hasPointerCapture(e.pointerId)) {
-        canvas.releasePointerCapture(e.pointerId);
+        try {
+          canvas.releasePointerCapture(e.pointerId);
+        } catch {
+          // Ignore already-released capture
+        }
       }
 
-      // Clean click (< 6px drag travel) -> raycast 3D station!
-      if (movedDist < 6 && this.pickableMeshes.length > 0) {
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(1, rect.width);
-        const h = Math.max(1, rect.height);
+      if (activePointers.size > 0) {
+        lastPinchDist = activePointers.size >= 2 ? getPinchDistance() : 0;
+        return;
+      }
+
+      const wasMultiTouch = multiTouchGesture;
+      multiTouchGesture = false;
+      lastPinchDist = 0;
+
+      // Clean click (< 6px drag travel, single pointer) -> raycast 3D station!
+      if (!wasMultiTouch && movedDist < 6 && this.pickableMeshes.length > 0) {
+        const w = Math.max(1, this.viewportWidth);
+        const h = Math.max(1, this.viewportHeight);
         this.pointerNdc.set(
-          ((e.clientX - rect.left) / w) * 2 - 1,
-          -(((e.clientY - rect.top) / h) * 2 - 1)
+          ((e.clientX - this.canvasLeft) / w) * 2 - 1,
+          -(((e.clientY - this.canvasTop) / h) * 2 - 1)
         );
         this.raycaster.setFromCamera(this.pointerNdc, this.camera);
         const hits = this.raycaster.intersectObjects(
@@ -629,6 +726,14 @@ export class CyberStudioSceneController {
 
     const onVisibility = () => {
       this.tabHidden = document.visibilityState === 'hidden';
+      if (!this.tabHidden) {
+        this.timer.reset();
+      }
+    };
+
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onReducedMotionChange = (e: MediaQueryListEvent) => {
+      this.reducedMotion = e.matches;
     };
 
     const onContextLost = (e: Event) => {
@@ -637,10 +742,17 @@ export class CyberStudioSceneController {
     };
 
     const onPointerCancel = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
       if (canvas.hasPointerCapture(e.pointerId)) {
-        canvas.releasePointerCapture(e.pointerId);
+        try {
+          canvas.releasePointerCapture(e.pointerId);
+        } catch {
+          // Ignore already-released capture
+        }
+      }
+      if (activePointers.size < 2) {
+        lastPinchDist = 0;
       }
     };
 
@@ -651,9 +763,12 @@ export class CyberStudioSceneController {
     window.addEventListener('pointercancel', onPointerCancel, {
       passive: true,
     });
+    canvas.addEventListener('lostpointercapture', onPointerCancel);
+    window.addEventListener('blur', resetPointers);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('resize', this.handleResize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    motionMq.addEventListener('change', onReducedMotionChange);
     canvas.addEventListener('webglcontextlost', onContextLost);
 
     this.cleanupEvents = () => {
@@ -661,9 +776,12 @@ export class CyberStudioSceneController {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerCancel);
+      canvas.removeEventListener('lostpointercapture', onPointerCancel);
+      window.removeEventListener('blur', resetPointers);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('resize', this.handleResize);
       document.removeEventListener('visibilitychange', onVisibility);
+      motionMq.removeEventListener('change', onReducedMotionChange);
       canvas.removeEventListener('webglcontextlost', onContextLost);
     };
   }
@@ -710,23 +828,24 @@ export class CyberStudioSceneController {
     }
 
     // 3. Camera flight interpolation (Overview Orbit vs Focused Station Close-up)
+    const orbitSpeed = this.reducedMotion ? 28.0 : 7.0;
     if (this.activeStation === 'overview') {
       this.smoothOrbit.azimuth = damp(
         this.smoothOrbit.azimuth,
         this.targetOrbit.azimuth,
-        7.0,
+        orbitSpeed,
         dt
       );
       this.smoothOrbit.polar = damp(
         this.smoothOrbit.polar,
         this.targetOrbit.polar,
-        7.0,
+        orbitSpeed,
         dt
       );
       this.smoothOrbit.radius = damp(
         this.smoothOrbit.radius,
         this.targetOrbit.radius,
-        7.0,
+        orbitSpeed,
         dt
       );
       const pos = computeOverviewCameraPos(
@@ -750,7 +869,11 @@ export class CyberStudioSceneController {
       );
     }
 
-    const camSpeed = this.activeStation === 'overview' ? 7.5 : 5.2;
+    const camSpeed = this.reducedMotion
+      ? 28.0
+      : this.activeStation === 'overview'
+        ? 7.5
+        : 5.2;
     this.currentCamPos.x = damp(
       this.currentCamPos.x,
       this.targetCamPos.x,
@@ -805,22 +928,23 @@ export class CyberStudioSceneController {
         this.studioChair.rotation.y =
           this.chairRestRotY + Math.sin(elapsed * 0.55) * 0.08;
       }
-    }
-
-    this.beatSynth.sampleEqBands(this.eqLevels, elapsed);
-    for (let i = 0; i < this.eqBars.length; i++) {
-      const targetScaleY = this.eqLevels[i] ?? 0.2;
-      const bar = this.eqBars[i];
-      bar.scale.y = damp(bar.scale.y, targetScaleY, 14, dt);
+      this.beatSynth.sampleEqBands(this.eqLevels, elapsed);
+      for (let i = 0; i < this.eqBars.length; i++) {
+        const targetScaleY = this.eqLevels[i] ?? 0.2;
+        const bar = this.eqBars[i];
+        bar.scale.y = damp(bar.scale.y, targetScaleY, 14, dt);
+      }
+    } else {
+      const staticLevels = [0.28, 0.42, 0.35, 0.48, 0.32, 0.24];
+      for (let i = 0; i < this.eqBars.length; i++) {
+        this.eqBars[i].scale.y = staticLevels[i % staticLevels.length];
+      }
     }
 
     // 5. Project 3D Spatial Hotspot Pins directly onto DOM elements (zero React re-renders!)
     this.camera.updateMatrixWorld();
-    const w = Math.max(1, this.opts.canvas.clientWidth || window.innerWidth);
-    const h = Math.max(
-      1,
-      this.opts.canvas.clientHeight || window.innerHeight - 64
-    );
+    const w = Math.max(1, this.viewportWidth);
+    const h = Math.max(1, this.viewportHeight);
     const pinMap = this.opts.pinElementsRef.current;
 
     for (const id of HOTSPOT_STATION_IDS) {

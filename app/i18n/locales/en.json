@@ -187,6 +187,8 @@
   },
   "immersive": {
     "subtitle": "Shanghai, China",
+    "loading": "Loading 3D studio…",
+    "switchToClassic": "Open Classic View",
     "stageHint": "Drag · Zoom · Click",
     "backToRoom": "Back",
     "stations": {

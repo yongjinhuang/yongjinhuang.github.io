@@ -149,7 +149,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                     <span className="block text-[11px] font-semibold mt-0.5">
                       {opt.label}
                     </span>
-                    <span className="block text-[9.5px] text-[var(--docs-muted-fg)] truncate">
+                    <span className="block text-[11px] text-[var(--docs-muted-fg)] truncate">
                       {opt.hint}
                     </span>
                   </button>
@@ -225,7 +225,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                 Column width
               </span>
               <span className="font-mono tabular-nums text-[var(--docs-muted-fg)]">
-                {LINE_WIDTH_META[appearance.lineWidth].proseMax}
+                {LINE_WIDTH_META[appearance.lineWidth].displayHint}
               </span>
             </div>
             <div className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05]">
@@ -283,9 +283,7 @@ export const ReaderAppearancePicker = memo(function ReaderAppearancePicker({
                         p.swatchClass
                       )}
                     />
-                    <span className="text-[10.5px] leading-none">
-                      {p.label}
-                    </span>
+                    <span className="text-[11px] leading-none">{p.label}</span>
                   </button>
                 );
               })}

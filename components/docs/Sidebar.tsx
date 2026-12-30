@@ -687,7 +687,7 @@ export const Sidebar = memo(function Sidebar({
               type="button"
               onClick={() => onOpenGlobalSearch()}
               title="Global search across all vaults (⌘K)"
-              className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[var(--docs-muted-fg)] bg-black/[0.05] dark:bg-white/10 hover:text-accent-text hover:border-accent/50 rounded border border-[var(--docs-border)] absolute right-2 top-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+              className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-mono font-semibold text-[var(--docs-muted-fg)] bg-black/[0.05] dark:bg-white/10 hover:text-accent-text hover:border-accent/50 rounded border border-[var(--docs-border)] absolute right-2 top-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
             >
               <span className="hidden @[235px]/sidebar:inline">All&nbsp;</span>
               ⌘K
@@ -696,11 +696,11 @@ export const Sidebar = memo(function Sidebar({
         </div>
 
         {/* Explorer Header + Quick Actions */}
-        <div className="flex items-center justify-between gap-1 px-0.5 pt-0.5 min-w-0">
+        <div className="flex items-center justify-between gap-1 pt-0.5 min-w-0">
           <span
             aria-live="polite"
             title={fullCountLabel}
-            className="min-w-0 truncate whitespace-nowrap text-[10.5px] font-mono tabular-nums font-medium text-[var(--docs-muted-fg)]"
+            className="min-w-0 truncate whitespace-nowrap text-[11px] font-mono tabular-nums font-medium text-[var(--docs-muted-fg)]"
           >
             <span className="hidden @[260px]/sidebar:inline">
               {fullCountLabel}

@@ -251,7 +251,7 @@ export const DocsHeader = memo(function DocsHeader({
           </span>
           <kbd
             aria-hidden="true"
-            className="hidden sm:inline-flex px-1.5 py-0.5 text-[10px] font-mono rounded bg-black/[0.04] dark:bg-white/10 border border-[var(--docs-border)] text-[var(--docs-muted-fg)]"
+            className="hidden sm:inline-flex px-1.5 py-0.5 text-[11px] font-mono rounded bg-black/[0.04] dark:bg-white/10 border border-[var(--docs-border)] text-[var(--docs-muted-fg)]"
           >
             ⌘K
           </kbd>
@@ -414,7 +414,7 @@ export const DocsHeader = memo(function DocsHeader({
                         onAppearanceChange({ paperTheme: paper.id })
                       }
                       className={cn(
-                        'min-h-11 py-2 rounded-md text-[10.5px] font-medium border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
+                        'min-h-11 py-2 rounded-md text-[11px] font-medium border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors',
                         appearance.paperTheme === paper.id
                           ? 'border-accent bg-accent/10 text-accent-text font-semibold'
                           : 'border-[var(--docs-border)] text-[var(--docs-muted-fg)]'

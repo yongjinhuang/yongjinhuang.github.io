@@ -187,6 +187,8 @@
   },
   "immersive": {
     "subtitle": "中国 · 上海",
+    "loading": "正在加载 3D 工作室…",
+    "switchToClassic": "打开经典视图",
     "stageHint": "拖拽 · 缩放 · 点击",
     "backToRoom": "返回",
     "stations": {

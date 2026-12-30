@@ -86,7 +86,7 @@ export function SidebarTooltip({
           : tooltip.title}
       </p>
       {tooltip.subtitle && (
-        <p className="mt-0.5 text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)] truncate">
+        <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)] truncate">
           {tooltip.subtitle}
         </p>
       )}

@@ -219,7 +219,7 @@ export const SidebarCategoryNode = memo(function SidebarCategoryNode({
             >
               <HiStar aria-hidden="true" className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[10px] font-mono tabular-nums font-normal text-[var(--docs-muted-fg)]/85 shrink-0 min-w-[16px] text-right">
+            <span className="text-[11px] font-mono tabular-nums font-normal text-[var(--docs-muted-fg)] shrink-0 min-w-[16px] text-right">
               {category.files.length}
             </span>
           </>
@@ -242,7 +242,7 @@ export const SidebarCategoryNode = memo(function SidebarCategoryNode({
             </button>
             <span
               className={cn(
-                'text-[10px] font-mono tabular-nums font-normal text-[var(--docs-muted-fg)]/80 min-w-[16px] text-right transition-opacity',
+                'text-[11px] font-mono tabular-nums font-normal text-[var(--docs-muted-fg)] min-w-[16px] text-right transition-opacity',
                 '[@media(hover:hover)]:group-hover/row:opacity-0 [@media(hover:hover)]:group-focus-within/row:opacity-0'
               )}
             >

@@ -119,7 +119,7 @@ const STYLED_TAGS = {
   li: 'text-[var(--docs-body-fg)] marker:text-accent-text leading-[var(--reader-leading,1.75)] text-pretty break-words [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&.task-list-item]:flex [&.task-list-item]:items-baseline [&.task-list-item]:gap-2',
   strong: 'font-bold text-[var(--docs-heading-fg)]',
   del: 'text-[var(--docs-muted-fg)] line-through decoration-current/60',
-  kbd: 'px-1.5 py-0.5 text-[0.8em] font-sans font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.09] border border-b-2 border-[var(--docs-border)] text-[var(--docs-heading-fg)]',
+  kbd: 'px-1.5 py-0.5 text-[0.8em] font-sans font-semibold rounded-md bg-black/[0.05] dark:bg-white/[0.09] border border-[var(--docs-border)] shadow-2xs text-[var(--docs-heading-fg)]',
   thead: 'bg-black/[0.035] dark:bg-white/[0.045]',
   tr: 'even:bg-black/[0.015] dark:even:bg-white/[0.018] hover:bg-accent/[0.045] transition-colors',
 } as const;
@@ -583,23 +583,36 @@ function createMarkdownComponents({
         );
       }
 
-      if (resolved?.kind === 'doc' && onFileSelect) {
+      if (resolved?.kind === 'doc') {
+        const docHref = `/docs?${resolved.vault !== DEFAULT_VAULT ? `vault=${encodeURIComponent(resolved.vault)}&` : ''}file=${encodeURIComponent(resolved.slug)}${resolved.hash ? `#${encodeURIComponent(resolved.hash)}` : ''}`;
         return (
-          <button
-            type="button"
+          <a
+            href={docHref}
             data-doc-link-vault={resolved.vault}
             data-doc-link-slug={resolved.slug}
             data-doc-link-hash={resolved.hash || undefined}
-            onClick={() =>
+            onClick={(e) => {
+              if (
+                !onFileSelect ||
+                e.defaultPrevented ||
+                e.button !== 0 ||
+                e.metaKey ||
+                e.ctrlKey ||
+                e.shiftKey ||
+                e.altKey
+              ) {
+                return;
+              }
+              e.preventDefault();
               onFileSelect(resolved.slug, {
                 vault: resolved.vault,
                 hash: resolved.hash || undefined,
-              })
-            }
-            className={`${LINK_CLASSES} text-left inline`}
+              });
+            }}
+            className={LINK_CLASSES}
           >
             {children}
-          </button>
+          </a>
         );
       }
 
@@ -815,7 +828,7 @@ export const MarkdownContent = memo(function MarkdownContent({
         data-glossary-category={file.category}
         data-glossary-slug={file.slug}
       >
-        <div className="max-w-[var(--reader-block-max,54rem)] mx-auto [&_hr:has(+h2)]:hidden">
+        <div className="max-w-[var(--reader-block-max,50rem)] mx-auto [&_hr:has(+h2)]:hidden">
           {!compactHeader && (
             <DocArticleHeader
               vaultLabel={vaultLabel}

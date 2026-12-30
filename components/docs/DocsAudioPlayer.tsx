@@ -1094,7 +1094,9 @@ export function DocsAudioPlayer({
 
           <p className="text-xs text-[var(--docs-body-fg)] line-clamp-1 leading-snug">
             {errorMsg ? (
-              <span className="text-red-700 dark:text-red-400">{errorMsg}</span>
+              <span role="alert" className="text-red-700 dark:text-red-400">
+                {errorMsg}
+              </span>
             ) : engine === 'kokoro' &&
               modelState === 'loading' &&
               isSynthesizing ? (
@@ -1119,6 +1121,7 @@ export function DocsAudioPlayer({
               max={segments.length - 1}
               value={currentIndex}
               aria-label="Seek paragraph segment"
+              aria-valuetext={`Paragraph ${currentIndex + 1} of ${segments.length}`}
               onChange={(e) => {
                 const nextIdx = Number(e.target.value);
                 if (isPlaying) {

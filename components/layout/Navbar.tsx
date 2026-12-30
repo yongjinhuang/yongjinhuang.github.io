@@ -164,25 +164,14 @@ export function Navbar({ nav }: NavbarProps) {
     >
       <div className="relative">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
-          {/* Logo + Language */}
-          <div className="flex items-center gap-1 sm:gap-2.5">
-            <Link
-              href={`/${lang}`}
-              aria-label={lang === 'zh' ? '返回首页' : 'Back to home'}
-              className="shrink-0 inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--card-border)] text-sm sm:text-base font-bold tracking-tight text-gray-900 dark:text-white [@media(hover:hover)]:hover:border-accent/50 active:scale-[0.985] transition-[transform,border-color,color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <span>YH</span>
-              <span
-                aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full bg-accent"
-              />
-            </Link>
+          {/* Language Selector */}
+          <div className="flex items-center">
             <LanguageSelector />
           </div>
 
           {/* Desktop Nav Links + Actions */}
-          <div className="flex items-center gap-2 md:gap-5">
-            <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-4">
+            <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
               {navItems.map((item) => {
                 const stationForNav =
                   item.id === 'experience' ? 'workstation' : 'server_rack';
@@ -190,32 +179,40 @@ export function Navbar({ nav }: NavbarProps) {
                   viewMode === 'immersive'
                     ? activeStation === stationForNav
                     : activeSection === item.id;
+                const itemClass = `relative px-3 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  isActive
+                    ? 'text-accent-text bg-accent/10'
+                    : 'text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-gray-100/80 dark:[@media(hover:hover)]:hover:bg-white/5'
+                }`;
+
+                if (viewMode === 'immersive') {
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() =>
+                        setActiveStation(
+                          activeStation === stationForNav
+                            ? 'overview'
+                            : stationForNav
+                        )
+                      }
+                      className={itemClass}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                }
 
                 return (
                   <Link
                     key={item.id}
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
-                    onClick={(e) => {
-                      if (viewMode === 'immersive') {
-                        e.preventDefault();
-                        setActiveStation(
-                          activeStation === stationForNav
-                            ? 'overview'
-                            : stationForNav
-                        );
-                      }
-                    }}
-                    className={`relative px-3 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                      isActive
-                        ? 'text-accent-text bg-accent/10'
-                        : 'text-gray-700 dark:text-gray-200 [@media(hover:hover)]:hover:text-accent-text [@media(hover:hover)]:hover:bg-gray-100/80 dark:[@media(hover:hover)]:hover:bg-white/5'
-                    }`}
+                    className={itemClass}
                   >
                     {item.label}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-full" />
-                    )}
                   </Link>
                 );
               })}
@@ -238,7 +235,7 @@ export function Navbar({ nav }: NavbarProps) {
                     }}
                     aria-pressed={viewMode === 'immersive'}
                     aria-label={nav.viewMode.immersiveAria}
-                    className={`h-full min-w-[30px] sm:min-w-0 px-2 sm:px-2.5 rounded-md text-xs font-mono leading-none inline-flex items-center justify-center gap-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`h-full min-w-[30px] sm:min-w-0 px-2 sm:px-2.5 rounded-md text-xs font-sans leading-none inline-flex items-center justify-center gap-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       viewMode === 'immersive'
                         ? 'bg-accent text-accent-foreground font-bold'
                         : 'font-medium text-gray-600 dark:text-gray-300 [@media(hover:hover)]:hover:text-accent-text'
@@ -298,17 +295,19 @@ export function Navbar({ nav }: NavbarProps) {
           </div>
         </div>
 
-        {/* Bottom Scroll Progress Bar */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] overflow-hidden"
-        >
+        {/* Bottom Scroll Progress Bar (Classic scrollable view only) */}
+        {viewMode !== 'immersive' && (
           <div
-            ref={progressBarRef}
-            className="h-full bg-accent origin-left will-change-transform"
-            style={{ transform: 'scaleX(0)' }}
-          />
-        </div>
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] overflow-hidden"
+          >
+            <div
+              ref={progressBarRef}
+              className="h-full bg-accent origin-left"
+              style={{ transform: 'scaleX(0)' }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Mobile Dropdown Menu */}

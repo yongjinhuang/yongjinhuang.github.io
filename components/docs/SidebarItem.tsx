@@ -183,9 +183,9 @@ export const SidebarItem = memo(function SidebarItem({
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
           'text-xs font-medium',
           isSelected
-            ? 'before:absolute before:left-0.5 before:top-1.5 before:bottom-1.5 before:w-[2.5px] before:rounded-full before:bg-accent bg-accent/10 text-accent-text font-semibold'
+            ? 'bg-accent/12 text-accent-text font-semibold ring-1 ring-inset ring-accent/25'
             : isSplit
-              ? 'before:absolute before:left-0.5 before:top-2 before:bottom-2 before:w-[2px] before:rounded-full before:bg-accent/50 bg-accent/[0.05] text-[var(--docs-heading-fg)] hover:bg-accent/[0.09]'
+              ? 'bg-accent/[0.06] text-[var(--docs-heading-fg)] ring-1 ring-inset ring-accent/20 hover:bg-accent/10'
               : 'text-[var(--docs-body-fg)] hover:bg-black/[0.04] dark:hover:bg-white/5 hover:text-[var(--docs-heading-fg)]',
           locatePulse && 'ring-1 ring-inset ring-accent/70 bg-accent/18'
         )}
@@ -228,21 +228,21 @@ export const SidebarItem = memo(function SidebarItem({
 
         {isSplit && !isSelected ? (
           <>
-            <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
+            <span className="px-1.5 py-[1px] rounded text-[11px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
               Split
             </span>
             <span className="sr-only"> (open in split view)</span>
           </>
         ) : matchedInContent ? (
-          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/[0.06] shrink-0">
+          <span className="px-1.5 py-[1px] rounded text-[11px] font-mono text-[var(--docs-muted-fg)] bg-black/[0.04] dark:bg-white/[0.06] shrink-0">
             in doc
           </span>
         ) : file.kind === 'glossary' ? (
-          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-[var(--docs-cambridge-navy)]/10 text-[var(--docs-cambridge-navy)] dark:bg-[var(--docs-cambridge-gold)]/15 dark:text-[var(--docs-cambridge-gold)] shrink-0">
+          <span className="px-1.5 py-[1px] rounded text-[11px] font-mono font-medium bg-[var(--docs-cambridge-navy)]/10 text-[var(--docs-cambridge-navy)] dark:bg-[var(--docs-cambridge-gold)]/15 dark:text-[var(--docs-cambridge-gold)] shrink-0">
             Vocab
           </span>
         ) : file.kind === 'html' ? (
-          <span className="px-1.5 py-[1px] rounded text-[10.5px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
+          <span className="px-1.5 py-[1px] rounded text-[11px] font-mono font-medium bg-accent/10 text-accent-text shrink-0">
             HTML
           </span>
         ) : isOpenTab && !isSelected ? (

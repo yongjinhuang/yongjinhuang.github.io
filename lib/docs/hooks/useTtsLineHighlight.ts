@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { getPreferredScrollBehavior } from '../markdown-utils';
 
 interface TtsReadingSyncSnapshot {
   readonly activeLine: number | null;
@@ -86,7 +87,7 @@ export function useTtsLineHighlight({
           root.scrollTop + (elRect.top - rootRect.top) - rootRect.height * 0.34;
         root.scrollTo({
           top: Math.max(0, nextTop),
-          behavior: 'smooth',
+          behavior: getPreferredScrollBehavior(),
         });
       }
     }

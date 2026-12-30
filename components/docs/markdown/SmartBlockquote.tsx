@@ -20,7 +20,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { AstPositionNode } from '@/lib/docs/markdown-pipeline';
 
-export const PROSE_MEASURE = 'max-w-[var(--reader-prose-max,72ch)]';
+export const PROSE_MEASURE = 'max-w-[var(--reader-prose-max,35rem)]';
 
 export type CalloutKind =
   | 'NOTE'
@@ -188,7 +188,7 @@ export function SmartBlockquote({
             data-source-end-line={endLine}
             className={cn(
               PROSE_MEASURE,
-              'group/callout my-5 rounded-xl border border-l-4 px-4 py-3',
+              'group/callout my-5 rounded-xl border px-4 py-3',
               meta.containerClass
             )}
           >
@@ -219,7 +219,7 @@ export function SmartBlockquote({
           data-source-end-line={endLine}
           className={cn(
             PROSE_MEASURE,
-            'my-5 rounded-xl border border-l-4 px-4 py-3.5',
+            'my-5 rounded-xl border px-4 py-3.5',
             meta.containerClass
           )}
         >
@@ -246,7 +246,7 @@ export function SmartBlockquote({
       data-source-end-line={endLine}
       className={cn(
         PROSE_MEASURE,
-        'border-l-[3px] border-accent bg-accent/[0.045] dark:bg-accent/[0.06] rounded-r-xl py-3 px-4 my-5 text-[var(--docs-body-fg)] [&>p:last-child]:mb-0'
+        'border-l-2 border-accent/70 pl-4 py-1 my-5 italic text-[var(--docs-body-fg)] [&>p:last-child]:mb-0'
       )}
     >
       {children}

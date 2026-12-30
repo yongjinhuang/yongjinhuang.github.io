@@ -932,7 +932,7 @@ export function DocsViewer({
     >
       <a
         href="#docs-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3.5 focus:py-1.5 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:font-bold focus:text-xs focus:shadow-lg focus:outline-none"
+        className="fixed top-2 left-2 z-[100] px-3.5 py-1.5 rounded-lg bg-accent text-accent-foreground font-bold text-xs shadow-lg -translate-y-24 opacity-0 pointer-events-none focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-[var(--docs-chrome-bg)] transition-[transform,opacity] duration-150"
       >
         Skip to document content
       </a>
@@ -978,7 +978,7 @@ export function DocsViewer({
           >
             <HiArrowsPointingIn aria-hidden="true" className="w-3.5 h-3.5" />
             <span>Exit Zen</span>
-            <kbd className="text-[10px] font-mono opacity-75">Esc</kbd>
+            <kbd className="text-[11px] font-mono opacity-75">Esc</kbd>
           </button>
         </div>
       )}

@@ -386,7 +386,11 @@ export function HtmlSandboxPreview({
 
       <div className="flex items-center gap-1 shrink-0">
         {/* Segmented Preview / Code Switcher */}
-        <div className="inline-flex items-center p-0.5 rounded-lg bg-black/[0.045] dark:bg-white/[0.06] border border-[var(--docs-border)]">
+        <div
+          role="group"
+          aria-label="Snippet view mode"
+          className="inline-flex items-center p-0.5 rounded-lg bg-black/[0.045] dark:bg-white/[0.06]"
+        >
           <button
             type="button"
             onClick={() => {

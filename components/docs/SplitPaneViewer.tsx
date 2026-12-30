@@ -135,14 +135,14 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
               <GlossaryPillButton
                 termCount={glossaryCount}
                 onClick={onOpenGlossary}
-                className={cn('px-2 py-0.5 text-[10px]', isRight && 'mr-1')}
+                className={cn('px-2 py-0.5 text-[11px]', isRight && 'mr-1')}
               />
             </span>
           )}
           {file.kind === 'glossary' ? (
             <span
               className={cn(
-                'text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)]',
+                'text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)]',
                 isRight && 'mr-1'
               )}
             >
@@ -151,7 +151,7 @@ const SplitPaneColumn = memo(function SplitPaneColumn({
           ) : file.readingMinutes > 0 ? (
             <span
               className={cn(
-                'text-[10.5px] font-mono tabular-nums text-[var(--docs-muted-fg)]',
+                'text-[11px] font-mono tabular-nums text-[var(--docs-muted-fg)]',
                 isRight && 'mr-1'
               )}
             >

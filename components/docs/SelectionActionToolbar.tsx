@@ -326,8 +326,8 @@ export function SelectionActionToolbar({
       data-docs-ui="true"
       role="toolbar"
       aria-label="Selected text actions"
-      onMouseDown={(e) => {
-        // Keep active browser selection intact while clicking toolbar buttons
+      onPointerDown={(e) => {
+        // Keep active browser/touch selection intact while activating toolbar buttons
         e.preventDefault();
       }}
       style={{
