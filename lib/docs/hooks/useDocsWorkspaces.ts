@@ -18,6 +18,7 @@ import {
   seedVaultManifest,
   getCachedVaultManifest,
   loadVaultManifest,
+  prefetchDocContent,
 } from '../content-loader';
 import { DOCS_STORAGE_KEYS } from '../vault-registry';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
@@ -484,16 +485,25 @@ export function useDocsWorkspaces({
 
   const selectVault = useCallback(
     (nextVault: string) => {
-      const targetMeta = vaultMetaMapRef.current[nextVault];
+      const targetMeta =
+        vaultMetaMapRef.current[nextVault] ?? getCachedVaultManifest(nextVault);
       const savedSlug = lastActiveByVaultRef.current[nextVault];
       if (targetMeta) {
-        const targetSlug =
-          savedSlug && targetMeta.files.some((f) => f.slug === savedSlug)
-            ? savedSlug
-            : (targetMeta.files[0]?.slug ?? '');
-        setVault(nextVault, targetSlug);
+        const targetFile =
+          (savedSlug
+            ? targetMeta.files.find((f) => f.slug === savedSlug)
+            : undefined) ?? targetMeta.files[0];
+        prefetchDocContent(nextVault, targetFile);
+        setVault(nextVault, targetFile?.slug ?? '');
       } else {
-        void loadManifestIntoState(nextVault);
+        void loadManifestIntoState(nextVault).then((loaded) => {
+          if (!loaded) return;
+          const targetFile =
+            (savedSlug
+              ? loaded.files.find((f) => f.slug === savedSlug)
+              : undefined) ?? loaded.files[0];
+          prefetchDocContent(nextVault, targetFile);
+        });
         setVault(nextVault, savedSlug ?? '');
       }
     },

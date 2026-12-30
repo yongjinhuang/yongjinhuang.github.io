@@ -19,6 +19,7 @@ import {
   buildHeadingIdMap,
   findHeadingBySlug,
   getPreferredScrollBehavior,
+  nextCodeFenceState,
   normalizeMarkdownMath,
   resolveImageSrc,
   resolveRelativeDocLink,
@@ -248,8 +249,98 @@ const STATIC_TAG_COMPONENTS: Partial<Components> = {
   ),
 };
 
+interface ExtractedLiveHtmlBlock {
+  readonly html: string;
+  readonly title?: string;
+}
+
+function extractLiveHtmlBlocks(markdown: string): {
+  readonly strippedMarkdown: string;
+  readonly blocks: ReadonlyMap<string, ExtractedLiveHtmlBlock>;
+} {
+  if (!markdown.includes('```') && !markdown.includes('~~~')) {
+    return { strippedMarkdown: markdown, blocks: new Map() };
+  }
+
+  const lines = markdown.split('\n');
+  const outLines: string[] = [];
+  const blocks = new Map<string, ExtractedLiveHtmlBlock>();
+  let openFence: string | null = null;
+  let activeLiveTitle: string | undefined;
+  let activeLiveLines: string[] | null = null;
+  let blockSeq = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const nextFence = nextCodeFenceState(openFence, line);
+
+    if (openFence === null && nextFence !== null) {
+      openFence = nextFence;
+      const trimmed = line.trimStart();
+      const rest = trimmed.slice(nextFence.length).trim();
+      const spaceIdx = rest.search(/\s/);
+      const lang = (
+        spaceIdx === -1 ? rest : rest.slice(0, spaceIdx)
+      ).toLowerCase();
+      const meta = spaceIdx === -1 ? '' : rest.slice(spaceIdx + 1);
+      const isLive =
+        lang === 'html-preview' ||
+        lang === 'html-live' ||
+        (lang === 'html' && /\b(preview|live)\b/i.test(meta));
+
+      if (isLive) {
+        const titleMatch = /\btitle=(?:"([^"]+)"|'([^']+)')/.exec(meta);
+        activeLiveTitle = titleMatch?.[1] ?? titleMatch?.[2];
+        activeLiveLines = [];
+        outLines.push(`${nextFence}html-preview`);
+      } else {
+        outLines.push(line);
+      }
+      continue;
+    }
+
+    if (openFence !== null && nextFence === null) {
+      if (activeLiveLines !== null) {
+        const token = `__DOCS_LIVE_HTML_${blockSeq++}__`;
+        blocks.set(token, {
+          html: `${activeLiveLines.join('\n')}\n`,
+          title: activeLiveTitle,
+        });
+        outLines.push(token);
+        for (let pad = 1; pad < activeLiveLines.length; pad++) {
+          outLines.push('');
+        }
+        outLines.push(line);
+        activeLiveLines = null;
+        activeLiveTitle = undefined;
+      } else {
+        outLines.push(line);
+      }
+      openFence = null;
+      continue;
+    }
+
+    if (activeLiveLines !== null) {
+      activeLiveLines.push(line);
+    } else {
+      outLines.push(line);
+    }
+  }
+
+  if (activeLiveLines !== null) {
+    // Unclosed fence fallback: preserve original markdown untouched
+    return { strippedMarkdown: markdown, blocks: new Map() };
+  }
+
+  if (blocks.size === 0) {
+    return { strippedMarkdown: markdown, blocks };
+  }
+  return { strippedMarkdown: outLines.join('\n'), blocks };
+}
+
 interface MarkdownComponentsConfig {
   readonly headingIdMap: ReadonlyMap<number, string>;
+  readonly liveHtmlBlocks: ReadonlyMap<string, ExtractedLiveHtmlBlock>;
   readonly onFileSelect?: (
     slug: string,
     options?: { vault?: string; hash?: string }
@@ -266,6 +357,7 @@ const LINK_CLASSES =
 
 function createMarkdownComponents({
   headingIdMap,
+  liveHtmlBlocks,
   onFileSelect,
   onAnchorClick,
   onZoomImage,
@@ -357,6 +449,31 @@ function createMarkdownComponents({
       }
       const language = /language-([\w-]+)/.exec(cls)?.[1] ?? '';
       const lowerLang = language.toLowerCase();
+      if (lowerLang === 'html-preview') {
+        const extracted = liveHtmlBlocks.get(rawCode.trim());
+        if (extracted) {
+          return (
+            <LazyHtmlSandboxPreview
+              html={extracted.html}
+              title={extracted.title}
+              onNavigateRelativeHref={(href) => {
+                const resolved = resolveRelativeDocLink(
+                  href,
+                  fileCategory,
+                  vaultName,
+                  knownVaults
+                );
+                if (resolved?.kind === 'doc') {
+                  onFileSelect?.(resolved.slug, {
+                    vault: resolved.vault,
+                    hash: resolved.hash || undefined,
+                  });
+                }
+              }}
+            />
+          );
+        }
+      }
       const isLiveHtml =
         lowerLang === 'html-preview' ||
         lowerLang === 'html-live' ||
@@ -560,9 +677,20 @@ export const MarkdownContent = memo(function MarkdownContent({
     setZoomedImage(null);
   }, []);
 
-  const normalizedContent = useMemo(
-    () => (rawMarkdown ? normalizeMarkdownMath(rawMarkdown) : ''),
+  const { strippedMarkdown, blocks: liveHtmlBlocks } = useMemo(
+    () =>
+      rawMarkdown
+        ? extractLiveHtmlBlocks(rawMarkdown)
+        : {
+            strippedMarkdown: '',
+            blocks: new Map<string, ExtractedLiveHtmlBlock>(),
+          },
     [rawMarkdown]
+  );
+
+  const normalizedContent = useMemo(
+    () => (strippedMarkdown ? normalizeMarkdownMath(strippedMarkdown) : ''),
+    [strippedMarkdown]
   );
 
   const containsMath = useMemo(
@@ -571,8 +699,8 @@ export const MarkdownContent = memo(function MarkdownContent({
   );
 
   const headingIdMap = useMemo(
-    () => (rawMarkdown ? buildHeadingIdMap(rawMarkdown) : new Map()),
-    [rawMarkdown]
+    () => (strippedMarkdown ? buildHeadingIdMap(strippedMarkdown) : new Map()),
+    [strippedMarkdown]
   );
 
   const handleOpenZoom = useCallback((img: ZoomedImage) => {
@@ -583,6 +711,7 @@ export const MarkdownContent = memo(function MarkdownContent({
     () =>
       createMarkdownComponents({
         headingIdMap,
+        liveHtmlBlocks,
         onFileSelect,
         onAnchorClick: onNavigateHash,
         onZoomImage: handleOpenZoom,
@@ -592,6 +721,7 @@ export const MarkdownContent = memo(function MarkdownContent({
       }),
     [
       headingIdMap,
+      liveHtmlBlocks,
       onFileSelect,
       onNavigateHash,
       handleOpenZoom,

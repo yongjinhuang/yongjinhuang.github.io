@@ -1,10 +1,14 @@
-import { buildVaultManifest, getAvailableVaults } from '@/lib/docs/vaults';
+import {
+  buildVaultManifest,
+  getAvailableVaultNames,
+  hasServerVault,
+} from '@/lib/docs/vaults';
 
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {
-  return getAvailableVaults().map((v) => ({
-    manifest: `${v.name}.json`,
+  return getAvailableVaultNames().map((name) => ({
+    manifest: `${name}.json`,
   }));
 }
 
@@ -17,8 +21,7 @@ export async function GET(
     return new Response('Not Found', { status: 404 });
   }
   const vaultName = manifest.slice(0, -'.json'.length);
-  const exists = getAvailableVaults().some((v) => v.name === vaultName);
-  if (!exists) {
+  if (!hasServerVault(vaultName)) {
     return new Response('Not Found', { status: 404 });
   }
   return Response.json(buildVaultManifest(vaultName));

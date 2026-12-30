@@ -215,7 +215,10 @@ export function HtmlSandboxPreview({
   const [fullscreen, setFullscreen] = useState(false);
   const { copied, copyText } = useClipboardCopy(1600);
   const [smartDarkInvert, setSmartDarkInvert] = useState(false);
+  const [shouldMountFrame, setShouldMountFrame] =
+    useState<boolean>(fullDocument);
 
+  const cardRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const modalIframeRef = useRef<HTMLIFrameElement>(null);
   const modalDialogRef = useRef<HTMLDivElement>(null);
@@ -266,9 +269,32 @@ export function HtmlSandboxPreview({
     useState<SandboxThemeSnapshot>(themeSnapshot);
   const themeSnapshotRef = useRef<SandboxThemeSnapshot>(themeSnapshot);
   const srcDoc = useMemo(
-    () => buildSandboxedSrcDoc(html, frameId, seedTheme, fullDocument),
-    [html, frameId, seedTheme, fullDocument]
+    () =>
+      shouldMountFrame
+        ? buildSandboxedSrcDoc(html, frameId, seedTheme, fullDocument)
+        : '',
+    [shouldMountFrame, html, frameId, seedTheme, fullDocument]
   );
+
+  useEffect(() => {
+    if (shouldMountFrame) return;
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldMountFrame(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountFrame(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldMountFrame]);
   const modalSrcDoc = useMemo(
     () =>
       fullscreen
@@ -509,6 +535,7 @@ export function HtmlSandboxPreview({
   return (
     <>
       <div
+        ref={cardRef}
         className={cn(
           'rounded-xl border border-[var(--docs-border)] bg-[var(--docs-elevated-bg)] overflow-hidden shadow-2xs font-sans',
           fullDocument ? 'my-0' : 'my-5'
@@ -517,20 +544,28 @@ export function HtmlSandboxPreview({
         {renderHeader(false)}
 
         {activeTab === 'preview' ? (
-          <iframe
-            key={`inline-${reloadNonce}`}
-            ref={iframeRef}
-            title={title || 'Interactive HTML preview'}
-            loading="lazy"
-            sandbox="allow-scripts"
-            srcDoc={srcDoc}
-            onLoad={handleIframeLoad}
-            style={{ height: `${measuredHeight}px` }}
-            className={cn(
-              'w-full border-0 block bg-transparent',
-              iframeFilterClass
-            )}
-          />
+          shouldMountFrame ? (
+            <iframe
+              key={`inline-${reloadNonce}`}
+              ref={iframeRef}
+              title={title || 'Interactive HTML preview'}
+              loading="lazy"
+              sandbox="allow-scripts"
+              srcDoc={srcDoc}
+              onLoad={handleIframeLoad}
+              style={{ height: `${measuredHeight}px` }}
+              className={cn(
+                'w-full border-0 block bg-transparent',
+                iframeFilterClass
+              )}
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              style={{ height: `${measuredHeight}px` }}
+              className="w-full bg-black/[0.015] dark:bg-white/[0.015]"
+            />
+          )
         ) : (
           <pre className="p-4 max-h-[34rem] overflow-auto font-mono text-[12.5px] leading-[1.65] bg-[var(--code-bg,var(--docs-chrome-bg))] text-[var(--code-fg,var(--docs-body-fg))] scrollbar-thin">
             <code>{html}</code>

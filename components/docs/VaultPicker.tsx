@@ -20,6 +20,12 @@ import {
   HiVideoCamera,
 } from 'react-icons/hi2';
 import { cn } from '@/lib/utils';
+import {
+  getCachedVaultManifest,
+  loadVaultManifest,
+  prefetchDocContent,
+  prefetchVaultManifest,
+} from '@/lib/docs/content-loader';
 import { useDismissablePopover } from '@/lib/docs/hooks/useDismissablePopover';
 import type { VaultInfo } from '@/types';
 
@@ -79,6 +85,21 @@ export const VaultPicker = memo(function VaultPicker({
   const activeVault = vaults.find((v) => v.name === currentVault) ?? vaults[0];
   const activeCount = activeVault ? vaultDocCounts?.[activeVault.name] : null;
 
+  const warmVault = useCallback((vaultName: string) => {
+    const cached = getCachedVaultManifest(vaultName);
+    if (cached) {
+      prefetchDocContent(vaultName, cached.files[0]);
+      return;
+    }
+    void loadVaultManifest(vaultName)
+      .then((loaded) => {
+        prefetchDocContent(vaultName, loaded.files[0]);
+      })
+      .catch(() => {
+        // Ignore background warm errors
+      });
+  }, []);
+
   const focusOptionAt = (idx: number) => {
     if (vaults.length === 0) return;
     const wrapped = (idx + vaults.length) % vaults.length;
@@ -106,7 +127,19 @@ export const VaultPicker = memo(function VaultPicker({
         ref={buttonRef}
         type="button"
         title={activeVault?.label ?? currentVault}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setIsOpen((prev) => {
+            const nextOpen = !prev;
+            if (nextOpen) {
+              for (const v of vaults) {
+                if (v.name !== currentVault) {
+                  prefetchVaultManifest(v.name);
+                }
+              }
+            }
+            return nextOpen;
+          });
+        }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') {
             e.preventDefault();
@@ -182,6 +215,8 @@ export const VaultPicker = memo(function VaultPicker({
                   type="button"
                   role="option"
                   aria-selected={isSelected}
+                  onMouseEnter={() => warmVault(v.name)}
+                  onFocus={() => warmVault(v.name)}
                   onClick={() => {
                     onChange(v.name);
                     setIsOpen(false);

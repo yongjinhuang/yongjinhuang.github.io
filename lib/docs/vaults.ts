@@ -47,6 +47,22 @@ interface ServerVaultCategory {
 }
 
 const vaultFilesCache = new Map<string, readonly ServerVaultFile[]>();
+const fileStatCache = new Map<
+  string,
+  {
+    readonly mtimeMs: number;
+    readonly size: number;
+    readonly entry: ServerVaultFile;
+  }
+>();
+const glossaryStatCache = new Map<
+  string,
+  {
+    readonly mtimeMs: number;
+    readonly size: number;
+    readonly entry: ServerVaultFile | null;
+  }
+>();
 
 function isBuildCacheEnabled(): boolean {
   return process.env.NODE_ENV !== 'development';
@@ -84,9 +100,20 @@ function readMarkdownFiles(
     return filenames.map((filename) => {
       const isHtml = /\.html?$/i.test(filename);
       const filePath = path.join(dir, filename);
-      const content = fs.readFileSync(filePath, 'utf-8');
+      const stat = fs.statSync(filePath);
       const slugBase = filename.replace(/\.(md|html?)$/i, '');
       const slug = `${category}/${slugBase}`;
+      const cacheKey = `${vaultName}:${slug}:${filePath}`;
+      const cached = fileStatCache.get(cacheKey);
+      if (
+        cached &&
+        cached.mtimeMs === stat.mtimeMs &&
+        cached.size === stat.size
+      ) {
+        return cached.entry;
+      }
+
+      const content = fs.readFileSync(filePath, 'utf-8');
       const title = extractTitle(content, filename, isHtml);
       const publicPath = isTopLevel
         ? `/vaults/${vaultName}/${filename}`
@@ -94,7 +121,7 @@ function readMarkdownFiles(
       const statsInput = isHtml ? extractHtmlPlainText(content) : content;
       const { wordCount, readingMinutes } = computeReadingStats(statsInput);
 
-      return {
+      const entry: ServerVaultFile = {
         slug,
         filename,
         title,
@@ -105,6 +132,12 @@ function readMarkdownFiles(
         readingMinutes,
         kind: isHtml ? 'html' : 'markdown',
       };
+      fileStatCache.set(cacheKey, {
+        mtimeMs: stat.mtimeMs,
+        size: stat.size,
+        entry,
+      });
+      return entry;
     });
   } catch {
     return [];
@@ -122,9 +155,25 @@ function readCategoryGlossary(
     if (!fs.existsSync(filePath)) {
       return null;
     }
+    const stat = fs.statSync(filePath);
+    const cacheKey = `${vaultName}:${category}:${filePath}`;
+    const cached = glossaryStatCache.get(cacheKey);
+    if (
+      cached &&
+      cached.mtimeMs === stat.mtimeMs &&
+      cached.size === stat.size
+    ) {
+      return cached.entry;
+    }
+
     const content = fs.readFileSync(filePath, 'utf-8');
     const glossary = parseFolderGlossary(content, category);
     if (!glossary || glossary.entries.length === 0) {
+      glossaryStatCache.set(cacheKey, {
+        mtimeMs: stat.mtimeMs,
+        size: stat.size,
+        entry: null,
+      });
       return null;
     }
 
@@ -132,7 +181,7 @@ function readCategoryGlossary(
       ? `/vaults/${vaultName}/glossary.json`
       : `/vaults/${vaultName}/${category}/glossary.json`;
 
-    return {
+    const entry: ServerVaultFile = {
       slug: `${category}/glossary`,
       filename: 'glossary.json',
       title: glossary.title,
@@ -144,6 +193,12 @@ function readCategoryGlossary(
       kind: 'glossary',
       parsedGlossary: glossary,
     };
+    glossaryStatCache.set(cacheKey, {
+      mtimeMs: stat.mtimeMs,
+      size: stat.size,
+      entry,
+    });
+    return entry;
   } catch {
     return null;
   }
@@ -296,6 +351,76 @@ function getServerVaultCategories(
   }));
 }
 
+export function hasServerVault(vaultName: string): boolean {
+  const resolved = resolveSafeVaultDir(vaultName);
+  if (!resolved) return false;
+  try {
+    return fs.statSync(resolved).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+export function getAvailableVaultNames(): readonly string[] {
+  try {
+    const entries = fs.readdirSync(VAULTS_DIR, { withFileTypes: true });
+    return entries
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .sort((a, b) => {
+        const orderA = VAULT_META[a]?.order ?? 999;
+        const orderB = VAULT_META[b]?.order ?? 999;
+        if (orderA !== orderB) return orderA - orderB;
+        const labelA = VAULT_META[a]?.label ?? formatVaultSlugLabel(a);
+        const labelB = VAULT_META[b]?.label ?? formatVaultSlugLabel(b);
+        return labelA.localeCompare(labelB);
+      });
+  } catch {
+    return [];
+  }
+}
+
+function countCategoryDocs(
+  dir: string,
+  category: string,
+  vaultName: string,
+  isTopLevel: boolean
+): number {
+  let count = 0;
+  try {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isFile() && /\.(md|html?)$/i.test(entry.name)) {
+        count += 1;
+      }
+    }
+    if (readCategoryGlossary(dir, category, vaultName, isTopLevel)) {
+      count += 1;
+    }
+    for (const entry of entries) {
+      if (entry.isDirectory() && entry.name !== 'imgs') {
+        count += countCategoryDocs(
+          path.join(dir, entry.name),
+          isTopLevel ? entry.name : `${category}/${entry.name}`,
+          vaultName,
+          false
+        );
+      }
+    }
+  } catch {
+    return count;
+  }
+  return count;
+}
+
+function countServerVaultDocs(vaultName: string): number {
+  const cached = vaultFilesCache.get(vaultName);
+  if (cached) return cached.length;
+  const vaultDir = resolveSafeVaultDir(vaultName);
+  if (!vaultDir) return 0;
+  return countCategoryDocs(vaultDir, vaultName, vaultName, true);
+}
+
 export function getAvailableVaults(): readonly VaultInfo[] {
   try {
     const entries = fs.readdirSync(VAULTS_DIR, { withFileTypes: true });
@@ -304,7 +429,7 @@ export function getAvailableVaults(): readonly VaultInfo[] {
       .map((e) => ({
         name: e.name,
         label: VAULT_META[e.name]?.label ?? formatVaultSlugLabel(e.name),
-        docCount: getServerVaultFiles(e.name).length,
+        docCount: countServerVaultDocs(e.name),
       }))
       .sort((a, b) => {
         const orderA = VAULT_META[a.name]?.order ?? 999;

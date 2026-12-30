@@ -102,6 +102,15 @@ export function getCachedVaultManifest(
   return vault ? vaultManifestCache.get(vault) : undefined;
 }
 
+export function prefetchVaultManifest(vault: string): void {
+  if (!vault || vaultManifestCache.has(vault) || inflightManifests.has(vault)) {
+    return;
+  }
+  void loadVaultManifest(vault).catch(() => {
+    // Silent background manifest prefetch failure
+  });
+}
+
 export async function loadVaultManifest(vault: string): Promise<VaultMetaData> {
   const cached = vaultManifestCache.get(vault);
   if (cached) return cached;

@@ -269,7 +269,10 @@ export const BASE_REMARK_PLUGINS: RemarkPlugins = [
 export const BASE_REHYPE_PLUGINS: RehypePlugins = [
   rehypeRaw,
   [rehypeSanitize, DOCS_SANITIZE_SCHEMA],
-  [rehypeHighlight, { ignoreMissing: true }],
+  [
+    rehypeHighlight,
+    { ignoreMissing: true, plainText: ['html-preview', 'html-live'] },
+  ],
 ];
 
 const MATH_SYNTAX_RE = /\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)[^$\n]+?(?<!\s)\$/;
